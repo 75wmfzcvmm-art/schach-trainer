@@ -1,5 +1,5 @@
 import { getMeta, putMeta } from "./db";
-import type { CardType } from "./types";
+import type { CardType, Side } from "./types";
 
 export interface Settings {
   openings: string[];
@@ -9,6 +9,7 @@ export interface Settings {
   timeMode: boolean;
   timeLimitSec: number;
   ratingRange: [number, number];
+  side: Side;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -19,6 +20,7 @@ export const DEFAULT_SETTINGS: Settings = {
   timeMode: false,
   timeLimitSec: 20,
   ratingRange: [1200, 1800],
+  side: "white",
 };
 
 export async function loadSettings(): Promise<Settings> {

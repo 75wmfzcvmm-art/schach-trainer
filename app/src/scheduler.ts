@@ -1,4 +1,4 @@
-import { createEmptyCard, fsrs, Rating } from "ts-fsrs";
+import { createEmptyCard, fsrs, Rating, type Card as FsrsCard } from "ts-fsrs";
 import type { CardState, Result } from "./db";
 import type { Settings } from "./settings";
 import type { Card } from "./types";
@@ -10,8 +10,17 @@ export type GradedState = CardState & { introduced: Date };
 const sameDay = (a: Date | undefined, b: Date) => !!a && a.toDateString() === b.toDateString();
 const group = (c: Card) => c.baseId ?? c.id;
 
+export const family = (name: string) => name.split(":")[0].trim();
+
+export function matchesOpening(c: Card, selected: string[]): boolean {
+  if (!selected.length) return true;
+  return selected.some(sel =>
+    c.type === "motif" ? family(sel) === family(c.openingName)
+      : c.openingName === sel || c.openingName.startsWith(sel + ":") || c.openingName.startsWith(sel + ","));
+}
+
 function eligible(c: Card, s: Settings): boolean {
-  if (s.openings.length && !s.openings.includes(c.openingName)) return false;
+  if (!matchesOpening(c, s.openings)) return false;
   if (!s.types.includes(c.type)) return false;
   if (c.type === "motif" && (c.difficulty < s.ratingRange[0] || c.difficulty > s.ratingRange[1])) return false;
   return true;
@@ -70,7 +79,7 @@ const RATING: Record<Result, Rating.Again | Rating.Hard | Rating.Good> = {
 export function grade(state: CardState | undefined, result: Result, elapsedMs: number, s: Settings, now: Date): GradedState {
   let r = RATING[result];
   if (result === "correct" && s.timeMode && elapsedMs > s.timeLimitSec * 1000) r = Rating.Hard;
-  const prev = state ?? { ...createEmptyCard(now), lastResult: result };
+  const prev: FsrsCard = state ?? createEmptyCard(now);
   const next = scheduler.next(prev, now, r).card;
   return { ...next, lastResult: result, introduced: (state as GradedState | undefined)?.introduced ?? now };
 }

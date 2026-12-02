@@ -90,3 +90,18 @@ describe("rating", () => {
     expect(updateRating(1200, 1200, "playable")).toBe(1200);
   });
 });
+
+describe("opening matching", () => {
+  it("selected variation includes sub-variations and the family's motif cards", () => {
+    const cards = [
+      mk("sub", { openingName: "Italian Game: Two Knights Defense" }),
+      mk("motif", { type: "motif", openingName: "Italian Game" }),
+      mk("other", { openingName: "Italian Gambit" }),
+      mk("ruy", { type: "motif", openingName: "Ruy Lopez" }),
+    ];
+    const ids = buildSession(NOW, cards, new Map(), S({ openings: ["Italian Game"], newPerDay: 10 })).map(c => c.id);
+    expect(ids.sort()).toEqual(["motif", "sub"]);
+    const ids2 = buildSession(NOW, cards, new Map(), S({ openings: ["Italian Game: Two Knights Defense"] })).map(c => c.id);
+    expect(ids2.sort()).toEqual(["motif", "sub"]);
+  });
+});
