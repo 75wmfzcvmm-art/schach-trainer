@@ -1,0 +1,50 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "28134a133f1e",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Canard Opening",
+   "fen": "2r1k2r/p3bpp1/1q2p3/2ppNb2/3P1P1p/2N1P1nP/PP3RP1/R1BQ2K1 b k - 3 17",
+   "side": "white",
+   "setupMove": "c5d4",
+   "solution": [
+    "d1a4",
+    "e8f8",
+    "e5d7",
+    "f8g8",
+    "d7b6"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1688,
+   "source": "lichess-puzzle:0T64e"
+  },
+  {
+   "id": "e1dfa90b8d57",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Canard Opening",
+   "fen": "rn1qkb1r/p3pppp/bp3n2/2pp4/3P1P2/2PBPN2/PP4PP/RNBQK2R b KQkq - 3 6",
+   "side": "white",
+   "setupMove": "e7e6",
+   "solution": [
+    "d3a6",
+    "b8a6",
+    "d1a4",
+    "d8d7",
+    "a4a6"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1600,
+   "source": "lichess-puzzle:1iUSK"
+  }
+ ]
+}

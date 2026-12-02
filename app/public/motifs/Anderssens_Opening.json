@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "b17d62897a56",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Anderssens Opening",
+   "fen": "r3k2r/1ppb1pb1/p6p/3NqB1Q/7p/P3P3/1PP3PP/R4RK1 b kq - 0 17",
+   "side": "white",
+   "setupMove": "e5d5",
+   "solution": [
+    "a1d1",
+    "d5f5",
+    "f1f5",
+    "d7f5",
+    "h5f5"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1979,
+   "source": "lichess-puzzle:0c5Df"
+  },
+  {
+   "id": "262aa7c8b91e",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Anderssens Opening",
+   "fen": "2r2rk1/p2q1ppp/1p3n2/8/3Pp3/PQNbP3/1P1B1PPP/R1R3K1 w - - 6 17",
+   "side": "black",
+   "setupMove": "b3a4",
+   "solution": [
+    "c8c3",
+    "a4d7",
+    "c3c1",
+    "a1c1",
+    "f6d7"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1809,
+   "source": "lichess-puzzle:0eucx"
+  },
+  {
+   "id": "607889b086e3",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Anderssens Opening",
+   "fen": "r1b1r1k1/ppp1qppp/2n5/2Pp4/3P2n1/P2BPN2/1P1Q2PP/R2N1K1R b - - 0 14",
+   "side": "white",
+   "setupMove": "g4e3",
+   "solution": [
+    "d1e3",
+    "e7e3",
+    "a1e1",
+    "e3e1",
+    "f3e1"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1905,
+   "source": "lichess-puzzle:0acjD"
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "37d985b96b9a",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Mieses Opening",
+   "fen": "r3r1k1/2pqbppp/2nppn2/pp2P2b/8/3P1NBP/PPPNBPP1/R2Q1RK1 b - - 0 13",
+   "side": "white",
+   "setupMove": "c6e5",
+   "solution": [
+    "f3e5",
+    "h5e2",
+    "e5d7",
+    "e2d1",
+    "d7f6"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1702,
+   "source": "lichess-puzzle:10dx3"
+  },
+  {
+   "id": "8e1faee8bc82",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Mieses Opening",
+   "fen": "r2r2k1/1pp2ppp/p1n1bn2/4p3/PPN1P3/2PB1P2/2K3PP/2R3NR w - - 3 14",
+   "side": "black",
+   "setupMove": "g1e2",
+   "solution": [
+    "d8d3",
+    "c2d3",
+    "a8d8",
+    "d3c2",
+    "e6c4"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1874,
+   "source": "lichess-puzzle:1WmLO"
+  },
+  {
+   "id": "e86b6305db00",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Mieses Opening",
+   "fen": "r4k1r/p1pn1ppp/1p1b4/5p2/3N4/8/PPPB2PP/2KRR3 b - - 3 16",
+   "side": "white",
+   "setupMove": "g7g6",
+   "solution": [
+    "d2h6",
+    "f8g8",
+    "d4c6",
+    "d6f8",
+    "c6e7",
+    "f8e7",
+    "e1e7"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2148,
+   "source": "lichess-puzzle:1EaTG"
+  },
+  {
+   "id": "9d49363e609f",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Mieses Opening",
+   "fen": "rn1q1rk1/pp3ppp/2pb2n1/3p4/5PP1/2NP4/PPPBQ3/2KR1B1R b - - 0 14",
+   "side": "white",
+   "setupMove": "d6f4",
+   "solution": [
+    "d2f4",
+    "g6f4",
+    "e2h2",
+    "h7h6",
+    "h2f4"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1441,
+   "source": "lichess-puzzle:1lfQz"
+  },
+  {
+   "id": "36ab4011097b",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Mieses Opening",
+   "fen": "r1b3k1/p1q3pp/2n1pr2/2p4Q/2P1B3/1P4P1/P4P1P/R4RK1 b - - 1 17",
+   "side": "white",
+   "setupMove": "h7h6",
+   "solution": [
+    "h5e8",
+    "f6f8",
+    "e8c6",
+    "c7c6",
+    "e4c6"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2232,
+   "source": "lichess-puzzle:10TiB"
+  },
+  {
+   "id": "f742011b1810",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Mieses Opening",
+   "fen": "r1bq1rk1/pp3pbp/2n1pnp1/2B5/4p3/2PP1N2/PP1NBPPP/R2QK2R w KQ - 0 11",
+   "side": "black",
+   "setupMove": "c5f8",
+   "solution": [
+    "e4f3",
+    "f8g7",
+    "f3e2",
+    "d1e2",
+    "g8g7"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1610,
+   "source": "lichess-puzzle:0OFT4"
+  },
+  {
+   "id": "c03c86eec491",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Mieses Opening",
+   "fen": "r1bqk2r/pp4pp/2nbp3/3pN3/2BPpB2/2P1P3/PP3PPP/R2QK2R b KQkq - 0 11",
+   "side": "white",
+   "setupMove": "d5c4",
+   "solution": [
+    "d1h5",
+    "g7g6",
+    "e5g6",
+    "h7g6",
+    "h5h8"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1532,
+   "source": "lichess-puzzle:1PneM"
+  },
+  {
+   "id": "c0bc61a33614",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Mieses Opening",
+   "fen": "r1b2rk1/pp2q1bp/3p2p1/2p1n3/4pN2/PP2P2P/2PN2B1/1RB1Q1KR w - - 4 17",
+   "side": "black",
+   "setupMove": "f4d5",
+   "solution": [
+    "e7g5",
+    "g1h2",
+    "e5f3",
+    "d2f3",
+    "e4f3"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1956,
+   "source": "lichess-puzzle:1JL4j"
+  },
+  {
+   "id": "27ccf2ca649a",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Mieses Opening",
+   "fen": "r1bqk2r/pp1n1ppp/2p2n2/2bpp3/8/1P1P2P1/PBPNPPBP/R2QK1NR w KQkq - 2 7",
+   "side": "black",
+   "setupMove": "a1c1",
+   "solution": [
+    "c5f2",
+    "e1f2",
+    "f6g4",
+    "f2e1",
+    "g4e3"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1983,
+   "source": "lichess-puzzle:197fZ"
+  },
+  {
+   "id": "ff9ba50a063a",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Mieses Opening",
+   "fen": "r2q1r2/ppp1npkp/3p2p1/3Np1Q1/4B1bP/1P1P1NP1/P1P1PP2/4K2R b K - 3 14",
+   "side": "white",
+   "setupMove": "g4f3",
+   "solution": [
+    "g5f6",
+    "g7g8",
+    "d5e7",
+    "d8e7",
+    "f6e7"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1462,
+   "source": "lichess-puzzle:06RsB"
+  },
+  {
+   "id": "1af43f678556",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Mieses Opening",
+   "fen": "r1b2rk1/pp3pbp/2n1p1p1/3n4/5P2/2NP1N2/PqPBB1PP/R2Q1R1K w - - 0 14",
+   "side": "black",
+   "setupMove": "a1b1",
+   "solution": [
+    "d5c3",
+    "b1b2",
+    "c3d1",
+    "b2b3",
+    "d1b2"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1664,
+   "source": "lichess-puzzle:0ge22"
+  }
+ ]
+}

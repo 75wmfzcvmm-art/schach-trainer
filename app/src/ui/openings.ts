@@ -1,4 +1,5 @@
 import { h } from "./dom";
+import { family, lichessTag } from "../scheduler";
 import type { Side } from "../types";
 
 export interface OpeningEntry { eco: string; name: string; uci: string[]; fen: string }
@@ -16,7 +17,7 @@ export function generatorCommand(name: string, side: Side, range: [number, numbe
   return `python -m generator generate --eroeffnung "${name}" --farbe ${side === "white" ? "weiss" : "schwarz"} --rating ${range[0]}-${range[1]}`;
 }
 
-export const familyFile = (name: string) => name.split(":")[0].trim().replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "") + ".json";
+export const familyFile = (name: string) => lichessTag(family(name)) + ".json";
 
 export function renderOpenings(root: HTMLElement, list: OpeningEntry[], selected: string[],
                                actions: { toggle: (name: string) => Promise<string> }): void {

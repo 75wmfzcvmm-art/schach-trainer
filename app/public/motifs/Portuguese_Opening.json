@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "9feb84880886",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Portuguese Opening",
+   "fen": "rnbq1b1r/p3k3/1p1p2p1/1PB1p2p/2P4P/5R2/P2PQPP1/RN2K3 b Q - 0 19",
+   "side": "white",
+   "setupMove": "d6c5",
+   "solution": [
+    "e2e5",
+    "c8e6",
+    "b1c3",
+    "d8d6",
+    "e5f6"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2994,
+   "source": "lichess-puzzle:1Q5AL"
+  },
+  {
+   "id": "feff69fef3d9",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Portuguese Opening",
+   "fen": "rnb1kb1r/pp3ppp/2p2n2/4p3/8/1B1P1Q2/PPP2PqP/RNB1K1NR b KQkq - 1 7",
+   "side": "white",
+   "setupMove": "c8h3",
+   "solution": [
+    "f3h3",
+    "g2h1",
+    "h3c8",
+    "e8e7",
+    "e1f1",
+    "b8d7",
+    "c8a8"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2682,
+   "source": "lichess-puzzle:04TFa"
+  }
+ ]
+}

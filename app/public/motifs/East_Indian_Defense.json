@@ -1,0 +1,186 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "719c8614e244",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "East Indian Defense",
+   "fen": "r1b2rk1/pp2ppbp/2N2np1/2qp4/5B2/2N1P2P/PPPQ1PP1/R3KB1R b KQ - 0 10",
+   "side": "white",
+   "setupMove": "b7c6",
+   "solution": [
+    "c3a4",
+    "f6e4",
+    "a4c5",
+    "e4d2",
+    "e1d2"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1476,
+   "source": "lichess-puzzle:0ZlDu"
+  },
+  {
+   "id": "87d91ba60f4e",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "East Indian Defense",
+   "fen": "r4rk1/pb1q1pbp/1pn1p1p1/3nP3/4B3/5N2/PP1NQPPP/R1BR2K1 b - - 4 15",
+   "side": "white",
+   "setupMove": "c6e5",
+   "solution": [
+    "f3e5",
+    "g7e5",
+    "e4d5",
+    "e5h2",
+    "g1h2"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1668,
+   "source": "lichess-puzzle:0a5on"
+  },
+  {
+   "id": "a47ec0858773",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "East Indian Defense",
+   "fen": "2rq1rk1/p2n1p1p/1p1p1bp1/2pPp3/2P1PnQ1/1P1B1N1P/PB1N1P2/R4RK1 w - - 6 18",
+   "side": "black",
+   "setupMove": "d3c2",
+   "solution": [
+    "h7h5",
+    "g4g3",
+    "f4e2",
+    "g1g2",
+    "e2g3"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1690,
+   "source": "lichess-puzzle:16GdX"
+  },
+  {
+   "id": "ac936ab07522",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "East Indian Defense",
+   "fen": "r4rk1/pb2ppbp/5np1/q1p3B1/8/2PB1N2/PP2QPPP/3RK2R w K - 2 14",
+   "side": "black",
+   "setupMove": "a2a3",
+   "solution": [
+    "c5c4",
+    "d3c4",
+    "b7f3",
+    "e2f3",
+    "a5g5"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2310,
+   "source": "lichess-puzzle:1b2Ni"
+  },
+  {
+   "id": "201bd078e01e",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "East Indian Defense",
+   "fen": "r4rk1/p3p1bp/2pq2p1/3p1b2/3Pn3/2P2N2/PP2BPP1/R1BQK2R w KQ - 2 14",
+   "side": "black",
+   "setupMove": "f3g5",
+   "solution": [
+    "e4f2",
+    "e1f2",
+    "f5c2",
+    "f2g1",
+    "c2d1"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1818,
+   "source": "lichess-puzzle:11JYy"
+  },
+  {
+   "id": "8a0ed157a2a6",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "East Indian Defense",
+   "fen": "r1bq1r1k/1ppn2b1/p3Q2p/8/3P3P/2P1PN2/PP1N1PP1/R3K2R w KQ - 1 15",
+   "side": "black",
+   "setupMove": "f3g5",
+   "solution": [
+    "d7e5",
+    "e6b3",
+    "e5d3",
+    "e1e2",
+    "d3f2",
+    "g5f7",
+    "f8f7",
+    "b3f7",
+    "f2h1"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2388,
+   "source": "lichess-puzzle:0yobu"
+  },
+  {
+   "id": "6448c49b0e5c",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "East Indian Defense",
+   "fen": "r1b2r1k/pp1n3p/3p2pR/6P1/2BQ4/2p5/Pq3P2/RN2K3 b Q - 0 19",
+   "side": "white",
+   "setupMove": "d7e5",
+   "solution": [
+    "h6h7",
+    "h8h7",
+    "d4h4",
+    "h7g7",
+    "h4h6"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1637,
+   "source": "lichess-puzzle:0WcKN"
+  },
+  {
+   "id": "79d65ce07b47",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "East Indian Defense",
+   "fen": "1q3rk1/Qp1nppb1/6pp/1P1P1b2/4P3/3p4/1B1NBPPP/R5K1 w - - 0 19",
+   "side": "black",
+   "setupMove": "b2g7",
+   "solution": [
+    "b8a7",
+    "a1a7",
+    "d3e2",
+    "a7a1",
+    "g8g7"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1899,
+   "source": "lichess-puzzle:1cosw"
+  }
+ ]
+}

@@ -39,3 +39,13 @@ describe("home", () => {
     expect(started).toBe(true);
   });
 });
+
+import { familyFile } from "../src/ui/openings";
+describe("motif pack file names follow Lichess tags", () => {
+  it("drops apostrophes, dots and accents, keeps hyphens", () => {
+    expect(familyFile("King's Gambit Accepted: Bishop's Gambit")).toBe("Kings_Gambit_Accepted.json");
+    expect(familyFile("Grünfeld Defense: Exchange Variation")).toBe("Grunfeld_Defense.json");
+    expect(familyFile("Caro-Kann Defense")).toBe("Caro-Kann_Defense.json");
+    expect(familyFile("St. George Defense")).toBe("St_George_Defense.json");
+  });
+});

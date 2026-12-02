@@ -1,0 +1,166 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "bae9ef2c6a43",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Yusupov-Rubinstein System",
+   "fen": "2rq2k1/pb2brpp/3ppn2/1p6/3PP3/P2B1N2/1Pn1QPPP/1RB2RK1 w - - 0 16",
+   "side": "black",
+   "setupMove": "d3c2",
+   "solution": [
+    "c8c2",
+    "e2c2",
+    "b7e4",
+    "c2b3",
+    "e4b1"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1461,
+   "source": "lichess-puzzle:0Uv8Q"
+  },
+  {
+   "id": "224a3583e8ef",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Yusupov-Rubinstein System",
+   "fen": "r2q1rk1/pb3ppp/1p2p3/3pN3/2p1n3/2P1P3/PPB2PPP/R1BQK2R w KQ - 1 14",
+   "side": "black",
+   "setupMove": "f2f3",
+   "solution": [
+    "d8h4",
+    "g2g3",
+    "e4g3",
+    "h2g3",
+    "h4h1"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1211,
+   "source": "lichess-puzzle:0fS3D"
+  },
+  {
+   "id": "5bd8964ffaee",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Yusupov-Rubinstein System",
+   "fen": "r1bqkb1r/pp3ppp/4p3/2ppP3/3Pn3/2P1P3/PP4PP/RNBQKB1R w KQkq - 1 8",
+   "side": "black",
+   "setupMove": "f1d3",
+   "solution": [
+    "d8h4",
+    "g2g3",
+    "e4g3",
+    "h2g3",
+    "h4h1"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1288,
+   "source": "lichess-puzzle:0Jitq"
+  },
+  {
+   "id": "bcb3daabccaf",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Yusupov-Rubinstein System",
+   "fen": "r2q1rk1/p4ppp/1pnbp3/2PbP3/8/P4N2/5PPP/RBBQR1K1 b - - 0 18",
+   "side": "white",
+   "setupMove": "d6c5",
+   "solution": [
+    "b1h7",
+    "g8h7",
+    "f3g5",
+    "h7g6",
+    "d1g4",
+    "c5f2",
+    "g1f2"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2375,
+   "source": "lichess-puzzle:1F2iT"
+  },
+  {
+   "id": "0e1c8b5afdc6",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Yusupov-Rubinstein System",
+   "fen": "r2q1rk1/pb2bppp/1p2p3/2NnP3/8/3B1N2/PP2QPPP/R1B2RK1 b - - 0 14",
+   "side": "white",
+   "setupMove": "e7c5",
+   "solution": [
+    "d3h7",
+    "g8h7",
+    "f3g5",
+    "h7g8",
+    "e2h5"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1724,
+   "source": "lichess-puzzle:1LPzf"
+  },
+  {
+   "id": "76ec6adb6267",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Yusupov-Rubinstein System",
+   "fen": "2rq1rk1/pb1n1ppR/1p2p3/4N3/1b1PNn2/1P1B4/PB3PPP/R2Q2K1 b - - 0 18",
+   "side": "white",
+   "setupMove": "g8h7",
+   "solution": [
+    "e4g5",
+    "h7g8",
+    "d3h7",
+    "g8h8",
+    "e5f7",
+    "f8f7",
+    "g5f7",
+    "h8h7",
+    "f7d8"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2480,
+   "source": "lichess-puzzle:1i7cV"
+  },
+  {
+   "id": "c79b533d0f0a",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Yusupov-Rubinstein System",
+   "fen": "2rq1r2/pb1nbpk1/1p1ppn1p/8/3NP3/2PB2N1/PP1Q1PPP/R3R1K1 b - - 0 15",
+   "side": "white",
+   "setupMove": "d7e5",
+   "solution": [
+    "g3f5",
+    "g7g8",
+    "d2h6",
+    "e6f5",
+    "d4f5"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2280,
+   "source": "lichess-puzzle:0hEas"
+  }
+ ]
+}

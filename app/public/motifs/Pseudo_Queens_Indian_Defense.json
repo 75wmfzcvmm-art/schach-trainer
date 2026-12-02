@@ -1,0 +1,50 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "2ec63a751de8",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Pseudo Queens Indian Defense",
+   "fen": "rq3k1r/pb2ppbp/1p3np1/4N3/2QP4/2N5/PP2BPPP/R3K2R b KQ - 0 12",
+   "side": "white",
+   "setupMove": "e7e6",
+   "solution": [
+    "c4b4",
+    "f8g8",
+    "b4e7",
+    "b8f8",
+    "e7b7"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1752,
+   "source": "lichess-puzzle:1TUsF"
+  },
+  {
+   "id": "8cccd21bce2e",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Pseudo Queens Indian Defense",
+   "fen": "r2q1r1k/p1p3pp/1p2Q3/8/3P4/P4BP1/1P2PP1P/2n2RK1 w - - 1 18",
+   "side": "black",
+   "setupMove": "f3a8",
+   "solution": [
+    "f8e8",
+    "e6e8",
+    "d8e8",
+    "f1c1",
+    "e8a8"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1823,
+   "source": "lichess-puzzle:0znmm"
+  }
+ ]
+}

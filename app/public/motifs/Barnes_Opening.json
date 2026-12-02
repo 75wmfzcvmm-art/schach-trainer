@@ -1,0 +1,50 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "7b4161b44ef0",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Barnes Opening",
+   "fen": "r4rk1/ppp2ppp/2nb1n2/8/3pPp2/P2P3q/1PPBB2N/RN1Q1RK1 w - - 0 13",
+   "side": "black",
+   "setupMove": "d2f4",
+   "solution": [
+    "d6f4",
+    "f1f4",
+    "h3g3",
+    "g1h1",
+    "g3f4"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1436,
+   "source": "lichess-puzzle:198Kk"
+  },
+  {
+   "id": "23bd2556c573",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Barnes Opening",
+   "fen": "r2qr1k1/ppp2ppp/2nb4/7n/4P3/2P1PP1P/PPBNQ3/R1B1K2R w KQ - 1 14",
+   "side": "black",
+   "setupMove": "d2f1",
+   "solution": [
+    "d6g3",
+    "f1g3",
+    "h5g3",
+    "e2g2",
+    "g3h1"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1498,
+   "source": "lichess-puzzle:08lNq"
+  }
+ ]
+}

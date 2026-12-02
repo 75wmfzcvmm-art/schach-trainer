@@ -1,0 +1,50 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "d24a8c778457",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Gedults Opening",
+   "fen": "r3kb1r/p4ppp/2pq4/4N1Qn/4P3/2N5/PP1P2PP/n1BK1R2 b kq - 1 14",
+   "side": "white",
+   "setupMove": "f7f6",
+   "solution": [
+    "g5h5",
+    "g7g6",
+    "e5g6",
+    "h7g6",
+    "h5h8"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1225,
+   "source": "lichess-puzzle:1jNkd"
+  },
+  {
+   "id": "4b7b6243d538",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Gedults Opening",
+   "fen": "r3k1nr/ppp2ppp/2n1p3/8/3P4/2B2N2/PPP3PP/4RK1R b kq - 2 13",
+   "side": "white",
+   "setupMove": "e8c8",
+   "solution": [
+    "d4d5",
+    "e6d5",
+    "c3g7",
+    "g8e7",
+    "g7h8"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1504,
+   "source": "lichess-puzzle:0mVlK"
+  }
+ ]
+}

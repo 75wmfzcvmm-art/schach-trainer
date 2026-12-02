@@ -1,0 +1,250 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "8de26d3296f4",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Van Geet Opening",
+   "fen": "r1b1k2r/ppp2ppp/1q6/2b5/3P4/4BPP1/PP1N1KP1/R2Q1B2 b kq - 0 16",
+   "side": "white",
+   "setupMove": "c5d4",
+   "solution": [
+    "d1a4",
+    "c8d7",
+    "a4d4",
+    "b6d4",
+    "e3d4"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1519,
+   "source": "lichess-puzzle:12zwV"
+  },
+  {
+   "id": "57fed8b8fc4e",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Van Geet Opening",
+   "fen": "rnbq1r1k/ppp1np1p/6pP/3p4/8/2N5/PPP1QPP1/R3KB1R b KQ - 1 13",
+   "side": "white",
+   "setupMove": "f8e8",
+   "solution": [
+    "e2e5",
+    "f7f6",
+    "e5f6",
+    "h8g8",
+    "f6g7"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 963,
+   "source": "lichess-puzzle:0cNqA"
+  },
+  {
+   "id": "0f0531e26451",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Van Geet Opening",
+   "fen": "r3kb1r/ppq2ppp/2np4/1B1Qp1N1/4P3/8/PPP2PPP/2KR3R b kq - 4 15",
+   "side": "white",
+   "setupMove": "h7h6",
+   "solution": [
+    "g5f7",
+    "c7f7",
+    "b5c6",
+    "b7c6",
+    "d5c6",
+    "f7d7",
+    "c6a8"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1912,
+   "source": "lichess-puzzle:0fblR"
+  },
+  {
+   "id": "7d6d4563a2b8",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Van Geet Opening",
+   "fen": "3r3r/p1pkb1p1/Q1p1bn1p/3q1p2/3B4/1P3N1N/P1PP1PPP/R3K2R w KQ - 6 15",
+   "side": "black",
+   "setupMove": "a6a7",
+   "solution": [
+    "d8a8",
+    "f3e5",
+    "d5e5",
+    "d4e5",
+    "a8a7"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2016,
+   "source": "lichess-puzzle:0mLj3"
+  },
+  {
+   "id": "e92944b47b83",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Van Geet Opening",
+   "fen": "r1bqk2r/2p2p2/p3p2p/5B2/Pp1n1b2/1P3N2/2PNQPPP/2KR3R w kq - 1 17",
+   "side": "black",
+   "setupMove": "f3d4",
+   "solution": [
+    "d8d4",
+    "c1b1",
+    "f4e5",
+    "e2e5",
+    "d4e5"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1700,
+   "source": "lichess-puzzle:0sLtF"
+  },
+  {
+   "id": "4a4240492032",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Van Geet Opening",
+   "fen": "r4rk1/ppq2ppp/1bp1p3/3P2B1/4N3/3n2QP/PP3PP1/3R1RK1 b - - 0 18",
+   "side": "white",
+   "setupMove": "e6d5",
+   "solution": [
+    "e4f6",
+    "g7f6",
+    "g5f4",
+    "g8h8",
+    "f4c7"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1998,
+   "source": "lichess-puzzle:0Fv5R"
+  },
+  {
+   "id": "08e1100f38e8",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Van Geet Opening",
+   "fen": "r3kbnr/p4ppp/3p1q2/2p3B1/8/2N2b2/PPP2PPP/R2Q1RK1 w kq - 0 12",
+   "side": "black",
+   "setupMove": "g5f6",
+   "solution": [
+    "f3d1",
+    "f1e1",
+    "e8d7",
+    "f6g7",
+    "f8g7"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1750,
+   "source": "lichess-puzzle:187Zz"
+  },
+  {
+   "id": "d9095dee5819",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Van Geet Opening",
+   "fen": "rn1qk2r/1bp2ppp/pp2p3/4N3/3Pp3/2P1P3/P1PBQPPP/R4RK1 b kq - 1 11",
+   "side": "white",
+   "setupMove": "f7f6",
+   "solution": [
+    "e2h5",
+    "g7g6",
+    "e5g6",
+    "h7g6",
+    "h5h8"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1168,
+   "source": "lichess-puzzle:1BDYa"
+  },
+  {
+   "id": "b9241763535b",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Van Geet Opening",
+   "fen": "2kr3r/ppp3qp/2npb1p1/5nN1/3b1P2/2NB4/PPPB2PP/R2QR2K w - - 7 16",
+   "side": "black",
+   "setupMove": "g5e6",
+   "solution": [
+    "f5g3",
+    "h2g3",
+    "g7h6",
+    "d1h5",
+    "h6h5"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1279,
+   "source": "lichess-puzzle:0Rrg4"
+  },
+  {
+   "id": "f747f886b16f",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Van Geet Opening",
+   "fen": "r1bqk1nr/3p1ppp/p1n1pb2/1p6/4N3/BP2P3/P1PQ1PPP/R3KBNR b KQkq - 4 11",
+   "side": "white",
+   "setupMove": "f6a1",
+   "solution": [
+    "e4d6",
+    "e8f8",
+    "d6b7",
+    "d8e7",
+    "a3e7"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1368,
+   "source": "lichess-puzzle:0vzZ8"
+  },
+  {
+   "id": "766fd048fff6",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Van Geet Opening",
+   "fen": "r1bqr1k1/pp1pppb1/5n2/3Nn1N1/5P1Q/8/PPP3PP/2KR1B1R b - - 0 15",
+   "side": "white",
+   "setupMove": "e5g6",
+   "solution": [
+    "d5f6",
+    "e7f6",
+    "h4h7",
+    "g8f8",
+    "g5f7"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2103,
+   "source": "lichess-puzzle:1Mpgy"
+  }
+ ]
+}

@@ -105,3 +105,10 @@ describe("opening matching", () => {
     expect(ids2.sort()).toEqual(["motif", "sub"]);
   });
 });
+
+describe("motif family matching with special characters", () => {
+  it("matches Lichess tag names", () => {
+    const cards = [mk("g", { type: "motif", openingName: "Grunfeld Defense" }), mk("k", { type: "motif", openingName: "Kings Gambit Accepted" })];
+    expect(buildSession(NOW, cards, new Map(), S({ openings: ["Grünfeld Defense: Exchange Variation", "King's Gambit Accepted"] })).map(c => c.id).sort()).toEqual(["g", "k"]);
+  });
+});

@@ -1,0 +1,28 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "d6122b699940",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Carr Defense",
+   "fen": "r1b2k1r/p3Bpb1/2pp4/4nP1p/2B1PQ2/q1P4P/P5P1/R4R1K b - - 0 18",
+   "side": "white",
+   "setupMove": "f8e7",
+   "solution": [
+    "f5f6",
+    "g7f6",
+    "f4f6",
+    "e7d7",
+    "f6h8"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1665,
+   "source": "lichess-puzzle:1jayw"
+  }
+ ]
+}

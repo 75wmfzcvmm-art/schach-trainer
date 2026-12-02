@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "7d7ff47a72f2",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Blumenfeld Countergambit",
+   "fen": "r1b2b1r/pp3kpp/8/q1p5/1nPp4/P1N2N2/1P1QPPPP/R3KB1R w KQ - 0 12",
+   "side": "black",
+   "setupMove": "c3d5",
+   "solution": [
+    "b4c2",
+    "e1d1",
+    "a5d2",
+    "d1d2",
+    "c2a1"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1427,
+   "source": "lichess-puzzle:0kvQC"
+  },
+  {
+   "id": "cb542ec09a82",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Blumenfeld Countergambit",
+   "fen": "r1b2rk1/pp3ppp/n2b1q2/2pPN3/5B2/P2B4/1P3PPP/R2Q1RK1 w - - 1 15",
+   "side": "black",
+   "setupMove": "d1h5",
+   "solution": [
+    "g7g6",
+    "h5g5",
+    "f6g5",
+    "f4g5",
+    "d6e5"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1818,
+   "source": "lichess-puzzle:0XynK"
+  },
+  {
+   "id": "b3f65f489d15",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Blumenfeld Countergambit",
+   "fen": "r1b1k2r/pp1p1pbp/1q2p1p1/7n/2PQ4/1PN1P1P1/P4PBP/R1B1K2R w KQkq - 1 11",
+   "side": "black",
+   "setupMove": "d4b6",
+   "solution": [
+    "g7c3",
+    "c1d2",
+    "c3d2",
+    "e1d2",
+    "a7b6"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1794,
+   "source": "lichess-puzzle:1Vr3o"
+  },
+  {
+   "id": "a9c7fa018568",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Blumenfeld Countergambit",
+   "fen": "rnbqk2r/pp1p1ppp/4pn2/2b3B1/2PN4/8/PP2PPPP/RN1QKB1R w KQkq - 1 6",
+   "side": "black",
+   "setupMove": "e2e3",
+   "solution": [
+    "d8a5",
+    "b1c3",
+    "c5d4",
+    "d1d4",
+    "a5g5"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2228,
+   "source": "lichess-puzzle:13DLA"
+  }
+ ]
+}

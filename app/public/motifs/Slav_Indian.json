@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "132c911c2f0e",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Slav Indian",
+   "fen": "r4rk1/pbq1bpp1/1pp1pn1p/8/2P2B2/P1NB4/1P1Q1PPP/4RRK1 b - - 3 16",
+   "side": "white",
+   "setupMove": "e7d6",
+   "solution": [
+    "f4d6",
+    "c7d6",
+    "d3h7",
+    "g8h7",
+    "d2d6"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1446,
+   "source": "lichess-puzzle:07YUL"
+  },
+  {
+   "id": "050d39346959",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Slav Indian",
+   "fen": "2q2rk1/1b2bppp/p3pn2/1p1nN3/3PB3/P1N5/1P1B1PPP/2Q1R1K1 b - - 1 19",
+   "side": "white",
+   "setupMove": "c8c7",
+   "solution": [
+    "c3d5",
+    "f6d5",
+    "c1c7",
+    "d5c7",
+    "e4b7"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1906,
+   "source": "lichess-puzzle:1CKas"
+  },
+  {
+   "id": "95727d5d19b3",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Slav Indian",
+   "fen": "r2q1b1r/5ppp/2N1pk2/1B1p1b1n/3P1B2/4P3/PP3PPP/n2Q1K1R b - - 3 17",
+   "side": "white",
+   "setupMove": "d8b6",
+   "solution": [
+    "d1h5",
+    "e6e5",
+    "d4e5",
+    "f6e6",
+    "c6d4"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2218,
+   "source": "lichess-puzzle:063R3"
+  }
+ ]
+}

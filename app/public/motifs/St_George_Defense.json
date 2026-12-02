@@ -1,0 +1,208 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "a15155b54b76",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "St George Defense",
+   "fen": "r4r2/1b3kpQ/p1n1pq1p/1p1p3P/3P4/P2B1N2/1P3PP1/R3K2R b KQ - 0 19",
+   "side": "white",
+   "setupMove": "c6d4",
+   "solution": [
+    "h7g6",
+    "f7e7",
+    "g6f6",
+    "f8f6",
+    "f3d4"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1970,
+   "source": "lichess-puzzle:1HIsg"
+  },
+  {
+   "id": "59ffe65ff71e",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "St George Defense",
+   "fen": "r2qkbnr/2p2pp1/p3p3/1N1PPb1p/Qn1P3P/8/PP3PP1/R1B1KBNR b KQkq - 0 9",
+   "side": "white",
+   "setupMove": "a6b5",
+   "solution": [
+    "f1b5",
+    "c7c6",
+    "b5c6",
+    "b4c6",
+    "a4c6"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1785,
+   "source": "lichess-puzzle:0gpS9"
+  },
+  {
+   "id": "92680b3c0821",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "St George Defense",
+   "fen": "r2qr2k/2p1bQ1p/p2p1N2/8/3n4/5P2/PP3P1P/2R1R1K1 b - - 0 19",
+   "side": "white",
+   "setupMove": "d4f3",
+   "solution": [
+    "g1h1",
+    "f3g5",
+    "f7e8",
+    "d8e8",
+    "f6e8",
+    "a8e8",
+    "c1c7"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2102,
+   "source": "lichess-puzzle:1dvBe"
+  },
+  {
+   "id": "acb883253d7b",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "St George Defense",
+   "fen": "r2qk1nr/1bp5/p2pp1Bp/1p2b1p1/8/P1N5/1PP2PPP/R1BQR1K1 b kq - 1 13",
+   "side": "white",
+   "setupMove": "e8d7",
+   "solution": [
+    "e1e5",
+    "d8f6",
+    "g6e4",
+    "f6e5",
+    "e4b7"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2029,
+   "source": "lichess-puzzle:1T5e2"
+  },
+  {
+   "id": "82da78ff54f4",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "St George Defense",
+   "fen": "3rkb1r/2p2pp1/p3p3/1p6/3n4/5P2/PPQ2P1P/RN2K2R w KQk - 0 15",
+   "side": "black",
+   "setupMove": "c2c3",
+   "solution": [
+    "f8b4",
+    "c3b4",
+    "d4c2",
+    "e1e2",
+    "c2b4"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1557,
+   "source": "lichess-puzzle:0PB8q"
+  },
+  {
+   "id": "a57bf8723754",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "St George Defense",
+   "fen": "r3k1nr/1bpn4/p2pp1q1/1p2P1Np/3P1Q2/P1PB2Pp/1P3P2/RN3RK1 b kq - 0 17",
+   "side": "white",
+   "setupMove": "g6d3",
+   "solution": [
+    "f4f7",
+    "e8d8",
+    "g5e6",
+    "d8c8",
+    "f7e8"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1154,
+   "source": "lichess-puzzle:0SNOe"
+  },
+  {
+   "id": "75342e33c93f",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "St George Defense",
+   "fen": "rn1q2k1/5rpp/pn6/8/P2pQ3/3B3P/1PP2bP1/R1B1R2K b - - 1 18",
+   "side": "white",
+   "setupMove": "f2e1",
+   "solution": [
+    "e4h7",
+    "g8f8",
+    "h7h8",
+    "f8e7",
+    "c1g5"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1478,
+   "source": "lichess-puzzle:1mnnC"
+  },
+  {
+   "id": "86f416ffbdbb",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "St George Defense",
+   "fen": "2kr1b1r/1p3ppp/p1p1pn2/8/3q4/2NPB1QP/PP3PP1/R3K2R b KQ - 2 14",
+   "side": "white",
+   "setupMove": "d4d3",
+   "solution": [
+    "a1d1",
+    "f8d6",
+    "d1d3",
+    "d6g3",
+    "d3d8",
+    "h8d8",
+    "f2g3"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1648,
+   "source": "lichess-puzzle:0S0I3"
+  },
+  {
+   "id": "e43828e25116",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "St George Defense",
+   "fen": "rn2k2r/1b3p2/pq2p2p/1p4p1/4N3/3B4/PPP2PPP/R2Q1RK1 w kq - 2 17",
+   "side": "black",
+   "setupMove": "e4d6",
+   "solution": [
+    "b6d6",
+    "d3b5",
+    "e8e7",
+    "d1d6",
+    "e7d6"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1940,
+   "source": "lichess-puzzle:18UoK"
+  }
+ ]
+}

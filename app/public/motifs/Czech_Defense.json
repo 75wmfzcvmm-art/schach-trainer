@@ -1,0 +1,116 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "cc6114a5e6ac",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Czech Defense",
+   "fen": "2r2r1k/pp2Nppp/3p1p2/2n5/4P3/2Q2B1P/qPP2PP1/2KR3R w - - 3 16",
+   "side": "black",
+   "setupMove": "c3a3",
+   "solution": [
+    "c5b3",
+    "a3b3",
+    "a2b3",
+    "e7c8",
+    "f8c8"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1698,
+   "source": "lichess-puzzle:1Su5Z"
+  },
+  {
+   "id": "bf61fa96051d",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Czech Defense",
+   "fen": "r3k2r/p2bppb1/5np1/q1pNn2p/1pB1P3/1P2BP2/P1PQN1PP/1K1R3R b kq - 7 16",
+   "side": "white",
+   "setupMove": "e5c4",
+   "solution": [
+    "d5f6",
+    "g7f6",
+    "d2d7",
+    "e8f8",
+    "b3c4"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1722,
+   "source": "lichess-puzzle:0CGcy"
+  },
+  {
+   "id": "83aba9d5f588",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Czech Defense",
+   "fen": "rn1q1k1r/pR1n1ppp/2pb4/8/4P1b1/3B1N2/P1PB2PP/3Q1RK1 b - - 0 15",
+   "side": "white",
+   "setupMove": "d7e5",
+   "solution": [
+    "f3e5",
+    "g4d1",
+    "e5f7",
+    "d6c5",
+    "g1h1"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2468,
+   "source": "lichess-puzzle:1MOqJ"
+  },
+  {
+   "id": "f247213e6d0d",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Czech Defense",
+   "fen": "rn2kb1r/pp2p2p/2p1pnp1/4q1N1/4N3/5Q2/PPP2P1P/2KR2R1 b kq - 3 17",
+   "side": "white",
+   "setupMove": "h7h6",
+   "solution": [
+    "d1d8",
+    "e8d8",
+    "g5f7",
+    "d8c7",
+    "f7e5"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1915,
+   "source": "lichess-puzzle:1RfTS"
+  },
+  {
+   "id": "3656dae9f5cf",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Czech Defense",
+   "fen": "r3k2r/pp2bppp/8/2qNR3/5p2/8/PPP3KP/R2Q4 b kq - 0 18",
+   "side": "white",
+   "setupMove": "e8c8",
+   "solution": [
+    "d5e7",
+    "c5e7",
+    "e5e7",
+    "d8d1",
+    "a1d1"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1088,
+   "source": "lichess-puzzle:0z4ZV"
+  }
+ ]
+}

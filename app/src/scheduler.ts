@@ -12,10 +12,14 @@ const group = (c: Card) => c.baseId ?? c.id;
 
 export const family = (name: string) => name.split(":")[0].trim();
 
+/** Lichess-Tag-Schreibweise: ohne Akzente, Apostrophe, Punkte; Leerzeichen → _ */
+export const lichessTag = (name: string) =>
+  name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['.]/g, "").trim().replace(/[\s_]+/g, "_");
+
 export function matchesOpening(c: Card, selected: string[]): boolean {
   if (!selected.length) return true;
   return selected.some(sel =>
-    c.type === "motif" ? family(sel) === family(c.openingName)
+    c.type === "motif" ? lichessTag(family(sel)) === lichessTag(family(c.openingName))
       : c.openingName === sel || c.openingName.startsWith(sel + ":") || c.openingName.startsWith(sel + ","));
 }
 

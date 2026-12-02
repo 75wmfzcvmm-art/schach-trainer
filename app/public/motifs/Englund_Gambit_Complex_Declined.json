@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "29533cbc28bf",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Englund Gambit Complex Declined",
+   "fen": "4rrk1/5ppp/p1npb3/1p1np3/8/1B2PN2/PP1B1PPP/2R2RK1 b - - 3 17",
+   "side": "white",
+   "setupMove": "d5b4",
+   "solution": [
+    "b3e6",
+    "f7e6",
+    "a2a3",
+    "b4d3",
+    "c1c6"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1886,
+   "source": "lichess-puzzle:1dL8C"
+  },
+  {
+   "id": "bf4e3813b774",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Englund Gambit Complex Declined",
+   "fen": "4r1k1/ppp3pp/1n1pN3/3P1qN1/2P5/3B4/PP4PP/3R2K1 b - - 4 18",
+   "side": "white",
+   "setupMove": "f5e5",
+   "solution": [
+    "d3h7",
+    "g8h8",
+    "g5f7",
+    "h8h7",
+    "f7e5"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1157,
+   "source": "lichess-puzzle:06KxS"
+  },
+  {
+   "id": "ea9763c9660e",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Englund Gambit Complex Declined",
+   "fen": "rn1qkb1r/pp3ppp/2bp4/3Qp3/4P3/5PN1/PPP3PP/R1B1KB1R w KQkq - 1 10",
+   "side": "black",
+   "setupMove": "f1b5",
+   "solution": [
+    "d8a5",
+    "c1d2",
+    "a5b5",
+    "d5b5",
+    "c6b5"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1331,
+   "source": "lichess-puzzle:0ExoY"
+  },
+  {
+   "id": "4f92b537ac50",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Englund Gambit Complex Declined",
+   "fen": "4rrk1/ppp3pp/3p4/3P2q1/1BP1np2/P4B1b/1P3PPP/R2Q1RK1 w - - 0 17",
+   "side": "black",
+   "setupMove": "f1e1",
+   "solution": [
+    "h3g2",
+    "f3g2",
+    "f4f3",
+    "d1f3",
+    "f8f3"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1815,
+   "source": "lichess-puzzle:1nbNk"
+  }
+ ]
+}

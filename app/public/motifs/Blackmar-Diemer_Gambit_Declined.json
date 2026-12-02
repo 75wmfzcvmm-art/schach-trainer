@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "f8adb132db7b",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Blackmar-Diemer Gambit Declined",
+   "fen": "r2q1b1r/pp2pkp1/2p2n1p/5b2/3P4/2N2N2/PPP1Q1PP/R4RK1 b - - 1 11",
+   "side": "white",
+   "setupMove": "f5g6",
+   "solution": [
+    "f3e5",
+    "f7g8",
+    "e5g6",
+    "d8d4",
+    "g1h1"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1618,
+   "source": "lichess-puzzle:0WKWQ"
+  },
+  {
+   "id": "fa46543f79a3",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Blackmar-Diemer Gambit Declined",
+   "fen": "r2qkb1r/pp3ppb/2p1Bn1p/1N6/3P2PP/5Q2/PPP5/4RRK1 b kq - 0 16",
+   "side": "white",
+   "setupMove": "c6b5",
+   "solution": [
+    "e6f7",
+    "e8d7",
+    "f3b7",
+    "d8c7",
+    "f7e6",
+    "d7d6",
+    "b7a8",
+    "h7e4",
+    "e1e4"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2524,
+   "source": "lichess-puzzle:0ecRZ"
+  }
+ ]
+}

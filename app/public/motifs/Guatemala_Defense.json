@@ -1,0 +1,28 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "e463e602acf4",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Guatemala Defense",
+   "fen": "rn1qkbnr/p1p3pp/bp2p3/3pPp2/3P1P2/2PB4/PP4PP/RNBQK1NR b KQkq - 0 6",
+   "side": "white",
+   "setupMove": "c7c5",
+   "solution": [
+    "d3a6",
+    "b8a6",
+    "d1a4",
+    "d8d7",
+    "a4a6"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1742,
+   "source": "lichess-puzzle:0XTit"
+  }
+ ]
+}

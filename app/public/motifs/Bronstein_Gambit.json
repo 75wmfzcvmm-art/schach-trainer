@@ -1,0 +1,28 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "7daec65f2e6f",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Bronstein Gambit",
+   "fen": "r1b2rk1/p4ppp/n1p1p3/6P1/2pPP3/q3BN2/N1PQ3P/1K1R3R w - - 2 18",
+   "side": "black",
+   "setupMove": "d2c3",
+   "solution": [
+    "a8b8",
+    "b1a1",
+    "a6b4",
+    "c3b4",
+    "b8b4"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1964,
+   "source": "lichess-puzzle:09c0k"
+  }
+ ]
+}

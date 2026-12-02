@@ -1,0 +1,28 @@
+{
+ "version": 1,
+ "generated": "2026-12-02T21:44:52",
+ "cards": [
+  {
+   "id": "bb9758777da9",
+   "type": "motif",
+   "openingEco": "",
+   "openingName": "Kings Pawn",
+   "fen": "rn1q1rk1/p2p1ppp/5n2/2pbB3/1p6/1P1B4/P2N1PPP/R2QR1K1 b - - 3 14",
+   "side": "white",
+   "setupMove": "d7d6",
+   "solution": [
+    "e5f6",
+    "d8f6",
+    "d1h5",
+    "f6h6",
+    "h5d5"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 2051,
+   "source": "lichess-puzzle:14SMV"
+  }
+ ]
+}
