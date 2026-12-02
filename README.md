@@ -45,6 +45,8 @@ python -m generator generate --eroeffnung "Italian Game" --farbe weiss --rating 
 - Der erste Lauf dauert (Lichess-Abfragen max. 1/s, Stockfish Tiefe 20). Abbrechen mit Strg+C ist
   ok – ein neuer Lauf nutzt den Zwischenspeicher.
 - Ergebnis: `Italian_Game_weiss.cards.json`.
+- Dauer: rechne beim ersten Lauf mit 30–90 Minuten (Lichess-Abfragen + Stockfish). Varianten
+  rechnet Stockfish mit Tiefe 14, die Grundkarten mit Tiefe 20. Schneller testen: `--tiefe 12 --varianten 5`.
 
 Eigene Schlüsselzüge: `keymoves.override.json` anlegen, `{ "<EPD der Stellung>": "<Zug in UCI>" }`.
 

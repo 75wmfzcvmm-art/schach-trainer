@@ -65,23 +65,23 @@ def _after(fen: str, uci: str) -> chess.Board:
     return b
 
 
-def eval_after(fen: str, uci: str, engine: Engine) -> int:
+def eval_after(fen: str, uci: str, engine: Engine, depth: int | None = None) -> int:
     """Bewertung aus Sicht der Seite, die `uci` gespielt hat."""
     b = _after(fen, uci)
     if b.is_checkmate():
         return config.MATE_CP
     if b.is_game_over():
         return 0
-    res = engine.analyse(b.fen(), multipv=1)
+    res = engine.analyse(b.fen(), multipv=1, depth=depth)
     return -res[0][1] if res else 0
 
 
-def solution_lines(fen: str, engine: Engine) -> list[list[str]]:
+def solution_lines(fen: str, engine: Engine, depth: int | None = None) -> list[list[str]]:
     """Alle eindeutigen Lösungslinien ab `fen` (eigene Seite am Zug). Linien enden mit eigenem Zug."""
     lines: list[list[str]] = []
 
     def own(board: chess.Board, line: list[str], n_own: int) -> None:
-        res = engine.analyse(board.fen(), multipv=2)
+        res = engine.analyse(board.fen(), multipv=2, depth=depth)
         if not res or (len(res) > 1 and res[0][1] - res[1][1] < config.TRAP_GAP_MIN_CP):
             lines.append(line)
             return
@@ -92,7 +92,7 @@ def solution_lines(fen: str, engine: Engine) -> list[list[str]]:
         if n_own + 1 >= config.MAX_OWN_MOVES or board.is_game_over():
             lines.append(line)
             return
-        replies = engine.analyse(board.fen(), multipv=config.MAX_REPLIES)
+        replies = engine.analyse(board.fen(), multipv=config.MAX_REPLIES, depth=depth)
         if not replies:
             lines.append(line)
             return
@@ -113,7 +113,7 @@ def solution_lines(fen: str, engine: Engine) -> list[list[str]]:
         b = chess.Board(fen)
         for m in line[:-1]:
             b.push_uci(m)
-        if eval_after(b.fen(), line[-1], engine) >= config.TRAP_GAIN_MIN_CP and line not in out:
+        if eval_after(b.fen(), line[-1], engine, depth) >= config.TRAP_GAIN_MIN_CP and line not in out:
             out.append(line)
     return out
 

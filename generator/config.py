@@ -14,3 +14,5 @@ MATE_CP = 10000
 PATH_PROB_MIN = 0.005         # Gegnerlinien, die seltener als 0,5 % vorkommen, werden nicht verfolgt
 MAX_NODES = 1500              # Obergrenze Stellungen pro Lauf
 MAX_REPLIES = 3               # max. Gegnerantworten pro Verzweigung in einer Lösung
+VARIANT_DEPTH = 14             # Varianten: geringere Tiefe, sonst dauert ein Lauf Stunden
+VARIANT_ATTEMPTS_PER_TARGET = 6

@@ -76,3 +76,30 @@ def test_classify_discards_unclear():
     nf = _no_a2(CARD.fen)
     steps = [(["e7e5"], [("g1f3", 120), ("d2d4", 100)]), (["e7e5", "g1f3"], [("b8c6", -120)])]
     assert classify(CARD, nf, FakeEngine(table_from_line(nf, steps))) is None
+
+
+class RecordingEngine:
+    def __init__(self, inner):
+        self.inner, self.depths = inner, []
+    def analyse(self, fen, multipv=1, depth=None):
+        self.depths.append(depth)
+        return self.inner.analyse(fen, multipv=multipv, depth=depth)
+
+
+def test_variants_use_reduced_depth():
+    from generator import config
+    nf = _no_a2(CARD.fen)
+    M = ["e7e5"]
+    steps = [
+        (M, [("g1f3", 400), ("d2d4", 100)]),
+        (M + SOL[:1], [("b8c6", -400)]),
+        (M + SOL[:2], [("f1c4", 450), ("f1b5", 200)]),
+        (M + SOL[:3], [("g8f6", -450)]),
+        (M + SOL[:4], [("b1c3", 500), ("d2d3", 300)]),
+        (M + SOL, [("f8c5", -500)]),
+        (M + SOL + ["f8c5"], [("d2d3", 500), ("e1g1", 480)]),
+    ]
+    eng = RecordingEngine(FakeEngine(table_from_line(nf, steps)))
+    classify(CARD, nf, eng)
+    assert eng.depths and set(eng.depths) == {config.VARIANT_DEPTH}
+    assert config.VARIANT_DEPTH < config.DEPTH

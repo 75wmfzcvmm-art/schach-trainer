@@ -87,16 +87,17 @@ def classify(card: Card, new_fen: str, engine: Engine) -> Card | None:
     if chess.Move.from_uci(card.solution[0]) not in b.legal_moves:
         return None
     prefix = card.solution[0:3:2]                    # erste zwei eigene Züge
-    lines = solution_lines(pos, engine)
+    d = config.VARIANT_DEPTH
+    lines = solution_lines(pos, engine, d)
     for line in lines:
         if line[0:3:2] == prefix:
             return _variant(card, new_fen, line, True)
-    best = engine.analyse(pos, multipv=2)
+    best = engine.analyse(pos, multipv=2, depth=d)
     if not best or best[0][0] == card.solution[0]:
         return None
     if len(best) > 1 and best[0][1] - best[1][1] < config.TRAP_GAP_MIN_CP:
         return None
-    if best[0][1] - eval_after(pos, card.solution[0], engine) < config.TRAP_GAIN_MIN_CP:
+    if best[0][1] - eval_after(pos, card.solution[0], engine, d) < config.TRAP_GAIN_MIN_CP:
         return None
     sol = next((ln for ln in lines if ln[0] == best[0][0]), [best[0][0]])
     return _variant(card, new_fen, sol, False)
@@ -116,7 +117,7 @@ def make_variants(card: Card, engine: Engine, n_target: int, seed: int = 0) -> l
     rng = random.Random(f"{seed}:{card.id}")
     core = card.core_squares or core_squares(card)
     out: dict[str, Card] = {}
-    for _ in range(n_target * 15):
+    for _ in range(n_target * config.VARIANT_ATTEMPTS_PER_TARGET):
         if len(out) >= n_target:
             break
         fen = perturb(card.fen, core, rng)
