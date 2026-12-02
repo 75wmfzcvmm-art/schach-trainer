@@ -1,0 +1,4 @@
+chess>=1.11,<2
+zstandard>=0.22
+requests>=2.31
+pytest>=8

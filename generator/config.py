@@ -1,0 +1,13 @@
+"""Alle Schwellen an einer Stelle (Werte aus dem Design-Dokument)."""
+TRAP_BEFORE_MAX_CP = 100      # Stellung vor dem Gegnerfehler ungefähr ausgeglichen
+TRAP_GAIN_MIN_CP = 150        # Vorteil nach der Widerlegung
+TRAP_GAP_MIN_CP = 150         # Abstand zum zweitbesten Zug (Eindeutigkeit)
+MIN_OWN_MOVES = 3
+MAX_OWN_MOVES = 6
+MOVE_SHARE_MIN = 0.03         # Gegnerzug zählt ab 3 % Anteil
+MAX_PLY = 30                  # bis etwa Zug 15
+DEPTH = 20
+PLAYABLE_MARGIN_CP = 50
+KEY_SHARE_MIN = 0.5
+KEY_RATIO_MIN = 1.5
+MATE_CP = 10000
