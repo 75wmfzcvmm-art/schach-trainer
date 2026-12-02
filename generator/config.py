@@ -11,3 +11,6 @@ PLAYABLE_MARGIN_CP = 50
 KEY_SHARE_MIN = 0.5
 KEY_RATIO_MIN = 1.5
 MATE_CP = 10000
+PATH_PROB_MIN = 0.005         # Gegnerlinien, die seltener als 0,5 % vorkommen, werden nicht verfolgt
+MAX_NODES = 1500              # Obergrenze Stellungen pro Lauf
+MAX_REPLIES = 3               # max. Gegnerantworten pro Verzweigung in einer Lösung
