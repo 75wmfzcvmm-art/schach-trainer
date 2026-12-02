@@ -49,3 +49,17 @@ describe("motif pack file names follow Lichess tags", () => {
     expect(familyFile("St. George Defense")).toBe("St_George_Defense.json");
   });
 });
+
+import { renderOpenings } from "../src/ui/openings";
+describe("openings screen", () => {
+  it("shows the chosen opening as chip after selecting it", async () => {
+    const el = document.createElement("div");
+    renderOpenings(el, LIST, [], { toggle: async n => `${n} gewählt` });
+    const input = el.querySelector("input")!;
+    input.value = "italian"; input.dispatchEvent(new Event("input"));
+    (el.querySelector("button.row") as HTMLButtonElement).click();
+    await new Promise(r => setTimeout(r, 0));
+    expect(el.querySelector(".chips")!.textContent).toContain("Italian Game");
+    expect(el.querySelector("button.row")!.classList.contains("on")).toBe(true);
+  });
+});

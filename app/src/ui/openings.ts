@@ -19,21 +19,28 @@ export function generatorCommand(name: string, side: Side, range: [number, numbe
 
 export const familyFile = (name: string) => lichessTag(family(name)) + ".json";
 
-export function renderOpenings(root: HTMLElement, list: OpeningEntry[], selected: string[],
+export function renderOpenings(root: HTMLElement, list: OpeningEntry[], initial: string[],
                                actions: { toggle: (name: string) => Promise<string> }): void {
+  const selected = [...initial];
+  const flip = async (name: string) => {
+    const msg = await actions.toggle(name);
+    const i = selected.indexOf(name);
+    if (i >= 0) selected.splice(i, 1); else selected.push(name);
+    return msg;
+  };
   const results = h("ul", { class: "results" });
   const status = h("p", { class: "muted" });
   const chosen = h("div", { class: "chips" });
   const drawChosen = () => {
     chosen.replaceChildren(...(selected.length ? selected.map(n => h("button", {
-      class: "chip on", onclick: async () => { status.textContent = await actions.toggle(n); drawChosen(); draw(input.value); },
+      class: "chip on", onclick: async () => { status.textContent = await flip(n); drawChosen(); draw(input.value); },
     }, n + " ✕")) : [h("span", { class: "muted" }, "Noch keine Eröffnung gewählt.")]));
   };
   const draw = (q: string) => {
     results.replaceChildren(...searchOpenings(list, q).map(o => h("li", {},
       h("button", {
         class: selected.includes(o.name) ? "row on" : "row",
-        onclick: async () => { status.textContent = "Lade Motiv-Aufgaben …"; status.textContent = await actions.toggle(o.name); drawChosen(); draw(input.value); },
+        onclick: async () => { status.textContent = "Lade Motiv-Aufgaben …"; status.textContent = await flip(o.name); drawChosen(); draw(input.value); },
       }, h("span", { class: "eco" }, o.eco), " ", o.name))));
   };
   const input = h("input", { type: "search", placeholder: "Eröffnung suchen, z. B. italian", oninput: (e: Event) => draw((e.target as HTMLInputElement).value) });
