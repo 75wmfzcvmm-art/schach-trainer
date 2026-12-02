@@ -1,0 +1,50 @@
+import { beforeEach, describe, expect, it } from "vitest";
+import { createEmptyCard } from "ts-fsrs";
+import type { Card, CardFile } from "../src/types";
+import { clearAll, exportBackup, getCards, getState, importBackup, importCards, putState } from "../src/db";
+
+const card = (id: string, extra: Partial<Card> = {}): Card => ({
+  id, type: "trap_punish", openingEco: "C40", openingName: "King's Knight Opening",
+  fen: "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2", side: "white",
+  setupMove: "f7f6", solution: ["f3e5", "f6e5", "d1h5"], playable: [], coreSquares: [],
+  baseId: null, works: true, difficulty: 1500, source: "test", ...extra,
+});
+const file = (cards: Card[]): CardFile => ({ version: 1, generated: "2026-12-02", cards });
+
+describe("db", () => {
+  beforeEach(async () => { await clearAll(); });
+
+  it("imports and filters cards", async () => {
+    const r = await importCards(file([card("a"), card("b", { type: "key_move", openingName: "Italian Game" })]));
+    expect(r).toEqual({ added: 2, updated: 0 });
+    expect((await getCards({ openingName: "Italian Game" })).map(c => c.id)).toEqual(["b"]);
+    expect((await getCards({ types: ["trap_punish"] })).map(c => c.id)).toEqual(["a"]);
+  });
+
+  it("reimport keeps state", async () => {
+    await importCards(file([card("a")]));
+    const st = { ...createEmptyCard(new Date("2026-12-01")), lastResult: "correct" as const };
+    await putState("a", st);
+    const r = await importCards(file([card("a", { difficulty: 1700 }), card("c")]));
+    expect(r).toEqual({ added: 1, updated: 1 });
+    expect((await getState("a"))?.lastResult).toBe("correct");
+    expect((await getCards()).find(c => c.id === "a")?.difficulty).toBe(1700);
+  });
+
+  it("rejects unknown file versions", async () => {
+    await expect(importCards({ version: 2 } as unknown as CardFile)).rejects.toThrow(/Dateiversion/);
+  });
+
+  it("export then import restores everything", async () => {
+    await importCards(file([card("a")]));
+    await putState("a", { ...createEmptyCard(new Date("2026-12-01")), lastResult: "wrong" });
+    const blob = await exportBackup();
+    await clearAll();
+    expect(await getCards()).toEqual([]);
+    await importBackup(blob);
+    expect((await getCards()).length).toBe(1);
+    const st = await getState("a");
+    expect(st?.lastResult).toBe("wrong");
+    expect(st?.due instanceof Date).toBe(true);
+  });
+});
