@@ -101,3 +101,49 @@ def test_walk_tree_branches_and_limits(monkeypatch):
     assert chess.Board(fen_after(S, MAIN + ["g1f3"])).epd() in fens         # Meisterzug
     assert chess.Board(fen_after(S, MAIN + ["f1c4"])).epd() not in fens     # nur häufigster eigener Zug
     assert max(n.ply for n in nodes) <= 4
+
+
+def test_cards_carry_history_to_their_position():
+    eng = FakeEngine(table_from_line(S, BASE_STEPS))
+    n = Node(fen=fen_after(S, MAIN), parent_fen=fen_after(S, E4), last_move="e7e5", ply=2, prob=1.0, path=MAIN)
+    c = find_punish_cards([n], eng, OP, side="white")[0]
+    assert c.history == E4
+    assert fen_after(S, c.history) == c.fen
+
+
+def test_walk_tree_records_paths_and_min_share(monkeypatch):
+    monkeypatch.setattr(config, "MAX_PLY", 4)
+    a = chess.Board(fen_after(S, E4)).epd()
+    ex = FakeExplorer({
+        (a, "lichess"): [("e7e5", 0.9), ("c7c5", 0.04)],
+        (chess.Board(fen_after(S, MAIN)).epd(), "masters"): [("g1f3", 0.7)],
+    })
+    nodes = {chess.Board(n.fen).epd(): n for n in walk_tree(OP, "white", ex, ratings=[1400])}
+    nf3 = nodes[chess.Board(fen_after(S, MAIN + ["g1f3"])).epd()]
+    assert nf3.path == MAIN + ["g1f3"]
+    assert nf3.min_share == 0.9
+    assert nodes[chess.Board(fen_after(S, E4 + ["c7c5"])).epd()].min_share == 0.04
+
+
+def test_line_cards_from_tree_leaves():
+    from generator.traps import find_line_cards
+    root = Node(fen_after(S, E4), None, None, 1, 1.0, path=E4, min_share=1.0)
+    n1 = Node(fen_after(S, MAIN), root.fen, "e7e5", 2, 0.6, path=MAIN, min_share=0.6)
+    n2 = Node(fen_after(S, MAIN + ["g1f3"]), n1.fen, "g1f3", 3, 0.6, path=MAIN + ["g1f3"], min_share=0.6)
+    n3 = Node(fen_after(S, MAIN + ["g1f3", "b8c6"]), n2.fen, "b8c6", 4, 0.5, path=MAIN + ["g1f3", "b8c6"], min_share=0.6)
+    rare = Node(fen_after(S, E4 + ["a7a6"]), root.fen, "a7a6", 2, 0.04, path=E4 + ["a7a6"], min_share=0.04)
+    sic = Node(fen_after(S, E4 + ["c7c5"]), root.fen, "c7c5", 2, 0.3, path=E4 + ["c7c5"], min_share=0.3)
+    sic2 = Node(fen_after(S, E4 + ["c7c5", "g1f3"]), sic.fen, "g1f3", 3, 0.3, path=E4 + ["c7c5", "g1f3"], min_share=0.3)
+    cards = find_line_cards([root, n1, n2, n3, rare, sic, sic2], OP, "white")
+    sols = sorted(c.solution for c in cards)
+    assert sols == [["e2e4", "c7c5", "g1f3"], ["e2e4", "e7e5", "g1f3"]]   # Gegnerzug am Ende abgeschnitten, seltene Linie fehlt
+    assert all(c.type == "line" and c.fen == S and c.setup_move is None and c.history == [] for c in cards)
+
+
+def test_line_cards_for_black_start_with_setup_move():
+    from generator.traps import find_line_cards
+    root = Node(fen_after(S, E4), None, None, 1, 1.0, path=E4, min_share=1.0)
+    n1 = Node(fen_after(S, MAIN), root.fen, "e7e5", 2, 1.0, path=MAIN, min_share=1.0)
+    n2 = Node(fen_after(S, MAIN + ["g1f3"]), n1.fen, "g1f3", 3, 0.6, path=MAIN + ["g1f3"], min_share=0.6)
+    c = find_line_cards([root, n1, n2], OP, "black")[0]
+    assert c.setup_move == "e2e4" and c.solution == ["e7e5"] and c.side == "black"

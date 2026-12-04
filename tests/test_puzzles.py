@@ -40,3 +40,10 @@ def test_build_motif_packs(tmp_path):
     build_motif_packs(FX / "puzzles_sample.csv", tmp_path, per_family=5)
     files = {p.name for p in tmp_path.glob("*.json")}
     assert "Italian_Game.json" in files
+
+
+def test_motif_cards_have_variation_and_game_link():
+    cards = motif_cards(_all(), opening_tag="Italian_Game", rating=(0, 4000), limit=100)
+    c = cards[0]
+    assert c.game_url and c.game_url.startswith("https://lichess.org/")
+    assert c.variation.startswith("Italian Game")

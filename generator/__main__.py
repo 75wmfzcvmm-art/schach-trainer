@@ -11,9 +11,9 @@ from .cards import write_cards
 from .engine import Stockfish, find_stockfish
 from .explorer import Explorer, load_token, ratings_for_range
 from .keymoves import find_key_move_cards, load_overrides
-from .openings import export_openings_json, find_opening, load_openings
+from .openings import export_openings_json, find_opening, load_openings, named_positions, variation_name
 from .puzzles import build_motif_packs
-from .traps import find_avoid_cards, find_punish_cards, walk_tree
+from .traps import find_avoid_cards, find_line_cards, find_punish_cards, walk_tree
 from .variants import core_squares, make_variants
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,8 +46,10 @@ def cmd_generate(a) -> int:
     except ValueError:
         print("Rating bitte als Bereich angeben, z. B. --rating 1400-1800", file=sys.stderr)
         return 1
+    config.MAX_PLY = 2 * a.bis_zug
     try:
-        opening = find_opening(load_openings(OPENINGS_DIR), a.eroeffnung)
+        all_openings = load_openings(OPENINGS_DIR)
+        opening = find_opening(all_openings, a.eroeffnung)
     except ValueError as e:
         print(e, file=sys.stderr)
         return 1
@@ -73,9 +75,15 @@ def cmd_generate(a) -> int:
         print("3/4 Schlüsselzüge …", flush=True)
         keys = find_key_move_cards(nodes, engine, explorer, opening, side, load_overrides(ROOT / "keymoves.override.json"))
         print(f"    {len(keys)} Schlüsselzüge")
-        base = punish + avoid + keys
+        lines = find_line_cards(nodes, opening, side)
+        print(f"    {len(lines)} Linien")
+        base = punish + avoid + keys + lines
+        names = named_positions(all_openings)
         for c in base:
             c.core_squares = core_squares(c)
+            seen = c.history + ([c.setup_move] if c.setup_move else []) if c.type != "line" else \
+                ([c.setup_move] if c.setup_move else []) + c.solution
+            c.variation = variation_name(seen, names) or opening.name
         if not base:
             reason = (f"Baum hat nur {len(nodes)} Stellungen – Rating-Bereich verbreitern oder andere Variante wählen."
                       if len(nodes) < 20 else "Keine Stellung erfüllt die Kriterien.")
@@ -107,7 +115,7 @@ def cmd_generate(a) -> int:
     cards = base + variants
     fails = sum(1 for v in variants if not v.works)
     write_cards(cards, out)
-    print(f"{len(cards)} Karten: {len(punish) + len(avoid)} Fallen, {len(keys)} Schlüsselzüge, "
+    print(f"{len(cards)} Karten: {len(punish) + len(avoid)} Fallen, {len(keys)} Schlüsselzüge, {len(lines)} Linien, "
           f"{len(variants)} Varianten ({fails} geht nicht) → {out}  [{time.time() - t0:.0f} s]")
     return 0
 
@@ -134,6 +142,7 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--rating", required=True, help="Bereich der Gegner, z. B. 1400-1800")
     g.add_argument("--varianten", type=int, default=20, help="Varianten pro Falle")
     g.add_argument("--tiefe", type=int, default=config.DEPTH)
+    g.add_argument("--bis-zug", type=int, default=config.MAX_PLY // 2, help="Bis zu welchem Zug gesucht wird (Standard 10)")
     g.add_argument("--seed", type=int, default=0)
     g.add_argument("--out")
     g.add_argument("--falle-vermeiden", action="store_true")

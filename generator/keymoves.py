@@ -50,5 +50,6 @@ def find_key_move_cards(nodes: list[Node], engine: Engine, explorer, opening: Op
         cid = card_id(fen, ([setup] if setup else []) + [key])
         cards.setdefault(cid, Card(
             id=cid, type="key_move", opening_eco=opening.eco, opening_name=opening.name, fen=fen,
-            side=side, setup_move=setup, solution=[key], playable=playable, difficulty=1300, source=source))
+            side=side, setup_move=setup, solution=[key], playable=playable, difficulty=1300, source=source,
+            history=n.path[:-1] if n.parent_fen else n.path))
     return list(cards.values())

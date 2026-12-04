@@ -14,7 +14,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   openings: [],
-  types: ["trap_punish", "key_move", "motif"],
+  types: ["trap_punish", "key_move", "motif", "line"],
   newPerDay: 10,
   failRatio: 0.15,
   timeMode: false,

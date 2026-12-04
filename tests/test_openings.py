@@ -31,3 +31,12 @@ def test_export_json(tmp_path):
     data = json.loads(p.read_text())
     names = {d["name"] for d in data}
     assert "Italian Game" in names and {"eco", "name", "uci", "fen"} <= set(data[0])
+
+
+def test_variation_name_deepest_named_position():
+    from generator.openings import named_positions, variation_name
+    names = named_positions(load_openings(DIR))
+    moves = ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "g8f6", "f3g5"]
+    assert variation_name(moves, names) == "Italian Game: Two Knights Defense, Knight Attack"
+    assert variation_name(moves + ["h7h6"], names) == "Italian Game: Two Knights Defense, Knight Attack"
+    assert variation_name([], names) == ""

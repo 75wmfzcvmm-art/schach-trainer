@@ -75,3 +75,23 @@ def export_openings_json(openings: list[Opening], path: Path) -> None:
             for o in sorted(unique_by_name(openings), key=lambda o: o.name)]
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+
+
+def named_positions(openings: list[Opening]) -> dict[str, str]:
+    """EPD → Name; bei mehreren Namen für eine Stellung gewinnt der längste (spezifischste)."""
+    out: dict[str, str] = {}
+    for o in openings:
+        epd = chess.Board(o.fen).epd()
+        if epd not in out or len(o.name) > len(out[epd]):
+            out[epd] = o.name
+    return out
+
+
+def variation_name(moves: list[str], names: dict[str, str]) -> str:
+    """Lichess-Methode: die zuletzt erreichte benannte Stellung entlang der Zugfolge."""
+    board = chess.Board()
+    found = names.get(board.epd(), "")
+    for m in moves:
+        board.push_uci(m)
+        found = names.get(board.epd(), found)
+    return found

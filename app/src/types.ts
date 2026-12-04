@@ -1,4 +1,4 @@
-export type CardType = "trap_punish" | "trap_avoid" | "key_move" | "motif";
+export type CardType = "trap_punish" | "trap_avoid" | "key_move" | "motif" | "line";
 export type Side = "white" | "black";
 
 /** Spiegel von generator/cards.py (JSON in camelCase). */
@@ -19,6 +19,11 @@ export interface Card {
   works: boolean;
   difficulty: number;
   source: string;
+  /** Züge ab Grundstellung bis `fen` (fehlt bei älteren Dateien). */
+  history?: string[];
+  /** Genauer Variantenname. */
+  variation?: string;
+  gameUrl?: string | null;
 }
 
 export interface CardFile {

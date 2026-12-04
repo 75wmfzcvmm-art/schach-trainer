@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections import deque
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Iterator
 
 import chess
@@ -20,6 +20,8 @@ class Node:
     last_move: str | None
     ply: int
     prob: float
+    path: list[str] = field(default_factory=list)   # Züge ab Grundstellung bis `fen`
+    min_share: float = 1.0                          # seltenster Gegnerzug auf dem Weg
 
 
 def _color(side: str) -> chess.Color:
@@ -30,7 +32,7 @@ def walk_tree(start: Opening, side: str, explorer, ratings: list[int] | None) ->
     """Eigene Seite: häufigster Meisterzug (sonst Lichess). Gegner: alle Züge ab MOVE_SHARE_MIN."""
     me = _color(side)
     root = chess.Board(start.fen)
-    queue = deque([Node(root.fen(), None, None, root.ply(), 1.0)])
+    queue = deque([Node(root.fen(), None, None, root.ply(), 1.0, list(start.uci), 1.0)])
     seen = {root.epd()}
     count = 0
     while queue and count < config.MAX_NODES:
@@ -56,7 +58,9 @@ def walk_tree(start: Opening, side: str, explorer, ratings: list[int] | None) ->
             if child.epd() in seen:
                 continue
             seen.add(child.epd())
-            queue.append(Node(child.fen(), node.fen, uci, child.ply(), node.prob * share))
+            opp = board.turn != me
+            queue.append(Node(child.fen(), node.fen, uci, child.ply(), node.prob * share, node.path + [uci],
+                              min(node.min_share, share) if opp else node.min_share))
 
 
 def _after(fen: str, uci: str) -> chess.Board:
@@ -141,7 +145,7 @@ def find_punish_cards(nodes: list[Node], engine: Engine, opening: Opening, side:
             cards.setdefault(cid, Card(
                 id=cid, type="trap_punish", opening_eco=opening.eco, opening_name=opening.name,
                 fen=n.parent_fen, side=side, setup_move=n.last_move, solution=line,
-                difficulty=_difficulty(line), source="explorer+stockfish"))
+                difficulty=_difficulty(line), source="explorer+stockfish", history=n.path[:-1]))
     return list(cards.values())
 
 
@@ -170,5 +174,28 @@ def find_avoid_cards(nodes: list[Node], engine: Engine, explorer, opening: Openi
         cards.setdefault(cid, Card(
             id=cid, type="trap_avoid", opening_eco=opening.eco, opening_name=opening.name,
             fen=fen, side=side, setup_move=setup, solution=[top_move], playable=playable,
-            difficulty=1300, source="explorer+stockfish"))
+            difficulty=1300, source="explorer+stockfish", history=n.path[:-1] if n.parent_fen else n.path))
+    return list(cards.values())
+
+
+def find_line_cards(nodes: list[Node], opening: Opening, side: str) -> list[Card]:
+    """Eine Karte je Blatt des Baums (nur Gegnerantworten ab LINE_SHARE_MIN), ab Zug 1."""
+    kept = [n for n in nodes if n.min_share >= config.LINE_SHARE_MIN]
+    parents = {n.parent_fen for n in kept}
+    cards: dict[str, Card] = {}
+    start = chess.STARTING_FEN
+    white = side == "white"
+    for n in kept:
+        if n.fen in parents or not n.path or n.parent_fen is None:   # nur Linien über die Eröffnung hinaus
+            continue
+        moves = list(n.path)
+        setup = None if white else moves.pop(0)
+        if len(moves) % 2 == 0:            # endet mit Gegnerzug → abschneiden
+            moves = moves[:-1]
+        if not moves:
+            continue
+        cid = card_id(start, ([setup] if setup else []) + moves + ["line"])
+        cards.setdefault(cid, Card(
+            id=cid, type="line", opening_eco=opening.eco, opening_name=opening.name, fen=start, side=side,
+            setup_move=setup, solution=moves, difficulty=1200, source="explorer", history=[]))
     return list(cards.values())

@@ -10,7 +10,7 @@ from typing import Literal
 
 import chess
 
-CardType = Literal["trap_punish", "trap_avoid", "key_move", "motif"]
+CardType = Literal["trap_punish", "trap_avoid", "key_move", "motif", "line"]
 Side = Literal["white", "black"]
 
 
@@ -30,6 +30,9 @@ class Card:
     works: bool = True
     difficulty: int = 1500
     source: str = ""
+    history: list[str] = field(default_factory=list)   # Züge ab Grundstellung bis `fen`
+    variation: str = ""                                  # genauer Variantenname
+    game_url: str | None = None
 
 
 def epd(fen: str) -> str:
@@ -43,7 +46,7 @@ def card_id(fen: str, solution: list[str]) -> str:
 
 
 _TS_KEYS = {"opening_eco": "openingEco", "opening_name": "openingName", "setup_move": "setupMove",
-            "core_squares": "coreSquares", "base_id": "baseId"}
+            "core_squares": "coreSquares", "base_id": "baseId", "game_url": "gameUrl"}
 _PY_KEYS = {v: k for k, v in _TS_KEYS.items()}
 
 

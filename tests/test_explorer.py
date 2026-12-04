@@ -65,3 +65,32 @@ def test_ratings_for_range():
     assert ratings_for_range(1400, 1800) == [1400, 1600, 1800]
     assert ratings_for_range(900, 1100) == [0, 1000]
     assert ratings_for_range(2600, 3000) == [2500]
+
+
+class FlakySession(FakeSession):
+    def __init__(self, failures):
+        super().__init__()
+        self.failures = failures
+    def get(self, url, params=None, headers=None, timeout=None):
+        if self.failures:
+            self.failures -= 1
+            self.calls.append((url, params, headers))
+            import requests
+            raise requests.exceptions.ConnectionError("Connection reset by peer")
+        return super().get(url, params, headers, timeout)
+
+
+def test_retries_connection_errors(tmp_path, monkeypatch):
+    import generator.explorer as m
+    waits = []
+    monkeypatch.setattr(m.time, "sleep", lambda s: waits.append(s))
+    s = FlakySession(failures=2)
+    assert _ex(tmp_path, s).moves(chess.STARTING_FEN, "masters")[0].uci == "e2e4"
+    assert len(s.calls) == 3 and len(waits) >= 2
+
+
+def test_gives_clear_message_after_repeated_connection_errors(tmp_path, monkeypatch):
+    import generator.explorer as m
+    monkeypatch.setattr(m.time, "sleep", lambda s: None)
+    with pytest.raises(RuntimeError, match="Keine Verbindung zu Lichess"):
+        _ex(tmp_path, FlakySession(failures=99)).moves(chess.STARTING_FEN, "masters")

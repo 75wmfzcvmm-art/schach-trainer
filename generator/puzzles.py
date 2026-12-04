@@ -77,6 +77,8 @@ def puzzle_to_card(p: dict) -> Card | None:
         fen=p["FEN"], side=side, setup_move=moves[0], solution=solution, playable=[],
         core_squares=[], base_id=None, works=True, difficulty=int(p["Rating"]),
         source=f"lichess-puzzle:{p['PuzzleId']}",
+        variation=(p.get("OpeningTags", "").split() or [""])[-1].replace("_", " "),
+        game_url=p.get("GameUrl") or None,
     )
 
 

@@ -66,3 +66,39 @@ def test_openings_command(tmp_path):
 
 def test_bad_rating_format(capsys):
     assert cli.main(["generate", "--eroeffnung", "x", "--farbe", "weiss", "--rating", "1400"]) == 1
+
+
+def test_network_failure_prints_message_not_traceback(tmp_path, monkeypatch, capsys):
+    class Down:
+        def moves(self, *a, **k):
+            raise RuntimeError("Keine Verbindung zu Lichess (test)")
+    monkeypatch.setattr(cli, "make_engine", lambda depth: FakeEngine(table_from_line(S, STEPS)))
+    monkeypatch.setattr(cli, "make_explorer", lambda: Down())
+    code = cli.main(["generate", "--eroeffnung", "King's Knight Opening", "--farbe", "weiss", "--rating", "1400-1800"])
+    assert code == 3
+    assert "Keine Verbindung zu Lichess" in capsys.readouterr().err
+
+
+def test_interrupt_during_variants_keeps_finished_cards(tmp_path, monkeypatch):
+    setup(monkeypatch, FULL)
+    def boom(*a, **k):
+        raise KeyboardInterrupt
+    monkeypatch.setattr(cli, "make_variants", boom)
+    out = tmp_path / "x.cards.json"
+    code = cli.main(["generate", "--eroeffnung", "King's Knight Opening", "--farbe", "weiss",
+                     "--rating", "1400-1800", "--varianten", "3", "--out", str(out)])
+    assert code == 130
+    assert {c.type for c in read_cards(out)} >= {"trap_punish", "key_move"}
+
+
+def test_generate_adds_lines_variation_and_respects_bis_zug(tmp_path, monkeypatch):
+    from generator import config
+    setup(monkeypatch, FULL)
+    out = tmp_path / "x.cards.json"
+    assert cli.main(["generate", "--eroeffnung", "King's Knight Opening", "--farbe", "weiss", "--rating", "1400-1800",
+                     "--varianten", "0", "--bis-zug", "12", "--out", str(out)]) == 0
+    assert config.MAX_PLY == 24
+    cards = read_cards(out)
+    assert any(c.type == "line" for c in cards)
+    trap = next(c for c in cards if c.type == "trap_punish")
+    assert trap.variation and trap.history == N3
