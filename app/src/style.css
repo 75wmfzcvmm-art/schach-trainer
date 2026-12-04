@@ -51,3 +51,5 @@ label.check { justify-content: flex-start; } label input[type=number] { width: 9
 .path a { color: var(--accent); }
 .detail { margin-top: 6px; color: var(--fg); line-height: 1.4; }
 .buttons .start { margin: 10px 0; }
+
+.legacy { margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: #4a3b1c; color: #f0d48a; font-size: 0.85rem; }

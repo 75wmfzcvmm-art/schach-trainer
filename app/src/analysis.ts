@@ -64,3 +64,8 @@ export function formatHistory(moves: string[], startFen?: string): string {
 export function progressLabel(done: number, total: number): { text: string; percent: number } {
   return { text: `${done} / ${total}`, percent: total ? Math.round((done / total) * 100) : 0 };
 }
+
+/** Karten aus dem Generator vor v0.2 haben kein `history`-Feld (keine Zugfolge, kein Variantenname). */
+export function isLegacyCard(card: { history?: unknown }): boolean {
+  return !("history" in card);
+}

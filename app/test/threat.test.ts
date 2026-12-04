@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseInfo, describeThreat, formatHistory, progressLabel } from "../src/analysis";
+import { parseInfo, describeThreat, formatHistory, progressLabel, isLegacyCard } from "../src/analysis";
 
 describe("parseInfo", () => {
   it("reads score and pv from the deepest info line", () => {
@@ -50,5 +50,13 @@ describe("progressLabel", () => {
   it("shows done of total", () => {
     expect(progressLabel(3, 12)).toEqual({ text: "3 / 12", percent: 25 });
     expect(progressLabel(0, 0)).toEqual({ text: "0 / 0", percent: 0 });
+  });
+});
+
+describe("isLegacyCard", () => {
+  it("flags cards from the old generator that have no history field", () => {
+    expect(isLegacyCard({ type: "trap_punish" } as any)).toBe(true);
+    expect(isLegacyCard({ type: "trap_punish", history: [] } as any)).toBe(false);
+    expect(isLegacyCard({ type: "line", history: [] } as any)).toBe(false);
   });
 });
