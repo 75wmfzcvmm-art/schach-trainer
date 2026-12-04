@@ -81,14 +81,25 @@ def cmd_generate(a) -> int:
                       if len(nodes) < 20 else "Keine Stellung erfüllt die Kriterien.")
             print(f"0 Karten erzeugt. {reason}")
             return 2
+        write_cards(base, out)
+        print(f"    Grundkarten gespeichert → {out}")
         print("4/4 Varianten …", flush=True)
         variants = []
-        for i, c in enumerate(punish, 1):
-            variants += make_variants(c, engine, a.varianten, seed=a.seed)
-            print(f"    {i}/{len(punish)} Karten, {len(variants)} Varianten", flush=True)
+        try:
+            for i, c in enumerate(punish, 1):
+                variants += make_variants(c, engine, a.varianten, seed=a.seed)
+                write_cards(base + variants, out)
+                print(f"    {i}/{len(punish)} Karten, {len(variants)} Varianten", flush=True)
+        except KeyboardInterrupt:
+            write_cards(base + variants, out)
+            print(f"\nAbgebrochen. {len(base) + len(variants)} fertige Karten sind gespeichert → {out}")
+            return 130
     except KeyboardInterrupt:
         print("\nAbgebrochen. Bisherige Abfragen sind gespeichert, ein neuer Lauf macht dort weiter.")
         return 130
+    except RuntimeError as e:
+        print(f"\n{e}", file=sys.stderr)
+        return 3
     finally:
         close = getattr(engine, "close", None)
         if close:

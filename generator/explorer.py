@@ -13,6 +13,10 @@ import chess
 
 BASE_URL = "https://explorer.lichess.org"
 BUCKETS = [0, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500]
+NET_RETRY_WAITS = [5, 15, 45]   # Sekunden zwischen Wiederholungen bei Verbindungsabbrüchen
+NET_HELP = ("Keine Verbindung zu Lichess (explorer.lichess.org). Prüfe die Internetverbindung; "
+            "in Firmen-/Uni-WLAN oder mit VPN wird die Adresse manchmal blockiert. "
+            "Bisherige Abfragen sind gespeichert – einfach später erneut starten.")
 TOKEN_HELP = ("Kein Lichess-Token. Lege im Projektordner eine Datei .env mit der Zeile "
               "LICHESS_TOKEN=... an (siehe README).")
 
@@ -69,7 +73,7 @@ class Explorer:
             wait = self.min_interval - (time.monotonic() - self._last)
             if wait > 0:
                 time.sleep(wait)
-            resp = self.session.get(f"{BASE_URL}/{source}", params=params, headers=headers, timeout=30)
+            resp = self._get_with_retry(f"{BASE_URL}/{source}", params, headers)
             self._last = time.monotonic()
             if resp.status_code == 429 and attempt == 0:
                 print("Lichess bremst (429) – warte 60 s …")
@@ -80,6 +84,17 @@ class Explorer:
             resp.raise_for_status()
             return resp.json()
         raise RuntimeError("Lichess antwortet weiter mit 429 – später erneut versuchen.")
+
+    def _get_with_retry(self, url: str, params: dict, headers: dict):
+        import requests
+        for wait in NET_RETRY_WAITS + [None]:
+            try:
+                return self.session.get(url, params=params, headers=headers, timeout=30)
+            except (requests.exceptions.ConnectionError, requests.exceptions.Timeout):
+                if wait is None:
+                    raise RuntimeError(NET_HELP) from None
+                print(f"Verbindung zu Lichess abgebrochen – neuer Versuch in {wait} s …", flush=True)
+                time.sleep(wait)
 
     def moves(self, fen: str, source: Literal["lichess", "masters"], ratings: list[int] | None = None,
               speeds: list[str] = ("blitz", "rapid", "classical")) -> list[MoveStat]:
