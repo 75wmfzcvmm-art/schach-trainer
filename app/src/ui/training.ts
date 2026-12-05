@@ -1,0 +1,54 @@
+/** Verbindet Training mit Speicher, Engine und Fortschritt. */
+import { signal } from "@preact/signals";
+import { engine } from "../core/engine";
+import { currentStreak, isMastered, recordSolved } from "../core/progress";
+import { buildSession, grade } from "../core/scheduler";
+import { loadSettings } from "../core/settings";
+import { describeThreat } from "../core/threat";
+import type { Card } from "../core/types";
+import { getCards, getState, getStates, putState } from "../data/db";
+import { toast } from "./components/Feedback";
+import { navigate } from "./router";
+import type { SessionSummary } from "./screens/SessionDone";
+import type { TrainDeps } from "./screens/Train";
+
+export const trainCards = signal<Card[] | null>(null);
+export const lastSummary = signal<SessionSummary | null>(null);
+
+export async function sessionCards(): Promise<Card[]> {
+  const [cards, states, settings] = await Promise.all([getCards(), getStates(), loadSettings()]);
+  return buildSession(new Date(), cards, states, settings);
+}
+
+export async function startTraining(): Promise<void> {
+  const cards = await sessionCards();
+  if (!cards.length) { toast("Gerade steht nichts an – komm später wieder oder wähle mehr Eröffnungen."); return; }
+  trainCards.value = cards;
+  navigate("train");
+}
+
+export async function trainDeps(): Promise<TrainDeps> {
+  const settings = await loadSettings();
+  const ids = new Set((await getCards()).map(c => c.id));
+  const streakBefore = await currentStreak();
+  return {
+    exists: id => ids.has(id),
+    async grade(card, result, ms) {
+      const before = await getState(card.id);
+      const next = grade(before, result, ms, settings, new Date());
+      await putState(card.id, next);
+      if (result !== "wrong") await recordSolved(new Date());
+      return { mastered: !isMastered(before) && isMastered(next) };
+    },
+    async threat(fen) {
+      return describeThreat(fen, await engine.analyse(fen, { multipv: 1 }));
+    },
+    async onFinish(s) {
+      lastSummary.value = { ...s, streakBefore, streakAfter: await currentStreak() };
+      trainCards.value = null;
+      navigate("done");
+    },
+    onExit() { trainCards.value = null; navigate("home"); },
+    timeLimitMs: settings.timeMode ? settings.timeLimitSec * 1000 : undefined,
+  };
+}

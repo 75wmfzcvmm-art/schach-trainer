@@ -4,6 +4,7 @@ import "chessground/assets/chessground.cburnett.css";
 import "./ui/theme/tokens.css";
 import "./ui/theme/base.css";
 import "./ui/theme/screens.css";
+import "./ui/theme/board.css";
 import { render } from "preact";
 import { App } from "./ui/App";
 

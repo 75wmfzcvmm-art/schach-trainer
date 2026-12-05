@@ -1,0 +1,108 @@
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/preact";
+import { describe, expect, test, vi } from "vitest";
+import example from "../../schema/fixtures/example-pack.json";
+import type { BoardProps } from "../src/ui/components/Board";
+import { Train, type TrainDeps } from "../src/ui/screens/Train";
+import type { Card } from "../src/core/types";
+
+const trap = example.cards[0] as Card;
+let board: BoardProps;
+function FakeBoard(p: BoardProps) {
+  board = p;
+  return <div data-testid="board" data-fen={p.fen} data-movable={p.movable ? "1" : "0"} />;
+}
+const move = (uci: string) => act(() => board.onMove!(uci.slice(0, 2), uci.slice(2, 4)));
+
+function deps(over: Partial<TrainDeps> = {}): TrainDeps {
+  return {
+    grade: vi.fn(async () => ({ mastered: false })),
+    threat: vi.fn(async () => ({ arrow: ["d8", "h4"] as [string, string], text: "Der Gegner droht Dh4." })),
+    exists: () => true,
+    onFinish: vi.fn(),
+    replayMs: 5, replyMs: 1, nextMs: 1,
+    Board: FakeBoard,
+    ...over,
+  };
+}
+const movable = () => screen.getByTestId("board").dataset.movable === "1";
+
+describe("Train", () => {
+  test("moves during replay are ignored", async () => {
+    const d = deps({ replayMs: 30 });
+    render(<Train cards={[trap]} deps={d} />);
+    expect(movable()).toBe(false);
+    move("f3d4");
+    expect(d.grade).not.toHaveBeenCalled();
+    await waitFor(() => expect(movable()).toBe(true), { timeout: 2000 });
+  });
+
+  test("skip jumps to task position", async () => {
+    render(<Train cards={[trap]} deps={deps({ replayMs: 5000 })} />);
+    fireEvent.click(screen.getByRole("button", { name: "Überspringen" }));
+    await waitFor(() => expect(movable()).toBe(true));
+    expect(screen.getByTestId("board").dataset.fen).toContain("2BnP3");
+  });
+
+  test("correct card advances to next card and grades", async () => {
+    const second = { ...example.cards[1], variation: "Zweite Karte" } as Card;
+    const d = deps();
+    render(<Train cards={[trap, second]} deps={d} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "correct", expect.any(Number)));
+    await waitFor(() => expect(screen.getByText("Zweite Karte")).toBeTruthy());
+  });
+
+  test("wrong card shows threat then solution then practice", async () => {
+    const d = deps();
+    render(<Train cards={[trap]} deps={d} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("d2d3");
+    expect(await screen.findByText("Der Gegner droht Dh4.")).toBeTruthy();
+    expect(board.arrows?.[0]).toMatchObject({ from: "d8", to: "h4" });
+    fireEvent.click(screen.getByRole("button", { name: "Lösung zeigen" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Selbst nachspielen" }, { timeout: 2000 }));
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "wrong", expect.any(Number)));
+    expect(d.grade).toHaveBeenCalledTimes(1);
+  });
+
+  test("fails variant shows pattern note after solving", async () => {
+    const fails = { ...trap, works: false, baseId: "aaaaaaaaaaaa", pattern: "Nxe5" } as Card;
+    render(<Train cards={[fails]} deps={deps({ nextMs: 5000 })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    expect(await screen.findByText(/Hier funktioniert Sxe5 nicht/)).toBeTruthy();
+  });
+
+  test("wrong cards repeat at end and session finishes", async () => {
+    const second = { ...example.cards[1], variation: "Zweite Karte" } as Card;
+    const d = deps();
+    render(<Train cards={[trap, second]} deps={d} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("d2d3");
+    fireEvent.click(await screen.findByRole("button", { name: "Lösung zeigen" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Selbst nachspielen" }, { timeout: 2000 }));
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4"); await waitFor(() => expect(movable()).toBe(true)); move("e1g1");
+    expect(await screen.findByText("Zweite Karte")).toBeTruthy();
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e2e4"); await waitFor(() => expect(movable()).toBe(true));
+    move("g1f3"); await waitFor(() => expect(movable()).toBe(true));
+    move("f1c4");
+    expect(await screen.findByText("Italian Game: Blackburne-Kostić Gambit")).toBeTruthy();
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4"); await waitFor(() => expect(movable()).toBe(true)); move("e1g1");
+    await waitFor(() => expect(d.onFinish).toHaveBeenCalled());
+    const summary = (d.onFinish as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(summary).toMatchObject({ total: 2, correct: 1 });
+    expect(d.grade).toHaveBeenCalledTimes(2);
+  });
+});

@@ -1,0 +1,286 @@
+/** Training einer Sitzung (Design §9.2, Spielgefühl §9.9). */
+import { Chess } from "chess.js";
+import { Eye, RotateCcw, SkipForward, X } from "lucide-preact";
+import type { ComponentType } from "preact";
+import { useEffect, useRef, useState } from "preact/hooks";
+import { playSound } from "../../core/audio";
+import { REPLAY_MS, REPLAY_TOTAL_MS, REPLY_DELAY_MS } from "../../core/config";
+import { applyUci } from "../../core/ids";
+import { SIDE_LABEL, TYPE_LABEL } from "../../core/labels";
+import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
+import { SessionQueue } from "../../core/scheduler";
+import { CardSession } from "../../core/session";
+import type { Result } from "../../core/state";
+import type { Card } from "../../core/types";
+import type { BadgeKind } from "../components/Badge";
+import { Board as RealBoard, type BoardProps } from "../components/Board";
+import { Button } from "../components/Button";
+import { Coach, pickPhrase, type Mood } from "../components/Coach";
+
+export interface TrainSummary { total: number; correct: number; ms: number; newlyMastered: number }
+
+export interface TrainDeps {
+  grade(card: Card, result: Result, elapsedMs: number): Promise<{ mastered: boolean }>;
+  threat(fen: string): Promise<{ arrow: [string, string]; text: string }>;
+  exists(id: string): boolean;
+  onFinish(summary: TrainSummary): void;
+  onExit?(): void;
+  replayMs?: number;
+  replyMs?: number;
+  nextMs?: number;
+  timeLimitMs?: number;
+  Board?: ComponentType<BoardProps>;
+}
+
+type Phase = "replay" | "play" | "busy" | "wrong" | "showing" | "shown" | "practice" | "solved";
+
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+
+function after(fen: string, uci: string): { fen: string; capture: boolean } {
+  const g = new Chess(fen);
+  const capture = !!g.get(uci.slice(2, 4) as never);
+  applyUci(g, uci);
+  return { fen: g.fen(), capture };
+}
+
+export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
+  const Board = deps.Board ?? RealBoard;
+  const queue = useRef(new SessionQueue(cards));
+  const graded = useRef(new Map<string, Result>());
+  const stats = useRef({ correct: 0, mastered: 0, started: Date.now() });
+  const token = useRef(0);
+  const [card, setCard] = useState<Card | null>(null);
+  const [session, setSession] = useState<CardSession | null>(null);
+  const [phase, setPhase] = useState<Phase>("replay");
+  const [fen, setFen] = useState(new Chess().fen());
+  const [taskFen, setTaskFen] = useState("");
+  const [lastMove, setLastMove] = useState<[string, string] | undefined>();
+  const [badge, setBadge] = useState<{ square: string; kind: BadgeKind } | null>(null);
+  const [arrows, setArrows] = useState<BoardProps["arrows"]>([]);
+  const [coach, setCoach] = useState<{ mood: Mood; text: string }>({ mood: "neutral", text: "" });
+  const [combo, setCombo] = useState(0);
+  const [done, setDone] = useState(0);
+  const [cardStart, setCardStart] = useState(Date.now());
+  const [now, setNow] = useState(Date.now());
+  const replayMs = deps.replayMs ?? REPLAY_MS;
+  const replyMs = deps.replyMs ?? REPLY_DELAY_MS;
+
+  const show = (f: string, mv?: string) => { setFen(f); setLastMove(mv ? [mv.slice(0, 2), mv.slice(2, 4)] : undefined); };
+
+  async function runReplay(s: CardSession, t: number) {
+    const r = s.start();
+    setTaskFen(r.taskFen);
+    setPhase("replay");
+    setBadge(null); setArrows([]);
+    setCoach({ mood: "neutral", text: r.replay.length > 2 ? "So entsteht die Stellung …" : pickPhrase("neutral") });
+    let f = r.startFen;
+    show(f);
+    const step = Math.min(replayMs, REPLAY_TOTAL_MS / Math.max(1, r.replay.length));
+    for (const m of r.replay) {
+      await sleep(step);
+      if (t !== token.current) return;
+      const a = after(f, m);
+      f = a.fen;
+      show(f, m);
+      playSound(a.capture ? "capture" : "move");
+    }
+    await sleep(step);
+    if (t !== token.current) return;
+    startPlay(s, r.taskFen, r.replay.at(-1));
+  }
+
+  function startPlay(s: CardSession, task: string, last?: string) {
+    show(task, last);
+    setPhase("play");
+    setCardStart(Date.now());
+    setCoach({ mood: "neutral", text: pickPhrase("neutral") });
+    void s;
+  }
+
+  function load() {
+    const c = queue.current.next(deps.exists);
+    if (!c) {
+      deps.onFinish({ total: graded.current.size, correct: stats.current.correct, ms: Date.now() - stats.current.started, newlyMastered: stats.current.mastered });
+      return;
+    }
+    const s = new CardSession(c);
+    setCard(c);
+    setSession(s);
+    const t = ++token.current;
+    void runReplay(s, t);
+  }
+
+  useEffect(() => { load(); return () => { token.current++; }; }, []);
+  useEffect(() => {
+    if (!deps.timeLimitMs || phase !== "play") return;
+    const id = setInterval(() => setNow(Date.now()), 200);
+    return () => clearInterval(id);
+  }, [phase, deps.timeLimitMs]);
+
+  function skip() {
+    if (!session || phase !== "replay") return;
+    token.current++;
+    const r = session.start();
+    startPlay(session, r.taskFen, r.replay.at(-1));
+  }
+
+  function replayAgain() {
+    if (!session || (phase !== "play" && phase !== "wrong")) return;
+    const t = ++token.current;
+    void runReplay(session, t);
+  }
+
+  async function onMove(from: string, to: string) {
+    if (!session || !card || (phase !== "play" && phase !== "practice")) return;
+    const before = session.fen();
+    const expected = session.expected()!;
+    const uci = from + to;
+    const res = session.play(uci);
+    if (res.kind === "wrong") {
+      setBadge({ square: to, kind: "wrong" });
+      playSound("wrong");
+      if (session.isPractice) {
+        setCoach({ mood: "warn", text: "Nicht ganz – nochmal von vorn." });
+        setPhase("busy");
+        await sleep(700);
+        const p = session.practice();
+        p.start();
+        setSession(p);
+        setBadge(null);
+        show(taskFen);
+        setPhase("practice");
+        return;
+      }
+      setCombo(0);
+      setPhase("wrong");
+      let wrongFen = before;
+      try { wrongFen = after(before, uci + (uci.length === 4 && /[18]$/.test(to) && new Chess(before).get(from as never)?.type === "p" ? "q" : "")).fen; } catch { /* illegal: Brett bleibt */ }
+      show(wrongFen, uci);
+      setCoach({ mood: "warn", text: pickPhrase("warn") });
+      const t = token.current;
+      try {
+        const threat = await deps.threat(wrongFen);
+        if (t !== token.current) return;
+        setArrows([{ from: threat.arrow[0], to: threat.arrow[1], color: "red" }]);
+        setCoach({ mood: "warn", text: threat.text });
+      } catch { /* ohne Engine: nur die Lösung zeigen */ }
+      return;
+    }
+    const intended = after(before, expected);
+    show(intended.fen, expected);
+    setBadge({ square: expected.slice(2, 4), kind: res.kind === "playable" ? "playable" : "correct" });
+    playSound(intended.capture ? "capture" : "move");
+    if (res.kind === "playable") setCoach({ mood: "neutral", text: `Auch gut! Gemeint war ${sanOf(before, expected)}.` });
+    const wasPractice = session.isPractice;
+    setPhase("busy");
+    if (res.reply) {
+      await sleep(replyMs);
+      const r = after(intended.fen, res.reply);
+      show(r.fen, res.reply);
+      setBadge(null);
+      playSound(r.capture ? "capture" : "move");
+    }
+    if (res.done) await solved(wasPractice);
+    else setPhase(wasPractice ? "practice" : "play");
+  }
+
+  async function solved(practice: boolean) {
+    if (!card || !session) return;
+    setPhase("solved");
+    const first = !graded.current.has(card.id);
+    const result: Result = practice ? "wrong" : session.result();
+    if (first) {
+      graded.current.set(card.id, result);
+      if (result !== "wrong") stats.current.correct++;
+      const g = await deps.grade(card, result, Date.now() - cardStart);
+      if (g.mastered) stats.current.mastered++;
+      if (result === "wrong") queue.current.again(card);
+    } else if (practice) {
+      queue.current.again(card);
+    }
+    setDone(d => d + 1);
+    queue.current.solved();
+    if (result === "correct" && !practice) setCombo(c => c + 1);
+    playSound("correct");
+    let wait = deps.nextMs ?? 1100;
+    if (!card.works && card.pattern) {
+      setCoach({ mood: "happy", text: `Richtig! Hier funktioniert ${toGermanSan(card.pattern)} nicht.` });
+      wait = Math.max(wait, deps.nextMs ?? 2600);
+    } else {
+      setCoach({ mood: "happy", text: practice ? "Jetzt sitzt es. Die Karte kommt gleich nochmal." : pickPhrase("happy") });
+    }
+    const t = token.current;
+    await sleep(wait);
+    if (t === token.current) load();
+  }
+
+  async function showSolution() {
+    if (!session || phase !== "wrong") return;
+    const t = ++token.current;
+    setPhase("showing");
+    setArrows([]);
+    setBadge(null);
+    let f = taskFen;
+    show(f, undefined);
+    setCoach({ mood: "neutral", text: "So geht es:" });
+    for (const m of session.solution()) {
+      await sleep(Math.max(replyMs * 2, replyMs));
+      if (t !== token.current) return;
+      const a = after(f, m);
+      f = a.fen;
+      show(f, m);
+      playSound(a.capture ? "capture" : "move");
+    }
+    setPhase("shown");
+    setCoach({ mood: "neutral", text: "Jetzt du – spiel es selbst nach." });
+  }
+
+  function practice() {
+    if (!session) return;
+    token.current++;
+    const p = session.practice();
+    p.start();
+    setSession(p);
+    show(taskFen);
+    setBadge(null);
+    setPhase("practice");
+    setCoach({ mood: "neutral", text: "Spiel die Lösung nach." });
+  }
+
+  if (!card || !session) return <main class="screen screen--full" />;
+  const total = done + queue.current.remaining + 1;
+  const turn = fen.split(" ")[1] === "b" ? "black" : "white";
+  const canMove = phase === "play" || phase === "practice";
+  const timeFrac = deps.timeLimitMs && phase === "play" ? Math.min(1, (now - cardStart) / deps.timeLimitMs) : 0;
+  const history = card.type === "line" ? "Ab Zug 1 – spiel deine Eröffnung." : formatMoves([...card.history, ...(card.setupMove ? [card.setupMove] : [])], card.history.length ? undefined : card.fen);
+
+  return (
+    <main class="screen screen--full train">
+      <div class="train__top">
+        <button class="icon-btn" aria-label="Training beenden" onClick={() => { token.current++; deps.onExit?.(); }}><X /></button>
+        <div class="session-bar" role="progressbar" aria-valuenow={done} aria-valuemax={total} aria-label={`${done} von ${total}`}>
+          <div class="session-bar__fill" style={{ width: `${(done / total) * 100}%` }} />
+        </div>
+        <span class={`combo ${combo >= 2 ? "combo--on" : ""}`} aria-label={`${combo} in Folge`}>×{combo}</span>
+      </div>
+      {deps.timeLimitMs ? <div class="time-bar"><div style={{ width: `${(1 - timeFrac) * 100}%` }} /></div> : null}
+      <header class="train__head">
+        <span class="eyebrow">{TYPE_LABEL[card.type]} · {SIDE_LABEL[card.side]} am Zug{!card.works ? " · geht das hier?" : ""}</span>
+        <h1 class="title-md">{card.variation || card.openingName}</h1>
+      </header>
+      <Board fen={fen} orientation={card.side} lastMove={lastMove} badge={badge} arrows={arrows}
+        check={new Chess(fen).inCheck()}
+        movable={canMove ? { color: turn, dests: session.dests() } : null}
+        onMove={(f, t) => void onMove(f, t)} />
+      <p class="train__moves faint">{history}</p>
+      <div class="train__coach"><Coach mood={coach.mood} text={coach.text || " "} /></div>
+      <div class="train__actions">
+        {phase === "replay" && <Button size="lg" block icon={<SkipForward />} onClick={skip}>Überspringen</Button>}
+        {(phase === "play") && card.history.length > 0 && <Button variant="ghost" icon={<RotateCcw />} onClick={replayAgain}>Nochmal ansehen</Button>}
+        {phase === "wrong" && <Button variant="primary" size="lg" block icon={<Eye />} onClick={() => void showSolution()}>Lösung zeigen</Button>}
+        {phase === "shown" && <Button variant="primary" size="lg" block onClick={practice}>Selbst nachspielen</Button>}
+        {phase === "solved" && <Button variant="success" size="lg" block onClick={() => { token.current++; load(); }}>Weiter</Button>}
+      </div>
+    </main>
+  );
+}
