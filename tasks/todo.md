@@ -3,47 +3,47 @@
 Details, Schnittstellen und Tests je Aufgabe: `tasks/plan.md`. Design: `docs/superpowers/specs/2026-12-05-neubau-design.md`.
 
 ## Phase 0 – Werkzeuge
-- [ ] Task 0: Arbeitsumgebung (Node 22 lokal, nach Erlaubnis) und leeres Gerüst
+- [x] Task 0: Arbeitsumgebung (Node 22 lokal, nach Erlaubnis) und leeres Gerüst
 
 ## Phase 1 – Vertrag
-- [ ] Task 1: Kartenformat v2, IDs, Schema
-- [ ] Task 2: Invarianten-Prüfer und Katalog
+- [x] Task 1: Kartenformat v2, IDs, Schema
+- [x] Task 2: Invarianten-Prüfer und Katalog
 
 ## Phase 2 – Generator
-- [ ] Task 3: Engine, Explorer, Eröffnungsliste
-- [ ] Task 4: Eröffnungsbaum und eigene Züge
-- [ ] Task 5: Fallen (bestrafen, vermeiden)
-- [ ] Task 6: Schlüsselzüge mit 2–6 eigenen Zügen
-- [ ] Task 7: Linien
-- [ ] Task 8: Ähnliche Stellungen + Messlauf Italian Game
-- [ ] Task 9: Motive mit Vorspiel
-- [ ] Task 10: Pakete, Index, CLI (+ erstes echtes Paket)
-- [ ] Task 11: Workflow „Karten erzeugen“
+- [x] Task 3: Engine, Explorer, Eröffnungsliste
+- [x] Task 4: Eröffnungsbaum und eigene Züge
+- [x] Task 5: Fallen (bestrafen, vermeiden)
+- [x] Task 6: Schlüsselzüge mit 2–6 eigenen Zügen
+- [x] Task 7: Linien
+- [x] Task 8: Ähnliche Stellungen + Messlauf Italian Game
+- [x] Task 9: Motive mit Vorspiel
+- [x] Task 10: Pakete, Index, CLI (+ erstes echtes Paket)
+- [x] Task 11: Workflow „Karten erzeugen“
 
 ### Checkpoint A: Generator
-- [ ] pytest grün, Paket italian-game-white ohne Verstöße, Messlauf dokumentiert
+- [x] pytest grün, Paket italian-game-white ohne Verstöße, Messlauf dokumentiert
 
 ## Phase 3 – App-Kern
-- [ ] Task 12: App-Hülle, Gestaltungssystem, Grundbausteine
-- [ ] Task 13: Speicher, Einstellungen, Sicherung
-- [ ] Task 14: Pakete laden, Eröffnungs-Katalog, erster Start
-- [ ] Task 15: Sitzungsplanung, Benotung, Fortschritt
-- [ ] Task 16: Kartenlogik (CardSession)
-- [ ] Task 17: Stockfish im Browser, Bedrohung, Notation
-- [ ] Task 18: Trainingsbildschirm
-- [ ] Task 19: Heute
-- [ ] Task 20: Einstellungen und Daten
+- [x] Task 12: App-Hülle, Gestaltungssystem, Grundbausteine
+- [x] Task 13: Speicher, Einstellungen, Sicherung
+- [x] Task 14: Pakete laden, Eröffnungs-Katalog, erster Start
+- [x] Task 15: Sitzungsplanung, Benotung, Fortschritt
+- [x] Task 16: Kartenlogik (CardSession)
+- [x] Task 17: Stockfish im Browser, Bedrohung, Notation
+- [x] Task 18: Trainingsbildschirm
+- [x] Task 19: Heute
+- [x] Task 20: Einstellungen und Daten
 
 ### Checkpoint B: Training läuft
-- [ ] Ganze Sitzung im Browser spielbar, alle Tests grün, Screenshots angesehen
+- [x] Ganze Sitzung im Browser spielbar, alle Tests grün, Screenshots angesehen
 
 ## Phase 4 – Betrieb
-- [ ] Task 21: Übernahme alter Daten
-- [ ] Task 22: Startschutz, Service Worker, Update-Hinweis
-- [ ] Task 23: Auslieferung und Ende-zu-Ende-Tests
+- [x] Task 21: Übernahme alter Daten
+- [x] Task 22: Startschutz, Service Worker, Update-Hinweis
+- [x] Task 23: Auslieferung und Ende-zu-Ende-Tests
 
 ### Checkpoint C: Mindestpaket fertig
-- [ ] Alles grün, Screenshots abgenommen
+- [x] Alles grün, Screenshots abgenommen
 - [ ] Tobias' OK → Merge nach main, Push, Karten für 6 Repertoire-Eröffnungen erzeugen
 - [ ] Lernstand-Übernahme auf Tobias' iPhone geprüft
 
