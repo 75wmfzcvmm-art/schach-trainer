@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseInfo, describeThreat, formatHistory, progressLabel, isLegacyCard, parseMulti, mistakeNote } from "../src/analysis";
+import { parseInfo, describeThreat, formatHistory, progressLabel, isLegacyCard, parseMulti, mistakeNote, introDelay } from "../src/analysis";
 
 describe("parseInfo", () => {
   it("reads score and pv from the deepest info line", () => {
@@ -90,5 +90,13 @@ describe("mistakeNote", () => {
   });
   it("is empty for other cards", () => {
     expect(mistakeNote({})).toBe("");
+  });
+});
+
+describe("introDelay", () => {
+  it("plays short paths at a readable pace and long paths faster, within about 6 s", () => {
+    expect(introDelay(4)).toBe(350);
+    expect(introDelay(30)).toBe(200);
+    expect(introDelay(100)).toBe(120);
   });
 });

@@ -100,3 +100,8 @@ export function mistakeNote(card: { mistake?: { played: { uci?: string; san: str
   const n = card.mistake.games.length;
   return `Du hast hier ${list} gespielt (${n} ${n === 1 ? "Partie" : "Partien"}).`;
 }
+
+/** Pause zwischen den Zügen beim Vorspielen ab Grundstellung: kurz = gut lesbar, lang = schneller (≈ 6 s gesamt). */
+export function introDelay(moves: number): number {
+  return Math.max(120, Math.min(350, Math.round(6000 / Math.max(1, moves))));
+}

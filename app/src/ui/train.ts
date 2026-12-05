@@ -4,7 +4,7 @@ import type { Key } from "chessground/types";
 import { Chess, type Square } from "chess.js";
 import { h, TYPE_LABEL } from "./dom";
 import { CardSession } from "../trainer";
-import { describeThreat, formatHistory, progressLabel, isLegacyCard, mistakeNote } from "../analysis";
+import { describeThreat, formatHistory, progressLabel, isLegacyCard, mistakeNote, introDelay } from "../analysis";
 import { engine } from "../engine";
 import type { Card } from "../types";
 import type { Result } from "../db";
@@ -101,15 +101,32 @@ export function renderTrain(root: HTMLElement, queue: Card[], settings: Settings
     const shown = [...(card.history ?? []), ...st.autoMoves];
     path.replaceChildren(
       card.type === "line" ? "Ab Zug 1 – spiel deine Eröffnung." : formatHistory(shown, card.history?.length ? undefined : card.fen),
-      card.history?.length ? h("button", { class: "small", onclick: () => replayPath() }, "Weg ansehen") : "",
+      card.history?.length ? h("button", { class: "small", onclick: () => replayPath() }, "Nochmal ansehen") : "",
       card.gameUrl ? h("a", { href: card.gameUrl, target: "_blank", rel: "noopener" }, " Partie ↗") : "",
       card.mistake ? h("div", { class: "mistake-note" }, mistakeNote(card),
         ...card.mistake.games.slice(0, 5).map((u, i) => h("a", { href: u, target: "_blank", rel: "noopener" }, ` Partie ${i + 1} ↗`))) : "",
       isLegacyCard(card) ? h("div", { class: "legacy" }, "Alte Karte – ohne Zugfolge und Variante. Karten mit dem neuen Generator neu erzeugen und importieren.") : "",
     );
     if (!cg) cg = Chessground(boardEl, { orientation, coordinates: true, animation: { duration: 250 } });
-    cg.set({ orientation, fen: st.fen, lastMove: undefined, drawable: { autoShapes: [] }, movable: { dests: new Map(), color: undefined } });
-    for (const m of st.autoMoves) { await wait(450); show(s.fen(), m); }
+    cg.set({ orientation, fen: card.history?.length ? startFen : st.fen, lastMove: undefined, drawable: { autoShapes: [] }, movable: { dests: new Map(), color: undefined } });
+    if (card.history?.length) {
+      // Von der Grundstellung aus vorspielen, wie die Stellung entsteht.
+      let skip = false;
+      msg.textContent = "So entsteht die Stellung …";
+      buttons.replaceChildren(button("Überspringen", () => { skip = true; }, "small"));
+      const b = new Chess(startFen);
+      const delay = introDelay(shown.length);
+      for (const m of shown) {
+        if (!skip) await wait(delay);
+        b.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] });
+        if (!skip) show(b.fen(), m);
+      }
+      show(s.fen(), shown.at(-1));
+      buttons.replaceChildren();
+      msg.textContent = "";
+    } else {
+      for (const m of st.autoMoves) { await wait(450); show(s.fen(), m); }
+    }
 
     let finished = false;
     const startTime = Date.now();

@@ -1,5 +1,5 @@
 // Cache-first: App-Dateien, Eröffnungsliste und Motiv-Pakete bleiben offline verfügbar.
-const CACHE = "schach-trainer-v4";
+const CACHE = "schach-trainer-v5";
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./openings.json", "./manifest.webmanifest"])).catch(() => {}));
   self.skipWaiting();
