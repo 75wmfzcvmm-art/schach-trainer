@@ -1,0 +1,116 @@
+/* Gestaltung „Nachtblau & Messing“ (Design §9.9). Alle Farben nur hier. */
+:root {
+  color-scheme: dark;
+  --bg: #0a1322;
+  --bg-glow: radial-gradient(120% 60% at 50% -10%, #1b2d4d 0%, rgba(10, 19, 34, 0) 60%);
+  --surface-1: #101c31;
+  --surface-2: #16253f;
+  --surface-3: #1e314f;
+  --surface-4: #28406a;
+  --line: rgba(196, 214, 255, 0.09);
+  --line-strong: rgba(196, 214, 255, 0.18);
+  --text: #eef2f8;
+  --text-2: #a9b7cc;
+  --text-3: #6f809b;
+
+  --brass: #f2b544;
+  --brass-deep: #b98419;
+  --brass-ink: #2b1b00;
+  --brass-soft: rgba(242, 181, 68, 0.14);
+  --mint: #36d399;
+  --mint-deep: #1d9a6c;
+  --mint-ink: #022b1c;
+  --mint-soft: rgba(54, 211, 153, 0.14);
+  --coral: #ff6b6b;
+  --coral-deep: #c24545;
+  --coral-ink: #2e0505;
+  --coral-soft: rgba(255, 107, 107, 0.14);
+  --sky: #5aaeff;
+  --sky-deep: #2c78c9;
+  --sky-soft: rgba(90, 174, 255, 0.14);
+  --secondary: #23395c;
+  --secondary-deep: #15243d;
+
+  /* Bewertungs-Symbole (eigene Farben) */
+  --v-brilliant: #22c8be;
+  --v-great: #5aaeff;
+  --v-best: #36d399;
+  --v-excellent: #6fd3a0;
+  --v-good: #9fc48a;
+  --v-book: #c9a878;
+  --v-inaccuracy: #f2c744;
+  --v-mistake: #f2933e;
+  --v-blunder: #ff5252;
+  --v-miss: #ff7a59;
+  --v-playable: #5aaeff;
+
+  /* Brett: Elfenbein / Schieferblau */
+  --board-light: #e9e1cd;
+  --board-dark: #7c91ad;
+  --board-frame: #0d1829;
+  --board-last: rgba(242, 181, 68, 0.42);
+  --board-select: rgba(90, 174, 255, 0.5);
+  --board-dest: rgba(13, 24, 41, 0.32);
+  --board-check: radial-gradient(circle, rgba(255, 82, 82, 0.95) 0%, rgba(255, 82, 82, 0) 72%);
+
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-2: 0 18px 48px rgba(0, 0, 0, 0.45);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast: 150ms;
+  --t-mid: 240ms;
+  --t-slow: 420ms;
+  --font: "Nunito Variable", "Nunito", ui-rounded, system-ui, -apple-system, sans-serif;
+  --tabbar-h: 68px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #f3efe6;
+    --bg-glow: radial-gradient(120% 60% at 50% -10%, #ffffff 0%, rgba(243, 239, 230, 0) 60%);
+    --surface-1: #fffdf8;
+    --surface-2: #ffffff;
+    --surface-3: #eee7d8;
+    --surface-4: #e2d8c4;
+    --line: rgba(20, 32, 54, 0.09);
+    --line-strong: rgba(20, 32, 54, 0.18);
+    --text: #142036;
+    --text-2: #4a5a74;
+    --text-3: #7b879b;
+    --brass: #e3a127;
+    --brass-deep: #a8730f;
+    --brass-soft: rgba(227, 161, 39, 0.16);
+    --mint: #1fb67f;
+    --mint-deep: #13865c;
+    --mint-ink: #ffffff;
+    --mint-soft: rgba(31, 182, 127, 0.14);
+    --coral: #e5534b;
+    --coral-deep: #a93730;
+    --coral-ink: #ffffff;
+    --coral-soft: rgba(229, 83, 75, 0.12);
+    --sky: #2f86e0;
+    --sky-deep: #1f5fa6;
+    --sky-soft: rgba(47, 134, 224, 0.12);
+    --secondary: #e6dcc8;
+    --secondary-deep: #c9bba0;
+    --board-frame: #23324d;
+    --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 8px 24px rgba(40, 30, 10, 0.08);
+    --shadow-2: 0 18px 48px rgba(40, 30, 10, 0.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-mid: 0ms;
+    --t-slow: 0ms;
+  }
+}
