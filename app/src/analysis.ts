@@ -20,6 +20,28 @@ export function parseInfo(lines: string[]): EngineResult {
   return { best: best || pv[0] || "", cp, mate, pv };
 }
 
+export interface EngineLine { move: string; cp: number | null; mate: number | null; pv: string[] }
+
+/** Mehrere Varianten (MultiPV): je Index die tiefste Zeile, nach Index sortiert. */
+export function parseMulti(lines: string[]): EngineLine[] {
+  const best = new Map<number, { depth: number; line: EngineLine }>();
+  for (const l of lines) {
+    if (!l.startsWith("info") || !l.includes(" pv ")) continue;
+    const k = Number(/ multipv (\d+)/.exec(l)?.[1] ?? 1);
+    const d = Number(/ depth (\d+)/.exec(l)?.[1] ?? -1);
+    if ((best.get(k)?.depth ?? -2) > d) continue;
+    const c = / score cp (-?\d+)/.exec(l), m = / score mate (-?\d+)/.exec(l);
+    const pv = l.split(" pv ")[1].trim().split(/\s+/);
+    best.set(k, { depth: d, line: { move: pv[0], cp: c ? Number(c[1]) : null, mate: m ? Number(m[1]) : null, pv } });
+  }
+  return [...best.entries()].sort((a, b) => a[0] - b[0]).map(([, v]) => v.line);
+}
+
+export interface Analyzer {
+  analyse(fen: string, depth?: number): Promise<EngineResult>;
+  analyseMulti(fen: string, depth: number, n: number): Promise<EngineLine[]>;
+}
+
 const GERMAN: Record<string, string> = { N: "S", B: "L", R: "T", Q: "D", K: "K" };
 const NAME: Record<string, string> = { p: "den Bauern", n: "den Springer", b: "den Läufer", r: "den Turm", q: "die Dame" };
 const de = (san: string) => san.replace(/^[NBRQK]/, c => GERMAN[c]).replace(/=([NBRQ])/, (_, c) => "=" + GERMAN[c]);

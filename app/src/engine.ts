@@ -1,7 +1,7 @@
-import { parseInfo, type EngineResult } from "./analysis";
+import { parseInfo, parseMulti, type Analyzer, type EngineLine, type EngineResult } from "./analysis";
 
 /** Stockfish (Lite, ein Thread) als Web Worker; eine Analyse zur Zeit. */
-export class BrowserEngine {
+export class BrowserEngine implements Analyzer {
   private worker: Worker | null = null;
   private ready: Promise<void> | null = null;
 
@@ -31,6 +31,19 @@ export class BrowserEngine {
     const lines: string[] = [];
     await this.waitFor("bestmove", `go depth ${depth}`, lines);
     return parseInfo(lines);
+  }
+
+  async analyseMulti(fen: string, depth: number, n: number): Promise<EngineLine[]> {
+    await this.start();
+    this.worker!.postMessage(`setoption name MultiPV value ${n}`);
+    this.worker!.postMessage(`position fen ${fen}`);
+    const lines: string[] = [];
+    try {
+      await this.waitFor("bestmove", `go depth ${depth}`, lines);
+    } finally {
+      this.worker!.postMessage("setoption name MultiPV value 1");
+    }
+    return parseMulti(lines);
   }
 }
 

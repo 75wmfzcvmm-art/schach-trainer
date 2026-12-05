@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseInfo, describeThreat, formatHistory, progressLabel, isLegacyCard } from "../src/analysis";
+import { parseInfo, describeThreat, formatHistory, progressLabel, isLegacyCard, parseMulti } from "../src/analysis";
 
 describe("parseInfo", () => {
   it("reads score and pv from the deepest info line", () => {
@@ -58,5 +58,24 @@ describe("isLegacyCard", () => {
     expect(isLegacyCard({ type: "trap_punish" } as any)).toBe(true);
     expect(isLegacyCard({ type: "trap_punish", history: [] } as any)).toBe(false);
     expect(isLegacyCard({ type: "line", history: [] } as any)).toBe(false);
+  });
+});
+
+describe("parseMulti", () => {
+  it("keeps the deepest line per multipv index, ordered", () => {
+    const lines = [
+      "info depth 10 multipv 1 score cp 40 pv e2e4 e7e5",
+      "info depth 10 multipv 2 score cp 30 pv d2d4 d7d5",
+      "info depth 12 multipv 2 score cp 20 pv d2d4 g8f6",
+      "info depth 12 multipv 1 score mate 3 pv e2e4 e7e5 d1h5",
+      "bestmove e2e4 ponder e7e5",
+    ];
+    const r = parseMulti(lines);
+    expect(r).toHaveLength(2);
+    expect(r[0]).toEqual({ move: "e2e4", cp: null, mate: 3, pv: ["e2e4", "e7e5", "d1h5"] });
+    expect(r[1]).toEqual({ move: "d2d4", cp: 20, mate: null, pv: ["d2d4", "g8f6"] });
+  });
+  it("treats lines without multipv as index 1", () => {
+    expect(parseMulti(["info depth 5 score cp 10 pv a2a3"])[0].move).toBe("a2a3");
   });
 });
