@@ -1,0 +1,228 @@
+{
+ "version": 2,
+ "entries": [
+  {
+   "slug": "italian-game-white",
+   "name": "Italian Game",
+   "color": "white",
+   "counts": {
+    "trap_punish": 11,
+    "trap_avoid": 40,
+    "key_move": 113,
+    "line": 53
+   },
+   "generated": "2026-12-05T17:18:26+00:00",
+   "hash": "4a7996721b5b77a8de1d372ef058cf67f9862c1f52a77eea6addc2fadd03784d",
+   "moves": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "b8c6",
+    "f1c4"
+   ]
+  },
+  {
+   "slug": "sicilian-defense-alapin-variation-white",
+   "name": "Sicilian Defense: Alapin Variation",
+   "color": "white",
+   "counts": {},
+   "generated": "",
+   "hash": "",
+   "moves": [
+    "e2e4",
+    "c7c5",
+    "c2c3"
+   ]
+  },
+  {
+   "slug": "french-defense-advance-variation-white",
+   "name": "French Defense: Advance Variation",
+   "color": "white",
+   "counts": {},
+   "generated": "",
+   "hash": "",
+   "moves": [
+    "e2e4",
+    "e7e6",
+    "d2d4",
+    "d7d5",
+    "e4e5"
+   ]
+  },
+  {
+   "slug": "caro-kann-defense-advance-variation-white",
+   "name": "Caro-Kann Defense: Advance Variation",
+   "color": "white",
+   "counts": {},
+   "generated": "",
+   "hash": "",
+   "moves": [
+    "e2e4",
+    "c7c6",
+    "d2d4",
+    "d7d5",
+    "e4e5"
+   ]
+  },
+  {
+   "slug": "london-system-white",
+   "name": "London System",
+   "color": "white",
+   "counts": {},
+   "generated": "",
+   "hash": "",
+   "moves": [
+    "d2d4",
+    "d7d5",
+    "c1f4"
+   ]
+  },
+  {
+   "slug": "queens-gambit-white",
+   "name": "Queen's Gambit",
+   "color": "white",
+   "counts": {},
+   "generated": "",
+   "hash": "",
+   "moves": [
+    "d2d4",
+    "d7d5",
+    "c2c4"
+   ]
+  },
+  {
+   "slug": "scotch-game-white",
+   "name": "Scotch Game",
+   "color": "white",
+   "counts": {},
+   "generated": "",
+   "hash": "",
+   "moves": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "b8c6",
+    "d2d4"
+   ]
+  },
+  {
+   "slug": "vienna-game-white",
+   "name": "Vienna Game",
+   "color": "white",
+   "counts": {},
+   "generated": "",
+   "hash": "",
+   "moves": [
+    "e2e4",
+    "e7e5",
+    "b1c3"
+   ]
+  },
+  {
+   "slug": "caro-kann-defense-black",
+   "name": "Caro-Kann Defense",
+   "color": "black",
+   "counts": {},
+   "generated": "",
+   "hash": "",
+   "moves": [
+    "e2e4",
+    "c7c6"
+   ]
+  },
+  {
+   "slug": "slav-defense-black",
+   "name": "Slav Defense",
+   "color": "black",
+   "counts": {},
+   "generated": "",
+   "hash": "",
+   "moves": [
+    "d2d4",
+    "d7d5",
+    "c2c4",
+    "c7c6"
+   ]
+  },
+  {
+   "slug": "sicilian-defense-black",
+   "name": "Sicilian Defense",
+   "color": "black",
+   "counts": {},
+   "generated": "",
+   "hash": "",
+   "moves": [
+    "e2e4",
+    "c7c5"
+   ]
+  },
+  {
+   "slug": "french-defense-black",
+   "name": "French Defense",
+   "color": "black",
+   "counts": {},
+   "generated": "",
+   "hash": "",
+   "moves": [
+    "e2e4",
+    "e7e6"
+   ]
+  },
+  {
+   "slug": "scandinavian-defense-black",
+   "name": "Scandinavian Defense",
+   "color": "black",
+   "counts": {},
+   "generated": "",
+   "hash": "",
+   "moves": [
+    "e2e4",
+    "d7d5"
+   ]
+  },
+  {
+   "slug": "italian-game-black",
+   "name": "Italian Game",
+   "color": "black",
+   "counts": {},
+   "generated": "",
+   "hash": "",
+   "moves": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "b8c6",
+    "f1c4"
+   ]
+  },
+  {
+   "slug": "queens-gambit-declined-black",
+   "name": "Queen's Gambit Declined",
+   "color": "black",
+   "counts": {},
+   "generated": "",
+   "hash": "",
+   "moves": [
+    "d2d4",
+    "d7d5",
+    "c2c4",
+    "e7e6"
+   ]
+  },
+  {
+   "slug": "kings-indian-defense-black",
+   "name": "King's Indian Defense",
+   "color": "black",
+   "counts": {},
+   "generated": "",
+   "hash": "",
+   "moves": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3"
+   ]
+  }
+ ]
+}
