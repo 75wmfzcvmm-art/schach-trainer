@@ -44,7 +44,7 @@ export interface Analyzer {
 
 const GERMAN: Record<string, string> = { N: "S", B: "L", R: "T", Q: "D", K: "K" };
 const NAME: Record<string, string> = { p: "den Bauern", n: "den Springer", b: "den Läufer", r: "den Turm", q: "die Dame" };
-const de = (san: string) => san.replace(/^[NBRQK]/, c => GERMAN[c]).replace(/=([NBRQ])/, (_, c) => "=" + GERMAN[c]);
+export const de = (san: string) => san.replace(/^[NBRQK]/, c => GERMAN[c]).replace(/=([NBRQ])/, (_, c) => "=" + GERMAN[c]);
 
 function san(board: Chess, uci: string): string {
   return board.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san;
