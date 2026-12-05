@@ -1,0 +1,53 @@
+import { expect, test } from "@playwright/test";
+import { oldBackup, onboardWithItalian, seedOldDatabases, servePacks, skipReplay, solveCurrent } from "./helpers";
+
+test.beforeEach(async ({ page }) => { await servePacks(page); });
+
+test("first start to first solved card", async ({ page }) => {
+  await onboardWithItalian(page);
+  await expect(page.getByRole("heading", { name: "Heute" })).toBeVisible();
+  await page.getByRole("button", { name: /Training starten/ }).click();
+  await skipReplay(page);
+  await solveCurrent(page);
+  await expect(page.getByRole("progressbar", { name: "1 von 2" })).toBeVisible();
+  await page.waitForTimeout(1300);
+  await skipReplay(page);
+  await solveCurrent(page);
+  await expect(page.getByRole("heading", { name: "Sitzung geschafft!" })).toBeVisible();
+  await expect(page.getByText("2 von 2 richtig")).toBeVisible();
+});
+
+test("offline training works", async ({ page, context }) => {
+  await onboardWithItalian(page);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Heute" })).toBeVisible();
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Heute" })).toBeVisible();
+  await page.getByRole("button", { name: /Training starten/ }).click();
+  await expect(page.locator(".board cg-board")).toBeVisible();
+  await context.setOffline(false);
+});
+
+test("migration from old idb keeps progress and selection", async ({ page }) => {
+  await page.goto("./LICENSES.txt");
+  await seedOldDatabases(page, oldBackup);
+  await page.goto("./");
+  await expect(page.getByText("Dein bisheriger Lernstand wurde übernommen.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Heute" })).toBeVisible();
+  await expect(page.getByText("Aktiv trainiert")).toBeVisible();
+  const migrated = await page.evaluate(() => new Promise<number>(ok => {
+    const r = indexedDB.open("muster-trainer");
+    r.onsuccess = () => { const q = r.result.transaction("states").objectStore("states").count(); q.onsuccess = () => ok(q.result); };
+  }));
+  expect(migrated).toBe(3);
+});
+
+test("startup guard rescue when the app bundle does not load", async ({ page }) => {
+  await page.route("**/assets/index-*.js", r => r.abort());
+  await page.goto("./");
+  await expect(page.getByText("Die App konnte nicht starten")).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole("button", { name: "Sicherung herunterladen" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "App reparieren" })).toBeVisible();
+});

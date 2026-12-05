@@ -1,0 +1,78 @@
+import { readFileSync } from "node:fs";
+import type { Page } from "@playwright/test";
+
+const root = new URL("../../", import.meta.url);
+export const examplePack = JSON.parse(readFileSync(new URL("schema/fixtures/example-pack.json", root), "utf8"));
+export const oldBackup = JSON.parse(readFileSync(new URL("app/test/fixtures/old-backup.json", root), "utf8"));
+export const fixtureIndex = {
+  version: 2,
+  entries: [
+    { slug: "italian-game-white", name: "Italian Game", color: "white", counts: { trap_punish: 1, line: 1 }, generated: "x", hash: "e2e", moves: ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"] },
+    { slug: "caro-kann-defense-black", name: "Caro-Kann Defense", color: "black", counts: {}, generated: "", hash: "", moves: ["e2e4", "c7c6"] },
+  ],
+};
+
+/** Kartenpakete aus festen Testdaten statt vom Server. */
+export async function servePacks(page: Page) {
+  await page.route("**/packs/index.json", r => r.fulfill({ json: fixtureIndex }));
+  await page.route("**/packs/italian-game-white.json", r => r.fulfill({ json: examplePack }));
+}
+
+/** Klickt Start- und Zielfeld eines UCI-Zugs auf dem Brett (Weiß unten). */
+export async function play(page: Page, uci: string) {
+  const box = (await page.locator(".board-wrap .board").boundingBox())!;
+  const s = box.width / 8;
+  const at = (sq: string) => ({ x: box.x + (sq.charCodeAt(0) - 97 + 0.5) * s, y: box.y + (8 - Number(sq[1]) + 0.5) * s });
+  const a = at(uci.slice(0, 2)), b = at(uci.slice(2, 4));
+  await page.mouse.click(a.x, a.y);
+  await page.mouse.click(b.x, b.y);
+}
+
+/** Wartet, bis das Brett wieder Züge annimmt (Gegnerzug fertig). */
+export const movable = (page: Page) => page.locator(".board cg-board").waitFor();
+
+export async function onboardWithItalian(page: Page) {
+  await page.goto("./");
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await page.getByRole("button", { name: /Italian Game, Weiß/ }).click();
+  await page.getByRole("button", { name: "Trainieren" }).click();
+  await page.getByText("aktiv").first().waitFor();
+  await page.locator(".sheet-backdrop").click({ position: { x: 10, y: 10 } });
+  await page.getByRole("button", { name: /Weiter mit 1 Eröffnung/ }).click();
+  await page.getByRole("button", { name: "Los geht’s" }).click();
+}
+
+export async function seedOldDatabases(page: Page, data: typeof oldBackup) {
+  await page.evaluate(async d => {
+    const put = (name: string, store: string, rows: [string, unknown][]) => new Promise<void>((ok, fail) => {
+      const r = indexedDB.open(name, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore(store);
+      r.onerror = () => fail(r.error);
+      r.onsuccess = () => {
+        const tx = r.result.transaction(store, "readwrite");
+        for (const [k, v] of rows) tx.objectStore(store).put(v, k);
+        tx.oncomplete = () => { r.result.close(); ok(); };
+      };
+    });
+    await put("schach-cards", "cards", d.cards.map((c: { id: string }) => [c.id, c]));
+    await put("schach-state", "state", d.state);
+    await put("schach-meta", "meta", d.meta);
+  }, data);
+}
+
+/** Löst die aktuell gezeigte Karte des Test-Pakets (Falle oder Linie). */
+export async function solveCurrent(page: Page) {
+  await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
+  await page.waitForTimeout(300);
+  const kind = await page.locator(".train__head .eyebrow").innerText();
+  const moves = /linie/i.test(kind) ? ["e2e4", "g1f3", "f1c4"] : ["f3d4", "e1g1"];
+  for (const m of moves) {
+    await play(page, m);
+    await page.waitForTimeout(700);
+  }
+}
+
+/** Vorspiel überspringen, falls es noch läuft (bei Linien ist es sofort vorbei). */
+export async function skipReplay(page: Page) {
+  await page.getByRole("button", { name: "Überspringen" }).click({ timeout: 1500 }).catch(() => undefined);
+}
