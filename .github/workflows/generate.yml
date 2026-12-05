@@ -1,0 +1,96 @@
+name: Karten erzeugen
+on:
+  workflow_dispatch:
+    inputs:
+      entry:
+        description: "Welche Eröffnungen? repertoire | all | Slug(s), mit Komma getrennt"
+        required: true
+        default: repertoire
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: generate
+  cancel-in-progress: false
+env:
+  SF_URL: https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-linux-x86-64-universal.tar.gz
+  SF_SHA256: 9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f
+  PUZZLES_URL: https://database.lichess.org/lichess_db_puzzle.csv.zst
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      entries: ${{ steps.list.outputs.entries }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - id: list
+        run: echo "entries=$(python -m generator list --select '${{ inputs.entry }}')" >> "$GITHUB_OUTPUT"
+
+  generate:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      max-parallel: 1          # ein Lichess-Token, höchstens 1 Anfrage/s
+      fail-fast: false
+      matrix:
+        entry: ${{ fromJson(needs.plan.outputs.entries) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Stockfish (offizielles Release, Prüfsumme fest)
+        run: |
+          curl -sSfL "$SF_URL" -o sf.tar.gz
+          echo "$SF_SHA256  sf.tar.gz" | sha256sum -c -
+          mkdir -p sf bin && tar -xzf sf.tar.gz -C sf
+          cp "$(find sf -type f -name 'stockfish*' -perm -u+x | head -1)" bin/stockfish
+          chmod +x bin/stockfish && echo quit | bin/stockfish | head -1
+      - name: Zwischenspeicher laden
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache
+          key: gen-cache-${{ matrix.entry }}-${{ github.run_id }}
+          restore-keys: gen-cache-
+      - name: Puzzle-Datenbank
+        run: |
+          mkdir -p .cache
+          [ -s .cache/puzzles.csv.zst ] || curl -sSfL "$PUZZLES_URL" -o .cache/puzzles.csv.zst
+      - name: Karten erzeugen
+        env:
+          LICHESS_TOKEN: ${{ secrets.LICHESS_TOKEN }}
+        run: |
+          git pull --rebase --quiet origin "${GITHUB_REF_NAME}"
+          python -u -m generator generate --entry "${{ matrix.entry }}" --puzzles .cache/puzzles.csv.zst
+      - name: Paket prüfen (Verstoß = nicht veröffentlichen)
+        run: python -m generator check "app/public/packs/${{ matrix.entry }}.json"
+      - name: Zwischenspeicher sichern
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache
+          key: gen-cache-${{ matrix.entry }}-${{ github.run_id }}
+      - name: Committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/public/packs
+          git diff --cached --quiet && exit 0
+          git commit -m "Karten: ${{ matrix.entry }}"
+          git pull --rebase --quiet origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  deploy:
+    needs: generate
+    if: always() && needs.generate.result != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Auslieferung anstoßen (Push mit GITHUB_TOKEN startet sonst keinen Workflow)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "${GITHUB_REPOSITORY}" --ref "${GITHUB_REF_NAME}"
