@@ -1,0 +1,64 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
+import { beforeEach, expect, test } from "vitest";
+import example from "../../schema/fixtures/example-pack.json";
+import { resetDb } from "../src/data/db";
+import { setFetcher } from "../src/data/packs";
+import { loadSettings, saveSettings, DEFAULT_SETTINGS } from "../src/core/settings";
+import { markOnboarded, shouldOnboard } from "../src/ui/screens/Onboarding";
+import { OpeningsScreen } from "../src/ui/screens/Openings";
+import { MiniBoard, boardFromMoves } from "../src/ui/components/MiniBoard";
+
+const SLUG = "italian-game-white";
+const index = { version: 2, entries: [
+  { slug: SLUG, name: "Italian Game", color: "white", counts: { trap_punish: 1, line: 1 }, generated: "x", hash: "h", moves: ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"] },
+  { slug: "slav-defense-black", name: "Slav Defense", color: "black", counts: {}, generated: "", hash: "", moves: ["d2d4", "d7d5", "c2c4", "c7c6"] },
+] };
+
+beforeEach(async () => {
+  await resetDb();
+  setFetcher(async (url: RequestInfo | URL) => {
+    const name = String(url).split("/packs/")[1];
+    const body = name === "index.json" ? index : example;
+    return new Response(JSON.stringify(body), { status: 200 });
+  });
+});
+
+test("mini board places pieces from moves", () => {
+  const b = boardFromMoves(["e2e4"]);
+  expect(b[4 * 8 + 4]).toEqual({ color: "white", role: "pawn" }); // e4: Reihe 4 von oben (Index 4), Linie e
+  render(<MiniBoard moves={["e2e4"]} orientation="white" label="Testbrett" />);
+  expect(screen.getByLabelText("Testbrett").querySelectorAll("piece")).toHaveLength(32);
+});
+
+test("openings screen lists entries by color and marks unavailable", async () => {
+  render(<OpeningsScreen />);
+  expect(await screen.findByText("Italian Game")).toBeTruthy();
+  expect(screen.getByText("Mit Weiß")).toBeTruthy();
+  expect(screen.getByText("Mit Schwarz")).toBeTruthy();
+  expect(screen.getByText("bald verfügbar")).toBeTruthy();
+});
+
+test("openings screen marks active entry immediately", async () => {
+  render(<OpeningsScreen />);
+  fireEvent.click(await screen.findByRole("button", { name: /Italian Game/ }));
+  fireEvent.click(await screen.findByRole("button", { name: "Trainieren" }));
+  expect(await screen.findByText("aktiv")).toBeTruthy();
+  await waitFor(async () => expect((await loadSettings()).entries).toEqual([SLUG]));
+});
+
+test("search filters entries", async () => {
+  render(<OpeningsScreen />);
+  await screen.findByText("Italian Game");
+  fireEvent.input(screen.getByPlaceholderText("Eröffnung suchen"), { target: { value: "slav" } });
+  expect(screen.queryByText("Italian Game")).toBeNull();
+  expect(screen.getByText("Slav Defense")).toBeTruthy();
+});
+
+test("onboarding shown only on first start", async () => {
+  expect(await shouldOnboard()).toBe(true);
+  await markOnboarded();
+  expect(await shouldOnboard()).toBe(false);
+  await resetDb();
+  await saveSettings({ ...DEFAULT_SETTINGS, entries: [SLUG] });
+  expect(await shouldOnboard()).toBe(false);
+});

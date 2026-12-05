@@ -1,0 +1,133 @@
+import { Check, CloudDownload, Search } from "lucide-preact";
+import { useMemo, useState } from "preact/hooks";
+import { SIDE_LABEL, TYPE_LABEL } from "../../core/labels";
+import { loadSettings, saveSettings } from "../../core/settings";
+import type { CardType, PackIndexEntry, Side } from "../../core/types";
+import { Button } from "../components/Button";
+import { EmptyState, Sheet, Skeleton } from "../components/Feedback";
+import { MiniBoard } from "../components/MiniBoard";
+import { ProgressRing } from "../components/ProgressRing";
+import { useCatalog, type EntryStats } from "../useCatalog";
+
+export function KingGlyph({ side }: { side: Side }) {
+  return <span class={`king-glyph king-glyph--${side}`} aria-hidden="true">{side === "white" ? "♔" : "♚"}</span>;
+}
+
+function Tile({ e, active, busy, stats, onOpen }: { e: PackIndexEntry; active: boolean; busy: boolean; stats?: EntryStats; onOpen: () => void }) {
+  const available = !!e.hash;
+  const total = Object.values(e.counts).reduce((a, b) => a + (b ?? 0), 0);
+  return (
+    <button class={`tile ${active ? "tile--active" : ""}`} onClick={onOpen} disabled={!available} aria-label={`${e.name}, ${SIDE_LABEL[e.color]}`}>
+      <div class="tile__board">
+        <MiniBoard moves={e.moves} orientation={e.color} label={`Stellung ${e.name}`} />
+        {active && (
+          <div class="tile__ring">
+            <ProgressRing value={stats?.total ? stats.mastered / stats.total : 0} size={34} stroke={4} label={`${stats?.mastered ?? 0} von ${stats?.total ?? 0} gemeistert`} />
+            <Check class="tile__check" />
+          </div>
+        )}
+      </div>
+      <div class="tile__body">
+        <span class="tile__name">{e.name}</span>
+        <span class="tile__meta">
+          <KingGlyph side={e.color} />
+          {busy ? "lädt …" : !available ? "bald verfügbar" : active ? <span class="chip chip--mint">aktiv</span> : `${total} Karten`}
+        </span>
+      </div>
+    </button>
+  );
+}
+
+function Details({ e, active, busy, stats, onToggle, onClose }: { e: PackIndexEntry; active: boolean; busy: boolean; stats?: EntryStats; onToggle: () => void; onClose: () => void }) {
+  const [chosen, setChosen] = useState<string[] | null>(null);
+  const loadChosen = async () => setChosen((await loadSettings()).variations[e.slug] ?? []);
+  if (active && chosen === null) void loadChosen();
+  const setVariation = async (v: string, on: boolean) => {
+    const s = await loadSettings();
+    const list = new Set(s.variations[e.slug] ?? []);
+    if (on) list.add(v); else list.delete(v);
+    await saveSettings({ ...s, variations: { ...s.variations, [e.slug]: [...list] } });
+    setChosen([...list]);
+  };
+  return (
+    <Sheet open onClose={onClose} title={e.name}>
+      <div class="stack">
+        <div class="row">
+          <MiniBoard moves={e.moves} orientation={e.color} label={`Stellung ${e.name}`} size={132} />
+          <div class="stack stack--sm grow">
+            <span class="row"><KingGlyph side={e.color} /> mit {SIDE_LABEL[e.color]}</span>
+            {(Object.entries(e.counts) as [CardType, number][]).map(([t, n]) => (
+              <span class="row row--between faint"><span>{TYPE_LABEL[t]}</span><span class="num">{n}</span></span>
+            ))}
+            {active && stats && <span class="chip chip--mint">{stats.mastered} von {stats.total} gemeistert</span>}
+          </div>
+        </div>
+        {active && stats && stats.variations.length > 1 && (
+          <div class="stack stack--sm">
+            <span class="eyebrow">Nur bestimmte Varianten (sonst alle)</span>
+            <div class="variation-list">
+              {stats.variations.slice(0, 24).map(v => (
+                <label class="variation">
+                  <input type="checkbox" checked={!!chosen?.includes(v)} onChange={ev => setVariation(v, (ev.target as HTMLInputElement).checked)} />
+                  <span>{v.replace(`${e.name}: `, "").replace(`${e.name.split(":")[0]}: `, "")}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        )}
+        <Button variant={active ? "secondary" : "primary"} size="lg" block disabled={busy} onClick={onToggle}
+          icon={active ? undefined : <CloudDownload />}>
+          {active ? "Nicht mehr trainieren" : busy ? "Lädt …" : "Trainieren"}
+        </Button>
+      </div>
+    </Sheet>
+  );
+}
+
+export function OpeningsGrid({ catalog, query }: { catalog: ReturnType<typeof useCatalog>; query: string }) {
+  const { index, error, active, busy, stats, toggle } = catalog;
+  const [open, setOpen] = useState<string | null>(null);
+  const entries = useMemo(() => (index?.entries ?? []).filter(e => e.name.toLowerCase().includes(query.trim().toLowerCase())), [index, query]);
+  if (error) return <EmptyState icon={<CloudDownload />} title="Katalog nicht erreichbar" text={error} />;
+  if (!index) return <div class="tile-grid">{[0, 1, 2, 3].map(() => <Skeleton h={190} r={18} />)}</div>;
+  const openEntry = index.entries.find(e => e.slug === open);
+  return (
+    <div class="stack">
+      {(["white", "black"] as Side[]).map(side => {
+        const list = entries.filter(e => e.color === side);
+        if (!list.length) return null;
+        return (
+          <section class="stack stack--sm">
+            <h2 class="eyebrow">{side === "white" ? "Mit Weiß" : "Mit Schwarz"}</h2>
+            <div class="tile-grid">
+              {list.map(e => <Tile key={e.slug} e={e} active={active.includes(e.slug)} busy={busy === e.slug} stats={stats[e.slug]} onOpen={() => setOpen(e.slug)} />)}
+            </div>
+          </section>
+        );
+      })}
+      {!entries.length && <EmptyState icon={<Search />} title="Nichts gefunden" text="Versuche einen anderen Namen." />}
+      {openEntry && (
+        <Details e={openEntry} active={active.includes(openEntry.slug)} busy={busy === openEntry.slug} stats={stats[openEntry.slug]}
+          onToggle={() => void toggle(openEntry.slug)} onClose={() => setOpen(null)} />
+      )}
+    </div>
+  );
+}
+
+export function OpeningsScreen() {
+  const catalog = useCatalog();
+  const [query, setQuery] = useState("");
+  return (
+    <main class="screen stack">
+      <header class="stack stack--sm">
+        <h1 class="title-xl">Eröffnungen</h1>
+        <p class="muted">Wähle, was du trainieren willst. Die Karten kommen automatisch.</p>
+      </header>
+      <label class="search">
+        <Search aria-hidden="true" />
+        <input class="input" type="search" placeholder="Eröffnung suchen" value={query} onInput={e => setQuery((e.target as HTMLInputElement).value)} />
+      </label>
+      <OpeningsGrid catalog={catalog} query={query} />
+    </main>
+  );
+}

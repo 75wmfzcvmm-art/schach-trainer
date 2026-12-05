@@ -84,7 +84,7 @@ def run_generate(entries: list[Entry], out_dir: Path, openings, explorer, engine
         print(f"{entry.slug}: {len(pack['cards'])} Karten {dict(counts)}; verworfen: {len(report)}")
         for line in report[:20]:
             print(f"  {line}")
-    update_index(out_dir, catalog or entries)
+    update_index(out_dir, catalog or entries, openings)
     return 3 if failed else 0
 
 

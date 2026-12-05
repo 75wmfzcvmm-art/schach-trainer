@@ -50,8 +50,10 @@ def test_pack_drops_duplicates_and_orphan_variants():
 def test_index_lists_counts_and_hash(tmp_path):
     write_pack(tmp_path, build_pack(ENTRY, raw_cards(), OPENINGS))
     other = Entry("slav-defense-black", "Slav Defense", "Slav Defense", "black", True)
-    update_index(tmp_path, [ENTRY, other])
+    update_index(tmp_path, [ENTRY, other], OPENINGS)
     index = json.loads((tmp_path / "index.json").read_text())
+    assert index["entries"][0]["moves"] == ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"]
+    assert index["entries"][1]["moves"] == ["d2d4", "d7d5", "c2c4", "c7c6"]
     assert index["version"] == 2
     first, second = index["entries"]
     assert first["counts"] == {"trap_punish": 1, "line": 1} and len(first["hash"]) == 64

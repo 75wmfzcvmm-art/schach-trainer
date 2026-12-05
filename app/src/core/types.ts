@@ -41,6 +41,8 @@ export interface Pack {
 }
 
 export interface PackIndexEntry extends PackEntry {
+  /** Züge der Eröffnung ab Grundstellung (für das Mini-Brett). */
+  moves: string[];
   counts: Partial<Record<CardType, number>>;
   generated: string;
   hash: string;

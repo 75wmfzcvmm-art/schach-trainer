@@ -50,6 +50,12 @@ const defaultOpener: Opener = () => openDB(NAME, 1, {
     db.createObjectStore("states");
     db.createObjectStore("meta");
   },
+  // Ein anderer Tab (oder ein Test) will die Datenbank ändern/löschen: Verbindung freigeben.
+  blocking(_current, _blocked, event) {
+    (event.target as IDBDatabase).close();
+    openedDb = null;
+    backend = null;
+  },
 });
 let opener: Opener = defaultOpener;
 let backend: Promise<Backend> | null = null;

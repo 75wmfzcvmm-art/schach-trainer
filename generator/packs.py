@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .invariants import Entry, check_card
 from .model import PACK_VERSION, Card, card_to_json
-from .openings import Opening, variation_name
+from .openings import Opening, find_opening, variation_name
 
 
 def _path_to_task(c: Card) -> list[str]:
@@ -47,12 +47,13 @@ def write_pack(out_dir: Path | str, pack: dict) -> Path:
     return path
 
 
-def update_index(out_dir: Path | str, catalog: list[Entry]) -> Path:
+def update_index(out_dir: Path | str, catalog: list[Entry], openings: list[Opening] | None = None) -> Path:
     out = Path(out_dir)
     entries = []
     for e in catalog:
         path = out / f"{e.slug}.json"
-        item = {"slug": e.slug, "name": e.name, "color": e.color, "counts": {}, "generated": "", "hash": ""}
+        item = {"slug": e.slug, "name": e.name, "color": e.color, "counts": {}, "generated": "", "hash": "",
+                "moves": find_opening(e.opening, openings).moves if openings else []}
         if path.exists():
             raw = path.read_bytes()
             pack = json.loads(raw)

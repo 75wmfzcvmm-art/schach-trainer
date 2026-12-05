@@ -1,0 +1,72 @@
+import { beforeEach, expect, test } from "vitest";
+import { createEmptyCard } from "ts-fsrs";
+import example from "../../schema/fixtures/example-pack.json";
+import { activateEntry, deactivateEntry, fetchIndex, refreshPacks, setFetcher } from "../src/data/packs";
+import { getCards, getMeta, getState, putState, resetDb } from "../src/data/db";
+import { loadSettings } from "../src/core/settings";
+import type { Card, PackIndex } from "../src/core/types";
+
+const SLUG = "italian-game-white";
+let files: Record<string, unknown>;
+
+function serve() {
+  setFetcher(async (url: RequestInfo | URL) => {
+    const name = String(url).split("/packs/")[1];
+    if (!(name in files)) return new Response("nicht da", { status: 404 });
+    return new Response(JSON.stringify(files[name]), { status: 200 });
+  });
+}
+
+const index = (hash: string): PackIndex => ({ version: 2, entries: [
+  { slug: SLUG, name: "Italian Game", color: "white", counts: { trap_punish: 1, line: 1 }, generated: "x", hash, moves: ["e2e4"] },
+] });
+
+beforeEach(async () => {
+  await resetDb();
+  files = { "index.json": index("h1"), [`${SLUG}.json`]: example };
+  serve();
+});
+
+test("fetchIndex returns entries", async () => {
+  expect((await fetchIndex()).entries[0].slug).toBe(SLUG);
+});
+
+test("activate stores cards and adds slug to settings", async () => {
+  expect(await activateEntry(SLUG)).toEqual({ added: 2 });
+  expect(await getCards(SLUG)).toHaveLength(2);
+  expect((await loadSettings()).entries).toEqual([SLUG]);
+  expect(await getMeta(`pack:${SLUG}`)).toBe("h1");
+});
+
+test("deactivate keeps cards and states", async () => {
+  await activateEntry(SLUG);
+  await deactivateEntry(SLUG);
+  expect((await loadSettings()).entries).toEqual([]);
+  expect(await getCards(SLUG)).toHaveLength(2);
+});
+
+test("refresh replaces changed pack keeps states, removed cards deleted but state kept", async () => {
+  await activateEntry(SLUG);
+  const [trap, line] = example.cards as Card[];
+  await putState(line.id, { ...createEmptyCard(new Date()), lastResult: "correct", introduced: new Date() });
+  files["index.json"] = index("h2");
+  files[`${SLUG}.json`] = { ...example, cards: [{ ...trap, playable: ["d2d3"] }] };
+  expect(await refreshPacks()).toEqual([SLUG]);
+  const cards = await getCards(SLUG);
+  expect(cards.map(c => c.id)).toEqual([trap.id]);
+  expect(cards[0].playable).toEqual(["d2d3"]);
+  expect(await getState(line.id)).toBeTruthy();
+  expect(await refreshPacks()).toEqual([]);
+});
+
+test("invalid pack shows German error and stores nothing", async () => {
+  files[`${SLUG}.json`] = { ...example, version: 1 };
+  await expect(activateEntry(SLUG)).rejects.toThrow(/Version/);
+  expect(await getCards()).toHaveLength(0);
+  expect((await loadSettings()).entries).toEqual([]);
+});
+
+test("offline gives German error", async () => {
+  setFetcher(async () => { throw new TypeError("Failed to fetch"); });
+  await expect(activateEntry(SLUG)).rejects.toThrow(/Internet/);
+});

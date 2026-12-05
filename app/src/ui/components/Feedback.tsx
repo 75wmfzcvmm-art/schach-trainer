@@ -16,7 +16,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
       <div class="sheet-backdrop" onClick={onClose} />
       <div class="sheet" role="dialog" aria-modal="true" aria-label={title}>
         <div class="sheet__grip" />
-        {title && <h2 class="title-lg" style={{ marginBottom: 12 }}>{title}</h2>}
+        {title && <h2 class="title-lg" style={{ marginBottom: "12px" }}>{title}</h2>}
         {children}
       </div>
     </>
@@ -37,7 +37,8 @@ export function ToastHost() {
 }
 
 export function Skeleton({ h = 18, w = "100%", r }: { h?: number; w?: number | string; r?: number }) {
-  return <div class="skeleton" style={{ height: h, width: w, borderRadius: r }} aria-hidden="true" />;
+  const px = (v?: number | string) => (typeof v === "number" ? `${v}px` : v);
+  return <div class="skeleton" style={{ height: px(h), width: px(w), borderRadius: px(r) }} aria-hidden="true" />;
 }
 
 export function EmptyState({ icon, title, text, action }: { icon: ComponentChildren; title: string; text?: string; action?: ComponentChildren }) {
