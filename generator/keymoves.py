@@ -11,24 +11,25 @@ from .ownmoves import choose_own_move
 from .tree import Node
 
 
-def _extend(fen: str, first: str, explorer, engine, depth: int, max_own: int) -> tuple[list[str], list[str]]:
+def _extend(fen: str, first: str, explorer, engine, depth: int, max_own: int) -> tuple[list[str], list[list[str]]]:
     board = chess.Board(fen)
     line: list[str] = []
-    playable: list[str] = []
+    playable: list[list[str]] = []
     own = 0
     move = first
     while own < max_own:
-        res = engine.analyse(board.fen(), depth=depth, multipv=3)
+        res = engine.analyse(board.fen(), depth=depth, multipv=config.MULTIPV)
         if not res:
             break
         best = res[0]
+        if len(res) >= config.MULTIPV and best.cp - res[-1].cp <= config.PLAYABLE_MARGIN_CP:
+            break      # zu viele gleich gute Züge: nicht eindeutig prüfbar
         move_cp = next((l.cp for l in res if l.moves[0] == move), None)
         if move_cp is None:
             move_cp = eval_after(board.fen(), move, engine, depth)
         if best.cp - move_cp > config.PLAYABLE_MARGIN_CP:
             break
-        playable += [l.moves[0] for l in res if l.moves[0] != move
-                     and best.cp - l.cp <= config.PLAYABLE_MARGIN_CP and l.moves[0] not in playable]
+        playable.append([l.moves[0] for l in res if l.moves[0] != move and best.cp - l.cp <= config.PLAYABLE_MARGIN_CP])
         board.push_uci(move)
         line.append(move)
         own += 1
@@ -44,6 +45,9 @@ def _extend(fen: str, first: str, explorer, engine, depth: int, max_own: int) ->
         move = choose_own_move(board.fen(), explorer, engine, depth)
     if line and len(line) % 2 == 0:
         line.pop()
+    playable = playable[:len(line[0::2])]
+    while playable and not playable[-1]:
+        playable.pop()
     return line, playable
 
 

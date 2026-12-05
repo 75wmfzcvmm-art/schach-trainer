@@ -19,15 +19,34 @@ interface Backend {
   all<T>(store: string): Promise<[string, T][]>;
 }
 
+/** IndexedDB; schlägt ein Schreiben fehl (Speicher voll), landet es im Arbeitsspeicher und Lesen sieht es trotzdem. */
 function idbBackend(db: IDBPDatabase): Backend {
+  const overlay = new Map<string, Map<string, unknown>>();
+  const deleted = new Map<string, Set<string>>();
+  const ov = (s: string) => overlay.get(s) ?? overlay.set(s, new Map()).get(s)!;
+  const del = (s: string) => deleted.get(s) ?? deleted.set(s, new Set()).get(s)!;
+  const fallback = () => { dbAvailable.value = false; };
   return {
-    get: (s, k) => db.get(s, k),
-    put: async (s, k, v) => { await db.put(s, v, k); },
-    del: (s, k) => db.delete(s, k),
+    get: async <T,>(s: string, k: string) => {
+      if (del(s).has(k)) return undefined;
+      if (ov(s).has(k)) return structuredClone(ov(s).get(k)) as T;
+      return db.get(s, k) as Promise<T | undefined>;
+    },
+    put: async (s, k, v) => {
+      try { await db.put(s, v, k); ov(s).delete(k); } catch { fallback(); ov(s).set(k, structuredClone(v)); }
+      del(s).delete(k);
+    },
+    del: async (s, k) => {
+      ov(s).delete(k);
+      try { await db.delete(s, k); } catch { fallback(); del(s).add(k); }
+    },
     all: async <T,>(s: string) => {
       const tx = db.transaction(s);
       const [keys, values] = await Promise.all([tx.store.getAllKeys(), tx.store.getAll()]);
-      return keys.map((k, i) => [String(k), values[i] as T] as [string, T]);
+      const merged = new Map(keys.map((k, i) => [String(k), values[i] as T]));
+      for (const [k, v] of ov(s)) merged.set(k, structuredClone(v) as T);
+      for (const k of del(s)) merged.delete(k);
+      return [...merged.entries()];
     },
   };
 }

@@ -11,6 +11,7 @@ import { Button } from "../components/Button";
 import { Coach } from "../components/Coach";
 import { EmptyState, Skeleton, toast } from "../components/Feedback";
 import { ProgressRing } from "../components/ProgressRing";
+import { StorageNotice } from "../components/StorageNotice";
 import { StreakFlame } from "../components/StreakFlame";
 import { navigate } from "../router";
 import { sessionCards, startTraining } from "../training";
@@ -43,6 +44,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings }: { data: HomeDa
         </div>
         <StreakFlame days={data.streak} />
       </header>
+      <StorageNotice />
 
       {data.active.length === 0 ? (
         <div class="panel panel--hero">

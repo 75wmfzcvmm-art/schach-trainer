@@ -50,7 +50,7 @@ export class CardSession {
     const last = this.step === this.card.solution.length - 1;
     if (uci === expected) kind = "correct";
     else if (last && this.givesMate(uci)) { kind = "correct"; applied = uci; }
-    else if (this.card.playable.includes(uci) && this.isLegal(uci)) kind = "playable";
+    else if (this.alternatives().includes(uci)) kind = "playable";
     else {
       this.outcome = "wrong";
       return { kind: "wrong", done: false, fen: this.game.fen() };
@@ -70,6 +70,12 @@ export class CardSession {
     const g = new Chess(this.game.fen());
     applyUci(g, uci);
     return g.isCheckmate();
+  }
+
+  /** Alternativen nur für den aktuellen eigenen Zug; alte, flache Listen (Format v2) zählen nicht. */
+  private alternatives(): string[] {
+    const step = this.card.playable?.[Math.floor(this.step / 2)];
+    return Array.isArray(step) ? step : [];
   }
 
   private isLegal(uci: string): boolean {

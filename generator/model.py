@@ -1,7 +1,7 @@
 """Kartenmodell, Spiegelbild von app/src/core/types.ts (JSON in camelCase)."""
 from dataclasses import dataclass, field, fields
 
-PACK_VERSION = 2
+PACK_VERSION = 3
 
 _CAMEL = {"opening_name": "openingName", "setup_move": "setupMove", "base_id": "baseId", "game_url": "gameUrl"}
 _SNAKE = {v: k for k, v in _CAMEL.items()}
@@ -20,7 +20,7 @@ class Card:
     history: list[str]
     setup_move: str | None
     solution: list[str]
-    playable: list[str] = field(default_factory=list)
+    playable: list[list[str]] = field(default_factory=list)   # Alternativen je eigenem Zug (Index = eigener Zug)
     base_id: str | None = None
     works: bool = True
     source: str = ""

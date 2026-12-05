@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://75wmfzcvmm-art.github.io/schach-trainer/schema/pack.schema.json",
-  "title": "Kartenpaket v2",
+  "title": "Kartenpaket v3",
   "type": "object",
   "required": ["version", "generated", "entry", "cards"],
   "additionalProperties": false,
   "properties": {
-    "version": { "const": 2 },
+    "version": { "const": 3 },
     "generated": { "type": "string" },
     "entry": {
       "type": "object",
@@ -38,7 +38,7 @@
         "history": { "type": "array", "items": { "$ref": "#/$defs/uci" } },
         "setupMove": { "oneOf": [{ "$ref": "#/$defs/uci" }, { "type": "null" }] },
         "solution": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/uci" } },
-        "playable": { "type": "array", "items": { "$ref": "#/$defs/uci" } },
+        "playable": { "type": "array", "items": { "type": "array", "items": { "$ref": "#/$defs/uci" } } },
         "baseId": { "oneOf": [{ "type": "string", "pattern": "^[0-9a-f]{12}$" }, { "type": "null" }] },
         "works": { "type": "boolean" },
         "pattern": { "type": "string" },

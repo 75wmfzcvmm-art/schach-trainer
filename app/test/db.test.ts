@@ -39,3 +39,17 @@ test("db failure shows storage notice and keeps working in memory", async () => 
   expect(dbAvailable.value).toBe(false);
   setDbOpener(null);
 });
+
+test("write failure (storage full) falls back to memory, reads stay consistent", async () => {
+  const { openDB } = await import("idb");
+  setDbOpener(async () => {
+    const d = await openDB("muster-trainer", 1, { upgrade(db) { for (const s of ["cards", "states", "meta"]) db.createObjectStore(s); } });
+    d.put = (() => Promise.reject(new DOMException("voll", "QuotaExceededError"))) as typeof d.put;
+    return d;
+  });
+  await resetDb();
+  await putMeta("x", 1);
+  expect(await getMeta("x")).toBe(1);
+  expect(dbAvailable.value).toBe(false);
+  setDbOpener(null);
+});

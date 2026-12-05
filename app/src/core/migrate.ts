@@ -1,7 +1,7 @@
 /** Übernahme des Lernstands aus der alten App (idb-keyval-Datenbanken oder Sicherung v1), Design §9.7. */
 import type { Card as FsrsCard } from "ts-fsrs";
 import { getMeta, getState, putCards, putMeta, putState } from "../data/db";
-import { cardId, lineId, mistakeId, taskEpd } from "./ids";
+import { cardId, lineId, mistakeId, normalizeLine, taskEpd } from "./ids";
 import { DEFAULT_SETTINGS, loadSettings, saveSettings, type Settings } from "./settings";
 import type { CardState, Result } from "./state";
 import type { Card, CardType, MistakeOccurrence, PackIndexEntry, Side } from "./types";
@@ -68,11 +68,14 @@ export async function readOldIdb(): Promise<OldData | null> {
   return { cards: (cards ?? []).map(([, c]) => c), states: states ?? [], meta: meta ?? [] };
 }
 
+/** Neue ID einer alten Karte; alte Rochaden (e1h1) werden vorher auf Standard-UCI gebracht. */
 async function newIdOf(c: OldCard): Promise<string> {
-  if (c.type === "line") return lineId([...(c.setupMove ? [c.setupMove] : []), ...c.solution]);
-  const epd = taskEpd(c.fen, c.setupMove);
+  const moves = normalizeLine(c.fen, [...(c.setupMove ? [c.setupMove] : []), ...c.solution]);
+  if (c.type === "line") return lineId(moves);
+  const setup = c.setupMove ? moves[0] : null;
+  const epd = taskEpd(c.fen, setup);
   if (c.type === "my_mistake") return mistakeId(epd);
-  return cardId(c.type, epd, c.solution[0]);
+  return cardId(c.type, epd, moves[setup ? 1 : 0]);
 }
 
 function occurrences(m: NonNullable<OldCard["mistake"]>): MistakeOccurrence[] {
@@ -95,7 +98,14 @@ export async function migrateOld(old: OldData, catalog: PackIndexEntry[], now = 
   const states = new Map<string, CardState>();
   const report: string[] = [];
   const idOf = new Map<string, string>();
-  for (const c of old.cards) if (!c.baseId) idOf.set(c.id, await newIdOf(c));
+  for (const c of old.cards) {
+    if (c.baseId) continue;
+    try {
+      idOf.set(c.id, await newIdOf(c));
+    } catch {
+      report.push(`${c.id}: übersprungen (Karte lässt sich nicht lesen)`);
+    }
+  }
   for (const [oldId, raw] of old.states) {
     const card = byId.get(oldId);
     const id = idOf.get(oldId);
@@ -107,7 +117,7 @@ export async function migrateOld(old: OldData, catalog: PackIndexEntry[], now = 
     if (!prev || (prev.last_review ?? 0) < (next.last_review ?? 0)) states.set(id, next);
   }
   const mistakes: Card[] = [];
-  for (const c of old.cards.filter(c => c.type === "my_mistake")) {
+  for (const c of old.cards.filter(c => c.type === "my_mistake" && idOf.has(c.id))) {
     mistakes.push({
       id: idOf.get(c.id)!, type: "my_mistake", entry: "", openingName: c.openingName, variation: c.variation ?? c.openingName,
       fen: c.fen, side: c.side, history: c.history ?? [], setupMove: c.setupMove, solution: c.solution, playable: [],

@@ -85,3 +85,16 @@ test("old backup file imports via same path", async () => {
   const id = await cardId("trap_punish", taskEpd(trapCard.fen, trapCard.setupMove), trapCard.solution[0]);
   expect((await getState(id))?.stability).toBe(4);
 });
+
+import castling from "./fixtures/old-castling.json";
+
+test("old castling notation (king takes rook) is normalised, broken cards are skipped", async () => {
+  const [a, b] = castling.cards as any[];
+  const r = await migrateOld(parseOldBackup(castling), CATALOG, NOW);
+  const idA = await cardId("key_move", taskEpd(a.fen, a.setupMove), "e1g1");
+  const idB = await cardId("key_move", taskEpd(b.fen, "e1g1"), b.solution[0]);
+  expect(r.states.has(idA)).toBe(true);
+  expect(r.states.has(idB)).toBe(true);
+  expect(r.states.size).toBe(2);
+  expect(r.report.some(l => l.includes("ffffffffffff"))).toBe(true);
+});

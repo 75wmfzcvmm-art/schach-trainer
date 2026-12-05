@@ -8,6 +8,12 @@ from generator.engine import FakeEngine, Line, StockfishEngine, find_stockfish
 STOCKFISH = Path(__file__).resolve().parents[2] / "bin/stockfish"
 
 
+def test_fake_engine_records_multipv():
+    eng = FakeEngine({})
+    eng.analyse(chess.STARTING_FEN, depth=5, multipv=5)
+    assert eng.multipvs == [5]
+
+
 def test_fake_engine_records_depth():
     epd = chess.Board().epd()
     eng = FakeEngine({epd: [Line(["e2e4"], 30), Line(["d2d4"], 25)]})

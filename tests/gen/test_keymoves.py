@@ -36,7 +36,7 @@ def test_key_move_extended_along_master_line():
     c = cards[0]
     assert c.type == "key_move"
     assert c.solution == ["e2e4", "c7c5", "g1f3", "d7d6", "d2d4"]
-    assert set(c.playable) == {"d2d4", "c2c4", "b1c3"}
+    assert [set(p) for p in c.playable] == [{"d2d4", "c2c4"}, {"b1c3"}]   # leere Schritte am Ende entfallen
     c.entry = "x-white"
     assert check_card(c) == []
 

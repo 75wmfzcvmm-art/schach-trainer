@@ -12,7 +12,7 @@ from .tree import Node
 
 def solution_line(fen: str, engine, depth: int, min_own: int = config.MIN_OWN_MOVES,
                   max_own: int = config.MAX_OWN_MOVES, gap: int = config.TRAP_GAP_MIN_CP
-                  ) -> tuple[list[str], list[str]] | None:
+                  ) -> tuple[list[str], list[list[str]]] | None:
     """Lösung ab `fen` (eigene Seite am Zug): eigener Bestzug, beste Gegnerantwort, … Endet mit eigenem Zug.
 
     Alternativen ≤ PLAYABLE_MARGIN_CP werden „spielbar“; liegt eine Alternative zwischen dieser Marge und
@@ -20,20 +20,22 @@ def solution_line(fen: str, engine, depth: int, min_own: int = config.MIN_OWN_MO
     """
     board = chess.Board(fen)
     line: list[str] = []
-    playable: list[str] = []
+    playable: list[list[str]] = []
     own = 0
     while own < max_own:
-        res = engine.analyse(board.fen(), depth=depth, multipv=3)
+        res = engine.analyse(board.fen(), depth=depth, multipv=config.MULTIPV)
         if not res:
             break
         best = res[0]
         diffs = [(l.moves[0], best.cp - l.cp) for l in res[1:]]
         if any(config.PLAYABLE_MARGIN_CP < d < gap for _, d in diffs):
             break
+        if len(res) >= config.MULTIPV and diffs[-1][1] <= config.PLAYABLE_MARGIN_CP:
+            break      # noch mehr gleich gute Züge, als geprüft wurden: nicht eindeutig
         move = best.moves[0]
         board.push_uci(move)
         line.append(move)
-        playable += [m for m, d in diffs if d <= config.PLAYABLE_MARGIN_CP and m not in playable]
+        playable.append([m for m, d in diffs if d <= config.PLAYABLE_MARGIN_CP])
         own += 1
         if own >= max_own or board.is_game_over():
             break
@@ -46,6 +48,9 @@ def solution_line(fen: str, engine, depth: int, min_own: int = config.MIN_OWN_MO
         line.pop()
     if len(line[0::2]) < min_own:
         return None
+    playable = playable[:len(line[0::2])]
+    while playable and not playable[-1]:
+        playable.pop()
     return line, playable
 
 
@@ -54,7 +59,7 @@ def _side_color(side: str) -> chess.Color:
 
 
 def _make(card_type: str, fen: str, setup: str | None, history: list[str], side: str,
-          line: list[str], playable: list[str], source: str) -> Card:
+          line: list[str], playable: list[list[str]], source: str) -> Card:
     return Card(id=card_id(card_type, task_epd(fen, setup), line[0]), type=card_type, entry="", opening_name="",
                 variation="", fen=fen, side=side, history=history, setup_move=setup, solution=line,
                 playable=playable, source=source)
@@ -69,7 +74,7 @@ def find_trap_punish(nodes: list[Node], engine, side: str, depth: int = config.D
         before = engine.analyse(n.parent_fen, depth=depth)
         if not before or abs(before[0].cp) > config.TRAP_BEFORE_MAX_CP:
             continue
-        res = engine.analyse(n.fen, depth=depth, multipv=3)
+        res = engine.analyse(n.fen, depth=depth, multipv=config.MULTIPV)
         if not res or res[0].cp < config.TRAP_GAIN_MIN_CP:
             continue
         if len(res) > 1 and res[0].cp - res[1].cp < config.TRAP_GAP_MIN_CP:
@@ -94,7 +99,7 @@ def find_trap_avoid(nodes: list[Node], engine, explorer, side: str, depth: int =
     for n in nodes:
         if chess.Board(n.fen).turn != me:
             continue
-        best = engine.analyse(n.fen, depth=depth, multipv=3)
+        best = engine.analyse(n.fen, depth=depth, multipv=config.MULTIPV)
         if not best:
             continue
         top = best[0]
@@ -107,7 +112,7 @@ def find_trap_avoid(nodes: list[Node], engine, explorer, side: str, depth: int =
         if not found:
             continue
         line, playable = found
-        playable = [p for p in playable if p not in blunders]
+        playable = [[p for p in step if p not in blunders] for step in playable]
         if n.parent_fen and n.path:
             fen, setup, history = n.parent_fen, n.path[-1], n.path[:-1]
         else:

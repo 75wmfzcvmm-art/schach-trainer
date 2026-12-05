@@ -9,6 +9,8 @@ from pathlib import Path
 
 from .invariants import Entry, check_card
 from .model import PACK_VERSION, Card, card_to_json
+
+INDEX_VERSION = 2   # Format von packs/index.json (unabhängig vom Paketformat)
 from .openings import Opening, find_opening, variation_name
 
 
@@ -61,5 +63,5 @@ def update_index(out_dir: Path | str, catalog: list[Entry], openings: list[Openi
                         hash=hashlib.sha256(raw).hexdigest())
         entries.append(item)
     path = out / "index.json"
-    path.write_text(json.dumps({"version": PACK_VERSION, "entries": entries}, ensure_ascii=False, indent=1))
+    path.write_text(json.dumps({"version": INDEX_VERSION, "entries": entries}, ensure_ascii=False, indent=1))
     return path

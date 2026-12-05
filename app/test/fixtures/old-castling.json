@@ -1,0 +1,159 @@
+{
+ "kind": "schach-trainer-backup",
+ "version": 1,
+ "exported": "x",
+ "cards": [
+  {
+   "id": "6d9efc3c263e",
+   "type": "key_move",
+   "openingEco": "C50",
+   "openingName": "Italian Game",
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+   "side": "white",
+   "setupMove": "h7h6",
+   "solution": [
+    "e1h1"
+   ],
+   "playable": [
+    "c2c3",
+    "e1g1",
+    "b1d2",
+    "c4b3",
+    "a2a4"
+   ],
+   "coreSquares": [
+    "a1",
+    "d1",
+    "e1",
+    "e8",
+    "f1",
+    "g1",
+    "h1",
+    "h6",
+    "h7"
+   ],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1300,
+   "source": "masters"
+  },
+  {
+   "id": "cbeeb066756f",
+   "type": "key_move",
+   "openingEco": "D10",
+   "openingName": "Slav Defense",
+   "fen": "rn1qkb1r/pp3ppp/2p1pn2/3p1b2/2PP4/5NP1/PP2PPBP/RNBQK2R w KQkq - 0 6",
+   "side": "black",
+   "setupMove": "e1h1",
+   "solution": [
+    "b8d7"
+   ],
+   "playable": [
+    "h7h6",
+    "f8e7",
+    "h7h5",
+    "a7a5"
+   ],
+   "coreSquares": [
+    "a1",
+    "b8",
+    "d1",
+    "d7",
+    "e1",
+    "e8",
+    "f1",
+    "g1",
+    "h1"
+   ],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1300,
+   "source": "masters"
+  },
+  {
+   "id": "ffffffffffff",
+   "type": "key_move",
+   "openingEco": "C50",
+   "openingName": "Italian Game",
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+   "side": "white",
+   "setupMove": "a1a8",
+   "solution": [
+    "a1a8"
+   ],
+   "playable": [
+    "c2c3",
+    "e1g1",
+    "b1d2",
+    "c4b3",
+    "a2a4"
+   ],
+   "coreSquares": [
+    "a1",
+    "d1",
+    "e1",
+    "e8",
+    "f1",
+    "g1",
+    "h1",
+    "h6",
+    "h7"
+   ],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1300,
+   "source": "masters"
+  }
+ ],
+ "state": [
+  [
+   "6d9efc3c263e",
+   {
+    "due": "2026-12-08T10:00:00.000Z",
+    "stability": 3.1,
+    "difficulty": 5,
+    "elapsed_days": 1,
+    "scheduled_days": 2,
+    "learning_steps": 0,
+    "reps": 2,
+    "lapses": 0,
+    "state": 2,
+    "last_review": "2026-12-04T10:00:00.000Z",
+    "lastResult": "correct"
+   }
+  ],
+  [
+   "cbeeb066756f",
+   {
+    "due": "2026-12-08T10:00:00.000Z",
+    "stability": 3.1,
+    "difficulty": 5,
+    "elapsed_days": 1,
+    "scheduled_days": 2,
+    "learning_steps": 0,
+    "reps": 2,
+    "lapses": 0,
+    "state": 2,
+    "last_review": "2026-12-04T10:00:00.000Z",
+    "lastResult": "correct"
+   }
+  ],
+  [
+   "ffffffffffff",
+   {
+    "due": "2026-12-08T10:00:00.000Z",
+    "stability": 3.1,
+    "difficulty": 5,
+    "elapsed_days": 1,
+    "scheduled_days": 2,
+    "learning_steps": 0,
+    "reps": 2,
+    "lapses": 0,
+    "state": 2,
+    "last_review": "2026-12-04T10:00:00.000Z",
+    "lastResult": "correct"
+   }
+  ]
+ ],
+ "meta": []
+}

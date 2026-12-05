@@ -1,6 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { setSoundEnabled } from "../core/audio";
 import { loadSettings } from "../core/settings";
+import { KnightIcon } from "./components/Coach";
 import { ToastHost } from "./components/Feedback";
 import { TabBar } from "./components/TabBar";
 import { currentView, navigate } from "./router";
@@ -33,7 +34,13 @@ function Shell() {
     startup().then(shouldOnboard).then(setOnboard, () => setOnboard(false));
     loadSettings().then(s => setSoundEnabled(s.sound));
   }, []);
-  if (onboard === null) return <div class="app" />;
+  if (onboard === null) return (
+    <div class="app splash" aria-busy="true">
+      <div class="coach__avatar"><KnightIcon /></div>
+      <span class="muted">Lade …</span>
+      <ToastHost />
+    </div>
+  );
   if (onboard && view !== "kit") return <div class="app"><Onboarding onDone={() => { setOnboard(false); navigate("home"); }} /><ToastHost /></div>;
   const tabbed = view !== "train" && view !== "done";
   return (

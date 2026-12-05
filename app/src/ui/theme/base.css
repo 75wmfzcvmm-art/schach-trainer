@@ -217,3 +217,11 @@ p { margin: 0; }
   background: var(--surface-4); color: var(--text); font-weight: 800; box-shadow: var(--shadow-2);
   animation: bubble-in var(--t-mid) var(--ease-bounce);
 }
+.storage-notice {
+  display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-md);
+  background: var(--coral-soft); color: var(--coral); font-weight: 750; font-size: 14px;
+}
+.storage-notice svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.splash { min-height: 100dvh; display: grid; place-items: center; gap: 14px; align-content: center; }
+.splash .coach__avatar { width: 72px; height: 72px; animation: badge-pop var(--t-slow) var(--ease-bounce); }
+.splash .coach__avatar svg { width: 46px; height: 46px; }

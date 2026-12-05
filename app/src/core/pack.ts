@@ -1,4 +1,4 @@
-import { CARD_TYPES, type Card, type Pack } from "./types";
+import { CARD_TYPES, PACK_VERSION, type Card, type Pack } from "./types";
 
 const UCI = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
 const ID = /^[0-9a-f]{12}$/;
@@ -15,7 +15,7 @@ function cardProblem(c: unknown): string | null {
   if (!isUciList(c.history)) return "Zugfolge";
   if (c.setupMove !== null && !(typeof c.setupMove === "string" && UCI.test(c.setupMove))) return "Vorzug";
   if (!isUciList(c.solution) || (c.solution as string[]).length === 0) return "Lösung";
-  if (!isUciList(c.playable)) return "Alternativen";
+  if (!Array.isArray(c.playable) || !c.playable.every(isUciList)) return "Alternativen";
   if (c.baseId !== null && !(typeof c.baseId === "string" && ID.test(c.baseId))) return "Grundkarte";
   if (typeof c.works !== "boolean") return "geht/geht nicht";
   return null;
@@ -24,7 +24,7 @@ function cardProblem(c: unknown): string | null {
 /** Prüft eine Paketdatei (Format v2) und wirft bei Fehlern eine deutsche Meldung. */
 export function validatePack(x: unknown): Pack {
   if (!isObj(x)) throw new Error("Das Kartenpaket ist beschädigt.");
-  if (x.version !== 2) throw new Error(`Unbekannte Version des Kartenpakets (${String(x.version)}).`);
+  if (x.version !== PACK_VERSION) throw new Error(`Unbekannte Version des Kartenpakets (${String(x.version)}).`);
   const e = x.entry;
   if (!isObj(e) || typeof e.slug !== "string" || typeof e.name !== "string" || (e.color !== "white" && e.color !== "black"))
     throw new Error("Das Kartenpaket nennt keine gültige Eröffnung.");

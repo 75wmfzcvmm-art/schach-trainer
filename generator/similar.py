@@ -40,20 +40,21 @@ def _matching_move(board: chess.Board, p: Pattern) -> str | None:
     return None
 
 
-def _forced_line(fen: str, first: str, engine, depth: int, gap: int) -> tuple[list[str], list[str]] | None:
-    """Erster Zug vorgegeben, dann beste Antwort und Fortsetzung wie solution_line."""
+def _forced_line(fen: str, first: str, first_alts: list[str], engine, depth: int, gap: int
+                 ) -> tuple[list[str], list[list[str]]] | None:
+    """Erster Zug vorgegeben (Alternativen dazu: first_alts), dann beste Antwort und Fortsetzung wie solution_line."""
     board = chess.Board(fen)
     board.push_uci(first)
     if board.is_game_over():
-        return [first], []
+        return [first], [first_alts]
     reply = engine.analyse(board.fen(), depth=depth)
     if not reply:
-        return [first], []
+        return [first], [first_alts]
     board.push_uci(reply[0].moves[0])
     rest = solution_line(board.fen(), engine, depth, min_own=0, max_own=config.MAX_OWN_MOVES - 1, gap=gap)
     if not rest or not rest[0]:
-        return [first], []
-    return [first, reply[0].moves[0]] + rest[0], rest[1]
+        return [first], [first_alts]
+    return [first, reply[0].moves[0]] + rest[0], [first_alts] + rest[1]
 
 
 def find_similar(base: Card, nodes: list[Node], engine, depth: int = config.VARIANT_DEPTH,
@@ -76,7 +77,7 @@ def find_similar(base: Card, nodes: list[Node], engine, depth: int = config.VARI
         move = _matching_move(board, pattern)
         if not move:
             continue
-        res = engine.analyse(n.fen, depth=depth, multipv=3)
+        res = engine.analyse(n.fen, depth=depth, multipv=config.MULTIPV)
         if not res:
             continue
         best = res[0]
@@ -94,7 +95,8 @@ def find_similar(base: Card, nodes: list[Node], engine, depth: int = config.VARI
                 if eval_after(b.fen(), found[0][-1], engine, depth) < config.TRAP_GAIN_MIN_CP:
                     found = None
         elif base.type == "key_move" and best.cp - move_cp <= config.PLAYABLE_MARGIN_CP:
-            found = _forced_line(n.fen, move, engine, depth, config.PLAYABLE_MARGIN_CP)
+            alts = [l.moves[0] for l in res if l.moves[0] != move and best.cp - l.cp <= config.PLAYABLE_MARGIN_CP]
+            found = _forced_line(n.fen, move, alts, engine, depth, config.PLAYABLE_MARGIN_CP)
         elif best.cp - move_cp >= config.TRAP_GAIN_MIN_CP and gap_to_second >= config.UNIQUE_BEST_CP:
             found, works = solution_line(n.fen, engine, depth, gap=config.UNIQUE_BEST_CP), False
         if not found:
@@ -106,6 +108,6 @@ def find_similar(base: Card, nodes: list[Node], engine, depth: int = config.VARI
             else (n.fen, None, list(n.path))
         out.append(Card(id=card_id(base.type, task_epd(fen, setup), line[0]), type=base.type, entry="",
                         opening_name="", variation="", fen=fen, side=base.side, history=history, setup_move=setup,
-                        solution=line, playable=[p for p in playable if p != move or works], base_id=base.id,
+                        solution=line, playable=[[p for p in step if p != move or works] for step in playable], base_id=base.id,
                         works=works, pattern=pattern_label(n.fen, move), source=base.source))
     return out

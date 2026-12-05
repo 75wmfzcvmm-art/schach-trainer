@@ -50,11 +50,11 @@ test("refresh replaces changed pack keeps states, removed cards deleted but stat
   const [trap, line] = example.cards as Card[];
   await putState(line.id, { ...createEmptyCard(new Date()), lastResult: "correct", introduced: new Date() });
   files["index.json"] = index("h2");
-  files[`${SLUG}.json`] = { ...example, cards: [{ ...trap, playable: ["d2d3"] }] };
+  files[`${SLUG}.json`] = { ...example, cards: [{ ...trap, playable: [["d2d3"]] }] };
   expect(await refreshPacks()).toEqual([SLUG]);
   const cards = await getCards(SLUG);
   expect(cards.map(c => c.id)).toEqual([trap.id]);
-  expect(cards[0].playable).toEqual(["d2d3"]);
+  expect(cards[0].playable).toEqual([["d2d3"]]);
   expect(await getState(line.id)).toBeTruthy();
   expect(await refreshPacks()).toEqual([]);
 });
@@ -69,4 +69,13 @@ test("invalid pack shows German error and stores nothing", async () => {
 test("offline gives German error", async () => {
   setFetcher(async () => { throw new TypeError("Failed to fetch"); });
   await expect(activateEntry(SLUG)).rejects.toThrow(/Internet/);
+});
+
+import { setFetchTimeout } from "../src/data/packs";
+
+test("a hanging server times out with a German message", async () => {
+  setFetchTimeout(50);
+  setFetcher((_u, init) => new Promise((_ok, fail) => init?.signal?.addEventListener("abort", () => fail(new DOMException("aborted", "AbortError")))));
+  await expect(fetchIndex()).rejects.toThrow(/Keine Antwort/);
+  setFetchTimeout(15000);
 });

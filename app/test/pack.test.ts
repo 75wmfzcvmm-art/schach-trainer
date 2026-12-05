@@ -34,6 +34,10 @@ describe("validatePack", () => {
   test("rejects version 1 with German message", () => {
     expect(() => validatePack({ ...example, version: 1 })).toThrow(/Version/);
   });
+  test("rejects flat playable lists from format v2", () => {
+    const bad = { ...example, cards: [{ ...example.cards[0], playable: ["d2d3"] }] };
+    expect(() => validatePack(bad)).toThrow(/Karte/);
+  });
   test("rejects card with broken move", () => {
     const bad = { ...example, cards: [{ ...example.cards[0], solution: ["Nf3"] }] };
     expect(() => validatePack(bad)).toThrow(/Karte/);

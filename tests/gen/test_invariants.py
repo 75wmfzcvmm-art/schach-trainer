@@ -91,3 +91,10 @@ def test_catalog_has_16_entries_and_6_repertoire():
 def test_castling_must_use_king_target_square():
     c = card(0, solution=["f3d4", "e5d4", "e1h1"])
     assert any("Schreibweise" in e for e in check_card(c))
+
+
+def test_playable_must_be_legal_at_its_own_step():
+    assert check_card(card(0, playable=[["d2d3"]])) == []
+    assert any("Alternative" in e for e in check_card(card(0, playable=[[], [], ["d2d3"]])))   # mehr Schritte als eigene Züge
+    assert any("Alternative" in e for e in check_card(card(0, playable=[["f3d4"]])))           # = Lösungszug
+    assert any("Alternative" in e for e in check_card(card(0, playable=[["d1h5"]])))            # an Schritt 1 nicht legal

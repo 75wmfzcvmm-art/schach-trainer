@@ -30,7 +30,7 @@ describe("CardSession", () => {
   });
 
   test("playable gives hard result and continues on the intended line", () => {
-    const s = new CardSession({ ...trap, playable: ["f3e5"] });
+    const s = new CardSession({ ...trap, playable: [["f3e5"]] });
     s.start();
     const a = s.play("f3e5");
     expect(a.kind).toBe("playable");
@@ -102,5 +102,25 @@ describe("CardSession edge cases from the old tests", () => {
     const s = new CardSession(mate);
     s.start();
     expect(s.play("b1b8")).toMatchObject({ kind: "correct", done: true });
+  });
+});
+
+
+describe("alternatives belong to their own step", () => {
+  test("an alternative of a later step is wrong at step 1", () => {
+    const s = new CardSession({ ...trap, playable: [[], ["d2d3"]] });
+    s.start();
+    expect(s.play("d2d3").kind).toBe("wrong");
+  });
+  test("an alternative is accepted only at its step", () => {
+    const s = new CardSession({ ...trap, playable: [[], ["d2d3"]] });
+    s.start();
+    s.play("f3d4");
+    expect(s.play("d2d3").kind).toBe("playable");
+  });
+  test("legacy flat playable lists are ignored", () => {
+    const s = new CardSession({ ...trap, playable: ["f3e5"] as unknown as string[][] });
+    s.start();
+    expect(s.play("f3e5").kind).toBe("wrong");
   });
 });

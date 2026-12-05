@@ -9,13 +9,21 @@ let fetcher: Fetcher = (input, init) => fetch(input, init);
 export const setFetcher = (f: Fetcher) => { fetcher = f; };
 
 const base = () => `${import.meta.env.BASE_URL}packs/`;
+let timeoutMs = 15000;
+export const setFetchTimeout = (ms: number) => { timeoutMs = ms; };
 
 async function getJson(name: string): Promise<unknown> {
   let res: Response;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    res = await fetcher(base() + name, { cache: "no-cache" });
+    res = await fetcher(base() + name, { cache: "no-cache", signal: ctrl.signal });
   } catch {
-    throw new Error("Keine Internetverbindung – die Karten können gerade nicht geladen werden.");
+    throw new Error(ctrl.signal.aborted
+      ? "Keine Antwort vom Server – bitte später erneut versuchen."
+      : "Keine Internetverbindung – die Karten können gerade nicht geladen werden.");
+  } finally {
+    clearTimeout(timer);
   }
   if (!res.ok) throw new Error(`Die Karten sind noch nicht verfügbar (${res.status}).`);
   try {
@@ -40,8 +48,8 @@ async function install(slug: string, hash?: string): Promise<number> {
   return upsert.length;
 }
 
-export async function activateEntry(slug: string): Promise<{ added: number }> {
-  const hash = (await fetchIndex().catch(() => null))?.entries.find(e => e.slug === slug)?.hash;
+export async function activateEntry(slug: string, knownHash?: string): Promise<{ added: number }> {
+  const hash = knownHash ?? (await fetchIndex().catch(() => null))?.entries.find(e => e.slug === slug)?.hash;
   const added = await install(slug, hash);
   const s = await loadSettings();
   if (!s.entries.includes(slug)) await saveSettings({ ...s, entries: [...s.entries, slug] });

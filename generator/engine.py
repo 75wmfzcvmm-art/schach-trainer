@@ -90,8 +90,10 @@ class FakeEngine:
     def __init__(self, table: dict[str, list[Line]]):
         self.table = table
         self.calls: list[tuple[str, int]] = []
+        self.multipvs: list[int] = []
 
     def analyse(self, fen: str, depth: int, multipv: int = 1) -> list[Line]:
         epd = chess.Board(fen).epd()
         self.calls.append((epd, depth))
+        self.multipvs.append(multipv)
         return sorted(self.table.get(epd, []), key=lambda l: -l.cp)[:multipv]

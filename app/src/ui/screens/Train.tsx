@@ -17,6 +17,7 @@ import type { BadgeKind } from "../components/Badge";
 import { Board as RealBoard, type BoardProps } from "../components/Board";
 import { Button } from "../components/Button";
 import { Coach, pickPhrase, type Mood } from "../components/Coach";
+import { StorageNotice } from "../components/StorageNotice";
 
 export interface TrainSummary { total: number; correct: number; ms: number; newlyMastered: number }
 
@@ -274,6 +275,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         </div>
         <span class={`combo ${combo >= 2 ? "combo--on" : ""}`} aria-label={`${combo} in Folge`}>×{combo}</span>
       </div>
+      <StorageNotice />
       {deps.timeLimitMs ? <div class="time-bar"><div style={{ width: `${(1 - timeFrac) * 100}%` }} /></div> : null}
       <header class="train__head">
         <span class="eyebrow">{TYPE_LABEL[card.type]} · {SIDE_LABEL[card.side]} am Zug{!card.works ? " · geht das hier?" : ""}</span>

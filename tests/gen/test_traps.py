@@ -42,7 +42,7 @@ def test_trap_card_solution_and_playable():
     assert len(cards) == 1
     c = cards[0]
     assert c.solution == ["f3d4", "e5d4", "e1g1"]
-    assert c.playable == ["d2d3"]
+    assert c.playable == [[], ["d2d3"]]          # Alternativen je eigenem Zug
     assert c.setup_move == MISTAKE and c.fen == fen_after(*PRE) and c.history == PRE
 
 
@@ -98,6 +98,20 @@ def test_trap_avoid_card():
     c = cards[0]
     assert c.type == "trap_avoid"
     assert c.solution[0] == "f1c4" and len(c.solution[0::2]) >= 2
-    assert "f1b5" in c.playable and "f3g5" not in c.playable
+    assert "f1b5" in c.playable[0] and all("f3g5" not in step for step in c.playable)
     c.entry = "italian-game-white"
     assert check_card(c) == []
+
+
+def test_solution_line_stops_when_too_many_good_moves():
+    t = table()
+    t[epd_after(*PRE, MISTAKE, "f3d4", "e5d4")] = [Line(["e1g1"], 210), Line(["d2d3"], 200), Line(["c2c3"], 195),
+                                                    Line(["b1c3"], 190), Line(["h2h3"], 185)]
+    line, _ = solution_line(fen_after(*PRE, MISTAKE), FakeEngine(t), config.DEPTH, min_own=1)
+    assert line == ["f3d4"]                 # 5 Züge innerhalb der Marge: nicht eindeutig prüfbar → Linie endet
+
+
+def test_solution_line_uses_multipv_5():
+    eng = FakeEngine(table())
+    solution_line(fen_after(*PRE, MISTAKE), eng, config.DEPTH)
+    assert eng.multipvs and set(eng.multipvs) <= {1, 5} and 5 in eng.multipvs

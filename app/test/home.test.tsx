@@ -46,3 +46,16 @@ test("active entries show mastered of total", () => {
   expect(screen.getByText("12 von 40 gemeistert")).toBeTruthy();
   expect(screen.getByLabelText("Serie: 4 Tage")).toBeTruthy();
 });
+
+import { dbAvailable } from "../src/data/db";
+import { StorageNotice } from "../src/ui/components/StorageNotice";
+
+test("storage notice appears only when saving is impossible", () => {
+  dbAvailable.value = true;
+  const { container } = render(<StorageNotice />);
+  expect(container.textContent).toBe("");
+  dbAvailable.value = false;
+  render(<StorageNotice />);
+  expect(screen.getByText(/Speichern gerade nicht möglich/)).toBeTruthy();
+  dbAvailable.value = true;
+});

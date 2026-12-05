@@ -53,10 +53,10 @@ def check_card(c: Card) -> list[str]:
         if c.setup_move:
             target.push_uci(c.setup_move)
         task = target.copy()
-        own_legal: set[str] = set()
+        own_legal: list[set[str]] = []
         for i, m in enumerate(c.solution):
             if i % 2 == 0:
-                own_legal |= {x.uci() for x in target.legal_moves}
+                own_legal.append({x.uci() for x in target.legal_moves})
             if m not in {x.uci() for x in target.legal_moves}:
                 return errors + [f"{c.id}: Zug {m} in ungültiger Schreibweise oder illegal"]
             target.push_uci(m)
@@ -70,9 +70,12 @@ def check_card(c: Card) -> list[str]:
         errors.append(f"{c.id}: {own} eigene Züge, erlaubt {lo}–{hi}")
     if len(c.solution) % 2 == 0:
         errors.append(f"{c.id}: Lösung muss mit einem eigenen Zug enden")
-    for p in c.playable:
-        if p not in own_legal or p == c.solution[0]:
-            errors.append(f"{c.id}: Alternative {p} ungültig")
+    if len(c.playable) > len(own_legal):
+        errors.append(f"{c.id}: Alternativen für mehr Schritte als eigene Züge")
+    for step, alts in enumerate(c.playable[:len(own_legal)]):
+        for p in alts:
+            if p not in own_legal[step] or p == c.solution[2 * step]:
+                errors.append(f"{c.id}: Alternative {p} an Schritt {step + 1} ungültig")
     if not c.works and not c.base_id:
         errors.append(f"{c.id}: „geht nicht“ ohne Grundkarte")
     if c.type != "my_mistake" and not c.entry:

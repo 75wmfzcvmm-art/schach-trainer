@@ -21,7 +21,8 @@ export interface Card {
   setupMove: string | null;
   /** UCI, beginnt mit eigenem Zug, dann abwechselnd. */
   solution: string[];
-  playable: string[];
+  /** Gleichwertige Alternativen je eigenem Zug (Index = eigener Zug), z. B. [[], ["d2d3"]]. */
+  playable: string[][];
   baseId: string | null;
   works: boolean;
   /** Nur bei ähnlichen Stellungen: Musterzug in SAN, z. B. "Nxe5". */
@@ -33,8 +34,10 @@ export interface Card {
 
 export interface PackEntry { slug: string; name: string; color: Side }
 
+export const PACK_VERSION = 3;
+
 export interface Pack {
-  version: 2;
+  version: 3;
   generated: string;
   entry: PackEntry;
   cards: Card[];

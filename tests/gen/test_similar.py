@@ -64,7 +64,7 @@ def test_similar_fails_rule_needs_unique_best():
     cards, _ = similar()
     fails = [c for c in cards if not c.works]
     assert len(fails) == 1
-    assert fails[0].solution == ["b5a4", "g8f6", "e1g1"] and fails[0].playable == ["d2d3"]
+    assert fails[0].solution == ["b5a4", "g8f6", "e1g1"] and fails[0].playable == [[], ["d2d3"]]
     assert fails[0].pattern == "Nxd4"
     TABLE_AMBIG = dict(TABLE)
     TABLE_AMBIG[epd_after(*BIRD)] = [Line(["b5a4"], 50), Line(["e1g1"], 0)]
@@ -105,3 +105,4 @@ def test_similar_keymove_works_within_margin():
     }
     cards = find_similar(base, [node(start, 0.4)], FakeEngine(t))
     assert len(cards) == 1 and cards[0].works and cards[0].solution == ["e2e4", "d5e4", "b1c3"]
+    assert "g1f3" in cards[0].playable[0]                 # der Stockfish-Bestzug gilt als „auch gut“
