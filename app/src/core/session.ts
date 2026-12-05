@@ -1,0 +1,85 @@
+/** Logik einer Karte: Vorspiel, Zug prüfen, automatische Gegnerzüge (Design §9.2). */
+import { Chess, type Square } from "chess.js";
+import { applyUci } from "./ids";
+import type { Result } from "./state";
+import type { Card, Side } from "./types";
+
+export interface PlayResult { kind: Result; reply?: string; done: boolean; fen: string }
+
+const ROOK_CASTLE: Record<string, string> = { e1h1: "e1g1", e1a1: "e1c1", e8h8: "e8g8", e8a8: "e8c8" };
+
+export class CardSession {
+  private game = new Chess();
+  private step = 0;
+  private outcome: Result = "correct";
+  readonly isPractice: boolean;
+
+  constructor(readonly card: Card, practice = false) { this.isPractice = practice; }
+
+  start(): { replay: string[]; startFen: string; taskFen: string; orientation: Side } {
+    const fromStart = this.card.type === "line" || this.card.history.length > 0;
+    const startFen = fromStart ? new Chess().fen() : this.card.fen;
+    const replay = [...(fromStart ? this.card.history : []), ...(this.card.setupMove ? [this.card.setupMove] : [])];
+    this.game = new Chess(startFen);
+    for (const m of replay) applyUci(this.game, m);
+    this.step = 0;
+    this.outcome = "correct";
+    return { replay, startFen, taskFen: this.game.fen(), orientation: this.card.side };
+  }
+
+  /** Rochade über das Turmfeld und Umwandlung ohne Buchstabe auf die Lösungsschreibweise bringen. */
+  private normalize(uci: string): string {
+    const piece = this.game.get(uci.slice(0, 2) as Square);
+    if (piece?.type === "k" && ROOK_CASTLE[uci]) return ROOK_CASTLE[uci];
+    if (piece?.type === "p" && uci.length === 4 && (uci[3] === "8" || uci[3] === "1")) {
+      const expected = this.expected();
+      return expected?.startsWith(uci) ? expected : `${uci}q`;
+    }
+    return uci;
+  }
+
+  expected(): string | undefined { return this.card.solution[this.step]; }
+
+  play(raw: string): PlayResult {
+    const uci = this.normalize(raw);
+    const expected = this.expected();
+    if (!expected) return { kind: this.outcome, done: true, fen: this.game.fen() };
+    let kind: Result;
+    if (uci === expected) kind = "correct";
+    else if (this.card.playable.includes(uci) && this.isLegal(uci)) kind = "playable";
+    else {
+      this.outcome = "wrong";
+      return { kind: "wrong", done: false, fen: this.game.fen() };
+    }
+    if (kind === "playable" && this.outcome === "correct") this.outcome = "playable";
+    applyUci(this.game, expected);
+    this.step++;
+    const reply = this.card.solution[this.step];
+    if (reply) {
+      applyUci(this.game, reply);
+      this.step++;
+    }
+    return { kind, reply, done: this.step >= this.card.solution.length, fen: this.game.fen() };
+  }
+
+  private isLegal(uci: string): boolean {
+    return this.game.moves({ verbose: true }).some(m => m.from + m.to + (m.promotion ?? "") === uci);
+  }
+
+  solution(): string[] { return this.card.solution; }
+  result(): Result { return this.outcome; }
+  practice(): CardSession { return new CardSession(this.card, true); }
+  fen(): string { return this.game.fen(); }
+  turn(): Side { return this.game.turn() === "w" ? "white" : "black"; }
+  inCheck(): boolean { return this.game.inCheck(); }
+
+  dests(): Map<string, string[]> {
+    const out = new Map<string, string[]>();
+    for (const m of this.game.moves({ verbose: true })) out.set(m.from, [...(out.get(m.from) ?? []), m.to]);
+    return out;
+  }
+
+  ownProgress(): { done: number; total: number } {
+    return { done: Math.ceil(this.step / 2), total: Math.ceil(this.card.solution.length / 2) };
+  }
+}

@@ -1,0 +1,89 @@
+import { describe, expect, test } from "vitest";
+import { Chess } from "chess.js";
+import example from "../../schema/fixtures/example-pack.json";
+import { CardSession } from "../src/core/session";
+import type { Card } from "../src/core/types";
+
+const [trap, line] = example.cards as Card[];
+const START = new Chess().fen();
+
+describe("CardSession", () => {
+  test("replay ends exactly in task position", () => {
+    const s = new CardSession(trap);
+    const r = s.start();
+    expect(r.startFen).toBe(START);
+    expect(r.replay).toEqual([...trap.history, "c6d4"]);
+    const g = new Chess(trap.fen);
+    g.move({ from: "c6", to: "d4" });
+    expect(r.taskFen).toBe(g.fen());
+    expect(r.orientation).toBe("white");
+  });
+
+  test("correct sequence auto replies until done", () => {
+    const s = new CardSession(trap);
+    s.start();
+    const a = s.play("f3d4");
+    expect(a).toMatchObject({ kind: "correct", reply: "e5d4", done: false });
+    const b = s.play("e1g1");
+    expect(b).toMatchObject({ kind: "correct", done: true });
+    expect(s.result()).toBe("correct");
+  });
+
+  test("playable gives hard result and continues on the intended line", () => {
+    const s = new CardSession({ ...trap, playable: ["f3e5"] });
+    s.start();
+    const a = s.play("f3e5");
+    expect(a.kind).toBe("playable");
+    expect(a.reply).toBe("e5d4");
+    expect(s.expected()).toBe("e1g1");
+    s.play("e1g1");
+    expect(s.result()).toBe("playable");
+  });
+
+  test("wrong move reports wrong and keeps position", () => {
+    const s = new CardSession(trap);
+    const { taskFen } = s.start();
+    const r = s.play("d2d3");
+    expect(r).toMatchObject({ kind: "wrong", done: false, fen: taskFen });
+    expect(s.result()).toBe("wrong");
+    s.play("f3d4");
+    s.play("e1g1");
+    expect(s.result()).toBe("wrong");
+  });
+
+  test("castling via rook square counts as correct", () => {
+    const s = new CardSession(trap);
+    s.start();
+    s.play("f3d4");
+    expect(s.play("e1h1")).toMatchObject({ kind: "correct", done: true });
+  });
+
+  test("promotion defaults to queen and matches solution", () => {
+    const promo: Card = { ...trap, history: [], fen: "8/P6k/8/8/8/8/8/K7 w - - 0 1", setupMove: null, solution: ["a7a8q", "h7g6", "a8a1"] };
+    const s = new CardSession(promo);
+    s.start();
+    expect(s.play("a7a8").kind).toBe("correct");
+  });
+
+  test("practice mode is ungraded and repeats until clean", () => {
+    const s = new CardSession(trap).practice();
+    s.start();
+    expect(s.isPractice).toBe(true);
+    expect(s.play("d2d3").kind).toBe("wrong");
+    expect(s.play("f3d4").kind).toBe("correct");
+  });
+
+  test("line card for black starts after setup move", () => {
+    const black: Card = { ...line, side: "black", setupMove: "e2e4", solution: ["e7e5", "g1f3", "b8c6"] };
+    const r = new CardSession(black).start();
+    expect(r.replay).toEqual(["e2e4"]);
+    expect(r.orientation).toBe("black");
+  });
+
+  test("legal destinations for the board", () => {
+    const s = new CardSession(trap);
+    s.start();
+    expect(s.dests().get("f3")).toContain("d4");
+    expect(s.ownProgress()).toEqual({ done: 0, total: 2 });
+  });
+});
