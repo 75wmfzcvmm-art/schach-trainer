@@ -21,7 +21,20 @@ export async function importCards(file: CardFile): Promise<{ added: number; upda
 
 /** Karten speichern/ersetzen (Lernstand liegt getrennt und bleibt). */
 export async function putCards(cards: Card[]): Promise<void> {
-  await setMany(cards.map(c => [c.id, c]), cardsDb);
+  const old = await getMany<Card | undefined>(cards.map(c => c.id), cardsDb);
+  await setMany(cards.map((c, i) => [c.id, mergeMistake(old[i], c)]), cardsDb);
+}
+
+/** Fehler-Infos zusammenführen: Partien vereinigen, je Zug die höchste Anzahl behalten. */
+function mergeMistake(old: Card | undefined, c: Card): Card {
+  if (!old?.mistake || !c.mistake) return c;
+  const played = new Map(old.mistake.played.map(p => [p.uci, p]));
+  for (const p of c.mistake.played) {
+    const o = played.get(p.uci);
+    if (!o || p.count > o.count) played.set(p.uci, p);
+  }
+  const games = [...new Set([...old.mistake.games, ...c.mistake.games])];
+  return { ...c, gameUrl: games[0] ?? c.gameUrl, mistake: { played: [...played.values()], games } };
 }
 
 export async function getCards(filter: { openingName?: string; types?: CardType[] } = {}): Promise<Card[]> {

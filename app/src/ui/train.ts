@@ -17,7 +17,7 @@ export interface TrainActions {
 
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
 
-function dests(fen: string): Map<Key, Key[]> {
+export function dests(fen: string): Map<Key, Key[]> {
   const m = new Map<Key, Key[]>();
   for (const mv of new Chess(fen).moves({ verbose: true })) {
     const list = m.get(mv.from as Key) ?? [];

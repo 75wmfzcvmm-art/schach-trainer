@@ -97,5 +97,6 @@ export function mistakeNote(card: { mistake?: { played: { uci?: string; san: str
   if (!card.mistake) return "";
   const parts = [...card.mistake.played].sort((a, b) => b.count - a.count).map(p => `${p.count}× ${p.san}`);
   const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} und ${parts.at(-1)}` : parts[0];
-  return `Du hast hier ${list} gespielt (${card.mistake.games.length} Partien).`;
+  const n = card.mistake.games.length;
+  return `Du hast hier ${list} gespielt (${n} ${n === 1 ? "Partie" : "Partien"}).`;
 }

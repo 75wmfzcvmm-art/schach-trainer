@@ -68,3 +68,15 @@ describe("db (chess.com)", () => {
   });
 });
 
+describe("putCards merges mistake info", () => {
+  beforeEach(async () => { await clearAll(); });
+  it("keeps the richer record when a single-game card is saved over a repeated one", async () => {
+    await putCards([card("m", { type: "my_mistake", mistake: { played: [{ uci: "g8f6", san: "Sf6", count: 2 }, { uci: "g7g6", san: "g6", count: 1 }], games: ["a", "b", "c"] } })]);
+    await putCards([card("m", { type: "my_mistake", mistake: { played: [{ uci: "g8f6", san: "Sf6", count: 1 }], games: ["a"] } })]);
+    const m = (await getCards())[0].mistake!;
+    expect(m.games).toEqual(["a", "b", "c"]);
+    expect(m.played).toContainEqual({ uci: "g8f6", san: "Sf6", count: 2 });
+    expect(m.played).toContainEqual({ uci: "g7g6", san: "g6", count: 1 });
+  });
+});
+

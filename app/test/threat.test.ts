@@ -85,6 +85,9 @@ describe("mistakeNote", () => {
     const note = mistakeNote({ mistake: { played: [{ uci: "f1c4", san: "Lc4", count: 2 }, { uci: "d2d4", san: "d4", count: 1 }], games: ["a", "b"] } });
     expect(note).toBe("Du hast hier 2× Lc4 und 1× d4 gespielt (2 Partien).");
   });
+  it("uses singular for one game", () => {
+    expect(mistakeNote({ mistake: { played: [{ uci: "a", san: "Sf6", count: 1 }], games: ["a"] } })).toBe("Du hast hier 1× Sf6 gespielt (1 Partie).");
+  });
   it("is empty for other cards", () => {
     expect(mistakeNote({})).toBe("");
   });

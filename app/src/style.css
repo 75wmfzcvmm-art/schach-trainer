@@ -55,3 +55,17 @@ label.check { justify-content: flex-start; } label input[type=number] { width: 9
 .legacy { margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: #4a3b1c; color: #f0d48a; font-size: 0.85rem; }
 .mistake-note { margin-top: 6px; font-size: 0.85rem; color: #e8c38a; }
 .mistake-note a { color: #9cc3ff; }
+.games { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.game { display: flex; justify-content: space-between; gap: 8px; padding: 12px; border-radius: 8px; border: 1px solid #333; background: var(--card); color: var(--fg); text-align: left; font-size: .95rem; }
+.analysewrap { display: flex; gap: 6px; }
+.analysewrap .boardwrap { flex: 1; }
+.evalbar { width: 14px; background: #333; border-radius: 4px; display: flex; flex-direction: column-reverse; overflow: hidden; }
+.evalfill { background: #eee; transition: height .3s; height: 50%; }
+.movelist { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 70px; }
+.movelist .mv { padding: 4px 6px; border-radius: 5px; border: 0; background: #2a2824; color: var(--fg); font-size: .85rem; }
+.movelist .mv.on { outline: 2px solid var(--accent); }
+.mv.v-blunder, .mv.v-miss { background: #5a2420; } .mv.v-mistake { background: #5a3a1c; } .mv.v-inaccuracy { background: #4a461c; }
+.mv.v-brilliant, .mv.v-great { background: #1c3f5a; }
+.buttons.nav { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.trainhead a { color: #9cc3ff; margin-left: auto; }
+p.small { font-size: .75rem; }
