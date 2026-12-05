@@ -4,7 +4,7 @@ import type { Key } from "chessground/types";
 import { Chess, type Square } from "chess.js";
 import { h, TYPE_LABEL } from "./dom";
 import { CardSession } from "../trainer";
-import { describeThreat, formatHistory, progressLabel, isLegacyCard } from "../analysis";
+import { describeThreat, formatHistory, progressLabel, isLegacyCard, mistakeNote } from "../analysis";
 import { engine } from "../engine";
 import type { Card } from "../types";
 import type { Result } from "../db";
@@ -103,6 +103,8 @@ export function renderTrain(root: HTMLElement, queue: Card[], settings: Settings
       card.type === "line" ? "Ab Zug 1 – spiel deine Eröffnung." : formatHistory(shown, card.history?.length ? undefined : card.fen),
       card.history?.length ? h("button", { class: "small", onclick: () => replayPath() }, "Weg ansehen") : "",
       card.gameUrl ? h("a", { href: card.gameUrl, target: "_blank", rel: "noopener" }, " Partie ↗") : "",
+      card.mistake ? h("div", { class: "mistake-note" }, mistakeNote(card),
+        ...card.mistake.games.slice(0, 5).map((u, i) => h("a", { href: u, target: "_blank", rel: "noopener" }, ` Partie ${i + 1} ↗`))) : "",
       isLegacyCard(card) ? h("div", { class: "legacy" }, "Alte Karte – ohne Zugfolge und Variante. Karten mit dem neuen Generator neu erzeugen und importieren.") : "",
     );
     if (!cg) cg = Chessground(boardEl, { orientation, coordinates: true, animation: { duration: 250 } });

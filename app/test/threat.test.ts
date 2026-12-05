@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseInfo, describeThreat, formatHistory, progressLabel, isLegacyCard, parseMulti } from "../src/analysis";
+import { parseInfo, describeThreat, formatHistory, progressLabel, isLegacyCard, parseMulti, mistakeNote } from "../src/analysis";
 
 describe("parseInfo", () => {
   it("reads score and pv from the deepest info line", () => {
@@ -77,5 +77,15 @@ describe("parseMulti", () => {
   });
   it("treats lines without multipv as index 1", () => {
     expect(parseMulti(["info depth 5 score cp 10 pv a2a3"])[0].move).toBe("a2a3");
+  });
+});
+
+describe("mistakeNote", () => {
+  it("says what you played here and how often", () => {
+    const note = mistakeNote({ mistake: { played: [{ uci: "f1c4", san: "Lc4", count: 2 }, { uci: "d2d4", san: "d4", count: 1 }], games: ["a", "b"] } });
+    expect(note).toBe("Du hast hier 2× Lc4 und 1× d4 gespielt (2 Partien).");
+  });
+  it("is empty for other cards", () => {
+    expect(mistakeNote({})).toBe("");
   });
 });

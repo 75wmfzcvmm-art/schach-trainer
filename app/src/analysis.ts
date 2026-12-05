@@ -91,3 +91,11 @@ export function progressLabel(done: number, total: number): { text: string; perc
 export function isLegacyCard(card: { history?: unknown }): boolean {
   return !("history" in card);
 }
+
+/** Hinweis für Fehler-Karten: was in deinen Partien hier gespielt wurde. */
+export function mistakeNote(card: { mistake?: { played: { uci?: string; san: string; count: number }[]; games: string[] } }): string {
+  if (!card.mistake) return "";
+  const parts = [...card.mistake.played].sort((a, b) => b.count - a.count).map(p => `${p.count}× ${p.san}`);
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} und ${parts.at(-1)}` : parts[0];
+  return `Du hast hier ${list} gespielt (${card.mistake.games.length} Partien).`;
+}

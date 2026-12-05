@@ -24,7 +24,7 @@ export function matchesOpening(c: Card, selected: string[]): boolean {
 }
 
 function eligible(c: Card, s: Settings): boolean {
-  if (!matchesOpening(c, s.openings)) return false;
+  if (c.type !== "my_mistake" && !matchesOpening(c, s.openings)) return false;
   if (!s.types.includes(c.type)) return false;
   if (c.type === "motif" && (c.difficulty < s.ratingRange[0] || c.difficulty > s.ratingRange[1])) return false;
   return true;

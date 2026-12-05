@@ -19,6 +19,11 @@ export async function importCards(file: CardFile): Promise<{ added: number; upda
   return { added: file.cards.length - updated, updated };
 }
 
+/** Karten speichern/ersetzen (Lernstand liegt getrennt und bleibt). */
+export async function putCards(cards: Card[]): Promise<void> {
+  await setMany(cards.map(c => [c.id, c]), cardsDb);
+}
+
 export async function getCards(filter: { openingName?: string; types?: CardType[] } = {}): Promise<Card[]> {
   const all = await values<Card>(cardsDb);
   return all

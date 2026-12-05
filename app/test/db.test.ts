@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { createEmptyCard } from "ts-fsrs";
 import type { Card, CardFile } from "../src/types";
-import { clearAll, exportBackup, getCards, getState, importBackup, importCards, putState } from "../src/db";
+import { clearAll, exportBackup, getCards, getState, importBackup, importCards, putCards, putMeta, putState } from "../src/db";
+import { loadSettings } from "../src/settings";
 
 const card = (id: string, extra: Partial<Card> = {}): Card => ({
   id, type: "trap_punish", openingEco: "C40", openingName: "King's Knight Opening",
@@ -48,3 +49,22 @@ describe("db", () => {
     expect(st?.due instanceof Date).toBe(true);
   });
 });
+
+describe("db (chess.com)", () => {
+  beforeEach(async () => { await clearAll(); });
+  it("putCards replaces a card with the same id and keeps its state", async () => {
+    await putCards([card("m", { type: "my_mistake", solution: ["a2a3"] })]);
+    await putState("m", { ...createEmptyCard(), lastResult: "wrong" });
+    await putCards([card("m", { type: "my_mistake", solution: ["b2b3"] })]);
+    expect((await getCards())[0].solution).toEqual(["b2b3"]);
+    expect((await getState("m"))!.lastResult).toBe("wrong");
+  });
+  it("old settings get the new defaults", async () => {
+    await putMeta("settings", { newPerDay: 5, types: ["line"] });
+    const s = await loadSettings();
+    expect(s.newPerDay).toBe(5);
+    expect(s.gameCount).toBe(30);
+    expect(s.types).toEqual(["line", "my_mistake"]);
+  });
+});
+

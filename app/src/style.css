@@ -53,3 +53,5 @@ label.check { justify-content: flex-start; } label input[type=number] { width: 9
 .buttons .start { margin: 10px 0; }
 
 .legacy { margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: #4a3b1c; color: #f0d48a; font-size: 0.85rem; }
+.mistake-note { margin-top: 6px; font-size: 0.85rem; color: #e8c38a; }
+.mistake-note a { color: #9cc3ff; }
