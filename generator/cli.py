@@ -103,12 +103,15 @@ def main(argv: list[str] | None = None) -> int:
     who = g.add_mutually_exclusive_group(required=True)
     who.add_argument("--entry")
     who.add_argument("--all", action="store_true")
+    who.add_argument("--repertoire", action="store_true", help="nur die 6 Repertoire-Eröffnungen")
     g.add_argument("--out", type=Path, default=PACKS)
     g.add_argument("--puzzles", type=Path)
     c = sub.add_parser("check", help="Paketdatei prüfen")
     c.add_argument("file", type=Path)
     o = sub.add_parser("openings", help="Eröffnungsliste für die App schreiben")
     o.add_argument("--out", type=Path, default=ROOT / "app" / "public" / "openings.json")
+    sub.add_parser("list", help="Katalog-Slugs als JSON (für den Workflow)").add_argument(
+        "--select", default="all", help="all | repertoire | <slug>")
     m = sub.add_parser("measure-similar", help="Ähnliche Stellungen je Muster zählen")
     m.add_argument("--entry", required=True)
     m.add_argument("--report", type=Path)
@@ -127,6 +130,12 @@ def main(argv: list[str] | None = None) -> int:
 
     catalog = load_catalog(ROOT / "catalog.json")
     by_slug = {e.slug: e for e in catalog}
+    if args.cmd == "list":
+        sel = args.select
+        chosen = catalog if sel == "all" else [e for e in catalog if e.repertoire] if sel == "repertoire" \
+            else [by_slug[s] for s in sel.split(",") if s in by_slug]
+        print(json.dumps([e.slug for e in chosen]))
+        return 0 if chosen else 2
     slug = getattr(args, "entry", None)
     if slug and slug not in by_slug:
         print(f"Unbekannter Eintrag {slug}. Bekannt: {', '.join(by_slug)}", file=sys.stderr)
@@ -135,7 +144,8 @@ def main(argv: list[str] | None = None) -> int:
     explorer, engine = _tools()
     try:
         if args.cmd == "generate":
-            entries = catalog if args.all else [by_slug[slug]]
+            entries = catalog if args.all else [e for e in catalog if e.repertoire] if args.repertoire \
+                else [by_slug[slug]]
             return run_generate(entries, args.out, openings, explorer, engine, args.puzzles, catalog=catalog)
         return measure_similar(by_slug[slug], openings, explorer, engine, args.report)
     finally:

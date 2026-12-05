@@ -83,3 +83,11 @@ def test_check_command_reports_violations(tmp_path, capsys):
     path.write_text(json.dumps(bad))
     assert main(["check", str(path)]) == 1
     assert "000000000000" in capsys.readouterr().out
+
+
+def test_list_command_selects_entries(capsys):
+    assert main(["list", "--select", "repertoire"]) == 0
+    assert len(json.loads(capsys.readouterr().out)) == 6
+    assert main(["list", "--select", "slav-defense-black,unbekannt"]) == 0
+    assert json.loads(capsys.readouterr().out) == ["slav-defense-black"]
+    assert main(["list", "--select", "unbekannt"]) == 2
