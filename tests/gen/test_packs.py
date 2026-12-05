@@ -1,0 +1,85 @@
+import copy
+import json
+from pathlib import Path
+
+from generator.cli import main, run_generate
+from generator.invariants import Entry
+from generator.model import card_from_json
+from generator.openings import load_openings
+from generator.packs import build_pack, update_index, write_pack
+
+ROOT = Path(__file__).resolve().parents[2]
+EXAMPLE = json.loads((ROOT / "schema/fixtures/example-pack.json").read_text())
+ENTRY = Entry("italian-game-white", "Italian Game", "Italian Game", "white", True)
+OPENINGS = load_openings()
+
+
+def raw_cards():
+    cards = [card_from_json(copy.deepcopy(d)) for d in EXAMPLE["cards"]]
+    for c in cards:
+        c.entry, c.opening_name, c.variation = "", "", ""
+    return cards
+
+
+def test_pack_fills_entry_and_variation():
+    pack = build_pack(ENTRY, raw_cards(), OPENINGS)
+    assert pack["entry"] == {"slug": "italian-game-white", "name": "Italian Game", "color": "white"}
+    trap = pack["cards"][0]
+    assert trap["entry"] == "italian-game-white" and trap["openingName"] == "Italian Game"
+    assert trap["variation"] == "Italian Game: Blackburne-Kostić Gambit"
+
+
+def test_pack_has_no_invalid_cards():
+    cards = raw_cards()
+    bad = copy.deepcopy(cards[0])
+    bad.id = "000000000000"
+    report: list[str] = []
+    pack = build_pack(ENTRY, cards + [bad], OPENINGS, report)
+    assert [c["id"] for c in pack["cards"]] == [cards[0].id, cards[1].id]
+    assert any("000000000000" in r for r in report)
+
+
+def test_pack_drops_duplicates_and_orphan_variants():
+    cards = raw_cards()
+    orphan = copy.deepcopy(cards[0])
+    orphan.base_id = "ffffffffffff"
+    pack = build_pack(ENTRY, cards + [copy.deepcopy(cards[0]), orphan], OPENINGS)
+    assert len(pack["cards"]) == 2
+
+
+def test_index_lists_counts_and_hash(tmp_path):
+    write_pack(tmp_path, build_pack(ENTRY, raw_cards(), OPENINGS))
+    other = Entry("slav-defense-black", "Slav Defense", "Slav Defense", "black", True)
+    update_index(tmp_path, [ENTRY, other])
+    index = json.loads((tmp_path / "index.json").read_text())
+    assert index["version"] == 2
+    first, second = index["entries"]
+    assert first["counts"] == {"trap_punish": 1, "line": 1} and len(first["hash"]) == 64
+    assert second["slug"] == "slav-defense-black" and second["hash"] == "" and second["counts"] == {}
+
+
+def test_generate_continues_after_failed_entry(tmp_path):
+    other = Entry("slav-defense-black", "Slav Defense", "Slav Defense", "black", True)
+
+    def fake_generate(entry, **kw):
+        if entry.slug == ENTRY.slug:
+            raise RuntimeError("Lichess weg")
+        return []
+
+    code = run_generate([ENTRY, other], tmp_path, OPENINGS, explorer=None, engine=None, generate=fake_generate)
+    assert code == 3
+    assert (tmp_path / "slav-defense-black.json").exists()
+    assert not (tmp_path / "italian-game-white.json").exists()
+
+
+def test_check_command_reports_violations(tmp_path, capsys):
+    good = tmp_path / "good.json"
+    good.write_text(json.dumps(EXAMPLE))
+    assert main(["check", str(good)]) == 0
+    assert "0 Verstöße" in capsys.readouterr().out
+    bad = copy.deepcopy(EXAMPLE)
+    bad["cards"][0]["id"] = "000000000000"
+    path = tmp_path / "bad.json"
+    path.write_text(json.dumps(bad))
+    assert main(["check", str(path)]) == 1
+    assert "000000000000" in capsys.readouterr().out

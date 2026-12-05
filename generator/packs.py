@@ -1,0 +1,64 @@
+"""Kartenpakete und Index schreiben (Design §7.9)."""
+from __future__ import annotations
+
+import hashlib
+import json
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .invariants import Entry, check_card
+from .model import PACK_VERSION, Card, card_to_json
+from .openings import Opening, variation_name
+
+
+def _path_to_task(c: Card) -> list[str]:
+    if c.type == "line":
+        return ([c.setup_move] if c.setup_move else []) + c.solution
+    return c.history + ([c.setup_move] if c.setup_move else [])
+
+
+def build_pack(entry: Entry, cards: list[Card], openings: list[Opening], report: list[str] | None = None) -> dict:
+    report = report if report is not None else []
+    kept: dict[str, Card] = {}
+    for c in sorted(cards, key=lambda c: c.base_id is not None):     # Grundkarten zuerst
+        if c.id in kept:
+            continue
+        c.entry, c.opening_name = entry.slug, entry.name
+        c.variation = variation_name(_path_to_task(c), openings) or entry.name
+        if c.base_id and c.base_id not in kept:
+            report.append(f"{c.id}: verworfen – Grundkarte {c.base_id} fehlt")
+            continue
+        errors = check_card(c)
+        if errors:
+            report.extend(f"verworfen – {e}" for e in errors)
+            continue
+        kept[c.id] = c
+    return {"version": PACK_VERSION, "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "entry": {"slug": entry.slug, "name": entry.name, "color": entry.color},
+            "cards": [card_to_json(c) for c in kept.values()]}
+
+
+def write_pack(out_dir: Path | str, pack: dict) -> Path:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / f"{pack['entry']['slug']}.json"
+    path.write_text(json.dumps(pack, ensure_ascii=False, separators=(",", ":")))
+    return path
+
+
+def update_index(out_dir: Path | str, catalog: list[Entry]) -> Path:
+    out = Path(out_dir)
+    entries = []
+    for e in catalog:
+        path = out / f"{e.slug}.json"
+        item = {"slug": e.slug, "name": e.name, "color": e.color, "counts": {}, "generated": "", "hash": ""}
+        if path.exists():
+            raw = path.read_bytes()
+            pack = json.loads(raw)
+            item.update(counts=dict(Counter(c["type"] for c in pack["cards"])), generated=pack["generated"],
+                        hash=hashlib.sha256(raw).hexdigest())
+        entries.append(item)
+    path = out / "index.json"
+    path.write_text(json.dumps({"version": PACK_VERSION, "entries": entries}, ensure_ascii=False, indent=1))
+    return path

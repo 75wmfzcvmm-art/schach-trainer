@@ -1,0 +1,161 @@
+"""Kommandozeile: python -m generator <befehl> …"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+from typing import Callable
+
+from . import config
+from .engine import StockfishEngine, find_stockfish
+from .explorer import Explorer, load_token
+from .invariants import Entry, check_pack, load_catalog
+from .keymoves import find_key_moves
+from .lines import find_lines
+from .model import Card
+from .motifs import fetch_histories, motif_cards, opening_tag, select_puzzles
+from .openings import export_app_openings, find_opening, load_openings
+from .packs import build_pack, update_index, write_pack
+from .similar import find_similar
+from .traps import find_trap_avoid, find_trap_punish
+from .tree import walk_tree
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKS = ROOT / "app" / "public" / "packs"
+CACHE = ROOT / ".cache"
+
+
+def generate_entry(entry: Entry, explorer, engine, openings, puzzles: Path | None = None,
+                   depth: int = config.DEPTH, save: Callable[[list[Card]], None] = lambda c: None,
+                   log: Callable[[str], None] = print) -> list[Card]:
+    opening = find_opening(entry.opening, openings)
+    log(f"{entry.name} ({entry.color}): Baum aufbauen …")
+    nodes = walk_tree(opening, entry.color, explorer, engine)
+    log(f"  {len(nodes)} Stellungen")
+    cards: list[Card] = []
+    for label, finder in [("Fallen bestrafen", lambda: find_trap_punish(nodes, engine, entry.color, depth)),
+                          ("Fallen vermeiden", lambda: find_trap_avoid(nodes, engine, explorer, entry.color, depth)),
+                          ("Schlüsselzüge", lambda: find_key_moves(nodes, explorer, engine, entry.color, depth)),
+                          ("Linien", lambda: find_lines(nodes, entry.color))]:
+        found = finder()
+        log(f"  {label}: {len(found)}")
+        cards += found
+        save(cards)
+    bases = [c for c in cards if c.type in ("trap_punish", "key_move")]
+    for i, base in enumerate(bases, 1):
+        similar = find_similar(base, nodes, engine)
+        log(f"  Ähnliche Stellungen {i}/{len(bases)} ({base.solution[0]}): "
+            f"{sum(c.works for c in similar)} geht, {sum(not c.works for c in similar)} geht nicht")
+        cards += similar
+        save(cards)
+    if puzzles:
+        picked = select_puzzles(puzzles, opening_tag(entry.opening), entry.color)
+        histories = fetch_histories([p.game_id for p in picked], token=load_token(ROOT / ".env"))
+        motifs = motif_cards(picked, histories)
+        log(f"  Motive: {len(motifs)} von {len(picked)} Puzzles")
+        cards += motifs
+        save(cards)
+    return cards
+
+
+def run_generate(entries: list[Entry], out_dir: Path, openings, explorer, engine, puzzles: Path | None = None,
+                 generate: Callable = generate_entry, catalog: list[Entry] | None = None) -> int:
+    failed = []
+    for entry in entries:
+        report: list[str] = []
+
+        def save(cards: list[Card], entry=entry) -> None:
+            write_pack(out_dir, build_pack(entry, list(cards), openings, []))
+
+        try:
+            cards = generate(entry, explorer=explorer, engine=engine, openings=openings, puzzles=puzzles, save=save)
+        except KeyboardInterrupt:
+            print("Abgebrochen – Zwischenstand ist gespeichert.")
+            raise
+        except (RuntimeError, ValueError, OSError) as e:
+            print(f"FEHLER bei {entry.name}: {e}", file=sys.stderr)
+            failed.append(entry.slug)
+            continue
+        pack = build_pack(entry, cards, openings, report)
+        write_pack(out_dir, pack)
+        counts = Counter(c["type"] for c in pack["cards"])
+        print(f"{entry.slug}: {len(pack['cards'])} Karten {dict(counts)}; verworfen: {len(report)}")
+        for line in report[:20]:
+            print(f"  {line}")
+    update_index(out_dir, catalog or entries)
+    return 3 if failed else 0
+
+
+def _tools():
+    token = load_token(ROOT / ".env")
+    CACHE.mkdir(exist_ok=True)
+    explorer = Explorer(token, CACHE / "explorer.sqlite")
+    engine = StockfishEngine(find_stockfish(), CACHE / "engine.sqlite")
+    return explorer, engine
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m generator")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    g = sub.add_parser("generate", help="Kartenpakete erzeugen")
+    who = g.add_mutually_exclusive_group(required=True)
+    who.add_argument("--entry")
+    who.add_argument("--all", action="store_true")
+    g.add_argument("--out", type=Path, default=PACKS)
+    g.add_argument("--puzzles", type=Path)
+    c = sub.add_parser("check", help="Paketdatei prüfen")
+    c.add_argument("file", type=Path)
+    o = sub.add_parser("openings", help="Eröffnungsliste für die App schreiben")
+    o.add_argument("--out", type=Path, default=ROOT / "app" / "public" / "openings.json")
+    m = sub.add_parser("measure-similar", help="Ähnliche Stellungen je Muster zählen")
+    m.add_argument("--entry", required=True)
+    m.add_argument("--report", type=Path)
+    args = ap.parse_args(argv)
+
+    if args.cmd == "check":
+        errors = check_pack(json.loads(args.file.read_text()))
+        for e in errors:
+            print(e)
+        print(f"{len(errors)} Verstöße")
+        return 1 if errors else 0
+    if args.cmd == "openings":
+        export_app_openings(args.out, load_openings())
+        print(f"geschrieben: {args.out}")
+        return 0
+
+    catalog = load_catalog(ROOT / "catalog.json")
+    by_slug = {e.slug: e for e in catalog}
+    slug = getattr(args, "entry", None)
+    if slug and slug not in by_slug:
+        print(f"Unbekannter Eintrag {slug}. Bekannt: {', '.join(by_slug)}", file=sys.stderr)
+        return 2
+    openings = load_openings()
+    explorer, engine = _tools()
+    try:
+        if args.cmd == "generate":
+            entries = catalog if args.all else [by_slug[slug]]
+            return run_generate(entries, args.out, openings, explorer, engine, args.puzzles, catalog=catalog)
+        return measure_similar(by_slug[slug], openings, explorer, engine, args.report)
+    finally:
+        engine.close()
+
+
+def measure_similar(entry: Entry, openings, explorer, engine, report: Path | None) -> int:
+    nodes = walk_tree(find_opening(entry.opening, openings), entry.color, explorer, engine)
+    bases = find_trap_punish(nodes, engine, entry.color) + find_key_moves(nodes, explorer, engine, entry.color)
+    rows = []
+    for b in bases:
+        sim = find_similar(b, nodes, engine)
+        rows.append((b.type, b.solution[0], sum(c.works for c in sim), sum(not c.works for c in sim)))
+    avg = sum(w + f for _, _, w, f in rows) / len(rows) if rows else 0.0
+    lines = [f"# Messlauf ähnliche Stellungen – {entry.name} ({entry.color})", "",
+             f"Stellungen im Baum: {len(nodes)} · Grundkarten: {len(rows)} · Schnitt je Muster: {avg:.2f}", "",
+             "| Typ | Musterzug | geht | geht nicht |", "|---|---|---|---|"]
+    lines += [f"| {t} | {m} | {w} | {f} |" for t, m, w, f in rows]
+    text = "\n".join(lines) + "\n"
+    print(text)
+    if report:
+        report.write_text(text)
+    return 0
