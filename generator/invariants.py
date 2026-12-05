@@ -51,7 +51,10 @@ def check_card(c: Card) -> list[str]:
         if c.setup_move:
             target.push_uci(c.setup_move)
         task = target.copy()
-        for m in c.solution:
+        own_legal: set[str] = set()
+        for i, m in enumerate(c.solution):
+            if i % 2 == 0:
+                own_legal |= {x.uci() for x in target.legal_moves}
             target.push_uci(m)
     except ValueError:
         return errors + [f"{c.id}: Lösung oder Vorzug illegal"]
@@ -63,9 +66,8 @@ def check_card(c: Card) -> list[str]:
         errors.append(f"{c.id}: {own} eigene Züge, erlaubt {lo}–{hi}")
     if len(c.solution) % 2 == 0:
         errors.append(f"{c.id}: Lösung muss mit einem eigenen Zug enden")
-    legal = {m.uci() for m in task.legal_moves}
     for p in c.playable:
-        if p not in legal or p == c.solution[0]:
+        if p not in own_legal or p == c.solution[0]:
             errors.append(f"{c.id}: Alternative {p} ungültig")
     if not c.works and not c.base_id:
         errors.append(f"{c.id}: „geht nicht“ ohne Grundkarte")

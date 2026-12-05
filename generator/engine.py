@@ -72,6 +72,18 @@ class StockfishEngine:
         self.db.close()
 
 
+def eval_after(fen: str, uci: str, engine: Engine, depth: int) -> int:
+    """Bewertung nach `uci` aus Sicht der Seite, die gezogen hat."""
+    board = chess.Board(fen)
+    board.push_uci(uci)
+    if board.is_checkmate():
+        return config.MATE_CP
+    if board.is_game_over():
+        return 0
+    lines = engine.analyse(board.fen(), depth=depth)
+    return -lines[0].cp if lines else 0
+
+
 class FakeEngine:
     """Feste Antworten je EPD; merkt sich (EPD, Tiefe) jedes Aufrufs."""
 

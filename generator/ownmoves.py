@@ -2,15 +2,7 @@
 import chess
 
 from . import config
-
-
-def _eval_after(fen: str, uci: str, engine, depth: int) -> int:
-    board = chess.Board(fen)
-    board.push_uci(uci)
-    lines = engine.analyse(board.fen(), depth=depth)
-    if not lines:  # Matt oder Patt nach dem Zug
-        return config.MATE_CP if board.is_checkmate() else 0
-    return -lines[0].cp
+from .engine import eval_after
 
 
 def choose_own_move(fen: str, explorer, engine, depth: int = config.DEPTH) -> str:
@@ -26,6 +18,6 @@ def choose_own_move(fen: str, explorer, engine, depth: int = config.DEPTH) -> st
         candidate = strong[0].uci
         if candidate == best[0].moves[0]:
             return candidate
-        if best[0].cp - _eval_after(fen, candidate, engine, depth) <= config.PLAYABLE_MARGIN_CP:
+        if best[0].cp - eval_after(fen, candidate, engine, depth) <= config.PLAYABLE_MARGIN_CP:
             return candidate
     return best[0].moves[0]
