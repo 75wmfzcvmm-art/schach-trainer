@@ -1,0 +1,49 @@
+/** Spiegelbild von generator/model.py (Paketformat v2, Design §7.9). */
+export type CardType = "trap_punish" | "trap_avoid" | "key_move" | "motif" | "line" | "my_mistake";
+export type Side = "white" | "black";
+
+export const CARD_TYPES: CardType[] = ["trap_punish", "trap_avoid", "key_move", "motif", "line", "my_mistake"];
+
+export interface MistakeOccurrence { gameUrl: string; played: string; san: string }
+
+export interface Card {
+  id: string;
+  type: CardType;
+  /** Slug des Katalog-Eintrags, bei my_mistake "". */
+  entry: string;
+  openingName: string;
+  variation: string;
+  /** Stellung vor setupMove (falls vorhanden), sonst Stellung mit `side` am Zug. */
+  fen: string;
+  side: Side;
+  /** UCI-Züge ab Grundstellung bis `fen`. */
+  history: string[];
+  setupMove: string | null;
+  /** UCI, beginnt mit eigenem Zug, dann abwechselnd. */
+  solution: string[];
+  playable: string[];
+  baseId: string | null;
+  works: boolean;
+  /** Nur bei ähnlichen Stellungen: Musterzug in SAN, z. B. "Nxe5". */
+  pattern?: string;
+  source: string;
+  gameUrl?: string | null;
+  mistake?: { occurrences: MistakeOccurrence[] };
+}
+
+export interface PackEntry { slug: string; name: string; color: Side }
+
+export interface Pack {
+  version: 2;
+  generated: string;
+  entry: PackEntry;
+  cards: Card[];
+}
+
+export interface PackIndexEntry extends PackEntry {
+  counts: Partial<Record<CardType, number>>;
+  generated: string;
+  hash: string;
+}
+
+export interface PackIndex { version: 2; entries: PackIndexEntry[] }

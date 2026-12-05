@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://75wmfzcvmm-art.github.io/schach-trainer/schema/pack.schema.json",
+  "title": "Kartenpaket v2",
+  "type": "object",
+  "required": ["version", "generated", "entry", "cards"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 2 },
+    "generated": { "type": "string" },
+    "entry": {
+      "type": "object",
+      "required": ["slug", "name", "color"],
+      "additionalProperties": false,
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+-(white|black)$" },
+        "name": { "type": "string", "minLength": 1 },
+        "color": { "enum": ["white", "black"] }
+      }
+    },
+    "cards": { "type": "array", "items": { "$ref": "#/$defs/card" } }
+  },
+  "$defs": {
+    "uci": { "type": "string", "pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$" },
+    "card": {
+      "type": "object",
+      "required": ["id", "type", "entry", "openingName", "variation", "fen", "side", "history",
+                   "setupMove", "solution", "playable", "baseId", "works", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[0-9a-f]{12}$" },
+        "type": { "enum": ["trap_punish", "trap_avoid", "key_move", "motif", "line", "my_mistake"] },
+        "entry": { "type": "string" },
+        "openingName": { "type": "string" },
+        "variation": { "type": "string" },
+        "fen": { "type": "string", "minLength": 15 },
+        "side": { "enum": ["white", "black"] },
+        "history": { "type": "array", "items": { "$ref": "#/$defs/uci" } },
+        "setupMove": { "oneOf": [{ "$ref": "#/$defs/uci" }, { "type": "null" }] },
+        "solution": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/uci" } },
+        "playable": { "type": "array", "items": { "$ref": "#/$defs/uci" } },
+        "baseId": { "oneOf": [{ "type": "string", "pattern": "^[0-9a-f]{12}$" }, { "type": "null" }] },
+        "works": { "type": "boolean" },
+        "pattern": { "type": "string" },
+        "source": { "type": "string" },
+        "gameUrl": { "type": ["string", "null"] },
+        "mistake": {
+          "type": "object",
+          "required": ["occurrences"],
+          "additionalProperties": false,
+          "properties": {
+            "occurrences": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["gameUrl", "played", "san"],
+                "additionalProperties": false,
+                "properties": {
+                  "gameUrl": { "type": "string" },
+                  "played": { "$ref": "#/$defs/uci" },
+                  "san": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

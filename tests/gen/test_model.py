@@ -1,0 +1,46 @@
+import json
+from pathlib import Path
+
+import jsonschema
+
+from generator.ids import card_id, line_id, mistake_id, task_epd
+from generator.model import Card, card_from_json, card_to_json
+
+ROOT = Path(__file__).resolve().parents[2]
+EXAMPLE = json.loads((ROOT / "schema/fixtures/example-pack.json").read_text())
+SCHEMA = json.loads((ROOT / "schema/pack.schema.json").read_text())
+EPD = "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq -"
+
+
+def test_card_json_roundtrip():
+    for d in EXAMPLE["cards"]:
+        card = card_from_json(d)
+        assert isinstance(card, Card)
+        assert card_to_json(card) == d
+
+
+def test_card_to_json_uses_camel_case_and_omits_empty_optionals():
+    d = card_to_json(card_from_json(EXAMPLE["cards"][0]))
+    assert "setupMove" in d and "openingName" in d and "baseId" in d
+    assert "pattern" not in d and "mistake" not in d and "gameUrl" not in d
+
+
+def test_example_pack_matches_schema():
+    jsonschema.validate(EXAMPLE, SCHEMA)
+
+
+def test_ids_known_values():
+    assert card_id("trap_punish", EPD, "f3d4") == "9ccf0692ffca"
+    assert line_id(["e7e5", "b8c6"]) == "f00840193598"
+    assert mistake_id(EPD) == "2643a9f0d0a9"
+
+
+def test_task_epd_applies_setup_move():
+    fen = EXAMPLE["cards"][0]["fen"]
+    assert task_epd(fen, "c6d4") == EPD
+    assert task_epd(fen, None) == "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq -"
+
+
+def test_task_epd_drops_en_passant_without_capture():
+    assert task_epd("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1", None) == \
+        "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -"

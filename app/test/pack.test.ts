@@ -1,0 +1,60 @@
+import { describe, expect, test } from "vitest";
+import example from "../../schema/fixtures/example-pack.json";
+import { cardId, epdOf, lineId, mistakeId, taskEpd } from "../src/core/ids";
+import { mergePack, validatePack } from "../src/core/pack";
+import type { Card, Pack } from "../src/core/types";
+
+const EPD = "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq -";
+
+describe("ids", () => {
+  test("ids match python", async () => {
+    expect(await cardId("trap_punish", EPD, "f3d4")).toBe("9ccf0692ffca");
+    expect(await lineId(["e7e5", "b8c6"])).toBe("f00840193598");
+    expect(await mistakeId(EPD)).toBe("2643a9f0d0a9");
+  });
+  test("task epd applies setup move", () => {
+    expect(taskEpd(example.cards[0].fen, "c6d4")).toBe(EPD);
+  });
+  test("epd drops en passant square without capture", () => {
+    expect(epdOf("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1"))
+      .toBe("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -");
+  });
+  test("epd keeps en passant square when capture possible", () => {
+    expect(epdOf("rnbqkbnr/ppp1pppp/8/8/3pP3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 3"))
+      .toBe("rnbqkbnr/ppp1pppp/8/8/3pP3/8/PPPP1PPP/RNBQKBNR b KQkq e3");
+  });
+});
+
+describe("validatePack", () => {
+  test("accepts example", () => {
+    const pack = validatePack(example);
+    expect(pack.cards).toHaveLength(2);
+    expect(pack.entry.slug).toBe("italian-game-white");
+  });
+  test("rejects version 1 with German message", () => {
+    expect(() => validatePack({ ...example, version: 1 })).toThrow(/Version/);
+  });
+  test("rejects card with broken move", () => {
+    const bad = { ...example, cards: [{ ...example.cards[0], solution: ["Nf3"] }] };
+    expect(() => validatePack(bad)).toThrow(/Karte/);
+  });
+});
+
+describe("mergePack", () => {
+  const pack = validatePack(example) as Pack;
+  const [trap, line] = pack.cards;
+  test("keeps unchanged, replaces changed, lists removed ids", () => {
+    const changedTrap: Card = { ...trap, solution: ["f3d4"] };
+    const orphan: Card = { ...line, id: "aaaaaaaaaaaa" };
+    const otherEntry: Card = { ...line, id: "bbbbbbbbbbbb", entry: "slav-defense-black" };
+    const r = mergePack([changedTrap, line, orphan, otherEntry], pack);
+    expect(r.upsert.map(c => c.id)).toEqual([trap.id]);
+    expect(r.upsert[0].solution).toEqual(trap.solution);
+    expect(r.remove).toEqual(["aaaaaaaaaaaa"]);
+  });
+  test("new cards are upserted", () => {
+    const r = mergePack([], pack);
+    expect(r.upsert).toHaveLength(2);
+    expect(r.remove).toEqual([]);
+  });
+});
