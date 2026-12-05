@@ -15,5 +15,5 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = 
 }
 
 export const TYPE_LABEL: Record<string, string> = {
-  trap_punish: "Falle bestrafen", trap_avoid: "Falle vermeiden", key_move: "Schlüsselzug", motif: "Motiv", line: "Linie",
+  trap_punish: "Falle bestrafen", trap_avoid: "Falle vermeiden", key_move: "Schlüsselzug", motif: "Motiv", line: "Linie", my_mistake: "Meine Fehler",
 };

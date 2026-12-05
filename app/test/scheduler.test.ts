@@ -112,3 +112,17 @@ describe("motif family matching with special characters", () => {
     expect(buildSession(NOW, cards, new Map(), S({ openings: ["Grünfeld Defense: Exchange Variation", "King's Gambit Accepted"] })).map(c => c.id).sort()).toEqual(["g", "k"]);
   });
 });
+
+describe("my_mistake cards", () => {
+  it("appear regardless of the chosen openings", () => {
+    const cards = [mk("m", { type: "my_mistake", openingName: "Eigene Partien" }), mk("o", { openingName: "Other" })];
+    expect(buildSession(NOW, cards, new Map(), S({ openings: ["Italian Game"] })).map(c => c.id)).toEqual(["m"]);
+  });
+  it("are on by default", () => {
+    expect(DEFAULT_SETTINGS.types).toContain("my_mistake");
+    expect(DEFAULT_SETTINGS.gameCount).toBe(30);
+    expect(DEFAULT_SETTINGS.excludeBullet).toBe(false);
+    expect(DEFAULT_SETTINGS.chesscomUser).toBe("");
+  });
+});
+

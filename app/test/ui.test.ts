@@ -63,3 +63,87 @@ describe("openings screen", () => {
     expect(el.querySelector("button.row")!.classList.contains("on")).toBe(true);
   });
 });
+
+import { renderAnalyse, type AnalyseDeps } from "../src/ui/analyse";
+import type { GameRecord } from "../src/chesscom";
+
+function deps(over: Partial<AnalyseDeps> = {}): AnalyseDeps & { saved: string[] } {
+  const meta = new Map<string, unknown>();
+  const saved: string[] = [];
+  return {
+    saved,
+    settings: async () => ({ ...DEFAULT_SETTINGS }),
+    saveUser: async u => { saved.push(u); },
+    fetchGames: async () => [],
+    getMeta: async <T,>(k: string) => meta.get(k) as T | undefined,
+    putMeta: async (k: string, v: unknown) => { meta.set(k, v); },
+    putCards: async () => {},
+    openings: async () => [],
+    engine: { analyse: async () => { throw new Error("x"); }, analyseMulti: async () => [] },
+    ...over,
+  };
+}
+const flush = () => new Promise(r => setTimeout(r, 0));
+
+describe("analyse tab", () => {
+  it("asks for the chess.com name first and saves it normalised", async () => {
+    const el = document.createElement("div");
+    const d = deps();
+    await renderAnalyse(el, d);
+    const input = el.querySelector("input") as HTMLInputElement;
+    expect(el.textContent).toContain("chess.com-Name");
+    input.value = "  OrganicNapkin ";
+    (el.querySelector("button") as HTMLButtonElement).click();
+    await flush();
+    expect(d.saved).toEqual(["organicnapkin"]);
+  });
+
+  it("loads games and lists them", async () => {
+    const g: GameRecord = { url: "u1", pgn: "1. e4 e5 *", endTime: 1764900000, timeClass: "blitz", white: "organicnapkin", black: "azriels2160",
+      userColor: "white", result: "win", opponent: "azriels2160" };
+    const el = document.createElement("div");
+    await renderAnalyse(el, deps({ settings: async () => ({ ...DEFAULT_SETTINGS, chesscomUser: "organicnapkin" }), fetchGames: async () => [g] }));
+    [...el.querySelectorAll("button")].find(b => b.textContent === "Partien laden")!.click();
+    await flush(); await flush();
+    expect(el.textContent).toContain("azriels2160");
+    expect(el.textContent).toContain("blitz");
+  });
+
+  it("shows a German error when loading fails", async () => {
+    const el = document.createElement("div");
+    await renderAnalyse(el, deps({ settings: async () => ({ ...DEFAULT_SETTINGS, chesscomUser: "x" }),
+      fetchGames: async () => { throw new Error("Spieler nicht gefunden – stimmt der chess.com-Name?"); } }));
+    [...el.querySelectorAll("button")].find(b => b.textContent === "Partien laden")!.click();
+    await flush(); await flush();
+    expect(el.textContent).toContain("Spieler nicht gefunden");
+  });
+});
+
+describe("analyse tab robustness", () => {
+  const g: GameRecord = { url: "u1", pgn: "1. e4 e5 *", endTime: 1764900000, timeClass: "blitz", white: "me", black: "op",
+    userColor: "white", result: "win", opponent: "op" };
+
+  it("loads only once when the button is tapped twice", async () => {
+    let calls = 0;
+    const el = document.createElement("div");
+    await renderAnalyse(el, deps({ settings: async () => ({ ...DEFAULT_SETTINGS, chesscomUser: "me" }),
+      fetchGames: async () => { calls++; await new Promise(r => setTimeout(r, 5)); return [g]; } }));
+    const btn = [...el.querySelectorAll("button")].find(b => b.textContent === "Partien laden")!;
+    btn.click(); btn.click();
+    await new Promise(r => setTimeout(r, 20));
+    expect(calls).toBe(1);
+  });
+
+  it("shows an error with a way back when the opening list cannot be loaded", async () => {
+    const el = document.createElement("div");
+    const d = deps({ settings: async () => ({ ...DEFAULT_SETTINGS, chesscomUser: "me" }),
+      openings: async () => { throw new Error("offline"); } });
+    await d.putMeta("games:me", [g]);
+    await renderAnalyse(el, d);
+    (el.querySelector("button.game") as HTMLButtonElement).click();
+    await flush(); await flush();
+    expect(el.textContent).toContain("offline");
+    expect([...el.querySelectorAll("button")].some(b => b.textContent === "Zurück")).toBe(true);
+  });
+});
+

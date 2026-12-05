@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { createEmptyCard } from "ts-fsrs";
 import type { Card, CardFile } from "../src/types";
-import { clearAll, exportBackup, getCards, getState, importBackup, importCards, putState } from "../src/db";
+import { clearAll, exportBackup, getCards, getState, importBackup, importCards, putCards, putMeta, putState } from "../src/db";
+import { loadSettings } from "../src/settings";
 
 const card = (id: string, extra: Partial<Card> = {}): Card => ({
   id, type: "trap_punish", openingEco: "C40", openingName: "King's Knight Opening",
@@ -48,3 +49,34 @@ describe("db", () => {
     expect(st?.due instanceof Date).toBe(true);
   });
 });
+
+describe("db (chess.com)", () => {
+  beforeEach(async () => { await clearAll(); });
+  it("putCards replaces a card with the same id and keeps its state", async () => {
+    await putCards([card("m", { type: "my_mistake", solution: ["a2a3"] })]);
+    await putState("m", { ...createEmptyCard(), lastResult: "wrong" });
+    await putCards([card("m", { type: "my_mistake", solution: ["b2b3"] })]);
+    expect((await getCards())[0].solution).toEqual(["b2b3"]);
+    expect((await getState("m"))!.lastResult).toBe("wrong");
+  });
+  it("old settings get the new defaults", async () => {
+    await putMeta("settings", { newPerDay: 5, types: ["line"] });
+    const s = await loadSettings();
+    expect(s.newPerDay).toBe(5);
+    expect(s.gameCount).toBe(30);
+    expect(s.types).toEqual(["line", "my_mistake"]);
+  });
+});
+
+describe("putCards merges mistake info", () => {
+  beforeEach(async () => { await clearAll(); });
+  it("keeps the richer record when a single-game card is saved over a repeated one", async () => {
+    await putCards([card("m", { type: "my_mistake", mistake: { played: [{ uci: "g8f6", san: "Sf6", count: 2 }, { uci: "g7g6", san: "g6", count: 1 }], games: ["a", "b", "c"] } })]);
+    await putCards([card("m", { type: "my_mistake", mistake: { played: [{ uci: "g8f6", san: "Sf6", count: 1 }], games: ["a"] } })]);
+    const m = (await getCards())[0].mistake!;
+    expect(m.games).toEqual(["a", "b", "c"]);
+    expect(m.played).toContainEqual({ uci: "g8f6", san: "Sf6", count: 2 });
+    expect(m.played).toContainEqual({ uci: "g7g6", san: "g6", count: 1 });
+  });
+});
+

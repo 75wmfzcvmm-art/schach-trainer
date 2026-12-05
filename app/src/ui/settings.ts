@@ -30,6 +30,12 @@ export function renderSettings(root: HTMLElement, s: Settings, save: (s: Setting
         h("option", { value: "black", selected: draft.side === "black" }, "Schwarz"))),
       num("Rating von", draft.ratingRange[0], 400, 3000, 100, v => (draft.ratingRange = [v, draft.ratingRange[1]])),
       num("Rating bis", draft.ratingRange[1], 400, 3000, 100, v => (draft.ratingRange = [draft.ratingRange[0], v]))),
+    h("fieldset", {}, h("legend", {}, "chess.com"),
+      h("label", {}, h("span", {}, "Benutzername"), h("input", { type: "text", value: draft.chesscomUser, autocapitalize: "off", autocorrect: "off",
+        onchange: (e: Event) => (draft.chesscomUser = (e.target as HTMLInputElement).value.trim().toLowerCase()) })),
+      num("Letzte Partien", draft.gameCount, 10, 200, 10, v => (draft.gameCount = Math.min(200, Math.max(10, v)))),
+      h("label", { class: "check" }, h("input", { type: "checkbox", checked: draft.excludeBullet,
+        onchange: (e: Event) => (draft.excludeBullet = (e.target as HTMLInputElement).checked) }), "Bullet ausschließen")),
     h("button", { class: "start", onclick: async () => { await save(draft); saved.textContent = "Gespeichert."; } }, "Speichern"),
     saved,
   );

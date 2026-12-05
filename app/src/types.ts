@@ -1,4 +1,4 @@
-export type CardType = "trap_punish" | "trap_avoid" | "key_move" | "motif" | "line";
+export type CardType = "trap_punish" | "trap_avoid" | "key_move" | "motif" | "line" | "my_mistake";
 export type Side = "white" | "black";
 
 /** Spiegel von generator/cards.py (JSON in camelCase). */
@@ -24,6 +24,8 @@ export interface Card {
   /** Genauer Variantenname. */
   variation?: string;
   gameUrl?: string | null;
+  /** Nur bei "my_mistake": was du hier gespielt hast und in welchen Partien. */
+  mistake?: { played: { uci: string; san: string; count: number }[]; games: string[] };
 }
 
 export interface CardFile {
