@@ -4,6 +4,7 @@ import { loadSettings } from "../core/settings";
 import { ToastHost } from "./components/Feedback";
 import { TabBar } from "./components/TabBar";
 import { currentView, navigate } from "./router";
+import { AnalyseScreen } from "./screens/Analyse";
 import { HomeScreen } from "./screens/Home";
 import { Kit } from "./screens/Kit";
 import { Onboarding, shouldOnboard } from "./screens/Onboarding";
@@ -16,10 +17,6 @@ import { UpdateBanner } from "./components/UpdateBanner";
 import { startup } from "./startup";
 import { applyUpdate, needRefresh } from "./update";
 import { lastSummary, trainCards, trainDeps } from "./training";
-
-function Placeholder({ title }: { title: string }) {
-  return <main class="screen"><h1 class="title-xl">{title}</h1></main>;
-}
 
 function TrainScreen() {
   const [deps, setDeps] = useState<TrainDeps | null>(null);
@@ -45,7 +42,7 @@ function Shell() {
         : view === "train" ? <TrainScreen />
           : view === "done" && lastSummary.value ? <SessionDone summary={lastSummary.value} onClose={() => navigate("home")} />
             : view === "openings" ? <OpeningsScreen />
-              : view === "analyse" ? <Placeholder title="Analyse" />
+              : view === "analyse" ? <AnalyseScreen />
                 : view === "settings" ? <SettingsScreen />
                   : <HomeScreen />}
       {tabbed && <TabBar current={view} onSelect={navigate} />}
