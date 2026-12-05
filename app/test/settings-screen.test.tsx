@@ -1,0 +1,48 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
+import { beforeEach, expect, test } from "vitest";
+import { loadSettings, saveSettings, DEFAULT_SETTINGS } from "../src/core/settings";
+import { exportBackup } from "../src/core/backup";
+import { resetDb } from "../src/data/db";
+import { SettingsScreen } from "../src/ui/screens/Settings";
+
+beforeEach(async () => { await resetDb(); });
+
+test("changing value persists immediately", async () => {
+  render(<SettingsScreen />);
+  fireEvent.click(await screen.findByRole("button", { name: "Neue Karten pro Tag: mehr" }));
+  await waitFor(async () => expect((await loadSettings()).newPerDay).toBe(11));
+  fireEvent.click(screen.getByRole("switch", { name: "Zeitmodus" }));
+  await waitFor(async () => expect((await loadSettings()).timeMode).toBe(true));
+  fireEvent.click(screen.getByRole("switch", { name: "Falle vermeiden" }));
+  await waitFor(async () => expect((await loadSettings()).types).toContain("trap_avoid"));
+});
+
+test("limits are enforced", async () => {
+  await saveSettings({ ...DEFAULT_SETTINGS, newPerDay: 50, failRatio: 0 });
+  render(<SettingsScreen />);
+  fireEvent.click(await screen.findByRole("button", { name: "Neue Karten pro Tag: mehr" }));
+  fireEvent.click(screen.getByRole("button", { name: "Anteil „geht nicht“: weniger" }));
+  await new Promise(r => setTimeout(r, 30));
+  const s = await loadSettings();
+  expect(s.newPerDay).toBe(50);
+  expect(s.failRatio).toBe(0);
+});
+
+test("chess.com name is trimmed and lowercased", async () => {
+  render(<SettingsScreen />);
+  const input = await screen.findByLabelText("chess.com-Name");
+  fireEvent.change(input, { target: { value: "  Tobias " } });
+  await waitFor(async () => expect((await loadSettings()).chesscomUser).toBe("tobias"));
+});
+
+test("import shows report", async () => {
+  await saveSettings({ ...DEFAULT_SETTINGS, chesscomUser: "tobias" });
+  const blob = await exportBackup();
+  await resetDb();
+  render(<SettingsScreen />);
+  const input = await screen.findByLabelText("Sicherung laden");
+  const file = new File([await blob.text()], "s.json", { type: "application/json" });
+  fireEvent.change(input, { target: { files: [file] } });
+  expect(await screen.findByText(/Sicherung geladen/)).toBeTruthy();
+  await waitFor(async () => expect((await loadSettings()).chesscomUser).toBe("tobias"));
+});

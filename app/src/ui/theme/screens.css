@@ -75,3 +75,35 @@
 .active-row__name { display: flex; align-items: center; gap: 6px; font-weight: 850; }
 .active-row .grow { display: grid; gap: 2px; font-size: 14px; }
 .home__num--zero { color: var(--text-3); }
+
+/* ---------- Einstellungen ---------- */
+.settings-group { padding: 4px 16px; }
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
+.setting + .setting { border-top: 1px solid var(--line); }
+.setting--column { flex-direction: column; align-items: stretch; padding: 12px 0; }
+.setting__label { display: grid; gap: 2px; font-weight: 750; }
+.setting__label small { font-weight: 600; font-size: 12.5px; }
+.stepper { display: flex; align-items: center; gap: 6px; }
+.stepper__btn {
+  width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center;
+  background: var(--surface-3); color: var(--text); cursor: pointer;
+}
+.stepper__btn:disabled { opacity: 0.35; }
+.stepper__btn:active:not(:disabled) { transform: scale(0.92); }
+.stepper__btn svg { width: 18px; height: 18px; }
+.stepper__value { min-width: 54px; text-align: center; font-weight: 900; }
+.switch {
+  position: relative; width: 52px; height: 32px; border-radius: 16px; border: 0; flex: none;
+  background: var(--surface-4); cursor: pointer; transition: background var(--t-fast);
+}
+.switch--on { background: var(--mint); }
+.switch__knob {
+  position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); transition: transform var(--t-mid) var(--ease-bounce);
+}
+.switch--on .switch__knob { transform: translateX(20px); }
+.storage svg { width: 26px; height: 26px; color: var(--sky); flex: none; }
+.file-btn { position: relative; overflow: hidden; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.about { font-size: 12.5px; text-align: center; padding-top: 8px; }
+.about a { color: var(--sky); }

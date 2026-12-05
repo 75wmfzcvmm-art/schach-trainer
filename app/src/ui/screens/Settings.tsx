@@ -1,0 +1,104 @@
+import { Download, HardDrive, Upload } from "lucide-preact";
+import { useEffect, useState } from "preact/hooks";
+import { setSoundEnabled } from "../../core/audio";
+import { LIMITS } from "../../core/config";
+import { TYPE_LABEL } from "../../core/labels";
+import { loadSettings, saveSettings, type Settings } from "../../core/settings";
+import type { CardType } from "../../core/types";
+import { dbAvailable, storageStatus } from "../../data/db";
+import { downloadBackup, restoreFromFile } from "../backupActions";
+import { Button } from "../components/Button";
+import { Stepper, Switch } from "../components/Controls";
+import { toast } from "../components/Feedback";
+
+const TYPES: CardType[] = ["trap_punish", "key_move", "motif", "line", "trap_avoid", "my_mistake"];
+const pct = (v: number) => `${Math.round(v * 100)} %`;
+const mb = (b?: number) => (b === undefined ? "–" : `${(b / 1_048_576).toFixed(1)} MB`);
+
+export function SettingsScreen() {
+  const [s, setS] = useState<Settings | null>(null);
+  const [storage, setStorage] = useState<{ persisted: boolean; usage?: number } | null>(null);
+  const [report, setReport] = useState<string | null>(null);
+  useEffect(() => { loadSettings().then(setS); storageStatus().then(setStorage); }, []);
+  if (!s) return <main class="screen" />;
+
+  const update = (patch: Partial<Settings>) => {
+    const next = { ...s, ...patch };
+    setS(next);
+    void saveSettings(next);
+    if ("sound" in patch) setSoundEnabled(next.sound);
+  };
+  const toggleType = (t: CardType, on: boolean) => update({ types: on ? [...new Set([...s.types, t])] : s.types.filter(x => x !== t) });
+  const onFile = async (e: Event) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    try {
+      const r = await restoreFromFile(file);
+      setReport(`Sicherung geladen: ${r.states} Lernstände, ${r.mistakes} eigene Karten.`);
+      setS(await loadSettings());
+    } catch (err) {
+      toast((err as Error).message);
+    }
+  };
+
+  return (
+    <main class="screen stack settings">
+      <h1 class="title-xl">Einstellungen</h1>
+
+      <section class="stack stack--sm">
+        <h2 class="eyebrow">Training</h2>
+        <div class="panel settings-group">
+          <Stepper label="Neue Karten pro Tag" value={s.newPerDay} min={LIMITS.newPerDay[0]} max={LIMITS.newPerDay[1]} onChange={v => update({ newPerDay: v })} />
+          <Stepper label="Anteil „geht nicht“" value={s.failRatio} min={LIMITS.failRatio[0]} max={LIMITS.failRatio[1]} step={0.05} format={pct} onChange={v => update({ failRatio: v })} />
+          <Switch label="Zeitmodus" hint="Zu langsam gelöst zählt als „schwer“." checked={s.timeMode} onChange={v => update({ timeMode: v })} />
+          {s.timeMode && <Stepper label="Zeit pro Karte" value={s.timeLimitSec} min={LIMITS.timeLimitSec[0]} max={LIMITS.timeLimitSec[1]} step={5} format={v => `${v} s`} onChange={v => update({ timeLimitSec: v })} />}
+          <Switch label="Klang" checked={s.sound} onChange={v => update({ sound: v })} />
+        </div>
+      </section>
+
+      <section class="stack stack--sm">
+        <h2 class="eyebrow">Kartentypen</h2>
+        <div class="panel settings-group">
+          {TYPES.map(t => <Switch label={TYPE_LABEL[t]} checked={s.types.includes(t)} onChange={v => toggleType(t, v)} />)}
+        </div>
+      </section>
+
+      <section class="stack stack--sm">
+        <h2 class="eyebrow">chess.com</h2>
+        <div class="panel settings-group">
+          <div class="field setting setting--column">
+            <label for="cc-name">chess.com-Name</label>
+            <input id="cc-name" class="input" autocomplete="off" autocapitalize="off" spellcheck={false} value={s.chesscomUser}
+              placeholder="z. B. magnuscarlsen" onChange={e => update({ chesscomUser: (e.target as HTMLInputElement).value.trim().toLowerCase() })} />
+          </div>
+          <Stepper label="Partien laden" value={s.gameCount} min={LIMITS.gameCount[0]} max={LIMITS.gameCount[1]} step={10} onChange={v => update({ gameCount: v })} />
+          <Switch label="Bullet ausschließen" checked={s.excludeBullet} onChange={v => update({ excludeBullet: v })} />
+        </div>
+      </section>
+
+      <section class="stack stack--sm">
+        <h2 class="eyebrow">Daten</h2>
+        <div class="panel stack">
+          <div class="row storage">
+            <HardDrive aria-hidden="true" />
+            <div class="grow">
+              <strong>{!dbAvailable.value ? "Speicher nicht verfügbar" : storage?.persisted ? "Dauerhaft gespeichert" : "Browser darf Daten löschen"}</strong>
+              <p class="faint">{!dbAvailable.value ? "Fortschritt wird gerade nicht gespeichert (privates Surfen?)." : storage?.persisted ? `Belegt: ${mb(storage.usage)}` : "Öffne die App über den Home-Bildschirm und sichere regelmäßig."}</p>
+            </div>
+          </div>
+          <Button icon={<Download />} block onClick={() => downloadBackup().catch(e => toast((e as Error).message))}>Sicherung herunterladen</Button>
+          <label class="btn btn--secondary btn--block file-btn">
+            <Upload aria-hidden="true" /> Sicherung laden
+            <input type="file" accept="application/json,.json" aria-label="Sicherung laden" onChange={onFile} />
+          </label>
+          {report && <p class="chip chip--mint">{report}</p>}
+        </div>
+      </section>
+
+      <section class="stack stack--sm faint about">
+        <p>Muster-Trainer · Version {__APP_VERSION__}</p>
+        <p>Daten: Lichess-Eröffnungsliste und -Puzzles (CC0), Engine: Stockfish (GPL-3.0). <a href={`${import.meta.env.BASE_URL}LICENSES.txt`}>Lizenzen</a></p>
+      </section>
+    </main>
+  );
+}

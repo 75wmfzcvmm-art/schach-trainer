@@ -9,6 +9,7 @@ import { Kit } from "./screens/Kit";
 import { Onboarding, shouldOnboard } from "./screens/Onboarding";
 import { OpeningsScreen } from "./screens/Openings";
 import { SessionDone } from "./screens/SessionDone";
+import { SettingsScreen } from "./screens/Settings";
 import { Train, type TrainDeps } from "./screens/Train";
 import { lastSummary, trainCards, trainDeps } from "./training";
 
@@ -41,7 +42,7 @@ export function App() {
           : view === "done" && lastSummary.value ? <SessionDone summary={lastSummary.value} onClose={() => navigate("home")} />
             : view === "openings" ? <OpeningsScreen />
               : view === "analyse" ? <Placeholder title="Analyse" />
-                : view === "settings" ? <Placeholder title="Einstellungen" />
+                : view === "settings" ? <SettingsScreen />
                   : <HomeScreen />}
       {tabbed && <TabBar current={view} onSelect={navigate} />}
       <ToastHost />
