@@ -1,6 +1,0 @@
-{"white": 600, "draws": 200, "black": 200, "opening": null,
- "moves": [
-  {"uci": "e2e4", "san": "e4", "averageRating": 1700, "white": 300, "draws": 100, "black": 100, "game": null, "opening": null},
-  {"uci": "d2d4", "san": "d4", "averageRating": 1700, "white": 200, "draws": 50, "black": 50, "game": null, "opening": null},
-  {"uci": "g1f3", "san": "Nf3", "averageRating": 1700, "white": 100, "draws": 50, "black": 50, "game": null, "opening": null}
- ], "topGames": [], "recentGames": []}

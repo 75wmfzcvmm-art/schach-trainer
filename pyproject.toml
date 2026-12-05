@@ -1,8 +1,8 @@
 [project]
-name = "schach-trainer-generator"
-version = "0.1.0"
+name = "muster-trainer-generator"
+version = "2.0.0"
 requires-python = ">=3.12"
-dependencies = ["chess>=1.11,<2", "zstandard>=0.22", "requests>=2.31"]
+dependencies = ["chess>=1.11,<2", "requests>=2.31", "zstandard>=0.22", "jsonschema>=4.23"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

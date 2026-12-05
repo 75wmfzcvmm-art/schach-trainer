@@ -1,26 +1,36 @@
 {
-  "name": "schach-trainer",
+  "name": "muster-trainer",
   "private": true,
-  "version": "0.1.0",
+  "version": "2.0.0",
   "type": "module",
   "license": "GPL-3.0-or-later",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit -p . && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.0",
+    "@preact/signals": "^2.11.4",
     "chess.js": "^1.4.0",
     "chessground": "^9.2.1",
-    "idb-keyval": "^6.3.0",
+    "idb": "^8.0.4",
+    "lucide-preact": "^1.88.0",
+    "preact": "^11.3.0",
     "ts-fsrs": "^5.4.2"
   },
   "devDependencies": {
-    "fake-indexeddb": "^6.2.8",
+    "@playwright/test": "^1.65.2",
+    "@preact/preset-vite": "^2.10.6",
+    "@testing-library/preact": "^3.2.6",
+    "fake-indexeddb": "^6.2.9",
     "happy-dom": "^21.0.4",
+    "stockfish": "^19.0.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
   }
 }
