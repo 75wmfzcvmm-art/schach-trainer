@@ -11,6 +11,7 @@ import { OpeningsScreen } from "./screens/Openings";
 import { SessionDone } from "./screens/SessionDone";
 import { SettingsScreen } from "./screens/Settings";
 import { Train, type TrainDeps } from "./screens/Train";
+import { startup } from "./startup";
 import { lastSummary, trainCards, trainDeps } from "./training";
 
 function Placeholder({ title }: { title: string }) {
@@ -29,7 +30,7 @@ export function App() {
   const view = currentView.value;
   const [onboard, setOnboard] = useState<boolean | null>(null);
   useEffect(() => {
-    shouldOnboard().then(setOnboard, () => setOnboard(false));
+    startup().then(shouldOnboard).then(setOnboard, () => setOnboard(false));
     loadSettings().then(s => setSoundEnabled(s.sound));
   }, []);
   if (onboard === null) return <div class="app" />;

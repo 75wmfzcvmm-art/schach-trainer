@@ -1,6 +1,8 @@
 /** Sicherung als Datei: Lernstand, eigene Karten (Meine Fehler), Einstellungen, Fortschritt (Design §9.6). */
 import { getCards, getMeta, getState, getStates, putCards, putMeta, putState, type CardState } from "../data/db";
 import { loadSettings, saveSettings, type Settings } from "./settings";
+import { applyMigration, migrateOld, parseOldBackup } from "./migrate";
+import type { PackIndexEntry } from "./types";
 import type { Card } from "./types";
 
 export interface Progress { days: string[] }
@@ -40,7 +42,12 @@ export async function exportBackup(): Promise<Blob> {
 
 const reviewTime = (s?: CardState) => (s?.last_review ? new Date(s.last_review).getTime() : -1);
 
-export async function importBackup(json: unknown): Promise<ImportReport> {
+export async function importBackup(json: unknown, getCatalog?: () => Promise<PackIndexEntry[]>): Promise<ImportReport> {
+  if ((json as { kind?: string })?.kind === "schach-trainer-backup") {
+    const catalog = await (getCatalog?.() ?? import("../data/packs").then(m => m.fetchIndex()).then(i => i.entries)).catch(() => []);
+    const r = await applyMigration(await migrateOld(parseOldBackup(json), catalog));
+    return { ...r, settings: true };
+  }
   const b = json as Partial<BackupV2>;
   if (b?.kind !== "muster-trainer-backup" || b.version !== 2) {
     throw new Error("Diese Datei ist keine Sicherung des Muster-Trainers.");

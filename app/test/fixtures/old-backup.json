@@ -1,0 +1,269 @@
+{
+ "kind": "schach-trainer-backup",
+ "version": 1,
+ "exported": "2026-12-05T13:00:00.000Z",
+ "cards": [
+  {
+   "id": "d7678094bdfa",
+   "type": "key_move",
+   "openingEco": "C50",
+   "openingName": "Italian Game",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+   "side": "white",
+   "setupMove": "f8c5",
+   "solution": [
+    "c2c3"
+   ],
+   "playable": [
+    "e1g1",
+    "d2d3",
+    "b1c3",
+    "a2a4"
+   ],
+   "coreSquares": [
+    "c2",
+    "c3",
+    "c5",
+    "e1",
+    "e8",
+    "f8"
+   ],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1300,
+   "source": "masters"
+  },
+  {
+   "id": "776703444f0d",
+   "type": "trap_punish",
+   "openingEco": "C50",
+   "openingName": "Italian Game",
+   "fen": "r2qk2r/ppp2ppp/2np1n2/3P4/1bB1P1b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 9",
+   "side": "white",
+   "setupMove": "c6e5",
+   "solution": [
+    "d1a4",
+    "g4d7",
+    "a4b4",
+    "a7a5",
+    "b4b3",
+    "a5a4",
+    "b3b4",
+    "e5f3",
+    "g2f3"
+   ],
+   "playable": [],
+   "coreSquares": [
+    "a4",
+    "a5",
+    "a7",
+    "b3",
+    "b4",
+    "c6",
+    "d1",
+    "d7",
+    "e5",
+    "e8",
+    "f3",
+    "g1",
+    "g2",
+    "g4"
+   ],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1700,
+   "source": "explorer+stockfish"
+  },
+  {
+   "id": "0123456789ab",
+   "type": "my_mistake",
+   "openingEco": "",
+   "openingName": "Italian Game",
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+   "side": "black",
+   "setupMove": null,
+   "solution": [
+    "g8f6"
+   ],
+   "playable": [],
+   "coreSquares": [],
+   "baseId": null,
+   "works": true,
+   "difficulty": 1200,
+   "source": "chesscom",
+   "history": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "b8c6",
+    "f1c4"
+   ],
+   "variation": "Italian Game",
+   "gameUrl": "https://www.chess.com/game/live/1",
+   "mistake": {
+    "played": [
+     {
+      "uci": "f8c5",
+      "san": "Lc5",
+      "count": 3
+     },
+     {
+      "uci": "d7d6",
+      "san": "d6",
+      "count": 1
+     }
+    ],
+    "games": [
+     "https://www.chess.com/game/live/1",
+     "https://www.chess.com/game/live/2"
+    ]
+   }
+  },
+  {
+   "id": "55d8a49bf97f",
+   "type": "trap_punish",
+   "openingEco": "C50",
+   "openingName": "Italian Game",
+   "fen": "r2qk2r/p1p2ppp/1pnp1n2/3P4/1bB1P1b1/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 9",
+   "side": "white",
+   "setupMove": "c6e5",
+   "solution": [
+    "d1a4",
+    "g4d7",
+    "a4b4",
+    "a7a5",
+    "b4b3",
+    "a5a4",
+    "b3b4",
+    "e5f3",
+    "g2f3"
+   ],
+   "playable": [],
+   "coreSquares": [
+    "a4",
+    "a5",
+    "a7",
+    "b3",
+    "b4",
+    "c6",
+    "d1",
+    "d7",
+    "e5",
+    "e8",
+    "f3",
+    "g1",
+    "g2",
+    "g4"
+   ],
+   "baseId": "776703444f0d",
+   "works": true,
+   "difficulty": 1700,
+   "source": "explorer+stockfish"
+  }
+ ],
+ "state": [
+  [
+   "d7678094bdfa",
+   {
+    "due": "2026-12-08T10:00:00.000Z",
+    "stability": 3.2,
+    "difficulty": 5.1,
+    "elapsed_days": 1,
+    "scheduled_days": 2,
+    "learning_steps": 0,
+    "reps": 2,
+    "lapses": 0,
+    "state": 2,
+    "last_review": "2026-12-04T10:00:00.000Z",
+    "lastResult": "correct"
+   }
+  ],
+  [
+   "776703444f0d",
+   {
+    "due": "2026-12-09T10:00:00.000Z",
+    "stability": 4.0,
+    "difficulty": 5.1,
+    "elapsed_days": 1,
+    "scheduled_days": 2,
+    "learning_steps": 0,
+    "reps": 2,
+    "lapses": 0,
+    "state": 2,
+    "last_review": "2026-12-04T10:00:00.000Z",
+    "lastResult": "correct"
+   }
+  ],
+  [
+   "0123456789ab",
+   {
+    "due": "2026-12-07T10:00:00.000Z",
+    "stability": 2.0,
+    "difficulty": 5.1,
+    "elapsed_days": 1,
+    "scheduled_days": 2,
+    "learning_steps": 0,
+    "reps": 2,
+    "lapses": 0,
+    "state": 2,
+    "last_review": "2026-12-05T10:00:00.000Z",
+    "lastResult": "correct"
+   }
+  ],
+  [
+   "55d8a49bf97f",
+   {
+    "due": "2026-12-07T10:00:00.000Z",
+    "stability": 1.0,
+    "difficulty": 5.1,
+    "elapsed_days": 1,
+    "scheduled_days": 2,
+    "learning_steps": 0,
+    "reps": 2,
+    "lapses": 0,
+    "state": 2,
+    "last_review": "2026-12-04T10:00:00.000Z",
+    "lastResult": "correct"
+   }
+  ]
+ ],
+ "meta": [
+  [
+   "settings",
+   {
+    "openings": [
+     "Italian Game",
+     "Caro-Kann Defense"
+    ],
+    "types": [
+     "trap_punish",
+     "key_move",
+     "motif",
+     "line",
+     "my_mistake"
+    ],
+    "newPerDay": 15,
+    "failRatio": 0.2,
+    "timeMode": true,
+    "timeLimitSec": 30,
+    "ratingRange": [
+     1400,
+     1800
+    ],
+    "side": "white",
+    "chesscomUser": "tobias",
+    "gameCount": 30,
+    "excludeBullet": true
+   }
+  ],
+  [
+   "log",
+   [
+    {
+     "t": 1,
+     "r": "correct"
+    }
+   ]
+  ]
+ ]
+}
