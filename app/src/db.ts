@@ -1,4 +1,4 @@
-import { clear, createStore, entries, get, getMany, set, setMany, values } from "idb-keyval";
+import { clear, createStore, delMany, entries, get, getMany, set, setMany, values } from "idb-keyval";
 import type { Card as FsrsCard } from "ts-fsrs";
 import type { Card, CardFile, CardType } from "./types";
 
@@ -35,6 +35,12 @@ function mergeMistake(old: Card | undefined, c: Card): Card {
   }
   const games = [...new Set([...old.mistake.games, ...c.mistake.games])];
   return { ...c, gameUrl: games[0] ?? c.gameUrl, mistake: { played: [...played.values()], games } };
+}
+
+/** Karten samt Lernstand löschen. */
+export async function deleteCards(ids: string[]): Promise<void> {
+  await delMany(ids, cardsDb);
+  await delMany(ids, stateDb);
 }
 
 export async function getCards(filter: { openingName?: string; types?: CardType[] } = {}): Promise<Card[]> {

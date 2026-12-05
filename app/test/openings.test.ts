@@ -60,3 +60,24 @@ describe("activeSummary", () => {
     ]);
   });
 });
+
+import { cardGroups } from "../src/ui/data";
+describe("cardGroups", () => {
+  it("groups by opening family and type, and finds old cards", () => {
+    const cards = [
+      card({ id: "1", openingName: "Caro-Kann Defense: Advance Variation", history: [] }),
+      card({ id: "2", openingName: "Caro-Kann Defense", history: [] }),
+      card({ id: "3", openingName: "Caro-Kann Defense", type: "motif", history: [] }),
+      card({ id: "4", openingName: "Italian Game" }),
+      card({ id: "5", openingName: "Eigene Partien", type: "my_mistake", history: [] }),
+    ];
+    const g = cardGroups(cards);
+    expect(g.legacy).toEqual(["4"]);
+    expect(g.groups.map(x => [x.opening, x.type, x.ids])).toEqual([
+      ["Caro-Kann Defense", "motif", ["3"]],
+      ["Caro-Kann Defense", "trap_punish", ["1", "2"]],
+      ["Italian Game", "trap_punish", ["4"]],
+      ["Meine Fehler (chess.com)", "my_mistake", ["5"]],
+    ]);
+  });
+});

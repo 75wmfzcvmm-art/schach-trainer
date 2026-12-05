@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { createEmptyCard } from "ts-fsrs";
 import type { Card, CardFile } from "../src/types";
-import { clearAll, exportBackup, getCards, getState, importBackup, importCards, putCards, putMeta, putState } from "../src/db";
+import { clearAll, deleteCards, exportBackup, getCards, getState, importBackup, importCards, putCards, putMeta, putState } from "../src/db";
 import { loadSettings } from "../src/settings";
 
 const card = (id: string, extra: Partial<Card> = {}): Card => ({
@@ -77,6 +77,19 @@ describe("putCards merges mistake info", () => {
     expect(m.games).toEqual(["a", "b", "c"]);
     expect(m.played).toContainEqual({ uci: "g8f6", san: "Sf6", count: 2 });
     expect(m.played).toContainEqual({ uci: "g7g6", san: "g6", count: 1 });
+  });
+});
+
+describe("deleteCards", () => {
+  beforeEach(async () => { await clearAll(); });
+  it("removes the cards and their learning state, keeps the rest", async () => {
+    await putCards([card("a"), card("b")]);
+    await putState("a", { ...createEmptyCard(), lastResult: "wrong" });
+    await putState("b", { ...createEmptyCard(), lastResult: "correct" });
+    await deleteCards(["a"]);
+    expect((await getCards()).map(c => c.id)).toEqual(["b"]);
+    expect(await getState("a")).toBeUndefined();
+    expect((await getState("b"))!.lastResult).toBe("correct");
   });
 });
 
