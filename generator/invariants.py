@@ -36,6 +36,8 @@ def check_card(c: Card) -> list[str]:
     board = chess.Board()
     try:
         for m in c.history:
+            if m not in {x.uci() for x in board.legal_moves}:
+                return [f"{c.id}: Zugfolge enthält {m} (ungültige Schreibweise oder illegal)"]
             board.push_uci(m)
     except ValueError:
         return [f"{c.id}: Zugfolge enthält einen illegalen Zug"]
@@ -55,6 +57,8 @@ def check_card(c: Card) -> list[str]:
         for i, m in enumerate(c.solution):
             if i % 2 == 0:
                 own_legal |= {x.uci() for x in target.legal_moves}
+            if m not in {x.uci() for x in target.legal_moves}:
+                return errors + [f"{c.id}: Zug {m} in ungültiger Schreibweise oder illegal"]
             target.push_uci(m)
     except ValueError:
         return errors + [f"{c.id}: Lösung oder Vorzug illegal"]

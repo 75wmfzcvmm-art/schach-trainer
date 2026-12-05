@@ -86,3 +86,8 @@ def test_catalog_has_16_entries_and_6_repertoire():
     london = next(e for e in entries if e.slug == "london-system-white")
     assert london.opening == "Queen's Pawn Game: Accelerated London System"
     assert sum(e.repertoire for e in entries) == 6
+
+
+def test_castling_must_use_king_target_square():
+    c = card(0, solution=["f3d4", "e5d4", "e1h1"])
+    assert any("Schreibweise" in e for e in check_card(c))

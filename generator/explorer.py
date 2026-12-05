@@ -105,7 +105,13 @@ class Explorer:
             data = self._request(f"{BASE_URL}/{db}", params)
             self.db.execute("INSERT OR REPLACE INTO explorer VALUES (?, ?)", (key, json.dumps(data)))
             self.db.commit()
-        raw = [(m["uci"], m["white"], m["draws"], m["black"]) for m in data.get("moves", [])]
+        board = chess.Board(fen)
+        raw = []
+        for m in data.get("moves", []):
+            try:   # Lichess schreibt Rochaden als „König schlägt Turm“ (e1h1) – auf Standard-UCI (e1g1) bringen.
+                raw.append((board.parse_uci(m["uci"]).uci(), m["white"], m["draws"], m["black"]))
+            except ValueError:
+                continue
         total = sum(w + d + b for _, w, d, b in raw)
         if total == 0:
             return []
