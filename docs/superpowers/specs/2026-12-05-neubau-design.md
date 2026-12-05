@@ -161,7 +161,7 @@ Siehe 9.3. **Ausnahme von der 2–6-Regel:** 1–3 eigene Züge, weil der eigent
 - `history` aus der Lichess-Partie: Partien gesammelt über den Lichess-Export mehrerer Partien pro Anfrage (`POST /api/games/export/_ids`, bis 300 IDs), nachgespielt bis zur Puzzle-Stellung; passt die Stellung nicht, wird das Puzzle verworfen.
 - Höchstens 100 Motive pro Katalog-Eintrag, bevorzugt beliebte Puzzles *(Claudes Entscheidung)*.
 
-### 7.9 Kartenformat (Paketversion 2)
+### 7.9 Kartenformat (Paketversion 3; v2 hatte eine flache `playable`-Liste)
 
 ```ts
 type Card = {
@@ -175,7 +175,7 @@ type Card = {
   history: string[];          // UCI ab Grundstellung bis fen, Pflicht
   setupMove: string | null;
   solution: string[];         // UCI, beginnt mit eigenem Zug, dann abwechselnd
-  playable: string[];
+  playable: string[][];       // Alternativen je eigenem Zug (Index = eigener Zug) – Format v3 nach Abschluss-Review
   baseId: string | null;      // ähnliche Stellung → Grundkarte
   works: boolean;
   pattern?: string;           // nur bei geht/geht nicht: Musterbeschreibung, z. B. "Nxe5"
@@ -187,7 +187,7 @@ type Card = {
 
 Entfallen gegenüber alt: `openingEco` (Name genügt), `coreSquares` (nur für künstliche Varianten), `difficulty` (kein internes Rating; Rating-Filter passiert im Generator). Neu bzw. Pflicht: `history`, `variation`, `entry`, `pattern`, `mistake.occurrences` als Liste statt Zähler (Anzahl kann nie größer als die Partienzahl sein).
 
-Paketdatei: `{ "version": 2, "generated": "<ISO>", "entry": {slug, name, color}, "cards": [Card…] }`.
+Paketdatei: `{ "version": 3, "generated": "<ISO>", "entry": {slug, name, color}, "cards": [Card…] }`.
 Index: `packs/index.json` mit je Eintrag Slug, Name, Farbe, Kartenzahl je Typ, Erzeugungszeit, Inhalts-Hash.
 Python- und TypeScript-Seite haben je ein Schema und einen Test, der eine Beispieldatei gegen beide prüft.
 
