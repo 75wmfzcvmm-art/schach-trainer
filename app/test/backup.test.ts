@@ -43,3 +43,25 @@ test("import merges instead of overwriting newer state", async () => {
 test("unknown file gives German error", async () => {
   await expect(importBackup({ foo: 1 })).rejects.toThrow(/Sicherung/);
 });
+
+test("rescue file from the startup guard imports new and old data", async () => {
+  const old = (await import("./fixtures/old-backup.json")).default as unknown as { cards: unknown[]; state: [string, unknown][]; meta: [string, unknown][] };
+  const rescue = {
+    kind: "muster-trainer-rescue", version: 1, exported: "2026-12-06T10:00:00Z",
+    databases: {
+      "muster-trainer": {
+        states: [["aaaaaaaaaaaa", state("2026-12-05T10:00:00Z")]],
+        cards: [[`:${mistake.id}`, mistake]],
+        meta: [["settings", { ...DEFAULT_SETTINGS, chesscomUser: "neu" }], ["progress", { days: ["2026-12-05"] }]],
+      },
+      "schach-cards": { cards: old.cards.map((c: any) => [c.id, c]) },
+      "schach-state": { state: old.state },
+      "schach-meta": { meta: old.meta },
+    },
+  };
+  const report = await importBackup(JSON.parse(JSON.stringify(rescue)), async () => []);
+  expect(report.states).toBeGreaterThanOrEqual(4);
+  expect(await getState("aaaaaaaaaaaa")).toBeTruthy();
+  expect((await getCards("")).map(c => c.id)).toContain(mistake.id);
+  expect((await loadSettings()).chesscomUser).toBe("neu");
+});

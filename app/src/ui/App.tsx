@@ -11,7 +11,10 @@ import { OpeningsScreen } from "./screens/Openings";
 import { SessionDone } from "./screens/SessionDone";
 import { SettingsScreen } from "./screens/Settings";
 import { Train, type TrainDeps } from "./screens/Train";
+import { ErrorBoundary } from "./ErrorBoundary";
+import { UpdateBanner } from "./components/UpdateBanner";
 import { startup } from "./startup";
+import { applyUpdate, needRefresh } from "./update";
 import { lastSummary, trainCards, trainDeps } from "./training";
 
 function Placeholder({ title }: { title: string }) {
@@ -26,7 +29,7 @@ function TrainScreen() {
   return cards && deps ? <Train cards={cards} deps={deps} /> : <main class="screen screen--full" />;
 }
 
-export function App() {
+function Shell() {
   const view = currentView.value;
   const [onboard, setOnboard] = useState<boolean | null>(null);
   useEffect(() => {
@@ -48,5 +51,14 @@ export function App() {
       {tabbed && <TabBar current={view} onSelect={navigate} />}
       <ToastHost />
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <ErrorBoundary>
+      <Shell />
+      <UpdateBanner needRefresh={needRefresh.value} onUpdate={() => void applyUpdate()} />
+    </ErrorBoundary>
   );
 }

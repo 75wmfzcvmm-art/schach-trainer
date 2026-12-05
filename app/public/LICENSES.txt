@@ -1,0 +1,9 @@
+Muster-Trainer – GPL-3.0-or-later
+
+Verwendete Werke:
+- chessground (GPL-3.0), Figurensatz cburnett (GPL-2.0+/CC BY-SA 3.0, über chessground)
+- chess.js (BSD-2-Clause)
+- Stockfish 19 (GPL-3.0), npm-Paket „stockfish“ (siehe engine/COPYING.txt)
+- ts-fsrs (MIT), idb (ISC), Preact (MIT), lucide (ISC)
+- Schrift Nunito (SIL Open Font License 1.1)
+- Daten: Lichess-Eröffnungsliste und Lichess-Puzzle-Datenbank (CC0), Lichess Opening Explorer

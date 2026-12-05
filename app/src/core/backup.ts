@@ -42,7 +42,37 @@ export async function exportBackup(): Promise<Blob> {
 
 const reviewTime = (s?: CardState) => (s?.last_review ? new Date(s.last_review).getTime() : -1);
 
+type Rows = [string, unknown][];
+interface Rescue { kind: "muster-trainer-rescue"; databases: Record<string, Record<string, Rows>> }
+
+/** Rettungsdatei des Startschutzes: neue Daten wie Sicherung v2, alte Datenbanken wie Sicherung v1. */
+async function importRescue(r: Rescue, getCatalog?: () => Promise<PackIndexEntry[]>): Promise<ImportReport> {
+  const dbs = r.databases ?? {};
+  const total: ImportReport = { states: 0, mistakes: 0, settings: false };
+  const mine = dbs["muster-trainer"];
+  if (mine) {
+    const meta = new Map(mine.meta ?? []);
+    const rep = await importBackup({
+      kind: "muster-trainer-backup", version: 2, exported: "",
+      states: mine.states ?? [],
+      mistakes: (mine.cards ?? []).map(([, c]) => c as Card).filter(c => c.type === "my_mistake"),
+      settings: meta.get("settings"), progress: meta.get("progress") ?? { days: [] },
+    });
+    total.states += rep.states; total.mistakes += rep.mistakes; total.settings = rep.settings;
+  }
+  if (dbs["schach-state"] || dbs["schach-cards"]) {
+    const rep = await importBackup({
+      kind: "schach-trainer-backup", version: 1,
+      cards: (dbs["schach-cards"]?.cards ?? []).map(([, c]) => c),
+      state: dbs["schach-state"]?.state ?? [], meta: dbs["schach-meta"]?.meta ?? [],
+    }, getCatalog);
+    total.states += rep.states; total.mistakes += rep.mistakes; total.settings ||= rep.settings;
+  }
+  return total;
+}
+
 export async function importBackup(json: unknown, getCatalog?: () => Promise<PackIndexEntry[]>): Promise<ImportReport> {
+  if ((json as { kind?: string })?.kind === "muster-trainer-rescue") return importRescue(json as Rescue, getCatalog);
   if ((json as { kind?: string })?.kind === "schach-trainer-backup") {
     const catalog = await (getCatalog?.() ?? import("../data/packs").then(m => m.fetchIndex()).then(i => i.entries)).catch(() => []);
     const r = await applyMigration(await migrateOld(parseOldBackup(json), catalog));

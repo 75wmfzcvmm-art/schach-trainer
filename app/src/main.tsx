@@ -7,6 +7,13 @@ import "./ui/theme/screens.css";
 import "./ui/theme/board.css";
 import { render } from "preact";
 import { App } from "./ui/App";
+import { needRefresh, setUpdater } from "./ui/update";
 
 render(<App />, document.getElementById("app")!);
 (window as unknown as { __appMounted?: boolean }).__appMounted = true;
+
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  import("virtual:pwa-register").then(({ registerSW }) => {
+    setUpdater(registerSW({ onNeedRefresh: () => (needRefresh.value = true) }));
+  }).catch(() => { /* ohne Service Worker läuft die App trotzdem */ });
+}
