@@ -41,7 +41,7 @@ def test_own_move_count_bounds():
     long_line = card(1, solution="e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d3 d7d6 e1g1 e8g8 a2a4 a7a5 "
                                  "f1e1 h7h6 h2h3 c8e6 b1d2 c5a7".split()[:-1])
     from generator.ids import line_id
-    long_line.id = line_id(long_line.solution[1::2])
+    long_line.id = line_id(long_line.solution)
     assert config.MAX_LINE_OWN_MOVES == 10
     assert check_card(long_line) == []
 

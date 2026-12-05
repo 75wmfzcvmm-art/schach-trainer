@@ -9,7 +9,7 @@ const EPD = "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq -";
 describe("ids", () => {
   test("ids match python", async () => {
     expect(await cardId("trap_punish", EPD, "f3d4")).toBe("9ccf0692ffca");
-    expect(await lineId(["e7e5", "b8c6"])).toBe("f00840193598");
+    expect(await lineId(["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"])).toBe("6a6d43047cac");
     expect(await mistakeId(EPD)).toBe("2643a9f0d0a9");
   });
   test("task epd applies setup move", () => {

@@ -25,7 +25,7 @@ def _own_bounds(card_type: str) -> tuple[int, int]:
 def expected_id(c: Card) -> str:
     epd = task_epd(c.fen, c.setup_move)
     if c.type == "line":
-        return line_id(([c.setup_move] if c.setup_move else []) + c.solution[1::2])
+        return line_id(([c.setup_move] if c.setup_move else []) + c.solution)
     if c.type == "my_mistake":
         return mistake_id(epd)
     return card_id(c.type, epd, c.solution[0])

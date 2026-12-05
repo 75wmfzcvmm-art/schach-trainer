@@ -29,5 +29,6 @@ export function taskEpd(fen: string, setupMove: string | null): string {
 }
 
 export const cardId = (type: string, epd: string, firstMove: string) => sha(type, epd, firstMove);
-export const lineId = (opponentMoves: string[]) => sha("line", ...opponentMoves);
+/** Linie: alle Züge ab Grundstellung (Vorzug + Lösung). */
+export const lineId = (moves: string[]) => sha("line", ...moves);
 export const mistakeId = (epd: string) => sha("my_mistake", epd);

@@ -20,8 +20,9 @@ def card_id(card_type: str, epd: str, first_move: str) -> str:
     return _sha(card_type, epd, first_move)
 
 
-def line_id(opponent_moves: list[str]) -> str:
-    return _sha("line", *opponent_moves)
+def line_id(moves: list[str]) -> str:
+    """Linie: alle Züge ab Grundstellung (Vorzug + Lösung)."""
+    return _sha("line", *moves)
 
 
 def mistake_id(epd: str) -> str:

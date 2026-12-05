@@ -31,7 +31,7 @@ def test_example_pack_matches_schema():
 
 def test_ids_known_values():
     assert card_id("trap_punish", EPD, "f3d4") == "9ccf0692ffca"
-    assert line_id(["e7e5", "b8c6"]) == "f00840193598"
+    assert line_id(["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"]) == "6a6d43047cac"
     assert mistake_id(EPD) == "2643a9f0d0a9"
 
 
