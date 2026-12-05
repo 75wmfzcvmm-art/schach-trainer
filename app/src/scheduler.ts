@@ -20,7 +20,7 @@ export function matchesOpening(c: Card, selected: string[]): boolean {
   if (!selected.length) return true;
   return selected.some(sel =>
     c.type === "motif" ? lichessTag(family(sel)) === lichessTag(family(c.openingName))
-      : c.openingName === sel || c.openingName.startsWith(sel + ":") || c.openingName.startsWith(sel + ","));
+      : [c.openingName, c.variation].some(n => !!n && (n === sel || n.startsWith(sel + ":") || n.startsWith(sel + ","))));
 }
 
 function eligible(c: Card, s: Settings): boolean {

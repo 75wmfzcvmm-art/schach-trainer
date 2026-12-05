@@ -1,5 +1,5 @@
 import { h, TYPE_LABEL } from "./dom";
-import { generatorCommand } from "./openings";
+import { generatorCommand, type ActiveEntry } from "./openings";
 import type { Settings } from "../settings";
 import type { Side } from "../types";
 
@@ -10,6 +10,7 @@ export interface HomeData {
   ratings: Record<string, number>;
   settings: Settings;
   side: Side;
+  active: ActiveEntry[];
 }
 
 export function commandBox(cmd: string): HTMLElement {
@@ -24,6 +25,9 @@ export function renderHome(root: HTMLElement, d: HomeData, actions: { start: () 
   const parts: (Node | string)[] = [h("h2", {}, "Heute")];
   if (!d.settings.openings.length) {
     parts.push(h("p", {}, "Wähle zuerst unter „Eröffnungen“, was du trainieren willst."));
+  } else {
+    parts.push(h("div", { class: "active" }, h("h3", {}, "Aktiv"),
+      ...d.active.map(a => h("div", { class: "muted" }, `${a.name} · ${a.scope} · ${a.cards} Karten`))));
   }
   parts.push(h("div", { class: "stats" },
     h("div", {}, h("b", {}, String(d.due)), h("span", {}, "fällig")),

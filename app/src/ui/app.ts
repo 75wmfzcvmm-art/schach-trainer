@@ -7,7 +7,7 @@ import { buildSession, family, grade } from "../scheduler";
 import { loadSettings, saveSettings, type Settings } from "../settings";
 import { ratingKey, START_RATING, updateRating } from "../rating";
 import { renderHome } from "./home";
-import { familyFile, renderOpenings, type OpeningEntry } from "./openings";
+import { activeSummary, familyFile, renderOpenings, selectOpening, type OpeningEntry } from "./openings";
 import { renderSettings } from "./settings";
 import { renderData } from "./data";
 import { renderTrain } from "./train";
@@ -44,26 +44,30 @@ export function startApp(root: HTMLElement): void {
       main.replaceChildren(h("p", { class: "muted" }, "Lade Eröffnungsliste …"));
       openings = await fetch(`${BASE}openings.json`).then(r => r.json());
     }
-    renderOpenings(main, openings!, settings.openings, { toggle: name => toggleOpening(name) });
+    renderOpenings(main, openings!, settings.openings, await getCards(), { toggle: name => toggleOpening(name) });
   }
 
-  async function toggleOpening(name: string): Promise<string> {
+  async function toggleOpening(name: string): Promise<{ message: string; selected: string[]; cards: Card[] }> {
     const s = await loadSettings();
-    if (s.openings.includes(name)) {
-      s.openings = s.openings.filter(n => n !== name);
-      await saveSettings(s);
-      return `${name} entfernt.`;
-    }
-    s.openings = [...s.openings, name];
+    const wasOn = s.openings.includes(name);
+    s.openings = selectOpening(s.openings, name);
     await saveSettings(s);
-    try {
-      const res = await fetch(`${BASE}motifs/${familyFile(name)}`);
-      if (!res.ok) return `${name} gewählt. Für ${family(name)} gibt es keine Motiv-Aufgaben.`;
-      const r = await importCards((await res.json()) as CardFile);
-      return `${name} gewählt · ${r.added + r.updated} Motiv-Aufgaben bereit. Fallen und Schlüsselzüge: Generator auf dem Laptop.`;
-    } catch {
-      return `${name} gewählt. Motiv-Aufgaben konnten nicht geladen werden (offline?).`;
+    const scope = family(name) === name ? " (alle Varianten)" : "";
+    let message: string;
+    if (wasOn) message = `${name} entfernt.`;
+    else {
+      try {
+        const res = await fetch(`${BASE}motifs/${familyFile(name)}`);
+        if (!res.ok) message = `${name}${scope} aktiv. Für ${family(name)} gibt es keine Motiv-Aufgaben.`;
+        else {
+          const r = await importCards((await res.json()) as CardFile);
+          message = `${name}${scope} aktiv · ${r.added + r.updated} Motiv-Aufgaben bereit. Fallen, Schlüsselzüge und Linien: Generator auf dem Laptop.`;
+        }
+      } catch {
+        message = `${name}${scope} aktiv. Motiv-Aufgaben konnten nicht geladen werden (offline?).`;
+      }
     }
+    return { message, selected: s.openings, cards: await getCards() };
   }
 
   async function home(settings: Settings): Promise<void> {
@@ -74,7 +78,7 @@ export function startApp(root: HTMLElement): void {
     const log = ((await getMeta<LogEntry[]>("log")) ?? []).filter(e => e.t > now.getTime() - 7 * 864e5);
     const hitRate = log.length ? log.filter(e => e.r === "correct").length / log.length : null;
     const ratings = (await getMeta<Record<string, number>>("ratings")) ?? {};
-    renderHome(main, { due, fresh: session.length - due, hitRate, ratings, settings, side: settings.side }, {
+    renderHome(main, { due, fresh: session.length - due, hitRate, ratings, settings, side: settings.side, active: activeSummary(settings.openings, cards) }, {
       start: () => train(session, settings),
     });
   }

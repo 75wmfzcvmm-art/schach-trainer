@@ -24,7 +24,7 @@ describe("openings screen helpers", () => {
 describe("home", () => {
   it("empty session shows generator hint", () => {
     const el = document.createElement("div");
-    renderHome(el, { due: 0, fresh: 0, hitRate: null, ratings: {}, settings: { ...DEFAULT_SETTINGS, openings: ["Italian Game"] }, side: "white" }, { start: () => {} });
+    renderHome(el, { due: 0, fresh: 0, hitRate: null, ratings: {}, settings: { ...DEFAULT_SETTINGS, openings: ["Italian Game"] }, side: "white", active: [] }, { start: () => {} });
     expect(el.textContent).toContain("noch keine Karten");
     expect(el.textContent).toContain('--eroeffnung "Italian Game"');
   });
@@ -32,7 +32,10 @@ describe("home", () => {
   it("shows counts and start button when cards are available", () => {
     const el = document.createElement("div");
     let started = false;
-    renderHome(el, { due: 3, fresh: 5, hitRate: 0.8, ratings: { "Italian Game|trap_punish": 1260 }, settings: DEFAULT_SETTINGS, side: "white" }, { start: () => { started = true; } });
+    renderHome(el, { due: 3, fresh: 5, hitRate: 0.8, ratings: { "Italian Game|trap_punish": 1260 }, settings: { ...DEFAULT_SETTINGS, openings: ["Caro-Kann Defense"] }, side: "white",
+      active: [{ name: "Caro-Kann Defense", scope: "alle Varianten", cards: 34 }] }, { start: () => { started = true; } });
+    expect(el.textContent).toContain("Aktiv");
+    expect(el.textContent).toContain("Caro-Kann Defense · alle Varianten · 34 Karten");
     expect(el.textContent).toContain("3");
     expect(el.textContent).toContain("80 %");
     (el.querySelector("button.start") as HTMLButtonElement).click();
@@ -52,15 +55,21 @@ describe("motif pack file names follow Lichess tags", () => {
 
 import { renderOpenings } from "../src/ui/openings";
 describe("openings screen", () => {
-  it("shows the chosen opening as chip after selecting it", async () => {
+  const CK = [{ eco: "B10", name: "Caro-Kann Defense", uci: [], fen: "" }, { eco: "B12", name: "Caro-Kann Defense: Advance Variation", uci: [], fen: "" }];
+  it("selects a whole family and shows clearly what is active", async () => {
     const el = document.createElement("div");
-    renderOpenings(el, LIST, [], { toggle: async n => `${n} gewählt` });
+    renderOpenings(el, CK, [], [], { toggle: async n => ({ message: `${n} aktiv`, selected: [n], cards: [] }) });
+    expect(el.querySelector(".active")!.textContent).toContain("Nichts ausgewählt");
     const input = el.querySelector("input")!;
-    input.value = "italian"; input.dispatchEvent(new Event("input"));
-    (el.querySelector("button.row") as HTMLButtonElement).click();
+    input.value = "caro"; input.dispatchEvent(new Event("input"));
+    expect(el.textContent).toContain("alle 1 Varianten");
+    (el.querySelector("button.row.family") as HTMLButtonElement).click();
     await new Promise(r => setTimeout(r, 0));
-    expect(el.querySelector(".chips")!.textContent).toContain("Italian Game");
-    expect(el.querySelector("button.row")!.classList.contains("on")).toBe(true);
+    const active = el.querySelector(".active")!.textContent!;
+    expect(active).toContain("Caro-Kann Defense");
+    expect(active).toContain("alle Varianten");
+    expect(el.querySelector("button.row.family")!.classList.contains("on")).toBe(true);
+    expect(el.querySelector("button.row.variant")!.textContent).toContain("enthalten");
   });
 });
 
