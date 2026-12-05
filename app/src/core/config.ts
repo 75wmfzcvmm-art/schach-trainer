@@ -1,0 +1,12 @@
+/** App-Konstanten an einer Stelle (Design §11, §9). */
+export const MASTERED_STABILITY_DAYS = 21;
+export const BACKUP_REMINDER_DAYS = 7;
+export const ENGINE = { depth: 12, multipv: 2, movetimeMs: 2000, timeoutMs: 20000 } as const;
+export const REPLAY_MS = 350;
+export const REPLAY_TOTAL_MS = 6000;
+export const REPLY_DELAY_MS = 300;
+export const MISTAKE_LOSS = 0.1;
+export const RETRY_ACCEPT_LOSS = 0.05;
+export const LIMITS = {
+  newPerDay: [0, 50], failRatio: [0, 0.5], timeLimitSec: [5, 120], gameCount: [10, 200],
+} as const;

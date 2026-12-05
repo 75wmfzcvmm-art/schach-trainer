@@ -1,0 +1,41 @@
+import { beforeEach, expect, test } from "vitest";
+import { createEmptyCard } from "ts-fsrs";
+import example from "../../schema/fixtures/example-pack.json";
+import { dbAvailable, deleteCards, getCards, getMeta, getState, getStates, putCards, putMeta, putState, resetDb, setDbOpener } from "../src/data/db";
+import type { Card } from "../src/core/types";
+
+const [trap, line] = example.cards as Card[];
+
+beforeEach(async () => { await resetDb(); });
+
+test("cards by entry, same id may live in two entries", async () => {
+  await putCards([trap, line, { ...trap, entry: "scotch-game-white" }]);
+  expect((await getCards("italian-game-white")).map(c => c.id).sort()).toEqual([line.id, trap.id].sort());
+  expect(await getCards()).toHaveLength(3);
+  await deleteCards("italian-game-white", [trap.id]);
+  expect((await getCards("italian-game-white")).map(c => c.id)).toEqual([line.id]);
+  expect(await getCards("scotch-game-white")).toHaveLength(1);
+});
+
+test("states roundtrip with dates", async () => {
+  const now = new Date("2026-12-05T10:00:00Z");
+  await putState(trap.id, { ...createEmptyCard(now), lastResult: "correct", introduced: now });
+  const s = await getState(trap.id);
+  expect(s?.due).toBeInstanceOf(Date);
+  expect(s?.introduced.toISOString()).toBe(now.toISOString());
+  expect((await getStates()).size).toBe(1);
+});
+
+test("meta roundtrip", async () => {
+  await putMeta("x", { a: 1 });
+  expect(await getMeta("x")).toEqual({ a: 1 });
+});
+
+test("db failure shows storage notice and keeps working in memory", async () => {
+  setDbOpener(() => Promise.reject(new Error("kaputt")));
+  await resetDb();
+  await putCards([trap]);
+  expect(await getCards()).toHaveLength(1);
+  expect(dbAvailable.value).toBe(false);
+  setDbOpener(null);
+});

@@ -1,0 +1,45 @@
+import { beforeEach, expect, test } from "vitest";
+import { createEmptyCard } from "ts-fsrs";
+import example from "../../schema/fixtures/example-pack.json";
+import { exportBackup, importBackup } from "../src/core/backup";
+import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "../src/core/settings";
+import { getCards, getState, putCards, putMeta, putState, resetDb } from "../src/data/db";
+import type { Card } from "../src/core/types";
+
+const mistake: Card = { ...(example.cards[0] as Card), id: "abcdefabcdef", type: "my_mistake", entry: "",
+  mistake: { occurrences: [{ gameUrl: "https://www.chess.com/game/live/1", played: "f3e5", san: "Nxe5" }] } };
+const state = (d: string, result: "correct" | "wrong" = "correct") =>
+  ({ ...createEmptyCard(new Date(d)), last_review: new Date(d), lastResult: result, introduced: new Date(d) });
+
+beforeEach(async () => { await resetDb(); });
+
+test("backup roundtrip keeps states, mistakes, settings and progress", async () => {
+  await putCards([mistake, example.cards[1] as Card]);
+  await putState("aaaaaaaaaaaa", state("2026-12-04T10:00:00Z"));
+  await saveSettings({ ...DEFAULT_SETTINGS, entries: ["italian-game-white"], chesscomUser: "tobias" });
+  await putMeta("progress", { days: ["2026-12-04"] });
+  const json = JSON.parse(await (await exportBackup()).text());
+  expect(json.kind).toBe("muster-trainer-backup");
+  expect(json.version).toBe(2);
+  await resetDb();
+  const report = await importBackup(json);
+  expect(report).toEqual({ states: 1, mistakes: 1, settings: true });
+  expect((await getState("aaaaaaaaaaaa"))?.last_review).toBeInstanceOf(Date);
+  expect((await getCards()).map(c => c.id)).toEqual([mistake.id]);
+  expect((await loadSettings()).chesscomUser).toBe("tobias");
+});
+
+test("import merges instead of overwriting newer state", async () => {
+  await putState("aaaaaaaaaaaa", state("2026-12-04T10:00:00Z", "correct"));
+  const json = JSON.parse(await (await exportBackup()).text());
+  await putState("aaaaaaaaaaaa", state("2026-12-05T10:00:00Z", "wrong"));
+  await saveSettings({ ...DEFAULT_SETTINGS, entries: ["slav-defense-black"] });
+  json.settings.entries = ["italian-game-white"];
+  await importBackup(json);
+  expect((await getState("aaaaaaaaaaaa"))?.lastResult).toBe("wrong");
+  expect((await loadSettings()).entries.sort()).toEqual(["italian-game-white", "slav-defense-black"]);
+});
+
+test("unknown file gives German error", async () => {
+  await expect(importBackup({ foo: 1 })).rejects.toThrow(/Sicherung/);
+});
