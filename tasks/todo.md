@@ -44,15 +44,15 @@ Details, Schnittstellen und Tests je Aufgabe: `tasks/plan.md`. Design: `docs/sup
 
 ### Checkpoint C: Mindestpaket fertig
 - [x] Alles grün, Screenshots abgenommen
-- [ ] Tobias' OK → Merge nach main, Push, Karten für 6 Repertoire-Eröffnungen erzeugen
+- [x] Tobias' OK → Merge nach main, Push (6.12.); Karten für 6 Repertoire-Eröffnungen: wartet auf Secret LICHESS_TOKEN
 - [ ] Lernstand-Übernahme auf Tobias' iPhone geprüft
 
 ## Phase 5 – Analyse und Meine Fehler
-- [ ] Task 24: chess.com-Partien laden
-- [ ] Task 25: Zugbewertung, Genauigkeit, Partieanalyse
-- [ ] Task 26: Analyse-Bildschirm
-- [ ] Task 27: Wiederholte Fehler → Karten
-- [ ] Task 28: Abnahme gegen alte Tests
+- [x] Task 24: chess.com-Partien laden
+- [x] Task 25: Zugbewertung, Genauigkeit, Partieanalyse
+- [x] Task 26: Analyse-Bildschirm
+- [x] Task 27: Wiederholte Fehler → Karten
+- [x] Task 28: Abnahme gegen alte Tests
 
 ### Checkpoint D: Fertig
 - [ ] Unabhängiger Review, Funde behoben, Tobias' OK, Merge + Push

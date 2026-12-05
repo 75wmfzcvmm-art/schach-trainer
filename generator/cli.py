@@ -67,7 +67,9 @@ def run_generate(entries: list[Entry], out_dir: Path, openings, explorer, engine
         report: list[str] = []
 
         def save(cards: list[Card], entry=entry) -> None:
-            write_pack(out_dir, build_pack(entry, list(cards), openings, []))
+            pack = build_pack(entry, list(cards), openings, [])
+            if pack["cards"]:
+                write_pack(out_dir, pack)
 
         try:
             cards = generate(entry, explorer=explorer, engine=engine, openings=openings, puzzles=puzzles, save=save)
@@ -79,6 +81,10 @@ def run_generate(entries: list[Entry], out_dir: Path, openings, explorer, engine
             failed.append(entry.slug)
             continue
         pack = build_pack(entry, cards, openings, report)
+        if not pack["cards"]:
+            print(f"FEHLER bei {entry.name}: keine gültigen Karten – Paket wird nicht veröffentlicht.", file=sys.stderr)
+            failed.append(entry.slug)
+            continue
         write_pack(out_dir, pack)
         counts = Counter(c["type"] for c in pack["cards"])
         print(f"{entry.slug}: {len(pack['cards'])} Karten {dict(counts)}; verworfen: {len(report)}")

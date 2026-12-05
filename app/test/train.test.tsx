@@ -106,3 +106,31 @@ describe("Train", () => {
     expect(d.grade).toHaveBeenCalledTimes(2);
   });
 });
+
+import { replayStepMs } from "../src/ui/screens/Train";
+
+test("plays short paths at a readable pace and long paths faster, within about 6 s", () => {
+  expect(replayStepMs(4)).toBe(350);
+  expect(replayStepMs(40) * 40).toBeLessThanOrEqual(6000);
+  expect(replayStepMs(40)).toBeLessThan(350);
+});
+
+test("my mistake card shows what was played and links the game", async () => {
+  const mine = { ...trap, type: "my_mistake", entry: "", gameUrl: "https://www.chess.com/game/live/7",
+    mistake: { occurrences: [{ gameUrl: "https://www.chess.com/game/live/7", played: "d2d3", san: "d3" }, { gameUrl: "https://www.chess.com/game/live/8", played: "d2d3", san: "d3" }] } } as Card;
+  render(<Train cards={[mine]} deps={deps()} />);
+  expect(await screen.findByText("Du hast hier 2× d3 gespielt (2 Partien).")).toBeTruthy();
+  expect(screen.getByRole("link", { name: /Partie ansehen/ }).getAttribute("href")).toBe("https://www.chess.com/game/live/7");
+});
+
+test("a second move during the opponent's reply is ignored", async () => {
+  const d = deps({ replyMs: 200 });
+  render(<Train cards={[trap]} deps={d} />);
+  await waitFor(() => expect(movable()).toBe(true));
+  const onMove = board.onMove!;
+  act(() => { onMove("f3", "d4"); onMove("d2", "d3"); });
+  await new Promise(r => setTimeout(r, 400));
+  expect(screen.queryByText("Lösung zeigen")).toBeNull();
+  move("e1g1");
+  await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "correct", expect.any(Number)));
+});

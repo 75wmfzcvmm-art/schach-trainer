@@ -4,7 +4,7 @@ import { applyUci } from "./ids";
 import type { Result } from "./state";
 import type { Card, Side } from "./types";
 
-export interface PlayResult { kind: Result; reply?: string; done: boolean; fen: string }
+export interface PlayResult { kind: Result | "illegal"; reply?: string; done: boolean; fen: string; /** tatsächlich ausgeführter Zug */ applied?: string }
 
 const ROOK_CASTLE: Record<string, string> = { e1h1: "e1g1", e1a1: "e1c1", e8h8: "e8g8", e8a8: "e8c8" };
 
@@ -44,22 +44,32 @@ export class CardSession {
     const uci = this.normalize(raw);
     const expected = this.expected();
     if (!expected) return { kind: this.outcome, done: true, fen: this.game.fen() };
+    if (!this.isLegal(uci)) return { kind: "illegal", done: false, fen: this.game.fen() };
     let kind: Result;
+    let applied = expected;
+    const last = this.step === this.card.solution.length - 1;
     if (uci === expected) kind = "correct";
+    else if (last && this.givesMate(uci)) { kind = "correct"; applied = uci; }
     else if (this.card.playable.includes(uci) && this.isLegal(uci)) kind = "playable";
     else {
       this.outcome = "wrong";
       return { kind: "wrong", done: false, fen: this.game.fen() };
     }
     if (kind === "playable" && this.outcome === "correct") this.outcome = "playable";
-    applyUci(this.game, expected);
+    applyUci(this.game, applied);
     this.step++;
     const reply = this.card.solution[this.step];
     if (reply) {
       applyUci(this.game, reply);
       this.step++;
     }
-    return { kind, reply, done: this.step >= this.card.solution.length, fen: this.game.fen() };
+    return { kind, reply, done: this.step >= this.card.solution.length, fen: this.game.fen(), applied };
+  }
+
+  private givesMate(uci: string): boolean {
+    const g = new Chess(this.game.fen());
+    applyUci(g, uci);
+    return g.isCheckmate();
   }
 
   private isLegal(uci: string): boolean {

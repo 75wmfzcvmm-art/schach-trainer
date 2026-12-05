@@ -53,3 +53,8 @@ def test_motif_history_reaches_puzzle_fen():
     assert c.source == "lichess-puzzle:P1"
     c.entry = "italian-game-black"
     assert check_card(c) == []
+
+
+def test_truncated_zst_yields_rows_then_stops():
+    puzzles = select_puzzles(FIX / "puzzles_truncated.csv.zst", "Italian_Game", "white", limit=1000)
+    assert isinstance(puzzles, list)

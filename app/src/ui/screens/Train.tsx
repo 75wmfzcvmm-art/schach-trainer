@@ -8,6 +8,7 @@ import { REPLAY_MS, REPLAY_TOTAL_MS, REPLY_DELAY_MS } from "../../core/config";
 import { applyUci } from "../../core/ids";
 import { SIDE_LABEL, TYPE_LABEL } from "../../core/labels";
 import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
+import { mistakeSummary } from "../../core/mistakes";
 import { SessionQueue } from "../../core/scheduler";
 import { CardSession } from "../../core/session";
 import type { Result } from "../../core/state";
@@ -36,6 +37,9 @@ type Phase = "replay" | "play" | "busy" | "wrong" | "showing" | "shown" | "pract
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
+/** Kurze Wege in lesbarem Tempo, lange schneller – zusammen etwa 6 s. */
+export const replayStepMs = (n: number, base = REPLAY_MS) => Math.min(base, REPLAY_TOTAL_MS / Math.max(1, n));
+
 function after(fen: string, uci: string): { fen: string; capture: boolean } {
   const g = new Chess(fen);
   const capture = !!g.get(uci.slice(2, 4) as never);
@@ -51,7 +55,10 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const token = useRef(0);
   const [card, setCard] = useState<Card | null>(null);
   const [session, setSession] = useState<CardSession | null>(null);
-  const [phase, setPhase] = useState<Phase>("replay");
+  const [phase, setPhaseState] = useState<Phase>("replay");
+  // Sofort gültige Phase: verhindert, dass ein schneller zweiter Zug während der Gegenantwort durchrutscht.
+  const phaseRef = useRef<Phase>("replay");
+  const setPhase = (p: Phase) => { phaseRef.current = p; setPhaseState(p); };
   const [fen, setFen] = useState(new Chess().fen());
   const [taskFen, setTaskFen] = useState("");
   const [lastMove, setLastMove] = useState<[string, string] | undefined>();
@@ -75,7 +82,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setCoach({ mood: "neutral", text: r.replay.length > 2 ? "So entsteht die Stellung …" : pickPhrase("neutral") });
     let f = r.startFen;
     show(f);
-    const step = Math.min(replayMs, REPLAY_TOTAL_MS / Math.max(1, r.replay.length));
+    const step = replayStepMs(r.replay.length, replayMs);
     for (const m of r.replay) {
       await sleep(step);
       if (t !== token.current) return;
@@ -131,11 +138,14 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   }
 
   async function onMove(from: string, to: string) {
-    if (!session || !card || (phase !== "play" && phase !== "practice")) return;
+    if (!session || !card || (phaseRef.current !== "play" && phaseRef.current !== "practice")) return;
+    const mode = phaseRef.current;
+    phaseRef.current = "busy";
     const before = session.fen();
     const expected = session.expected()!;
     const uci = from + to;
     const res = session.play(uci);
+    if (res.kind === "illegal") { phaseRef.current = mode; return; }
     if (res.kind === "wrong") {
       setBadge({ square: to, kind: "wrong" });
       playSound("wrong");
@@ -166,9 +176,10 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       } catch { /* ohne Engine: nur die Lösung zeigen */ }
       return;
     }
-    const intended = after(before, expected);
-    show(intended.fen, expected);
-    setBadge({ square: expected.slice(2, 4), kind: res.kind === "playable" ? "playable" : "correct" });
+    const shown = res.applied ?? expected;
+    const intended = after(before, shown);
+    show(intended.fen, shown);
+    setBadge({ square: shown.slice(2, 4), kind: res.kind === "playable" ? "playable" : "correct" });
     playSound(intended.capture ? "capture" : "move");
     if (res.kind === "playable") setCoach({ mood: "neutral", text: `Auch gut! Gemeint war ${sanOf(before, expected)}.` });
     const wasPractice = session.isPractice;
@@ -273,6 +284,12 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         movable={canMove ? { color: turn, dests: session.dests() } : null}
         onMove={(f, t) => void onMove(f, t)} />
       <p class="train__moves faint">{history}</p>
+      {card.type === "my_mistake" && (
+        <p class="train__mistake">
+          {mistakeSummary(card)}{" "}
+          {card.gameUrl && <a href={card.gameUrl} target="_blank" rel="noopener noreferrer">Partie ansehen</a>}
+        </p>
+      )}
       <div class="train__coach"><Coach mood={coach.mood} text={coach.text || " "} /></div>
       <div class="train__actions">
         {phase === "replay" && <Button size="lg" block icon={<SkipForward />} onClick={skip}>Überspringen</Button>}

@@ -85,10 +85,10 @@ function Details({ e, active, busy, stats, onToggle, onClose }: { e: PackIndexEn
 }
 
 export function OpeningsGrid({ catalog, query }: { catalog: ReturnType<typeof useCatalog>; query: string }) {
-  const { index, error, active, busy, stats, toggle } = catalog;
+  const { index, error, active, busy, stats, toggle, retry } = catalog;
   const [open, setOpen] = useState<string | null>(null);
   const entries = useMemo(() => (index?.entries ?? []).filter(e => e.name.toLowerCase().includes(query.trim().toLowerCase())), [index, query]);
-  if (error) return <EmptyState icon={<CloudDownload />} title="Katalog nicht erreichbar" text={error} />;
+  if (error) return <EmptyState icon={<CloudDownload />} title="Katalog nicht erreichbar" text={error} action={<Button onClick={retry}>Nochmal versuchen</Button>} />;
   if (!index) return <div class="tile-grid">{[0, 1, 2, 3].map(() => <Skeleton h={190} r={18} />)}</div>;
   const openEntry = index.entries.find(e => e.slug === open);
   return (

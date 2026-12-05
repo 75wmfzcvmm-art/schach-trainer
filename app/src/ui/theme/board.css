@@ -69,3 +69,4 @@ cg-board piece.dragging { filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.35)); }
 .done__big { font-size: 26px; font-weight: 900; }
 .done__streak { display: flex; align-items: center; gap: 10px; }
 .done__streak--up .streak { animation: badge-pop var(--t-slow) var(--ease-bounce); }
+.train__mistake { font-size: 14px; font-weight: 750; color: var(--brass); } .train__mistake a { color: var(--sky); }

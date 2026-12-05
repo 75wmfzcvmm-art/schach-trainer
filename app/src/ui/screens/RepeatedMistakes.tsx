@@ -1,20 +1,12 @@
 import { ChevronLeft, Search, Square } from "lucide-preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { GameSummary } from "../../core/chesscom";
-import { findRepeatedMistakes, summaryText } from "../../core/mistakes";
+import { findRepeatedMistakes, mistakeSummary, summaryText } from "../../core/mistakes";
 import type { Card } from "../../core/types";
 import { Button } from "../components/Button";
 import { Coach } from "../components/Coach";
 import { toast } from "../components/Feedback";
 import { realDeps } from "./Analyse";
-
-function describe(c: Card): string {
-  const occ = c.mistake?.occurrences ?? [];
-  const bySan = new Map<string, number>();
-  for (const o of occ) bySan.set(o.san, (bySan.get(o.san) ?? 0) + 1);
-  const moves = [...bySan.entries()].map(([san, n]) => `${n}× ${san}`).join(", ");
-  return `Du hast hier ${moves} gespielt (${occ.length} Partien).`;
-}
 
 /** Wiederholte Fehler suchen: abbrechbar, jede Karte wird sofort gespeichert. */
 export function RepeatedMistakes({ games, onBack }: { games: GameSummary[]; onBack: () => void }) {
@@ -67,7 +59,7 @@ export function RepeatedMistakes({ games, onBack }: { games: GameSummary[]; onBa
       {cards.length > 0 && (
         <div class="panel stack--sm stack">
           {cards.map(c => (
-            <div class="found-card"><strong>{c.variation}</strong><span class="faint">{describe(c)}</span></div>
+            <div class="found-card"><strong>{c.variation}</strong><span class="faint">{mistakeSummary(c)}</span></div>
           ))}
           <p class="faint">Die Karten sind gespeichert und kommen unter „Meine Fehler“ ins Training.</p>
         </div>

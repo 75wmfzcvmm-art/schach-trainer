@@ -43,3 +43,11 @@ test("timeout restarts worker and rejects job", async () => {
   expect(r[0].cp).toBe(31);
   expect(workers).toHaveLength(2);
 });
+
+test("limits each search to 2 seconds", async () => {
+  const sent: string[] = [];
+  class Spy extends FakeWorker { postMessage(cmd: string) { sent.push(cmd); super.postMessage(cmd); } }
+  const q = new EngineQueue(() => new Spy() as unknown as Worker);
+  await q.analyse("fen");
+  expect(sent.find(c => c.startsWith("go"))).toBe("go depth 12 movetime 2000");
+});

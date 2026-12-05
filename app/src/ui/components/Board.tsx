@@ -62,7 +62,7 @@ export function Board({ fen, orientation, movable, lastMove, arrows = [], badge,
   }, [fen, orientation, movable, lastMove?.[0], lastMove?.[1], check, JSON.stringify(arrows)]);
 
   return (
-    <div class="board-wrap">
+    <div class="board-wrap" data-movable={movable?.color ?? "none"}>
       <div class="board" ref={el} />
       {badge && (
         <div class="board-badge" key={`${badge.square}-${badge.kind}`} style={badgeStyle(badge.square, orientation)}>

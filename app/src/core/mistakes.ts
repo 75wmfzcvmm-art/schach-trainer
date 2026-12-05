@@ -137,3 +137,14 @@ export async function findRepeatedMistakes(games: GameSummary[], analyse: MultiA
   opts.onProgress?.(spots.length, spots.length);
   return { found, games: games.length };
 }
+
+/** „Du hast hier 2× Sd4 gespielt (3 Partien).“ – leer für andere Karten. */
+export function mistakeSummary(c: Card): string {
+  if (c.type !== "my_mistake" || !c.mistake?.occurrences.length) return "";
+  const occ = c.mistake.occurrences;
+  const bySan = new Map<string, number>();
+  for (const o of occ) bySan.set(o.san, (bySan.get(o.san) ?? 0) + 1);
+  const moves = [...bySan.entries()].map(([san, n]) => `${n}× ${san}`).join(", ");
+  const games = new Set(occ.map(o => o.gameUrl)).size;
+  return `Du hast hier ${moves} gespielt (${games} ${games === 1 ? "Partie" : "Partien"}).`;
+}

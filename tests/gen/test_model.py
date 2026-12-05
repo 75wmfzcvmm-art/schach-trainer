@@ -44,3 +44,9 @@ def test_task_epd_applies_setup_move():
 def test_task_epd_drops_en_passant_without_capture():
     assert task_epd("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1", None) == \
         "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -"
+
+
+def test_ids_stable_across_move_counters():
+    a = "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
+    b = "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 17"
+    assert card_id("trap_punish", task_epd(a, "c6d4"), "f3d4") == card_id("trap_punish", task_epd(b, "c6d4"), "f3d4")

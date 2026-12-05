@@ -87,3 +87,20 @@ describe("CardSession", () => {
     expect(s.ownProgress()).toEqual({ done: 0, total: 2 });
   });
 });
+
+describe("CardSession edge cases from the old tests", () => {
+  test("illegal move is ignored, not counted as wrong", () => {
+    const s = new CardSession(trap);
+    s.start();
+    expect(s.play("a1a5").kind).toBe("illegal");
+    expect(s.result()).toBe("correct");
+    expect(s.play("f3d4").kind).toBe("correct");
+  });
+
+  test("any mating move is accepted on the last move", () => {
+    const mate: Card = { ...trap, history: [], setupMove: null, fen: "6k1/5ppp/8/8/8/8/5PPP/RR4K1 w - - 0 1", solution: ["a1a8"] };
+    const s = new CardSession(mate);
+    s.start();
+    expect(s.play("b1b8")).toMatchObject({ kind: "correct", done: true });
+  });
+});

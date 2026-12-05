@@ -37,10 +37,15 @@ export function useCatalog() {
     setStats(await entryStats());
   }, []);
 
-  useEffect(() => {
+  const retry = useCallback(() => {
+    setError(null);
     fetchIndex().then(setIndex, e => setError((e as Error).message));
+  }, []);
+
+  useEffect(() => {
+    retry();
     void reload();
-  }, [reload]);
+  }, [reload, retry]);
 
   const toggle = useCallback(async (slug: string) => {
     if (active.includes(slug)) {
@@ -61,5 +66,5 @@ export function useCatalog() {
     }
   }, [active, reload]);
 
-  return { index, error, active, busy, stats, toggle, reload };
+  return { index, error, active, busy, stats, toggle, reload, retry };
 }

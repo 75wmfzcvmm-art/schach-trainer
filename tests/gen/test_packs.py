@@ -66,7 +66,7 @@ def test_generate_continues_after_failed_entry(tmp_path):
     def fake_generate(entry, **kw):
         if entry.slug == ENTRY.slug:
             raise RuntimeError("Lichess weg")
-        return []
+        return raw_cards()
 
     code = run_generate([ENTRY, other], tmp_path, OPENINGS, explorer=None, engine=None, generate=fake_generate)
     assert code == 3
@@ -93,3 +93,23 @@ def test_list_command_selects_entries(capsys):
     assert main(["list", "--select", "slav-defense-black,unbekannt"]) == 0
     assert json.loads(capsys.readouterr().out) == ["slav-defense-black"]
     assert main(["list", "--select", "unbekannt"]) == 2
+
+
+def test_zero_cards_are_not_published(tmp_path):
+    write_pack(tmp_path, build_pack(ENTRY, raw_cards(), OPENINGS))
+    before = (tmp_path / "italian-game-white.json").read_text()
+    code = run_generate([ENTRY], tmp_path, OPENINGS, explorer=None, engine=None, generate=lambda entry, **kw: [])
+    assert code == 3
+    assert (tmp_path / "italian-game-white.json").read_text() == before
+
+
+def test_interrupt_keeps_saved_cards(tmp_path):
+    import pytest
+
+    def gen(entry, save, **kw):
+        save(raw_cards())
+        raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        run_generate([ENTRY], tmp_path, OPENINGS, explorer=None, engine=None, generate=gen)
+    assert len(json.loads((tmp_path / "italian-game-white.json").read_text())["cards"]) == 2

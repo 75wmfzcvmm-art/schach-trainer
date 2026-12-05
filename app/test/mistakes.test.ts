@@ -99,3 +99,19 @@ describe("findRepeatedMistakes", () => {
     expect(summaryText(0, 30)).toBe("Keine wiederholten Fehler in 30 Partien gefunden – stark!");
   });
 });
+
+import { mistakeSummary } from "../src/core/mistakes";
+
+describe("mistakeSummary", () => {
+  const card = (occ: { san: string; gameUrl: string }[]) => ({ type: "my_mistake", mistake: { occurrences: occ.map(o => ({ ...o, played: "x" })) } }) as unknown as Card;
+  test("says what you played here and how often", () => {
+    expect(mistakeSummary(card([{ san: "Sd4", gameUrl: "a" }, { san: "Sd4", gameUrl: "b" }, { san: "d6", gameUrl: "c" }])))
+      .toBe("Du hast hier 2× Sd4, 1× d6 gespielt (3 Partien).");
+  });
+  test("uses singular for one game", () => {
+    expect(mistakeSummary(card([{ san: "Sd4", gameUrl: "a" }]))).toBe("Du hast hier 1× Sd4 gespielt (1 Partie).");
+  });
+  test("is empty for other cards", () => {
+    expect(mistakeSummary({ type: "trap_punish" } as Card)).toBe("");
+  });
+});

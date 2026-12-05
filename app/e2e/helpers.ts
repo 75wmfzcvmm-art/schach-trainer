@@ -19,13 +19,16 @@ export async function servePacks(page: Page) {
 }
 
 /** Klickt Start- und Zielfeld eines UCI-Zugs auf dem Brett (Weiß unten). */
-export async function play(page: Page, uci: string) {
+export async function play(page: Page, uci: string, color: "white" | "black" = "white") {
+  await page.locator(`.board-wrap[data-movable="${color}"]`).waitFor();
   const box = (await page.locator(".board-wrap .board").boundingBox())!;
   const s = box.width / 8;
   const at = (sq: string) => ({ x: box.x + (sq.charCodeAt(0) - 97 + 0.5) * s, y: box.y + (8 - Number(sq[1]) + 0.5) * s });
   const a = at(uci.slice(0, 2)), b = at(uci.slice(2, 4));
   await page.mouse.click(a.x, a.y);
   await page.mouse.click(b.x, b.y);
+  // Warten, bis die App den Zug angenommen hat (Brett kurz gesperrt), sonst klickt der nächste Zug zu früh.
+  await page.locator('.board-wrap[data-movable="none"]').waitFor({ timeout: 3000 }).catch(() => undefined);
 }
 
 /** Wartet, bis das Brett wieder Züge annimmt (Gegnerzug fertig). */
@@ -66,10 +69,8 @@ export async function solveCurrent(page: Page) {
   await page.waitForTimeout(300);
   const kind = await page.locator(".train__head .eyebrow").innerText();
   const moves = /linie/i.test(kind) ? ["e2e4", "g1f3", "f1c4"] : ["f3d4", "e1g1"];
-  for (const m of moves) {
-    await play(page, m);
-    await page.waitForTimeout(700);
-  }
+  for (const m of moves) await play(page, m);
+  await page.locator(".coach--happy").waitFor();
 }
 
 /** Vorspiel überspringen, falls es noch läuft (bei Linien ist es sofort vorbei). */
