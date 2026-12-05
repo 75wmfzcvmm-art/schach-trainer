@@ -1,0 +1,48 @@
+import { fireEvent, render, screen } from "@testing-library/preact";
+import { expect, test, vi } from "vitest";
+import { backupDue, HomeView, type HomeData } from "../src/ui/screens/Home";
+
+const base: HomeData = {
+  streak: 4, due: 8, fresh: 10, backupDue: false, hour: 9,
+  active: [{ slug: "italian-game-white", name: "Italian Game", color: "white", mastered: 12, total: 40 }],
+};
+
+test("shows due and new counts and starts", () => {
+  const onStart = vi.fn();
+  render(<HomeView data={base} onStart={onStart} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.getByText("8")).toBeTruthy();
+  expect(screen.getByText("fällig")).toBeTruthy();
+  expect(screen.getByText("10")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: /Training starten/ }));
+  expect(onStart).toHaveBeenCalled();
+});
+
+test("start disabled with reason when nothing due", () => {
+  render(<HomeView data={{ ...base, due: 0, fresh: 0 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.queryByRole("button", { name: /Training starten/ })).toBeNull();
+  expect(screen.getByText(/Alles erledigt/)).toBeTruthy();
+});
+
+test("no active entries leads to openings", () => {
+  const onOpenings = vi.fn();
+  render(<HomeView data={{ ...base, active: [], due: 0, fresh: 0 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={onOpenings} />);
+  fireEvent.click(screen.getByRole("button", { name: /Eröffnung wählen/ }));
+  expect(onOpenings).toHaveBeenCalled();
+});
+
+test("backup reminder after 7 days", () => {
+  const now = new Date("2026-12-12T10:00:00Z");
+  expect(backupDue(undefined, "2026-12-04", now)).toBe(true);
+  expect(backupDue(undefined, "2026-12-10", now)).toBe(false);
+  expect(backupDue("2026-12-06T10:00:00Z", "2026-12-01", now)).toBe(false);
+  expect(backupDue("2026-12-04T10:00:00Z", "2026-12-01", now)).toBe(true);
+  expect(backupDue(undefined, undefined, now)).toBe(false);
+  render(<HomeView data={{ ...base, backupDue: true }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.getByText(/Sichere deinen Fortschritt/)).toBeTruthy();
+});
+
+test("active entries show mastered of total", () => {
+  render(<HomeView data={base} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.getByText("12 von 40 gemeistert")).toBeTruthy();
+  expect(screen.getByLabelText("Serie: 4 Tage")).toBeTruthy();
+});

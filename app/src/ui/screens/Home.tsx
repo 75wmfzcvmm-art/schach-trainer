@@ -1,0 +1,127 @@
+import { BookOpen, Download, Play, Sparkles } from "lucide-preact";
+import { useEffect, useState } from "preact/hooks";
+import { BACKUP_REMINDER_DAYS } from "../../core/config";
+import { currentStreak } from "../../core/progress";
+import type { Side } from "../../core/types";
+import { loadSettings } from "../../core/settings";
+import { getCards, getMeta, getStates } from "../../data/db";
+import { refreshPacks } from "../../data/packs";
+import { downloadBackup } from "../backupActions";
+import { Button } from "../components/Button";
+import { Coach } from "../components/Coach";
+import { EmptyState, Skeleton, toast } from "../components/Feedback";
+import { ProgressRing } from "../components/ProgressRing";
+import { StreakFlame } from "../components/StreakFlame";
+import { navigate } from "../router";
+import { sessionCards, startTraining } from "../training";
+import { entryStats } from "../useCatalog";
+import { KingGlyph } from "./Openings";
+
+export interface ActiveEntry { slug: string; name: string; color: Side; mastered: number; total: number }
+export interface HomeData { streak: number; due: number; fresh: number; backupDue: boolean; hour: number; active: ActiveEntry[] }
+
+const DAY = 86_400_000;
+
+/** Erinnerung, wenn seit 7 Tagen keine Sicherung – erst ab 7 Tagen Training. */
+export function backupDue(lastBackup: string | undefined, firstDay: string | undefined, now: Date): boolean {
+  if (!firstDay) return false;
+  const since = lastBackup ? new Date(lastBackup).getTime() : new Date(firstDay).getTime();
+  return now.getTime() - since >= BACKUP_REMINDER_DAYS * DAY;
+}
+
+const minutes = (cards: number) => { const m = Math.max(1, Math.round(cards * 0.4)); return m === 1 ? "1 Minute" : `${m} Minuten`; };
+const greeting = (h: number) => (h < 11 ? "Guten Morgen" : h < 18 ? "Hallo" : "Guten Abend");
+
+export function HomeView({ data, onStart, onBackup, onOpenings }: { data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void }) {
+  const total = data.due + data.fresh;
+  return (
+    <main class="screen stack home">
+      <header class="row row--between">
+        <div>
+          <span class="eyebrow">{greeting(data.hour)}</span>
+          <h1 class="title-xl">Heute</h1>
+        </div>
+        <StreakFlame days={data.streak} />
+      </header>
+
+      {data.active.length === 0 ? (
+        <div class="panel panel--hero">
+          <EmptyState icon={<BookOpen />} title="Noch keine Eröffnung gewählt" text="Wähle, was du spielst – die Karten kommen automatisch."
+            action={<Button variant="primary" size="lg" onClick={onOpenings}>Eröffnung wählen</Button>} />
+        </div>
+      ) : total > 0 ? (
+        <section class="panel panel--hero stack">
+          <div class="home__counts">
+            <div class="home__count"><span class={`home__num num ${data.due ? "" : "home__num--zero"}`}>{data.due}</span><span class="muted">fällig</span></div>
+            <div class="home__divider" />
+            <div class="home__count"><span class="home__num home__num--new num">{data.fresh}</span><span class="muted">neu</span></div>
+          </div>
+          <Button variant="primary" size="lg" block icon={<Play />} onClick={onStart}>Training starten</Button>
+          <p class="faint home__hint">Etwa {minutes(total)}</p>
+        </section>
+      ) : (
+        <section class="panel panel--hero stack">
+          <Coach mood="happy" text="Alles erledigt für heute! Morgen geht’s weiter." />
+          <Button variant="secondary" block icon={<Sparkles />} onClick={onOpenings}>Mehr Eröffnungen wählen</Button>
+        </section>
+      )}
+
+      {data.backupDue && (
+        <section class="panel row backup-reminder">
+          <Download aria-hidden="true" />
+          <div class="grow"><strong>Sichere deinen Fortschritt</strong><p class="faint">Der Speicher des Browsers kann verloren gehen.</p></div>
+          <Button size="sm" onClick={onBackup}>Sichern</Button>
+        </section>
+      )}
+
+      {data.active.length > 0 && (
+        <section class="stack stack--sm">
+          <h2 class="eyebrow">Aktiv trainiert</h2>
+          <div class="panel active-list">
+            {data.active.map(e => (
+              <button class="active-row" onClick={onOpenings}>
+                <ProgressRing value={e.total ? e.mastered / e.total : 0} label={`${e.mastered} von ${e.total} gemeistert`} size={40} stroke={5} />
+                <div class="grow">
+                  <span class="active-row__name"><KingGlyph side={e.color} /> {e.name}</span>
+                  <span class="faint">{e.mastered} von {e.total} gemeistert</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}
+
+async function loadHome(): Promise<HomeData> {
+  const [session, states, stats, streak, lastBackup, progress] = await Promise.all([
+    sessionCards(), getStates(), entryStats(), currentStreak(), getMeta<string>("lastBackup"), getMeta<{ days: string[] }>("progress"),
+  ]);
+  const [settings, cards] = await Promise.all([loadSettings(), getCards()]);
+  const names = new Map(cards.filter(c => c.entry).map(c => [c.entry, { name: c.openingName, color: c.side }]));
+  const due = session.filter(c => states.has(c.id)).length;
+  return {
+    streak, due, fresh: session.length - due, hour: new Date().getHours(),
+    backupDue: backupDue(lastBackup, progress?.days[0], new Date()),
+    active: settings.entries.map(slug => ({
+      slug, name: names.get(slug)?.name ?? slug, color: names.get(slug)?.color ?? "white",
+      mastered: stats[slug]?.mastered ?? 0, total: stats[slug]?.total ?? 0,
+    })),
+  };
+}
+
+export function HomeScreen() {
+  const [data, setData] = useState<HomeData | null>(null);
+  useEffect(() => {
+    loadHome().then(setData);
+    refreshPacks().then(updated => {
+      if (!updated.length) return;
+      toast("Neue Karten geladen.");
+      loadHome().then(setData);
+    }, () => { /* offline: später erneut */ });
+  }, []);
+  if (!data) return <main class="screen stack"><Skeleton h={40} w="40%" /><Skeleton h={200} r={26} /><Skeleton h={90} r={18} /></main>;
+  return <HomeView data={data} onStart={() => void startTraining()} onOpenings={() => navigate("openings")}
+    onBackup={() => downloadBackup().then(() => loadHome().then(setData), e => toast((e as Error).message))} />;
+}
