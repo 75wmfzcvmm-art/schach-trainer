@@ -70,7 +70,13 @@ async function gameList(root: HTMLElement, deps: AnalyseDeps, s: Settings): Prom
     h("span", {}, `${RESULT_SYM[g.result]} ${g.userColor === "white" ? "⚪" : "⚫"} ${g.opponent}`),
     h("span", { class: "muted" }, `${new Date(g.endTime * 1000).toLocaleDateString("de-DE")} · ${g.timeClass}`))));
 
+  let busy = false;
+  let abort: AbortController | null = null;
+  const stopBtn = h("button", { class: "small hidden", onclick: () => abort?.abort() }, "Stopp");
+
   const load = async () => {
+    if (busy) return;
+    busy = true;
     msg.className = "msg"; msg.textContent = "Lade Partien von chess.com …";
     try {
       games = await deps.fetchGames(s.chesscomUser, s.gameCount, s.excludeBullet);
@@ -79,24 +85,34 @@ async function gameList(root: HTMLElement, deps: AnalyseDeps, s: Settings): Prom
       drawList();
     } catch (e) {
       msg.className = "msg bad"; msg.textContent = (e as Error).message;
+    } finally {
+      busy = false;
     }
   };
 
   const findMistakes = async () => {
+    if (busy) return;
     if (!games.length) { msg.textContent = "Erst Partien laden."; return; }
-    msg.className = "msg"; msg.textContent = "Suche wiederholte Fehler …";
+    busy = true;
+    abort = new AbortController();
+    stopBtn.classList.remove("hidden");
+    msg.className = "msg"; msg.textContent = "Suche wiederholte Fehler … (gefundene Karten werden sofort gespeichert)";
     progress.el.classList.remove("hidden");
     try {
-      const cards = await buildMistakeCards(games, deps.engine, await deps.openings(), (d, t) => progress.set(d, t));
-      await deps.putCards(cards);
+      const openings = await deps.openings();
+      const cards = await buildMistakeCards(games, deps.engine, openings, (d, t) => progress.set(d, t),
+        { signal: abort.signal, bookFens: bookFenSet(openings), onCard: c => deps.putCards([c]) });
       msg.className = "msg ok";
-      msg.textContent = cards.length
+      if (abort.signal.aborted) msg.textContent = `Gestoppt – ${cards.length} Karten bis hierhin gespeichert.`;
+      else msg.textContent = cards.length
         ? `${cards.length} ${cards.length === 1 ? "wiederholter Fehler" : "wiederholte Fehler"} in ${games.length} Partien gefunden – als Karten „Meine Fehler“ gespeichert.`
         : `Keine wiederholten Fehler in ${games.length} Partien gefunden.`;
     } catch (e) {
       msg.className = "msg bad"; msg.textContent = (e as Error).message;
     } finally {
       progress.el.classList.add("hidden");
+      stopBtn.classList.add("hidden");
+      busy = false;
     }
   };
 
@@ -106,7 +122,7 @@ async function gameList(root: HTMLElement, deps: AnalyseDeps, s: Settings): Prom
       h("button", { class: "small", onclick: async () => { await deps.saveUser(""); await renderAnalyse(root, deps); } }, "ändern")),
     h("div", { class: "buttons" },
       h("button", { class: "start", onclick: () => void load() }, "Partien laden"),
-      h("button", { class: "small", onclick: () => void findMistakes() }, "Wiederholte Fehler suchen")),
+      h("button", { class: "small", onclick: () => void findMistakes() }, "Wiederholte Fehler suchen"), stopBtn),
     progress.el, msg, list,
   );
   drawList();
@@ -124,17 +140,18 @@ async function openGame(root: HTMLElement, deps: AnalyseDeps, s: Settings, g: Ga
   root.replaceChildren(h("h2", {}, `gegen ${g.opponent}`), h("p", { class: "muted" }, "Stockfish analysiert die Partie …"), progress.el);
   const rkey = `review:${g.url}`;
   let review = await deps.getMeta<GameReview>(rkey);
-  const openings = await deps.openings();
-  if (!review) {
-    try {
+  let openings: OpeningRef[] = [];
+  try {
+    openings = await deps.openings();
+    if (!review) {
       review = await reviewGame(g.pgn, deps.engine, bookFenSet(openings), (d, t) => progress.set(d, t));
-      await deps.putMeta(rkey, review);
-    } catch (e) {
-      root.append(h("p", { class: "msg bad" }, (e as Error).message), h("button", { class: "small", onclick: back }, "Zurück"));
-      return;
+      if (review.moves.length) await deps.putMeta(rkey, review);
     }
+  } catch (e) {
+    root.append(h("p", { class: "msg bad" }, (e as Error).message), h("button", { class: "small", onclick: back }, "Zurück"));
+    return;
   }
-  const moves = review.moves;
+  const moves = review!.moves;
   const me = g.userColor;
   let cursor = 0; // Anzahl gespielter Züge auf dem Brett
 
@@ -151,7 +168,7 @@ async function openGame(root: HTMLElement, deps: AnalyseDeps, s: Settings, g: Ga
     for (const m of moves) if (m.mover === color) c.set(m.verdict, (c.get(m.verdict) ?? 0) + 1);
     return (Object.keys(VERDICT_LABEL) as Verdict[]).filter(v => c.has(v)).map(v => `${VERDICT_LABEL[v].sym} ${c.get(v)}`).join("  ");
   };
-  const acc = review.accuracy;
+  const acc = review!.accuracy;
   const chesscomAcc = g.accuracies ? ` · chess.com: ${pct(g.accuracies[me])}` : "";
 
   const moveNo = (m: MoveReview) => `${Math.ceil(m.ply / 2)}${m.mover === "white" ? "." : "…"}`;
@@ -212,7 +229,7 @@ async function openGame(root: HTMLElement, deps: AnalyseDeps, s: Settings, g: Ga
     msg.className = "msg"; msg.textContent = "Erstelle Karte …";
     const history = moves.slice(0, m.ply - 1).map(x => x.uci);
     const card = await cardFromMistake(m.fenBefore, history, m.mover,
-      [{ uci: m.uci, san: de(m.san), count: 1 }], [g.url], deps.engine, openings);
+      [{ uci: m.uci, san: de(m.san), count: 1 }], [g.url], deps.engine, openings, undefined, [m.uci]);
     await deps.putCards([card]);
     msg.className = "msg ok"; msg.textContent = "Als Karte „Meine Fehler“ gespeichert ✓";
   }

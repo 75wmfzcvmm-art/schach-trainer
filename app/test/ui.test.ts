@@ -118,3 +118,32 @@ describe("analyse tab", () => {
     expect(el.textContent).toContain("Spieler nicht gefunden");
   });
 });
+
+describe("analyse tab robustness", () => {
+  const g: GameRecord = { url: "u1", pgn: "1. e4 e5 *", endTime: 1764900000, timeClass: "blitz", white: "me", black: "op",
+    userColor: "white", result: "win", opponent: "op" };
+
+  it("loads only once when the button is tapped twice", async () => {
+    let calls = 0;
+    const el = document.createElement("div");
+    await renderAnalyse(el, deps({ settings: async () => ({ ...DEFAULT_SETTINGS, chesscomUser: "me" }),
+      fetchGames: async () => { calls++; await new Promise(r => setTimeout(r, 5)); return [g]; } }));
+    const btn = [...el.querySelectorAll("button")].find(b => b.textContent === "Partien laden")!;
+    btn.click(); btn.click();
+    await new Promise(r => setTimeout(r, 20));
+    expect(calls).toBe(1);
+  });
+
+  it("shows an error with a way back when the opening list cannot be loaded", async () => {
+    const el = document.createElement("div");
+    const d = deps({ settings: async () => ({ ...DEFAULT_SETTINGS, chesscomUser: "me" }),
+      openings: async () => { throw new Error("offline"); } });
+    await d.putMeta("games:me", [g]);
+    await renderAnalyse(el, d);
+    (el.querySelector("button.game") as HTMLButtonElement).click();
+    await flush(); await flush();
+    expect(el.textContent).toContain("offline");
+    expect([...el.querySelectorAll("button")].some(b => b.textContent === "Zurück")).toBe(true);
+  });
+});
+

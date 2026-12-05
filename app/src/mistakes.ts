@@ -102,11 +102,12 @@ async function solutionFrom(fen: string, first: EngineLine[], eng: Analyzer): Pr
 export async function cardFromMistake(
   fen: string, history: string[], side: Side,
   played: { uci: string; san: string; count: number }[], games: string[],
-  eng: Analyzer, openings: OpeningRef[], lines?: EngineLine[],
+  eng: Analyzer, openings: OpeningRef[], lines?: EngineLine[], badMoves: string[] = [],
 ): Promise<Card> {
   const ls = lines ?? await eng.analyseMulti(fen, DEPTH, 2);
   const v = variationName(history, openings);
-  const playable = ls.slice(1).filter(l => score(ls[0]) - score(l) < UNIQUE_GAP_CP).map(l => l.move);
+  // Deine eigenen Fehlzüge sind nie „spielbar“, auch wenn die Engine sie knapp hinter dem Bestzug sieht.
+  const playable = ls.slice(1).filter(l => score(ls[0]) - score(l) < UNIQUE_GAP_CP && !badMoves.includes(l.move)).map(l => l.move);
   return {
     id: await cardId(epd(fen)),
     type: "my_mistake",
@@ -121,15 +122,28 @@ export async function cardFromMistake(
   };
 }
 
+export interface MistakeSearchOptions {
+  /** Abbrechen: bisher gefundene Karten bleiben erhalten. */
+  signal?: AbortSignal;
+  /** Wird für jede gefundene Karte sofort aufgerufen (z. B. zum Speichern). */
+  onCard?: (card: Card) => void | Promise<void>;
+  /** Stellungen, in denen alle gespielten Züge im Eröffnungsbuch bleiben, werden übersprungen. */
+  bookFens?: Set<string>;
+}
+
 /** Wiederholte Stellungen analysieren; Karte, wenn dort mindestens einmal ein Fehler/Patzer gespielt wurde. */
 export async function buildMistakeCards(
   games: GameRecord[], eng: Analyzer, openings: OpeningRef[],
   onProgress?: (done: number, total: number) => void,
+  opts: MistakeSearchOptions = {},
 ): Promise<Card[]> {
-  const rep = [...repeatedPositions(games).values()];
+  const book = opts.bookFens ?? new Set<string>();
+  const rep = [...repeatedPositions(games).values()].filter(p =>
+    !p.occurrences.every(o => { const a = play(p.fen, o.uci); return a !== null && book.has(epd(a)); }));
   const cards: Card[] = [];
   let done = 0;
   for (const p of rep) {
+    if (opts.signal?.aborted) break;
     const ls = await eng.analyseMulti(p.fen, DEPTH, 2);
     onProgress?.(++done, rep.length);
     const best = ls[0];
@@ -137,9 +151,10 @@ export async function buildMistakeCards(
     const winBefore = winChance(best);
     const counts = new Map<string, number>();
     for (const o of p.occurrences) counts.set(o.uci, (counts.get(o.uci) ?? 0) + 1);
-    let worst = 0;
+    const losses = new Map<string, number>();
     for (const uci of counts.keys()) {
       if (uci === best.move) continue;
+      if (ls[1]?.move === uci) { losses.set(uci, winBefore - winChance(ls[1])); continue; }
       const after = play(p.fen, uci);
       if (!after) continue;
       const b = new Chess(after);
@@ -147,15 +162,19 @@ export async function buildMistakeCards(
       if (b.isCheckmate()) e = { cp: null, mate: 1 };
       else if (b.isDraw()) e = { cp: 0, mate: null };
       else {
+        if (opts.signal?.aborted) break;
         const r = (await eng.analyseMulti(after, DEPTH, 1))[0];
         e = flip(r ? { cp: r.cp, mate: r.mate } : { cp: 0, mate: null });
       }
-      worst = Math.max(worst, winBefore - winChance(e));
+      losses.set(uci, winBefore - winChance(e));
     }
-    if (worst <= MISTAKE_LOSS) continue;
+    const bad = [...losses].filter(([, l]) => l > MISTAKE_LOSS).map(([u]) => u);
+    if (!bad.length || opts.signal?.aborted) continue;
     const played = [...counts].map(([uci, count]) => ({ uci, san: sanDe(p.fen, uci), count }));
     const urls = [...new Set(p.occurrences.map(o => o.gameUrl))];
-    cards.push(await cardFromMistake(p.fen, p.history, p.side, played, urls, eng, openings, ls));
+    const card = await cardFromMistake(p.fen, p.history, p.side, played, urls, eng, openings, ls, bad);
+    cards.push(card);
+    await opts.onCard?.(card);
   }
   return cards;
 }

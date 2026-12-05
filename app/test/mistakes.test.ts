@@ -17,6 +17,13 @@ function at(moves: string[]): string {
   return epd(b.fen());
 }
 
+/** Wie fake(), zählt aber die analysierten Stellungen (EPD). */
+function counting(table: Record<string, EngineLine[]>): Analyzer & { seen: string[] } {
+  const inner = fake(table);
+  const seen: string[] = [];
+  return { seen, analyse: inner.analyse, analyseMulti: async (fen: string, d: number, n: number) => { seen.push(epd(fen)); return inner.analyseMulti(fen, d, n); } };
+}
+
 /** Unbekannte Stellungen: ausgeglichen, kein Bestzug ("0000") → keine Karte, keine Verlängerung. */
 function fake(table: Record<string, EngineLine[]>, fallback?: (fen: string) => EngineLine[]): Analyzer {
   return {
@@ -111,3 +118,35 @@ it("variationName falls back to 'Eigene Partien'", () => {
   expect(variationName(["d2d4"], OPENINGS)).toEqual({ name: "Eigene Partien", eco: "" });
   expect(variationName(["e2e4"], OPENINGS).name).toBe("King's Pawn Game");
 });
+
+describe("buildMistakeCards – cost and control", () => {
+  it("skips positions where every played move stays in the opening book", async () => {
+    const eng = counting(table());
+    const book = new Set([at(["e4", "e5"]), at(["e4", "e5", "Qh5", "Nc6"])]);
+    await buildMistakeCards([G1, G2], eng, OPENINGS, undefined, { bookFens: book });
+    expect(eng.seen).not.toContain(at(["e4"]));
+    expect(eng.seen).not.toContain(at(["e4", "e5", "Qh5"]));
+    expect(eng.seen).toContain(at(PRE));
+  });
+
+  it("reuses the second engine line when the played move is that line", async () => {
+    const t = table();
+    t[at(PRE)] = [L("g7g6", 0, ["g7g6"]), L("g8f6", -900)];
+    const eng = counting(t);
+    const cards = await buildMistakeCards([G1, G2], eng, OPENINGS);
+    expect(cards).toHaveLength(1);
+    expect(eng.seen).not.toContain(at([...PRE, "Nf6"]));
+  });
+
+  it("hands out each card as soon as it is found and stops when aborted", async () => {
+    const got: string[] = [];
+    const cards = await buildMistakeCards([G1, G2], fake(table()), OPENINGS, undefined, { onCard: c => { got.push(c.id); } });
+    expect(got).toEqual(cards.map(c => c.id));
+    const ctl = new AbortController();
+    ctl.abort();
+    const eng = counting(table());
+    expect(await buildMistakeCards([G1, G2], eng, OPENINGS, undefined, { signal: ctl.signal })).toEqual([]);
+    expect(eng.seen).toEqual([]);
+  });
+});
+

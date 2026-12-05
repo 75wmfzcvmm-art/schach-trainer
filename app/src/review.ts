@@ -131,11 +131,16 @@ export async function reviewGame(
   return { moves, accuracy: { white: gameAccuracy(accs.white), black: gameAccuracy(accs.black) } };
 }
 
-/** Opfer: nach der besten Antwort des Gegners steht der Ziehende ≥ 2 Bauerneinheiten schlechter als vorher. */
+/**
+ * Opfer: nach der besten Antwort des Gegners UND deinem besten Folgezug (z. B. Zurückschlagen)
+ * stehst du materiell ≥ 2 Bauerneinheiten schlechter als vorher. Ein Abtausch ist damit kein Opfer.
+ */
 function isSacrifice(before: string, after: string, replyLines: EngineLine[] | null, color: "w" | "b"): boolean {
-  const reply = replyLines?.[0]?.move;
+  const pv = replyLines?.[0]?.pv ?? [];
+  const reply = pv[0];
   if (!reply) return false;
   const afterReply = applyUci(after, reply);
   if (!afterReply) return false;
-  return balance(before, color) - balance(afterReply, color) >= 2;
+  const followUp = pv[1] ? applyUci(afterReply, pv[1]) : null;
+  return balance(before, color) - balance(followUp ?? afterReply, color) >= 2;
 }

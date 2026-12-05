@@ -78,6 +78,17 @@ describe("reviewGame", () => {
     expect(r.moves[0].verdict).toBe("brilliant");
   });
 
+  it("does not call a normal piece exchange brilliant", async () => {
+    const start = "4k3/8/5n2/8/4P3/2N5/8/4K3 w - - 0 1";
+    const pgn = `[SetUp "1"]\n[FEN "${start}"]\n\n1. Nd5 Nxd5 2. exd5 *`;
+    const t: Table = {
+      [epd(start)]: [L("c3d5", 50), L("e1d2", 0)],
+      [at(["Nd5"], start)]: [{ move: "f6d5", cp: -50, mate: null, pv: ["f6d5", "e4d5"] }],
+    };
+    const r = await reviewGame(pgn, fake(t), new Set());
+    expect(r.moves[0].verdict).not.toBe("brilliant");
+  });
+
   it("reports progress up to the total and gives accuracies", async () => {
     const seen: [number, number][] = [];
     const r = await reviewGame(SCHOLAR, fake(scholarTable()), new Set(), (d, t) => seen.push([d, t]));
