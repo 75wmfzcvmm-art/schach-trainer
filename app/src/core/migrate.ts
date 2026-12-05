@@ -1,5 +1,4 @@
 /** Übernahme des Lernstands aus der alten App (idb-keyval-Datenbanken oder Sicherung v1), Design §9.7. */
-import { openDB } from "idb";
 import type { Card as FsrsCard } from "ts-fsrs";
 import { getMeta, getState, putCards, putMeta, putState } from "../data/db";
 import { cardId, lineId, mistakeId, taskEpd } from "./ids";
@@ -31,19 +30,32 @@ export function parseOldBackup(json: unknown): OldData {
   return { cards: d.cards ?? [], states: (d.state ?? []).map(([k, s]) => [k, revive(s)]), meta: d.meta ?? [] };
 }
 
+/** Öffnet eine vorhandene Datenbank, ohne eine neue anzulegen (natives API: keine offenen Promises bei Abbruch). */
+function openExisting(name: string): Promise<IDBDatabase | null> {
+  return new Promise(resolve => {
+    let req: IDBOpenDBRequest;
+    try { req = indexedDB.open(name, 1); } catch { resolve(null); return; }
+    req.onupgradeneeded = e => { if (e.oldVersion === 0) req.transaction?.abort(); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = e => { e.preventDefault(); resolve(null); };
+    req.onblocked = () => resolve(null);
+  });
+}
+
+const asPromise = <T,>(r: IDBRequest<T>) => new Promise<T>((ok, fail) => { r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error); });
+
 async function readStore<T>(name: string, store: string): Promise<[string, T][] | null> {
+  const db = await openExisting(name);
+  if (!db) return null;
   try {
-    const db = await openDB(name, 1, { upgrade(_db, oldVersion, _n, tx) { if (oldVersion === 0) tx.abort(); } });
-    try {
-      if (!db.objectStoreNames.contains(store)) return null;
-      const tx = db.transaction(store);
-      const [keys, values] = await Promise.all([tx.store.getAllKeys(), tx.store.getAll()]);
-      return keys.map((k, i) => [String(k), values[i] as T]);
-    } finally {
-      db.close();
-    }
+    if (!db.objectStoreNames.contains(store)) return null;
+    const os = db.transaction(store).objectStore(store);
+    const [keys, values] = await Promise.all([asPromise(os.getAllKeys()), asPromise(os.getAll())]);
+    return keys.map((k, i) => [String(k), values[i] as T]);
   } catch {
-    return null;   // Datenbank gibt es nicht
+    return null;
+  } finally {
+    db.close();
   }
 }
 
