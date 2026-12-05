@@ -1,0 +1,18 @@
+[
+  { "title": "Italian Game", "color": "white", "repertoire": true },
+  { "title": "Sicilian Defense: Alapin Variation", "color": "white", "repertoire": true },
+  { "title": "French Defense: Advance Variation", "color": "white", "repertoire": true },
+  { "title": "Caro-Kann Defense: Advance Variation", "color": "white", "repertoire": true },
+  { "title": "London System", "opening": "Queen's Pawn Game: Accelerated London System", "color": "white" },
+  { "title": "Queen's Gambit", "color": "white" },
+  { "title": "Scotch Game", "color": "white" },
+  { "title": "Vienna Game", "color": "white" },
+  { "title": "Caro-Kann Defense", "color": "black", "repertoire": true },
+  { "title": "Slav Defense", "color": "black", "repertoire": true },
+  { "title": "Sicilian Defense", "color": "black" },
+  { "title": "French Defense", "color": "black" },
+  { "title": "Scandinavian Defense", "color": "black" },
+  { "title": "Italian Game", "color": "black" },
+  { "title": "Queen's Gambit Declined", "color": "black" },
+  { "title": "King's Indian Defense", "color": "black" }
+]
