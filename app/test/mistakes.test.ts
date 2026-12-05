@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { Chess } from "chess.js";
 import { mistakeCard, mergeMistake, toCp } from "../src/core/mistakes";
 import { epdOf, mistakeId } from "../src/core/ids";
@@ -45,5 +45,57 @@ describe("mistakeCard", () => {
   test("mate scores compare like large centipawns", () => {
     expect(toCp({ moves: [], mate: 2 })).toBeGreaterThan(toCp({ moves: [], cp: 900 }));
     expect(toCp({ moves: [], mate: -1 })).toBeLessThan(toCp({ moves: [], cp: -900 }));
+  });
+});
+
+import { findRepeatedMistakes, summaryText } from "../src/core/mistakes";
+import type { GameSummary } from "../src/core/chesscom";
+import type { Card } from "../src/core/types";
+
+describe("findRepeatedMistakes", () => {
+  const g = (url: string, pgn: string): GameSummary => ({ url, pgn, myColor: "black", opponent: "x", result: "loss", timeClass: "blitz", endTime: 1, date: "2026-12-01T10:00:00Z" });
+  const games = [
+    g("g1", "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. Nxe5 *"),
+    g("g2", "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4 4. c3 *"),
+    g("g3", "1. d4 d5 2. c4 e6 *"),
+  ];
+  const book = new Set([epdOf(fenAfter("e2e4", "e7e5")), epdOf(fenAfter("e2e4", "e7e5", "g1f3", "b8c6"))]);
+  const table = {
+    [epdOf(FEN)]: [{ moves: ["g8f6", "d2d3"], cp: -20 }, { moves: ["f8c5"], cp: -25 }],
+    [epdOf(fenAfter(...HIST, "c6d4"))]: [{ moves: ["f3e5"], cp: 200 }],
+  };
+
+  test("only positions from two or more games, book positions skipped, card when loss > 0.10", async () => {
+    const seen: string[] = [];
+    const cards: Card[] = [];
+    const an = async (fen: string) => { seen.push(epdOf(fen)); return table[epdOf(fen)] ?? []; };
+    const r = await findRepeatedMistakes(games, an, { book, names: NAMES }, { onCard: async c => { cards.push(c); } });
+    expect(r).toEqual({ found: 1, games: 3 });
+    expect(cards[0].solution[0]).toBe("g8f6");
+    expect(cards[0].mistake!.occurrences.map(o => o.gameUrl)).toEqual(["g1", "g2"]);
+    expect(cards[0].mistake!.occurrences[0].san).toBe("Sd4");
+    expect(seen).not.toContain(epdOf(fenAfter("e2e4")));            // nur Buchzüge gespielt
+    expect(seen).not.toContain(epdOf(fenAfter("d2d4")));            // nur in einer Partie
+  });
+
+  test("small loss gives no card", async () => {
+    const soft = { ...table, [epdOf(fenAfter(...HIST, "c6d4"))]: [{ moves: ["f3e5"], cp: 40 }] };
+    const r = await findRepeatedMistakes(games, async f => soft[epdOf(f)] ?? [], { book, names: NAMES }, { onCard: async () => {} });
+    expect(r.found).toBe(0);
+  });
+
+  test("abort stops and keeps saved cards", async () => {
+    const ctrl = new AbortController();
+    ctrl.abort();
+    const onCard = vi.fn(async () => {});
+    const r = await findRepeatedMistakes(games, async f => table[epdOf(f)] ?? [], { book, names: NAMES }, { onCard, signal: ctrl.signal });
+    expect(r.found).toBe(0);
+    expect(onCard).not.toHaveBeenCalled();
+  });
+
+  test("summary text names found and games", () => {
+    expect(summaryText(3, 100)).toBe("3 wiederholte Fehler in 100 Partien gefunden");
+    expect(summaryText(1, 30)).toBe("1 wiederholter Fehler in 30 Partien gefunden");
+    expect(summaryText(0, 30)).toBe("Keine wiederholten Fehler in 30 Partien gefunden – stark!");
   });
 });

@@ -1,5 +1,9 @@
 /** Karten aus eigenen Fehlern (Design §9.3). */
 import { Chess } from "chess.js";
+import type { GameSummary } from "./chesscom";
+import { winChance } from "./classify";
+import { MISTAKE_LOSS } from "./config";
+import { toGermanSan } from "./notation";
 import { applyUci, epdOf, mistakeId } from "./ids";
 import type { Card, MistakeOccurrence, Side } from "./types";
 import type { EngineLine } from "./uci";
@@ -62,4 +66,74 @@ export function mergeMistake(existing: Card, incoming: Card): Card {
   const occurrences = [...(existing.mistake?.occurrences ?? []), ...(incoming.mistake?.occurrences ?? [])]
     .filter(o => (seen.has(o.gameUrl) ? false : (seen.add(o.gameUrl), true)));
   return { ...existing, ...incoming, mistake: { occurrences } };
+}
+
+
+interface Spot { fen: string; history: string[]; side: Side; plays: Played[] }
+const stmWin = (lines: EngineLine[], game: Chess) => (lines.length ? winChance(lines[0].cp, lines[0].mate) : game.isCheckmate() ? 0 : 0.5);
+
+export function summaryText(found: number, games: number): string {
+  if (!found) return `Keine wiederholten Fehler in ${games} Partien gefunden – stark!`;
+  return `${found} ${found === 1 ? "wiederholter Fehler" : "wiederholte Fehler"} in ${games} Partien gefunden`;
+}
+
+/** Stellungen vor eigenen Zügen sammeln (je Partie einmal), nur aus ≥ 2 Partien. */
+function collectSpots(games: GameSummary[]): Spot[] {
+  const spots = new Map<string, Spot>();
+  for (const g of games) {
+    const game = new Chess();
+    try { game.loadPgn(g.pgn); } catch { continue; }
+    const replay = new Chess();
+    const seen = new Set<string>();
+    const history: string[] = [];
+    for (const m of game.history({ verbose: true })) {
+      const mine = (m.color === "w") === (g.myColor === "white");
+      if (mine) {
+        const epd = epdOf(replay.fen());
+        if (!seen.has(epd)) {
+          seen.add(epd);
+          const spot = spots.get(epd) ?? { fen: replay.fen(), history: [...history], side: g.myColor, plays: [] };
+          spot.plays.push({ uci: m.from + m.to + (m.promotion ?? ""), san: toGermanSan(m.san), gameUrl: g.url });
+          spots.set(epd, spot);
+        }
+      }
+      replay.move(m.san);
+      history.push(m.from + m.to + (m.promotion ?? ""));
+    }
+  }
+  return [...spots.values()].filter(s => new Set(s.plays.map(p => p.gameUrl)).size >= 2).sort((a, b) => b.plays.length - a.plays.length);
+}
+
+/** Wiederholte Fehler finden und jede Karte sofort melden (Design §9.3). Abbrechbar. */
+export async function findRepeatedMistakes(games: GameSummary[], analyse: MultiAnalyse, data: { book: Set<string>; names: Map<string, string> },
+  opts: { onCard(c: Card): Promise<void>; onProgress?(done: number, total: number): void; signal?: AbortSignal }): Promise<{ found: number; games: number }> {
+  const spots = collectSpots(games).filter(s => s.plays.some(p => {
+    const g = new Chess(s.fen);
+    applyUci(g, p.uci);
+    return !data.book.has(epdOf(g.fen()));
+  }));
+  let found = 0;
+  for (let i = 0; i < spots.length; i++) {
+    if (opts.signal?.aborted) break;
+    const s = spots[i];
+    opts.onProgress?.(i, spots.length);
+    const lines = await analyse(s.fen);
+    if (!lines.length) continue;
+    const winBest = winChance(lines[0].cp, lines[0].mate);
+    const losses = new Map<string, number>();
+    for (const uci of new Set(s.plays.map(p => p.uci))) {
+      if (uci === lines[0].moves[0]) { losses.set(uci, 0); continue; }
+      if (lines[1]?.moves[0] === uci) { losses.set(uci, winBest - winChance(lines[1].cp, lines[1].mate)); continue; }
+      const g = new Chess(s.fen);
+      applyUci(g, uci);
+      const after = g.isGameOver() ? [] : await analyse(g.fen());
+      losses.set(uci, winBest - (1 - stmWin(after, g)));
+    }
+    const bad = s.plays.filter(p => (losses.get(p.uci) ?? 0) > MISTAKE_LOSS);
+    if (!bad.length || opts.signal?.aborted) continue;
+    await opts.onCard(await mistakeCard({ history: s.history, fen: s.fen, side: s.side, played: bad }, analyse, data.names));
+    found++;
+  }
+  opts.onProgress?.(spots.length, spots.length);
+  return { found, games: games.length };
 }
