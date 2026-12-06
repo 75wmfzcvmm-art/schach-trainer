@@ -94,6 +94,7 @@
 .stepper__btn:active:not(:disabled) { transform: scale(0.92); }
 .stepper__btn svg { width: 18px; height: 18px; }
 .stepper__value { min-width: 54px; text-align: center; font-weight: 900; }
+.stepper__value--wide { min-width: 112px; white-space: nowrap; font-size: 15px; }
 .switch {
   position: relative; width: 52px; height: 32px; border-radius: 16px; border: 0; flex: none;
   background: var(--surface-4); cursor: pointer; transition: background var(--t-fast);

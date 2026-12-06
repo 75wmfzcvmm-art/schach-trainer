@@ -15,11 +15,13 @@ export interface BoardProps {
   badge?: { square: string; kind: BadgeKind } | null;
   check?: boolean;
   onMove?: (from: string, to: string) => void;
+  /** Gleitdauer der Figuren (Einstellung „Zuggeschwindigkeit“). */
+  animationMs?: number;
 }
 
 const BRUSH = { red: "red", green: "green", blue: "blue" } as const;
 /** Kurz und knackig wie bei großen Schach-Apps. */
-export const ANIMATION_MS = 200;
+export const ANIMATION_MS = 280;
 
 /** Position eines Feldes in Prozent (für Abzeichen und Zielfeld-Markierung). */
 function squarePercent(square: string, orientation: Side) {
@@ -37,7 +39,7 @@ function badgeStyle(square: string, orientation: Side) {
 
 const destsKey = (m: Map<string, string[]> | undefined) => (m ? [...m].map(([k, v]) => `${k}:${v.join(",")}`).join(" ") : "");
 
-export function Board({ fen, orientation, movable, lastMove, arrows = [], badge, check, onMove }: BoardProps) {
+export function Board({ fen, orientation, movable, lastMove, arrows = [], badge, check, onMove, animationMs }: BoardProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const el = useRef<HTMLDivElement>(null);
   const hover = useRef<HTMLDivElement>(null);
@@ -58,6 +60,10 @@ export function Board({ fen, orientation, movable, lastMove, arrows = [], badge,
     });
     return () => api.current?.destroy();
   }, []);
+
+  useEffect(() => {
+    if (animationMs) api.current?.set({ animation: { enabled: true, duration: animationMs } });
+  }, [animationMs]);
 
   const turn: Side = fen.split(" ")[1] === "b" ? "black" : "white";
   const moveColor = movable?.color;

@@ -46,3 +46,11 @@ test("import shows report", async () => {
   expect(await screen.findByText(/Sicherung geladen/)).toBeTruthy();
   await waitFor(async () => expect((await loadSettings()).chesscomUser).toBe("tobias"));
 });
+
+test("move speed can be set in five steps", async () => {
+  render(<SettingsScreen />);
+  expect(await screen.findByText("Normal")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Zugtempo: weniger" }));
+  await waitFor(async () => expect((await loadSettings()).moveSpeed).toBe(2));
+  expect(screen.getByText("Langsam")).toBeTruthy();
+});

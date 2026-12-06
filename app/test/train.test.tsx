@@ -243,10 +243,10 @@ describe("Train", () => {
 
 import { replayStepMs } from "../src/ui/screens/Train";
 
-test("plays short paths at a readable pace and long paths faster, within about 6 s", () => {
-  expect(replayStepMs(4)).toBe(350);
-  expect(replayStepMs(40) * 40).toBeLessThanOrEqual(6000);
-  expect(replayStepMs(40)).toBeLessThan(350);
+test("plays short paths at a readable pace and long paths faster, within about 12 s", () => {
+  expect(replayStepMs(4)).toBe(800);              // „Normal“: ruhiger als früher (350 ms)
+  expect(replayStepMs(40) * 40).toBeLessThanOrEqual(12000);
+  expect(replayStepMs(40)).toBeLessThan(800);
 });
 
 test("my mistake card shows what was played and links the game", async () => {

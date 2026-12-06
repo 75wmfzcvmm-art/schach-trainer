@@ -69,3 +69,9 @@ test("a move the app did not accept snaps back on the next render", () => {
   rerender(<Board fen={START} orientation="white" movable={null} />);
   expect(fenCalls().map(([c]) => c.fen)).toEqual([START, START]);
 });
+
+test("the board follows the chosen animation speed", () => {
+  const { rerender } = render(<Board fen={START} orientation="white" movable={null} animationMs={300} />);
+  rerender(<Board fen={START} orientation="white" movable={null} animationMs={540} />);
+  expect(api.set.mock.calls.some(([c]) => c.animation?.duration === 540)).toBe(true);
+});

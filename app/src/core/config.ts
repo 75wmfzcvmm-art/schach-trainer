@@ -2,9 +2,9 @@
 export const MASTERED_STABILITY_DAYS = 21;
 export const BACKUP_REMINDER_DAYS = 7;
 export const ENGINE = { depth: 12, multipv: 2, movetimeMs: 2000, timeoutMs: 20000 } as const;
-export const REPLAY_MS = 350;
-export const REPLAY_TOTAL_MS = 6000;
-export const REPLY_DELAY_MS = 300;
+export const REPLAY_MS = 800;        // Grundwerte = Zuggeschwindigkeit „Normal“ (core/speed.ts)
+export const REPLAY_TOTAL_MS = 12000;
+export const REPLY_DELAY_MS = 650;
 /** Versuche je Karte, bevor nur noch die Lösung bleibt. */
 export const ATTEMPTS = 3;
 export const MISTAKE_LOSS = 0.1;

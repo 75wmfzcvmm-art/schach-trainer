@@ -1,7 +1,9 @@
 import { Minus, Plus } from "lucide-preact";
 
-export function Stepper({ label, value, min, max, step = 1, format = String, onChange }: {
+export function Stepper({ label, value, min, max, step = 1, format = String, onChange, wide }: {
   label: string; value: number; min: number; max: number; step?: number; format?: (v: number) => string; onChange: (v: number) => void;
+  /** Breiter, fester Wert (für Text wie „Sehr langsam“), damit die Knöpfe nicht springen. */
+  wide?: boolean;
 }) {
   const set = (v: number) => onChange(Math.min(max, Math.max(min, Math.round(v * 1000) / 1000)));
   return (
@@ -9,7 +11,7 @@ export function Stepper({ label, value, min, max, step = 1, format = String, onC
       <span class="setting__label">{label}</span>
       <div class="stepper">
         <button class="stepper__btn" aria-label={`${label}: weniger`} disabled={value <= min} onClick={() => set(value - step)}><Minus /></button>
-        <span class="stepper__value num">{format(value)}</span>
+        <span class={`stepper__value num${wide ? " stepper__value--wide" : ""}`}>{format(value)}</span>
         <button class="stepper__btn" aria-label={`${label}: mehr`} disabled={value >= max} onClick={() => set(value + step)}><Plus /></button>
       </div>
     </div>

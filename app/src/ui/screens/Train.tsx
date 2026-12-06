@@ -30,6 +30,10 @@ export interface TrainDeps {
   onExit?(): void;
   replayMs?: number;
   replyMs?: number;
+  /** Obergrenze für das ganze Vorspiel (lange Vorspiele laufen schneller). */
+  replayTotalMs?: number;
+  /** Gleitdauer der Figuren. */
+  animationMs?: number;
   nextMs?: number;
   /** Pause zwischen Lob und Erklärung der Karte. */
   explainMs?: number;
@@ -42,7 +46,7 @@ type Phase = "replay" | "play" | "busy" | "wrong" | "showing" | "shown" | "pract
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 /** Kurze Wege in lesbarem Tempo, lange schneller – zusammen etwa 6 s. */
-export const replayStepMs = (n: number, base = REPLAY_MS) => Math.min(base, REPLAY_TOTAL_MS / Math.max(1, n));
+export const replayStepMs = (n: number, base = REPLAY_MS, total = REPLAY_TOTAL_MS) => Math.min(base, total / Math.max(1, n));
 
 function after(fen: string, uci: string): { fen: string; capture: boolean } {
   const g = new Chess(fen);
@@ -90,7 +94,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setCoach({ mood: "neutral", text: r.replay.length > 2 ? "So entsteht die Stellung …" : pickPhrase("neutral") });
     let f = r.startFen;
     show(f);
-    const step = replayStepMs(r.replay.length, replayMs);
+    const step = replayStepMs(r.replay.length, replayMs, deps.replayTotalMs ?? REPLAY_TOTAL_MS);
     for (const m of r.replay) {
       await sleep(step);
       if (t !== token.current) return;
@@ -356,7 +360,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         <span class="eyebrow">{TYPE_LABEL[card.type]} · {SIDE_LABEL[card.side]} am Zug{!card.works ? " · geht das hier?" : ""}</span>
         <h1 class="title-md">{card.variation || card.openingName}</h1>
       </header>
-      <Board fen={view.fen} orientation={card.side} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
+      <Board fen={view.fen} orientation={card.side} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
         check={new Chess(view.fen).inCheck()}
         movable={canMove ? { color: turn, dests: session.dests() } : null}
         onMove={(f, t) => void onMove(f, t)} />

@@ -9,7 +9,7 @@ test("settings defaults match spec", () => {
     entries: [], variations: {}, newPerDay: 10,
     types: ["trap_punish", "key_move", "motif", "line", "my_mistake"],
     failRatio: 0.15, timeMode: false, timeLimitSec: 20,
-    chesscomUser: "", gameCount: 100, excludeBullet: false, sound: true, gambiVoice: true,
+    chesscomUser: "", gameCount: 100, excludeBullet: false, sound: true, gambiVoice: true, moveSpeed: 3,
   });
 });
 

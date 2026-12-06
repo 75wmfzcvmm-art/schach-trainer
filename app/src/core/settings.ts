@@ -15,6 +15,8 @@ export interface Settings {
   sound: boolean;
   /** Gambi spricht (nur wenn auch Klang an ist). */
   gambiVoice: boolean;
+  /** Zuggeschwindigkeit 1 (sehr langsam) bis 5 (sehr schnell). */
+  moveSpeed: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -30,6 +32,7 @@ export const DEFAULT_SETTINGS: Settings = {
   excludeBullet: false,
   sound: true,
   gambiVoice: true,
+  moveSpeed: 3,
 };
 
 export async function loadSettings(): Promise<Settings> {

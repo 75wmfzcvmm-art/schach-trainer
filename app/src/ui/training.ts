@@ -4,6 +4,7 @@ import { engine } from "../core/engine";
 import { currentStreak, isMastered, recordSolved } from "../core/progress";
 import { buildSession, grade } from "../core/scheduler";
 import { loadSettings } from "../core/settings";
+import { moveTimings } from "../core/speed";
 import { describeThreat } from "../core/threat";
 import type { Card } from "../core/types";
 import { getCards, getState, getStates, putState } from "../data/db";
@@ -50,5 +51,6 @@ export async function trainDeps(): Promise<TrainDeps> {
     },
     onExit() { trainCards.value = null; navigate("home"); },
     timeLimitMs: settings.timeMode ? settings.timeLimitSec * 1000 : undefined,
+    ...moveTimings(settings.moveSpeed),
   };
 }
