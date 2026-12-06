@@ -64,6 +64,9 @@ cg-board piece { cursor: pointer; }
 .time-bar { height: 4px; border-radius: 2px; background: var(--surface-3); overflow: hidden; }
 .time-bar div { height: 100%; background: var(--sky); transition: width 200ms linear; }
 .train__head { display: grid; gap: 2px; }
+.train__nav { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: -4px; }
+.train__nav .icon-btn:disabled { opacity: 0.35; }
+.train__navpos { min-width: 52px; text-align: center; font-weight: 800; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .train__moves { font-size: 13px; line-height: 1.4; min-height: 18px; }
 .train__coach { min-height: 52px; }
 .action-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }

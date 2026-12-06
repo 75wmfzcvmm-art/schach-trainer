@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { Chess } from "chess.js";
 import example from "../../schema/fixtures/example-pack.json";
-import { CardSession } from "../src/core/session";
+import { CardSession, cardLine } from "../src/core/session";
 import type { Card } from "../src/core/types";
 
 const [trap, line] = example.cards as Card[];
@@ -78,6 +78,14 @@ describe("CardSession", () => {
     expect(s.stepMistakes).toBe(1);
     expect(s.mistakes).toBe(4);
     expect(s.play("e1g1")).toMatchObject({ kind: "correct", done: true });
+  });
+
+  test("cardLine lists every move of a card from its start position", () => {
+    const t = cardLine(trap);
+    expect(t.startFen).toBe(new CardSession(trap).start().startFen);
+    expect(t.moves).toEqual([...trap.history, ...(trap.setupMove ? [trap.setupMove] : []), ...trap.solution]);
+    const lineCard = { ...trap, type: "line", history: [], setupMove: null, fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", solution: ["e2e4", "e7e5", "g1f3"] } as typeof trap;
+    expect(cardLine(lineCard)).toEqual({ startFen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", moves: ["e2e4", "e7e5", "g1f3"] });
   });
 
   test("castling via rook square counts as correct", () => {

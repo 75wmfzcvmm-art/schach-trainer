@@ -4,6 +4,7 @@ import { describe, expect, test, vi } from "vitest";
 import example from "../../schema/fixtures/example-pack.json";
 import type { BoardProps } from "../src/ui/components/Board";
 import { Train, type TrainDeps } from "../src/ui/screens/Train";
+import { cardLine } from "../src/core/session";
 import type { Card } from "../src/core/types";
 
 const trap = example.cards[0] as Card;
@@ -44,7 +45,7 @@ describe("Train", () => {
     expect(screen.getByTestId("board").dataset.fen).toContain("2BnP3");
   });
 
-  test("correct card advances to next card and grades", async () => {
+  test("a solved card waits for Weiter, then the next card comes", async () => {
     const second = { ...example.cards[1], variation: "Zweite Karte" } as Card;
     const d = deps();
     render(<Train cards={[trap, second]} deps={d} />);
@@ -53,7 +54,33 @@ describe("Train", () => {
     await waitFor(() => expect(movable()).toBe(true));
     move("e1g1");
     await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "correct", expect.any(Number)));
+    await new Promise(r => setTimeout(r, 60));
+    expect(screen.queryByText("Zweite Karte")).toBeNull();
+    expect(screen.getByRole("progressbar", { name: "1 von 2" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
     await waitFor(() => expect(screen.getByText("Zweite Karte")).toBeTruthy());
+  });
+
+  test("after solving you can step through all moves of the card", async () => {
+    render(<Train cards={[trap]} deps={deps()} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    expect(screen.queryByRole("button", { name: "Zug zurück" })).toBeNull();
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    const back = await screen.findByRole("button", { name: "Zug zurück" });
+    const { startFen, moves } = cardLine(trap);
+    const fenAfter = (n: number) => { const c = new Chess(startFen); for (const m of moves.slice(0, n)) c.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }); return c.fen(); };
+    fireEvent.click(back);
+    await waitFor(() => expect(screen.getByTestId("board").dataset.fen).toBe(fenAfter(moves.length - 1)));
+    expect(board.lastMove).toEqual([moves.at(-2)!.slice(0, 2), moves.at(-2)!.slice(2, 4)]);
+    expect(movable()).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Zum Anfang" }));
+    await waitFor(() => expect(screen.getByTestId("board").dataset.fen).toBe(startFen));
+    fireEvent.click(screen.getByRole("button", { name: "Zug vor" }));
+    await waitFor(() => expect(screen.getByTestId("board").dataset.fen).toBe(fenAfter(1)));
+    fireEvent.click(screen.getByRole("button", { name: "Zum Ende" }));
+    await waitFor(() => expect(screen.getByTestId("board").dataset.fen).toBe(fenAfter(moves.length)));
   });
 
   test("wrong card shows threat then solution then practice", async () => {
@@ -158,14 +185,17 @@ describe("Train", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Selbst nachspielen" }, { timeout: 2000 }));
     await waitFor(() => expect(movable()).toBe(true));
     move("f3d4"); await waitFor(() => expect(movable()).toBe(true)); move("e1g1");
+    fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));
     expect(await screen.findByText("Zweite Karte")).toBeTruthy();
     await waitFor(() => expect(movable()).toBe(true));
     move("e2e4"); await waitFor(() => expect(movable()).toBe(true));
     move("g1f3"); await waitFor(() => expect(movable()).toBe(true));
     move("f1c4");
+    fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));
     expect(await screen.findByText("Italian Game: Blackburne-Kostić Gambit")).toBeTruthy();
     await waitFor(() => expect(movable()).toBe(true));
     move("f3d4"); await waitFor(() => expect(movable()).toBe(true)); move("e1g1");
+    fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));
     await waitFor(() => expect(d.onFinish).toHaveBeenCalled());
     const summary = (d.onFinish as ReturnType<typeof vi.fn>).mock.calls[0][0];
     expect(summary).toMatchObject({ total: 2, correct: 1 });

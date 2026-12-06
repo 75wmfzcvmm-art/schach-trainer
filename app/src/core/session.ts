@@ -8,6 +8,15 @@ export interface PlayResult { kind: Result | "illegal"; reply?: string; done: bo
 
 const ROOK_CASTLE: Record<string, string> = { e1h1: "e1g1", e1a1: "e1c1", e8h8: "e8g8", e8a8: "e8c8" };
 
+/** Alle Züge einer Karte ab ihrer Startstellung (Vorspiel, Aufbauzug, Lösung) – zum Durchblättern nach dem Lösen. */
+export function cardLine(card: Card): { startFen: string; moves: string[] } {
+  const fromStart = card.type === "line" || card.history.length > 0;
+  return {
+    startFen: fromStart ? new Chess().fen() : card.fen,
+    moves: [...(fromStart ? card.history : []), ...(card.setupMove ? [card.setupMove] : []), ...card.solution],
+  };
+}
+
 export class CardSession {
   private game = new Chess();
   private step = 0;

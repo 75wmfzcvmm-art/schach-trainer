@@ -10,9 +10,15 @@ test("first start to first solved card", async ({ page }) => {
   await skipReplay(page);
   await solveCurrent(page);
   await expect(page.getByRole("progressbar", { name: "1 von 2" })).toBeVisible();
-  await page.waitForTimeout(1300);
+  // Züge der gelösten Karte durchblättern, dann selbst weiter
+  const pos = page.locator(".train__navpos");
+  const [n] = (await pos.innerText()).split("/").map(Number).slice(1);
+  await page.getByRole("button", { name: "Zug zurück" }).click();
+  await expect(pos).toHaveText(`${n - 1}/${n}`);
+  await page.getByRole("button", { name: "Weiter" }).click();
   await skipReplay(page);
   await solveCurrent(page);
+  await page.getByRole("button", { name: "Weiter" }).click();
   await expect(page.getByRole("heading", { name: "Sitzung geschafft!" })).toBeVisible();
   await expect(page.getByText("2 von 2 richtig")).toBeVisible();
 });
@@ -71,12 +77,12 @@ test("wrong again while practising shows the solution again", async ({ page }) =
 
 test("very first start shows the intro video once, skippable", async ({ page }) => {
   await page.route("**/intro/vorstellung.mp4", () => undefined); // Video bleibt „am Laden“, Intro sichtbar
-  await page.goto("./");
+  await page.goto("./", { waitUntil: "domcontentloaded" });
   await expect(page.locator("video.intro__video")).toBeVisible();
   await expect(page.getByRole("button", { name: "Mit Ton ansehen" })).toBeVisible();
   await page.getByRole("button", { name: "Überspringen" }).click();
   await expect(page.getByRole("heading", { name: "Eröffnungen, die sitzen." })).toBeVisible();
-  await page.reload();
+  await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: "Eröffnungen, die sitzen." })).toBeVisible();
   await expect(page.locator("video.intro__video")).toHaveCount(0);
 });

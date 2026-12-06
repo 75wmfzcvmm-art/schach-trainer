@@ -1,6 +1,6 @@
 /** Training einer Sitzung (Design §9.2, Spielgefühl §9.9). */
 import { Chess } from "chess.js";
-import { Eye, Lightbulb, RotateCcw, SkipForward, X } from "lucide-preact";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, Lightbulb, RotateCcw, SkipForward, X } from "lucide-preact";
 import type { ComponentType } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { playSound } from "../../core/audio";
@@ -10,7 +10,7 @@ import { SIDE_LABEL, TYPE_LABEL } from "../../core/labels";
 import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
 import { mistakeSummary } from "../../core/mistakes";
 import { SessionQueue } from "../../core/scheduler";
-import { CardSession } from "../../core/session";
+import { CardSession, cardLine } from "../../core/session";
 import type { Result } from "../../core/state";
 import type { Card } from "../../core/types";
 import type { BadgeKind } from "../components/Badge";
@@ -73,6 +73,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const replayMs = deps.replayMs ?? REPLAY_MS;
   const replyMs = deps.replyMs ?? REPLY_DELAY_MS;
 
+  // Durchblättern nach dem Lösen: null = aktuelle Stellung, sonst Anzahl gezeigter Züge.
+  const [nav, setNav] = useState<number | null>(null);
   // Stellung vor dem letzten Fehlversuch, für „Nochmal versuchen“.
   const retryFrom = useRef<{ fen: string; last?: [string, string] } | null>(null);
   const show = (f: string, mv?: string) => { setFen(f); setLastMove(mv ? [mv.slice(0, 2), mv.slice(2, 4)] : undefined); };
@@ -114,6 +116,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       return;
     }
     const s = new CardSession(c);
+    setNav(null);
     setCard(c);
     setSession(s);
     const t = ++token.current;
@@ -217,17 +220,13 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     queue.current.solved();
     if (result === "correct" && !practice) setCombo(c => c + 1);
     playSound("correct");
-    let wait = deps.nextMs ?? 1100;
+    // Kein automatischer Wechsel mehr: „Weiter“ führt zur nächsten Karte, vorher kann man die Züge durchblättern.
     if (!card.works && card.pattern) {
       setCoach({ mood: "happy", text: `Richtig! Hier funktioniert ${toGermanSan(card.pattern)} nicht.` });
-      wait = Math.max(wait, deps.nextMs ?? 2600);
     } else {
       setCoach({ mood: "happy", text: practice ? "Jetzt sitzt es. Die Karte kommt gleich nochmal."
         : session.revealed ? "Geschafft! Die Karte kommt gleich nochmal." : pickPhrase("happy") });
     }
-    const t = token.current;
-    await sleep(wait);
-    if (t === token.current) load();
   }
 
   function retry() {
@@ -300,6 +299,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   function practice() {
     if (!session) return;
     token.current++;
+    setNav(null);
     const p = session.practice();
     p.start();
     setSession(p);
@@ -310,11 +310,24 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   }
 
   if (!card || !session) return <main class="screen screen--full" />;
-  const total = done + queue.current.remaining + 1;
+  // Die gerade gelöste Karte zählt schon zu „done“ – nicht doppelt zählen, solange sie noch angezeigt wird.
+  const total = done + queue.current.remaining + (phase === "solved" ? 0 : 1);
   const turn = fen.split(" ")[1] === "b" ? "black" : "white";
   const canMove = phase === "play" || phase === "practice";
   const timeFrac = deps.timeLimitMs && phase === "play" ? Math.min(1, (now - cardStart) / deps.timeLimitMs) : 0;
   const history = card.type === "line" ? "Ab Zug 1 – spiel deine Eröffnung." : formatMoves([...card.history, ...(card.setupMove ? [card.setupMove] : [])], card.history.length ? undefined : card.fen);
+  // Nach dem Lösen (oder gezeigter Lösung) lassen sich alle Züge der Karte durchblättern.
+  const reviewing = phase === "solved" || phase === "shown";
+  const line = cardLine(card);
+  const cur = nav ?? line.moves.length;
+  const goNav = (i: number) => setNav(Math.max(0, Math.min(line.moves.length, i)));
+  let view = { fen, lastMove, badge, arrows };
+  if (reviewing && nav !== null) {
+    let f = line.startFen;
+    for (const m of line.moves.slice(0, nav)) f = after(f, m).fen;
+    const lm = line.moves[nav - 1];
+    view = { fen: f, lastMove: lm ? [lm.slice(0, 2), lm.slice(2, 4)] : undefined, badge: null, arrows: [] };
+  }
 
   return (
     <main class="screen screen--full train">
@@ -331,10 +344,19 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         <span class="eyebrow">{TYPE_LABEL[card.type]} · {SIDE_LABEL[card.side]} am Zug{!card.works ? " · geht das hier?" : ""}</span>
         <h1 class="title-md">{card.variation || card.openingName}</h1>
       </header>
-      <Board fen={fen} orientation={card.side} lastMove={lastMove} badge={badge} arrows={arrows}
-        check={new Chess(fen).inCheck()}
+      <Board fen={view.fen} orientation={card.side} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
+        check={new Chess(view.fen).inCheck()}
         movable={canMove ? { color: turn, dests: session.dests() } : null}
         onMove={(f, t) => void onMove(f, t)} />
+      {reviewing && (
+        <div class="train__nav">
+          <button class="icon-btn" aria-label="Zum Anfang" disabled={cur === 0} onClick={() => goNav(0)}><ChevronsLeft /></button>
+          <button class="icon-btn" aria-label="Zug zurück" disabled={cur === 0} onClick={() => goNav(cur - 1)}><ChevronLeft /></button>
+          <span class="train__navpos num" aria-label={`Zug ${cur} von ${line.moves.length}`}>{cur}/{line.moves.length}</span>
+          <button class="icon-btn" aria-label="Zug vor" disabled={cur === line.moves.length} onClick={() => goNav(cur + 1)}><ChevronRight /></button>
+          <button class="icon-btn" aria-label="Zum Ende" disabled={cur === line.moves.length} onClick={() => goNav(line.moves.length)}><ChevronsRight /></button>
+        </div>
+      )}
       <p class="train__moves faint">{history}</p>
       {card.type === "my_mistake" && (
         <p class="train__mistake">
