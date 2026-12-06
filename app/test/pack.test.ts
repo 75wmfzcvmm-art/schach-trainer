@@ -31,6 +31,14 @@ describe("validatePack", () => {
     expect(pack.cards).toHaveLength(2);
     expect(pack.entry.slug).toBe("italian-game-white");
   });
+  test("reads packs of version 3 (no explanations) and 4 (with explanations)", () => {
+    expect(validatePack({ ...example, version: 3 }).cards.length).toBe(example.cards.length);
+    const v4 = { ...example, version: 4, cards: example.cards.map(c => ({ ...c, explain: "Die Falle: …" })) };
+    expect(validatePack(v4).cards[0].explain).toBe("Die Falle: …");
+    expect(() => validatePack({ ...example, version: 5 })).toThrow(/Version/);
+    expect(() => validatePack({ ...v4, cards: [{ ...v4.cards[0], explain: 42 }] })).toThrow();
+  });
+
   test("rejects version 1 with German message", () => {
     expect(() => validatePack({ ...example, version: 1 })).toThrow(/Version/);
   });

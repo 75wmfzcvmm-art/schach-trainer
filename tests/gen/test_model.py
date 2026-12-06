@@ -4,7 +4,7 @@ from pathlib import Path
 import jsonschema
 
 from generator.ids import card_id, line_id, mistake_id, task_epd
-from generator.model import Card, card_from_json, card_to_json
+from generator.model import PACK_VERSION, Card, card_from_json, card_to_json
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLE = json.loads((ROOT / "schema/fixtures/example-pack.json").read_text())
@@ -50,3 +50,14 @@ def test_ids_stable_across_move_counters():
     a = "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
     b = "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 17"
     assert card_id("trap_punish", task_epd(a, "c6d4"), "f3d4") == card_id("trap_punish", task_epd(b, "c6d4"), "f3d4")
+
+
+def test_explanation_travels_in_pack_format_v4():
+    assert PACK_VERSION == 4
+    c = Card(id="x", type="line", entry="e", opening_name="o", variation="v", fen="f", side="white",
+             history=[], setup_move=None, solution=["e2e4"], explain="Merke dir die Hauptlinie: 1.e4.")
+    data = card_to_json(c)
+    assert data["explain"] == "Merke dir die Hauptlinie: 1.e4."
+    assert card_from_json(data).explain == c.explain
+    c.explain = None
+    assert "explain" not in card_to_json(c)

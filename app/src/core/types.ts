@@ -27,6 +27,8 @@ export interface Card {
   works: boolean;
   /** Nur bei ähnlichen Stellungen: Musterzug in SAN, z. B. "Nxe5". */
   pattern?: string;
+  /** Was ist hier die Falle bzw. die Idee? (ab Paketformat 4) */
+  explain?: string;
   source: string;
   gameUrl?: string | null;
   mistake?: { occurrences: MistakeOccurrence[] };
@@ -34,7 +36,9 @@ export interface Card {
 
 export interface PackEntry { slug: string; name: string; color: Side }
 
-export const PACK_VERSION = 3;
+export const PACK_VERSION = 4;
+/** Diese Paketformate kann die App lesen (3 = ohne Erklärungen). */
+export const PACK_VERSIONS: readonly number[] = [3, 4];
 
 export interface Pack {
   version: 3;

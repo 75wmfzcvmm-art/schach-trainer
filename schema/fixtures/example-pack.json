@@ -1,7 +1,11 @@
 {
-  "version": 3,
+  "version": 4,
   "generated": "2026-12-05T12:00:00Z",
-  "entry": { "slug": "italian-game-white", "name": "Italian Game", "color": "white" },
+  "entry": {
+    "slug": "italian-game-white",
+    "name": "Italian Game",
+    "color": "white"
+  },
   "cards": [
     {
       "id": "9ccf0692ffca",
@@ -11,9 +15,19 @@
       "variation": "Italian Game: Blackburne-Kostić Gambit",
       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
       "side": "white",
-      "history": ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"],
+      "history": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4"
+      ],
       "setupMove": "c6d4",
-      "solution": ["f3d4", "e5d4", "e1g1"],
+      "solution": [
+        "f3d4",
+        "e5d4",
+        "e1g1"
+      ],
       "playable": [],
       "baseId": null,
       "works": true,
@@ -29,7 +43,13 @@
       "side": "white",
       "history": [],
       "setupMove": null,
-      "solution": ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"],
+      "solution": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4"
+      ],
       "playable": [],
       "baseId": null,
       "works": true,

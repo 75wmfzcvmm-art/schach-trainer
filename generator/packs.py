@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .invariants import Entry, check_card
+from .explain import explain_card
 from .model import PACK_VERSION, Card, card_to_json
 
 INDEX_VERSION = 2   # Format von packs/index.json (unabhängig vom Paketformat)
@@ -31,6 +32,8 @@ def build_pack(entry: Entry, cards: list[Card], openings: list[Opening], report:
         if c.base_id and c.base_id not in kept:
             report.append(f"{c.id}: verworfen – Grundkarte {c.base_id} fehlt")
             continue
+        if not c.explain:
+            c.explain = explain_card(c)
         errors = check_card(c)
         if errors:
             report.extend(f"verworfen – {e}" for e in errors)

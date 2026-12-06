@@ -31,6 +31,8 @@ export interface TrainDeps {
   replayMs?: number;
   replyMs?: number;
   nextMs?: number;
+  /** Pause zwischen Lob und Erklärung der Karte. */
+  explainMs?: number;
   timeLimitMs?: number;
   Board?: ComponentType<BoardProps>;
 }
@@ -231,6 +233,12 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       else if (streak >= 3) setCoach({ mood: "cheer", text: say("combo") });
       else setCoach({ mood: result === "correct" ? "cheer" : "happy", text: say("correct") });
     }
+    // Nach dem Lob erklärt Gambi, was hier die Falle bzw. die Idee war.
+    if (card.explain) {
+      const t = token.current;
+      await sleep(deps.explainMs ?? 1600);
+      if (t === token.current) setCoach({ mood: "happy", text: `${say("explain")} ${card.explain}` });
+    }
   }
 
   function retry() {
@@ -297,7 +305,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       playSound(a.capture ? "capture" : "move");
     }
     setPhase("shown");
-    setCoach({ mood: "neutral", text: "Jetzt du – spiel es selbst nach." });
+    setCoach({ mood: "neutral", text: `${card?.explain ? `${card.explain} ` : ""}Jetzt du – spiel es selbst nach.` });
   }
 
   function practice() {

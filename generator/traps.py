@@ -6,6 +6,7 @@ import chess
 from . import config
 from .engine import eval_after
 from .ids import card_id, task_epd
+from .explain import explain_trap_avoid
 from .model import Card
 from .tree import Node
 
@@ -52,6 +53,12 @@ def solution_line(fen: str, engine, depth: int, min_own: int = config.MIN_OWN_MO
     while playable and not playable[-1]:
         playable.pop()
     return line, playable
+
+
+def _after(fen: str, uci: str) -> str:
+    b = chess.Board(fen)
+    b.push_uci(uci)
+    return b.fen()
 
 
 def _side_color(side: str) -> chess.Color:
@@ -118,5 +125,8 @@ def find_trap_avoid(nodes: list[Node], engine, explorer, side: str, depth: int =
         else:
             fen, setup, history = n.fen, None, list(n.path)
         card = _make("trap_avoid", fen, setup, history, side, line, playable, "lichess")
+        refuted = engine.analyse(_after(n.fen, blunders[0]), depth=depth)
+        if refuted and refuted[0].moves:
+            card.explain = explain_trap_avoid(n.fen, blunders[0], refuted[0].moves[0], line)
         cards.setdefault(card.id, card)
     return list(cards.values())

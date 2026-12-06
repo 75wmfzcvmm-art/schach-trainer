@@ -99,6 +99,8 @@ def test_trap_avoid_card():
     assert c.type == "trap_avoid"
     assert c.solution[0] == "f1c4" and len(c.solution[0::2]) >= 2
     assert "f1b5" in c.playable[0] and all("f3g5" not in step for step in c.playable)
+    assert c.explain == ("Die Falle: 3.Sg5? sieht verlockend aus, aber dann kommt 3…Dxg5! – du verlierst den Springer. "
+                         "Richtig ist 3.Lc4.")
     c.entry = "italian-game-white"
     assert check_card(c) == []
 

@@ -192,6 +192,17 @@ describe("Train", () => {
     expect(inCategory("wrong_first", screen.getByRole("status").textContent!)).toBe(true);
   });
 
+  test("after solving Gambi explains the trap of the card", async () => {
+    const explained = { ...trap, explain: "Die Falle: Nach 3…Sd4? kommt 4.Sxd4!." } as Card;
+    render(<Train cards={[explained]} deps={deps({ explainMs: 1 })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Die Falle: Nach 3…Sd4? kommt 4.Sxd4!."));
+    expect(inCategory("explain", screen.getByRole("status").textContent!)).toBe(true);
+  });
+
   test("fails variant shows pattern note after solving", async () => {
     const fails = { ...trap, works: false, baseId: "aaaaaaaaaaaa", pattern: "Nxe5" } as Card;
     render(<Train cards={[fails]} deps={deps({ nextMs: 5000 })} />);

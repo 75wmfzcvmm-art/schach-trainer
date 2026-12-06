@@ -113,3 +113,9 @@ def test_interrupt_keeps_saved_cards(tmp_path):
     with pytest.raises(KeyboardInterrupt):
         run_generate([ENTRY], tmp_path, OPENINGS, explorer=None, engine=None, generate=gen)
     assert len(json.loads((tmp_path / "italian-game-white.json").read_text())["cards"]) == 2
+
+
+def test_pack_gives_every_card_an_explanation():
+    pack = build_pack(ENTRY, raw_cards(), OPENINGS)
+    assert pack["version"] == 4
+    assert all(c.get("explain") for c in pack["cards"])
