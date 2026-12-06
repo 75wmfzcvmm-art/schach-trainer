@@ -3,6 +3,7 @@ import { BADGES, Badge, type BadgeKind } from "../components/Badge";
 import { Button } from "../components/Button";
 import { Coach } from "../components/Coach";
 import { EmptyState, Skeleton } from "../components/Feedback";
+import { Gambi, MOODS } from "../components/Gambi";
 import { ProgressRing } from "../components/ProgressRing";
 import { StreakFlame } from "../components/StreakFlame";
 
@@ -11,6 +12,9 @@ export function Kit() {
   return (
     <main class="screen stack">
       <h1 class="title-xl">Bausteine</h1>
+      <div class="row kit-gambi" style={{ flexWrap: "wrap", gap: "12px" }}>
+        {MOODS.map(m => <div class="stack stack--sm" style={{ alignItems: "center" }}><Gambi mood={m} size={96} /><span class="faint">{m}</span></div>)}
+      </div>
       <div class="panel panel--hero stack">
         <div class="row row--between"><span class="eyebrow">Serie</span><StreakFlame days={12} /></div>
         <Button variant="primary" size="lg" block icon={<Play />}>Training starten</Button>

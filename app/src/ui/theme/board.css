@@ -68,7 +68,7 @@ cg-board piece { cursor: pointer; }
 .train__nav .icon-btn:disabled { opacity: 0.35; }
 .train__navpos { min-width: 52px; text-align: center; font-weight: 800; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .train__moves { font-size: 13px; line-height: 1.4; min-height: 18px; }
-.train__coach { min-height: 52px; }
+.train__coach { min-height: 64px; }
 .action-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .action-row .btn--lg { padding: 0 16px; }
 .train__actions { display: grid; gap: 8px; margin-top: auto; padding-bottom: 4px; min-height: 60px; align-content: end; }

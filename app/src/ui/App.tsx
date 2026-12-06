@@ -1,7 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { setSoundEnabled } from "../core/audio";
 import { loadSettings } from "../core/settings";
-import { KnightIcon } from "./components/Coach";
+import { Gambi } from "./components/Gambi";
 import { ToastHost } from "./components/Feedback";
 import { TabBar } from "./components/TabBar";
 import { currentView, navigate } from "./router";
@@ -40,7 +40,7 @@ function Shell() {
   }, []);
   if (onboard === null) return (
     <div class="app splash" aria-busy="true">
-      <div class="coach__avatar"><KnightIcon /></div>
+      <div class="coach__avatar"><Gambi mood="happy" size={88} /></div>
       <span class="muted">Lade …</span>
       <ToastHost />
     </div>

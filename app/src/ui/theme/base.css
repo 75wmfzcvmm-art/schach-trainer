@@ -138,15 +138,27 @@ p { margin: 0; }
 
 /* ---------- Coach ---------- */
 .coach { display: flex; align-items: flex-end; gap: 10px; }
-.coach__avatar {
-  flex: none; width: 46px; height: 46px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: linear-gradient(150deg, var(--surface-4), var(--surface-3));
-  border: 2px solid var(--line-strong);
-}
-.coach__avatar svg { width: 30px; height: 30px; }
-.coach--happy .coach__avatar { border-color: var(--mint); }
-.coach--warn .coach__avatar { border-color: var(--coral); }
+.coach__avatar { flex: none; display: grid; place-items: end center; margin-bottom: -4px; }
+.coach--cheer .coach__bubble { background: var(--mint-soft); color: var(--mint); }
+.coach--think .coach__bubble { background: var(--sky-soft); color: var(--sky); }
+
+/* ---------- Gambi ---------- */
+.gambi { overflow: visible; display: block; }
+.gambi__body { transform-box: fill-box; transform-origin: 50% 100%; animation: gambi-bob 3.2s ease-in-out infinite; }
+.gambi__eyes { transform-box: fill-box; transform-origin: center; animation: gambi-blink 5s infinite; }
+.gambi--cheer .gambi__body { animation: gambi-hop 0.7s var(--ease-bounce) 1, gambi-bob 3.2s ease-in-out 0.7s infinite; }
+.gambi--happy .gambi__body { animation: gambi-nod 0.5s var(--ease) 1, gambi-bob 3.2s ease-in-out 0.5s infinite; }
+.gambi--warn .gambi__body { animation: gambi-shake 0.45s ease-in-out 1, gambi-bob 3.2s ease-in-out 0.45s infinite; }
+.gambi__sparkles path { transform-box: fill-box; transform-origin: center; animation: gambi-twinkle 1.2s ease-in-out infinite; }
+.gambi__sparkles path:nth-child(2) { animation-delay: 0.4s; }
+.gambi__thought circle { animation: gambi-twinkle 1.6s ease-in-out infinite; }
+@keyframes gambi-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5%); } }
+@keyframes gambi-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
+@keyframes gambi-hop { 0% { transform: none; } 35% { transform: translateY(-16%) scale(0.96, 1.05); } 65% { transform: translateY(0) scale(1.06, 0.94); } 100% { transform: none; } }
+@keyframes gambi-nod { 0%, 100% { transform: none; } 40% { transform: rotate(-4deg) translateY(2%); } }
+@keyframes gambi-shake { 0%, 100% { transform: none; } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes gambi-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.7); } }
+@media (prefers-reduced-motion: reduce) { .gambi, .gambi * { animation: none !important; } }
 .coach__bubble {
   position: relative; padding: 10px 14px; border-radius: var(--r-md); border-bottom-left-radius: 4px;
   background: var(--surface-3); font-weight: 750; font-size: 15px;
@@ -223,5 +235,4 @@ p { margin: 0; }
 }
 .storage-notice svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
 .splash { min-height: 100dvh; display: grid; place-items: center; gap: 14px; align-content: center; }
-.splash .coach__avatar { width: 72px; height: 72px; animation: badge-pop var(--t-slow) var(--ease-bounce); }
-.splash .coach__avatar svg { width: 46px; height: 46px; }
+.splash .coach__avatar { animation: badge-pop var(--t-slow) var(--ease-bounce); }
