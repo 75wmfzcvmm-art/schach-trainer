@@ -36,6 +36,8 @@
 .tile__body { display: grid; gap: 4px; padding: 0 2px 2px; }
 .tile__name { font-weight: 850; font-size: 15px; line-height: 1.2; }
 .tile__meta { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); font-weight: 700; }
+.status-chip { align-self: flex-start; font-size: 14px; padding: 6px 12px; }
+.status-chip svg { width: 16px; height: 16px; stroke-width: 3; }
 .variation-list { display: grid; gap: 6px; max-height: 240px; overflow: auto; }
 .variation {
   display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r-sm);

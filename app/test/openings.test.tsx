@@ -14,11 +14,15 @@ const index = { version: 2, entries: [
   { slug: "slav-defense-black", name: "Slav Defense", color: "black", counts: {}, generated: "", hash: "", moves: ["d2d4", "d7d5", "c2c4", "c7c6"] },
 ] };
 
+const twoVariations = { ...example, cards: example.cards.map(c => c.type === "line" ? { ...c, variation: "Italian Game: Two Knights Defense" } : c) };
+let pack: unknown = example;
+
 beforeEach(async () => {
   await resetDb();
+  pack = example;
   setFetcher(async (url: RequestInfo | URL) => {
     const name = String(url).split("/packs/")[1];
-    const body = name === "index.json" ? index : example;
+    const body = name === "index.json" ? index : pack;
     return new Response(JSON.stringify(body), { status: 200 });
   });
 });
@@ -44,6 +48,41 @@ test("openings screen marks active entry immediately", async () => {
   fireEvent.click(await screen.findByRole("button", { name: "Trainieren" }));
   expect(await screen.findByText("aktiv")).toBeTruthy();
   await waitFor(async () => expect((await loadSettings()).entries).toEqual([SLUG]));
+});
+
+test("after choosing an opening the sheet confirms it and closes with Fertig", async () => {
+  render(<OpeningsScreen />);
+  fireEvent.click(await screen.findByRole("button", { name: /Italian Game/ }));
+  fireEvent.click(await screen.findByRole("button", { name: "Trainieren" }));
+  expect(await screen.findByText("Wird trainiert")).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Nicht mehr trainieren" })).toBeTruthy();
+  fireEvent.click(await screen.findByRole("button", { name: "Fertig" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  expect((await loadSettings()).entries).toEqual([SLUG]);
+});
+
+test("variations: all by default, pick specific ones, back to all", async () => {
+  pack = twoVariations;
+  render(<OpeningsScreen />);
+  fireEvent.click(await screen.findByRole("button", { name: /Italian Game/ }));
+  fireEvent.click(await screen.findByRole("button", { name: "Trainieren" }));
+  const all = await screen.findByRole("switch", { name: "Alle Varianten" });
+  expect(all.getAttribute("aria-checked")).toBe("true");
+  expect(screen.queryByRole("checkbox")).toBeNull();
+
+  fireEvent.click(all);
+  fireEvent.click(await screen.findByRole("checkbox", { name: "Two Knights Defense" }));
+  await waitFor(async () => expect((await loadSettings()).variations[SLUG]).toEqual(["Italian Game: Two Knights Defense"]));
+
+  fireEvent.click(screen.getByRole("button", { name: "Fertig" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  fireEvent.click(screen.getByRole("button", { name: /Italian Game/ }));
+  expect((await screen.findByRole("switch", { name: "Alle Varianten" })).getAttribute("aria-checked")).toBe("false");
+  expect(((await screen.findByRole("checkbox", { name: "Two Knights Defense" })) as HTMLInputElement).checked).toBe(true);
+
+  fireEvent.click(screen.getByRole("switch", { name: "Alle Varianten" }));
+  await waitFor(async () => expect((await loadSettings()).variations[SLUG]).toEqual([]));
+  expect(screen.queryByRole("checkbox")).toBeNull();
 });
 
 test("search filters entries", async () => {

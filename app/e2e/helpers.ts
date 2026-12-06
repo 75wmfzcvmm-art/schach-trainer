@@ -39,8 +39,8 @@ export async function onboardWithItalian(page: Page) {
   await page.getByRole("button", { name: "Weiter" }).click();
   await page.getByRole("button", { name: /Italian Game, Weiß/ }).click();
   await page.getByRole("button", { name: "Trainieren" }).click();
-  await page.getByText("aktiv").first().waitFor();
-  await page.locator(".sheet-backdrop").click({ position: { x: 10, y: 10 } });
+  await page.getByText("Wird trainiert").waitFor();
+  await page.getByRole("button", { name: "Fertig" }).click();
   await page.getByRole("button", { name: /Weiter mit 1 Eröffnung/ }).click();
   await page.getByRole("button", { name: "Los geht’s" }).click();
 }

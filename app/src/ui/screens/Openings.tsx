@@ -1,9 +1,10 @@
 import { Check, CloudDownload, Search } from "lucide-preact";
-import { useMemo, useState } from "preact/hooks";
+import { useEffect, useMemo, useState } from "preact/hooks";
 import { SIDE_LABEL, TYPE_LABEL } from "../../core/labels";
 import { loadSettings, saveSettings } from "../../core/settings";
 import type { CardType, PackIndexEntry, Side } from "../../core/types";
 import { Button } from "../components/Button";
+import { Switch } from "../components/Controls";
 import { EmptyState, Sheet, Skeleton } from "../components/Feedback";
 import { MiniBoard } from "../components/MiniBoard";
 import { ProgressRing } from "../components/ProgressRing";
@@ -40,18 +41,34 @@ function Tile({ e, active, busy, stats, onOpen }: { e: PackIndexEntry; active: b
 
 function Details({ e, active, busy, stats, onToggle, onClose }: { e: PackIndexEntry; active: boolean; busy: boolean; stats?: EntryStats; onToggle: () => void; onClose: () => void }) {
   const [chosen, setChosen] = useState<string[] | null>(null);
-  const loadChosen = async () => setChosen((await loadSettings()).variations[e.slug] ?? []);
-  if (active && chosen === null) void loadChosen();
-  const setVariation = async (v: string, on: boolean) => {
+  const [picking, setPicking] = useState(false);
+  useEffect(() => {
+    if (!active) return;
+    void loadSettings().then(s => {
+      const list = s.variations[e.slug] ?? [];
+      setChosen(list);
+      setPicking(list.length > 0);
+    });
+  }, [active, e.slug]);
+  const saveVariations = async (list: string[]) => {
     const s = await loadSettings();
-    const list = new Set(s.variations[e.slug] ?? []);
-    if (on) list.add(v); else list.delete(v);
-    await saveSettings({ ...s, variations: { ...s.variations, [e.slug]: [...list] } });
-    setChosen([...list]);
+    await saveSettings({ ...s, variations: { ...s.variations, [e.slug]: list } });
+    setChosen(list);
   };
+  const setVariation = (v: string, on: boolean) => {
+    const list = new Set(chosen ?? []);
+    if (on) list.add(v); else list.delete(v);
+    void saveVariations([...list]);
+  };
+  const setAll = (all: boolean) => {
+    setPicking(!all);
+    if (all) void saveVariations([]);
+  };
+  const short = (v: string) => v.replace(`${e.name}: `, "").replace(`${e.name.split(":")[0]}: `, "");
   return (
     <Sheet open onClose={onClose} title={e.name}>
       <div class="stack">
+        {active && <span class="chip chip--mint status-chip"><Check aria-hidden="true" />Wird trainiert</span>}
         <div class="row">
           <MiniBoard moves={e.moves} orientation={e.color} label={`Stellung ${e.name}`} size={132} />
           <div class="stack stack--sm grow">
@@ -59,26 +76,39 @@ function Details({ e, active, busy, stats, onToggle, onClose }: { e: PackIndexEn
             {(Object.entries(e.counts) as [CardType, number][]).map(([t, n]) => (
               <span class="row row--between faint"><span>{TYPE_LABEL[t]}</span><span class="num">{n}</span></span>
             ))}
-            {active && stats && <span class="chip chip--mint">{stats.mastered} von {stats.total} gemeistert</span>}
+            {active && stats && <span class="faint">{stats.mastered} von {stats.total} gemeistert</span>}
           </div>
         </div>
-        {active && stats && stats.variations.length > 1 && (
+        {active && chosen !== null && stats && stats.variations.length > 1 && (
           <div class="stack stack--sm">
-            <span class="eyebrow">Nur bestimmte Varianten (sonst alle)</span>
-            <div class="variation-list">
-              {stats.variations.slice(0, 24).map(v => (
-                <label class="variation">
-                  <input type="checkbox" checked={!!chosen?.includes(v)} onChange={ev => setVariation(v, (ev.target as HTMLInputElement).checked)} />
-                  <span>{v.replace(`${e.name}: `, "").replace(`${e.name.split(":")[0]}: `, "")}</span>
-                </label>
-              ))}
-            </div>
+            <Switch label="Alle Varianten" hint={picking ? "Nur die angehakten werden trainiert" : "Aus: nur bestimmte Varianten üben"} checked={!picking} onChange={setAll} />
+            {picking && (
+              <>
+                {!chosen?.length && <span class="faint">Hake an, was du üben willst – solange nichts angehakt ist, kommen alle.</span>}
+                <div class="variation-list">
+                  {stats.variations.slice(0, 24).map(v => (
+                    <label class="variation">
+                      <input type="checkbox" checked={!!chosen?.includes(v)} onChange={ev => setVariation(v, (ev.target as HTMLInputElement).checked)} />
+                      <span>{short(v)}</span>
+                    </label>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         )}
-        <Button variant={active ? "secondary" : "primary"} size="lg" block disabled={busy} onClick={onToggle}
-          icon={active ? undefined : <CloudDownload />}>
-          {active ? "Nicht mehr trainieren" : busy ? "Lädt …" : "Trainieren"}
-        </Button>
+        {active ? (
+          <div class="stack stack--sm">
+            <Button variant="primary" size="lg" block disabled={busy} icon={busy ? undefined : <Check />} onClick={onClose}>
+              {busy ? "Lädt …" : "Fertig"}
+            </Button>
+            <Button variant="ghost" block disabled={busy} onClick={onToggle}>Nicht mehr trainieren</Button>
+          </div>
+        ) : (
+          <Button variant="primary" size="lg" block disabled={busy} onClick={onToggle} icon={<CloudDownload />}>
+            {busy ? "Lädt …" : "Trainieren"}
+          </Button>
+        )}
       </div>
     </Sheet>
   );
