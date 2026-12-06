@@ -62,6 +62,24 @@ describe("CardSession", () => {
     expect(s.play("f3d4").kind).toBe("correct");
   });
 
+  test("mistakes count per move; revealing a move plays it and starts the next move fresh", () => {
+    const s = new CardSession(trap);
+    s.start();
+    s.play("d2d3"); s.play("d2d3"); s.play("d2d3");
+    expect(s.stepMistakes).toBe(3);
+    const r = s.reveal();
+    expect(r.applied).toBe("f3d4");
+    expect(r.reply).toBe(trap.solution[1]);
+    expect(r.done).toBe(false);
+    expect(s.stepMistakes).toBe(0);
+    expect(s.revealed).toBe(true);
+    expect(s.expected()).toBe("e1g1");
+    s.play("d2d3");
+    expect(s.stepMistakes).toBe(1);
+    expect(s.mistakes).toBe(4);
+    expect(s.play("e1g1")).toMatchObject({ kind: "correct", done: true });
+  });
+
   test("castling via rook square counts as correct", () => {
     const s = new CardSession(trap);
     s.start();

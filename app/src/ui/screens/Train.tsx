@@ -1,6 +1,6 @@
 /** Training einer Sitzung (Design §9.2, Spielgefühl §9.9). */
 import { Chess } from "chess.js";
-import { Eye, RotateCcw, SkipForward, X } from "lucide-preact";
+import { Eye, Lightbulb, RotateCcw, SkipForward, X } from "lucide-preact";
 import type { ComponentType } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { playSound } from "../../core/audio";
@@ -202,7 +202,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setPhase("solved");
     const first = !graded.current.has(card.id);
     // Im 2. oder 3. Versuch gelöst: „schwer“ (kommt früher wieder), aber nicht sofort nochmal in dieser Sitzung.
-    const result: Result = practice ? "wrong" : session.mistakes > 0 ? "playable" : session.result();
+    // Zug gezeigt: nicht gelöst (kommt am Ende nochmal). Nur Fehlversuche: „schwer“.
+    const result: Result = practice || session.revealed ? "wrong" : session.mistakes > 0 ? "playable" : session.result();
     if (first) {
       graded.current.set(card.id, result);
       if (result !== "wrong") stats.current.correct++;
@@ -221,7 +222,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       setCoach({ mood: "happy", text: `Richtig! Hier funktioniert ${toGermanSan(card.pattern)} nicht.` });
       wait = Math.max(wait, deps.nextMs ?? 2600);
     } else {
-      setCoach({ mood: "happy", text: practice ? "Jetzt sitzt es. Die Karte kommt gleich nochmal." : pickPhrase("happy") });
+      setCoach({ mood: "happy", text: practice ? "Jetzt sitzt es. Die Karte kommt gleich nochmal."
+        : session.revealed ? "Geschafft! Die Karte kommt gleich nochmal." : pickPhrase("happy") });
     }
     const t = token.current;
     await sleep(wait);
@@ -236,7 +238,38 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setFen(retryFrom.current.fen);
     setLastMove(retryFrom.current.last);
     setPhase("play");
-    setCoach({ mood: "neutral", text: `Versuch ${session.mistakes + 1} von ${ATTEMPTS} – schau genau hin.` });
+    setCoach({ mood: "neutral", text: `Versuch ${session.stepMistakes + 1} von ${ATTEMPTS} – schau genau hin.` });
+  }
+
+  /** Nach drei Fehlversuchen: richtigen Zug samt Gegenantwort zeigen, dann wieder selbst weiter. */
+  async function showMove() {
+    if (!session || phaseRef.current !== "wrong" || !retryFrom.current) return;
+    const t = ++token.current;
+    const before = retryFrom.current.fen;
+    setArrows([]);
+    setBadge(null);
+    setFen(before);
+    setLastMove(retryFrom.current.last);
+    setPhase("busy");
+    setCoach({ mood: "neutral", text: "So geht es weiter:" });
+    await sleep(replyMs);
+    if (t !== token.current) return;
+    const r = session.reveal();
+    const a = after(before, r.applied!);
+    show(a.fen, r.applied);
+    setBadge({ square: r.applied!.slice(2, 4), kind: "best" });
+    playSound(a.capture ? "capture" : "move");
+    if (r.reply) {
+      await sleep(replyMs * 2);
+      if (t !== token.current) return;
+      const b = after(a.fen, r.reply);
+      show(b.fen, r.reply);
+      setBadge(null);
+      playSound(b.capture ? "capture" : "move");
+    }
+    if (r.done) { await solved(false); return; }
+    setPhase("play");
+    setCoach({ mood: "neutral", text: `Jetzt du – wieder ${ATTEMPTS} Versuche.` });
   }
 
   async function showSolution() {
@@ -313,14 +346,13 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       <div class="train__actions">
         {phase === "replay" && <Button size="lg" block icon={<SkipForward />} onClick={skip}>Überspringen</Button>}
         {(phase === "play") && card.history.length > 0 && <Button variant="ghost" icon={<RotateCcw />} onClick={replayAgain}>Nochmal ansehen</Button>}
-        {phase === "wrong" && session.mistakes < ATTEMPTS && (
+        {phase === "wrong" && (
           <div class="action-row">
-            <Button variant="primary" size="lg" block icon={<RotateCcw />} onClick={retry}>{`Nochmal (${session.mistakes + 1}/${ATTEMPTS})`}</Button>
+            {session.stepMistakes < ATTEMPTS
+              ? <Button variant="primary" size="lg" block icon={<RotateCcw />} onClick={retry}>{`Nochmal (${session.stepMistakes + 1}/${ATTEMPTS})`}</Button>
+              : <Button variant="primary" size="lg" block icon={<Lightbulb />} onClick={() => void showMove()}>Zug zeigen</Button>}
             <Button size="lg" icon={<Eye />} onClick={() => void showSolution()} aria-label="Lösung zeigen">Lösung</Button>
           </div>
-        )}
-        {phase === "wrong" && session.mistakes >= ATTEMPTS && (
-          <Button variant="primary" size="lg" block icon={<Eye />} onClick={() => void showSolution()}>Lösung zeigen</Button>
         )}
         {phase === "shown" && <Button variant="primary" size="lg" block onClick={practice}>Selbst nachspielen</Button>}
         {phase === "solved" && <Button variant="success" size="lg" block onClick={() => { token.current++; load(); }}>Weiter</Button>}

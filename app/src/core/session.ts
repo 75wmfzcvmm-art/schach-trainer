@@ -13,6 +13,8 @@ export class CardSession {
   private step = 0;
   private outcome: Result = "correct";
   private misses = 0;
+  private stepMiss = 0;
+  private wasRevealed = false;
   readonly isPractice: boolean;
 
   constructor(readonly card: Card, practice = false) { this.isPractice = practice; }
@@ -26,6 +28,8 @@ export class CardSession {
     this.step = 0;
     this.outcome = "correct";
     this.misses = 0;
+    this.stepMiss = 0;
+    this.wasRevealed = false;
     return { replay, startFen, taskFen: this.game.fen(), orientation: this.card.side };
   }
 
@@ -56,9 +60,15 @@ export class CardSession {
     else {
       this.outcome = "wrong";
       this.misses++;
+      this.stepMiss++;
       return { kind: "wrong", done: false, fen: this.game.fen() };
     }
     if (kind === "playable" && this.outcome === "correct") this.outcome = "playable";
+    return { kind, ...this.advance(applied) };
+  }
+
+  /** Eigenen Zug und Gegenantwort ausführen; der nächste eigene Zug beginnt ohne Fehlversuche. */
+  private advance(applied: string): Omit<PlayResult, "kind"> {
     applyUci(this.game, applied);
     this.step++;
     const reply = this.card.solution[this.step];
@@ -66,7 +76,17 @@ export class CardSession {
       applyUci(this.game, reply);
       this.step++;
     }
-    return { kind, reply, done: this.step >= this.card.solution.length, fen: this.game.fen(), applied };
+    this.stepMiss = 0;
+    return { reply, done: this.step >= this.card.solution.length, fen: this.game.fen(), applied };
+  }
+
+  /** Nach zu vielen Fehlversuchen: richtigen Zug zeigen (wird ausgeführt), Karte gilt als nicht gelöst. */
+  reveal(): PlayResult {
+    const expected = this.expected();
+    if (!expected) return { kind: this.outcome, done: true, fen: this.game.fen() };
+    this.outcome = "wrong";
+    this.wasRevealed = true;
+    return { kind: "wrong", ...this.advance(expected) };
   }
 
   private givesMate(uci: string): boolean {
@@ -89,6 +109,10 @@ export class CardSession {
   result(): Result { return this.outcome; }
   /** Fehlversuche in dieser Karte (die Stellung bleibt dabei stehen). */
   get mistakes(): number { return this.misses; }
+  /** Fehlversuche beim aktuellen eigenen Zug. */
+  get stepMistakes(): number { return this.stepMiss; }
+  /** Wurde mindestens ein Zug gezeigt? */
+  get revealed(): boolean { return this.wasRevealed; }
   practice(): CardSession { return new CardSession(this.card, true); }
   fen(): string { return this.game.fen(); }
   turn(): Side { return this.game.turn() === "w" ? "white" : "black"; }

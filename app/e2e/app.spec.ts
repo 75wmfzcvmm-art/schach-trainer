@@ -141,3 +141,21 @@ test("a wrong move can be retried on the real board", async ({ page }) => {
   for (const m of line ? ["e2e4", "g1f3", "f1c4"] : ["f3d4", "e1g1"]) await play(page, m);
   await page.locator(".coach--happy").waitFor();
 });
+
+test("after three wrong tries the app shows the move, then you go on", async ({ page }) => {
+  await onboardWithItalian(page);
+  await page.getByRole("button", { name: /Training starten/ }).click();
+  await skipReplay(page);
+  await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
+  const line = /linie/i.test(await page.locator(".train__head .eyebrow").innerText());
+  const wrong = line ? "d2d4" : "d2d3";
+  await play(page, wrong);
+  await page.getByRole("button", { name: "Nochmal (2/3)" }).click();
+  await play(page, wrong);
+  await page.getByRole("button", { name: "Nochmal (3/3)" }).click();
+  await play(page, wrong);
+  await page.getByRole("button", { name: "Zug zeigen" }).click();
+  await expect(page.getByText(/Jetzt du – wieder 3 Versuche/)).toBeVisible();
+  for (const m of line ? ["g1f3", "f1c4"] : ["e1g1"]) await play(page, m);
+  await expect(page.getByText("Geschafft! Die Karte kommt gleich nochmal.")).toBeVisible();
+});

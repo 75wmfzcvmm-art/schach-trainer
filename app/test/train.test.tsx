@@ -114,8 +114,9 @@ describe("Train", () => {
     expect(d.grade).toHaveBeenCalledTimes(1);
   });
 
-  test("after the third wrong try only the solution is left", async () => {
-    render(<Train cards={[trap]} deps={deps()} />);
+  test("after three wrong tries the move is shown, then there are three fresh tries", async () => {
+    const d = deps();
+    render(<Train cards={[trap]} deps={d} />);
     await waitFor(() => expect(movable()).toBe(true));
     move("d2d3");
     fireEvent.click(await screen.findByRole("button", { name: /Nochmal \(2\/3\)/ }));
@@ -126,6 +127,15 @@ describe("Train", () => {
     move("d2d3");
     expect(await screen.findByRole("button", { name: "Lösung zeigen" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Nochmal \(/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Zug zeigen" }));
+    await waitFor(() => expect(movable()).toBe(true));
+    expect(board.lastMove).toEqual([trap.solution[1].slice(0, 2), trap.solution[1].slice(2, 4)]);
+    move("d2d3");
+    expect(await screen.findByRole("button", { name: /Nochmal \(2\/3\)/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Nochmal \(2\/3\)/ }));
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "wrong", expect.any(Number)));
   });
 
   test("fails variant shows pattern note after solving", async () => {
