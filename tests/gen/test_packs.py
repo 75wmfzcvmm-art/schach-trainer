@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from generator.cli import main, run_generate
+from generator.ids import card_id, task_epd
 from generator.invariants import Entry
 from generator.model import card_from_json
 from generator.openings import load_openings
@@ -119,3 +120,17 @@ def test_pack_gives_every_card_an_explanation():
     pack = build_pack(ENTRY, raw_cards(), OPENINGS)
     assert pack["version"] == 4
     assert all(c.get("explain") for c in pack["cards"])
+
+
+def test_key_move_borrows_the_trap_explanation_of_the_same_position():
+    trap = raw_cards()[0]                       # Blackburne: 3…Sd4, Lösung 4.Sxd4
+    key = copy.deepcopy(trap)
+    key.type = "key_move"
+    key.id = card_id("key_move", task_epd(key.fen, key.setup_move), key.solution[0])
+    avoid = copy.deepcopy(trap)
+    avoid.type = "trap_avoid"
+    avoid.id = card_id("trap_avoid", task_epd(avoid.fen, avoid.setup_move), avoid.solution[0])
+    avoid.explain = "Die Falle: 4.Sxe5? sieht verlockend aus, aber dann kommt 4…Dg5! mit Doppelangriff. Richtig ist 4.Sxd4."
+    pack = build_pack(ENTRY, [key, avoid], OPENINGS)
+    by_type = {c["type"]: c for c in pack["cards"]}
+    assert by_type["key_move"]["explain"] == avoid.explain

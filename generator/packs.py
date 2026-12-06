@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .invariants import Entry, check_card
 from .explain import explain_card
+from .ids import task_epd
 from .model import PACK_VERSION, Card, card_to_json
 
 INDEX_VERSION = 2   # Format von packs/index.json (unabhängig vom Paketformat)
@@ -24,6 +25,8 @@ def _path_to_task(c: Card) -> list[str]:
 def build_pack(entry: Entry, cards: list[Card], openings: list[Opening], report: list[str] | None = None) -> dict:
     report = report if report is not None else []
     kept: dict[str, Card] = {}
+    # „Falle vermeiden“ erklärt dieselbe Stellung oft besser als ein schlichter Schlüsselzug-Satz.
+    avoid_text = {task_epd(c.fen, c.setup_move): c.explain for c in cards if c.type == "trap_avoid" and c.explain}
     for c in sorted(cards, key=lambda c: c.base_id is not None):     # Grundkarten zuerst
         if c.id in kept:
             continue
@@ -34,6 +37,8 @@ def build_pack(entry: Entry, cards: list[Card], openings: list[Opening], report:
             continue
         if not c.explain:
             c.explain = explain_card(c)
+        if c.type == "key_move" and c.explain and " mit " not in c.explain and "Am Ende" not in c.explain:
+            c.explain = avoid_text.get(task_epd(c.fen, c.setup_move), c.explain)
         errors = check_card(c)
         if errors:
             report.extend(f"verworfen – {e}" for e in errors)
