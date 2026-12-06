@@ -8,6 +8,7 @@ import { Switch } from "../components/Controls";
 import { EmptyState, Sheet, Skeleton } from "../components/Feedback";
 import { MiniBoard } from "../components/MiniBoard";
 import { OpeningGuide } from "../components/OpeningGuide";
+import { OpeningCharacter } from "../components/OpeningCharacter";
 import { ProgressRing } from "../components/ProgressRing";
 import { useCatalog, type EntryStats } from "../useCatalog";
 
@@ -22,6 +23,7 @@ function Tile({ e, active, busy, stats, onOpen }: { e: PackIndexEntry; active: b
     <button class={`tile ${active ? "tile--active" : ""}`} onClick={onOpen} disabled={!available} aria-label={`${e.name}, ${SIDE_LABEL[e.color]}`}>
       <div class="tile__board">
         <MiniBoard moves={e.moves} orientation={e.color} label={`Stellung ${e.name}`} />
+        <span class="tile__logo"><OpeningCharacter slug={e.slug} color={e.color} name={e.name} size={38} /></span>
         {active && (
           <div class="tile__ring">
             <ProgressRing value={stats?.total ? stats.mastered / stats.total : 0} size={34} stroke={4} label={`${stats?.mastered ?? 0} von ${stats?.total ?? 0} gemeistert`} />
@@ -73,14 +75,14 @@ function Details({ e, active, busy, stats, onToggle, onClose }: { e: PackIndexEn
         <div class="row">
           <MiniBoard moves={e.moves} orientation={e.color} label={`Stellung ${e.name}`} size={132} />
           <div class="stack stack--sm grow">
-            <span class="row"><KingGlyph side={e.color} /> mit {SIDE_LABEL[e.color]}</span>
+            <span class="row"><OpeningCharacter slug={e.slug} color={e.color} name={e.name} size={44} /> mit {SIDE_LABEL[e.color]}</span>
             {(Object.entries(e.counts) as [CardType, number][]).map(([t, n]) => (
               <span class="row row--between faint"><span>{TYPE_LABEL[t]}</span><span class="num">{n}</span></span>
             ))}
             {active && stats && <span class="faint">{stats.mastered} von {stats.total} gemeistert</span>}
           </div>
         </div>
-        <OpeningGuide slug={e.slug} color={e.color} />
+        <OpeningGuide slug={e.slug} color={e.color} name={e.name} />
         {active && chosen !== null && stats && stats.variations.length > 1 && (
           <div class="stack stack--sm">
             <Switch label="Alle Varianten" hint={picking ? "Nur die angehakten werden trainiert" : "Aus: nur bestimmte Varianten üben"} checked={!picking} onChange={setAll} />

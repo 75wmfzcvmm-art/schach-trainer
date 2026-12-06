@@ -11,6 +11,7 @@ import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
 import { mistakeSummary } from "../../core/mistakes";
 import { SessionQueue } from "../../core/scheduler";
 import { CardSession, cardLine } from "../../core/session";
+import { OpeningCharacter } from "../components/OpeningCharacter";
 import { say, type PhraseCategory } from "../../core/voice";
 import type { Result } from "../../core/state";
 import type { Card } from "../../core/types";
@@ -357,8 +358,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       <StorageNotice />
       {deps.timeLimitMs ? <div class="time-bar"><div style={{ width: `${(1 - timeFrac) * 100}%` }} /></div> : null}
       <header class="train__head">
+        <OpeningCharacter slug={card.entry} color={card.side} name={card.openingName} size={40} />
+        <div class="train__headtext">
         <span class="eyebrow">{TYPE_LABEL[card.type]} · {SIDE_LABEL[card.side]} am Zug{!card.works ? " · geht das hier?" : ""}</span>
         <h1 class="title-md">{card.variation || card.openingName}</h1>
+        </div>
       </header>
       <Board fen={view.fen} orientation={card.side} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
         check={new Chess(view.fen).inCheck()}

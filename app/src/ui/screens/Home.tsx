@@ -11,12 +11,12 @@ import { Button } from "../components/Button";
 import { Coach } from "../components/Coach";
 import { EmptyState, Skeleton, toast } from "../components/Feedback";
 import { ProgressRing } from "../components/ProgressRing";
+import { OpeningCharacter } from "../components/OpeningCharacter";
 import { StorageNotice } from "../components/StorageNotice";
 import { StreakFlame } from "../components/StreakFlame";
 import { navigate } from "../router";
 import { sessionCards, startTraining } from "../training";
 import { entryStats } from "../useCatalog";
-import { KingGlyph } from "./Openings";
 
 export interface ActiveEntry { slug: string; name: string; color: Side; mastered: number; total: number }
 export interface HomeData { streak: number; due: number; fresh: number; backupDue: boolean; hour: number; active: ActiveEntry[] }
@@ -84,7 +84,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings }: { data: HomeDa
               <button class="active-row" onClick={onOpenings}>
                 <ProgressRing value={e.total ? e.mastered / e.total : 0} label={`${e.mastered} von ${e.total} gemeistert`} size={40} stroke={5} />
                 <div class="grow">
-                  <span class="active-row__name"><KingGlyph side={e.color} /> {e.name}</span>
+                  <span class="active-row__name"><OpeningCharacter slug={e.slug} color={e.color} name={e.name} size={26} /> {e.name}</span>
                   <span class="faint">{e.mastered} von {e.total} gemeistert</span>
                 </div>
               </button>

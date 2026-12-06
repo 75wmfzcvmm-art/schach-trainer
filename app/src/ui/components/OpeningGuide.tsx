@@ -5,6 +5,7 @@ import { playClip } from "../../core/voice";
 import guide from "../../data/guide.json";
 import { Button } from "./Button";
 import { MiniBoard } from "./MiniBoard";
+import { OpeningCharacter, personaName } from "./OpeningCharacter";
 
 export interface GuideMove { uci: string; san: string; goal: string; say: string }
 export const GUIDE = guide as Record<string, { intro: string; moves: GuideMove[] }>;
@@ -12,7 +13,7 @@ export const GUIDE = guide as Record<string, { intro: string; moves: GuideMove[]
 const STEP_MS = 4200;
 
 /** „So funktioniert sie“: Grundzüge einer Eröffnung Zug für Zug, mit dem Ziel jedes Zugs; Gambi liest vor. */
-export function OpeningGuide({ slug, color }: { slug: string; color: Side }) {
+export function OpeningGuide({ slug, color, name }: { slug: string; color: Side; name?: string }) {
   const g = GUIDE[slug];
   const [step, setStep] = useState(0);
   const [auto, setAuto] = useState(false);
@@ -32,12 +33,18 @@ export function OpeningGuide({ slug, color }: { slug: string; color: Side }) {
   const cur = step > 0 ? g.moves[step - 1] : null;
   return (
     <section class="guide" role="region" aria-label="So funktioniert die Eröffnung">
-      <span class="eyebrow">So funktioniert sie</span>
-      <div class="guide__body">
-        <MiniBoard moves={g.moves.slice(0, step).map(m => m.uci)} orientation={color} label={`Stellung nach ${cur?.san ?? "dem Start"}`} size={150} />
-        <div class="guide__text" aria-live="polite">
-          {cur ? <><strong class="guide__san">{cur.san}</strong><p>{cur.goal}</p></> : <p>{g.intro}</p>}
+      <div class="guide__head">
+        <OpeningCharacter slug={slug} color={color} name={name} size={58} />
+        <div class="guide__who">
+          <span class="eyebrow">So funktioniert sie</span>
+          <strong>{personaName(slug)} erklärt</strong>
         </div>
+      </div>
+      <div class="guide__text guide__bubble" aria-live="polite">
+        {cur ? <><strong class="guide__san">{cur.san}</strong><p>{cur.goal}</p></> : <p>{g.intro}</p>}
+      </div>
+      <div class="guide__board">
+        <MiniBoard moves={g.moves.slice(0, step).map(m => m.uci)} orientation={color} label={`Stellung nach ${cur?.san ?? "dem Start"}`} size={176} />
       </div>
       <div class="guide__nav">
         <button class="icon-btn" aria-label="Voriger Zug" disabled={step === 0} onClick={() => { setAuto(false); go(step - 1); }}><ChevronLeft /></button>

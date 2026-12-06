@@ -204,11 +204,21 @@
 
 /* ---------- Eröffnungs-Erklärung ---------- */
 .guide { display: grid; gap: 10px; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); }
-.guide__body { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
-.guide__text { min-height: 96px; font-size: 15px; line-height: 1.4; }
+.guide__head { display: flex; align-items: center; gap: 10px; }
+.guide__who { display: grid; gap: 2px; }
+.guide__who strong { font-size: 17px; font-weight: 900; }
+.guide__board { justify-self: center; }
+.guide__bubble { position: relative; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-3); }
+.guide__bubble::before { content: ""; position: absolute; top: -7px; left: 22px; border: 7px solid transparent; border-top: 0; border-bottom-color: var(--surface-3); }
+.guide__text { min-height: 72px; font-size: 15px; line-height: 1.4; }
 .guide__text p { margin: 4px 0 0; color: var(--text-2); }
 .guide__san { font-size: 18px; font-weight: 900; color: var(--brass); }
 .guide__nav { display: flex; align-items: center; gap: 6px; }
 .guide__nav .icon-btn:disabled { opacity: 0.35; }
 .guide__pos { min-width: 40px; text-align: center; font-weight: 800; color: var(--text-2); }
 .guide__nav .btn { margin-left: auto; }
+
+/* ---------- Eröffnungs-Figuren ---------- */
+.opening-character { display: inline-block; vertical-align: middle; flex: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25)); }
+.tile__logo { position: absolute; left: 6px; top: 6px; z-index: 2; line-height: 0; }
+.active-row__name .opening-character { margin-right: 4px; }

@@ -45,6 +45,7 @@ test("active entries show mastered of total", () => {
   render(<HomeView data={base} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
   expect(screen.getByText("12 von 40 gemeistert")).toBeTruthy();
   expect(screen.getByLabelText("Serie: 4 Tage")).toBeTruthy();
+  expect(screen.getAllByRole("img", { name: /^Figur: / }).length).toBeGreaterThan(0);
 });
 
 import { dbAvailable } from "../src/data/db";

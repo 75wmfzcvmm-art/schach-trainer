@@ -90,6 +90,15 @@ test("variations: all by default, pick specific ones, back to all", async () => 
   expect(screen.queryByRole("checkbox")).toBeNull();
 });
 
+test("tiles and the opening sheet show the opening's person", async () => {
+  render(<OpeningsScreen />);
+  await screen.findByText("Italian Game");
+  expect(screen.getByRole("img", { name: "Figur: Luca erklärt Italian Game" })).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: /Italian Game/ }));
+  await screen.findByRole("dialog");
+  expect(screen.getAllByRole("img", { name: "Figur: Luca erklärt Italian Game" }).length).toBeGreaterThanOrEqual(2);
+});
+
 test("search filters entries", async () => {
   render(<OpeningsScreen />);
   await screen.findByText("Italian Game");
@@ -112,6 +121,7 @@ test("each opening explains its basic moves step by step, read aloud by Gambi", 
   fireEvent.click(await screen.findByRole("button", { name: /Italian Game/ }));
   const guide = await screen.findByRole("region", { name: "So funktioniert die Eröffnung" });
   expect(guide.textContent).toContain("Die Italienische Partie");
+  expect(guide.textContent).toContain("Luca erklärt");
   fireEvent.click(screen.getByRole("button", { name: "Nächster Zug" }));
   expect(guide.textContent).toContain("1.e4");
   expect(guide.textContent).toContain("Du besetzt das Zentrum");

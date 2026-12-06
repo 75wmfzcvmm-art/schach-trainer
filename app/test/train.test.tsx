@@ -203,6 +203,11 @@ describe("Train", () => {
     expect(inCategory("explain", screen.getByRole("status").textContent!)).toBe(true);
   });
 
+  test("the card header shows the person of its opening", async () => {
+    render(<Train cards={[trap]} deps={deps()} />);
+    expect(await screen.findByRole("img", { name: /^Figur: Luca/ })).toBeTruthy();
+  });
+
   test("fails variant shows pattern note after solving", async () => {
     const fails = { ...trap, works: false, baseId: "aaaaaaaaaaaa", pattern: "Nxe5" } as Card;
     render(<Train cards={[fails]} deps={deps({ nextMs: 5000 })} />);
