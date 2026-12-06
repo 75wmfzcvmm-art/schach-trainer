@@ -7,6 +7,7 @@ import { TabBar } from "./components/TabBar";
 import { currentView, navigate } from "./router";
 import { AnalyseScreen } from "./screens/Analyse";
 import { HomeScreen } from "./screens/Home";
+import { IntroVideo, markIntroSeen, shouldShowIntro } from "./screens/Intro";
 import { Kit } from "./screens/Kit";
 import { Onboarding, shouldOnboard } from "./screens/Onboarding";
 import { OpeningsScreen } from "./screens/Openings";
@@ -30,8 +31,11 @@ function TrainScreen() {
 function Shell() {
   const view = currentView.value;
   const [onboard, setOnboard] = useState<boolean | null>(null);
+  const [intro, setIntro] = useState(false);
   useEffect(() => {
-    startup().then(shouldOnboard).then(setOnboard, () => setOnboard(false));
+    startup()
+      .then(() => Promise.all([shouldOnboard(), shouldShowIntro()]))
+      .then(([on, first]) => { setIntro(first); setOnboard(on); }, () => setOnboard(false));
     loadSettings().then(s => setSoundEnabled(s.sound));
   }, []);
   if (onboard === null) return (
@@ -39,6 +43,12 @@ function Shell() {
       <div class="coach__avatar"><KnightIcon /></div>
       <span class="muted">Lade …</span>
       <ToastHost />
+    </div>
+  );
+  if (intro && view !== "kit") return (
+    <div class="app">
+      <IntroVideo src={`${import.meta.env.BASE_URL}intro/vorstellung.mp4`} poster={`${import.meta.env.BASE_URL}intro/vorstellung.jpg`}
+        onDone={() => { void markIntroSeen().catch(() => undefined).finally(() => setIntro(false)); }} />
     </div>
   );
   if (onboard && view !== "kit") return <div class="app"><Onboarding onDone={() => { setOnboard(false); navigate("home"); }} /><ToastHost /></div>;

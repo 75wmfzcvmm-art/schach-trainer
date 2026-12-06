@@ -14,6 +14,8 @@ export const fixtureIndex = {
 
 /** Kartenpakete aus festen Testdaten statt vom Server. */
 export async function servePacks(page: Page) {
+  // Vorstellungsvideo in den übrigen Tests nicht laden: Ladefehler → App geht direkt zur Begrüßung.
+  await page.route("**/intro/**", r => r.abort());
   await page.route("**/packs/index.json", r => r.fulfill({ json: fixtureIndex }));
   await page.route("**/packs/italian-game-white.json", r => r.fulfill({ json: examplePack }));
 }

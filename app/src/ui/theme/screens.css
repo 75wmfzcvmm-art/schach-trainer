@@ -174,3 +174,14 @@
 .counts { display: flex; flex-wrap: wrap; gap: 8px 14px; }
 .count { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; }
 .found-card { display: grid; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+
+/* ---------- Vorstellungsvideo beim allerersten Start ---------- */
+.intro { position: fixed; inset: 0; z-index: 50; background: #050b16; display: grid; place-items: center; }
+.intro__video { width: 100%; height: 100%; object-fit: contain; background: #050b16; }
+.intro__top {
+  position: absolute; left: 16px; right: 16px; top: calc(var(--safe-top) + 12px);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.intro__skip { --b-bg: rgba(10, 19, 34, 0.62); --b-edge: rgba(0, 0, 0, 0.35); --b-fg: #eef2f8; color: #eef2f8; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.intro__bar { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--safe-bottom) + 4px); background: rgba(255, 255, 255, 0.08); }
+.intro__fill { height: 4px; background: var(--brass); transition: width 0.25s linear; }

@@ -68,3 +68,15 @@ test("wrong again while practising shows the solution again", async ({ page }) =
   for (const m of line ? ["e2e4", "g1f3", "f1c4"] : ["f3d4", "e1g1"]) await play(page, m);
   await expect(page.getByText("Jetzt sitzt es. Die Karte kommt gleich nochmal.")).toBeVisible();
 });
+
+test("very first start shows the intro video once, skippable", async ({ page }) => {
+  await page.route("**/intro/vorstellung.mp4", () => undefined); // Video bleibt „am Laden“, Intro sichtbar
+  await page.goto("./");
+  await expect(page.locator("video.intro__video")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Mit Ton ansehen" })).toBeVisible();
+  await page.getByRole("button", { name: "Überspringen" }).click();
+  await expect(page.getByRole("heading", { name: "Eröffnungen, die sitzen." })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Eröffnungen, die sitzen." })).toBeVisible();
+  await expect(page.locator("video.intro__video")).toHaveCount(0);
+});
