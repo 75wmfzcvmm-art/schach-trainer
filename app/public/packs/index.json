@@ -6,13 +6,13 @@
    "name": "Italian Game",
    "color": "white",
    "counts": {
-    "trap_punish": 11,
-    "trap_avoid": 40,
-    "key_move": 113,
+    "trap_punish": 6,
+    "trap_avoid": 32,
+    "key_move": 46,
     "line": 53
    },
-   "generated": "2026-12-05T17:18:26+00:00",
-   "hash": "4a7996721b5b77a8de1d372ef058cf67f9862c1f52a77eea6addc2fadd03784d",
+   "generated": "2026-12-06T00:38:05+00:00",
+   "hash": "b80dac378cbefd8d71127f79b02e6237720ff196e1efa3c62eb518a93abeac13",
    "moves": [
     "e2e4",
     "e7e5",
