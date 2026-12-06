@@ -83,7 +83,8 @@ let openedDb: IDBPDatabase | null = null;
 export function setDbOpener(o: Opener | null): void { opener = o ?? defaultOpener; }
 
 function db(): Promise<Backend> {
-  backend ??= opener().then(d => { openedDb = d; dbAvailable.value = true; return idbBackend(d); }, () => {
+  // Safari (privater Tab, Cookies blockiert) wirft schon beim Aufruf von open(): auch das führt in den Arbeitsspeicher.
+  backend ??= Promise.resolve().then(() => opener()).then(d => { openedDb = d; dbAvailable.value = true; return idbBackend(d); }, () => {
     dbAvailable.value = false;
     return memoryBackend();
   });

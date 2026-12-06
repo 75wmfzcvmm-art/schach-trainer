@@ -159,3 +159,15 @@ test("after three wrong tries the app shows the move, then you go on", async ({ 
   for (const m of line ? ["g1f3", "f1c4"] : ["e1g1"]) await play(page, m);
   await expect(page.getByText("Geschafft! Die Karte kommt gleich nochmal.")).toBeVisible();
 });
+
+test("app keeps working when Safari forbids storage (private tab, cookies blocked)", async ({ page }) => {
+  await page.addInitScript(() => {
+    IDBFactory.prototype.open = function () { throw new DOMException("IDBFactory.open() called in an invalid security context", "SecurityError"); };
+  });
+  await onboardWithItalian(page);
+  await expect(page.getByRole("heading", { name: "Heute" })).toBeVisible();
+  await page.getByRole("button", { name: /Training starten/ }).click();
+  await skipReplay(page);
+  await page.locator('.board-wrap[data-movable="white"]').waitFor();
+  await expect(page.getByText(/IDBFactory/)).toHaveCount(0);
+});

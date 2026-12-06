@@ -40,6 +40,15 @@ test("db failure shows storage notice and keeps working in memory", async () => 
   setDbOpener(null);
 });
 
+test("storage the browser forbids outright (Safari: open() throws at once) still works in memory", async () => {
+  await resetDb();
+  setDbOpener(() => { throw new DOMException("IDBFactory.open() called in an invalid security context", "SecurityError"); });
+  await putMeta("probe", 42);
+  expect(await getMeta("probe")).toBe(42);
+  expect(dbAvailable.value).toBe(false);
+  setDbOpener(null);
+});
+
 test("write failure (storage full) falls back to memory, reads stay consistent", async () => {
   const { openDB } = await import("idb");
   setDbOpener(async () => {
