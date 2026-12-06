@@ -18,7 +18,20 @@ cg-board square.move-dest { background: radial-gradient(var(--board-dest) 21%, t
 cg-board square.move-dest:hover { background: rgba(90, 174, 255, 0.35); }
 cg-board square.oc.move-dest { background: radial-gradient(transparent 0%, transparent 79%, var(--board-dest) 80%); }
 cg-board square.check { background: var(--board-check); }
-cg-board piece.dragging { filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.35)); }
+/* Gezogene Figur „angehoben“: etwas größer mit Schatten; am Ursprungsfeld bleibt ein blasser Schatten */
+cg-board piece.dragging { background-size: 0 0; filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.4)); cursor: grabbing; }
+/* Bild statt Element vergrößern: chessground verschiebt das Element per transform, eine Skalierung dort würde es versetzen */
+cg-board piece.dragging::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: inherit; background-size: cover; transform: scale(1.18);
+}
+.cg-wrap piece.ghost { opacity: 0.28; }
+cg-board piece { cursor: pointer; }
+/* Zielfeld unter Finger/Maus beim Ziehen */
+.board-hover {
+  position: absolute; z-index: 3; width: 12.5%; height: 12.5%; pointer-events: none;
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.78); background: rgba(255, 255, 255, 0.08);
+}
 .cg-wrap coords { font-family: var(--font); font-weight: 800; font-size: 10px; }
 .cg-wrap coords.ranks { left: 3px; top: 2px; }
 .cg-wrap coords coord { color: var(--board-dark) !important; }
@@ -53,6 +66,8 @@ cg-board piece.dragging { filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.35)); }
 .train__head { display: grid; gap: 2px; }
 .train__moves { font-size: 13px; line-height: 1.4; min-height: 18px; }
 .train__coach { min-height: 52px; }
+.action-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.action-row .btn--lg { padding: 0 16px; }
 .train__actions { display: grid; gap: 8px; margin-top: auto; padding-bottom: 4px; min-height: 60px; align-content: end; }
 
 /* ---------- Abschluss ---------- */

@@ -1,0 +1,71 @@
+import { fireEvent, render } from "@testing-library/preact";
+import { beforeEach, expect, test, vi } from "vitest";
+
+const api = {
+  set: vi.fn(), setAutoShapes: vi.fn(), destroy: vi.fn(),
+  getKeyAtDomPos: vi.fn(() => "e4"),
+  board: "",
+  getFen: vi.fn(() => api.board),
+  state: { draggable: { current: undefined as undefined | { started: boolean } } },
+};
+vi.mock("chessground", () => ({ Chessground: vi.fn(() => api) }));
+const { Board } = await import("../src/ui/components/Board");
+
+const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+const AFTER = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1";
+const dests = () => new Map([["e2", ["e3", "e4"]]]);
+const fenCalls = () => api.set.mock.calls.filter(([c]) => "fen" in c);
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  api.state.draggable.current = undefined;
+  // chessground-Nachbildung: das Brett zeigt, was zuletzt gesetzt wurde
+  api.set.mockImplementation((c: { fen?: string }) => { if (c.fen) api.board = c.fen.split(" ")[0]; });
+});
+
+test("re-render with the same position does not reset the board (no cut animations or drags)", () => {
+  const { rerender } = render(<Board fen={START} orientation="white" movable={{ color: "white", dests: dests() }} />);
+  rerender(<Board fen={START} orientation="white" movable={{ color: "white", dests: dests() }} />);
+  rerender(<Board fen={START} orientation="white" movable={{ color: "white", dests: dests() }} />);
+  expect(fenCalls()).toHaveLength(1);
+  expect(api.setAutoShapes).toHaveBeenCalledTimes(1);
+});
+
+test("locking the board updates movability without touching the position", () => {
+  const { rerender } = render(<Board fen={START} orientation="white" movable={{ color: "white", dests: dests() }} />);
+  rerender(<Board fen={START} orientation="white" movable={null} />);
+  expect(fenCalls()).toHaveLength(1);
+  const last = api.set.mock.calls.at(-1)![0];
+  expect(last).not.toHaveProperty("fen");
+  expect(last.movable.color).toBeUndefined();
+});
+
+test("a new position is passed to the board", () => {
+  const { rerender } = render(<Board fen={START} orientation="white" movable={null} />);
+  rerender(<Board fen={AFTER} orientation="white" movable={null} lastMove={["e2", "e4"]} />);
+  expect(fenCalls().map(([c]) => c.fen)).toEqual([START, AFTER]);
+});
+
+test("while dragging, the square under the finger is highlighted", () => {
+  const { container } = render(<Board fen={START} orientation="white" movable={{ color: "white", dests: dests() }} />);
+  const wrap = container.querySelector(".board-wrap")!;
+  const board = container.querySelector(".board") as HTMLElement;
+  board.getBoundingClientRect = () => ({ left: 0, top: 0, width: 400, height: 400, right: 400, bottom: 400, x: 0, y: 0, toJSON() {} });
+  const hover = () => container.querySelector(".board-hover") as HTMLElement;
+  fireEvent.pointerMove(wrap, { clientX: 210, clientY: 210 });
+  expect(hover().hidden).toBe(true); // nicht am Ziehen
+  board.appendChild(Object.assign(document.createElement("piece"), { className: "white pawn dragging" }));
+  fireEvent.pointerMove(wrap, { clientX: 210, clientY: 210 }); // Feld e4 (Spalte 4, Zeile 4 von oben)
+  expect(hover().hidden).toBe(false);
+  expect(hover().style.left).toBe("50%");
+  expect(hover().style.top).toBe("50%");
+  fireEvent.pointerUp(wrap);
+  expect(hover().hidden).toBe(true);
+});
+
+test("a move the app did not accept snaps back on the next render", () => {
+  const { rerender } = render(<Board fen={START} orientation="white" movable={{ color: "white", dests: dests() }} />);
+  api.board = AFTER.split(" ")[0]; // chessground hat den (falschen) Zug schon ausgeführt
+  rerender(<Board fen={START} orientation="white" movable={null} />);
+  expect(fenCalls().map(([c]) => c.fen)).toEqual([START, START]);
+});

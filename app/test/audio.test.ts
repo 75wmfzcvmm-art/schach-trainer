@@ -16,7 +16,34 @@ test("playSound creates audio when enabled", () => {
   const factory = vi.fn(() => ctx);
   setAudioFactory(factory as never);
   setSoundEnabled(true);
-  playSound("move");
+  playSound("correct");
   expect(factory).toHaveBeenCalledOnce();
   expect(osc.start).toHaveBeenCalled();
+});
+
+function woodCtx() {
+  const param = () => ({ setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn(), value: 0 });
+  const sources: { start: ReturnType<typeof vi.fn> }[] = [];
+  const filters: { type: string }[] = [];
+  const ctx = {
+    currentTime: 0, sampleRate: 48000, destination: {}, state: "running", resume: vi.fn(),
+    createOscillator: () => ({ connect: vi.fn(), start: vi.fn(), stop: vi.fn(), frequency: param(), type: "" }),
+    createGain: () => ({ connect: vi.fn(), gain: param() }),
+    createBuffer: (_c: number, n: number) => ({ getChannelData: () => new Float32Array(n) }),
+    createBufferSource: () => { const s = { buffer: null, connect: vi.fn(), start: vi.fn(), stop: vi.fn(), playbackRate: param() }; sources.push(s); return s; },
+    createBiquadFilter: () => { const f = { type: "", connect: vi.fn(), frequency: param(), Q: param() }; filters.push(f); return f; },
+  };
+  return { ctx, sources, filters };
+}
+
+test("piece moves knock like wood (noise through a band-pass), captures knock twice", () => {
+  const { ctx, sources, filters } = woodCtx();
+  setAudioFactory((() => ctx) as never);
+  setSoundEnabled(true);
+  playSound("move");
+  expect(sources).toHaveLength(1);
+  expect(sources[0].start).toHaveBeenCalled();
+  expect(filters[0].type).toBe("bandpass");
+  playSound("capture");
+  expect(sources).toHaveLength(3);
 });

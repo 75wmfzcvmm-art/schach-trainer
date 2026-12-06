@@ -1,7 +1,7 @@
 import { Chessground } from "chessground";
 import type { Api } from "chessground/api";
 import type { Key } from "chessground/types";
-import { useEffect, useRef } from "preact/hooks";
+import { useEffect, useMemo, useRef } from "preact/hooks";
 import type { Side } from "../../core/types";
 import { Badge, type BadgeKind } from "./Badge";
 
@@ -18,18 +18,29 @@ export interface BoardProps {
 }
 
 const BRUSH = { red: "red", green: "green", blue: "blue" } as const;
+/** Kurz und knackig wie bei großen Schach-Apps. */
+export const ANIMATION_MS = 200;
 
-function badgeStyle(square: string, orientation: Side) {
+/** Position eines Feldes in Prozent (für Abzeichen und Zielfeld-Markierung). */
+function squarePercent(square: string, orientation: Side) {
   const file = square.charCodeAt(0) - 97;
   const rank = Number(square[1]) - 1;
   const col = orientation === "white" ? file : 7 - file;
   const row = orientation === "white" ? 7 - rank : rank;
-  return { left: `calc(${(col + 1) * 12.5}% - 15px)`, top: `calc(${row * 12.5}% - 9px)` };
+  return { col: col * 12.5, row: row * 12.5 };
 }
 
+function badgeStyle(square: string, orientation: Side) {
+  const { col, row } = squarePercent(square, orientation);
+  return { left: `calc(${col + 12.5}% - 15px)`, top: `calc(${row}% - 9px)` };
+}
+
+const destsKey = (m: Map<string, string[]> | undefined) => (m ? [...m].map(([k, v]) => `${k}:${v.join(",")}`).join(" ") : "");
+
 export function Board({ fen, orientation, movable, lastMove, arrows = [], badge, check, onMove }: BoardProps) {
-  const el = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
+  const el = useRef<HTMLDivElement>(null);
+  const hover = useRef<HTMLDivElement>(null);
   const api = useRef<Api | null>(null);
   const moveRef = useRef(onMove);
   moveRef.current = onMove;
@@ -37,36 +48,75 @@ export function Board({ fen, orientation, movable, lastMove, arrows = [], badge,
   useEffect(() => {
     api.current = Chessground(el.current!, {
       coordinates: true,
-      animation: { enabled: true, duration: 260 },
+      animation: { enabled: true, duration: ANIMATION_MS },
       highlight: { lastMove: true, check: true },
       premovable: { enabled: false },
       draggable: { enabled: true, showGhost: true },
       drawable: { enabled: false, visible: true },
+      blockTouchScroll: true,
       movable: { free: false, showDests: true, events: { after: (o, d) => moveRef.current?.(o, d) } },
     });
     return () => api.current?.destroy();
   }, []);
 
+  const turn: Side = fen.split(" ")[1] === "b" ? "black" : "white";
+  const moveColor = movable?.color;
+  const moveDests = destsKey(movable?.dests);
+  const movableConfig = useMemo(
+    () => movable ? { color: movable.color, dests: movable.dests as Map<Key, Key[]> } : { color: undefined, dests: new Map<Key, Key[]>() },
+    [moveColor, moveDests],
+  );
+
+  // Stellung nur bei echter Änderung setzen – sonst würden laufende Animationen und Züge abgebrochen.
+  const setPosition = () => api.current?.set({
+    fen, orientation, turnColor: turn, check: check ? turn : false,
+    lastMove: lastMove as Key[] | undefined, movable: movableConfig,
+  });
+  useEffect(setPosition, [fen, orientation, lastMove?.[0], lastMove?.[1], check]);
+  // Hat chessground einen Zug ausgeführt, den die App nicht übernimmt (z. B. falsch beim Nachspielen),
+  // weicht das Brett von der Vorgabe ab: dann zurücksetzen. Während Animation/Ziehen stimmt die Stellung überein.
   useEffect(() => {
-    const turn = fen.split(" ")[1] === "b" ? "black" : "white";
-    api.current?.set({
-      fen,
-      orientation,
-      turnColor: turn,
-      check: check ? turn : false,
-      lastMove: lastMove as Key[] | undefined,
-      movable: movable
-        ? { color: movable.color, dests: movable.dests as Map<Key, Key[]> }
-        : { color: undefined, dests: new Map() },
-    });
+    const shown = api.current?.getFen?.();
+    if (shown !== undefined && shown !== fen.split(" ")[0]) setPosition();
+  });
+
+  // Wer ziehen darf, ändert sich oft ohne neue Stellung (Gegner antwortet, Brett gesperrt).
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    api.current?.set({ turnColor: turn, movable: movableConfig });
+  }, [movableConfig]);
+
+  // Das Merkmal meldet den echten Zustand erst, wenn chessground ihn übernommen hat (Tests warten darauf).
+  useEffect(() => {
+    if (wrap.current) wrap.current.dataset.movable = moveColor ?? "none";
+  }, [fen, movableConfig]);
+
+  const arrowsKey = JSON.stringify(arrows);
+  useEffect(() => {
     api.current?.setAutoShapes(arrows.map(a => ({ orig: a.from as Key, dest: a.to as Key, brush: BRUSH[a.color] })));
-    // Erst jetzt nimmt chessground Züge an; das Merkmal meldet den echten Zustand (Tests warten darauf).
-    if (wrap.current) wrap.current.dataset.movable = movable?.color ?? "none";
-  }, [fen, orientation, movable, lastMove?.[0], lastMove?.[1], check, JSON.stringify(arrows)]);
+  }, [arrowsKey]);
+
+  // Zielfeld unter Finger/Maus während des Ziehens markieren (direkt am DOM, ohne Neuzeichnen).
+  const onPointerMove = (e: PointerEvent) => {
+    const h = hover.current;
+    const board = el.current;
+    if (!h || !board) return;
+    const r = board.getBoundingClientRect();
+    const dragging = !!board.querySelector("piece.dragging");
+    const c = Math.floor(((e.clientX - r.left) / r.width) * 8);
+    const w = Math.floor(((e.clientY - r.top) / r.height) * 8);
+    if (!dragging || !(c >= 0 && c < 8 && w >= 0 && w < 8)) { h.hidden = true; return; }
+    h.style.left = `${c * 12.5}%`;
+    h.style.top = `${w * 12.5}%`;
+    h.hidden = false;
+  };
+  const hideHover = () => { if (hover.current) hover.current.hidden = true; };
 
   return (
-    <div class="board-wrap" ref={wrap}>
+    <div class="board-wrap" ref={wrap} onPointerMove={onPointerMove} onPointerUp={hideHover} onPointerCancel={hideHover} onPointerLeave={hideHover}>
       <div class="board" ref={el} />
+      <div class="board-hover" ref={hover} hidden aria-hidden="true" />
       {badge && (
         <div class="board-badge" key={`${badge.square}-${badge.kind}`} style={badgeStyle(badge.square, orientation)}>
           <Badge kind={badge.kind} large />

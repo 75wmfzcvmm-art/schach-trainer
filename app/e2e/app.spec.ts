@@ -97,3 +97,47 @@ test("intro video with blocked autoplay starts with a tap on the play button", a
   await expect.poll(() => page.locator("video.intro__video").evaluate(v => (v as HTMLVideoElement).currentTime), { timeout: 10000 }).toBeGreaterThan(0.5);
   expect(await page.locator("video.intro__video").evaluate(v => (v as HTMLVideoElement).muted)).toBe(false);
 });
+
+test("dragging a piece lifts it and highlights the target square", async ({ page }) => {
+  await onboardWithItalian(page);
+  await page.getByRole("button", { name: /Training starten/ }).click();
+  await skipReplay(page);
+  await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
+  const line = /linie/i.test(await page.locator(".train__head .eyebrow").innerText());
+  const [from, to] = line ? ["e2", "e4"] : ["f3", "d4"];
+  await page.locator('.board-wrap[data-movable="white"]').waitFor();
+  const box = (await page.locator(".board-wrap .board").boundingBox())!;
+  const s = box.width / 8;
+  const at = (sq: string) => ({ x: box.x + (sq.charCodeAt(0) - 97 + 0.5) * s, y: box.y + (8 - Number(sq[1]) + 0.5) * s });
+  const a = at(from), b = at(to);
+  await page.mouse.move(a.x, a.y);
+  await page.mouse.down();
+  await page.mouse.move((a.x + b.x) / 2, (a.y + b.y) / 2, { steps: 4 });
+  await page.mouse.move(b.x, b.y, { steps: 4 });
+  const hover = page.locator(".board-hover");
+  await expect(hover).toBeVisible();
+  const hb = (await hover.boundingBox())!;
+  expect(Math.abs(hb.x + hb.width / 2 - b.x)).toBeLessThan(4);
+  expect(Math.abs(hb.y + hb.height / 2 - b.y)).toBeLessThan(4);
+  const piece = page.locator("piece.dragging");
+  const pb = (await piece.boundingBox())!;   // Figur sitzt unter dem Finger, nicht versetzt
+  expect(Math.abs(pb.x + pb.width / 2 - b.x)).toBeLessThan(6);
+  expect(Math.abs(pb.y + pb.height / 2 - b.y)).toBeLessThan(6);
+  expect(await piece.evaluate(p => getComputedStyle(p, "::before").transform)).toBe("matrix(1.18, 0, 0, 1.18, 0, 0)");
+  await page.mouse.up();
+  await expect(hover).toBeHidden();
+  await page.locator('.board-wrap[data-movable="none"]').waitFor({ timeout: 3000 });
+});
+
+test("a wrong move can be retried on the real board", async ({ page }) => {
+  await onboardWithItalian(page);
+  await page.getByRole("button", { name: /Training starten/ }).click();
+  await skipReplay(page);
+  await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
+  const line = /linie/i.test(await page.locator(".train__head .eyebrow").innerText());
+  await play(page, line ? "d2d4" : "d2d3");
+  await page.getByRole("button", { name: "Nochmal (2/3)" }).click();
+  await expect(page.getByText("Versuch 2 von 3 – schau genau hin.")).toBeVisible();
+  for (const m of line ? ["e2e4", "g1f3", "f1c4"] : ["f3d4", "e1g1"]) await play(page, m);
+  await page.locator(".coach--happy").waitFor();
+});

@@ -5,6 +5,8 @@ export const ENGINE = { depth: 12, multipv: 2, movetimeMs: 2000, timeoutMs: 2000
 export const REPLAY_MS = 350;
 export const REPLAY_TOTAL_MS = 6000;
 export const REPLY_DELAY_MS = 300;
+/** Versuche je Karte, bevor nur noch die Lösung bleibt. */
+export const ATTEMPTS = 3;
 export const MISTAKE_LOSS = 0.1;
 export const RETRY_ACCEPT_LOSS = 0.05;
 export const LIMITS = {

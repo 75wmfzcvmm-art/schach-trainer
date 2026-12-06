@@ -12,6 +12,7 @@ export class CardSession {
   private game = new Chess();
   private step = 0;
   private outcome: Result = "correct";
+  private misses = 0;
   readonly isPractice: boolean;
 
   constructor(readonly card: Card, practice = false) { this.isPractice = practice; }
@@ -24,6 +25,7 @@ export class CardSession {
     for (const m of replay) applyUci(this.game, m);
     this.step = 0;
     this.outcome = "correct";
+    this.misses = 0;
     return { replay, startFen, taskFen: this.game.fen(), orientation: this.card.side };
   }
 
@@ -53,6 +55,7 @@ export class CardSession {
     else if (this.alternatives().includes(uci)) kind = "playable";
     else {
       this.outcome = "wrong";
+      this.misses++;
       return { kind: "wrong", done: false, fen: this.game.fen() };
     }
     if (kind === "playable" && this.outcome === "correct") this.outcome = "playable";
@@ -84,6 +87,8 @@ export class CardSession {
 
   solution(): string[] { return this.card.solution; }
   result(): Result { return this.outcome; }
+  /** Fehlversuche in dieser Karte (die Stellung bleibt dabei stehen). */
+  get mistakes(): number { return this.misses; }
   practice(): CardSession { return new CardSession(this.card, true); }
   fen(): string { return this.game.fen(); }
   turn(): Side { return this.game.turn() === "w" ? "white" : "black"; }

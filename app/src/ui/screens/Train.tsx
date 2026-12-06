@@ -4,7 +4,7 @@ import { Eye, RotateCcw, SkipForward, X } from "lucide-preact";
 import type { ComponentType } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { playSound } from "../../core/audio";
-import { REPLAY_MS, REPLAY_TOTAL_MS, REPLY_DELAY_MS } from "../../core/config";
+import { ATTEMPTS, REPLAY_MS, REPLAY_TOTAL_MS, REPLY_DELAY_MS } from "../../core/config";
 import { applyUci } from "../../core/ids";
 import { SIDE_LABEL, TYPE_LABEL } from "../../core/labels";
 import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
@@ -73,6 +73,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const replayMs = deps.replayMs ?? REPLAY_MS;
   const replyMs = deps.replyMs ?? REPLY_DELAY_MS;
 
+  // Stellung vor dem letzten Fehlversuch, für „Nochmal versuchen“.
+  const retryFrom = useRef<{ fen: string; last?: [string, string] } | null>(null);
   const show = (f: string, mv?: string) => { setFen(f); setLastMove(mv ? [mv.slice(0, 2), mv.slice(2, 4)] : undefined); };
 
   async function runReplay(s: CardSession, t: number) {
@@ -161,6 +163,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         return;
       }
       setCombo(0);
+      retryFrom.current = { fen: before, last: lastMove };
       setPhase("wrong");
       let wrongFen = before;
       try { wrongFen = after(before, uci + (uci.length === 4 && /[18]$/.test(to) && new Chess(before).get(from as never)?.type === "p" ? "q" : "")).fen; } catch { /* illegal: Brett bleibt */ }
@@ -198,7 +201,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (!card || !session) return;
     setPhase("solved");
     const first = !graded.current.has(card.id);
-    const result: Result = practice ? "wrong" : session.result();
+    // Im 2. oder 3. Versuch gelöst: „schwer“ (kommt früher wieder), aber nicht sofort nochmal in dieser Sitzung.
+    const result: Result = practice ? "wrong" : session.mistakes > 0 ? "playable" : session.result();
     if (first) {
       graded.current.set(card.id, result);
       if (result !== "wrong") stats.current.correct++;
@@ -222,6 +226,17 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     const t = token.current;
     await sleep(wait);
     if (t === token.current) load();
+  }
+
+  function retry() {
+    if (!session || phaseRef.current !== "wrong" || !retryFrom.current) return;
+    token.current++;
+    setArrows([]);
+    setBadge(null);
+    setFen(retryFrom.current.fen);
+    setLastMove(retryFrom.current.last);
+    setPhase("play");
+    setCoach({ mood: "neutral", text: `Versuch ${session.mistakes + 1} von ${ATTEMPTS} – schau genau hin.` });
   }
 
   async function showSolution() {
@@ -298,7 +313,15 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       <div class="train__actions">
         {phase === "replay" && <Button size="lg" block icon={<SkipForward />} onClick={skip}>Überspringen</Button>}
         {(phase === "play") && card.history.length > 0 && <Button variant="ghost" icon={<RotateCcw />} onClick={replayAgain}>Nochmal ansehen</Button>}
-        {phase === "wrong" && <Button variant="primary" size="lg" block icon={<Eye />} onClick={() => void showSolution()}>Lösung zeigen</Button>}
+        {phase === "wrong" && session.mistakes < ATTEMPTS && (
+          <div class="action-row">
+            <Button variant="primary" size="lg" block icon={<RotateCcw />} onClick={retry}>{`Nochmal (${session.mistakes + 1}/${ATTEMPTS})`}</Button>
+            <Button size="lg" icon={<Eye />} onClick={() => void showSolution()} aria-label="Lösung zeigen">Lösung</Button>
+          </div>
+        )}
+        {phase === "wrong" && session.mistakes >= ATTEMPTS && (
+          <Button variant="primary" size="lg" block icon={<Eye />} onClick={() => void showSolution()}>Lösung zeigen</Button>
+        )}
         {phase === "shown" && <Button variant="primary" size="lg" block onClick={practice}>Selbst nachspielen</Button>}
         {phase === "solved" && <Button variant="success" size="lg" block onClick={() => { token.current++; load(); }}>Weiter</Button>}
       </div>

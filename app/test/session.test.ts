@@ -51,6 +51,17 @@ describe("CardSession", () => {
     expect(s.result()).toBe("wrong");
   });
 
+  test("counts mistakes without moving on", () => {
+    const s = new CardSession(trap);
+    const { taskFen } = s.start();
+    expect(s.mistakes).toBe(0);
+    s.play("d2d3");
+    s.play("d2d3");
+    expect(s.mistakes).toBe(2);
+    expect(s.fen()).toBe(taskFen);
+    expect(s.play("f3d4").kind).toBe("correct");
+  });
+
   test("castling via rook square counts as correct", () => {
     const s = new CardSession(trap);
     s.start();
