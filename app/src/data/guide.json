@@ -1,0 +1,430 @@
+{
+ "italian-game-white": {
+  "intro": "Die Italienische Partie: Du entwickelst schnell Springer und Läufer und zielst früh auf f7. Danach folgen meist die kurze Rochade und c3 mit d4.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Du besetzt das Zentrum und öffnest Wege für Dame und Läufer.",
+    "say": "e4. Du besetzt das Zentrum und öffnest Wege für Dame und Läufer."
+   },
+   {
+    "uci": "e7e5",
+    "san": "1…e5",
+    "goal": "Schwarz hält im Zentrum dagegen.",
+    "say": "e5. Schwarz hält im Zentrum dagegen."
+   },
+   {
+    "uci": "g1f3",
+    "san": "2.Sf3",
+    "goal": "Du entwickelst den Springer und greifst den Bauern e5 an.",
+    "say": "Springer f3. Du entwickelst den Springer und greifst den Bauern e5 an."
+   },
+   {
+    "uci": "b8c6",
+    "san": "2…Sc6",
+    "goal": "Schwarz deckt e5 und entwickelt selbst eine Figur.",
+    "say": "Springer c6. Schwarz deckt e5 und entwickelt selbst eine Figur."
+   },
+   {
+    "uci": "f1c4",
+    "san": "3.Lc4",
+    "goal": "Dein Läufer zielt auf f7, den schwächsten Punkt neben dem schwarzen König.",
+    "say": "Läufer c4. Dein Läufer zielt auf f7, den schwächsten Punkt neben dem schwarzen König."
+   }
+  ]
+ },
+ "sicilian-defense-alapin-variation-white": {
+  "intro": "Die Alapin-Variante: Mit c3 gehst du der großen sizilianischen Theorie aus dem Weg und baust mit d4 ein starkes Bauernzentrum.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Du besetzt das Zentrum und öffnest Wege für Dame und Läufer.",
+    "say": "e4. Du besetzt das Zentrum und öffnest Wege für Dame und Läufer."
+   },
+   {
+    "uci": "c7c5",
+    "san": "1…c5",
+    "goal": "Schwarz kämpft von der Seite um das Feld d4 – die Sizilianische Verteidigung.",
+    "say": "c5. Schwarz kämpft von der Seite um das Feld d4 – die Sizilianische Verteidigung."
+   },
+   {
+    "uci": "c2c3",
+    "san": "2.c3",
+    "goal": "Du bereitest d4 vor: Tauscht Schwarz dann auf d4, schlägst du mit dem c-Bauern zurück und behältst zwei Bauern im Zentrum.",
+    "say": "c3. Du bereitest d4 vor: Tauscht Schwarz dann auf d4, schlägst du mit dem c-Bauern zurück und behältst zwei Bauern im Zentrum."
+   }
+  ]
+ },
+ "french-defense-advance-variation-white": {
+  "intro": "Die Vorstoß-Variante: Mit e5 gewinnst du Raum und engst Schwarz ein. Schwarz greift deine Bauernkette meist mit c5 und Sc6 an.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Du besetzt das Zentrum und öffnest Wege für Dame und Läufer.",
+    "say": "e4. Du besetzt das Zentrum und öffnest Wege für Dame und Läufer."
+   },
+   {
+    "uci": "e7e6",
+    "san": "1…e6",
+    "goal": "Schwarz bereitet d5 vor – die Französische Verteidigung.",
+    "say": "e6. Schwarz bereitet d5 vor – die Französische Verteidigung."
+   },
+   {
+    "uci": "d2d4",
+    "san": "2.d4",
+    "goal": "Du stellst einen zweiten Bauern ins Zentrum.",
+    "say": "d4. Du stellst einen zweiten Bauern ins Zentrum."
+   },
+   {
+    "uci": "d7d5",
+    "san": "2…d5",
+    "goal": "Schwarz greift deinen Bauern e4 an.",
+    "say": "d5. Schwarz greift deinen Bauern e4 an."
+   },
+   {
+    "uci": "e4e5",
+    "san": "3.e5",
+    "goal": "Du schiebst vor, statt zu tauschen: Das bringt Raum am Königsflügel und schließt das Zentrum.",
+    "say": "e5. Du schiebst vor, statt zu tauschen: Das bringt Raum am Königsflügel und schließt das Zentrum."
+   }
+  ]
+ },
+ "caro-kann-defense-advance-variation-white": {
+  "intro": "Die Vorstoß-Variante gegen Caro-Kann: Mit e5 gewinnst du Raum. Schwarz entwickelt meist den Läufer nach f5 und greift später mit c5 an.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Du besetzt das Zentrum und öffnest Wege für Dame und Läufer.",
+    "say": "e4. Du besetzt das Zentrum und öffnest Wege für Dame und Läufer."
+   },
+   {
+    "uci": "c7c6",
+    "san": "1…c6",
+    "goal": "Schwarz bereitet d5 vor, ohne den Läufer c8 einzusperren – die Caro-Kann-Verteidigung.",
+    "say": "c6. Schwarz bereitet d5 vor, ohne den Läufer c8 einzusperren – die Caro-Kann-Verteidigung."
+   },
+   {
+    "uci": "d2d4",
+    "san": "2.d4",
+    "goal": "Du stellst einen zweiten Bauern ins Zentrum.",
+    "say": "d4. Du stellst einen zweiten Bauern ins Zentrum."
+   },
+   {
+    "uci": "d7d5",
+    "san": "2…d5",
+    "goal": "Schwarz greift deinen Bauern e4 an.",
+    "say": "d5. Schwarz greift deinen Bauern e4 an."
+   },
+   {
+    "uci": "e4e5",
+    "san": "3.e5",
+    "goal": "Du schiebst vor: Das bringt Raum und schließt das Zentrum.",
+    "say": "e5. Du schiebst vor: Das bringt Raum und schließt das Zentrum."
+   }
+  ]
+ },
+ "london-system-white": {
+  "intro": "Das London-System: Du baust fast immer gleich auf – Lf4, e3, Sf3, c3 und Ld3. Wenig Theorie, solide und leicht zu lernen.",
+  "moves": [
+   {
+    "uci": "d2d4",
+    "san": "1.d4",
+    "goal": "Du besetzt das Zentrum und öffnest den Weg für den Läufer c1.",
+    "say": "d4. Du besetzt das Zentrum und öffnest den Weg für den Läufer c1."
+   },
+   {
+    "uci": "d7d5",
+    "san": "1…d5",
+    "goal": "Schwarz hält im Zentrum dagegen.",
+    "say": "d5. Schwarz hält im Zentrum dagegen."
+   },
+   {
+    "uci": "c1f4",
+    "san": "2.Lf4",
+    "goal": "Dein Läufer kommt früh nach f4, noch bevor e3 ihn einsperren könnte.",
+    "say": "Läufer f4. Dein Läufer kommt früh nach f4, noch bevor e3 ihn einsperren könnte."
+   }
+  ]
+ },
+ "queens-gambit-white": {
+  "intro": "Das Damengambit: Mit c4 greifst du den Bauern d5 an. Nimmt Schwarz, holst du den Bauern meist zurück und hast das Zentrum.",
+  "moves": [
+   {
+    "uci": "d2d4",
+    "san": "1.d4",
+    "goal": "Du besetzt das Zentrum und öffnest den Weg für den Läufer c1.",
+    "say": "d4. Du besetzt das Zentrum und öffnest den Weg für den Läufer c1."
+   },
+   {
+    "uci": "d7d5",
+    "san": "1…d5",
+    "goal": "Schwarz hält im Zentrum dagegen.",
+    "say": "d5. Schwarz hält im Zentrum dagegen."
+   },
+   {
+    "uci": "c2c4",
+    "san": "2.c4",
+    "goal": "Du bietest den c-Bauern an, um Schwarz vom Zentrum wegzulocken.",
+    "say": "c4. Du bietest den c-Bauern an, um Schwarz vom Zentrum wegzulocken."
+   }
+  ]
+ },
+ "scotch-game-white": {
+  "intro": "Die Schottische Partie: Mit d4 öffnest du früh das Zentrum. Nach exd4 und Sxd4 hast du freies Spiel für deine Figuren.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Du besetzt das Zentrum und öffnest Wege für Dame und Läufer.",
+    "say": "e4. Du besetzt das Zentrum und öffnest Wege für Dame und Läufer."
+   },
+   {
+    "uci": "e7e5",
+    "san": "1…e5",
+    "goal": "Schwarz hält im Zentrum dagegen.",
+    "say": "e5. Schwarz hält im Zentrum dagegen."
+   },
+   {
+    "uci": "g1f3",
+    "san": "2.Sf3",
+    "goal": "Du entwickelst den Springer und greifst den Bauern e5 an.",
+    "say": "Springer f3. Du entwickelst den Springer und greifst den Bauern e5 an."
+   },
+   {
+    "uci": "b8c6",
+    "san": "2…Sc6",
+    "goal": "Schwarz deckt e5 und entwickelt selbst eine Figur.",
+    "say": "Springer c6. Schwarz deckt e5 und entwickelt selbst eine Figur."
+   },
+   {
+    "uci": "d2d4",
+    "san": "3.d4",
+    "goal": "Du öffnest sofort das Zentrum und greifst e5 ein zweites Mal an.",
+    "say": "d4. Du öffnest sofort das Zentrum und greifst e5 ein zweites Mal an."
+   }
+  ]
+ },
+ "vienna-game-white": {
+  "intro": "Die Wiener Partie: Du entwickelst zuerst den Damenspringer und hast oft den Vorstoß f4 im Sinn, für einen schnellen Angriff.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Du besetzt das Zentrum und öffnest Wege für Dame und Läufer.",
+    "say": "e4. Du besetzt das Zentrum und öffnest Wege für Dame und Läufer."
+   },
+   {
+    "uci": "e7e5",
+    "san": "1…e5",
+    "goal": "Schwarz hält im Zentrum dagegen.",
+    "say": "e5. Schwarz hält im Zentrum dagegen."
+   },
+   {
+    "uci": "b1c3",
+    "san": "2.Sc3",
+    "goal": "Dein Springer deckt e4 und macht den Weg frei für den Vorstoß f4.",
+    "say": "Springer c3. Dein Springer deckt e4 und macht den Weg frei für den Vorstoß f4."
+   }
+  ]
+ },
+ "caro-kann-defense-black": {
+  "intro": "Die Caro-Kann-Verteidigung: Du spielst c6 und d5 und bekommst eine sehr solide Stellung. Dein Läufer c8 kommt meist nach f5 oder g4.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Weiß besetzt das Zentrum.",
+    "say": "e4. Weiß besetzt das Zentrum."
+   },
+   {
+    "uci": "c7c6",
+    "san": "1…c6",
+    "goal": "Du bereitest d5 vor, ohne deinen Läufer c8 einzusperren.",
+    "say": "c6. Du bereitest d5 vor, ohne deinen Läufer c8 einzusperren."
+   }
+  ]
+ },
+ "slav-defense-black": {
+  "intro": "Die Slawische Verteidigung: Du deckst d5 mit c6 statt e6, damit dein Läufer c8 aktiv werden kann – oft nach f5.",
+  "moves": [
+   {
+    "uci": "d2d4",
+    "san": "1.d4",
+    "goal": "Weiß besetzt das Zentrum.",
+    "say": "d4. Weiß besetzt das Zentrum."
+   },
+   {
+    "uci": "d7d5",
+    "san": "1…d5",
+    "goal": "Du hältst im Zentrum dagegen.",
+    "say": "d5. Du hältst im Zentrum dagegen."
+   },
+   {
+    "uci": "c2c4",
+    "san": "2.c4",
+    "goal": "Weiß greift deinen Bauern d5 an – das Damengambit.",
+    "say": "c4. Weiß greift deinen Bauern d5 an – das Damengambit."
+   },
+   {
+    "uci": "c7c6",
+    "san": "2…c6",
+    "goal": "Du deckst d5 mit einem Bauern, und dein Läufer c8 bleibt frei.",
+    "say": "c6. Du deckst d5 mit einem Bauern, und dein Läufer c8 bleibt frei."
+   }
+  ]
+ },
+ "sicilian-defense-black": {
+  "intro": "Die Sizilianische Verteidigung: Du kontrollierst d4 mit dem c-Bauern, statt e5 zu spielen. Das führt zu kampfbetonten Stellungen mit Chancen für beide Seiten.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Weiß besetzt das Zentrum.",
+    "say": "e4. Weiß besetzt das Zentrum."
+   },
+   {
+    "uci": "c7c5",
+    "san": "1…c5",
+    "goal": "Du kämpfst von der Seite um das Feld d4 und vermeidest symmetrische Stellungen.",
+    "say": "c5. Du kämpfst von der Seite um das Feld d4 und vermeidest symmetrische Stellungen."
+   }
+  ]
+ },
+ "french-defense-black": {
+  "intro": "Die Französische Verteidigung: Du spielst e6 und d5 und greifst das weiße Zentrum später mit c5 an. Dein Sorgenkind ist oft der Läufer c8.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Weiß besetzt das Zentrum.",
+    "say": "e4. Weiß besetzt das Zentrum."
+   },
+   {
+    "uci": "e7e6",
+    "san": "1…e6",
+    "goal": "Du bereitest d5 vor und baust eine feste Bauernkette.",
+    "say": "e6. Du bereitest d5 vor und baust eine feste Bauernkette."
+   }
+  ]
+ },
+ "scandinavian-defense-black": {
+  "intro": "Die Skandinavische Verteidigung: Nach exd5 schlägst du meist mit der Dame oder dem Springer zurück – direkt und leicht zu lernen.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Weiß besetzt das Zentrum.",
+    "say": "e4. Weiß besetzt das Zentrum."
+   },
+   {
+    "uci": "d7d5",
+    "san": "1…d5",
+    "goal": "Du greifst e4 sofort an und öffnest das Zentrum.",
+    "say": "d5. Du greifst e4 sofort an und öffnest das Zentrum."
+   }
+  ]
+ },
+ "italian-game-black": {
+  "intro": "Gegen die Italienische Partie antwortest du meist mit Lc5 oder Sf6 und behältst den Punkt f7 im Blick.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Weiß besetzt das Zentrum.",
+    "say": "e4. Weiß besetzt das Zentrum."
+   },
+   {
+    "uci": "e7e5",
+    "san": "1…e5",
+    "goal": "Du hältst im Zentrum dagegen.",
+    "say": "e5. Du hältst im Zentrum dagegen."
+   },
+   {
+    "uci": "g1f3",
+    "san": "2.Sf3",
+    "goal": "Weiß entwickelt den Springer und greift deinen Bauern e5 an.",
+    "say": "Springer f3. Weiß entwickelt den Springer und greift deinen Bauern e5 an."
+   },
+   {
+    "uci": "b8c6",
+    "san": "2…Sc6",
+    "goal": "Du deckst e5 und entwickelst eine Figur.",
+    "say": "Springer c6. Du deckst e5 und entwickelst eine Figur."
+   },
+   {
+    "uci": "f1c4",
+    "san": "3.Lc4",
+    "goal": "Der weiße Läufer zielt auf f7 – pass auf deinen schwächsten Punkt auf!",
+    "say": "Läufer c4. Der weiße Läufer zielt auf f7 – pass auf deinen schwächsten Punkt auf!"
+   }
+  ]
+ },
+ "queens-gambit-declined-black": {
+  "intro": "Das Abgelehnte Damengambit: Du hältst d5 mit e6 und entwickelst dich ruhig mit Sf6, Le7 und Rochade. Dein Sorgenkind ist der Läufer c8.",
+  "moves": [
+   {
+    "uci": "d2d4",
+    "san": "1.d4",
+    "goal": "Weiß besetzt das Zentrum.",
+    "say": "d4. Weiß besetzt das Zentrum."
+   },
+   {
+    "uci": "d7d5",
+    "san": "1…d5",
+    "goal": "Du hältst im Zentrum dagegen.",
+    "say": "d5. Du hältst im Zentrum dagegen."
+   },
+   {
+    "uci": "c2c4",
+    "san": "2.c4",
+    "goal": "Weiß bietet den c-Bauern an, um dich vom Zentrum wegzulocken.",
+    "say": "c4. Weiß bietet den c-Bauern an, um dich vom Zentrum wegzulocken."
+   },
+   {
+    "uci": "e7e6",
+    "san": "2…e6",
+    "goal": "Du deckst d5 mit e6 und lehnst das Gambit ab – sehr solide.",
+    "say": "e6. Du deckst d5 mit e6 und lehnst das Gambit ab – sehr solide."
+   }
+  ]
+ },
+ "kings-indian-defense-black": {
+  "intro": "Die Königsindische Verteidigung: Du überlässt Weiß zuerst das Zentrum und greifst es später mit e5 oder c5 an. Dein Läufer auf g7 ist die Schlüsselfigur.",
+  "moves": [
+   {
+    "uci": "d2d4",
+    "san": "1.d4",
+    "goal": "Weiß besetzt das Zentrum.",
+    "say": "d4. Weiß besetzt das Zentrum."
+   },
+   {
+    "uci": "g8f6",
+    "san": "1…Sf6",
+    "goal": "Du entwickelst den Springer und kontrollierst das Feld e4.",
+    "say": "Springer f6. Du entwickelst den Springer und kontrollierst das Feld e4."
+   },
+   {
+    "uci": "c2c4",
+    "san": "2.c4",
+    "goal": "Weiß gewinnt Raum am Damenflügel.",
+    "say": "c4. Weiß gewinnt Raum am Damenflügel."
+   },
+   {
+    "uci": "g7g6",
+    "san": "2…g6",
+    "goal": "Du bereitest Lg7 vor – der Läufer zielt dann über die lange Diagonale.",
+    "say": "g6. Du bereitest Lg7 vor – der Läufer zielt dann über die lange Diagonale."
+   },
+   {
+    "uci": "b1c3",
+    "san": "3.Sc3",
+    "goal": "Weiß entwickelt den Springer und plant e4.",
+    "say": "Springer c3. Weiß entwickelt den Springer und plant e4."
+   }
+  ]
+ }
+}

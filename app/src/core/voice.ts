@@ -34,6 +34,19 @@ export const setVoiceEnabled = (soundOn: boolean, voiceOn: boolean) => { sound =
 
 const url = (id: string) => `${import.meta.env.BASE_URL}voice/${id}.mp3`;
 
+/** Eine bestimmte Aufnahme abspielen (z. B. Eröffnungs-Erklärung); still, wenn Klang oder Gambi aus. */
+export function playClip(id: string): void {
+  if (!sound || !voice) return;
+  try {
+    player ??= htmlPlayer();
+    player.stop();
+    const r = player.play(url(id));
+    if (r && typeof r.catch === "function") r.catch(() => undefined);
+  } catch {
+    /* Stimme ist Beiwerk */
+  }
+}
+
 /** Spruch der Kategorie wählen (nie zweimal derselbe hintereinander), abspielen und den Text zurückgeben. */
 export function say(category: PhraseCategory, rnd: () => number = Math.random): string {
   const list = (phrases as Phrase[]).filter(p => p.category === category);
@@ -41,15 +54,6 @@ export function say(category: PhraseCategory, rnd: () => number = Math.random): 
   const options = list.length > 1 ? list.filter(p => p.id !== last.get(category)) : list;
   const pick = options[Math.min(options.length - 1, Math.floor(rnd() * options.length))];
   last.set(category, pick.id);
-  if (sound && voice) {
-    try {
-      player ??= htmlPlayer();
-      player.stop();
-      const r = player.play(url(pick.id));
-      if (r && typeof r.catch === "function") r.catch(() => undefined);
-    } catch {
-      /* Stimme ist Beiwerk – nie die App stören */
-    }
-  }
+  playClip(pick.id);
   return pick.text;
 }

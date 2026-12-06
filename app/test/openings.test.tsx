@@ -7,6 +7,11 @@ import { loadSettings, saveSettings, DEFAULT_SETTINGS } from "../src/core/settin
 import { markOnboarded, shouldOnboard } from "../src/ui/screens/Onboarding";
 import { OpeningsScreen } from "../src/ui/screens/Openings";
 import { MiniBoard, boardFromMoves } from "../src/ui/components/MiniBoard";
+import { setVoicePlayer } from "../src/core/voice";
+import { vi } from "vitest";
+
+const voice = { play: vi.fn((_s: string) => Promise.resolve()), stop: vi.fn() };
+setVoicePlayer(voice);
 
 const SLUG = "italian-game-white";
 const index = { version: 2, entries: [
@@ -100,4 +105,19 @@ test("onboarding shown only on first start", async () => {
   await resetDb();
   await saveSettings({ ...DEFAULT_SETTINGS, entries: [SLUG] });
   expect(await shouldOnboard()).toBe(false);
+});
+
+test("each opening explains its basic moves step by step, read aloud by Gambi", async () => {
+  render(<OpeningsScreen />);
+  fireEvent.click(await screen.findByRole("button", { name: /Italian Game/ }));
+  const guide = await screen.findByRole("region", { name: "So funktioniert die Eröffnung" });
+  expect(guide.textContent).toContain("Die Italienische Partie");
+  fireEvent.click(screen.getByRole("button", { name: "Nächster Zug" }));
+  expect(guide.textContent).toContain("1.e4");
+  expect(guide.textContent).toContain("Du besetzt das Zentrum");
+  expect(voice.play.mock.calls.at(-1)![0]).toMatch(/voice\/guide-italian-game-white-1\.mp3$/);
+  fireEvent.click(screen.getByRole("button", { name: "Nächster Zug" }));
+  expect(guide.textContent).toContain("1…e5");
+  fireEvent.click(screen.getByRole("button", { name: "Voriger Zug" }));
+  expect(guide.textContent).toContain("1.e4");
 });

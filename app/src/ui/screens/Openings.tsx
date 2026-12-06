@@ -7,6 +7,7 @@ import { Button } from "../components/Button";
 import { Switch } from "../components/Controls";
 import { EmptyState, Sheet, Skeleton } from "../components/Feedback";
 import { MiniBoard } from "../components/MiniBoard";
+import { OpeningGuide } from "../components/OpeningGuide";
 import { ProgressRing } from "../components/ProgressRing";
 import { useCatalog, type EntryStats } from "../useCatalog";
 
@@ -79,6 +80,7 @@ function Details({ e, active, busy, stats, onToggle, onClose }: { e: PackIndexEn
             {active && stats && <span class="faint">{stats.mastered} von {stats.total} gemeistert</span>}
           </div>
         </div>
+        <OpeningGuide slug={e.slug} color={e.color} />
         {active && chosen !== null && stats && stats.variations.length > 1 && (
           <div class="stack stack--sm">
             <Switch label="Alle Varianten" hint={picking ? "Nur die angehakten werden trainiert" : "Aus: nur bestimmte Varianten üben"} checked={!picking} onChange={setAll} />
