@@ -29,6 +29,7 @@ function badgeStyle(square: string, orientation: Side) {
 
 export function Board({ fen, orientation, movable, lastMove, arrows = [], badge, check, onMove }: BoardProps) {
   const el = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
   const api = useRef<Api | null>(null);
   const moveRef = useRef(onMove);
   moveRef.current = onMove;
@@ -59,10 +60,12 @@ export function Board({ fen, orientation, movable, lastMove, arrows = [], badge,
         : { color: undefined, dests: new Map() },
     });
     api.current?.setAutoShapes(arrows.map(a => ({ orig: a.from as Key, dest: a.to as Key, brush: BRUSH[a.color] })));
+    // Erst jetzt nimmt chessground Züge an; das Merkmal meldet den echten Zustand (Tests warten darauf).
+    if (wrap.current) wrap.current.dataset.movable = movable?.color ?? "none";
   }, [fen, orientation, movable, lastMove?.[0], lastMove?.[1], check, JSON.stringify(arrows)]);
 
   return (
-    <div class="board-wrap" data-movable={movable?.color ?? "none"}>
+    <div class="board-wrap" ref={wrap}>
       <div class="board" ref={el} />
       {badge && (
         <div class="board-badge" key={`${badge.square}-${badge.kind}`} style={badgeStyle(badge.square, orientation)}>

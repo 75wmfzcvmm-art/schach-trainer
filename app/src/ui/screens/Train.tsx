@@ -151,15 +151,13 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       setBadge({ square: to, kind: "wrong" });
       playSound("wrong");
       if (session.isPractice) {
-        setCoach({ mood: "warn", text: "Nicht ganz – nochmal von vorn." });
+        // Nochmal falsch: Lösung erneut vorspielen, dann wieder selbst nachspielen.
+        const t = token.current;
+        setCoach({ mood: "warn", text: "Nicht ganz – ich zeig’s dir nochmal." });
         setPhase("busy");
         await sleep(700);
-        const p = session.practice();
-        p.start();
-        setSession(p);
-        setBadge(null);
-        show(taskFen);
-        setPhase("practice");
+        if (t !== token.current) return;
+        await playSolution(session, "Schau genau hin:");
         return;
       }
       setCombo(0);
@@ -228,14 +226,18 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
 
   async function showSolution() {
     if (!session || phase !== "wrong") return;
+    await playSolution(session, "So geht es:");
+  }
+
+  async function playSolution(s: CardSession, intro: string) {
     const t = ++token.current;
     setPhase("showing");
     setArrows([]);
     setBadge(null);
     let f = taskFen;
     show(f, undefined);
-    setCoach({ mood: "neutral", text: "So geht es:" });
-    for (const m of session.solution()) {
+    setCoach({ mood: "neutral", text: intro });
+    for (const m of s.solution()) {
       await sleep(Math.max(replyMs * 2, replyMs));
       if (t !== token.current) return;
       const a = after(f, m);

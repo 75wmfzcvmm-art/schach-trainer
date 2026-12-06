@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { oldBackup, onboardWithItalian, seedOldDatabases, servePacks, skipReplay, solveCurrent } from "./helpers";
+import { oldBackup, onboardWithItalian, play, seedOldDatabases, servePacks, skipReplay, solveCurrent } from "./helpers";
 
 test.beforeEach(async ({ page }) => { await servePacks(page); });
 
@@ -50,4 +50,21 @@ test("startup guard rescue when the app bundle does not load", async ({ page }) 
   await expect(page.getByText("Die App konnte nicht starten")).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole("button", { name: "Sicherung herunterladen" })).toBeVisible();
   await expect(page.getByRole("button", { name: "App reparieren" })).toBeVisible();
+});
+
+test("wrong again while practising shows the solution again", async ({ page }) => {
+  await onboardWithItalian(page);
+  await page.getByRole("button", { name: /Training starten/ }).click();
+  await skipReplay(page);
+  await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
+  const line = /linie/i.test(await page.locator(".train__head .eyebrow").innerText());
+  const wrong = line ? "d2d4" : "d2d3";
+  await play(page, wrong);
+  await page.getByRole("button", { name: "Lösung zeigen" }).click();
+  await page.getByRole("button", { name: "Selbst nachspielen" }).click();
+  await play(page, wrong);
+  await expect(page.getByText("Nicht ganz – ich zeig’s dir nochmal.")).toBeVisible();
+  await page.getByRole("button", { name: "Selbst nachspielen" }).click();
+  for (const m of line ? ["e2e4", "g1f3", "f1c4"] : ["f3d4", "e1g1"]) await play(page, m);
+  await expect(page.getByText("Jetzt sitzt es. Die Karte kommt gleich nochmal.")).toBeVisible();
 });

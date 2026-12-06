@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/preact";
+import { Chess } from "chess.js";
 import { describe, expect, test, vi } from "vitest";
 import example from "../../schema/fixtures/example-pack.json";
 import type { BoardProps } from "../src/ui/components/Board";
@@ -64,6 +65,28 @@ describe("Train", () => {
     expect(board.arrows?.[0]).toMatchObject({ from: "d8", to: "h4" });
     fireEvent.click(screen.getByRole("button", { name: "Lösung zeigen" }));
     fireEvent.click(await screen.findByRole("button", { name: "Selbst nachspielen" }, { timeout: 2000 }));
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "wrong", expect.any(Number)));
+    expect(d.grade).toHaveBeenCalledTimes(1);
+  });
+
+  test("wrong move while practising shows the solution again", async () => {
+    const end = new Chess(trap.fen);
+    for (const m of [trap.setupMove!, ...trap.solution]) end.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] });
+    const d = deps();
+    render(<Train cards={[trap]} deps={d} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("d2d3");
+    fireEvent.click(await screen.findByRole("button", { name: "Lösung zeigen" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Selbst nachspielen" }, { timeout: 2000 }));
+    await waitFor(() => expect(movable()).toBe(true));
+    move("d2d3");
+    const again = await screen.findByRole("button", { name: "Selbst nachspielen" }, { timeout: 2000 });
+    expect(screen.getByTestId("board").dataset.fen!.split(" ")[0]).toBe(end.fen().split(" ")[0]);
+    fireEvent.click(again);
     await waitFor(() => expect(movable()).toBe(true));
     move("f3d4");
     await waitFor(() => expect(movable()).toBe(true));
