@@ -1,4 +1,4 @@
-import { SkipForward, Volume2 } from "lucide-preact";
+import { Play, SkipForward, Volume2 } from "lucide-preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { getMeta, putMeta } from "../../data/db";
 import { Button } from "../components/Button";
@@ -12,10 +12,15 @@ export async function shouldShowIntro(): Promise<boolean> {
 
 export const markIntroSeen = () => putMeta("introSeen", true);
 
+/** Wartezeit, nach der ein nicht gestartetes Video (z. B. iPhone im Stromsparmodus) einen Abspielknopf bekommt. */
+export const START_TIMEOUT_MS = 2500;
+
 export function IntroVideo({ src, poster, onDone }: { src: string; poster?: string; onDone: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const finished = useRef(false);
+  const playing = useRef(false);
   const [sound, setSound] = useState(false);
+  const [blocked, setBlocked] = useState(false);
   const [progress, setProgress] = useState(0);
 
   const finish = () => {
@@ -27,8 +32,7 @@ export function IntroVideo({ src, poster, onDone }: { src: string; poster?: stri
 
   const play = () => {
     const p = ref.current?.play?.();
-    // Abspielen blockiert (z. B. Stromsparmodus): Video bleibt stehen, „Mit Ton ansehen“ startet es per Tipp.
-    if (p && typeof p.catch === "function") p.catch(() => undefined);
+    if (p && typeof p.then === "function") p.then(() => { playing.current = true; setBlocked(false); }, () => setBlocked(true));
   };
 
   useEffect(() => {
@@ -36,6 +40,9 @@ export function IntroVideo({ src, poster, onDone }: { src: string; poster?: stri
     v.muted = true;
     v.setAttribute("muted", "");
     play();
+    // Startet das Video nicht (Autoplay gesperrt, Datensparmodus …), sichtbar zum Antippen anbieten.
+    const t = setTimeout(() => { if (!playing.current && !finished.current) setBlocked(true); }, START_TIMEOUT_MS);
+    return () => clearTimeout(t);
   }, []);
 
   const withSound = () => {
@@ -51,10 +58,18 @@ export function IntroVideo({ src, poster, onDone }: { src: string; poster?: stri
     <main class="intro">
       <video ref={ref} class="intro__video" src={src} poster={poster} preload="auto" playsinline
         aria-label="Vorstellungsvideo: Was der Muster-Trainer kann"
+        onClick={() => { if (blocked) withSound(); }}
+        onPlaying={() => { playing.current = true; setBlocked(false); }}
         onEnded={finish} onError={finish}
         onTimeUpdate={e => { const v = e.currentTarget; setProgress(v.duration ? v.currentTime / v.duration : 0); }} />
+      {blocked && (
+        <button class="intro__play" onClick={withSound} aria-label="Video abspielen">
+          <span class="intro__play-icon"><Play /></span>
+          <span>Video abspielen</span>
+        </button>
+      )}
       <div class="intro__top">
-        {!sound ? <Button variant="primary" size="sm" icon={<Volume2 />} onClick={withSound}>Mit Ton ansehen</Button> : <span />}
+        {!sound && !blocked ? <Button variant="primary" size="sm" icon={<Volume2 />} onClick={withSound}>Mit Ton ansehen</Button> : <span />}
         <Button size="sm" class="intro__skip" icon={<SkipForward />} onClick={finish}>Überspringen</Button>
       </div>
       <div class="intro__bar" aria-hidden="true"><div class="intro__fill" style={{ width: `${progress * 100}%` }} /></div>

@@ -54,3 +54,27 @@ test("video end or load error continues to the app", async () => {
   fireEvent(document.querySelectorAll("video")[1], new Event("error"));
   expect(onError).toHaveBeenCalledTimes(1);
 });
+
+test("blocked autoplay shows a big play button that starts the video with sound", async () => {
+  const play = vi.spyOn(HTMLMediaElement.prototype, "play")
+    .mockImplementationOnce(() => Promise.reject(new DOMException("blocked", "NotAllowedError")))
+    .mockImplementation(() => Promise.resolve());
+  render(<IntroVideo src="intro/vorstellung.mp4" onDone={() => {}} />);
+  const start = await screen.findByRole("button", { name: "Video abspielen" });
+  fireEvent.click(start);
+  expect(play).toHaveBeenCalledTimes(2);
+  expect(video().muted).toBe(false);
+  await waitFor(() => expect(screen.queryByRole("button", { name: "Video abspielen" })).toBeNull());
+  play.mockRestore();
+});
+
+test("video that has not started after a moment shows the play button", async () => {
+  vi.useFakeTimers();
+  const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(() => new Promise<void>(() => {}));
+  render(<IntroVideo src="intro/vorstellung.mp4" onDone={() => {}} />);
+  expect(screen.queryByRole("button", { name: "Video abspielen" })).toBeNull();
+  await vi.advanceTimersByTimeAsync(2600);
+  vi.useRealTimers();
+  expect(await screen.findByRole("button", { name: "Video abspielen" })).toBeTruthy();
+  play.mockRestore();
+});

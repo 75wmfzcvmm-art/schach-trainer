@@ -80,3 +80,20 @@ test("very first start shows the intro video once, skippable", async ({ page }) 
   await expect(page.getByRole("heading", { name: "Eröffnungen, die sitzen." })).toBeVisible();
   await expect(page.locator("video.intro__video")).toHaveCount(0);
 });
+
+test("intro video with blocked autoplay starts with a tap on the play button", async ({ page }) => {
+  await page.route("**/intro/**", r => r.continue()); // echtes Video
+  await page.addInitScript(() => {   // Stromsparmodus: erster (automatischer) Start wird verweigert
+    const orig = HTMLMediaElement.prototype.play;
+    let first = true;
+    HTMLMediaElement.prototype.play = function () {
+      if (first) { first = false; return Promise.reject(new DOMException("blocked", "NotAllowedError")); }
+      return orig.call(this);
+    };
+  });
+  await page.goto("./");
+  await page.getByRole("button", { name: "Video abspielen" }).click();
+  await expect(page.getByRole("button", { name: "Video abspielen" })).toHaveCount(0);
+  await expect.poll(() => page.locator("video.intro__video").evaluate(v => (v as HTMLVideoElement).currentTime), { timeout: 10000 }).toBeGreaterThan(0.5);
+  expect(await page.locator("video.intro__video").evaluate(v => (v as HTMLVideoElement).muted)).toBe(false);
+});
