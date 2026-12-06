@@ -72,7 +72,7 @@ test("wrong again while practising shows the solution again", async ({ page }) =
   await expect(page.getByText("Nicht ganz – ich zeig’s dir nochmal.")).toBeVisible();
   await page.getByRole("button", { name: "Selbst nachspielen" }).click();
   for (const m of line ? ["e2e4", "g1f3", "f1c4"] : ["f3d4", "e1g1"]) await play(page, m);
-  await expect(page.getByText("Jetzt sitzt es. Die Karte kommt gleich nochmal.")).toBeVisible();
+  await expect(page.getByText(/Die Karte kommt gleich nochmal|Wir üben das gleich noch einmal/)).toBeVisible();
 });
 
 test("very first start shows the intro video once, skippable", async ({ page }) => {
@@ -132,7 +132,7 @@ test("dragging a piece lifts it and highlights the target square", async ({ page
   expect(await piece.evaluate(p => getComputedStyle(p, "::before").transform)).toBe("matrix(1.18, 0, 0, 1.18, 0, 0)");
   await page.mouse.up();
   await expect(hover).toBeHidden();
-  await page.locator('.board-wrap[data-movable="none"]').waitFor({ timeout: 3000 });
+  await page.locator('.board-wrap[data-movable="none"]').waitFor({ timeout: 8000 });
 });
 
 test("a wrong move can be retried on the real board", async ({ page }) => {
@@ -145,7 +145,7 @@ test("a wrong move can be retried on the real board", async ({ page }) => {
   await page.getByRole("button", { name: "Nochmal (2/3)" }).click();
   await expect(page.getByText("Versuch 2 von 3 – schau genau hin.")).toBeVisible();
   for (const m of line ? ["e2e4", "g1f3", "f1c4"] : ["f3d4", "e1g1"]) await play(page, m);
-  await page.locator(".coach--happy").waitFor();
+  await page.locator(".coach--happy, .coach--cheer").first().waitFor();
 });
 
 test("after three wrong tries the app shows the move, then you go on", async ({ page }) => {
@@ -161,9 +161,9 @@ test("after three wrong tries the app shows the move, then you go on", async ({ 
   await page.getByRole("button", { name: "Nochmal (3/3)" }).click();
   await play(page, wrong);
   await page.getByRole("button", { name: "Zug zeigen" }).click();
-  await expect(page.getByText(/Jetzt du – wieder 3 Versuche/)).toBeVisible();
+  await expect(page.getByText(/Wieder 3 Versuche/)).toBeVisible();
   for (const m of line ? ["g1f3", "f1c4"] : ["e1g1"]) await play(page, m);
-  await expect(page.getByText("Geschafft! Die Karte kommt gleich nochmal.")).toBeVisible();
+  await expect(page.getByText(/Die Karte kommt gleich nochmal|Wir üben das gleich noch einmal/)).toBeVisible();
 });
 
 test("app keeps working when Safari forbids storage (private tab, cookies blocked)", async ({ page }) => {

@@ -1,6 +1,7 @@
 import { ArrowRight, Share, SquarePlus } from "lucide-preact";
 import { useState } from "preact/hooks";
 import { loadSettings } from "../../core/settings";
+import { say } from "../../core/voice";
 import { getMeta, putMeta } from "../../data/db";
 import { Button } from "../components/Button";
 import { Coach } from "../components/Coach";
@@ -18,6 +19,7 @@ const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
 
 export function Onboarding({ onDone }: { onDone: () => void }) {
   const [step, setStep] = useState(0);
+  const [hello] = useState(() => say("welcome"));
   const catalog = useCatalog();
   const finish = async () => { await markOnboarded(); onDone(); };
   return (
@@ -27,7 +29,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
         <div class="stack onboarding__hero">
           <h1 class="title-xl">Eröffnungen, die sitzen.</h1>
           <p class="muted">Der Computer spielt eine echte Partie bis zur entscheidenden Stelle vor – du findest die Kombination. Was du kannst, kommt seltener, was hakt, öfter.</p>
-          <Coach mood="happy" text="Ich bin dein Trainer. Los geht’s!" />
+          <Coach mood="happy" text={hello} />
           <Button variant="primary" size="lg" block icon={<ArrowRight />} onClick={() => setStep(1)}>Weiter</Button>
         </div>
       )}

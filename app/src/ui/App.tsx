@@ -1,5 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import { setSoundEnabled } from "../core/audio";
+import { setVoiceEnabled } from "../core/voice";
 import { loadSettings } from "../core/settings";
 import { Gambi } from "./components/Gambi";
 import { ToastHost } from "./components/Feedback";
@@ -36,7 +37,7 @@ function Shell() {
     startup()
       .then(() => Promise.all([shouldOnboard(), shouldShowIntro()]))
       .then(([on, first]) => { setIntro(first); setOnboard(on); }, () => setOnboard(false));
-    loadSettings().then(s => setSoundEnabled(s.sound));
+    loadSettings().then(s => { setSoundEnabled(s.sound); setVoiceEnabled(s.sound, s.gambiVoice); });
   }, []);
   if (onboard === null) return (
     <div class="app splash" aria-busy="true">

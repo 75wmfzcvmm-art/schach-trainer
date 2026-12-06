@@ -72,7 +72,7 @@ export async function solveCurrent(page: Page) {
   const kind = await page.locator(".train__head .eyebrow").innerText();
   const moves = /linie/i.test(kind) ? ["e2e4", "g1f3", "f1c4"] : ["f3d4", "e1g1"];
   for (const m of moves) await play(page, m);
-  await page.locator(".coach--happy").waitFor();
+  await page.locator(".coach--happy, .coach--cheer").first().waitFor();
 }
 
 /** Vorspiel überspringen, falls es noch läuft (bei Linien ist es sofort vorbei). */

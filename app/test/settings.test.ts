@@ -9,7 +9,7 @@ test("settings defaults match spec", () => {
     entries: [], variations: {}, newPerDay: 10,
     types: ["trap_punish", "key_move", "motif", "line", "my_mistake"],
     failRatio: 0.15, timeMode: false, timeLimitSec: 20,
-    chesscomUser: "", gameCount: 100, excludeBullet: false, sound: true,
+    chesscomUser: "", gameCount: 100, excludeBullet: false, sound: true, gambiVoice: true,
   });
 });
 
@@ -23,4 +23,11 @@ test("load merges saved values over defaults", async () => {
 test("save then load", async () => {
   await saveSettings({ ...DEFAULT_SETTINGS, chesscomUser: "tobias" });
   expect((await loadSettings()).chesscomUser).toBe("tobias");
+});
+
+test("older saved settings get Gambi's voice switched on", async () => {
+  await putMeta("settings", { sound: false });
+  const s = await loadSettings();
+  expect(s.gambiVoice).toBe(true);
+  expect(s.sound).toBe(false);
 });

@@ -41,7 +41,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,png,svg,woff2,wasm,txt}", "openings.json"],
+        globPatterns: ["**/*.{js,css,html,png,svg,woff2,wasm,txt}", "openings.json", "voice/*.mp3"],
         globIgnores: ["packs/**"],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: null,

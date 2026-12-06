@@ -11,6 +11,7 @@ import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
 import { mistakeSummary } from "../../core/mistakes";
 import { SessionQueue } from "../../core/scheduler";
 import { CardSession, cardLine } from "../../core/session";
+import { say, type PhraseCategory } from "../../core/voice";
 import type { Result } from "../../core/state";
 import type { Card } from "../../core/types";
 import type { BadgeKind } from "../components/Badge";
@@ -105,8 +106,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     show(task, last);
     setPhase("play");
     setCardStart(Date.now());
-    setCoach({ mood: "neutral", text: pickPhrase("neutral") });
-    void s;
+    // Gambi kündigt an, worum es geht – ohne die Lösung zu verraten.
+    setCoach({ mood: "neutral", text: say(`start_${s.card.type}` as PhraseCategory) || pickPhrase("neutral") });
   }
 
   function load() {
@@ -168,16 +169,17 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       setCombo(0);
       retryFrom.current = { fen: before, last: lastMove };
       setPhase("wrong");
+      const reaction = say(session.stepMistakes >= ATTEMPTS ? "wrong_last" : session.stepMistakes === 2 ? "wrong_second" : "wrong_first");
       let wrongFen = before;
       try { wrongFen = after(before, uci + (uci.length === 4 && /[18]$/.test(to) && new Chess(before).get(from as never)?.type === "p" ? "q" : "")).fen; } catch { /* illegal: Brett bleibt */ }
       show(wrongFen, uci);
-      setCoach({ mood: "warn", text: pickPhrase("warn") });
+      setCoach({ mood: "warn", text: reaction || pickPhrase("warn") });
       const t = token.current;
       try {
         const threat = await deps.threat(wrongFen);
         if (t !== token.current) return;
         setArrows([{ from: threat.arrow[0], to: threat.arrow[1], color: "red" }]);
-        setCoach({ mood: "warn", text: threat.text });
+        setCoach({ mood: "warn", text: `${reaction} ${threat.text}`.trim() });
       } catch { /* ohne Engine: nur die Lösung zeigen */ }
       return;
     }
@@ -186,7 +188,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     show(intended.fen, shown);
     setBadge({ square: shown.slice(2, 4), kind: res.kind === "playable" ? "playable" : "correct" });
     playSound(intended.capture ? "capture" : "move");
-    if (res.kind === "playable") setCoach({ mood: "neutral", text: `Auch gut! Gemeint war ${sanOf(before, expected)}.` });
+    if (res.kind === "playable") setCoach({ mood: "neutral", text: `${say("alternative")} (${sanOf(before, expected)})` });
     const wasPractice = session.isPractice;
     setPhase("busy");
     if (res.reply) {
@@ -224,8 +226,10 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (!card.works && card.pattern) {
       setCoach({ mood: "happy", text: `Richtig! Hier funktioniert ${toGermanSan(card.pattern)} nicht.` });
     } else {
-      setCoach({ mood: "happy", text: practice ? "Jetzt sitzt es. Die Karte kommt gleich nochmal."
-        : session.revealed ? "Geschafft! Die Karte kommt gleich nochmal." : pickPhrase("happy") });
+      const streak = result === "correct" && !practice ? combo + 1 : 0;
+      if (practice || session.revealed) setCoach({ mood: "happy", text: say("solved_after_help") });
+      else if (streak >= 3) setCoach({ mood: "cheer", text: say("combo") });
+      else setCoach({ mood: result === "correct" ? "cheer" : "happy", text: say("correct") });
     }
   }
 
@@ -268,12 +272,12 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     }
     if (r.done) { await solved(false); return; }
     setPhase("play");
-    setCoach({ mood: "neutral", text: `Jetzt du – wieder ${ATTEMPTS} Versuche.` });
+    setCoach({ mood: "neutral", text: `${say("move_shown")} Wieder ${ATTEMPTS} Versuche.` });
   }
 
   async function showSolution() {
     if (!session || phase !== "wrong") return;
-    await playSolution(session, "So geht es:");
+    await playSolution(session, say("solution"));
   }
 
   async function playSolution(s: CardSession, intro: string) {
@@ -306,7 +310,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     show(taskFen);
     setBadge(null);
     setPhase("practice");
-    setCoach({ mood: "neutral", text: "Spiel die Lösung nach." });
+    setCoach({ mood: "neutral", text: say("practice") });
   }
 
   if (!card || !session) return <main class="screen screen--full" />;

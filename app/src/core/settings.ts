@@ -13,6 +13,8 @@ export interface Settings {
   gameCount: number;
   excludeBullet: boolean;
   sound: boolean;
+  /** Gambi spricht (nur wenn auch Klang an ist). */
+  gambiVoice: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -27,6 +29,7 @@ export const DEFAULT_SETTINGS: Settings = {
   gameCount: 100,
   excludeBullet: false,
   sound: true,
+  gambiVoice: true,
 };
 
 export async function loadSettings(): Promise<Settings> {

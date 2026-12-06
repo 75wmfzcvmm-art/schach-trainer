@@ -1,6 +1,7 @@
 import { Download, HardDrive, Upload } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { setSoundEnabled } from "../../core/audio";
+import { setVoiceEnabled } from "../../core/voice";
 import { LIMITS } from "../../core/config";
 import { TYPE_LABEL } from "../../core/labels";
 import { loadSettings, saveSettings, type Settings } from "../../core/settings";
@@ -27,6 +28,7 @@ export function SettingsScreen() {
     setS(next);
     void saveSettings(next);
     if ("sound" in patch) setSoundEnabled(next.sound);
+    if ("sound" in patch || "gambiVoice" in patch) setVoiceEnabled(next.sound, next.gambiVoice);
   };
   const toggleType = (t: CardType, on: boolean) => update({ types: on ? [...new Set([...s.types, t])] : s.types.filter(x => x !== t) });
   const onFile = async (e: Event) => {
@@ -53,6 +55,7 @@ export function SettingsScreen() {
           <Switch label="Zeitmodus" hint="Zu langsam gelöst zählt als „schwer“." checked={s.timeMode} onChange={v => update({ timeMode: v })} />
           {s.timeMode && <Stepper label="Zeit pro Karte" value={s.timeLimitSec} min={LIMITS.timeLimitSec[0]} max={LIMITS.timeLimitSec[1]} step={5} format={v => `${v} s`} onChange={v => update({ timeLimitSec: v })} />}
           <Switch label="Klang" checked={s.sound} onChange={v => update({ sound: v })} />
+          <Switch label="Gambi spricht" hint="Gambi lobt und erklärt mit Stimme." checked={s.gambiVoice} onChange={v => update({ gambiVoice: v })} />
         </div>
       </section>
 

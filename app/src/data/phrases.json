@@ -1,0 +1,282 @@
+[
+ {
+  "id": "welcome-1",
+  "category": "welcome",
+  "text": "Hi, ich bin Gambi! Lass uns zusammen deine Eröffnungen trainieren."
+ },
+ {
+  "id": "welcome-2",
+  "category": "welcome",
+  "text": "Schön, dass du da bist! Ich bin Gambi, dein Schach-Trainer."
+ },
+ {
+  "id": "start_trap_punish-1",
+  "category": "start_trap_punish",
+  "text": "Dein Gegner hat gerade gepatzt. Findest du die Strafe?"
+ },
+ {
+  "id": "start_trap_punish-2",
+  "category": "start_trap_punish",
+  "text": "Hier hat der Gegner einen Fehler gemacht. Bestraf ihn!"
+ },
+ {
+  "id": "start_trap_punish-3",
+  "category": "start_trap_punish",
+  "text": "Achtung, hier wartet eine Chance auf dich!"
+ },
+ {
+  "id": "start_trap_avoid-1",
+  "category": "start_trap_avoid",
+  "text": "Vorsicht, hier lauert eine Falle!"
+ },
+ {
+  "id": "start_trap_avoid-2",
+  "category": "start_trap_avoid",
+  "text": "Nicht reinfallen! Was ist hier der sichere Zug?"
+ },
+ {
+  "id": "start_trap_avoid-3",
+  "category": "start_trap_avoid",
+  "text": "Ein Zug sieht hier verlockend aus. Lass dich nicht täuschen!"
+ },
+ {
+  "id": "start_key_move-1",
+  "category": "start_key_move",
+  "text": "Was würde ein Meister hier spielen?"
+ },
+ {
+  "id": "start_key_move-2",
+  "category": "start_key_move",
+  "text": "Finde den Schlüsselzug!"
+ },
+ {
+  "id": "start_key_move-3",
+  "category": "start_key_move",
+  "text": "Hier gibt es einen starken Plan. Siehst du ihn?"
+ },
+ {
+  "id": "start_line-1",
+  "category": "start_line",
+  "text": "Spiel die Eröffnung von Anfang an!"
+ },
+ {
+  "id": "start_line-2",
+  "category": "start_line",
+  "text": "Zeig mir die Hauptlinie!"
+ },
+ {
+  "id": "start_line-3",
+  "category": "start_line",
+  "text": "Ab Zug eins, los geht's!"
+ },
+ {
+  "id": "start_motif-1",
+  "category": "start_motif",
+  "text": "Hier steckt eine Taktik drin. Findest du sie?"
+ },
+ {
+  "id": "start_motif-2",
+  "category": "start_motif",
+  "text": "Schau genau hin, hier gibt es etwas zu holen!"
+ },
+ {
+  "id": "start_my_mistake-1",
+  "category": "start_my_mistake",
+  "text": "Diese Stellung kennst du aus deinen Partien. Diesmal klappt's!"
+ },
+ {
+  "id": "start_my_mistake-2",
+  "category": "start_my_mistake",
+  "text": "Hier hast du früher danebengegriffen. Jetzt machst du es besser!"
+ },
+ {
+  "id": "correct-1",
+  "category": "correct",
+  "text": "Stark!"
+ },
+ {
+  "id": "correct-2",
+  "category": "correct",
+  "text": "Genau so!"
+ },
+ {
+  "id": "correct-3",
+  "category": "correct",
+  "text": "Sauber gespielt!"
+ },
+ {
+  "id": "correct-4",
+  "category": "correct",
+  "text": "Richtig!"
+ },
+ {
+  "id": "correct-5",
+  "category": "correct",
+  "text": "Das sitzt!"
+ },
+ {
+  "id": "correct-6",
+  "category": "correct",
+  "text": "Super Zug!"
+ },
+ {
+  "id": "correct-7",
+  "category": "correct",
+  "text": "Perfekt!"
+ },
+ {
+  "id": "correct-8",
+  "category": "correct",
+  "text": "Ja, genau!"
+ },
+ {
+  "id": "combo-1",
+  "category": "combo",
+  "text": "Du bist on fire!"
+ },
+ {
+  "id": "combo-2",
+  "category": "combo",
+  "text": "Wahnsinn, schon wieder richtig!"
+ },
+ {
+  "id": "combo-3",
+  "category": "combo",
+  "text": "Was für eine Serie!"
+ },
+ {
+  "id": "combo-4",
+  "category": "combo",
+  "text": "Unaufhaltsam!"
+ },
+ {
+  "id": "alternative-1",
+  "category": "alternative",
+  "text": "Auch gut! Gemeint war aber ein anderer Zug."
+ },
+ {
+  "id": "alternative-2",
+  "category": "alternative",
+  "text": "Spielbar! Der Hauptzug ist aber ein anderer."
+ },
+ {
+  "id": "wrong_first-1",
+  "category": "wrong_first",
+  "text": "Uff, knapp daneben!"
+ },
+ {
+  "id": "wrong_first-2",
+  "category": "wrong_first",
+  "text": "Nicht ganz. Schau, was jetzt droht."
+ },
+ {
+  "id": "wrong_first-3",
+  "category": "wrong_first",
+  "text": "Hoppla! Der Gegner hat eine Antwort."
+ },
+ {
+  "id": "wrong_first-4",
+  "category": "wrong_first",
+  "text": "Fast!"
+ },
+ {
+  "id": "wrong_second-1",
+  "category": "wrong_second",
+  "text": "Noch ein Versuch, du schaffst das!"
+ },
+ {
+  "id": "wrong_second-2",
+  "category": "wrong_second",
+  "text": "Nicht aufgeben, schau genau hin!"
+ },
+ {
+  "id": "wrong_second-3",
+  "category": "wrong_second",
+  "text": "Denk an die Drohung!"
+ },
+ {
+  "id": "wrong_last-1",
+  "category": "wrong_last",
+  "text": "Kein Problem, ich zeig dir den Zug."
+ },
+ {
+  "id": "wrong_last-2",
+  "category": "wrong_last",
+  "text": "Das war knifflig. Schau mal her."
+ },
+ {
+  "id": "move_shown-1",
+  "category": "move_shown",
+  "text": "So geht's weiter. Jetzt du!"
+ },
+ {
+  "id": "move_shown-2",
+  "category": "move_shown",
+  "text": "Merk dir den Zug, und weiter!"
+ },
+ {
+  "id": "solution-1",
+  "category": "solution",
+  "text": "Schau, so geht die Lösung."
+ },
+ {
+  "id": "solution-2",
+  "category": "solution",
+  "text": "Pass auf, so wird's gespielt."
+ },
+ {
+  "id": "practice-1",
+  "category": "practice",
+  "text": "Jetzt du, spiel es nach!"
+ },
+ {
+  "id": "practice-2",
+  "category": "practice",
+  "text": "Und jetzt selbst nachspielen!"
+ },
+ {
+  "id": "solved_after_help-1",
+  "category": "solved_after_help",
+  "text": "Geschafft! Die Karte kommt gleich nochmal."
+ },
+ {
+  "id": "solved_after_help-2",
+  "category": "solved_after_help",
+  "text": "Gut gemacht! Wir üben das gleich noch einmal."
+ },
+ {
+  "id": "explain-1",
+  "category": "explain",
+  "text": "Und das war die Falle:"
+ },
+ {
+  "id": "explain-2",
+  "category": "explain",
+  "text": "Schau, darum ging's:"
+ },
+ {
+  "id": "explain-3",
+  "category": "explain",
+  "text": "Das war der Trick:"
+ },
+ {
+  "id": "session_done-1",
+  "category": "session_done",
+  "text": "Training geschafft! Ich bin stolz auf dich."
+ },
+ {
+  "id": "session_done-2",
+  "category": "session_done",
+  "text": "Super Sitzung! Bis morgen!"
+ },
+ {
+  "id": "session_done-3",
+  "category": "session_done",
+  "text": "Klasse! Morgen geht's weiter."
+ },
+ {
+  "id": "session_done-4",
+  "category": "session_done",
+  "text": "Das war richtig stark heute!"
+ }
+]

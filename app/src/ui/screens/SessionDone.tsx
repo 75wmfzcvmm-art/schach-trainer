@@ -1,6 +1,8 @@
 import { Trophy } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
+import { say } from "../../core/voice";
 import { Button } from "../components/Button";
+import { Coach } from "../components/Coach";
 import { Confetti } from "../components/Confetti";
 import { ProgressRing } from "../components/ProgressRing";
 import { StreakFlame } from "../components/StreakFlame";
@@ -11,6 +13,7 @@ const fmtTime = (ms: number) => { const s = Math.round(ms / 1000); return `${Mat
 
 export function SessionDone({ summary, onClose }: { summary: SessionSummary; onClose: () => void }) {
   const [days, setDays] = useState(summary.streakBefore);
+  const [cheer] = useState(() => say("session_done"));
   useEffect(() => {
     if (summary.streakAfter === summary.streakBefore) return;
     const t = setTimeout(() => setDays(summary.streakAfter), 700);
@@ -22,6 +25,7 @@ export function SessionDone({ summary, onClose }: { summary: SessionSummary; onC
       {rate >= 0.5 && <Confetti />}
       <div class="done__trophy"><Trophy aria-hidden="true" /></div>
       <h1 class="title-xl">Sitzung geschafft!</h1>
+      <Coach mood="cheer" text={cheer} />
       <p class="muted">{rate >= 0.8 ? "Starke Leistung – die Muster sitzen." : rate >= 0.5 ? "Gut gemacht. Was hakt, kommt bald wieder." : "Dranbleiben – genau dafür ist das Training da."}</p>
       <div class="done__stats">
         <div class="done__stat">

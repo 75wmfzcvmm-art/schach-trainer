@@ -5,6 +5,12 @@ import example from "../../schema/fixtures/example-pack.json";
 import type { BoardProps } from "../src/ui/components/Board";
 import { Train, type TrainDeps } from "../src/ui/screens/Train";
 import { cardLine } from "../src/core/session";
+import { setVoicePlayer } from "../src/core/voice";
+import phrases from "../src/data/phrases.json";
+
+const voice = { play: vi.fn((_s: string) => Promise.resolve()), stop: vi.fn() };
+setVoicePlayer(voice);
+const inCategory = (c: string, text: string) => phrases.some(p => p.category === c && text.includes(p.text));
 import type { Card } from "../src/core/types";
 
 const trap = example.cards[0] as Card;
@@ -88,7 +94,7 @@ describe("Train", () => {
     render(<Train cards={[trap]} deps={d} />);
     await waitFor(() => expect(movable()).toBe(true));
     move("d2d3");
-    expect(await screen.findByText("Der Gegner droht Dh4.")).toBeTruthy();
+    expect(await screen.findByText(/Der Gegner droht Dh4\./)).toBeTruthy();
     expect(board.arrows?.[0]).toMatchObject({ from: "d8", to: "h4" });
     fireEvent.click(screen.getByRole("button", { name: "Lösung zeigen" }));
     fireEvent.click(await screen.findByRole("button", { name: "Selbst nachspielen" }, { timeout: 2000 }));
@@ -128,7 +134,7 @@ describe("Train", () => {
     await waitFor(() => expect(movable()).toBe(true));
     const taskFen = screen.getByTestId("board").dataset.fen;
     move("d2d3");
-    expect(await screen.findByText("Der Gegner droht Dh4.")).toBeTruthy();
+    expect(await screen.findByText(/Der Gegner droht Dh4\./)).toBeTruthy();
     expect(screen.getByRole("button", { name: "Lösung zeigen" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /Nochmal \(2\/3\)/ }));
     await waitFor(() => expect(movable()).toBe(true));
@@ -163,6 +169,27 @@ describe("Train", () => {
     await waitFor(() => expect(movable()).toBe(true));
     move("e1g1");
     await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "wrong", expect.any(Number)));
+  });
+
+  test("Gambi announces the task and praises the solution with his voice", async () => {
+    voice.play.mockClear();
+    render(<Train cards={[trap]} deps={deps()} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    expect(inCategory("start_trap_punish", screen.getByRole("status").textContent!)).toBe(true);
+    expect(voice.play.mock.calls.at(-1)![0]).toMatch(/voice\/start_trap_punish-\d+\.mp3$/);
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    await waitFor(() => expect(inCategory("correct", screen.getByRole("status").textContent!)).toBe(true));
+    expect(voice.play.mock.calls.at(-1)![0]).toMatch(/voice\/correct-\d+\.mp3$/);
+  });
+
+  test("on a wrong try Gambi reacts and then names the threat", async () => {
+    render(<Train cards={[trap]} deps={deps()} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("d2d3");
+    await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Der Gegner droht Dh4."));
+    expect(inCategory("wrong_first", screen.getByRole("status").textContent!)).toBe(true);
   });
 
   test("fails variant shows pattern note after solving", async () => {
