@@ -93,7 +93,7 @@ function VariationViewer({ notes, color, name, evaluate, Board = RealBoard, step
           <EvalBar whiteWin={evaluation?.whiteWin ?? 0.5} text={evaluation?.text ?? ""} orientation={color} />
         )}
         <div class="grow">
-          <Board fen={fen} orientation={color} lastMove={last ? [last.slice(0, 2), last.slice(2, 4)] : undefined} movable={null} />
+          <Board fen={fen} orientation={color} lastMove={last ? [last.slice(0, 2), last.slice(2, 4)] : undefined} movable={null} viewOnly />
         </div>
       </div>
       <div class="guide__bubble viewer__text" aria-live="polite">

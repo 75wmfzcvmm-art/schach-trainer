@@ -75,3 +75,11 @@ test("the board follows the chosen animation speed", () => {
   rerender(<Board fen={START} orientation="white" movable={null} animationMs={540} />);
   expect(api.set.mock.calls.some(([c]) => c.animation?.duration === 540)).toBe(true);
 });
+
+test("a board only for viewing lets the page scroll (no touch blocking, no interaction)", async () => {
+  const { Chessground } = await import("chessground");
+  render(<Board fen={START} orientation="white" movable={null} viewOnly />);
+  const config = (Chessground as unknown as { mock: { calls: [unknown, { viewOnly?: boolean; blockTouchScroll?: boolean }][] } }).mock.calls.at(-1)![1];
+  expect(config.viewOnly).toBe(true);
+  expect(config.blockTouchScroll).toBe(false);
+});

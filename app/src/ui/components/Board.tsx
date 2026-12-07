@@ -17,6 +17,8 @@ export interface BoardProps {
   onMove?: (from: string, to: string) => void;
   /** Gleitdauer der Figuren (Einstellung „Zuggeschwindigkeit“). */
   animationMs?: number;
+  /** Nur ansehen (z. B. Variantenansicht): keine Bedienung, die Seite lässt sich über dem Brett scrollen. */
+  viewOnly?: boolean;
 }
 
 const BRUSH = { red: "red", green: "green", blue: "blue" } as const;
@@ -39,7 +41,7 @@ function badgeStyle(square: string, orientation: Side) {
 
 const destsKey = (m: Map<string, string[]> | undefined) => (m ? [...m].map(([k, v]) => `${k}:${v.join(",")}`).join(" ") : "");
 
-export function Board({ fen, orientation, movable, lastMove, arrows = [], badge, check, onMove, animationMs }: BoardProps) {
+export function Board({ fen, orientation, movable, lastMove, arrows = [], badge, check, onMove, animationMs, viewOnly = false }: BoardProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const el = useRef<HTMLDivElement>(null);
   const hover = useRef<HTMLDivElement>(null);
@@ -55,7 +57,8 @@ export function Board({ fen, orientation, movable, lastMove, arrows = [], badge,
       premovable: { enabled: false },
       draggable: { enabled: true, showGhost: true },
       drawable: { enabled: false, visible: true },
-      blockTouchScroll: true,
+      blockTouchScroll: !viewOnly,
+      viewOnly,
       movable: { free: false, showDests: true, events: { after: (o, d) => moveRef.current?.(o, d) } },
     });
     return () => api.current?.destroy();
