@@ -108,6 +108,8 @@ def gain(board: chess.Board, moves: list[str], me: chess.Color) -> str | None:
 def _with_motif(san: str, m: str | None, bang: bool) -> str:
     if m == "Matt":
         return f"{san} – Matt!"
+    if bang and not m:
+        return f"{san}!"                     # kein „!.“
     return f"{san}{'!' if bang else ''}" + (f" mit {m}" if m else "") + "."
 
 
@@ -149,6 +151,20 @@ def explain_trap_punish(fen: str, setup: str, line: list[str]) -> str:
     return text + (f" Am Ende {g}." if g else "")
 
 
+def _net_with_recapture(board: chess.Board, moves: list[str]) -> int:
+    """Materialänderung für die Seite am Zug nach `moves` und dem billigsten Zurückschlagen (falls möglich)."""
+    me = board.turn
+    b = board.copy()
+    start = _material(b, me) - _material(b, not me)
+    for m in moves:
+        b.push_uci(m)
+    sq = chess.Move.from_uci(moves[-1]).to_square
+    recaptures = [mv for mv in b.legal_moves if mv.to_square == sq]
+    if recaptures:
+        b.push(min(recaptures, key=lambda mv: VALUES[b.piece_at(mv.from_square).piece_type]))
+    return _material(b, me) - _material(b, not me) - start
+
+
 def explain_trap_avoid(fen: str, tempting: str, refutation: str, line: list[str]) -> str:
     b = chess.Board(fen)
     bt = b.copy()
@@ -157,6 +173,8 @@ def explain_trap_avoid(fen: str, tempting: str, refutation: str, line: list[str]
     ref = chess.Move.from_uci(refutation)
     m = motif(bt, ref)
     lost = bt.piece_at(ref.to_square) if bt.is_capture(ref) and not bt.is_en_passant(ref) else None
+    if lost and _net_with_recapture(b, [tempting, refutation]) > -2:
+        lost = None                          # sofort zurückgeschlagen: Abtausch, kein Verlust
     if m is None and lost and lost.piece_type != chess.PAWN:
         text = f"Die Falle: {tempting_san}? sieht verlockend aus, aber dann kommt {san_de(bt, ref)}! – du verlierst {_ACC[lost.piece_type]}."
     else:

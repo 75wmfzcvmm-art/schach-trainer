@@ -110,3 +110,18 @@ def test_line_with_an_illegal_move_gets_no_text_instead_of_nonsense():
     bad = Card(type="line", fen=chess.STARTING_FEN, history=[], setup_move=None, side="black",
                solution=["c7c6", "g1f3", "d7d5"], **BASE)
     assert explain_card(bad) is None
+
+
+KID_6 = "rnbqk2r/ppp1ppbp/5np1/4P3/2P5/2N5/PP3PPP/R1BQKBNR b KQkq - 0 6"
+
+
+def test_a_queen_trade_is_no_lost_queen_and_no_double_punctuation():
+    text = explain_trap_avoid(KID_6, "f6g4", "d1d8", ["d8d1", "c3d1", "f6h5"])
+    assert text == "Die Falle: 6…Sg4? sieht verlockend aus, aber dann kommt 7.Dxd8+! Richtig ist 6…Dxd1+."
+
+
+def test_a_piece_that_cannot_be_taken_back_is_lost():
+    # 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sd4: 4.Sxe5? Dg5 – Gabel; hier dagegen: Springer f6 wird von e5 geschlagen, ohne Rückschlag
+    b = "rnbqkb1r/pppp1ppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 3"
+    text = explain_trap_avoid(b, "f6h5", "d1h5", ["f6d5", "d2d4", "d7d6"])
+    assert "du verlierst den Springer" in text
