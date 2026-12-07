@@ -37,7 +37,8 @@ def build_pack(entry: Entry, cards: list[Card], openings: list[Opening], report:
             continue
         if not c.explain:
             c.explain = explain_card(c)
-        if c.type == "key_move" and c.explain and " mit " not in c.explain and "Am Ende" not in c.explain:
+        if (c.type == "key_move" and c.explain and c.explain.startswith("Der Schlüsselzug")
+                and " mit " not in c.explain and "Am Ende" not in c.explain):
             c.explain = avoid_text.get(task_epd(c.fen, c.setup_move), c.explain)
         errors = check_card(c)
         if errors:

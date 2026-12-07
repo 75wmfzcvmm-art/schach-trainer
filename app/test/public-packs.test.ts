@@ -12,5 +12,6 @@ test("every published pack loads in the app and matches the index", () => {
     const total = Object.values(e.counts).reduce((a: number, b) => a + (b as number), 0);
     expect(pack.cards.length, e.slug).toBe(total);
     expect(pack.cards.every(c => c.entry === e.slug), e.slug).toBe(true);
+    expect(pack.cards.filter(c => !c.explain).map(c => c.id), `${e.slug}: Karten ohne Erklärung`).toEqual([]);
   }
 });

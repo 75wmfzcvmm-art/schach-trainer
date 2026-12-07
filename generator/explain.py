@@ -143,6 +143,17 @@ def explain_line(fen: str, moves: list[str], limit: int = 10) -> str:
     return f"Merke dir die Hauptlinie: {' '.join(parts)}{' usw' if len(moves) > limit else ''}."
 
 
+def _move(board: chess.Board, text: str) -> chess.Move:
+    """Zug als UCI („f3e5“) oder SAN („Nxe5“, so steht das Muster in den Paketen)."""
+    try:
+        move = chess.Move.from_uci(text)
+        if move in board.legal_moves:
+            return move
+    except ValueError:
+        pass
+    return board.parse_san(text)
+
+
 def _task(card: Card) -> chess.Board:
     b = chess.Board(card.fen)
     if card.setup_move:
@@ -155,9 +166,10 @@ def explain_card(card: Card) -> str | None:
     try:
         if not card.works and card.pattern:
             b = _task(card)
-            return f"Hier funktioniert {san_de(b, card.pattern)} nicht. Richtig ist {san_de(b, card.solution[0])}."
+            return f"Hier funktioniert {san_de(b, _move(b, card.pattern))} nicht. Richtig ist {san_de(b, card.solution[0])}."
         if card.type == "line":
-            return explain_line(card.fen, card.solution)
+            # Beginnt die Linie nach dem ersten Zug des Gegners, gehört dieser Zug mit dazu.
+            return explain_line(card.fen, ([card.setup_move] if card.setup_move else []) + card.solution)
         if card.type == "trap_punish" and card.setup_move:
             return explain_trap_punish(card.fen, card.setup_move, card.solution)
         b = _task(card)

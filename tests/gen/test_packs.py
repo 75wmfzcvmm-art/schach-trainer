@@ -134,3 +134,17 @@ def test_key_move_borrows_the_trap_explanation_of_the_same_position():
     pack = build_pack(ENTRY, [key, avoid], OPENINGS)
     by_type = {c["type"]: c for c in pack["cards"]}
     assert by_type["key_move"]["explain"] == avoid.explain
+
+
+def test_key_move_where_the_pattern_fails_keeps_its_own_explanation():
+    trap = raw_cards()[0]
+    key = copy.deepcopy(trap)
+    key.type, key.works, key.pattern, key.base_id = "key_move", False, "Nxe5", trap.id
+    key.id = card_id("key_move", task_epd(key.fen, key.setup_move), key.solution[0])
+    avoid = copy.deepcopy(trap)
+    avoid.type = "trap_avoid"
+    avoid.id = card_id("trap_avoid", task_epd(avoid.fen, avoid.setup_move), avoid.solution[0])
+    avoid.explain = "Die Falle: 4.Sxe5? sieht verlockend aus, aber dann kommt 4…Dg5! mit Doppelangriff. Richtig ist 4.Sxd4."
+    pack = build_pack(ENTRY, [trap, key, avoid], OPENINGS)
+    by_type = {c["type"]: c for c in pack["cards"]}
+    assert by_type["key_move"]["explain"].startswith("Hier funktioniert 4.Sxe5 nicht.")

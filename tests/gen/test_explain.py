@@ -59,3 +59,18 @@ def test_every_card_type_gets_a_sentence():
     fails = Card(type="trap_punish", fen=AFTER_ND4, history=[], setup_move=None, solution=["f3d4", "e5d4", "e1g1"],
                  works=False, pattern="f3e5", **base)
     assert explain_card(fails) == "Hier funktioniert 4.Sxe5 nicht. Richtig ist 4.Sxd4."
+
+
+BASE = dict(id="x", entry="e", opening_name="Caro-Kann Defense", variation="Caro-Kann Defense", playable=[])
+
+
+def test_line_that_starts_after_the_opponents_first_move():
+    line = Card(type="line", fen=chess.STARTING_FEN, history=[], setup_move="e2e4", side="black",
+                solution=["c7c6", "b1c3", "d7d5", "e4e5", "d5d4"], **BASE)
+    assert explain_card(line) == "Merke dir die Hauptlinie: 1.e4 c6 2.Sc3 d5 3.e5 d4."
+
+
+def test_pattern_in_san_as_stored_in_the_packs():
+    fails = Card(type="trap_punish", fen=AFTER_ND4, history=[], setup_move=None, side="white",
+                 solution=["f3d4", "e5d4", "e1g1"], works=False, pattern="Nxe5", **BASE)
+    assert explain_card(fails) == "Hier funktioniert 4.Sxe5 nicht. Richtig ist 4.Sxd4."
