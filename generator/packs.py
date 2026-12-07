@@ -58,8 +58,10 @@ def write_pack(out_dir: Path | str, pack: dict) -> Path:
     return path
 
 
-def update_index(out_dir: Path | str, catalog: list[Entry], openings: list[Opening] | None = None) -> Path:
+def update_index(out_dir: Path | str, catalog: list[Entry], openings: list[Opening] | None = None,
+                 notes_dir: Path | str | None = None) -> Path:
     out = Path(out_dir)
+    notes = Path(notes_dir) if notes_dir else out.parent / "notes"
     entries = []
     for e in catalog:
         path = out / f"{e.slug}.json"
@@ -70,6 +72,9 @@ def update_index(out_dir: Path | str, catalog: list[Entry], openings: list[Openi
             pack = json.loads(raw)
             item.update(counts=dict(Counter(c["type"] for c in pack["cards"])), generated=pack["generated"],
                         hash=hashlib.sha256(raw).hexdigest())
+            note_file = notes / f"{e.slug}.json"
+            if note_file.exists():
+                item["notes"] = hashlib.sha256(note_file.read_bytes()).hexdigest()
         entries.append(item)
     path = out / "index.json"
     path.write_text(json.dumps({"version": INDEX_VERSION, "entries": entries}, ensure_ascii=False, indent=1))

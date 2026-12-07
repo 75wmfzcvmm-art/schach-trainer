@@ -17,6 +17,7 @@ from .lines import find_lines
 from .model import Card
 from .motifs import fetch_histories, motif_cards, opening_tag, select_puzzles
 from .openings import export_app_openings, find_opening, load_openings
+from .notes import build_notes
 from .packs import build_pack, update_index, write_pack
 from .similar import find_similar
 from .traps import find_trap_avoid, find_trap_punish
@@ -24,6 +25,7 @@ from .tree import walk_tree
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKS = ROOT / "app" / "public" / "packs"
+NOTES = ROOT / "app" / "public" / "notes"
 CACHE = ROOT / ".cache"
 
 
@@ -102,6 +104,23 @@ def _tools():
     return explorer, engine
 
 
+def run_notes(entries: list[Entry], packs_dir: Path, out_dir: Path, openings, explorer, engine,
+              catalog: list[Entry], depth: int = config.DEPTH) -> int:
+    """Erklärungsdatei je Eröffnung mit fertigem Paket schreiben, danach den Index aktualisieren."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for e in entries:
+        pack_file = packs_dir / f"{e.slug}.json"
+        if not pack_file.exists():
+            print(f"{e.slug}: kein Paket – übersprungen", flush=True)
+            continue
+        notes = build_notes(json.loads(pack_file.read_text()), explorer, engine, depth)
+        (out_dir / f"{e.slug}.json").write_text(json.dumps(notes, ensure_ascii=False, separators=(",", ":")))
+        warn = sum(len(n.get("warn", [])) for n in notes["notes"].values())
+        print(f"{e.slug}: {len(notes['variations'])} Varianten, {len(notes['notes'])} Züge, {warn} Warnungen", flush=True)
+    update_index(packs_dir, catalog, openings, notes_dir=out_dir)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m generator")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -118,6 +137,12 @@ def main(argv: list[str] | None = None) -> int:
     o.add_argument("--out", type=Path, default=ROOT / "app" / "public" / "openings.json")
     sub.add_parser("list", help="Katalog-Slugs als JSON (für den Workflow)").add_argument(
         "--select", default="all", help="all | repertoire | <slug>")
+    n = sub.add_parser("notes", help="Zug-Erklärungen je Eröffnung aus den fertigen Paketen erzeugen")
+    nwho = n.add_mutually_exclusive_group(required=True)
+    nwho.add_argument("--entry")
+    nwho.add_argument("--all", action="store_true")
+    n.add_argument("--packs", type=Path, default=PACKS)
+    n.add_argument("--out", type=Path, default=NOTES)
     m = sub.add_parser("measure-similar", help="Ähnliche Stellungen je Muster zählen")
     m.add_argument("--entry", required=True)
     m.add_argument("--report", type=Path)
@@ -149,6 +174,9 @@ def main(argv: list[str] | None = None) -> int:
     openings = load_openings()
     explorer, engine = _tools()
     try:
+        if args.cmd == "notes":
+            entries = catalog if args.all else [by_slug[slug]]
+            return run_notes(entries, args.packs, args.out, openings, explorer, engine, catalog)
         if args.cmd == "generate":
             entries = catalog if args.all else [e for e in catalog if e.repertoire] if args.repertoire \
                 else [by_slug[slug]]

@@ -123,3 +123,68 @@ def test_second_attacker_raises_the_pressure():
 def test_two_covered_pawns_are_named_together():
     assert reasons(after(*FRENCH_C5, "c2c3", "b8c6"), "g1f3", [], "b8c6") == [
         "deckt die Bauern d4 und e5", "entwickelt den Springer"]
+
+
+START = chess.STARTING_FEN
+
+
+def line(solution, variation, setup=None):
+    return {"type": "line", "fen": START, "setupMove": setup, "solution": solution, "variation": variation}
+
+
+class RecordingExplorer(FakeExplorer):
+    def __init__(self, table):
+        super().__init__(table)
+        self.note_calls = []
+
+    def moves(self, fen, db, ratings=None):
+        from generator import config
+        if ratings == config.NOTE_RATINGS:
+            self.note_calls.append(chess.Board(fen).turn)
+        return super().moves(fen, db, ratings)
+
+
+def test_build_notes_covers_every_move_and_orders_variations_by_frequency():
+    from generator.notes import build_notes
+    pack = {"entry": {"slug": "italian-game-white", "name": "Italian Game", "color": "white"}, "cards": [
+        line(["e2e4", "e7e5", "g1f3", "g8f6", "f3e5"], "Russian Game"),
+        line(["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"], "Italian Game"),
+        {"type": "key_move", "fen": START, "setupMove": None, "solution": ["e2e4"], "variation": "x"},
+    ]}
+    e4, nf3 = after("e2e4"), after("e2e4", "e7e5", "g1f3")
+    explorer = RecordingExplorer({e4.epd(): [("e7e5", 0.5)], nf3.epd(): [("b8c6", 0.6), ("g8f6", 0.2)]})
+    notes = build_notes(pack, explorer, FakeEngine({}), depth=10)
+    assert notes["version"] == 1 and notes["entry"] == "italian-game-white"
+    assert [v["name"] for v in notes["variations"]] == ["Italian Game", "Russian Game"]
+    assert notes["variations"][0]["moves"] == ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"]
+    assert len(notes["notes"]) == 7
+    assert notes["notes"][f"{chess.Board().epd()} e2e4"]["san"] == "1.e4"
+    assert set(explorer.note_calls) == {chess.WHITE}          # Warnungen nur bei eigenen Zügen
+
+
+def test_build_notes_for_black_starts_with_whites_first_move():
+    from generator.notes import build_notes
+    pack = {"entry": {"slug": "caro-kann-defense-black", "name": "Caro-Kann Defense", "color": "black"}, "cards": [
+        line(["c7c6", "d2d4", "d7d5"], "Caro-Kann Defense", setup="e2e4")]}
+    notes = build_notes(pack, RecordingExplorer({}), FakeEngine({}), depth=10)
+    assert notes["variations"][0]["moves"] == ["e2e4", "c7c6", "d2d4", "d7d5"]
+    assert notes["notes"][f"{after('e2e4').epd()} c7c6"] == {"san": "1…c6", "why": "bereitet d5 vor"}
+
+
+def test_notes_command_writes_files_for_entries_with_a_pack_and_updates_the_index(tmp_path):
+    import json
+    from generator.cli import run_notes
+    from generator.invariants import Entry
+    from generator.openings import load_openings
+    packs, out = tmp_path / "packs", tmp_path / "notes"
+    packs.mkdir()
+    italian = Entry("italian-game-white", "Italian Game", "Italian Game", "white", True)
+    slav = Entry("slav-defense-black", "Slav Defense", "Slav Defense", "black", True)
+    pack = {"version": 4, "generated": "x", "entry": {"slug": italian.slug, "name": "Italian Game", "color": "white"},
+            "cards": [line(["e2e4", "e7e5", "g1f3"], "Italian Game")]}
+    (packs / "italian-game-white.json").write_text(json.dumps(pack))
+    code = run_notes([italian, slav], packs, out, load_openings(), FakeExplorer({}), FakeEngine({}), catalog=[italian, slav])
+    assert code == 0
+    assert (out / "italian-game-white.json").exists() and not (out / "slav-defense-black.json").exists()
+    index = json.loads((packs / "index.json").read_text())
+    assert len(index["entries"][0]["notes"]) == 64

@@ -163,3 +163,14 @@ def test_key_move_sacrifice_text_is_not_replaced_by_a_trap_text():
     avoid.explain = "Die Falle: …"
     pack = build_pack(ENTRY, [key, avoid], OPENINGS)
     assert {c["type"]: c for c in pack["cards"]}["key_move"]["explain"] == sacrifice
+
+
+def test_index_carries_a_check_value_of_the_notes_file(tmp_path):
+    packs, notes = tmp_path / "packs", tmp_path / "notes"
+    write_pack(packs, build_pack(ENTRY, raw_cards(), OPENINGS))
+    notes.mkdir()
+    (notes / "italian-game-white.json").write_text('{"version": 1}')
+    other = Entry("slav-defense-black", "Slav Defense", "Slav Defense", "black", True)
+    update_index(packs, [ENTRY, other], OPENINGS)
+    first, second = json.loads((packs / "index.json").read_text())["entries"]
+    assert len(first["notes"]) == 64 and "notes" not in second

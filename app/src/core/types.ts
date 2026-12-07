@@ -53,6 +53,8 @@ export interface PackIndexEntry extends PackEntry {
   counts: Partial<Record<CardType, number>>;
   generated: string;
   hash: string;
+  /** Prüfwert der Erklärungsdatei notes/<slug>.json (fehlt: keine Erklärungen). */
+  notes?: string;
 }
 
 export interface PackIndex { version: 2; entries: PackIndexEntry[] }

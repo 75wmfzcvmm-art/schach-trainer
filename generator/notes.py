@@ -237,3 +237,44 @@ def warnings(board: chess.Board, main: str, future: list[str], explorer, engine,
         if text:
             out.append(text)
     return out
+
+
+def _probability(moves: list[str], fen: str, me: chess.Color, explorer) -> float:
+    """Wie oft kommt die Linie vor? Produkt der Anteile der Gegnerzüge (Lichess, Spieler wie der Gegner)."""
+    b = chess.Board(fen)
+    p = 1.0
+    for m in moves:
+        if b.turn != me:
+            shares = {s.uci: s.share for s in explorer.moves(b.fen(), "lichess", ratings=config.OPPONENT_RATINGS)}
+            p *= shares.get(m, 1e-6)
+        b.push_uci(m)
+    return p
+
+
+def build_notes(pack: dict, explorer, engine, depth: int = config.DEPTH) -> dict:
+    """Erklärungsdatei einer Eröffnung: Varianten (häufigste Linie je Name) und ein Satz je Stellung+Zug."""
+    me = chess.WHITE if pack["entry"]["color"] == "white" else chess.BLACK
+    lines = []
+    for c in pack["cards"]:
+        if c["type"] != "line":
+            continue
+        moves = ([c["setupMove"]] if c.get("setupMove") else []) + list(c["solution"])
+        lines.append((_probability(moves, c["fen"], me, explorer), c["fen"], moves, c["variation"]))
+    lines.sort(key=lambda t: -t[0])
+    variations: dict[str, list[str]] = {}
+    notes: dict[str, dict] = {}
+    for _, fen, moves, name in lines:
+        variations.setdefault(name, moves)
+        b = chess.Board(fen)
+        for i, m in enumerate(moves):
+            key = f"{b.epd()} {m}"
+            if key not in notes:
+                note = move_note(b, m, moves[i + 1:])
+                if b.turn == me:
+                    warn = warnings(b, m, moves[i + 1:], explorer, engine, depth)
+                    if warn:
+                        note["warn"] = warn
+                notes[key] = note
+            b.push_uci(m)
+    return {"version": 1, "entry": pack["entry"]["slug"],
+            "variations": [{"name": n, "moves": mv} for n, mv in variations.items()], "notes": notes}
