@@ -177,3 +177,18 @@ test("app keeps working when Safari forbids storage (private tab, cookies blocke
   await page.locator('.board-wrap[data-movable="white"]').waitFor();
   await expect(page.getByText(/IDBFactory/)).toHaveCount(0);
 });
+
+test("progress ring of an active opening tile is drawn above the mini board pieces", async ({ page }) => {
+  await onboardWithItalian(page);
+  await page.getByRole("button", { name: "Eröffnungen" }).last().click();
+  const ring = page.locator(".tile--active .tile__ring");
+  await ring.waitFor();
+  // Figuren sind sonst für elementFromPoint unsichtbar (pointer-events: none).
+  await page.addStyleTag({ content: ".mini-board piece { pointer-events: auto !important; }" });
+  const onTop = await ring.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    const pts = [0.3, 0.5, 0.7].flatMap(x => [0.3, 0.5, 0.7].map(y => [r.left + r.width * x, r.top + r.height * y]));
+    return pts.every(([x, y]) => { const hit = document.elementFromPoint(x, y); return !!hit && el.contains(hit); });
+  });
+  expect(onTop).toBe(true);
+});

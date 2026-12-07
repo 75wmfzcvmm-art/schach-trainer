@@ -15,11 +15,16 @@ import { OpeningCharacter } from "../components/OpeningCharacter";
 import { StorageNotice } from "../components/StorageNotice";
 import { StreakFlame } from "../components/StreakFlame";
 import { navigate } from "../router";
-import { sessionCards, startTraining } from "../training";
+import { learnMore, moreCount, sessionCards, startTraining } from "../training";
+import { unseenCount } from "../../core/scheduler";
 import { entryStats } from "../useCatalog";
 
 export interface ActiveEntry { slug: string; name: string; color: Side; mastered: number; total: number }
-export interface HomeData { streak: number; due: number; fresh: number; backupDue: boolean; hour: number; active: ActiveEntry[] }
+export interface HomeData {
+  streak: number; due: number; fresh: number; backupDue: boolean; hour: number; active: ActiveEntry[];
+  /** noch nie geübte Karten der gewählten Eröffnungen (auch über das Tageslimit hinaus) */
+  unseen: number; newPerDay: number;
+}
 
 const DAY = 86_400_000;
 
@@ -33,8 +38,11 @@ export function backupDue(lastBackup: string | undefined, firstDay: string | und
 const minutes = (cards: number) => { const m = Math.max(1, Math.round(cards * 0.4)); return m === 1 ? "1 Minute" : `${m} Minuten`; };
 const greeting = (h: number) => (h < 11 ? "Guten Morgen" : h < 18 ? "Hallo" : "Guten Abend");
 
-export function HomeView({ data, onStart, onBackup, onOpenings }: { data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void }) {
+export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {
+  data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void; onMore?: () => void;
+}) {
   const total = data.due + data.fresh;
+  const more = moreCount(data.newPerDay);
   return (
     <main class="screen stack home">
       <header class="row row--between">
@@ -60,6 +68,11 @@ export function HomeView({ data, onStart, onBackup, onOpenings }: { data: HomeDa
           </div>
           <Button variant="primary" size="lg" block icon={<Play />} onClick={onStart}>Training starten</Button>
           <p class="faint home__hint">Etwa {minutes(total)}</p>
+        </section>
+      ) : data.unseen > 0 ? (
+        <section class="panel panel--hero stack">
+          <Coach mood="happy" text={`Stark! Dein Tageslimit von ${data.newPerDay} neuen Karten ist erreicht. Lust auf mehr?`} />
+          <Button variant="primary" size="lg" block icon={<Sparkles />} onClick={onMore}>{`Noch ${Math.min(more, data.unseen)} neue Karten lernen`}</Button>
         </section>
       ) : (
         <section class="panel panel--hero stack">
@@ -101,10 +114,11 @@ async function loadHome(): Promise<HomeData> {
     sessionCards(), getStates(), entryStats(), currentStreak(), getMeta<string>("lastBackup"), getMeta<{ days: string[] }>("progress"),
   ]);
   const [settings, cards] = await Promise.all([loadSettings(), getCards()]);
+  const unseen = unseenCount(cards, states, settings);
   const names = new Map(cards.filter(c => c.entry).map(c => [c.entry, { name: c.openingName, color: c.side }]));
   const due = session.filter(c => states.has(c.id)).length;
   return {
-    streak, due, fresh: session.length - due, hour: new Date().getHours(),
+    streak, due, fresh: session.length - due, hour: new Date().getHours(), unseen, newPerDay: settings.newPerDay,
     backupDue: backupDue(lastBackup, progress?.days[0], new Date()),
     active: settings.entries.map(slug => ({
       slug, name: names.get(slug)?.name ?? slug, color: names.get(slug)?.color ?? "white",
@@ -125,5 +139,6 @@ export function HomeScreen() {
   }, []);
   if (!data) return <main class="screen stack"><Skeleton h={40} w="40%" /><Skeleton h={200} r={26} /><Skeleton h={90} r={18} /></main>;
   return <HomeView data={data} onStart={() => void startTraining()} onOpenings={() => navigate("openings")}
+    onMore={() => void learnMore()}
     onBackup={() => downloadBackup().then(() => loadHome().then(setData), e => toast((e as Error).message))} />;
 }

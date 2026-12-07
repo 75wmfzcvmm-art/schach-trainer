@@ -242,7 +242,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (card.explain) {
       const t = token.current;
       await sleep(deps.explainMs ?? 1600);
-      if (t === token.current) setCoach({ mood: "happy", text: `${say("explain")} ${card.explain}` });
+      const intro = say(card.type === "trap_punish" || card.type === "trap_avoid" ? "explain_trap" : "explain");
+      if (t === token.current) setCoach({ mood: "happy", text: `${intro} ${card.explain}` });
     }
   }
 

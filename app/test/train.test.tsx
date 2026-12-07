@@ -200,7 +200,21 @@ describe("Train", () => {
     await waitFor(() => expect(movable()).toBe(true));
     move("e1g1");
     await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Die Falle: Nach 3…Sd4? kommt 4.Sxd4!."));
+    expect(inCategory("explain_trap", screen.getByRole("status").textContent!)).toBe(true);
+  });
+
+  test("for a key move Gambi does not call the idea a trap", async () => {
+    vi.spyOn(Math, "random").mockReturnValue(0);
+    const key = { ...trap, type: "key_move", explain: "Der Schlüsselzug ist 4.Sxd4." } as Card;
+    render(<Train cards={[key]} deps={deps({ explainMs: 1 })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Der Schlüsselzug ist 4.Sxd4."));
+    expect(screen.getByRole("status").textContent).not.toContain("Falle");
     expect(inCategory("explain", screen.getByRole("status").textContent!)).toBe(true);
+    vi.restoreAllMocks();
   });
 
   test("the card header shows the person of its opening", async () => {

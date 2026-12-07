@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -37,8 +38,7 @@ def build_pack(entry: Entry, cards: list[Card], openings: list[Opening], report:
             continue
         if not c.explain:
             c.explain = explain_card(c)
-        if (c.type == "key_move" and c.explain and c.explain.startswith("Der Schlüsselzug")
-                and " mit " not in c.explain and "Am Ende" not in c.explain):
+        if c.type == "key_move" and c.explain and re.fullmatch(r"Der Schlüsselzug ist \S+\.", c.explain):
             c.explain = avoid_text.get(task_epd(c.fen, c.setup_move), c.explain)
         errors = check_card(c)
         if errors:

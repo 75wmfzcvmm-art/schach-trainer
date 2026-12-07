@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { createEmptyCard } from "ts-fsrs";
 import { DEFAULT_SETTINGS, type Settings } from "../src/core/settings";
-import { buildSession, grade, matchesSelection, SessionQueue } from "../src/core/scheduler";
+import { buildSession, grade, matchesSelection, SessionQueue, unseenCount } from "../src/core/scheduler";
 import type { CardState } from "../src/core/state";
 import type { Card } from "../src/core/types";
 
@@ -38,6 +38,24 @@ test("new budget respects introduced today", () => {
   const cards = Array.from({ length: 12 }, () => card());
   const states = new Map(cards.slice(0, 4).map(c => [c.id, st(new Date("2026-12-08"), new Date("2026-12-05T09:00:00"))]));
   expect(buildSession(NOW, cards, states, S)).toHaveLength(6);
+});
+
+test("new cards are shared between the active openings", () => {
+  const italian = Array.from({ length: 10 }, () => card());
+  const alapin = Array.from({ length: 10 }, () => card({ entry: "sicilian-defense-alapin-variation-white" }));
+  const s = { ...S, newPerDay: 4, entries: ["italian-game-white", "sicilian-defense-alapin-variation-white"] };
+  const picked = buildSession(NOW, [...italian, ...alapin], new Map(), s);
+  expect(picked.filter(c => c.entry === "italian-game-white")).toHaveLength(2);
+  expect(picked.filter(c => c.entry === "sicilian-defense-alapin-variation-white")).toHaveLength(2);
+});
+
+test("extra new cards go beyond the daily limit", () => {
+  const cards = Array.from({ length: 20 }, () => card());
+  const states = new Map(cards.slice(0, 10).map(c => [c.id, st(new Date("2026-12-08"), new Date("2026-12-05T09:00:00"))]));
+  expect(buildSession(NOW, cards, states, S)).toHaveLength(0);
+  expect(buildSession(NOW, cards, states, S, 5)).toHaveLength(5);
+  expect(unseenCount(cards, states, S)).toBe(10);
+  expect(unseenCount(cards, states, { ...S, entries: [] })).toBe(0);
 });
 
 test("duplicate ids from two entries count once", () => {

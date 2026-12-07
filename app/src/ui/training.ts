@@ -7,7 +7,7 @@ import { loadSettings } from "../core/settings";
 import { moveTimings } from "../core/speed";
 import { describeThreat } from "../core/threat";
 import type { Card } from "../core/types";
-import { getCards, getState, getStates, putState } from "../data/db";
+import { getCards, getMeta, getState, getStates, putMeta, putState } from "../data/db";
 import { toast } from "./components/Feedback";
 import { navigate } from "./router";
 import type { SessionSummary } from "./screens/SessionDone";
@@ -16,9 +16,26 @@ import type { TrainDeps } from "./screens/Train";
 export const trainCards = signal<Card[] | null>(null);
 export const lastSummary = signal<SessionSummary | null>(null);
 
+/** Zusätzliche neue Karten über das Tageslimit hinaus, nur für den heutigen Tag. */
+interface ExtraNew { day: string; count: number }
+const today = () => new Date().toDateString();
+export const moreCount = (newPerDay: number) => newPerDay || 10;
+
+async function extraToday(): Promise<number> {
+  const extra = await getMeta<ExtraNew>("extraNew");
+  return extra?.day === today() ? extra.count : 0;
+}
+
 export async function sessionCards(): Promise<Card[]> {
-  const [cards, states, settings] = await Promise.all([getCards(), getStates(), loadSettings()]);
-  return buildSession(new Date(), cards, states, settings);
+  const [cards, states, settings, extra] = await Promise.all([getCards(), getStates(), loadSettings(), extraToday()]);
+  return buildSession(new Date(), cards, states, settings, extra);
+}
+
+/** „Noch N neue Karten lernen“: erhöht das heutige Limit und startet das Training. */
+export async function learnMore(): Promise<void> {
+  const [settings, extra] = await Promise.all([loadSettings(), extraToday()]);
+  await putMeta("extraNew", { day: today(), count: extra + moreCount(settings.newPerDay) } satisfies ExtraNew);
+  await startTraining();
 }
 
 export async function startTraining(): Promise<void> {

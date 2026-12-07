@@ -148,3 +148,18 @@ def test_key_move_where_the_pattern_fails_keeps_its_own_explanation():
     pack = build_pack(ENTRY, [trap, key, avoid], OPENINGS)
     by_type = {c["type"]: c for c in pack["cards"]}
     assert by_type["key_move"]["explain"].startswith("Hier funktioniert 4.Sxe5 nicht.")
+
+
+def test_key_move_sacrifice_text_is_not_replaced_by_a_trap_text():
+    trap = raw_cards()[0]
+    key = copy.deepcopy(trap)
+    key.type = "key_move"
+    key.id = card_id("key_move", task_epd(key.fen, key.setup_move), key.solution[0])
+    sacrifice = "Der Schlüsselzug ist 4.Sxd4! – ein Springeropfer."
+    key.explain = sacrifice
+    avoid = copy.deepcopy(trap)
+    avoid.type = "trap_avoid"
+    avoid.id = card_id("trap_avoid", task_epd(avoid.fen, avoid.setup_move), avoid.solution[0])
+    avoid.explain = "Die Falle: …"
+    pack = build_pack(ENTRY, [key, avoid], OPENINGS)
+    assert {c["type"]: c for c in pack["cards"]}["key_move"]["explain"] == sacrifice

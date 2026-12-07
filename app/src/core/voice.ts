@@ -4,7 +4,7 @@ import phrases from "../data/phrases.json";
 export const PHRASE_CATEGORIES = [
   "welcome", "start_trap_punish", "start_trap_avoid", "start_key_move", "start_line", "start_motif", "start_my_mistake",
   "correct", "combo", "alternative", "wrong_first", "wrong_second", "wrong_last", "move_shown", "solution", "practice",
-  "solved_after_help", "explain", "session_done",
+  "solved_after_help", "explain", "explain_trap", "session_done",
 ] as const;
 export type PhraseCategory = (typeof PHRASE_CATEGORIES)[number];
 export interface Phrase { id: string; category: string; text: string }

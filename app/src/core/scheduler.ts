@@ -16,25 +16,45 @@ export function matchesSelection(c: Card, s: Settings): boolean {
   return !chosen.length || chosen.some(v => c.variation === v || c.variation.startsWith(`${v},`) || c.variation.startsWith(`${v}:`));
 }
 
-/** Fällige zuerst (nach Fälligkeit), dann neue bis newPerDay; ähnliche Stellungen erst nach ihrer Grundkarte, eine je Muster und Tag. */
-export function buildSession(now: Date, cards: Card[], states: Map<string, CardState>, s: Settings): Card[] {
+function selectable(cards: Card[], states: Map<string, CardState>, s: Settings) {
   const unique = new Map<string, Card>();
   for (const c of cards) if (matchesSelection(c, s) && !unique.has(c.id)) unique.set(c.id, c);
   const pool = [...unique.values()];
+  const fresh = pool.filter(c => !states.has(c.id) && (!c.baseId || !unique.has(c.baseId) || states.has(c.baseId)));
+  return { pool, fresh };
+}
+
+/** Neue Karten der Eröffnungen abwechselnd, damit eine neu gewählte Eröffnung sofort drankommt. */
+function interleave(list: Card[]): Card[] {
+  const groups = new Map<string, Card[]>();
+  for (const c of list) groups.set(c.entry, [...(groups.get(c.entry) ?? []), c]);
+  const lists = [...groups.values()];
+  const out: Card[] = [];
+  for (let i = 0; out.length < list.length; i++) for (const g of lists) if (i < g.length) out.push(g[i]);
+  return out;
+}
+
+/** Wie viele gewählte Karten noch nie geübt wurden (auch über das Tageslimit hinaus). */
+export function unseenCount(cards: Card[], states: Map<string, CardState>, s: Settings): number {
+  return selectable(cards, states, s).fresh.length;
+}
+
+/** Fällige zuerst (nach Fälligkeit), dann neue bis newPerDay (+ extraNew); ähnliche Stellungen erst nach ihrer Grundkarte, eine je Muster und Tag. */
+export function buildSession(now: Date, cards: Card[], states: Map<string, CardState>, s: Settings, extraNew = 0): Card[] {
+  const { pool, fresh } = selectable(cards, states, s);
   const due = pool
     .filter(c => states.has(c.id) && new Date(states.get(c.id)!.due) <= now)
     .sort((a, b) => new Date(states.get(a.id)!.due).getTime() - new Date(states.get(b.id)!.due).getTime());
 
   const introducedToday = [...states.values()].filter(st => sameDay(st.introduced, now)).length;
-  const budget = Math.max(0, s.newPerDay - introducedToday);
+  const budget = Math.max(0, s.newPerDay + extraNew - introducedToday);
   const busy = new Set<string>();
   for (const c of pool) if (c.baseId && sameDay(states.get(c.id)?.last_review, now)) busy.add(group(c));
   for (const c of due) if (c.baseId) busy.add(group(c));
 
-  const fresh = pool.filter(c => !states.has(c.id) && (!c.baseId || !unique.has(c.baseId) || states.has(c.baseId)));
-  const bases = fresh.filter(c => !c.baseId);
-  const works = fresh.filter(c => c.baseId && c.works);
-  const fails = fresh.filter(c => c.baseId && !c.works);
+  const bases = interleave(fresh.filter(c => !c.baseId));
+  const works = interleave(fresh.filter(c => c.baseId && c.works));
+  const fails = interleave(fresh.filter(c => c.baseId && !c.works));
   const take = (list: Card[]): Card | undefined => {
     while (list.length) {
       const c = list.shift()!;

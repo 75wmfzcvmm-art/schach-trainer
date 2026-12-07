@@ -246,7 +246,7 @@
  },
  {
   "id": "explain-1",
-  "category": "explain",
+  "category": "explain_trap",
   "text": "Und das war die Falle:"
  },
  {
@@ -256,8 +256,13 @@
  },
  {
   "id": "explain-3",
-  "category": "explain",
+  "category": "explain_trap",
   "text": "Das war der Trick:"
+ },
+ {
+  "id": "explain-4",
+  "category": "explain",
+  "text": "Die Idee dahinter:"
  },
  {
   "id": "session_done-1",

@@ -74,3 +74,39 @@ def test_pattern_in_san_as_stored_in_the_packs():
     fails = Card(type="trap_punish", fen=AFTER_ND4, history=[], setup_move=None, side="white",
                  solution=["f3d4", "e5d4", "e1g1"], works=False, pattern="Nxe5", **BASE)
     assert explain_card(fails) == "Hier funktioniert 4.Sxe5 nicht. Richtig ist 4.Sxd4."
+
+
+# Zweispringerspiel, 6…Sxd5: 7.Sxf7 ist ein Opfer, keine Gabel – der König kann den Springer schlagen.
+FRIED = "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/3P4/PPP2PPP/RNBQK2R w KQkq - 0 7"
+
+
+def test_a_fork_by_a_piece_that_can_simply_be_taken_is_no_fork():
+    assert motif(chess.Board(FRIED), chess.Move.from_uci("g5f7")) is None
+
+
+def test_a_capture_that_is_recaptured_by_a_pawn_is_no_double_attack():
+    b = chess.Board("r2qkbnr/pp2pppp/2n5/1B1p4/3P2b1/2N2N2/PPP2PPP/R1BQK2R b KQkq - 4 6")
+    assert motif(b, chess.Move.from_uci("g4f3")) is None
+
+
+def test_sacrifice_is_explained_as_such():
+    text = explain_key_move(FRIED, ["g5f7", "e8f7", "d1f3", "f7e6"])
+    assert text == ("Der Schlüsselzug ist 7.Sxf7! – ein Springeropfer. "
+                    "Nach 7…Kxf7 8.Df3+ steht der schwarze König ungeschützt da.")
+
+
+def test_trap_punished_by_a_sacrifice():
+    before = "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/3P4/PPP2PPP/RNBQK2R b KQkq - 0 6"
+    assert explain_trap_punish(before, "f6d5", ["g5f7", "e8f7", "d1f3", "f7e6"]) == (
+        "Die Falle: Nach 6…Sxd5? kommt 7.Sxf7! – ein Springeropfer. Nach 7…Kxf7 8.Df3+ steht der schwarze König ungeschützt da.")
+
+
+def test_an_exchange_is_no_sacrifice():
+    b = "rn2kbnr/pp3ppp/2p1p3/q2pP3/3P4/3Q1N2/PPPB1PPP/RN2K2R b KQkq - 2 7"
+    assert explain_key_move(b, ["a5a6", "d3a6", "b8a6"]) == "Der Schlüsselzug ist 7…Da6."
+
+
+def test_line_with_an_illegal_move_gets_no_text_instead_of_nonsense():
+    bad = Card(type="line", fen=chess.STARTING_FEN, history=[], setup_move=None, side="black",
+               solution=["c7c6", "g1f3", "d7d5"], **BASE)
+    assert explain_card(bad) is None

@@ -29,7 +29,8 @@
 .tile--active { border-color: color-mix(in srgb, var(--mint) 55%, transparent); background: linear-gradient(180deg, var(--surface-2), color-mix(in srgb, var(--mint) 7%, var(--surface-2))); }
 .tile__board { position: relative; }
 .tile__ring {
-  position: absolute; right: -6px; top: -6px; display: grid; place-items: center;
+  /* über den Figuren der Mini-Vorschau (die haben z-index 2) */
+  position: absolute; right: -6px; top: -6px; z-index: 3; display: grid; place-items: center;
   background: var(--surface-1); border-radius: 50%; padding: 2px; box-shadow: var(--shadow-1);
 }
 .tile__check { position: absolute; width: 16px; height: 16px; color: var(--mint); stroke-width: 3.5; }

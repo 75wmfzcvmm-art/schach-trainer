@@ -3,7 +3,7 @@ import { expect, test, vi } from "vitest";
 import { backupDue, HomeView, type HomeData } from "../src/ui/screens/Home";
 
 const base: HomeData = {
-  streak: 4, due: 8, fresh: 10, backupDue: false, hour: 9,
+  streak: 4, due: 8, fresh: 10, unseen: 0, newPerDay: 10, backupDue: false, hour: 9,
   active: [{ slug: "italian-game-white", name: "Italian Game", color: "white", mastered: 12, total: 40 }],
 };
 
@@ -21,6 +21,15 @@ test("start disabled with reason when nothing due", () => {
   render(<HomeView data={{ ...base, due: 0, fresh: 0 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
   expect(screen.queryByRole("button", { name: /Training starten/ })).toBeNull();
   expect(screen.getByText(/Alles erledigt/)).toBeTruthy();
+});
+
+test("daily limit reached: offers more new cards instead of 'all done'", () => {
+  const onMore = vi.fn();
+  render(<HomeView data={{ ...base, due: 0, fresh: 0, unseen: 117 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onMore={onMore} />);
+  expect(screen.queryByText(/Alles erledigt/)).toBeNull();
+  expect(screen.getByText(/Tageslimit von 10 neuen Karten/)).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Noch 10 neue Karten lernen" }));
+  expect(onMore).toHaveBeenCalled();
 });
 
 test("no active entries leads to openings", () => {
