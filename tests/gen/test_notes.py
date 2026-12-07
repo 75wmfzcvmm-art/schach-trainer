@@ -188,3 +188,42 @@ def test_notes_command_writes_files_for_entries_with_a_pack_and_updates_the_inde
     assert (out / "italian-game-white.json").exists() and not (out / "slav-defense-black.json").exists()
     index = json.loads((packs / "index.json").read_text())
     assert len(index["entries"][0]["notes"]) == 64
+
+
+def test_a_piece_that_is_simply_taken_back_is_not_lost():
+    b = chess.Board(AFTER_ND4)
+    bad = b.copy()
+    bad.push_uci("c2c3")
+    engine = FakeEngine({b.epd(): [Line(["f3d4"], 50)], bad.epd(): [Line(["d4f3", "d1f3"], 50)]})
+    explorer = FakeExplorer({b.epd(): [("f3d4", 0.5), ("c2c3", 0.3)]})
+    assert warnings(b, "f3d4", [], explorer, engine, depth=10) == [
+        "Nicht 4.c3?! – Stockfish bewertet das um 1,0 Bauern schlechter."]
+
+
+def test_only_pawns_and_knights_block_and_only_bishops_or_pawns_on_their_way():
+    b = after("e2e4", "e7e5", "g1f3", "b8c6")
+    explorer = FakeExplorer({b.epd(): [("f1c4", 0.5), ("d1e2", 0.2)]})
+    assert warnings(b, "f1c4", [], explorer, FakeEngine({}), depth=10) == []
+    b2 = after("e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "g8f6", "d2d3", "f8e7")
+    explorer2 = FakeExplorer({b2.epd(): [("c1g5", 0.5), ("f3g5", 0.3)]})
+    assert warnings(b2, "c1g5", [], explorer2, FakeEngine({}), depth=10) == []
+
+
+def test_no_cover_for_a_pawn_whose_attacker_was_just_taken():
+    r = reasons(after("e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "c6d4"), "f3d4", [], "c6d4")
+    assert r == ["schlägt den Springer d4"]
+
+
+def test_the_same_square_is_not_named_twice():
+    b = after("e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "h7h6", "d2d4", "e5d4", "e1g1", "f8c5")
+    r = reasons(b, "c2c3", [], "f8c5")
+    assert sum("d4" in x for x in r) == 1
+
+
+def test_h6_keeps_the_knight_away_from_f7():
+    assert "nimmt dem Springer f3 das Feld g5" in reasons(after("e2e4", "e7e5", "g1f3", "b8c6", "f1c4"), "h7h6", [], "f1c4")
+
+
+def test_blocking_a_check():
+    b = after(*ITALIAN_BC5, "c2c3", "g8f6", "d2d4", "e5d4", "c3d4", "c5b4")
+    assert reasons(b, "b1c3", [], "c5b4")[0] == "stellt sich dem Schach in den Weg"

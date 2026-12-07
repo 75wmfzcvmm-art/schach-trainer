@@ -9,7 +9,7 @@ import chess
 
 from . import config
 from .engine import eval_after
-from .explain import _ACC, _DE, _hangs, _worth_attacking, motif, san_de
+from .explain import _ACC, _DE, _hangs, _material, _worth_attacking, motif, san_de
 
 MAX_REASONS = 2
 MAX_WARNINGS = 2
@@ -71,6 +71,11 @@ def reasons(board: chess.Board, uci: str, future: list[str], prev: str | None = 
             if board.is_en_passant(move):
                 sq = chess.square(chess.square_file(move.to_square), chess.square_rank(move.from_square))
             add(f"schlägt {_ACC[board.piece_at(sq).piece_type]} {chess.square_name(sq)}")
+    if board.is_check():
+        if piece.piece_type == chess.KING:
+            add("bringt den König aus dem Schach")
+        elif not board.is_capture(move):
+            add("stellt sich dem Schach in den Weg")
     if after.is_check():
         add("gibt Schach")
     new_attacks = after.attacks(move.to_square) & ~board.attacks(move.from_square)
@@ -96,7 +101,7 @@ def reasons(board: chess.Board, uci: str, future: list[str], prev: str | None = 
     # Deckt eine eigene angegriffene Figur (die Rochade zählt nicht: der Turm deckt nur nebenbei)
     covered = [(sq, p) for sq in (new_attacks if piece.piece_type != chess.KING else [])
                if (p := after.piece_at(sq)) and p.color == me and p.piece_type != chess.KING
-               and board.is_attacked_by(not me, sq)]
+               and board.is_attacked_by(not me, sq) and after.is_attacked_by(not me, sq)]
     covered = sorted(covered, key=lambda t: (-int(t[1].piece_type), t[0]))[:2]
     if len(covered) == 2 and all(p.piece_type == chess.PAWN for _, p in covered):
         add(f"deckt die Bauern {chess.square_name(covered[0][0])} und {chess.square_name(covered[1][0])}")
@@ -132,7 +137,8 @@ def reasons(board: chess.Board, uci: str, future: list[str], prev: str | None = 
             add("besetzt das Zentrum")
         for sq in new_attacks:
             p = after.piece_at(sq)
-            if sq in CENTER and p and p.color != me and p.piece_type == chess.PAWN:
+            if (sq in CENTER and p and p.color != me and p.piece_type == chess.PAWN
+                    and not any(chess.square_name(sq) in r for r in out)):
                 add(f"greift den Bauern {chess.square_name(sq)} an")
         for sq in board.pieces(chess.BISHOP, me):
             if len(after.attacks(sq)) - len(board.attacks(sq)) >= 3:
@@ -150,7 +156,7 @@ def reasons(board: chess.Board, uci: str, future: list[str], prev: str | None = 
                 tmp.remove_piece_at(e_sq)
                 tmp.set_piece_at(x, e)
                 hits = [s for s in tmp.attacks(x) if (q := tmp.piece_at(s)) and q.color == me
-                        and q.piece_type not in (chess.PAWN, chess.KING)]
+                        and (q.piece_type not in (chess.PAWN, chess.KING) or s == WEAK[not me])]
                 if hits:
                     add(f"nimmt {_dat(board, e_sq)} das Feld {chess.square_name(x)}")
                     break
@@ -177,16 +183,35 @@ def _path(move: chess.Move) -> chess.SquareSet:
 
 
 def _blocked(board: chess.Board, alt: chess.Move, planned: list[chess.Move]) -> str | None:
-    """„Nicht 3.d3 – der Bauer steht dann dem Läufer f1 auf dem Weg nach c4 im Weg.“"""
+    """„Nicht 3.d3 – der Bauer steht dann dem Läufer f1 auf dem Weg nach c4 im Weg.“
+
+    Nur Bauern und Springer versperren (kein Schlagzug), nur Läufern oder Bauern; einem Läufer nur echt
+    dazwischen, einem Bauern auch auf seinem Zielfeld (er kann nicht ausweichen)."""
     piece = board.piece_at(alt.from_square)
+    if piece.piece_type not in (chess.PAWN, chess.KNIGHT) or board.is_capture(alt):
+        return None
     for m in planned:
         q = board.piece_at(m.from_square)
-        if not q or q.color != board.turn or m.from_square == alt.from_square:
+        if not q or q.color != board.turn or m.from_square == alt.from_square or q.piece_type not in (chess.PAWN, chess.BISHOP):
             continue
-        if alt.to_square in _path(m):
+        way = _path(m) if q.piece_type == chess.PAWN else chess.SquareSet(chess.between(m.from_square, m.to_square))
+        if alt.to_square in way:
             return (f"Nicht {san_de(board, alt)} – {_NOM[piece.piece_type]} steht dann {_dat(board, m.from_square)} "
                     f"auf dem Weg nach {chess.square_name(m.to_square)} im Weg.")
     return None
+
+
+def _net_after(board: chess.Board, moves: list[str]) -> int:
+    """Materialänderung für die Seite am Zug nach den (gültigen) Zügen."""
+    me = board.turn
+    b = board.copy()
+    start = _material(b, me) - _material(b, not me)
+    for m in moves:
+        mv = chess.Move.from_uci(m)
+        if mv not in b.legal_moves:
+            break
+        b.push(mv)
+    return _material(b, me) - _material(b, not me) - start
 
 
 def _refuted(board: chess.Board, alt: chess.Move, loss: int, engine, depth: int) -> str:
@@ -201,6 +226,8 @@ def _refuted(board: chess.Board, alt: chess.Move, loss: int, engine, depth: int)
             ref_san = san_de(b2, ref)
             m = motif(b2, ref)
             lost = b2.piece_at(ref.to_square) if b2.is_capture(ref) and not b2.is_en_passant(ref) else None
+            if lost and _net_after(board, [alt.uci()] + lines[0].moves[:2]) > -2:
+                lost = None                    # wird zurückgeschlagen bzw. war ein Abtausch
             if m == "Matt":
                 return f"Nicht {alt_san}{mark} – dann kommt {ref_san} – Matt!"
             if m:
