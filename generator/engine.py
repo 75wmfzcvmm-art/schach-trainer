@@ -59,7 +59,7 @@ class StockfishEngine:
             return [Line(m, cp) for m, cp in json.loads(row[0])]
         lines: list[Line] = []
         if not board.is_game_over():
-            infos = self._engine.analyse(board, chess.engine.Limit(depth=depth), multipv=multipv)
+            infos = self._engine.analyse(board, chess.engine.Limit(depth=depth, time=config.ENGINE_MAX_SECONDS), multipv=multipv)
             lines = [Line([m.uci() for m in i["pv"]], _cp(i["score"], board.turn)) for i in infos if i.get("pv")]
             lines.sort(key=lambda l: -l.cp)
         self.db.execute("INSERT OR REPLACE INTO analysis VALUES (?, ?)",

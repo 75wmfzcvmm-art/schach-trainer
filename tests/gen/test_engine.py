@@ -38,3 +38,27 @@ def test_stockfish_smoke(tmp_path):
         assert eng.analyse(fen, depth=10, multipv=2) == lines  # aus dem Cache
     finally:
         eng.close()
+
+
+def test_every_analysis_has_a_time_cap(tmp_path, monkeypatch):
+    """Ein Ausreißer darf den Generator nicht stundenlang blockieren (Caro-Kann-Lauf hing 4 h)."""
+    seen = []
+
+    class FakeSimple:
+        def analyse(self, board, limit, multipv=1):
+            seen.append(limit)
+            return [{"pv": [next(iter(board.legal_moves))], "score": chess.engine.PovScore(chess.engine.Cp(10), board.turn)}]
+
+        def configure(self, options):
+            pass
+
+        def quit(self):
+            pass
+
+        id = {"name": "Stockfish 19"}
+
+    monkeypatch.setattr(chess.engine.SimpleEngine, "popen_uci", staticmethod(lambda *a, **k: FakeSimple()))
+    eng = StockfishEngine("stockfish", tmp_path / "e.sqlite")
+    eng.analyse(chess.STARTING_FEN, depth=20)
+    from generator import config
+    assert seen[0].depth == 20 and seen[0].time == config.ENGINE_MAX_SECONDS

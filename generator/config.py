@@ -13,6 +13,8 @@ PATH_PROB_MIN = 0.005
 MAX_NODES = 1500
 MAX_PLY = 20
 DEPTH = 20
+# Zeitgrenze je Analyse: Tiefe 20 braucht normal Sekunden; Ausreißer dürfen den Lauf nicht stundenlang blockieren.
+ENGINE_MAX_SECONDS = 60
 VARIANT_DEPTH = 14
 PLAYABLE_MARGIN_CP = 50
 KEY_SHARE_MIN = 0.5
