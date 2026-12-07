@@ -30,3 +30,6 @@ SPEEDS = ["blitz", "rapid", "classical"]
 MAX_REPLIES = 3
 MULTIPV = 5                    # so viele Alternativen werden je eigenem Zug geprüft
 MATE_CP = 10000
+NOTE_RATINGS = [1200, 1400, 1600]   # Zug-Erklärungen: welche Alternativen Spieler wie Tobias wählen
+NOTE_ALT_SHARE = 0.05               # Warnung nur bei Alternativen, die mindestens so oft gespielt werden
+NOTE_WARN_CP = 60                   # Warnung, wenn die Alternative mindestens so viel schlechter ist
