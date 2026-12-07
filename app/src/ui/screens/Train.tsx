@@ -20,6 +20,8 @@ import { Board as RealBoard, type BoardProps } from "../components/Board";
 import { Button } from "../components/Button";
 import { Coach, pickPhrase, type Mood } from "../components/Coach";
 import { StorageNotice } from "../components/StorageNotice";
+import { EvalBar } from "../components/EvalBar";
+import type { Evaluation } from "../../core/evaluate";
 
 export interface TrainSummary { total: number; correct: number; ms: number; newlyMastered: number }
 
@@ -39,6 +41,8 @@ export interface TrainDeps {
   /** Pause zwischen Lob und Erklärung der Karte. */
   explainMs?: number;
   timeLimitMs?: number;
+  /** Bewertung der gezeigten Stellung für den Balken neben dem Brett (fehlt: kein Balken). */
+  evaluate?(fen: string): Promise<Evaluation>;
   Board?: ComponentType<BoardProps>;
 }
 
@@ -137,6 +141,22 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     const id = setInterval(() => setNow(Date.now()), 200);
     return () => clearInterval(id);
   }, [phase, deps.timeLimitMs]);
+
+  // Bewertungsbalken: gezeigte Stellung (beim Durchblättern die angesehene) bewerten; alte Ergebnisse verwerfen.
+  const [evaluation, setEvaluation] = useState<Evaluation | null | "error">(null);
+  const shownFen = (() => {
+    if (!card || nav === null || (phase !== "solved" && phase !== "shown")) return fen;
+    const l = cardLine(card);
+    let f = l.startFen;
+    for (const m of l.moves.slice(0, nav)) f = after(f, m).fen;
+    return f;
+  })();
+  useEffect(() => {
+    if (!deps.evaluate) return;
+    let live = true;
+    deps.evaluate(shownFen).then(e => { if (live) setEvaluation(e); }, () => { if (live) setEvaluation("error"); });
+    return () => { live = false; };
+  }, [shownFen]);
 
   function skip() {
     if (!session || phase !== "replay") return;
@@ -365,10 +385,17 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         <h1 class="title-md">{card.variation || card.openingName}</h1>
         </div>
       </header>
-      <Board fen={view.fen} orientation={card.side} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
-        check={new Chess(view.fen).inCheck()}
-        movable={canMove ? { color: turn, dests: session.dests() } : null}
-        onMove={(f, t) => void onMove(f, t)} />
+      <div class="board-row">
+        {deps.evaluate && evaluation !== "error" && (
+          <EvalBar whiteWin={evaluation?.whiteWin ?? 0.5} text={evaluation?.text ?? ""} orientation={card.side} />
+        )}
+        <div class="grow">
+          <Board fen={view.fen} orientation={card.side} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
+            check={new Chess(view.fen).inCheck()}
+            movable={canMove ? { color: turn, dests: session.dests() } : null}
+            onMove={(f, t) => void onMove(f, t)} />
+        </div>
+      </div>
       {reviewing && (
         <div class="train__nav">
           <button class="icon-btn" aria-label="Zum Anfang" disabled={cur === 0} onClick={() => goNav(0)}><ChevronsLeft /></button>

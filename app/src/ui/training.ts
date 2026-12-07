@@ -1,6 +1,8 @@
 /** Verbindet Training mit Speicher, Engine und Fortschritt. */
 import { signal } from "@preact/signals";
+import { EVAL } from "../core/config";
 import { engine } from "../core/engine";
+import { makeEvaluator } from "../core/evaluate";
 import { currentStreak, isMastered, recordSolved } from "../core/progress";
 import { buildSession, grade } from "../core/scheduler";
 import { loadSettings } from "../core/settings";
@@ -68,6 +70,10 @@ export async function trainDeps(): Promise<TrainDeps> {
     },
     onExit() { trainCards.value = null; navigate("home"); },
     timeLimitMs: settings.timeMode ? settings.timeLimitSec * 1000 : undefined,
+    evaluate: settings.evalBar ? evaluatePosition : undefined,
     ...moveTimings(settings.moveSpeed),
   };
 }
+
+/** Eine gemeinsame Bewertung für Training und Variantenansicht (Ergebnisse je Stellung gemerkt). */
+export const evaluatePosition = makeEvaluator(fen => engine.analyse(fen, { ...EVAL, multipv: 1 }));

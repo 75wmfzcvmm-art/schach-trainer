@@ -17,6 +17,8 @@ export interface Settings {
   gambiVoice: boolean;
   /** Zuggeschwindigkeit 1 (sehr langsam) bis 5 (sehr schnell). */
   moveSpeed: number;
+  /** Bewertungsbalken neben dem Brett. */
+  evalBar: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -33,6 +35,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sound: true,
   gambiVoice: true,
   moveSpeed: 3,
+  evalBar: true,
 };
 
 export async function loadSettings(): Promise<Settings> {

@@ -58,6 +58,7 @@ export function SettingsScreen() {
           <Stepper label="Zugtempo" wide value={s.moveSpeed} min={1} max={MOVE_SPEEDS.length} format={v => MOVE_SPEEDS[v - 1].label} onChange={v => update({ moveSpeed: v })} />
           <Switch label="Klang" checked={s.sound} onChange={v => update({ sound: v })} />
           <Switch label="Gambi spricht" hint="Gambi lobt und erklärt mit Stimme." checked={s.gambiVoice} onChange={v => update({ gambiVoice: v })} />
+          <Switch label="Bewertungsbalken" hint="Zeigt neben dem Brett, wie die Stellung steht." checked={s.evalBar} onChange={v => update({ evalBar: v })} />
         </div>
       </section>
 

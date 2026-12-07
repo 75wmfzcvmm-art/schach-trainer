@@ -54,3 +54,9 @@ test("move speed can be set in five steps", async () => {
   await waitFor(async () => expect((await loadSettings()).moveSpeed).toBe(2));
   expect(screen.getByText("Langsam")).toBeTruthy();
 });
+
+test("eval bar can be switched off", async () => {
+  render(<SettingsScreen />);
+  fireEvent.click(await screen.findByRole("switch", { name: "Bewertungsbalken" }));
+  await waitFor(async () => expect((await loadSettings()).evalBar).toBe(false));
+});

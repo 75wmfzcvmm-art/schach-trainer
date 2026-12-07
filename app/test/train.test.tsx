@@ -217,6 +217,21 @@ describe("Train", () => {
     vi.restoreAllMocks();
   });
 
+  test("eval bar shows the evaluation next to the board", async () => {
+    render(<Train cards={[trap]} deps={deps({ evaluate: vi.fn(async () => ({ whiteWin: 0.7, text: "+1,2" })) })} />);
+    expect(await screen.findByRole("meter", { name: "Bewertung +1,2" })).toBeTruthy();
+  });
+
+  test("no eval bar without evaluation; an engine error hides it and the card stays playable", async () => {
+    const { unmount } = render(<Train cards={[trap]} deps={deps()} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    expect(screen.queryByRole("meter")).toBeNull();
+    unmount();
+    render(<Train cards={[trap]} deps={deps({ evaluate: vi.fn(async () => { throw new Error("Stockfish antwortet nicht."); }) })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    await waitFor(() => expect(screen.queryByRole("meter")).toBeNull());
+  });
+
   test("the card header shows the person of its opening", async () => {
     render(<Train cards={[trap]} deps={deps()} />);
     expect(await screen.findByRole("img", { name: /^Figur: Luca/ })).toBeTruthy();
