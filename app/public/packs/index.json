@@ -11,8 +11,8 @@
     "key_move": 46,
     "line": 53
    },
-   "generated": "2026-12-07T17:18:58+00:00",
-   "hash": "31e41ec19ed61388cfbd710e2d3679a8dd9797340ba6c20cf5f15fad5a13c956",
+   "generated": "2026-12-07T19:01:45+00:00",
+   "hash": "5cd076f1314f02a6cacb242eda20a88635f12b14c33d3303009b4d98bfe1e0ee",
    "moves": [
     "e2e4",
     "e7e5",
@@ -32,8 +32,8 @@
     "key_move": 44,
     "line": 45
    },
-   "generated": "2026-12-07T06:11:46+00:00",
-   "hash": "7f67df2e47e11786d4cafe3184c8bad4fbafd39e436da2b41e2a5f710b43a181",
+   "generated": "2026-12-07T19:01:46+00:00",
+   "hash": "67493200aadcddc460810f463b23699019db803b97992cb5c558ee5b0b992e4f",
    "moves": [
     "e2e4",
     "c7c5",
@@ -50,8 +50,8 @@
     "key_move": 27,
     "line": 37
    },
-   "generated": "2026-12-07T06:11:46+00:00",
-   "hash": "932a5c37ced9bdd6cfd015dc648ce0431d77ef2542b0b53ba74d5b2d987359d1",
+   "generated": "2026-12-07T19:01:47+00:00",
+   "hash": "1e25dd7c95747fe87101c61f678a1ac9824ca8d52dc7cda3c2806645540621c7",
    "moves": [
     "e2e4",
     "e7e6",
@@ -139,8 +139,8 @@
     "key_move": 28,
     "line": 39
    },
-   "generated": "2026-12-07T17:18:58+00:00",
-   "hash": "51fd0e174b085c06c8c0bc492edfcce905193887ab6e1552b963ca2af4fb7cb1",
+   "generated": "2026-12-07T19:01:47+00:00",
+   "hash": "7b929624944005978608f3bcd1eb0216bf171c2ecdcab877a36fc640e407dcf8",
    "moves": [
     "e2e4",
     "c7c6"
@@ -151,15 +151,21 @@
    "slug": "slav-defense-black",
    "name": "Slav Defense",
    "color": "black",
-   "counts": {},
-   "generated": "",
-   "hash": "",
+   "counts": {
+    "trap_punish": 4,
+    "trap_avoid": 10,
+    "key_move": 29,
+    "line": 50
+   },
+   "generated": "2026-12-07T19:01:49+00:00",
+   "hash": "f3a95e63480fee9fd2aa6de729c38d538a338a155efff85c133e4d30c3c48fb7",
    "moves": [
     "d2d4",
     "d7d5",
     "c2c4",
     "c7c6"
-   ]
+   ],
+   "notes": "56dbecb7c8645ae03df54c50ec293e30a537ea50b9f5e3fdfab8c0a295966442"
   },
   {
    "slug": "sicilian-defense-black",
@@ -230,16 +236,21 @@
    "slug": "kings-indian-defense-black",
    "name": "King's Indian Defense",
    "color": "black",
-   "counts": {},
-   "generated": "",
-   "hash": "",
+   "counts": {
+    "trap_avoid": 4,
+    "key_move": 15,
+    "line": 43
+   },
+   "generated": "2026-12-07T19:01:48+00:00",
+   "hash": "548395b2b192dbff4e81e2d3929adca91e6e9f32f109022a770764ee4ec3dea1",
    "moves": [
     "d2d4",
     "g8f6",
     "c2c4",
     "g7g6",
     "b1c3"
-   ]
+   ],
+   "notes": "856d1e967ceb345d7c5473a010e79377ddb72354cd7b004bc01ce4757c2eb440"
   }
  ]
 }
