@@ -15,3 +15,25 @@ test("every published pack loads in the app and matches the index", () => {
     expect(pack.cards.filter(c => !c.explain).map(c => c.id), `${e.slug}: Karten ohne Erklärung`).toEqual([]);
   }
 });
+
+test("every published explanation file matches its check value and covers every move of every variation", async () => {
+  const { createHash } = await import("node:crypto");
+  const { Chess } = await import("chess.js");
+  const { applyUci } = await import("../src/core/ids");
+  const { noteKey } = await import("../src/data/notes");
+  const withNotes = index.entries.filter(e => (e as { notes?: string }).notes);
+  expect(withNotes.length).toBeGreaterThan(0);
+  for (const e of withNotes) {
+    const raw = readFileSync(resolve(process.cwd(), "public/notes", `${e.slug}.json`));
+    expect(createHash("sha256").update(raw).digest("hex"), e.slug).toBe((e as { notes?: string }).notes);
+    const notes = JSON.parse(raw.toString("utf8"));
+    expect(notes.version).toBe(1);
+    for (const v of notes.variations) {
+      const g = new Chess();
+      for (const m of v.moves) {
+        expect(notes.notes[noteKey(g.fen(), m)], `${e.slug} ${v.name} ${m}`).toBeTruthy();
+        applyUci(g, m);
+      }
+    }
+  }
+});

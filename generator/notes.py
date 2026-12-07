@@ -196,8 +196,8 @@ def _blocked(board: chess.Board, alt: chess.Move, planned: list[chess.Move]) -> 
             continue
         way = _path(m) if q.piece_type == chess.PAWN else chess.SquareSet(chess.between(m.from_square, m.to_square))
         if alt.to_square in way:
-            return (f"Nicht {san_de(board, alt)} – {_NOM[piece.piece_type]} steht dann {_dat(board, m.from_square)} "
-                    f"auf dem Weg nach {chess.square_name(m.to_square)} im Weg.")
+            return (f"Nicht {san_de(board, alt)} – {_NOM[piece.piece_type]} stünde dann {_dat(board, m.from_square)} "
+                    f"im Weg, der hier nach {chess.square_name(m.to_square)} will.")
     return None
 
 

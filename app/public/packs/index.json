@@ -19,7 +19,8 @@
     "g1f3",
     "b8c6",
     "f1c4"
-   ]
+   ],
+   "notes": "3a8324d18b2313ea5cdc45223e67bd51744358334e96b75695acb01ab6dc53e5"
   },
   {
    "slug": "sicilian-defense-alapin-variation-white",
@@ -37,7 +38,8 @@
     "e2e4",
     "c7c5",
     "c2c3"
-   ]
+   ],
+   "notes": "65aaea1ce8626991b881c5243dc97f0ff865841aad389937c6ae8dc2b203fb81"
   },
   {
    "slug": "french-defense-advance-variation-white",
@@ -56,7 +58,8 @@
     "d2d4",
     "d7d5",
     "e4e5"
-   ]
+   ],
+   "notes": "669a6bc0e2c9303c7e171a37208fc0a0e638ccca1d2aed5338421f269d9db35b"
   },
   {
    "slug": "caro-kann-defense-advance-variation-white",
@@ -141,7 +144,8 @@
    "moves": [
     "e2e4",
     "c7c6"
-   ]
+   ],
+   "notes": "5945e9a81243310e8a5c56e536974d834433f580cc7a5b38dc7aa0053c67f399"
   },
   {
    "slug": "slav-defense-black",

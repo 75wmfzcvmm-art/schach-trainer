@@ -80,7 +80,7 @@ def test_warning_when_a_pawn_blocks_the_bishops_way():
     b = after("e2e4", "e7e5", "g1f3", "b8c6")
     explorer = FakeExplorer({b.epd(): [("f1c4", 0.5), ("d2d3", 0.2)]})
     assert warnings(b, "f1c4", [], explorer, FakeEngine({}), depth=10) == [
-        "Nicht 3.d3 – der Bauer steht dann dem Läufer f1 auf dem Weg nach c4 im Weg."]
+        "Nicht 3.d3 – der Bauer stünde dann dem Läufer f1 im Weg, der hier nach c4 will."]
 
 
 def test_warning_with_the_engine_refutation():
