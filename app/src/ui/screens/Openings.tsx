@@ -10,6 +10,10 @@ import { MiniBoard } from "../components/MiniBoard";
 import { OpeningGuide } from "../components/OpeningGuide";
 import { OpeningCharacter } from "../components/OpeningCharacter";
 import { ProgressRing } from "../components/ProgressRing";
+import { VariationExplorer } from "../components/VariationViewer";
+import { loadNotes, type Notes } from "../../data/notes";
+import type { Evaluation } from "../../core/evaluate";
+import { evaluatePosition } from "../training";
 import { useCatalog, type EntryStats } from "../useCatalog";
 
 export function KingGlyph({ side }: { side: Side }) {
@@ -45,6 +49,15 @@ function Tile({ e, active, busy, stats, onOpen }: { e: PackIndexEntry; active: b
 function Details({ e, active, busy, stats, onToggle, onClose }: { e: PackIndexEntry; active: boolean; busy: boolean; stats?: EntryStats; onToggle: () => void; onClose: () => void }) {
   const [chosen, setChosen] = useState<string[] | null>(null);
   const [picking, setPicking] = useState(false);
+  const [notes, setNotes] = useState<Notes | null>(null);
+  const [evaluate, setEvaluate] = useState<((fen: string) => Promise<Evaluation>) | undefined>(undefined);
+  useEffect(() => {
+    if (!e.notes) return;
+    let live = true;
+    void loadNotes(e.slug, e.notes).then(n => { if (live) setNotes(n); });
+    void loadSettings().then(s => { if (live && s.evalBar) setEvaluate(() => evaluatePosition); });
+    return () => { live = false; };
+  }, [e.slug, e.notes]);
   useEffect(() => {
     if (!active) return;
     void loadSettings().then(s => {
@@ -83,6 +96,12 @@ function Details({ e, active, busy, stats, onToggle, onClose }: { e: PackIndexEn
           </div>
         </div>
         <OpeningGuide slug={e.slug} color={e.color} name={e.name} />
+        {notes && notes.variations.length > 0 && (
+          <section class="stack stack--sm">
+            <h2 class="eyebrow">Varianten ansehen</h2>
+            <VariationExplorer notes={notes} color={e.color} name={e.name} evaluate={evaluate} />
+          </section>
+        )}
         {active && chosen !== null && stats && stats.variations.length > 1 && (
           <div class="stack stack--sm">
             <Switch label="Alle Varianten" hint={picking ? "Nur die angehakten werden trainiert" : "Aus: nur bestimmte Varianten üben"} checked={!picking} onChange={setAll} />

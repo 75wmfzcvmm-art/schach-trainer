@@ -11,7 +11,8 @@ let files: Record<string, unknown>;
 
 function serve() {
   setFetcher(async (url: RequestInfo | URL) => {
-    const name = String(url).split("/packs/")[1];
+    const u = String(url);
+    const name = u.includes("/notes/") ? `notes/${u.split("/notes/")[1]}` : u.split("/packs/")[1];
     if (!(name in files)) return new Response("nicht da", { status: 404 });
     return new Response(JSON.stringify(files[name]), { status: 200 });
   });
@@ -78,4 +79,15 @@ test("a hanging server times out with a German message", async () => {
   setFetcher((_u, init) => new Promise((_ok, fail) => init?.signal?.addEventListener("abort", () => fail(new DOMException("aborted", "AbortError")))));
   await expect(fetchIndex()).rejects.toThrow(/Keine Antwort/);
   setFetchTimeout(15000);
+});
+
+test("activating and refreshing an opening also keeps its explanations on the device", async () => {
+  const notes = { version: 1, entry: SLUG, variations: [{ name: "Italian Game", moves: ["e2e4"] }], notes: {} };
+  files = { "index.json": { ...index("h1"), entries: [{ ...index("h1").entries[0], notes: "n1" }] }, [`${SLUG}.json`]: example,
+    [`notes/${SLUG}.json`]: notes };
+  await activateEntry(SLUG);
+  expect((await getMeta<{ hash: string }>(`notes:${SLUG}`))?.hash).toBe("n1");
+  files["index.json"] = { ...index("h1"), entries: [{ ...index("h1").entries[0], notes: "n2" }] };
+  await refreshPacks();
+  expect((await getMeta<{ hash: string }>(`notes:${SLUG}`))?.hash).toBe("n2");
 });

@@ -192,3 +192,17 @@ test("progress ring of an active opening tile is drawn above the mini board piec
   });
   expect(onTop).toBe(true);
 });
+
+test("an opening's variations can be watched move by move with explanations", async ({ page }) => {
+  await onboardWithItalian(page);
+  await page.getByRole("button", { name: "Eröffnungen" }).last().click();
+  await page.getByRole("button", { name: /Italian Game, Weiß/ }).click();
+  await page.getByRole("heading", { name: "Varianten ansehen" }).scrollIntoViewIfNeeded();
+  await page.getByRole("button", { name: "Giuoco Piano" }).click();
+  const viewer = page.getByRole("region", { name: "Variante Giuoco Piano" });
+  await viewer.getByRole("button", { name: "Nächster Zug" }).click();
+  await expect(viewer.getByText("1.e4: besetzt das Zentrum und öffnet dem Läufer f1 den Weg.")).toBeVisible();
+  await viewer.getByRole("button", { name: "Zum Ende" }).click();
+  await expect(page.getByText(/Nicht 2\.d3/)).toBeVisible();
+  await expect(page.getByRole("meter", { name: /Bewertung [+-]/ })).toBeVisible({ timeout: 20000 });
+});

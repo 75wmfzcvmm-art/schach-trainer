@@ -3,11 +3,12 @@ import type { Page } from "@playwright/test";
 
 const root = new URL("../../", import.meta.url);
 export const examplePack = JSON.parse(readFileSync(new URL("schema/fixtures/example-pack.json", root), "utf8"));
+export const exampleNotes = JSON.parse(readFileSync(new URL("app/test/fixtures/notes-italian.json", root), "utf8"));
 export const oldBackup = JSON.parse(readFileSync(new URL("app/test/fixtures/old-backup.json", root), "utf8"));
 export const fixtureIndex = {
   version: 2,
   entries: [
-    { slug: "italian-game-white", name: "Italian Game", color: "white", counts: { trap_punish: 1, line: 1 }, generated: "x", hash: "e2e", moves: ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"] },
+    { slug: "italian-game-white", name: "Italian Game", color: "white", counts: { trap_punish: 1, line: 1 }, generated: "x", hash: "e2e", notes: "e2e-notes", moves: ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"] },
     { slug: "caro-kann-defense-black", name: "Caro-Kann Defense", color: "black", counts: {}, generated: "", hash: "", moves: ["e2e4", "c7c6"] },
   ],
 };
@@ -18,6 +19,7 @@ export async function servePacks(page: Page) {
   await page.route("**/intro/**", r => r.abort());
   await page.route("**/packs/index.json", r => r.fulfill({ json: fixtureIndex }));
   await page.route("**/packs/italian-game-white.json", r => r.fulfill({ json: examplePack }));
+  await page.route("**/notes/italian-game-white.json", r => r.fulfill({ json: exampleNotes }));
 }
 
 /** Klickt Start- und Zielfeld eines UCI-Zugs auf dem Brett (Weiß unten). */

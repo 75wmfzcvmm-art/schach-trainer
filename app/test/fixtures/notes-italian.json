@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "entry": "italian-game-white",
+  "variations": [
+    { "name": "Italian Game: Giuoco Piano", "moves": ["e2e4", "e7e5", "g1f3"] },
+    { "name": "Italian Game: Two Knights Defense", "moves": ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "g8f6"] }
+  ],
+  "notes": {
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - e2e4": { "san": "1.e4", "why": "besetzt das Zentrum und öffnet dem Läufer f1 den Weg" },
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - e7e5": { "san": "1…e5", "why": "besetzt das Zentrum" },
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - g1f3": { "san": "2.Sf3", "why": "greift den Bauern e5 an und entwickelt den Springer", "warn": ["Nicht 2.d3 – der Bauer steht dann dem Läufer f1 auf dem Weg nach c4 im Weg."] }
+  }
+}

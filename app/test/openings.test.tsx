@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
 import { beforeEach, expect, test } from "vitest";
 import example from "../../schema/fixtures/example-pack.json";
+import notesFixture from "./fixtures/notes-italian.json";
 import { resetDb } from "../src/data/db";
 import { setFetcher } from "../src/data/packs";
 import { loadSettings, saveSettings, DEFAULT_SETTINGS } from "../src/core/settings";
@@ -15,7 +16,7 @@ setVoicePlayer(voice);
 
 const SLUG = "italian-game-white";
 const index = { version: 2, entries: [
-  { slug: SLUG, name: "Italian Game", color: "white", counts: { trap_punish: 1, line: 1 }, generated: "x", hash: "h", moves: ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"] },
+  { slug: SLUG, name: "Italian Game", color: "white", counts: { trap_punish: 1, line: 1 }, generated: "x", hash: "h", notes: "n1", moves: ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"] },
   { slug: "slav-defense-black", name: "Slav Defense", color: "black", counts: {}, generated: "", hash: "", moves: ["d2d4", "d7d5", "c2c4", "c7c6"] },
 ] };
 
@@ -26,6 +27,7 @@ beforeEach(async () => {
   await resetDb();
   pack = example;
   setFetcher(async (url: RequestInfo | URL) => {
+    if (String(url).includes("/notes/")) return new Response(JSON.stringify(notesFixture), { status: 200 });
     const name = String(url).split("/packs/")[1];
     const body = name === "index.json" ? index : pack;
     return new Response(JSON.stringify(body), { status: 200 });
@@ -130,4 +132,12 @@ test("each opening explains its basic moves step by step, read aloud by Gambi", 
   expect(guide.textContent).toContain("1…e5");
   fireEvent.click(screen.getByRole("button", { name: "Voriger Zug" }));
   expect(guide.textContent).toContain("1.e4");
+});
+
+test("an opening with explanations offers to look at each variation", async () => {
+  render(<OpeningsScreen />);
+  fireEvent.click(await screen.findByRole("button", { name: /Italian Game/ }));
+  expect(await screen.findByRole("heading", { name: "Varianten ansehen" })).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Giuoco Piano" }));
+  expect(await screen.findByRole("region", { name: "Variante Giuoco Piano" })).toBeTruthy();
 });
