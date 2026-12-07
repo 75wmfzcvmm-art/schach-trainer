@@ -3,6 +3,7 @@ import { signal } from "@preact/signals";
 import { EVAL } from "../core/config";
 import { engine } from "../core/engine";
 import { makeEvaluator } from "../core/evaluate";
+import { loadNotes, noteKey, type MoveNote } from "../data/notes";
 import { currentStreak, isMastered, recordSolved } from "../core/progress";
 import { buildSession, grade } from "../core/scheduler";
 import { loadSettings } from "../core/settings";
@@ -51,6 +52,11 @@ export async function trainDeps(): Promise<TrainDeps> {
   const settings = await loadSettings();
   const ids = new Set((await getCards()).map(c => c.id));
   const streakBefore = await currentStreak();
+  // Zug-Erklärungen der gewählten Eröffnungen aus dem Gerät (ohne Abruf – die kommen mit den Paketen)
+  const notes = new Map<string, MoveNote>();
+  for (const n of await Promise.all(settings.entries.map(slug => loadNotes(slug).catch(() => null)))) {
+    if (n) for (const [k, v] of Object.entries(n.notes)) if (!notes.has(k)) notes.set(k, v);
+  }
   return {
     exists: id => ids.has(id),
     async grade(card, result, ms) {
@@ -71,6 +77,7 @@ export async function trainDeps(): Promise<TrainDeps> {
     onExit() { trainCards.value = null; navigate("home"); },
     timeLimitMs: settings.timeMode ? settings.timeLimitSec * 1000 : undefined,
     evaluate: settings.evalBar ? evaluatePosition : undefined,
+    note: (fen, uci) => notes.get(noteKey(fen, uci)),
     ...moveTimings(settings.moveSpeed),
   };
 }

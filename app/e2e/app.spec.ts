@@ -206,3 +206,16 @@ test("an opening's variations can be watched move by move with explanations", as
   await expect(page.getByText(/Nicht 2\.d3/)).toBeVisible();
   await expect(page.getByRole("meter", { name: /Bewertung [+-]/ })).toBeVisible({ timeout: 20000 });
 });
+
+test("in a line Gambi explains your move with the opening's explanations", async ({ page }) => {
+  await onboardWithItalian(page);
+  await page.getByRole("button", { name: /Training starten/ }).click();
+  await skipReplay(page);
+  await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
+  if (!/linie/i.test(await page.locator(".train__head .eyebrow").innerText())) {
+    await solveCurrent(page);
+    await page.getByRole("button", { name: "Weiter" }).click();
+  }
+  await play(page, "e2e4");
+  await expect(page.locator(".train__coach [role=status]")).toContainText("1.e4: besetzt das Zentrum und öffnet dem Läufer f1 den Weg.");
+});

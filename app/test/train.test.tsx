@@ -232,6 +232,35 @@ describe("Train", () => {
     await waitFor(() => expect(screen.queryByRole("meter")).toBeNull());
   });
 
+  test("in a line Gambi explains each of your moves as the answer to the opponent's move", async () => {
+    const lineCard = example.cards[1] as Card;
+    const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -";
+    const E4 = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -";
+    const E5 = "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -";
+    const table: Record<string, { san: string; why?: string }> = {
+      [`${START} e2e4`]: { san: "1.e4", why: "besetzt das Zentrum" },
+      [`${E4} e7e5`]: { san: "1…e5", why: "besetzt das Zentrum" },
+      [`${E5} g1f3`]: { san: "2.Sf3", why: "entwickelt den Springer" },
+    };
+    const note = vi.fn((fen: string, uci: string) => table[`${fen.split(" ").slice(0, 4).join(" ")} ${uci}`]);
+    render(<Train cards={[lineCard]} deps={deps({ note })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e2e4");
+    await waitFor(() => expect(screen.getByRole("status").textContent).toContain("1.e4: besetzt das Zentrum."));
+    await waitFor(() => expect(movable()).toBe(true));
+    move("g1f3");
+    await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Auf 1…e5 antwortest du mit 2.Sf3: entwickelt den Springer."));
+  });
+
+  test("other card types do not ask for move explanations", async () => {
+    const note = vi.fn(() => ({ san: "4.Sxd4", why: "schlägt den Springer d4" }));
+    render(<Train cards={[trap]} deps={deps({ note })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    expect(note).not.toHaveBeenCalled();
+  });
+
   test("the card header shows the person of its opening", async () => {
     render(<Train cards={[trap]} deps={deps()} />);
     expect(await screen.findByRole("img", { name: /^Figur: Luca/ })).toBeTruthy();

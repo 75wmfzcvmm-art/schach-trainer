@@ -22,6 +22,7 @@ import { Coach, pickPhrase, type Mood } from "../components/Coach";
 import { StorageNotice } from "../components/StorageNotice";
 import { EvalBar } from "../components/EvalBar";
 import type { Evaluation } from "../../core/evaluate";
+import { noteSentence, type MoveNote } from "../../data/notes";
 
 export interface TrainSummary { total: number; correct: number; ms: number; newlyMastered: number }
 
@@ -43,6 +44,8 @@ export interface TrainDeps {
   timeLimitMs?: number;
   /** Bewertung der gezeigten Stellung für den Balken neben dem Brett (fehlt: kein Balken). */
   evaluate?(fen: string): Promise<Evaluation>;
+  /** Erklärung eines Zugs aus der Erklärungsdatei der Eröffnung (Linien-Karten). */
+  note?(fen: string, uci: string): MoveNote | undefined;
   Board?: ComponentType<BoardProps>;
 }
 
@@ -89,6 +92,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [nav, setNav] = useState<number | null>(null);
   // Stellung vor dem letzten Fehlversuch, für „Nochmal versuchen“.
   const retryFrom = useRef<{ fen: string; last?: [string, string] } | null>(null);
+  // Letzter Gegnerzug (Stellung davor + Zug) – für „Auf 1…e5 antwortest du mit 2.Sf3 …“.
+  const opponentMove = useRef<{ fen: string; uci: string } | null>(null);
   const show = (f: string, mv?: string) => { setFen(f); setLastMove(mv ? [mv.slice(0, 2), mv.slice(2, 4)] : undefined); };
 
   async function runReplay(s: CardSession, t: number) {
@@ -115,6 +120,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
 
   function startPlay(s: CardSession, task: string, last?: string) {
     show(task, last);
+    opponentMove.current = s.card.setupMove ? { fen: s.card.fen, uci: s.card.setupMove } : null;
     setPhase("play");
     setCardStart(Date.now());
     // Gambi kündigt an, worum es geht – ohne die Lösung zu verraten.
@@ -216,11 +222,18 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setBadge({ square: shown.slice(2, 4), kind: res.kind === "playable" ? "playable" : "correct" });
     playSound(intended.capture ? "capture" : "move");
     if (res.kind === "playable") setCoach({ mood: "neutral", text: `${say("alternative")} (${sanOf(before, expected)})` });
+    // Linien: Gambi erklärt den eigenen Zug als Antwort auf den Gegnerzug.
+    if (res.kind === "correct" && card.type === "line" && deps.note) {
+      const own = deps.note(before, shown);
+      const prev = opponentMove.current ? deps.note(opponentMove.current.fen, opponentMove.current.uci) : undefined;
+      if (own) setCoach({ mood: "happy", text: noteSentence(own, prev, true) });
+    }
     const wasPractice = session.isPractice;
     setPhase("busy");
     if (res.reply) {
       await sleep(replyMs);
       const r = after(intended.fen, res.reply);
+      opponentMove.current = { fen: intended.fen, uci: res.reply };
       show(r.fen, res.reply);
       setBadge(null);
       playSound(r.capture ? "capture" : "move");
