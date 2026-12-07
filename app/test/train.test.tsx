@@ -222,6 +222,16 @@ describe("Train", () => {
     expect(await screen.findByRole("meter", { name: "Bewertung +1,2" })).toBeTruthy();
   });
 
+  test("the eval bar waits for the end of the replay instead of rating every replayed position", async () => {
+    const evaluate = vi.fn(async () => ({ whiteWin: 0.5, text: "0,0" }));
+    render(<Train cards={[trap]} deps={deps({ evaluate, replayMs: 20 })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    await waitFor(() => expect(evaluate).toHaveBeenCalled());
+    await new Promise(r => setTimeout(r, 30));
+    expect(evaluate).toHaveBeenCalledTimes(1);
+    expect((evaluate.mock.calls[0] as unknown as [string])[0]).toContain("2BnP3");
+  });
+
   test("no eval bar without evaluation; an engine error hides it and the card stays playable", async () => {
     const { unmount } = render(<Train cards={[trap]} deps={deps()} />);
     await waitFor(() => expect(movable()).toBe(true));

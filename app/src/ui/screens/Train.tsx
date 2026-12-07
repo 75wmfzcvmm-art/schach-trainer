@@ -157,12 +157,14 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     for (const m of l.moves.slice(0, nav)) f = after(f, m).fen;
     return f;
   })();
+  // Während des Vorspiels nicht rechnen: sonst stauen sich die Aufträge, und die Bedrohung nach einem Fehlzug kommt zu spät.
+  const replaying = phase === "replay";
   useEffect(() => {
-    if (!deps.evaluate) return;
+    if (!deps.evaluate || replaying) return;
     let live = true;
     deps.evaluate(shownFen).then(e => { if (live) setEvaluation(e); }, () => { if (live) setEvaluation("error"); });
     return () => { live = false; };
-  }, [shownFen]);
+  }, [shownFen, replaying]);
 
   function skip() {
     if (!session || phase !== "replay") return;
