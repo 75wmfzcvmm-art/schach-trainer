@@ -12,7 +12,8 @@ import { mistakeSummary } from "../../core/mistakes";
 import { SessionQueue } from "../../core/scheduler";
 import { CardSession, cardLine } from "../../core/session";
 import { OpeningCharacter } from "../components/OpeningCharacter";
-import { say, type PhraseCategory } from "../../core/voice";
+import { say, setVoiceAccent, type PhraseCategory } from "../../core/voice";
+import { accentOf } from "../../core/accent";
 import type { Result } from "../../core/state";
 import type { Card } from "../../core/types";
 import type { BadgeKind } from "../components/Badge";
@@ -145,6 +146,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       deps.onFinish({ total: graded.current.size, correct: stats.current.correct, ms: Date.now() - stats.current.started, newlyMastered: stats.current.mastered });
       return;
     }
+    setVoiceAccent(accentOf(c.entry));
     const s = new CardSession(c);
     setNav(null);
     setCard(c);
@@ -153,7 +155,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     void runReplay(s, t);
   }
 
-  useEffect(() => { load(); return () => { token.current++; }; }, []);
+  useEffect(() => { load(); return () => { token.current++; setVoiceAccent(null); }; }, []);
   useEffect(() => {
     if (!deps.timeLimitMs || phase !== "play") return;
     const id = setInterval(() => setNow(Date.now()), 200);

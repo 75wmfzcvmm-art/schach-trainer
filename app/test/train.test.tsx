@@ -176,12 +176,12 @@ describe("Train", () => {
     render(<Train cards={[trap]} deps={deps()} />);
     await waitFor(() => expect(movable()).toBe(true));
     expect(inCategory("start_trap_punish", screen.getByRole("status").textContent!)).toBe(true);
-    expect(voice.play.mock.calls.at(-1)![0]).toMatch(/voice\/start_trap_punish-\d+\.mp3$/);
+    expect(voice.play.mock.calls.at(-1)![0]).toMatch(/voice\/(it\/)?start_trap_punish-\d+\.mp3$/);
     move("f3d4");
     await waitFor(() => expect(movable()).toBe(true));
     move("e1g1");
     await waitFor(() => expect(inCategory("correct", screen.getByRole("status").textContent!)).toBe(true));
-    expect(voice.play.mock.calls.at(-1)![0]).toMatch(/voice\/correct-\d+\.mp3$/);
+    expect(voice.play.mock.calls.at(-1)![0]).toMatch(/voice\/(it\/)?correct-\d+\.mp3$/);
   });
 
   test("on a wrong try Gambi reacts and then names the threat", async () => {
@@ -304,6 +304,17 @@ describe("Train", () => {
     await waitFor(() => expect(movable()).toBe(true));
     move("g8f6");
     await waitFor(() => expect(evaluate.mock.calls.some(c => String((c as unknown[])[0]).includes("5n2"))).toBe(true));
+  });
+
+  test("Gambi speaks with the accent of the card's opening", async () => {
+    const { unmount } = render(<Train cards={[trap]} deps={deps()} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    expect(voice.play.mock.calls.at(-1)![0]).toMatch(/voice\/it\//);
+    unmount();
+    await new Promise(r => setTimeout(r, 50));   // Preact räumt Effekte nach dem Zeichnen auf
+    const { say } = await import("../src/core/voice");
+    say("correct");
+    expect(voice.play.mock.calls.at(-1)![0]).not.toMatch(/voice\/it\//);
   });
 
   test("the card header shows the person of its opening", async () => {
