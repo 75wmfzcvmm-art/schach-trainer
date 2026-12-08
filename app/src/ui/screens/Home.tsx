@@ -14,6 +14,7 @@ import { ProgressRing } from "../components/ProgressRing";
 import { OpeningCharacter } from "../components/OpeningCharacter";
 import { StorageNotice } from "../components/StorageNotice";
 import { StreakFlame } from "../components/StreakFlame";
+import { LeaderboardCard } from "../components/Leaderboard";
 import { navigate } from "../router";
 import { learnMore, moreCount, sessionCards, startTraining } from "../training";
 import { unseenCount } from "../../core/scheduler";
@@ -88,6 +89,8 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {
           <Button size="sm" onClick={onBackup}>Sichern</Button>
         </section>
       )}
+
+      <LeaderboardCard />
 
       {data.active.length > 0 && (
         <section class="stack stack--sm">

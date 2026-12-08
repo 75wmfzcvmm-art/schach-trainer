@@ -16,6 +16,8 @@ interface BackupV2 {
   mistakes: Card[];
   settings: Settings;
   progress: Progress;
+  /** Eintrag in der Rangliste (geheime Kennung), damit er mit dem Gerät nicht verloren geht. */
+  player?: unknown;
 }
 
 const DATE_KEYS = ["due", "last_review", "introduced"] as const;
@@ -35,6 +37,7 @@ export async function exportBackup(): Promise<Blob> {
     mistakes: (await getCards("")).filter(c => c.type === "my_mistake"),
     settings: await loadSettings(),
     progress: (await getMeta<Progress>("progress")) ?? { days: [] },
+    player: (await getMeta("player")) ?? null,
   };
   await putMeta("lastBackup", data.exported);
   return new Blob([JSON.stringify(data)], { type: "application/json" });
@@ -100,5 +103,6 @@ export async function importBackup(json: unknown, getCatalog?: () => Promise<Pac
   }
   const progress = (await getMeta<Progress>("progress")) ?? { days: [] };
   await putMeta("progress", { days: [...new Set([...progress.days, ...(b.progress?.days ?? [])])].sort() });
+  if (b.player && !(await getMeta("player"))) await putMeta("player", b.player);
   return { states, mistakes: mistakes.length, settings };
 }

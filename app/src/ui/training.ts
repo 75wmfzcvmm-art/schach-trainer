@@ -3,6 +3,8 @@ import { signal } from "@preact/signals";
 import { EVAL } from "../core/config";
 import { engine } from "../core/engine";
 import { makeEvaluator } from "../core/evaluate";
+import { checkIn } from "../core/leaderboard";
+import { dayKey } from "../core/progress";
 import { loadNotes, noteKey, type MoveNote } from "../data/notes";
 import { currentStreak, isMastered, recordSolved } from "../core/progress";
 import { buildSession, grade } from "../core/scheduler";
@@ -63,7 +65,10 @@ export async function trainDeps(): Promise<TrainDeps> {
       const before = await getState(card.id);
       const next = grade(before, result, ms, settings, new Date());
       await putState(card.id, next);
-      if (result !== "wrong") await recordSolved(new Date());
+      if (result !== "wrong") {
+        await recordSolved(new Date());
+        void checkIn(dayKey(new Date())).catch(() => undefined);   // Rangliste: nie das Training aufhalten
+      }
       return { mastered: !isMastered(before) && isMastered(next) };
     },
     async threat(fen) {

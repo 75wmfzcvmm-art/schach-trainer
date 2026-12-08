@@ -1,0 +1,56 @@
+# Rangliste einrichten (Supabase) – einmalig, ca. 10 Minuten
+
+Die Rangliste braucht einen kleinen Online-Speicher. Supabase ist dafür kostenlos. Gespeichert werden nur
+**Benutzername, Trainingstage und eine geheime Gerätekennung** (als Prüfsumme) – keine E-Mail, kein Passwort.
+
+## 1. Konto und Projekt anlegen
+
+1. Auf <https://supabase.com> mit „Start your project“ ein Konto anlegen (z. B. über GitHub).
+2. „New project“: Name z. B. `schach-trainer`, Region **Frankfurt (eu-central-1)**, ein Datenbank-Passwort
+   vergeben (selbst aufbewahren, wird für die App nicht gebraucht). Free-Plan genügt.
+3. Warten, bis das Projekt bereit ist (1–2 Minuten).
+
+## 2. Datenbank vorbereiten
+
+1. Links **SQL Editor** → „New query“.
+2. Den ganzen Inhalt der Datei `supabase/leaderboard.sql` aus diesem Projekt hineinkopieren.
+3. **Run** drücken. Es soll „Success. No rows returned“ erscheinen.
+
+## 3. Die zwei Werte für die App
+
+Links **Project Settings → Data API** (bzw. „API“):
+
+- **Project URL**, z. B. `https://abcdefgh.supabase.co`
+- **anon public** Schlüssel (bzw. „Publishable key“) – dieser Schlüssel ist für Apps gedacht und darf öffentlich sein.
+  **Nicht** den „service_role“- oder „secret“-Schlüssel nehmen!
+
+Bitte die Werte **nicht** in den Chat schreiben, sondern direkt eintragen:
+
+## 4. In GitHub eintragen
+
+Auf github.com im Projekt **schach-trainer → Settings → Secrets and variables → Actions → New repository secret**:
+
+| Name | Wert |
+|---|---|
+| `VITE_SUPABASE_URL` | die Project URL |
+| `VITE_SUPABASE_ANON_KEY` | der anon/publishable Schlüssel |
+
+Danach einmal Claude Bescheid geben – beim nächsten Hochladen ist die Rangliste in der App.
+
+## 5. (Optional) Für Tests auf dem Mac
+
+Datei `app/.env.local` anlegen (wird nie hochgeladen):
+
+```
+VITE_SUPABASE_URL=https://abcdefgh.supabase.co
+VITE_SUPABASE_ANON_KEY=…
+```
+
+## Gut zu wissen
+
+- Die App darf über den öffentlichen Schlüssel nur: Rangliste lesen, Namen anmelden/ändern/löschen und
+  „heute trainiert“ melden. Direkter Zugriff auf die Tabellen ist gesperrt.
+- Die Serie zählt der Server; gemeldet werden kann nur gestern, heute oder morgen (Zeitzonen).
+- Einen Eintrag löschen: in der App unter Einstellungen → Rangliste → „Aus der Rangliste löschen“,
+  oder in Supabase unter **Table Editor → lb_players**.
+- Der Free-Plan pausiert Projekte nach 7 Tagen ganz ohne Nutzung; dann im Supabase-Dashboard „Restore“ drücken.
