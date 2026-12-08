@@ -434,11 +434,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         <h1 class="title-md">{card.variation || card.openingName}</h1>
         </div>
       </header>
-      <div class="board-row">
+      <div class="train__board">
         {deps.evaluate && evaluation !== "error" && (
-          <EvalBar whiteWin={evaluation?.whiteWin ?? 0.5} text={evaluation?.text ?? ""} orientation={card.side} />
+          <EvalBar horizontal whiteWin={evaluation?.whiteWin ?? 0.5} text={evaluation?.text ?? ""} orientation={card.side} />
         )}
-        <div class="grow">
+        <div>
           <Board fen={view.fen} orientation={card.side} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
             check={new Chess(view.fen).inCheck()}
             movable={canMove ? { color: turn, dests: session.dests() } : reviewing ? freeDests(view.fen) : null}

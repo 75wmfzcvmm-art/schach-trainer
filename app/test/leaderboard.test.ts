@@ -113,3 +113,12 @@ test("a new record of cards in a row is reported, lower ones are not; offline it
   await flushCheckIns();
   expect(server.players.get("id-1")!.combo).toBe(7);
 });
+
+test("training is reported once per day, not after every card", async () => {
+  await registerName("Tobias");
+  await checkIn("2026-12-08");
+  const n = server.calls.filter(c => c === "lb_check_in").length;
+  await checkIn("2026-12-08");
+  await checkIn("2026-12-08");
+  expect(server.calls.filter(c => c === "lb_check_in").length).toBe(n);
+});

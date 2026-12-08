@@ -33,3 +33,20 @@ test("the same position is analysed only once; failures are not remembered", asy
   await expect(ev2(START)).rejects.toThrow();
   expect((await ev2(START)).text).toBe("+0,2");
 });
+
+test("quick moves: only the newest position is rated, older waiting ones are skipped", async () => {
+  const resolvers: (() => void)[] = [];
+  const analyse = vi.fn((_fen: string) => new Promise<{ moves: string[]; cp: number }[]>(r => resolvers.push(() => r([{ moves: ["e2e4"], cp: 10 }]))));
+  const evaluate = makeEvaluator(analyse as never);
+  const p1 = evaluate(START);
+  const p2 = evaluate(AFTER_E4);
+  const p3 = evaluate("rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2");
+  await Promise.resolve();
+  expect(analyse).toHaveBeenCalledTimes(1);            // nur die erste läuft schon
+  resolvers[0]();
+  await p1;
+  await expect(p2).rejects.toThrow();                   // übersprungen
+  await vi.waitFor(() => expect(analyse).toHaveBeenCalledTimes(2));
+  resolvers[1]();
+  await expect(p3).resolves.toBeTruthy();
+});

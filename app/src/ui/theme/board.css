@@ -44,7 +44,7 @@ cg-board piece { cursor: pointer; }
 @keyframes badge-pop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
 /* ---------- Training ---------- */
-.train { display: flex; flex-direction: column; gap: 12px; padding-top: calc(var(--safe-top) + 8px); }
+.train { display: flex; flex-direction: column; gap: 8px; padding-top: calc(var(--safe-top) + 8px); }
 .train__top { display: flex; align-items: center; gap: 12px; }
 .icon-btn {
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
@@ -97,3 +97,22 @@ cg-board piece { cursor: pointer; }
   font: inherit; font-weight: 750; font-size: 14px; cursor: pointer;
 }
 .train__freeback svg { width: 16px; height: 16px; }
+
+/* Training: Brett randlos über die ganze Breite, Bewertung als Streifen darüber */
+.train__board { display: grid; gap: 6px; margin: 0 -16px; }
+.train__board .board-wrap .board { border-radius: 0; box-shadow: none; }
+/* so groß wie möglich: volle Breite, aber nie so hoch, dass „Weiter“ aus dem Bild rutscht (Rest ≈ 345 px) */
+.train__board .board-wrap {
+  width: min(100%, calc(100dvh - 345px - var(--safe-top) - var(--safe-bottom)));
+  margin: 0 auto;
+}
+.eval-hbar {
+  position: relative; height: 14px; margin: 0 16px; border-radius: 7px; overflow: hidden;
+  background: #2b2f36; display: flex; box-shadow: 0 0 0 1px var(--board-frame);
+}
+.eval-hbar--flip { flex-direction: row-reverse; }
+.eval-hbar__white { background: #f1ede4; transition: width var(--t-slow) var(--ease); }
+.eval-hbar__text {
+  position: absolute; inset: 0; display: grid; place-items: center; font-size: 10px; font-weight: 900;
+  color: #8b93a3; mix-blend-mode: normal; letter-spacing: 0.2px;
+}

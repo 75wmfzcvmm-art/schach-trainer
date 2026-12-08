@@ -82,7 +82,7 @@ export async function removeMe(): Promise<void> {
 
 /** „Heute trainiert“ merken und senden; ohne Netz oder ohne Namen wird später nachgemeldet. */
 export async function checkIn(day: string): Promise<void> {
-  if (!leaderboardEnabled()) return;
+  if (!leaderboardEnabled() || (await getMeta<string>("lbLastDay")) === day) return;   // einmal pro Tag genügt
   const pending = (await getMeta<string[]>("lbPending")) ?? [];
   if (!pending.includes(day)) await putMeta("lbPending", [...pending, day].sort());
   await flushCheckIns();
@@ -110,6 +110,7 @@ export async function flushCheckIns(): Promise<void> {
   for (const day of [...pending]) {
     try {
       await rpc("lb_check_in", { p_id: me.id, p_secret: me.secret, p_day: day });
+      await putMeta("lbLastDay", day);
     } catch (e) {
       if ((e as Error).message !== "day_out_of_range") break;   // zu alt: verwerfen; sonst später nochmal
     }

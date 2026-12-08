@@ -1,8 +1,17 @@
 import type { Side } from "../../core/types";
 
 /** Senkrechter Bewertungsbalken; Weiß unten, wenn das Brett aus Sicht von Weiß gezeigt wird. */
-export function EvalBar({ whiteWin, text, orientation }: { whiteWin: number; text: string; orientation: Side }) {
+export function EvalBar({ whiteWin, text, orientation, horizontal }: { whiteWin: number; text: string; orientation: Side; horizontal?: boolean }) {
   const pct = Math.round(Math.max(0.02, Math.min(0.98, whiteWin)) * 100);
+  if (horizontal) {
+    // Waagrechter Streifen über dem Brett: Weiß auf der Seite, auf der Weiß sitzt (links bei Weiß unten)
+    return (
+      <div class={`eval-hbar ${orientation === "black" ? "eval-hbar--flip" : ""}`} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={`Bewertung ${text}`}>
+        <div class="eval-hbar__white" style={{ width: `${pct}%` }} />
+        <span class="eval-hbar__text">{text}</span>
+      </div>
+    );
+  }
   return (
     <div class={`eval-bar ${orientation === "black" ? "eval-bar--flip" : ""}`} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={`Bewertung ${text}`}>
       <div class="eval-bar__white" style={{ height: `${pct}%` }} />

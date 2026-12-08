@@ -16,8 +16,8 @@ import { StorageNotice } from "../components/StorageNotice";
 import { StreakFlame } from "../components/StreakFlame";
 import { LeaderboardCard } from "../components/Leaderboard";
 import { navigate } from "../router";
-import { learnMore, moreCount, sessionCards, startTraining } from "../training";
-import { unseenCount } from "../../core/scheduler";
+import { extraToday, learnMore, moreCount, startTraining } from "../training";
+import { buildSession, unseenCount } from "../../core/scheduler";
 import { entryStats } from "../useCatalog";
 
 export interface ActiveEntry { slug: string; name: string; color: Side; mastered: number; total: number }
@@ -113,10 +113,12 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {
 }
 
 async function loadHome(): Promise<HomeData> {
-  const [session, states, stats, streak, lastBackup, progress] = await Promise.all([
-    sessionCards(), getStates(), entryStats(), currentStreak(), getMeta<string>("lastBackup"), getMeta<{ days: string[] }>("progress"),
+  // Karten und Lernstände nur einmal lesen (bei vielen Paketen spürbar auf dem iPhone)
+  const [cards, states, settings, extra, streak, lastBackup, progress] = await Promise.all([
+    getCards(), getStates(), loadSettings(), extraToday(), currentStreak(), getMeta<string>("lastBackup"), getMeta<{ days: string[] }>("progress"),
   ]);
-  const [settings, cards] = await Promise.all([loadSettings(), getCards()]);
+  const session = buildSession(new Date(), cards, states, settings, extra);
+  const stats = await entryStats({ cards, states });
   const unseen = unseenCount(cards, states, settings);
   const names = new Map(cards.filter(c => c.entry).map(c => [c.entry, { name: c.openingName, color: c.side }]));
   const due = session.filter(c => states.has(c.id)).length;

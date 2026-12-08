@@ -3,7 +3,7 @@ export const MASTERED_STABILITY_DAYS = 21;
 export const BACKUP_REMINDER_DAYS = 7;
 export const ENGINE = { depth: 12, multipv: 2, movetimeMs: 2000, timeoutMs: 20000 } as const;
 /** Bewertungsbalken: kurz rechnen, damit das Training flüssig bleibt. */
-export const EVAL = { depth: 14, movetimeMs: 500 } as const;
+export const EVAL = { depth: 12, movetimeMs: 300 } as const;
 export const REPLAY_MS = 800;        // Grundwerte = Zuggeschwindigkeit „Normal“ (core/speed.ts)
 export const REPLAY_TOTAL_MS = 12000;
 export const REPLY_DELAY_MS = 650;

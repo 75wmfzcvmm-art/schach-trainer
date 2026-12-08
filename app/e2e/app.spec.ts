@@ -234,3 +234,17 @@ test("after solving you can play on freely and go back to the solution", async (
   await expect(page.getByRole("button", { name: "Zurück zur Lösung" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Weiter" })).toBeVisible();
 });
+
+test("the training board uses the full screen width", async ({ page }) => {
+  await onboardWithItalian(page);
+  await page.getByRole("button", { name: /Training starten/ }).click();
+  await skipReplay(page);
+  const { width: vw, height: vh } = page.viewportSize()!;
+  const box = (await page.locator(".board-wrap .board").boundingBox())!;
+  expect(box.width).toBeGreaterThanOrEqual(Math.min(vw - 8, vh - 350));   // volle Breite, wenn die Höhe reicht
+  expect(box.x).toBeGreaterThanOrEqual(-1);
+  // Knöpfe bleiben ohne Scrollen sichtbar
+  await solveCurrent(page);
+  const weiter = (await page.getByRole("button", { name: "Weiter" }).boundingBox())!;
+  expect(weiter.y + weiter.height).toBeLessThanOrEqual(vh);
+});

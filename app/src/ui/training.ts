@@ -26,7 +26,7 @@ interface ExtraNew { day: string; count: number }
 const today = () => new Date().toDateString();
 export const moreCount = (newPerDay: number) => newPerDay || 10;
 
-async function extraToday(): Promise<number> {
+export async function extraToday(): Promise<number> {
   const extra = await getMeta<ExtraNew>("extraNew");
   return extra?.day === today() ? extra.count : 0;
 }

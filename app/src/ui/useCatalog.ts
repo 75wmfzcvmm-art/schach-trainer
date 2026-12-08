@@ -1,3 +1,5 @@
+import type { Card } from "../core/types";
+import type { CardState } from "../core/state";
 import { useCallback, useEffect, useState } from "preact/hooks";
 import { isMastered } from "../core/progress";
 import { loadSettings } from "../core/settings";
@@ -8,8 +10,8 @@ import { toast } from "./components/Feedback";
 
 export interface EntryStats { total: number; mastered: number; variations: string[] }
 
-export async function entryStats(): Promise<Record<string, EntryStats>> {
-  const [cards, states] = await Promise.all([getCards(), getStates()]);
+export async function entryStats(given?: { cards: Card[]; states: Map<string, CardState> }): Promise<Record<string, EntryStats>> {
+  const { cards, states } = given ?? { cards: await getCards(), states: await getStates() };
   const out: Record<string, EntryStats> = {};
   const freq: Record<string, Map<string, number>> = {};
   for (const c of cards) {

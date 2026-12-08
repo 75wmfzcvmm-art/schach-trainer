@@ -109,9 +109,8 @@ p { margin: 0; }
   display: grid; grid-template-columns: repeat(4, 1fr);
   height: calc(var(--tabbar-h) + var(--safe-bottom));
   padding: 6px 8px calc(var(--safe-bottom) + 6px);
-  background: color-mix(in srgb, var(--surface-1) 88%, transparent);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  /* undurchsichtig statt Weichzeichner: der kostet auf dem iPhone bei jedem Bild Rechenzeit */
+  background: var(--surface-1);
   border-top: 1px solid var(--line);
 }
 .tab {
@@ -143,12 +142,13 @@ p { margin: 0; }
 .coach--think .coach__bubble { background: var(--sky-soft); color: var(--sky); }
 
 /* ---------- Gambi ---------- */
-.gambi { overflow: visible; display: block; }
-.gambi__body { transform-box: fill-box; transform-origin: 50% 100%; animation: gambi-bob 3.2s ease-in-out infinite; }
+/* Dauer-Wippen am ganzen Bild (läuft auf der Grafikkarte), kurze Gesten im Inneren der Grafik */
+.gambi { overflow: visible; display: block; animation: gambi-bob 3.2s ease-in-out infinite; will-change: transform; }
+.gambi__body { transform-box: fill-box; transform-origin: 50% 100%; }
 .gambi__eyes { transform-box: fill-box; transform-origin: center; animation: gambi-blink 5s infinite; }
-.gambi--cheer .gambi__body { animation: gambi-hop 0.7s var(--ease-bounce) 1, gambi-bob 3.2s ease-in-out 0.7s infinite; }
-.gambi--happy .gambi__body { animation: gambi-nod 0.5s var(--ease) 1, gambi-bob 3.2s ease-in-out 0.5s infinite; }
-.gambi--warn .gambi__body { animation: gambi-shake 0.45s ease-in-out 1, gambi-bob 3.2s ease-in-out 0.45s infinite; }
+.gambi--cheer .gambi__body { animation: gambi-hop 0.7s var(--ease-bounce) 1; }
+.gambi--happy .gambi__body { animation: gambi-nod 0.5s var(--ease) 1; }
+.gambi--warn .gambi__body { animation: gambi-shake 0.45s ease-in-out 1; }
 .gambi__sparkles path { transform-box: fill-box; transform-origin: center; animation: gambi-twinkle 1.2s ease-in-out infinite; }
 .gambi__sparkles path:nth-child(2) { animation-delay: 0.4s; }
 .gambi__thought circle { animation: gambi-twinkle 1.6s ease-in-out infinite; }
