@@ -300,6 +300,16 @@ describe("Train", () => {
     expect(d.onFinish).not.toHaveBeenCalled();
   });
 
+  test("after a miss the right piece's square gets a barely visible hint", async () => {
+    render(<Train cards={[trap]} deps={deps()} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    expect(board.hint ?? []).toEqual([]);                 // ohne Fehler keine Hilfe
+    move("d2d3");
+    fireEvent.click(await screen.findByRole("button", { name: "Nochmal (2/3)" }));
+    await waitFor(() => expect(movable()).toBe(true));
+    expect(board.hint).toEqual(["f3"]);                   // Springer f3 soll ziehen
+  });
+
   test("the eval bar rates the freely played position", async () => {
     const evaluate = vi.fn(async () => ({ whiteWin: 0.5, text: "0,0" }));
     render(<Train cards={[trap]} deps={deps({ evaluate, explainMs: 1 })} />);

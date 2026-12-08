@@ -83,3 +83,12 @@ test("a board only for viewing lets the page scroll (no touch blocking, no inter
   expect(config.viewOnly).toBe(true);
   expect(config.blockTouchScroll).toBe(false);
 });
+
+test("a hint shades the given squares only a little (unobtrusive)", () => {
+  const { rerender } = render(<Board fen={START} orientation="white" movable={null} hint={["e2"]} />);
+  const withHint = api.set.mock.calls.map(([c]) => c).filter(c => "highlight" in c).at(-1);
+  expect([...withHint.highlight.custom.entries()]).toEqual([["e2", "hint"]]);
+  rerender(<Board fen={START} orientation="white" movable={null} hint={[]} />);
+  const cleared = api.set.mock.calls.map(([c]) => c).filter(c => "highlight" in c).at(-1);
+  expect(cleared.highlight.custom.size).toBe(0);
+});

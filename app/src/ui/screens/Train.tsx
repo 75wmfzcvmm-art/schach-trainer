@@ -108,6 +108,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const retryFrom = useRef<{ fen: string; last?: [string, string] } | null>(null);
   // Letzter Gegnerzug (Stellung davor + Zug) – für „Auf 1…e5 antwortest du mit 2.Sf3 …“.
   const opponentMove = useRef<{ fen: string; uci: string } | null>(null);
+  // Letzte Ergebnisse (fehlerfrei ja/nein) – wer gerade Mühe hat, bekommt unmerkliche Hilfe.
+  const recent = useRef<boolean[]>([]);
   const show = (f: string, mv?: string) => { setFen(f); setLastMove(mv ? [mv.slice(0, 2), mv.slice(2, 4)] : undefined); };
 
   async function runReplay(s: CardSession, t: number) {
@@ -288,6 +290,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     // Wie Karteikarten: erst nach 3× hintereinander fehlerfrei ist die Karte für heute fertig.
     const clean = !practice && !session.revealed && session.mistakes === 0;
     queue.current.record(card, clean);
+    recent.current = [...recent.current, clean].slice(-3);
     setDone(d => d + 1);
     if (result === "correct" && !practice) {
       setCombo(c => c + 1);
@@ -397,6 +400,10 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   // Fortschritt = Versuche, die bis „alles 3× in Folge richtig“ noch nötig sind (done hält nur die Anzeige frisch).
   void done;
   const progress = queue.current.progress;
+  // Unmerkliche Hilfe: das Feld der Figur, die ziehen soll – nach einem Fehlversuch oder bei Mühe (2 von 3 zuletzt nicht fehlerfrei)
+  const struggling = recent.current.filter(c => !c).length >= 2;
+  const expectedMove = phase === "play" ? session.expected() : null;
+  const hintSquares = expectedMove && (session.stepMistakes > 0 || struggling) ? [expectedMove.slice(0, 2)] : [];
   const streakNow = queue.current.streakOf(card.id);
   const turn = fen.split(" ")[1] === "b" ? "black" : "white";
   const canMove = phase === "play" || phase === "practice";
@@ -444,7 +451,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
           <Board fen={view.fen} orientation={card.side} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
             check={new Chess(view.fen).inCheck()}
             movable={canMove ? { color: turn, dests: session.dests() } : reviewing ? freeDests(view.fen) : null}
-            onMove={(f, t) => void onMove(f, t)} />
+            onMove={(f, t) => void onMove(f, t)} hint={hintSquares} />
         </div>
       </div>
       {reviewing && (

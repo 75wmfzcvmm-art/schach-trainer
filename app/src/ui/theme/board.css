@@ -116,3 +116,6 @@ cg-board piece { cursor: pointer; }
   position: absolute; inset: 0; display: grid; place-items: center; font-size: 10px; font-weight: 900;
   color: #8b93a3; mix-blend-mode: normal; letter-spacing: 0.2px;
 }
+
+/* Unmerkliche Hilfe: nur ein Hauch dunkler – soll nicht bewusst auffallen */
+cg-board square.hint { background: rgba(0, 0, 0, 0.07); }
