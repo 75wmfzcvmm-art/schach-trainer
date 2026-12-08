@@ -141,3 +141,10 @@ test("an opening with explanations offers to look at each variation", async () =
   fireEvent.click(screen.getByRole("button", { name: "Giuoco Piano" }));
   expect(await screen.findByRole("region", { name: "Variante Giuoco Piano" })).toBeTruthy();
 });
+
+test("the opening sheet lists strengths and weaknesses", async () => {
+  render(<OpeningsScreen />);
+  fireEvent.click(await screen.findByRole("button", { name: /Italian Game/ }));
+  expect(await screen.findByRole("heading", { name: "Stärken" })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "Schwächen" })).toBeTruthy();
+});

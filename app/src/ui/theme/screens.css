@@ -245,3 +245,13 @@
 .viewer__warn strong svg { width: 16px; height: 16px; }
 .viewer__warn ul { margin: 4px 0 0; padding-left: 18px; }
 .viewer__warn li { margin: 2px 0; }
+
+/* ---------- Stärken und Schwächen ---------- */
+.guide__traits { display: grid; gap: 8px; }
+.guide__trait { padding: 8px 10px; border-radius: var(--r-sm); }
+.guide__trait h3 { margin: 0 0 2px; font-size: 14px; font-weight: 900; }
+.guide__trait ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.4; }
+.guide__trait--pro { background: var(--mint-soft); }
+.guide__trait--pro h3 { color: var(--mint); }
+.guide__trait--con { background: var(--coral-soft); }
+.guide__trait--con h3 { color: var(--coral); }

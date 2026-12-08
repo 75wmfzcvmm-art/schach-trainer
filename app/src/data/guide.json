@@ -32,6 +32,16 @@
     "goal": "Dein Läufer zielt auf f7, den schwächsten Punkt neben dem schwarzen König.",
     "say": "Läufer c4. Dein Läufer zielt auf f7, den schwächsten Punkt neben dem schwarzen König."
    }
+  ],
+  "pros": [
+   "Schnelle Entwicklung und frühe Rochade – leicht zu lernen.",
+   "Der Läufer auf c4 zielt sofort auf den schwachen Punkt f7.",
+   "Mit c3 und d4 baust du später ein starkes Bauernzentrum auf."
+  ],
+  "cons": [
+   "Schwarz kann mit …Lc5 oder …Sf6 bequem ausgleichen.",
+   "Gegen …Sd4 (Blackburne-Falle) darfst du nicht gierig auf e5 schlagen.",
+   "Ruhige Stellungen, in denen man lange manövrieren muss."
   ]
  },
  "sicilian-defense-alapin-variation-white": {
@@ -55,6 +65,16 @@
     "goal": "Du bereitest d4 vor: Tauscht Schwarz dann auf d4, schlägst du mit dem c-Bauern zurück und behältst zwei Bauern im Zentrum.",
     "say": "c3. Du bereitest d4 vor: Tauscht Schwarz dann auf d4, schlägst du mit dem c-Bauern zurück und behältst zwei Bauern im Zentrum."
    }
+  ],
+  "pros": [
+   "Du umgehst die riesige Theorie der offenen Sizilianer.",
+   "c3 und d4 bauen ein breites Zentrum auf.",
+   "Klare Pläne, auch für Einsteiger gut zu verstehen."
+  ],
+  "cons": [
+   "Nach 2…d5 oder 2…Sf6 kann Schwarz das Zentrum früh angreifen.",
+   "Nach dem Abtausch auf d4 bleibt dir oft ein vereinzelter d-Bauer.",
+   "Der Springer hat ohne das Feld c3 weniger Platz."
   ]
  },
  "french-defense-advance-variation-white": {
@@ -90,6 +110,16 @@
     "goal": "Du schiebst vor, statt zu tauschen: Das bringt Raum am Königsflügel und schließt das Zentrum.",
     "say": "e5. Du schiebst vor, statt zu tauschen: Das bringt Raum am Königsflügel und schließt das Zentrum."
    }
+  ],
+  "pros": [
+   "Der Bauer e5 gibt dir viel Raum am Königsflügel.",
+   "Schwarz bekommt einen eingeengten Läufer c8.",
+   "Klare Pläne: d4 halten und am Königsflügel angreifen."
+  ],
+  "cons": [
+   "Schwarz greift die Kette mit …c5 und …Db6 sofort an.",
+   "Der Bauer d4 braucht ständig Schutz.",
+   "Bei schlechter Vorbereitung verlierst du leicht den Bauern d4 oder b2."
   ]
  },
  "caro-kann-defense-advance-variation-white": {
@@ -125,6 +155,16 @@
     "goal": "Du schiebst vor: Das bringt Raum und schließt das Zentrum.",
     "say": "e5. Du schiebst vor: Das bringt Raum und schließt das Zentrum."
    }
+  ],
+  "pros": [
+   "Viel Raum durch den Bauern e5.",
+   "Gegen den Läufer f5 kannst du später mit g4/h4 Tempo gewinnen.",
+   "Schwarz muss genau spielen, sonst wird er erdrückt."
+  ],
+  "cons": [
+   "Schwarz entwickelt den Läufer c8 vor …e6 – anders als im Franzosen.",
+   "Mit …c5 greift Schwarz dein Zentrum an.",
+   "Viele scharfe Angriffsvarianten verlangen Theorie."
   ]
  },
  "london-system-white": {
@@ -148,6 +188,16 @@
     "goal": "Dein Läufer kommt früh nach f4, noch bevor e3 ihn einsperren könnte.",
     "say": "Läufer f4. Dein Läufer kommt früh nach f4, noch bevor e3 ihn einsperren könnte."
    }
+  ],
+  "pros": [
+   "Fast immer dieselbe Aufstellung – sehr wenig Theorie.",
+   "Feste Stellung, in der du selten schnell verlierst.",
+   "Läufer f4 und Bauernkette c3–d4–e3 geben einen klaren Plan."
+  ],
+  "cons": [
+   "Gegen gute Verteidigung bekommst du kaum Vorteil.",
+   "Mit …Db6 greift Schwarz früh b2 an.",
+   "Der Läufer f4 kann von …Sh5 abgetauscht werden."
   ]
  },
  "queens-gambit-white": {
@@ -171,6 +221,16 @@
     "goal": "Du bietest den c-Bauern an, um Schwarz vom Zentrum wegzulocken.",
     "say": "c4. Du bietest den c-Bauern an, um Schwarz vom Zentrum wegzulocken."
    }
+  ],
+  "pros": [
+   "Du kämpfst mit c4 sofort um das Zentrum.",
+   "Gilt seit Jahrhunderten als eine der besten Eröffnungen.",
+   "Langfristiger Druck, meist ohne eigenes Risiko."
+  ],
+  "cons": [
+   "Viel Theorie: Schwarz hat viele gute Antworten.",
+   "Nach 2…dxc4 musst du den Bauern zurückgewinnen, nicht ihn festhalten wollen.",
+   "Oft ruhige Stellungen, die Geduld verlangen."
   ]
  },
  "scotch-game-white": {
@@ -206,6 +266,16 @@
     "goal": "Du öffnest sofort das Zentrum und greifst e5 ein zweites Mal an.",
     "say": "d4. Du öffnest sofort das Zentrum und greifst e5 ein zweites Mal an."
    }
+  ],
+  "pros": [
+   "Mit 3.d4 öffnest du sofort das Zentrum.",
+   "Weniger Theorie als bei der Spanischen Partie.",
+   "Aktive Figuren und freie Linien für deinen Angriff."
+  ],
+  "cons": [
+   "Nach dem Abtausch in der Mitte kann Schwarz leicht ausgleichen.",
+   "Der Springer auf d4 wird oft Zielscheibe.",
+   "Schwarz bekommt ebenfalls freies Spiel."
   ]
  },
  "vienna-game-white": {
@@ -229,6 +299,16 @@
     "goal": "Dein Springer deckt e4 und macht den Weg frei für den Vorstoß f4.",
     "say": "Springer c3. Dein Springer deckt e4 und macht den Weg frei für den Vorstoß f4."
    }
+  ],
+  "pros": [
+   "Flexibel: Du kannst später mit f4 aggressiv werden.",
+   "Weniger bekannt – Gegner sind oft unvorbereitet.",
+   "Der Springer c3 deckt e4 und bereitet f4 vor."
+  ],
+  "cons": [
+   "Mit 2…Sf6 und …d5 befreit sich Schwarz schnell.",
+   "Das Gambit mit f4 schwächt den eigenen König.",
+   "Gegen genaue Verteidigung bleibt der Vorteil klein."
   ]
  },
  "caro-kann-defense-black": {
@@ -246,6 +326,16 @@
     "goal": "Du bereitest d5 vor, ohne deinen Läufer c8 einzusperren.",
     "say": "c6. Du bereitest d5 vor, ohne deinen Läufer c8 einzusperren."
    }
+  ],
+  "pros": [
+   "Sehr solide: Deine Bauernstruktur bleibt gesund.",
+   "Der Läufer c8 kommt vor …e6 ins Spiel.",
+   "Im Endspiel stehst du oft angenehm."
+  ],
+  "cons": [
+   "Etwas passiv – Weiß bekommt mehr Raum.",
+   "Gegen den Vorstoß e5 musst du genaue Pläne kennen.",
+   "Wenig schnelles Gegenspiel, wenn du gewinnen musst."
   ]
  },
  "slav-defense-black": {
@@ -275,6 +365,16 @@
     "goal": "Du deckst d5 mit einem Bauern, und dein Läufer c8 bleibt frei.",
     "say": "c6. Du deckst d5 mit einem Bauern, und dein Läufer c8 bleibt frei."
    }
+  ],
+  "pros": [
+   "Solide: …c6 stützt d5 ohne den Läufer c8 einzusperren.",
+   "Der Läufer c8 kommt oft nach f5 oder g4.",
+   "Klare Pläne mit …dxc4 und …b5."
+  ],
+  "cons": [
+   "Viel Theorie in den Hauptvarianten.",
+   "Nach dem Abtausch auf d5 wird es symmetrisch und zäh.",
+   "Wenig Raum, wenn Weiß ruhig aufbaut."
   ]
  },
  "sicilian-defense-black": {
@@ -292,6 +392,16 @@
     "goal": "Du kämpfst von der Seite um das Feld d4 und vermeidest symmetrische Stellungen.",
     "say": "c5. Du kämpfst von der Seite um das Feld d4 und vermeidest symmetrische Stellungen."
    }
+  ],
+  "pros": [
+   "Unausgeglichene Stellungen – gut, um auf Gewinn zu spielen.",
+   "…c5 kämpft um d4, ohne Weiß ein symmetrisches Spiel zu geben.",
+   "Mehr Bauern in der Mitte nach dem Abtausch auf d4."
+  ],
+  "cons": [
+   "Riesige Theorie, besonders im offenen Sizilianer.",
+   "Dein König kann schnell scharfen Angriffen ausgesetzt sein.",
+   "Weiß kann mit Nebenwegen (Alapin, Grand Prix) ausweichen."
   ]
  },
  "french-defense-black": {
@@ -309,6 +419,16 @@
     "goal": "Du bereitest d5 vor und baust eine feste Bauernkette.",
     "say": "e6. Du bereitest d5 vor und baust eine feste Bauernkette."
    }
+  ],
+  "pros": [
+   "Feste Bauernkette e6–d5.",
+   "Klares Gegenspiel mit …c5 gegen das weiße Zentrum.",
+   "Weiß muss die eigene Kette ständig verteidigen."
+  ],
+  "cons": [
+   "Der Läufer c8 bleibt lange hinter den eigenen Bauern eingesperrt.",
+   "Wenig Raum, besonders nach e5.",
+   "Weiß kann am Königsflügel angreifen."
   ]
  },
  "scandinavian-defense-black": {
@@ -326,6 +446,16 @@
     "goal": "Du greifst e4 sofort an und öffnest das Zentrum.",
     "say": "d5. Du greifst e4 sofort an und öffnest das Zentrum."
    }
+  ],
+  "pros": [
+   "Sofort 1…d5 – Weiß bekommt kein großes Zentrum.",
+   "Wenig Theorie, schnell zu lernen.",
+   "Klare Struktur und einfache Entwicklung."
+  ],
+  "cons": [
+   "Die Dame kommt früh ins Spiel und verliert durch Sc3 Zeit.",
+   "Weiß gewinnt oft Tempo und bekommt mehr Entwicklung.",
+   "Etwas passiv, wenn Weiß genau spielt."
   ]
  },
  "italian-game-black": {
@@ -361,6 +491,16 @@
     "goal": "Der weiße Läufer zielt auf f7 – pass auf deinen schwächsten Punkt auf!",
     "say": "Läufer c4. Der weiße Läufer zielt auf f7 – pass auf deinen schwächsten Punkt auf!"
    }
+  ],
+  "pros": [
+   "Natürliche Entwicklung mit …Sc6, …Lc5 oder …Sf6.",
+   "Mit …d5 im Zweispringerspiel bekommst du aktives Spiel.",
+   "Klare Gegenzüge gegen Fallen auf f7."
+  ],
+  "cons": [
+   "Der Punkt f7 ist früh angreifbar (z. B. Sg5 im Zweispringerspiel).",
+   "Gegen c3 und d4 brauchst du genaue Antworten.",
+   "Ruhige Stellungen geben dir wenig Gewinnchancen."
   ]
  },
  "queens-gambit-declined-black": {
@@ -390,6 +530,16 @@
     "goal": "Du deckst d5 mit e6 und lehnst das Gambit ab – sehr solide.",
     "say": "e6. Du deckst d5 mit e6 und lehnst das Gambit ab – sehr solide."
    }
+  ],
+  "pros": [
+   "Eine der solidesten Antworten auf 1.d4.",
+   "Der Bauer d5 bleibt fest im Zentrum.",
+   "Klare Entwicklung: …Sf6, …Le7, …O-O."
+  ],
+  "cons": [
+   "Der Läufer c8 ist hinter …e6 eingesperrt.",
+   "Weiß hat mehr Raum und kann lange drücken.",
+   "Wenig Gegenspiel, wenn du gewinnen musst."
   ]
  },
  "kings-indian-defense-black": {
@@ -425,6 +575,16 @@
     "goal": "Weiß entwickelt den Springer und plant e4.",
     "say": "Springer c3. Weiß entwickelt den Springer und plant e4."
    }
+  ],
+  "pros": [
+   "Kampfstarke Eröffnung mit vielen Gewinnchancen.",
+   "Der Läufer g7 wirkt stark auf der langen Diagonale.",
+   "Mit …e5 oder …c5 schlägst du später gegen das Zentrum zurück."
+  ],
+  "cons": [
+   "Weiß bekommt zuerst ein großes Zentrum.",
+   "Viel Theorie in den Hauptvarianten.",
+   "Gegen den Vierbauernangriff musst du schnell Gegenspiel finden."
   ]
  }
 }

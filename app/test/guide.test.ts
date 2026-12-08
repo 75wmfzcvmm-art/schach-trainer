@@ -30,3 +30,13 @@ test("Gambi can read every explanation aloud", () => {
     }
   }
 });
+
+test("every opening names two or three strengths and weaknesses", () => {
+  for (const [slug, g] of Object.entries(guide as Record<string, { pros?: string[]; cons?: string[] }>)) {
+    for (const list of [g.pros, g.cons]) {
+      expect(list?.length, slug).toBeGreaterThanOrEqual(2);
+      expect(list!.length, slug).toBeLessThanOrEqual(3);
+      for (const p of list!) expect(p.length, `${slug}: ${p}`).toBeLessThanOrEqual(110);
+    }
+  }
+});

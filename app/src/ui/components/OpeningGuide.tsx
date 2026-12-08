@@ -8,7 +8,7 @@ import { MiniBoard } from "./MiniBoard";
 import { OpeningCharacter, personaName } from "./OpeningCharacter";
 
 export interface GuideMove { uci: string; san: string; goal: string; say: string }
-export const GUIDE = guide as Record<string, { intro: string; moves: GuideMove[] }>;
+export const GUIDE = guide as Record<string, { intro: string; moves: GuideMove[]; pros?: string[]; cons?: string[] }>;
 
 const STEP_MS = 4200;
 
@@ -56,6 +56,18 @@ export function OpeningGuide({ slug, color, name }: { slug: string; color: Side;
           setAuto(true);
         }}>{auto ? "Pause" : "Abspielen"}</Button>
       </div>
+      {g.pros?.length && g.cons?.length ? (
+        <div class="guide__traits">
+          <div class="guide__trait guide__trait--pro">
+            <h3>Stärken</h3>
+            <ul>{g.pros.map(t => <li>{t}</li>)}</ul>
+          </div>
+          <div class="guide__trait guide__trait--con">
+            <h3>Schwächen</h3>
+            <ul>{g.cons.map(t => <li>{t}</li>)}</ul>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }
