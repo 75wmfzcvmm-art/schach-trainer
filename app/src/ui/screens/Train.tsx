@@ -56,6 +56,15 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 /** Kurze Wege in lesbarem Tempo, lange schneller – zusammen etwa 6 s. */
 export const replayStepMs = (n: number, base = REPLAY_MS, total = REPLAY_TOTAL_MS) => Math.min(base, total / Math.max(1, n));
 
+/** Zugmöglichkeiten der Seite am Zug – für das freie Weiterziehen nach dem Lösen. */
+function freeDests(fen: string): { color: "white" | "black"; dests: Map<string, string[]> } | null {
+  const g = new Chess(fen);
+  if (g.isGameOver()) return null;
+  const dests = new Map<string, string[]>();
+  for (const m of g.moves({ verbose: true })) dests.set(m.from, [...(dests.get(m.from) ?? []), m.to]);
+  return { color: g.turn() === "w" ? "white" : "black", dests };
+}
+
 function after(fen: string, uci: string): { fen: string; capture: boolean } {
   const g = new Chess(fen);
   const capture = !!g.get(uci.slice(2, 4) as never);
@@ -90,6 +99,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
 
   // Durchblättern nach dem Lösen: null = aktuelle Stellung, sonst Anzahl gezeigter Züge.
   const [nav, setNav] = useState<number | null>(null);
+  // Freie Analyse nach dem Lösen: eigene Stellung, zählt nicht für die Wertung.
+  const [free, setFree] = useState<{ fen: string; last?: [string, string] } | null>(null);
   // Stellung vor dem letzten Fehlversuch, für „Nochmal versuchen“.
   const retryFrom = useRef<{ fen: string; last?: [string, string] } | null>(null);
   // Letzter Gegnerzug (Stellung davor + Zug) – für „Auf 1…e5 antwortest du mit 2.Sf3 …“.
@@ -128,6 +139,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   }
 
   function load() {
+    setFree(null);
     const c = queue.current.next(deps.exists);
     if (!c) {
       deps.onFinish({ total: graded.current.size, correct: stats.current.correct, ms: Date.now() - stats.current.started, newlyMastered: stats.current.mastered });
@@ -151,6 +163,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   // Bewertungsbalken: gezeigte Stellung (beim Durchblättern die angesehene) bewerten; alte Ergebnisse verwerfen.
   const [evaluation, setEvaluation] = useState<Evaluation | null | "error">(null);
   const shownFen = (() => {
+    if (free) return free.fen;
     if (!card || nav === null || (phase !== "solved" && phase !== "shown")) return fen;
     const l = cardLine(card);
     let f = l.startFen;
@@ -180,6 +193,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   }
 
   async function onMove(from: string, to: string) {
+    if (phaseRef.current === "solved" || phaseRef.current === "shown") { freeMove(from, to); return; }
     if (!session || !card || (phaseRef.current !== "play" && phaseRef.current !== "practice")) return;
     const mode = phaseRef.current;
     phaseRef.current = "busy";
@@ -242,6 +256,16 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     }
     if (res.done) await solved(wasPractice);
     else setPhase(wasPractice ? "practice" : "play");
+  }
+
+  /** Nach dem Lösen frei weiterziehen – beide Seiten, ab der gerade gezeigten Stellung. */
+  function freeMove(from: string, to: string) {
+    const g = new Chess(shownFen);
+    try {
+      const m = g.move({ from, to, promotion: "q" });
+      playSound(m.captured ? "capture" : "move");
+    } catch { return; }
+    setFree({ fen: g.fen(), last: [from, to] });
   }
 
   async function solved(practice: boolean) {
@@ -353,6 +377,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (!session) return;
     token.current++;
     setNav(null);
+    setFree(null);
     const p = session.practice();
     p.start();
     setSession(p);
@@ -373,9 +398,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const reviewing = phase === "solved" || phase === "shown";
   const line = cardLine(card);
   const cur = nav ?? line.moves.length;
-  const goNav = (i: number) => setNav(Math.max(0, Math.min(line.moves.length, i)));
+  const goNav = (i: number) => { setFree(null); setNav(Math.max(0, Math.min(line.moves.length, i))); };
   let view = { fen, lastMove, badge, arrows };
-  if (reviewing && nav !== null) {
+  if (reviewing && free) {
+    view = { fen: free.fen, lastMove: free.last, badge: null, arrows: [] };
+  } else if (reviewing && nav !== null) {
     let f = line.startFen;
     for (const m of line.moves.slice(0, nav)) f = after(f, m).fen;
     const lm = line.moves[nav - 1];
@@ -407,7 +434,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         <div class="grow">
           <Board fen={view.fen} orientation={card.side} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
             check={new Chess(view.fen).inCheck()}
-            movable={canMove ? { color: turn, dests: session.dests() } : null}
+            movable={canMove ? { color: turn, dests: session.dests() } : reviewing ? freeDests(view.fen) : null}
             onMove={(f, t) => void onMove(f, t)} />
         </div>
       </div>
@@ -419,6 +446,9 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
           <button class="icon-btn" aria-label="Zug vor" disabled={cur === line.moves.length} onClick={() => goNav(cur + 1)}><ChevronRight /></button>
           <button class="icon-btn" aria-label="Zum Ende" disabled={cur === line.moves.length} onClick={() => goNav(line.moves.length)}><ChevronsRight /></button>
         </div>
+      )}
+      {reviewing && free && (
+        <button class="train__freeback" onClick={() => setFree(null)}><RotateCcw aria-hidden="true" /> Zurück zur Lösung</button>
       )}
       <p class="train__moves faint">{history}</p>
       {card.type === "my_mistake" && (

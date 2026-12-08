@@ -80,7 +80,7 @@ describe("Train", () => {
     fireEvent.click(back);
     await waitFor(() => expect(screen.getByTestId("board").dataset.fen).toBe(fenAfter(moves.length - 1)));
     expect(board.lastMove).toEqual([moves.at(-2)!.slice(0, 2), moves.at(-2)!.slice(2, 4)]);
-    expect(movable()).toBe(false);
+    expect(movable()).toBe(true);   // nach dem Lösen frei weiterziehen (Entwurf 2026-12-08)
     fireEvent.click(screen.getByRole("button", { name: "Zum Anfang" }));
     await waitFor(() => expect(screen.getByTestId("board").dataset.fen).toBe(startFen));
     fireEvent.click(screen.getByRole("button", { name: "Zug vor" }));
@@ -269,6 +269,41 @@ describe("Train", () => {
     move("f3d4");
     await waitFor(() => expect(movable()).toBe(true));
     expect(note).not.toHaveBeenCalled();
+  });
+
+  test("after solving you can play on freely and go back to the solution", async () => {
+    const d = deps({ explainMs: 1 });
+    render(<Train cards={[trap]} deps={d} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    await screen.findByRole("button", { name: "Weiter" });
+    await waitFor(() => expect(movable()).toBe(true));          // frei weiterziehen
+    const solvedFen = screen.getByTestId("board").dataset.fen!;
+    move("g8f6");                                                // Schwarz
+    await waitFor(() => expect(screen.getByTestId("board").dataset.fen).toContain("5n2"));
+    move("d2d3");                                                 // dann Weiß
+    await waitFor(() => expect(screen.getByTestId("board").dataset.fen).toContain("3P4"));
+    expect(d.grade).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Zurück zur Lösung" }));
+    expect(screen.getByTestId("board").dataset.fen).toBe(solvedFen);
+    expect(screen.queryByRole("button", { name: "Zurück zur Lösung" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    await waitFor(() => expect(d.onFinish).toHaveBeenCalled());
+  });
+
+  test("the eval bar rates the freely played position", async () => {
+    const evaluate = vi.fn(async () => ({ whiteWin: 0.5, text: "0,0" }));
+    render(<Train cards={[trap]} deps={deps({ evaluate, explainMs: 1 })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    await screen.findByRole("button", { name: "Weiter" });
+    await waitFor(() => expect(movable()).toBe(true));
+    move("g8f6");
+    await waitFor(() => expect(evaluate.mock.calls.some(c => String((c as unknown[])[0]).includes("5n2"))).toBe(true));
   });
 
   test("the card header shows the person of its opening", async () => {

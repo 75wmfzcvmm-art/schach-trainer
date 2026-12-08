@@ -219,3 +219,18 @@ test("in a line Gambi explains your move with the opening's explanations", async
   await play(page, "e2e4");
   await expect(page.locator(".train__coach [role=status]")).toContainText("1.e4: besetzt das Zentrum und öffnet dem Läufer f1 den Weg.");
 });
+
+test("after solving you can play on freely and go back to the solution", async ({ page }) => {
+  await onboardWithItalian(page);
+  await page.getByRole("button", { name: /Training starten/ }).click();
+  await skipReplay(page);
+  await solveCurrent(page);
+  const side = await page.locator(".board-wrap").getAttribute("data-movable");
+  expect(side === "white" || side === "black").toBe(true);
+  // ein beliebiger legaler Zug der Seite am Zug: aus der Stellung im DOM nicht ablesbar → bekannte Züge probieren
+  await play(page, side === "black" ? "g8f6" : "b1c3", side as "white" | "black");
+  await expect(page.getByRole("button", { name: "Zurück zur Lösung" })).toBeVisible();
+  await page.getByRole("button", { name: "Zurück zur Lösung" }).click();
+  await expect(page.getByRole("button", { name: "Zurück zur Lösung" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Weiter" })).toBeVisible();
+});

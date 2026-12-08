@@ -90,3 +90,10 @@ cg-board piece { cursor: pointer; }
 .done__streak { display: flex; align-items: center; gap: 10px; }
 .done__streak--up .streak { animation: badge-pop var(--t-slow) var(--ease-bounce); }
 .train__mistake { font-size: 14px; font-weight: 750; color: var(--brass); } .train__mistake a { color: var(--sky); }
+
+.train__freeback {
+  justify-self: center; display: inline-flex; align-items: center; gap: 6px; margin: 2px auto 0;
+  padding: 6px 12px; border-radius: 999px; border: 0; background: var(--surface-3); color: var(--text);
+  font: inherit; font-weight: 750; font-size: 14px; cursor: pointer;
+}
+.train__freeback svg { width: 16px; height: 16px; }
