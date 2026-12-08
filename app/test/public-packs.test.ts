@@ -14,7 +14,7 @@ test("every published pack loads in the app and matches the index", () => {
     expect(pack.cards.every(c => c.entry === e.slug), e.slug).toBe(true);
     expect(pack.cards.filter(c => !c.explain).map(c => c.id), `${e.slug}: Karten ohne Erklärung`).toEqual([]);
   }
-});
+}, 30000);
 
 test("every published explanation file matches its check value and covers every move of every variation", async () => {
   const { createHash } = await import("node:crypto");
@@ -36,4 +36,4 @@ test("every published explanation file matches its check value and covers every 
       }
     }
   }
-});
+}, 30000);

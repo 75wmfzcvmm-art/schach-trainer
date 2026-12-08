@@ -99,20 +99,48 @@ describe("grade", () => {
   });
 });
 
+describe("SessionQueue – wie Karteikarten: 3× in Folge richtig", () => {
+  const all = () => true;
+  test("a card comes back after one round until it was right three times in a row", () => {
+    const [a, b] = [card(), card()];
+    const q = new SessionQueue([a, b]);
+    const order: string[] = [];
+    for (let c = q.next(all); c; c = q.next(all)) { order.push(c === a ? "a" : "b"); q.record(c, true); }
+    expect(order).toEqual(["a", "b", "a", "b", "a", "b"]);
+  });
+  test("a mistake starts the count again", () => {
+    const a = card();
+    const q = new SessionQueue([a]);
+    const results = [true, true, false, true, true, true];
+    let n = 0;
+    for (let c = q.next(all); c; c = q.next(all)) q.record(c, results[n++]);
+    expect(n).toBe(6);
+  });
+  test("progress counts every attempt still needed", () => {
+    const [a, b] = [card(), card()];
+    const q = new SessionQueue([a, b]);
+    expect(q.progress).toEqual({ done: 0, total: 6 });
+    const c = q.next(all)!; q.record(c, true);
+    expect(q.progress).toEqual({ done: 1, total: 6 });
+    const d = q.next(all)!; q.record(d, false);       // Fehler: wieder 3 nötig → Gesamt wächst um 1
+    expect(q.progress).toEqual({ done: 2, total: 7 });
+  });
+});
+
 describe("SessionQueue", () => {
   test("wrong cards repeat at end", () => {
     const [a, b] = [card(), card()];
     const q = new SessionQueue([a, b]);
     expect(q.next(() => true)?.id).toBe(a.id);
-    q.again(a);
+    q.record(a, false);
     expect(q.next(() => true)?.id).toBe(b.id);
+    q.record(b, true);
     expect(q.next(() => true)?.id).toBe(a.id);
-    expect(q.next(() => true)).toBeUndefined();
   });
   test("session skips card removed by pack update", () => {
     const [a, b] = [card(), card()];
     const q = new SessionQueue([a, b]);
     expect(q.next(id => id !== a.id)?.id).toBe(b.id);
-    expect(q.total).toBe(1);
+    expect(q.progress.total).toBe(3);
   });
 });

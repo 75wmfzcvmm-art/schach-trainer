@@ -9,7 +9,7 @@ import { applyUci } from "../../core/ids";
 import { SIDE_LABEL, TYPE_LABEL } from "../../core/labels";
 import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
 import { mistakeSummary } from "../../core/mistakes";
-import { SessionQueue } from "../../core/scheduler";
+import { SessionQueue, STREAK_TO_FINISH } from "../../core/scheduler";
 import { CardSession, cardLine } from "../../core/session";
 import { OpeningCharacter } from "../components/OpeningCharacter";
 import { say, setVoiceAccent, type PhraseCategory } from "../../core/voice";
@@ -284,12 +284,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       if (result !== "wrong") stats.current.correct++;
       const g = await deps.grade(card, result, Date.now() - cardStart);
       if (g.mastered) stats.current.mastered++;
-      if (result === "wrong") queue.current.again(card);
-    } else if (practice) {
-      queue.current.again(card);
     }
+    // Wie Karteikarten: erst nach 3× hintereinander fehlerfrei ist die Karte für heute fertig.
+    const clean = !practice && !session.revealed && session.mistakes === 0;
+    queue.current.record(card, clean);
     setDone(d => d + 1);
-    queue.current.solved();
     if (result === "correct" && !practice) {
       setCombo(c => c + 1);
       deps.onCombo?.(combo + 1);
@@ -395,8 +394,10 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   }
 
   if (!card || !session) return <main class="screen screen--full" />;
-  // Die gerade gelöste Karte zählt schon zu „done“ – nicht doppelt zählen, solange sie noch angezeigt wird.
-  const total = done + queue.current.remaining + (phase === "solved" ? 0 : 1);
+  // Fortschritt = Versuche, die bis „alles 3× in Folge richtig“ noch nötig sind (done hält nur die Anzeige frisch).
+  void done;
+  const progress = queue.current.progress;
+  const streakNow = queue.current.streakOf(card.id);
   const turn = fen.split(" ")[1] === "b" ? "black" : "white";
   const canMove = phase === "play" || phase === "practice";
   const timeFrac = deps.timeLimitMs && phase === "play" ? Math.min(1, (now - cardStart) / deps.timeLimitMs) : 0;
@@ -420,8 +421,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     <main class="screen screen--full train">
       <div class="train__top">
         <button class="icon-btn" aria-label="Training beenden" onClick={() => { token.current++; deps.onExit?.(); }}><X /></button>
-        <div class="session-bar" role="progressbar" aria-valuenow={done} aria-valuemax={total} aria-label={`${done} von ${total}`}>
-          <div class="session-bar__fill" style={{ width: `${(done / total) * 100}%` }} />
+        <div class="session-bar" role="progressbar" aria-valuenow={progress.done} aria-valuemax={progress.total} aria-label={`${progress.done} von ${progress.total}`}>
+          <div class="session-bar__fill" style={{ width: `${(progress.done / Math.max(1, progress.total)) * 100}%` }} />
         </div>
         <span class={`combo ${combo >= 2 ? "combo--on" : ""}`} aria-label={`${combo} in Folge`}>×{combo}</span>
       </div>
@@ -430,7 +431,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       <header class="train__head">
         <OpeningCharacter slug={card.entry} color={card.side} name={card.openingName} size={40} />
         <div class="train__headtext">
-        <span class="eyebrow">{TYPE_LABEL[card.type]} · {SIDE_LABEL[card.side]} am Zug{!card.works ? " · geht das hier?" : ""}</span>
+        <span class="eyebrow">{TYPE_LABEL[card.type]} · {SIDE_LABEL[card.side]} am Zug{!card.works ? " · geht das hier?" : ""}
+          <span class="train__streak" aria-label={`${streakNow} von ${STREAK_TO_FINISH} in Folge richtig`}>{" · "}{Array.from({ length: STREAK_TO_FINISH }, (_, i) => (i < streakNow ? "●" : "○")).join("")}</span></span>
         <h1 class="title-md">{card.variation || card.openingName}</h1>
         </div>
       </header>

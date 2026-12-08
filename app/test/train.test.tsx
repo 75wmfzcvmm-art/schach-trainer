@@ -66,7 +66,7 @@ describe("Train", () => {
     await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "correct", expect.any(Number)));
     await new Promise(r => setTimeout(r, 60));
     expect(screen.queryByText("Zweite Karte")).toBeNull();
-    expect(screen.getByRole("progressbar", { name: "1 von 2" })).toBeTruthy();
+    expect(screen.getByRole("progressbar", { name: "1 von 6" })).toBeTruthy();   // 2 Karten × 3 in Folge
     fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
     await waitFor(() => expect(screen.getByText("Zweite Karte")).toBeTruthy());
   });
@@ -294,7 +294,10 @@ describe("Train", () => {
     expect(screen.getByTestId("board").dataset.fen).toBe(solvedFen);
     expect(screen.queryByRole("button", { name: "Zurück zur Lösung" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
-    await waitFor(() => expect(d.onFinish).toHaveBeenCalled());
+    // Karteikarten-Prinzip: dieselbe Karte kommt wieder (erst 1 von 3 in Folge richtig)
+    await waitFor(() => expect(movable()).toBe(true));
+    expect(screen.getByLabelText("1 von 3 in Folge richtig")).toBeTruthy();
+    expect(d.onFinish).not.toHaveBeenCalled();
   });
 
   test("the eval bar rates the freely played position", async () => {
@@ -368,6 +371,18 @@ describe("Train", () => {
     await waitFor(() => expect(movable()).toBe(true));
     move("f3d4"); await waitFor(() => expect(movable()).toBe(true)); move("e1g1");
     fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));
+    // Weiter, bis jede Karte 3× hintereinander fehlerfrei war: Linie noch 2×, Falle noch 2×
+    for (let round = 0; round < 4 && !(d.onFinish as ReturnType<typeof vi.fn>).mock.calls.length; round++) {
+      await waitFor(() => expect(movable()).toBe(true));
+      if (screen.queryByText("Zweite Karte")) {
+        move("e2e4"); await waitFor(() => expect(movable()).toBe(true));
+        move("g1f3"); await waitFor(() => expect(movable()).toBe(true));
+        move("f1c4");
+      } else {
+        move("f3d4"); await waitFor(() => expect(movable()).toBe(true)); move("e1g1");
+      }
+      fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));
+    }
     await waitFor(() => expect(d.onFinish).toHaveBeenCalled());
     const summary = (d.onFinish as ReturnType<typeof vi.fn>).mock.calls[0][0];
     expect(summary).toMatchObject({ total: 2, correct: 1 });

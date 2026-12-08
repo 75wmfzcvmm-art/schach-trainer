@@ -89,23 +89,45 @@ export function grade(state: CardState | undefined, result: Result, elapsedMs: n
   return { ...next, lastResult: result, introduced: state?.introduced ?? now };
 }
 
-/** Reihenfolge innerhalb einer Sitzung: falsche Karten kommen am Ende noch einmal; entfernte Karten werden übersprungen. */
+/**
+ * Reihenfolge innerhalb einer Sitzung, wie bei Karteikarten: Jede Karte kommt nach einer Runde wieder, bis sie
+ * STREAK_TO_FINISH-mal hintereinander fehlerfrei gelöst ist; ein Fehler setzt den Zähler zurück.
+ * Entfernte Karten werden übersprungen.
+ */
+export const STREAK_TO_FINISH = 3;
+
 export class SessionQueue {
   private queue: Card[];
+  private streak = new Map<string, number>();
+  private current: Card | null = null;
   private done = 0;
   constructor(cards: Card[]) { this.queue = [...cards]; }
 
   next(exists: (id: string) => boolean): Card | undefined {
     while (this.queue.length) {
       const c = this.queue.shift()!;
-      if (exists(c.id)) return c;
+      if (exists(c.id)) { this.current = c; return c; }
     }
+    this.current = null;
     return undefined;
   }
 
-  again(c: Card): void { this.queue.push(c); }
-  solved(): void { this.done++; }
-  get remaining(): number { return this.queue.length; }
-  /** Karten insgesamt (erledigt + offen), für die Fortschrittsleiste. */
-  get total(): number { return this.done + this.queue.length + 1; }
+  /** Ergebnis eines Versuchs: fehlerfrei zählt hoch, sonst zurück auf 0; nicht fertig → ans Ende. */
+  record(c: Card, clean: boolean): void {
+    const n = clean ? (this.streak.get(c.id) ?? 0) + 1 : 0;
+    this.streak.set(c.id, n);
+    this.done++;
+    this.current = null;
+    if (n < STREAK_TO_FINISH) this.queue.push(c);
+  }
+
+  /** Wie oft diese Karte schon hintereinander richtig war. */
+  streakOf(id: string): number { return this.streak.get(id) ?? 0; }
+
+  /** Versuche erledigt / insgesamt nötig (für die Fortschrittsleiste). */
+  get progress(): { done: number; total: number } {
+    const need = (c: Card) => STREAK_TO_FINISH - (this.streak.get(c.id) ?? 0);
+    const open = [...this.queue, ...(this.current ? [this.current] : [])];
+    return { done: this.done, total: this.done + open.reduce((a, c) => a + need(c), 0) };
+  }
 }
