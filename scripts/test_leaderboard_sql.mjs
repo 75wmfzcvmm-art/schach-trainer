@@ -31,8 +31,14 @@ assert.equal((await asAnon("select public.lb_check_in($1, $2, current_date) as s
 await db.query("insert into public.lb_days values ($1, current_date - 1), ($1, current_date - 2)", [a.id]);
 const b = await reg("Mama_K");
 await db.query("insert into public.lb_days values ($1, current_date), ($1, current_date - 2), ($1, current_date - 3)", [b.id]);
+// Rangliste nach Rekord „Karten in Folge“; nur steigend, unmögliche Werte abgelehnt
+assert.equal((await asAnon("select public.lb_report_combo($1, $2, 12) as c", [b.id, b.secret]))[0].c, 12);
+assert.equal((await asAnon("select public.lb_report_combo($1, $2, 5) as c", [b.id, b.secret]))[0].c, 12, "Rekord sinkt nicht");
+assert.equal((await asAnon("select public.lb_report_combo($1, $2, 7) as c", [a.id, a.secret]))[0].c, 7);
+await fails("select public.lb_report_combo($1, $2, 5000)", [a.id, a.secret], "combo_out_of_range");
+await fails("select public.lb_report_combo($1, $2, 3)", [a.id, "falsch"], "not_allowed");
 let top = await asAnon("select * from public.lb_top(10, $1)", [b.id]);
-assert.deepEqual(top.map(r => [r.rank, r.name, r.streak, r.me]), [[1, "Tobias", 3, false], [2, "Mama_K", 1, true]]);
+assert.deepEqual(top.map(r => [r.rank, r.name, r.combo, r.streak, r.me]), [[1, "Mama_K", 12, 1, true], [2, "Tobias", 7, 3, false]]);
 await fails("select * from public.lb_players", [], "permission denied");
 await fails("select * from public.lb_days", [], "permission denied");
 await fails("select public.lb_streak($1)", [a.id], "permission denied");

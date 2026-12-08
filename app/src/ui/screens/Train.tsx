@@ -45,6 +45,8 @@ export interface TrainDeps {
   timeLimitMs?: number;
   /** Bewertung der gezeigten Stellung für den Balken neben dem Brett (fehlt: kein Balken). */
   evaluate?(fen: string): Promise<Evaluation>;
+  /** Aktuelle Folge richtig gelöster Karten (für die Rangliste). */
+  onCombo?(combo: number): void;
   /** Erklärung eines Zugs aus der Erklärungsdatei der Eröffnung (Linien-Karten). */
   note?(fen: string, uci: string): MoveNote | undefined;
   Board?: ComponentType<BoardProps>;
@@ -288,7 +290,10 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     }
     setDone(d => d + 1);
     queue.current.solved();
-    if (result === "correct" && !practice) setCombo(c => c + 1);
+    if (result === "correct" && !practice) {
+      setCombo(c => c + 1);
+      deps.onCombo?.(combo + 1);
+    }
     playSound("correct");
     // Kein automatischer Wechsel mehr: „Weiter“ führt zur nächsten Karte, vorher kann man die Züge durchblättern.
     if (!card.works && card.pattern) {

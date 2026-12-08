@@ -1,13 +1,13 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { getMeta, resetDb } from "../src/data/db";
 import {
-  checkIn, errorText, flushCheckIns, getPlayer, leaderboardEnabled, registerName, removeMe, renameMe,
+  checkIn, errorText, flushCheckIns, reportCombo, getPlayer, leaderboardEnabled, registerName, removeMe, renameMe,
   setLeaderboardConfig, setLeaderboardFetcher, topList, validName,
 } from "../src/core/leaderboard";
 
 /** Nachbildung der Supabase-Funktionen (gleiche Fehlermeldungen wie supabase/leaderboard.sql). */
 function fakeServer() {
-  const players = new Map<string, { secret: string; name: string; days: Set<string> }>();
+  const players = new Map<string, { secret: string; name: string; days: Set<string>; combo?: number }>();
   let online = true;
   const calls: string[] = [];
   const fetcher = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
@@ -28,9 +28,10 @@ function fakeServer() {
     if (!["lb_top"].includes(fn) && !auth()) return err("not_allowed");
     if (fn === "lb_rename") { if (taken(b.p_name)) return err("name_taken"); players.get(b.p_id)!.name = b.p_name; return ok(null); }
     if (fn === "lb_remove") { players.delete(b.p_id); return ok(null); }
+    if (fn === "lb_report_combo") { const p = players.get(b.p_id)!; p.combo = Math.max(p.combo ?? 0, b.p_combo); return ok(p.combo); }
     if (fn === "lb_check_in") { players.get(b.p_id)!.days.add(b.p_day); return ok(players.get(b.p_id)!.days.size); }
     if (fn === "lb_top") {
-      return ok([...players.entries()].map(([id, p], i) => ({ rank: i + 1, name: p.name, streak: p.days.size, best: p.days.size, me: id === b.p_id })));
+      return ok([...players.entries()].map(([id, p], i) => ({ rank: i + 1, name: p.name, combo: p.combo ?? 0, streak: p.days.size, me: id === b.p_id })));
     }
     return err("unknown");
   });
@@ -91,10 +92,24 @@ test("days before choosing a name are not lost", async () => {
 test("top list marks my own row; rename and remove", async () => {
   await registerName("Tobias");
   const rows = await topList(5);
-  expect(rows).toEqual([{ rank: 1, name: "Tobias", streak: 0, best: 0, me: true }]);
+  expect(rows).toEqual([{ rank: 1, name: "Tobias", combo: 0, streak: 0, me: true }]);
   await renameMe("Tobi");
   expect((await getPlayer())?.name).toBe("Tobi");
   await removeMe();
   expect(await getPlayer()).toBeFalsy();
   expect(server.players.size).toBe(0);
+});
+
+test("a new record of cards in a row is reported, lower ones are not; offline it is sent later", async () => {
+  await registerName("Tobias");
+  await reportCombo(3);
+  expect(server.players.get("id-1")!.combo).toBe(3);
+  const before = server.calls.length;
+  await reportCombo(2);
+  expect(server.calls.length).toBe(before);              // kein neuer Rekord → nichts senden
+  server.setOnline(false);
+  await reportCombo(7);
+  server.setOnline(true);
+  await flushCheckIns();
+  expect(server.players.get("id-1")!.combo).toBe(7);
 });

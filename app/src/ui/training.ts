@@ -3,7 +3,7 @@ import { signal } from "@preact/signals";
 import { EVAL } from "../core/config";
 import { engine } from "../core/engine";
 import { makeEvaluator } from "../core/evaluate";
-import { checkIn } from "../core/leaderboard";
+import { checkIn, reportCombo } from "../core/leaderboard";
 import { dayKey } from "../core/progress";
 import { loadNotes, noteKey, type MoveNote } from "../data/notes";
 import { currentStreak, isMastered, recordSolved } from "../core/progress";
@@ -83,6 +83,7 @@ export async function trainDeps(): Promise<TrainDeps> {
     timeLimitMs: settings.timeMode ? settings.timeLimitSec * 1000 : undefined,
     evaluate: settings.evalBar ? evaluatePosition : undefined,
     note: (fen, uci) => notes.get(noteKey(fen, uci)),
+    onCombo: combo => { void reportCombo(combo).catch(() => undefined); },
     ...moveTimings(settings.moveSpeed),
   };
 }

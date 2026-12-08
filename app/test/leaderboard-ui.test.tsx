@@ -24,8 +24,8 @@ function serve() {
     if (fn === "lb_check_in") { days.get(b.p_id)!.add(b.p_day); return ok(days.get(b.p_id)!.size); }
     if (fn === "lb_remove") { names.delete(b.p_id); return ok(null); }
     if (fn === "lb_top") {
-      return ok([{ rank: 1, name: "Gegnerin", streak: 9, best: 12, me: false },
-        ...[...names.entries()].map(([id, n]) => ({ rank: 2, name: n, streak: days.get(id)!.size, best: 3, me: id === b.p_id }))]);
+      return ok([{ rank: 1, name: "Gegnerin", combo: 42, streak: 9, me: false },
+        ...[...names.entries()].map(([id, n]) => ({ rank: 2, name: n, combo: 12, streak: days.get(id)!.size, me: id === b.p_id }))]);
     }
     return ok(null);
   }));
@@ -54,6 +54,8 @@ test("first you pick a name, then you see the ranking with your own row", async 
   fireEvent.click(screen.getByRole("button", { name: "Mitmachen" }));
   expect(await screen.findByText("Gegnerin")).toBeTruthy();
   expect(screen.getByText("Tobias").closest(".lb-row")!.className).toContain("lb-row--me");
+  expect(screen.getByText("Gegnerin").closest(".lb-row")!.textContent).toContain("42");
+  expect(screen.getByText(/Karten in Folge/)).toBeTruthy();
 });
 
 test("a solved card reports today's training to the leaderboard", async () => {

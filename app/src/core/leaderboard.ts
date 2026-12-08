@@ -2,7 +2,8 @@
 import { getMeta, putMeta } from "../data/db";
 
 export interface Player { id: string; secret: string; name: string }
-export interface Row { rank: number; name: string; streak: number; best: number; me: boolean }
+/** combo = Rekord „Karten in Folge richtig“, streak = Tage in Folge. */
+export interface Row { rank: number; name: string; combo: number; streak: number; me: boolean }
 
 interface Config { url?: string; key?: string }
 let config: Config = { url: import.meta.env.VITE_SUPABASE_URL, key: import.meta.env.VITE_SUPABASE_ANON_KEY };
@@ -87,10 +88,24 @@ export async function checkIn(day: string): Promise<void> {
   await flushCheckIns();
 }
 
+/** Neuer Rekord „Karten in Folge“: nur wenn höher als der bisher gemeldete; ohne Netz später. */
+export async function reportCombo(combo: number): Promise<void> {
+  if (!leaderboardEnabled() || combo <= ((await getMeta<number>("lbBestCombo")) ?? 0)) return;
+  await putMeta("lbBestCombo", combo);
+  await putMeta("lbComboPending", true);
+  await flushCheckIns();
+}
+
 export async function flushCheckIns(): Promise<void> {
   if (!leaderboardEnabled()) return;
   const me = await getPlayer();
   if (!me) return;
+  if (await getMeta<boolean>("lbComboPending")) {
+    try {
+      await rpc("lb_report_combo", { p_id: me.id, p_secret: me.secret, p_combo: (await getMeta<number>("lbBestCombo")) ?? 0 });
+      await putMeta("lbComboPending", false);
+    } catch { /* später nochmal */ }
+  }
   let pending = (await getMeta<string[]>("lbPending")) ?? [];
   for (const day of [...pending]) {
     try {

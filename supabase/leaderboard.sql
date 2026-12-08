@@ -97,16 +97,31 @@ begin
   return v_streak;
 end $$;
 
--- Rangliste: die besten p_limit (höchstens 100) nach Serie, dann Bestwert, dann früher angemeldet; dazu die eigene Zeile.
-create or replace function public.lb_top(p_limit int, p_id uuid default null)
-returns table (rank int, name text, streak int, best int, me boolean)
+-- Rekord „Karten in Folge richtig“: nur steigend, unmögliche Werte abgelehnt.
+alter table public.lb_players add column if not exists best_combo int not null default 0;
+
+create or replace function public.lb_report_combo(p_id uuid, p_secret text, p_combo int) returns int
+language plpgsql volatile security definer set search_path = public as $$
+declare v int;
+begin
+  perform lb_auth(p_id, p_secret);
+  if p_combo is null or p_combo < 0 or p_combo > 1000 then raise exception 'combo_out_of_range'; end if;
+  update lb_players set best_combo = greatest(best_combo, p_combo) where id = p_id returning best_combo into v;
+  return v;
+end $$;
+
+-- Rangliste: die besten p_limit (höchstens 100) nach Rekord Karten in Folge, dann Serie (Tage), dann früher
+-- angemeldet; dazu die eigene Zeile.
+drop function if exists public.lb_top(int, uuid);
+create function public.lb_top(p_limit int, p_id uuid default null)
+returns table (rank int, name text, combo int, streak int, me boolean)
 language sql stable security definer set search_path = public as $$
   with s as (
-    select p.id, p.name, lb_streak(p.id) as streak, p.best, p.created_at from lb_players p
+    select p.id, p.name, p.best_combo, lb_streak(p.id) as streak, p.created_at from lb_players p
   ), r as (
-    select s.*, (rank() over (order by s.streak desc, greatest(s.best, s.streak) desc, s.created_at asc))::int as rk from s
+    select s.*, (rank() over (order by s.best_combo desc, s.streak desc, s.created_at asc))::int as rk from s
   )
-  select r.rk, r.name, r.streak, greatest(r.best, r.streak), coalesce(r.id = p_id, false)
+  select r.rk, r.name, r.best_combo, r.streak, coalesce(r.id = p_id, false)
   from r
   where r.rk <= least(greatest(coalesce(p_limit, 10), 1), 100) or r.id = p_id
   order by r.rk, r.name
@@ -115,6 +130,6 @@ $$;
 -- Nur die öffentlichen Funktionen sind für die App aufrufbar.
 revoke all on function public.lb_valid_name(text), public.lb_hash(text), public.lb_auth(uuid, text), public.lb_streak(uuid),
   public.lb_register(text), public.lb_rename(uuid, text, text), public.lb_remove(uuid, text),
-  public.lb_check_in(uuid, text, date), public.lb_top(int, uuid) from public, anon, authenticated;
+  public.lb_check_in(uuid, text, date), public.lb_report_combo(uuid, text, int), public.lb_top(int, uuid) from public, anon, authenticated;
 grant execute on function public.lb_register(text), public.lb_rename(uuid, text, text), public.lb_remove(uuid, text),
-  public.lb_check_in(uuid, text, date), public.lb_top(int, uuid) to anon, authenticated;
+  public.lb_check_in(uuid, text, date), public.lb_report_combo(uuid, text, int), public.lb_top(int, uuid) to anon, authenticated;

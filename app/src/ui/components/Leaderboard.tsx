@@ -1,4 +1,4 @@
-import { Flame, Trophy } from "lucide-preact";
+import { Trophy, Zap } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import {
   errorText, flushCheckIns, getPlayer, leaderboardEnabled, registerName, renameMe, topList, validName,
@@ -48,7 +48,7 @@ function Rows({ rows }: { rows: Row[] }) {
         <li class={`lb-row ${r.me ? "lb-row--me" : ""}`}>
           <span class="lb-rank num">{MEDAL[r.rank - 1] ?? `${r.rank}.`}</span>
           <span class="lb-name">{r.name}</span>
-          <span class="lb-streak num"><Flame aria-hidden="true" />{r.streak}</span>
+          <span class="lb-streak num" aria-label={`${r.combo} Karten in Folge`}><Zap aria-hidden="true" />{r.combo}</span>
         </li>
       ))}
     </ol>
@@ -73,11 +73,11 @@ export function LeaderboardCard() {
   if (!enabled || player === undefined) return null;
   return (
     <section class="stack stack--sm">
-      <h2 class="eyebrow">Rangliste</h2>
+      <h2 class="eyebrow">Rangliste · Karten in Folge</h2>
       <div class="panel stack lb-card">
         {!player ? (
           <>
-            <p class="lb-intro"><Trophy aria-hidden="true" /> Wer hat die längste Serie? Wähle einen Namen und mach mit.</p>
+            <p class="lb-intro"><Trophy aria-hidden="true" /> Wer löst die meisten Karten in Folge richtig? Wähle einen Namen und mach mit.</p>
             <NamePicker action="register" onDone={() => void load()} />
           </>
         ) : error ? (

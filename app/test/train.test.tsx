@@ -321,6 +321,17 @@ describe("Train", () => {
     expect(voice.play.mock.calls.at(-1)![0]).not.toMatch(/voice\/it\//);
   });
 
+  test("every correct card in a row is reported for the leaderboard; a mistake starts over", async () => {
+    const onCombo = vi.fn();
+    const second = { ...example.cards[1], variation: "Zweite" } as Card;
+    render(<Train cards={[trap, second]} deps={deps({ onCombo, explainMs: 1 })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    await waitFor(() => expect(onCombo).toHaveBeenCalledWith(1));
+  });
+
   test("the card header shows the person of its opening", async () => {
     render(<Train cards={[trap]} deps={deps()} />);
     expect(await screen.findByRole("img", { name: /^Figur: Luca/ })).toBeTruthy();
