@@ -10,7 +10,11 @@ import phrases from "../src/data/phrases.json";
 
 const voice = { play: vi.fn((_s: string) => Promise.resolve()), stop: vi.fn() };
 setVoicePlayer(voice);
-const inCategory = (c: string, text: string) => phrases.some(p => p.category === c && text.includes(p.text));
+import accentPhrases from "../src/data/phrases-accent.json";
+// Gambi spricht bei Karten mit Landesbezug die Akzent-Fassung (z. B. „Sì, richtig!“) – beide gelten.
+const ownTexts = (id: string) => Object.values(accentPhrases as Record<string, Record<string, string>>).map(m => m[id]).filter(Boolean);
+const inCategory = (c: string, text: string) =>
+  phrases.some(p => p.category === c && [p.text, ...ownTexts(p.id)].some(t => text.includes(t)));
 import type { Card } from "../src/core/types";
 
 const trap = example.cards[0] as Card;
