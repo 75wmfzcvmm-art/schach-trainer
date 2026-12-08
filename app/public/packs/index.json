@@ -65,29 +65,40 @@
    "slug": "caro-kann-defense-advance-variation-white",
    "name": "Caro-Kann Defense: Advance Variation",
    "color": "white",
-   "counts": {},
-   "generated": "",
-   "hash": "",
+   "counts": {
+    "trap_punish": 5,
+    "trap_avoid": 42,
+    "key_move": 51,
+    "line": 48
+   },
+   "generated": "2026-12-08T05:50:07+00:00",
+   "hash": "a633e895261e1c15d1213f4ed5daded78e67097b84930a447683c26c4b13644b",
    "moves": [
     "e2e4",
     "c7c6",
     "d2d4",
     "d7d5",
     "e4e5"
-   ]
+   ],
+   "notes": "e5ae11fc197ce6f9e78df27302421907faf4533e15c3d616a2d54aed63f0ad8f"
   },
   {
    "slug": "london-system-white",
    "name": "London System",
    "color": "white",
-   "counts": {},
-   "generated": "",
-   "hash": "",
+   "counts": {
+    "trap_avoid": 2,
+    "key_move": 14,
+    "line": 39
+   },
+   "generated": "2026-12-08T06:09:16+00:00",
+   "hash": "f52f2b4a6fcd2de7e22b4aa107bf286afb0a38fc438a460d655b1b8e4c7b86ec",
    "moves": [
     "d2d4",
     "d7d5",
     "c1f4"
-   ]
+   ],
+   "notes": "c25f6d3eafda6dcb420d21a95613b81f83d94cb1bd65b0cf8c49d544beeb946a"
   },
   {
    "slug": "queens-gambit-white",
