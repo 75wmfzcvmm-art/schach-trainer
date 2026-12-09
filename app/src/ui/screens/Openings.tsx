@@ -14,6 +14,7 @@ import { VariationExplorer } from "../components/VariationViewer";
 import { loadNotes, type Notes } from "../../data/notes";
 import type { Evaluation } from "../../core/evaluate";
 import { evaluatePosition } from "../training";
+import { germanName, germanVariant } from "../../core/names";
 import { useCatalog, type EntryStats } from "../useCatalog";
 
 export function KingGlyph({ side }: { side: Side }) {
@@ -24,10 +25,10 @@ function Tile({ e, active, busy, stats, onOpen }: { e: PackIndexEntry; active: b
   const available = !!e.hash;
   const total = Object.values(e.counts).reduce((a, b) => a + (b ?? 0), 0);
   return (
-    <button class={`tile ${active ? "tile--active" : ""}`} onClick={onOpen} disabled={!available} aria-label={`${e.name}, ${SIDE_LABEL[e.color]}`}>
+    <button class={`tile ${active ? "tile--active" : ""}`} onClick={onOpen} disabled={!available} aria-label={`${germanName(e.name)}, ${SIDE_LABEL[e.color]}`}>
       <div class="tile__board">
-        <MiniBoard moves={e.moves} orientation={e.color} label={`Stellung ${e.name}`} />
-        <span class="tile__logo"><OpeningCharacter slug={e.slug} color={e.color} name={e.name} size={38} /></span>
+        <MiniBoard moves={e.moves} orientation={e.color} label={`Stellung ${germanName(e.name)}`} />
+        <span class="tile__logo"><OpeningCharacter slug={e.slug} color={e.color} name={germanName(e.name)} size={38} /></span>
         {active && (
           <div class="tile__ring">
             <ProgressRing value={stats?.total ? stats.mastered / stats.total : 0} size={34} stroke={4} label={`${stats?.mastered ?? 0} von ${stats?.total ?? 0} gemeistert`} />
@@ -36,7 +37,7 @@ function Tile({ e, active, busy, stats, onOpen }: { e: PackIndexEntry; active: b
         )}
       </div>
       <div class="tile__body">
-        <span class="tile__name">{e.name}</span>
+        <span class="tile__name">{germanName(e.name)}</span>
         <span class="tile__meta">
           <KingGlyph side={e.color} />
           {busy ? "lädt …" : !available ? "bald verfügbar" : active ? <span class="chip chip--mint">aktiv</span> : `${total} Karten`}
@@ -80,22 +81,22 @@ function Details({ e, active, busy, stats, onToggle, onClose }: { e: PackIndexEn
     setPicking(!all);
     if (all) void saveVariations([]);
   };
-  const short = (v: string) => v.replace(`${e.name}: `, "").replace(`${e.name.split(":")[0]}: `, "");
+  const short = (v: string) => germanVariant(v.replace(`${e.name}: `, "").replace(`${e.name.split(":")[0]}: `, ""));
   return (
-    <Sheet open onClose={onClose} title={e.name}>
+    <Sheet open onClose={onClose} title={germanName(e.name)}>
       <div class="stack">
         {active && <span class="chip chip--mint status-chip"><Check aria-hidden="true" />Wird trainiert</span>}
         <div class="row">
-          <MiniBoard moves={e.moves} orientation={e.color} label={`Stellung ${e.name}`} size={132} />
+          <MiniBoard moves={e.moves} orientation={e.color} label={`Stellung ${germanName(e.name)}`} size={132} />
           <div class="stack stack--sm grow">
-            <span class="row"><OpeningCharacter slug={e.slug} color={e.color} name={e.name} size={44} /> mit {SIDE_LABEL[e.color]}</span>
+            <span class="row"><OpeningCharacter slug={e.slug} color={e.color} name={germanName(e.name)} size={44} /> mit {SIDE_LABEL[e.color]}</span>
             {(Object.entries(e.counts) as [CardType, number][]).map(([t, n]) => (
               <span class="row row--between faint"><span>{TYPE_LABEL[t]}</span><span class="num">{n}</span></span>
             ))}
             {active && stats && <span class="faint">{stats.mastered} von {stats.total} gemeistert</span>}
           </div>
         </div>
-        <OpeningGuide slug={e.slug} color={e.color} name={e.name} />
+        <OpeningGuide slug={e.slug} color={e.color} name={germanName(e.name)} />
         {notes && notes.variations.length > 0 && (
           <section class="stack stack--sm">
             <h2 class="eyebrow">Varianten ansehen</h2>
@@ -140,7 +141,7 @@ function Details({ e, active, busy, stats, onToggle, onClose }: { e: PackIndexEn
 export function OpeningsGrid({ catalog, query }: { catalog: ReturnType<typeof useCatalog>; query: string }) {
   const { index, error, active, busy, stats, toggle, retry } = catalog;
   const [open, setOpen] = useState<string | null>(null);
-  const entries = useMemo(() => (index?.entries ?? []).filter(e => e.name.toLowerCase().includes(query.trim().toLowerCase())), [index, query]);
+  const entries = useMemo(() => (index?.entries ?? []).filter(e => `${e.name} ${germanName(e.name)}`.toLowerCase().includes(query.trim().toLowerCase())), [index, query]);
   if (error) return <EmptyState icon={<CloudDownload />} title="Katalog nicht erreichbar" text={error} action={<Button onClick={retry}>Nochmal versuchen</Button>} />;
   if (!index) return <div class="tile-grid">{[0, 1, 2, 3].map(() => <Skeleton h={190} r={18} />)}</div>;
   const openEntry = index.entries.find(e => e.slug === open);

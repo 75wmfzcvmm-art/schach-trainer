@@ -43,7 +43,7 @@ test("mini board places pieces from moves", () => {
 
 test("openings screen lists entries by color and marks unavailable", async () => {
   render(<OpeningsScreen />);
-  expect(await screen.findByText("Italian Game")).toBeTruthy();
+  expect(await screen.findByText("Italienische Partie")).toBeTruthy();
   expect(screen.getByText("Mit Weiß")).toBeTruthy();
   expect(screen.getByText("Mit Schwarz")).toBeTruthy();
   expect(screen.getByText("bald verfügbar")).toBeTruthy();
@@ -51,7 +51,7 @@ test("openings screen lists entries by color and marks unavailable", async () =>
 
 test("openings screen marks active entry immediately", async () => {
   render(<OpeningsScreen />);
-  fireEvent.click(await screen.findByRole("button", { name: /Italian Game/ }));
+  fireEvent.click(await screen.findByRole("button", { name: /Italienische Partie/ }));
   fireEvent.click(await screen.findByRole("button", { name: "Trainieren" }));
   expect(await screen.findByText("aktiv")).toBeTruthy();
   await waitFor(async () => expect((await loadSettings()).entries).toEqual([SLUG]));
@@ -59,7 +59,7 @@ test("openings screen marks active entry immediately", async () => {
 
 test("after choosing an opening the sheet confirms it and closes with Fertig", async () => {
   render(<OpeningsScreen />);
-  fireEvent.click(await screen.findByRole("button", { name: /Italian Game/ }));
+  fireEvent.click(await screen.findByRole("button", { name: /Italienische Partie/ }));
   fireEvent.click(await screen.findByRole("button", { name: "Trainieren" }));
   expect(await screen.findByText("Wird trainiert")).toBeTruthy();
   expect(screen.getByRole("button", { name: "Nicht mehr trainieren" })).toBeTruthy();
@@ -71,21 +71,21 @@ test("after choosing an opening the sheet confirms it and closes with Fertig", a
 test("variations: all by default, pick specific ones, back to all", async () => {
   pack = twoVariations;
   render(<OpeningsScreen />);
-  fireEvent.click(await screen.findByRole("button", { name: /Italian Game/ }));
+  fireEvent.click(await screen.findByRole("button", { name: /Italienische Partie/ }));
   fireEvent.click(await screen.findByRole("button", { name: "Trainieren" }));
   const all = await screen.findByRole("switch", { name: "Alle Varianten" });
   expect(all.getAttribute("aria-checked")).toBe("true");
   expect(screen.queryByRole("checkbox")).toBeNull();
 
   fireEvent.click(all);
-  fireEvent.click(await screen.findByRole("checkbox", { name: "Two Knights Defense" }));
+  fireEvent.click(await screen.findByRole("checkbox", { name: "Zweispringerspiel im Nachzug" }));
   await waitFor(async () => expect((await loadSettings()).variations[SLUG]).toEqual(["Italian Game: Two Knights Defense"]));
 
   fireEvent.click(screen.getByRole("button", { name: "Fertig" }));
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-  fireEvent.click(screen.getByRole("button", { name: /Italian Game/ }));
+  fireEvent.click(screen.getByRole("button", { name: /Italienische Partie/ }));
   expect((await screen.findByRole("switch", { name: "Alle Varianten" })).getAttribute("aria-checked")).toBe("false");
-  expect(((await screen.findByRole("checkbox", { name: "Two Knights Defense" })) as HTMLInputElement).checked).toBe(true);
+  expect(((await screen.findByRole("checkbox", { name: "Zweispringerspiel im Nachzug" })) as HTMLInputElement).checked).toBe(true);
 
   fireEvent.click(screen.getByRole("switch", { name: "Alle Varianten" }));
   await waitFor(async () => expect((await loadSettings()).variations[SLUG]).toEqual([]));
@@ -94,19 +94,19 @@ test("variations: all by default, pick specific ones, back to all", async () => 
 
 test("tiles and the opening sheet show the opening's person", async () => {
   render(<OpeningsScreen />);
-  await screen.findByText("Italian Game");
-  expect(screen.getByRole("img", { name: "Figur: Luca erklärt Italian Game" })).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: /Italian Game/ }));
+  await screen.findByText("Italienische Partie");
+  expect(screen.getByRole("img", { name: "Figur: Luca erklärt Italienische Partie" })).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: /Italienische Partie/ }));
   await screen.findByRole("dialog");
-  expect(screen.getAllByRole("img", { name: "Figur: Luca erklärt Italian Game" }).length).toBeGreaterThanOrEqual(2);
+  expect(screen.getAllByRole("img", { name: "Figur: Luca erklärt Italienische Partie" }).length).toBeGreaterThanOrEqual(2);
 });
 
 test("search filters entries", async () => {
   render(<OpeningsScreen />);
-  await screen.findByText("Italian Game");
+  await screen.findByText("Italienische Partie");
   fireEvent.input(screen.getByPlaceholderText("Eröffnung suchen"), { target: { value: "slav" } });
-  expect(screen.queryByText("Italian Game")).toBeNull();
-  expect(screen.getByText("Slav Defense")).toBeTruthy();
+  expect(screen.queryByText("Italienische Partie")).toBeNull();
+  expect(screen.getByText("Slawische Verteidigung")).toBeTruthy();
 });
 
 test("onboarding shown only on first start", async () => {
@@ -120,7 +120,7 @@ test("onboarding shown only on first start", async () => {
 
 test("each opening explains its basic moves step by step, read aloud by Gambi", async () => {
   render(<OpeningsScreen />);
-  fireEvent.click(await screen.findByRole("button", { name: /Italian Game/ }));
+  fireEvent.click(await screen.findByRole("button", { name: /Italienische Partie/ }));
   const guide = await screen.findByRole("region", { name: "So funktioniert die Eröffnung" });
   expect(guide.textContent).toContain("Die Italienische Partie");
   expect(guide.textContent).toContain("Luca erklärt");
@@ -136,7 +136,7 @@ test("each opening explains its basic moves step by step, read aloud by Gambi", 
 
 test("an opening with explanations offers to look at each variation", async () => {
   render(<OpeningsScreen />);
-  fireEvent.click(await screen.findByRole("button", { name: /Italian Game/ }));
+  fireEvent.click(await screen.findByRole("button", { name: /Italienische Partie/ }));
   expect(await screen.findByRole("heading", { name: "Varianten ansehen" })).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Giuoco Piano" }));
   expect(await screen.findByRole("region", { name: "Variante Giuoco Piano" })).toBeTruthy();
@@ -144,7 +144,7 @@ test("an opening with explanations offers to look at each variation", async () =
 
 test("the opening sheet lists strengths and weaknesses", async () => {
   render(<OpeningsScreen />);
-  fireEvent.click(await screen.findByRole("button", { name: /Italian Game/ }));
+  fireEvent.click(await screen.findByRole("button", { name: /Italienische Partie/ }));
   expect(await screen.findByRole("heading", { name: "Stärken" })).toBeTruthy();
   expect(screen.getByRole("heading", { name: "Schwächen" })).toBeTruthy();
 });

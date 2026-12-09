@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { playSound } from "../../core/audio";
 import { ATTEMPTS, REPLAY_MS, REPLAY_TOTAL_MS, REPLY_DELAY_MS } from "../../core/config";
 import { applyUci } from "../../core/ids";
-import { SIDE_LABEL, TYPE_LABEL } from "../../core/labels";
+import { TASK_LABEL } from "../../core/labels";
 import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
 import { mistakeSummary } from "../../core/mistakes";
 import { SessionQueue, STREAK_TO_FINISH } from "../../core/scheduler";
@@ -23,6 +23,7 @@ import { Coach, pickPhrase, type Mood } from "../components/Coach";
 import { StorageNotice } from "../components/StorageNotice";
 import { EvalBar } from "../components/EvalBar";
 import type { Evaluation } from "../../core/evaluate";
+import { germanName } from "../../core/names";
 import { noteSentence, type MoveNote } from "../../data/notes";
 
 export interface TrainSummary { total: number; correct: number; ms: number; newlyMastered: number }
@@ -177,13 +178,14 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     return f;
   })();
   // Während des Vorspiels nicht rechnen: sonst stauen sich die Aufträge, und die Bedrohung nach einem Fehlzug kommt zu spät.
-  const replaying = phase === "replay";
+  // Bewertet wird erst nach dem Lösen: beim Rätseln würde der Balken die Antwort verraten und kostet nur Rechenzeit.
+  const rating = phase === "solved" || phase === "shown";
   useEffect(() => {
-    if (!deps.evaluate || replaying) return;
+    if (!deps.evaluate || !rating) { setEvaluation(null); return; }
     let live = true;
     deps.evaluate(shownFen).then(e => { if (live) setEvaluation(e); }, () => { if (live) setEvaluation("error"); });
     return () => { live = false; };
-  }, [shownFen, replaying]);
+  }, [shownFen, rating]);
 
   function skip() {
     if (!session || phase !== "replay") return;
@@ -408,7 +410,10 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const turn = fen.split(" ")[1] === "b" ? "black" : "white";
   const canMove = phase === "play" || phase === "practice";
   const timeFrac = deps.timeLimitMs && phase === "play" ? Math.min(1, (now - cardStart) / deps.timeLimitMs) : 0;
-  const history = card.type === "line" ? "Ab Zug 1 – spiel deine Eröffnung." : formatMoves([...card.history, ...(card.setupMove ? [card.setupMove] : [])], card.history.length ? undefined : card.fen);
+  // Zugfolge einzeilig: bei langen Partien nur das Ende (das Brett zeigt den Rest)
+  const allMoves = card.type === "line" ? "" : formatMoves([...card.history, ...(card.setupMove ? [card.setupMove] : [])], card.history.length ? undefined : card.fen);
+  const tokens = allMoves.split(" ").filter(Boolean);
+  const history = tokens.length > 9 ? `… ${tokens.slice(-9).join(" ")}` : allMoves;
   // Nach dem Lösen (oder gezeigter Lösung) lassen sich alle Züge der Karte durchblättern.
   const reviewing = phase === "solved" || phase === "shown";
   const line = cardLine(card);
@@ -431,28 +436,30 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         <div class="session-bar" role="progressbar" aria-valuenow={progress.done} aria-valuemax={progress.total} aria-label={`${progress.done} von ${progress.total}`}>
           <div class="session-bar__fill" style={{ width: `${(progress.done / Math.max(1, progress.total)) * 100}%` }} />
         </div>
-        <span class={`combo ${combo >= 2 ? "combo--on" : ""}`} aria-label={`${combo} in Folge`}>×{combo}</span>
+        <span class="train__streak" aria-label={`${streakNow} von ${STREAK_TO_FINISH} in Folge richtig`}>
+          {Array.from({ length: STREAK_TO_FINISH }, (_, i) => <i key={i} class={i < streakNow ? "on" : ""} />)}
+        </span>
+        {combo >= 2 && <span class="combo combo--on" aria-label={`${combo} in Folge`}>×{combo}</span>}
       </div>
       <StorageNotice />
       {deps.timeLimitMs ? <div class="time-bar"><div style={{ width: `${(1 - timeFrac) * 100}%` }} /></div> : null}
       <header class="train__head">
-        <OpeningCharacter slug={card.entry} color={card.side} name={card.openingName} size={40} />
+        <OpeningCharacter slug={card.entry} color={card.side} name={germanName(card.openingName)} size={40} />
         <div class="train__headtext">
-        <span class="eyebrow">{TYPE_LABEL[card.type]} · {SIDE_LABEL[card.side]} am Zug{!card.works ? " · geht das hier?" : ""}
-          <span class="train__streak" aria-label={`${streakNow} von ${STREAK_TO_FINISH} in Folge richtig`}>{" · "}{Array.from({ length: STREAK_TO_FINISH }, (_, i) => (i < streakNow ? "●" : "○")).join("")}</span></span>
-        <h1 class="title-md">{card.variation || card.openingName}</h1>
+        <span class="eyebrow">{TASK_LABEL[card.type]}{!card.works ? " · geht das hier?" : ""}</span>
+        <h1 class="title-md">{germanName(card.variation || card.openingName)}</h1>
         </div>
       </header>
       <div class="train__board">
-        {deps.evaluate && evaluation !== "error" && (
-          <EvalBar horizontal whiteWin={evaluation?.whiteWin ?? 0.5} text={evaluation?.text ?? ""} orientation={card.side} />
-        )}
         <div>
           <Board fen={view.fen} orientation={card.side} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
             check={new Chess(view.fen).inCheck()}
             movable={canMove ? { color: turn, dests: session.dests() } : reviewing ? freeDests(view.fen) : null}
             onMove={(f, t) => void onMove(f, t)} hint={hintSquares} />
         </div>
+        {rating && evaluation && evaluation !== "error" && (
+          <EvalBar horizontal whiteWin={evaluation.whiteWin} text={evaluation.text} orientation={card.side} />
+        )}
       </div>
       {reviewing && (
         <div class="train__nav">
@@ -466,7 +473,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       {reviewing && free && (
         <button class="train__freeback" onClick={() => setFree(null)}><RotateCcw aria-hidden="true" /> Zurück zur Lösung</button>
       )}
-      <p class="train__moves faint">{history}</p>
+      {history && <p class="train__moves faint" title={allMoves}>{history}</p>}
       {card.type === "my_mistake" && (
         <p class="train__mistake">
           {mistakeSummary(card)}{" "}

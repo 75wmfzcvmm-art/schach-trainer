@@ -12,7 +12,7 @@ const notes = notesFixture as Notes;
 
 test("lists the variations and walks through one with explanations and warnings", async () => {
   render(<VariationExplorer notes={notes} color="white" name="Italian Game" Board={FakeBoard} />);
-  expect(screen.getByRole("button", { name: "Two Knights Defense" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Zweispringerspiel im Nachzug" })).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Giuoco Piano" }));
   expect(screen.getByText("0/3")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Nächster Zug" }));

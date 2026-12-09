@@ -9,6 +9,7 @@ import type { Side } from "../../core/types";
 import { noteKey, noteSentence, type MoveNote, type Notes, type Variation } from "../../data/notes";
 import { Board as RealBoard, type BoardProps } from "./Board";
 import { Button } from "./Button";
+import { germanVariant } from "../../core/names";
 import { EvalBar } from "./EvalBar";
 
 const STEP_MS = 3000;
@@ -18,7 +19,7 @@ const START = new Chess().fen();
 export function shortName(variation: string, opening: string): string {
   const base = opening.split(":")[0];
   const s = variation.replace(`${opening}: `, "").replace(`${base}: `, "");
-  return s === opening || s === base ? "Hauptlinie" : s;
+  return s === opening || s === base ? "Hauptlinie" : germanVariant(s);
 }
 
 interface Props {

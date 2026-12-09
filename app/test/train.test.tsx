@@ -221,29 +221,46 @@ describe("Train", () => {
     vi.restoreAllMocks();
   });
 
-  test("eval bar shows the evaluation next to the board", async () => {
-    render(<Train cards={[trap]} deps={deps({ evaluate: vi.fn(async () => ({ whiteWin: 0.7, text: "+1,2" })) })} />);
-    expect(await screen.findByRole("meter", { name: "Bewertung +1,2" })).toBeTruthy();
-  });
-
-  test("the eval bar waits for the end of the replay instead of rating every replayed position", async () => {
-    const evaluate = vi.fn(async () => ({ whiteWin: 0.5, text: "0,0" }));
-    render(<Train cards={[trap]} deps={deps({ evaluate, replayMs: 20 })} />);
+  test("while solving there is no eval bar and no engine work – it gives nothing away", async () => {
+    const evaluate = vi.fn(async () => ({ whiteWin: 0.7, text: "+1,2" }));
+    render(<Train cards={[trap]} deps={deps({ evaluate })} />);
     await waitFor(() => expect(movable()).toBe(true));
-    await waitFor(() => expect(evaluate).toHaveBeenCalled());
-    await new Promise(r => setTimeout(r, 30));
-    expect(evaluate).toHaveBeenCalledTimes(1);
-    expect((evaluate.mock.calls[0] as unknown as [string])[0]).toContain("2BnP3");
-  });
-
-  test("no eval bar without evaluation; an engine error hides it and the card stays playable", async () => {
-    const { unmount } = render(<Train cards={[trap]} deps={deps()} />);
-    await waitFor(() => expect(movable()).toBe(true));
+    await new Promise(r => setTimeout(r, 20));
     expect(screen.queryByRole("meter")).toBeNull();
-    unmount();
-    render(<Train cards={[trap]} deps={deps({ evaluate: vi.fn(async () => { throw new Error("Stockfish antwortet nicht."); }) })} />);
+    expect(evaluate).not.toHaveBeenCalled();
+  });
+
+  test("after solving the eval bar appears below the board", async () => {
+    const evaluate = vi.fn(async () => ({ whiteWin: 0.7, text: "+1,2" }));
+    render(<Train cards={[trap]} deps={deps({ evaluate, explainMs: 1 })} />);
     await waitFor(() => expect(movable()).toBe(true));
-    await waitFor(() => expect(screen.queryByRole("meter")).toBeNull());
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    const meter = await screen.findByRole("meter", { name: "Bewertung +1,2" });
+    const boardEl = screen.getByTestId("board");
+    expect(boardEl.compareDocumentPosition(meter) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  test("an engine error hides the eval bar and the card stays usable", async () => {
+    render(<Train cards={[trap]} deps={deps({ explainMs: 1, evaluate: vi.fn(async () => { throw new Error("Stockfish antwortet nicht."); }) })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    await screen.findByRole("button", { name: "Weiter" });
+    await new Promise(r => setTimeout(r, 20));
+    expect(screen.queryByRole("meter")).toBeNull();
+  });
+
+  test("the header says the task in plain words, without jargon or an empty combo", async () => {
+    render(<Train cards={[trap, example.cards[1] as Card]} deps={deps()} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    const head = document.querySelector(".train__head")!.textContent!;
+    expect(head).not.toMatch(/Linie|Schlüsselzug|Motiv|am Zug/);
+    expect(screen.queryByText("×0")).toBeNull();
+    expect(screen.queryByText(/Ab Zug 1/)).toBeNull();
+    expect(screen.getByLabelText("0 von 3 in Folge richtig")).toBeTruthy();
   });
 
   test("in a line Gambi explains each of your moves as the answer to the opponent's move", async () => {
@@ -377,7 +394,7 @@ describe("Train", () => {
     move("g1f3"); await waitFor(() => expect(movable()).toBe(true));
     move("f1c4");
     fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));
-    expect(await screen.findByText("Italian Game: Blackburne-Kostić Gambit")).toBeTruthy();
+    expect(await screen.findByText("Italienische Partie: Blackburne-Kostić Gambit")).toBeTruthy();
     await waitFor(() => expect(movable()).toBe(true));
     move("f3d4"); await waitFor(() => expect(movable()).toBe(true)); move("e1g1");
     fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));

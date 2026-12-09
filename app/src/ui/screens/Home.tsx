@@ -18,6 +18,7 @@ import { LeaderboardCard } from "../components/Leaderboard";
 import { navigate } from "../router";
 import { extraToday, learnMore, moreCount, startTraining } from "../training";
 import { buildSession, unseenCount } from "../../core/scheduler";
+import { germanName } from "../../core/names";
 import { entryStats } from "../useCatalog";
 
 export interface ActiveEntry { slug: string; name: string; color: Side; mastered: number; total: number }
@@ -37,7 +38,7 @@ export function backupDue(lastBackup: string | undefined, firstDay: string | und
 }
 
 const minutes = (cards: number) => { const m = Math.max(1, Math.round(cards * 0.4)); return m === 1 ? "1 Minute" : `${m} Minuten`; };
-const greeting = (h: number) => (h < 11 ? "Guten Morgen" : h < 18 ? "Hallo" : "Guten Abend");
+export const greeting = (h: number) => (h >= 4 && h < 11 ? "Guten Morgen" : h >= 11 && h < 18 ? "Hallo" : "Guten Abend");
 
 export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {
   data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void; onMore?: () => void;
@@ -100,7 +101,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {
               <button class="active-row" onClick={onOpenings}>
                 <ProgressRing value={e.total ? e.mastered / e.total : 0} label={`${e.mastered} von ${e.total} gemeistert`} size={40} stroke={5} />
                 <div class="grow">
-                  <span class="active-row__name"><OpeningCharacter slug={e.slug} color={e.color} name={e.name} size={26} /> {e.name}</span>
+                  <span class="active-row__name"><OpeningCharacter slug={e.slug} color={e.color} name={germanName(e.name)} size={26} /> {germanName(e.name)}</span>
                   <span class="faint">{e.mastered} von {e.total} gemeistert</span>
                 </div>
               </button>
