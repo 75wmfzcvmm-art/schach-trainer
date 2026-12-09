@@ -4,6 +4,8 @@ import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, Lightbulb,
 import type { ComponentType } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { playSound } from "../../core/audio";
+import { claimDailyCelebration } from "../../core/celebration";
+import { haptic, syncVibrationSetting } from "../../core/haptics";
 import { ATTEMPTS, REPLAY_MS, REPLAY_TOTAL_MS, REPLY_DELAY_MS } from "../../core/config";
 import { applyUci } from "../../core/ids";
 import { TASK_LABEL } from "../../core/labels";
@@ -20,6 +22,7 @@ import type { BadgeKind } from "../components/Badge";
 import { Board as RealBoard, type BoardProps } from "../components/Board";
 import { Button } from "../components/Button";
 import { Coach, pickPhrase, type Mood } from "../components/Coach";
+import { DailyCelebration } from "../components/DailyCelebration";
 import { StorageNotice } from "../components/StorageNotice";
 import { EvalBar } from "../components/EvalBar";
 import type { Evaluation } from "../../core/evaluate";
@@ -52,6 +55,8 @@ export interface TrainDeps {
   initialCombo?: number;
   /** Erklärung eines Zugs aus der Erklärungsdatei der Eröffnung (Linien-Karten). */
   note?(fen: string, uci: string): MoveNote | undefined;
+  /** true genau einmal am Tag, wenn mit dieser Karte das Tagesziel erreicht ist (Standard: Merker in Meta). */
+  claimCelebration?(): Promise<boolean>;
   Board?: ComponentType<BoardProps>;
 }
 
@@ -100,6 +105,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [done, setDone] = useState(0);
   const [cardStart, setCardStart] = useState(Date.now());
   const [now, setNow] = useState(Date.now());
+  const [celebrating, setCelebrating] = useState(false);
   const replayMs = deps.replayMs ?? REPLAY_MS;
   const replyMs = deps.replyMs ?? REPLY_DELAY_MS;
 
@@ -163,6 +169,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   }
 
   useEffect(() => { load(); return () => { token.current++; setVoiceAccent(null); }; }, []);
+  useEffect(() => { void syncVibrationSetting().catch(() => undefined); }, []);
   useEffect(() => {
     if (!deps.timeLimitMs || phase !== "play") return;
     const id = setInterval(() => setNow(Date.now()), 200);
@@ -215,6 +222,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (res.kind === "wrong") {
       setBadge({ square: to, kind: "wrong" });
       playSound("wrong");
+      haptic("error");
       if (session.isPractice) {
         // Nochmal falsch: Lösung erneut vorspielen, dann wieder selbst nachspielen.
         const t = token.current;
@@ -248,6 +256,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     show(intended.fen, shown);
     setBadge({ square: shown.slice(2, 4), kind: res.kind === "playable" ? "playable" : "correct" });
     playSound(intended.capture ? "capture" : "move");
+    // Der lösende Zug vibriert einmal als Erfolg (in solved), nicht zusätzlich als Zug.
+    if (!res.done) haptic("move");
     if (res.kind === "playable") setCoach({ mood: "neutral", text: `${say("alternative")} (${sanOf(before, expected)})` });
     // Linien: Gambi erklärt den eigenen Zug als Antwort auf den Gegnerzug.
     if (res.kind === "correct" && card.type === "line" && deps.note) {
@@ -291,6 +301,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       if (result !== "wrong") stats.current.correct++;
       const g = await deps.grade(card, result, Date.now() - cardStart);
       if (g.mastered) stats.current.mastered++;
+      // Nur gewertete Lösungen zählen fürs Tagesziel (siehe recordSolved); die Prüfung hält nichts auf.
+      if (result !== "wrong") void celebrateDailyGoal(token.current);
     }
     // Wie Karteikarten: erst nach 3× hintereinander fehlerfrei ist die Karte für heute fertig.
     const clean = !practice && !session.revealed && session.mistakes === 0;
@@ -302,6 +314,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       deps.onCombo?.(combo + 1);
     }
     playSound("correct");
+    haptic("success");
     // Kein automatischer Wechsel mehr: „Weiter“ führt zur nächsten Karte, vorher kann man die Züge durchblättern.
     if (!card.works && card.pattern) {
       setCoach({ mood: "happy", text: `Richtig! Hier funktioniert ${toGermanSan(card.pattern)} nicht.` });
@@ -318,6 +331,14 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       const intro = say(card.type === "trap_punish" || card.type === "trap_avoid" ? "explain_trap" : "explain");
       if (t === token.current) setCoach({ mood: "happy", text: `${intro} ${card.explain}` });
     }
+  }
+
+  /** Tagesziel mit dieser Karte erreicht: einmal am Tag kurz feiern (Vibration kam schon mit dem Lösen). */
+  async function celebrateDailyGoal(t: number) {
+    const claim = deps.claimCelebration ?? claimDailyCelebration;
+    if (!(await claim().catch(() => false))) return;
+    setCelebrating(true);
+    if (t === token.current) setCoach(c => ({ ...c, mood: "cheer" }));
   }
 
   function retry() {
@@ -448,6 +469,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         {combo >= 2 && <span class="combo combo--on" aria-label={`${combo} in Folge`}>×{combo}</span>}
       </div>
       <StorageNotice />
+      {celebrating && <DailyCelebration onDone={() => setCelebrating(false)} />}
       {deps.timeLimitMs ? <div class="time-bar"><div style={{ width: `${(1 - timeFrac) * 100}%` }} /></div> : null}
       <header class="train__head">
         <OpeningCharacter slug={card.entry} color={card.side} name={germanName(card.openingName)} size={40} />

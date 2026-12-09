@@ -19,6 +19,8 @@ export interface Settings {
   moveSpeed: number;
   /** Bewertungsbalken neben dem Brett. */
   evalBar: boolean;
+  /** Kurze Vibration bei Zug, Fehler und Erfolg (nur auf Geräten, die vibrieren können). */
+  vibration: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -36,6 +38,7 @@ export const DEFAULT_SETTINGS: Settings = {
   gambiVoice: true,
   moveSpeed: 3,
   evalBar: true,
+  vibration: true,
 };
 
 export async function loadSettings(): Promise<Settings> {

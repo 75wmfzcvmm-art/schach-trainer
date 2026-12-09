@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
-import { beforeEach, expect, test } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import { loadSettings, saveSettings, DEFAULT_SETTINGS } from "../src/core/settings";
 import { exportBackup } from "../src/core/backup";
 import { resetDb } from "../src/data/db";
@@ -59,4 +59,22 @@ test("eval bar can be switched off", async () => {
   render(<SettingsScreen />);
   fireEvent.click(await screen.findByRole("switch", { name: "Bewertungsbalken" }));
   await waitFor(async () => expect((await loadSettings()).evalBar).toBe(false));
+});
+
+test("the vibration switch only shows on devices that can vibrate and persists", async () => {
+  const vibrate = vi.fn(() => true);
+  Object.defineProperty(navigator, "vibrate", { value: vibrate, configurable: true, writable: true });
+  try {
+    render(<SettingsScreen />);
+    fireEvent.click(await screen.findByRole("switch", { name: "Vibration" }));
+    await waitFor(async () => expect((await loadSettings()).vibration).toBe(false));
+  } finally {
+    delete (navigator as { vibrate?: unknown }).vibrate;
+  }
+});
+
+test("without vibration support there is no vibration switch", async () => {
+  render(<SettingsScreen />);
+  await screen.findByRole("switch", { name: "Klang" });
+  expect(screen.queryByRole("switch", { name: "Vibration" })).toBeNull();
 });
