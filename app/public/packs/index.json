@@ -116,35 +116,48 @@
     "d2d4",
     "d7d5",
     "c2c4"
-   ]
+   ],
+   "notes": "38232af88c71ce4d927b125ee5e0dee09671faf19f5c2c478045dca874f277b5"
   },
   {
    "slug": "scotch-game-white",
    "name": "Scotch Game",
    "color": "white",
-   "counts": {},
-   "generated": "",
-   "hash": "",
+   "counts": {
+    "trap_punish": 8,
+    "trap_avoid": 46,
+    "key_move": 31,
+    "line": 45
+   },
+   "generated": "2026-12-09T16:51:16+00:00",
+   "hash": "38e88a8d026f42f8b88c8d91fdd3d0eff881f50c1e0b8424aa25b9485d3bffa2",
    "moves": [
     "e2e4",
     "e7e5",
     "g1f3",
     "b8c6",
     "d2d4"
-   ]
+   ],
+   "notes": "3b0c1db8218f4ba4d7e1d6eed6a757adc4b517149b91ab08fcc086e3c412fb5a"
   },
   {
    "slug": "vienna-game-white",
    "name": "Vienna Game",
    "color": "white",
-   "counts": {},
-   "generated": "",
-   "hash": "",
+   "counts": {
+    "trap_punish": 3,
+    "trap_avoid": 11,
+    "key_move": 43,
+    "line": 42
+   },
+   "generated": "2026-12-09T18:30:18+00:00",
+   "hash": "f3facc15ed83eaae26e931d38a04c85d28579fadd976d454565fc6250ab1aad1",
    "moves": [
     "e2e4",
     "e7e5",
     "b1c3"
-   ]
+   ],
+   "notes": "47507a4bd5595d3771387a40caf5b102199f02afe49558fee860f548564b9bb6"
   },
   {
    "slug": "caro-kann-defense-black",
@@ -187,66 +200,92 @@
    "slug": "sicilian-defense-black",
    "name": "Sicilian Defense",
    "color": "black",
-   "counts": {},
-   "generated": "",
-   "hash": "",
+   "counts": {
+    "trap_avoid": 3,
+    "key_move": 16,
+    "line": 45
+   },
+   "generated": "2026-12-09T18:50:07+00:00",
+   "hash": "998c6579cbc502ed109fe3e29d79dfc6709ae5abafa406d6f2239cff5c644d0f",
    "moves": [
     "e2e4",
     "c7c5"
-   ]
+   ],
+   "notes": "37297b4152e0d2e6da1c4324513ed9fbec4e93ed177618236718c24f20a9b7f8"
   },
   {
    "slug": "french-defense-black",
    "name": "French Defense",
    "color": "black",
-   "counts": {},
-   "generated": "",
-   "hash": "",
+   "counts": {
+    "trap_avoid": 5,
+    "key_move": 31,
+    "line": 48
+   },
+   "generated": "2026-12-09T19:12:46+00:00",
+   "hash": "f8b6f1e049564c642d9ac20f692cccdde5d87df61e2438f9cd0f66bea027a7bd",
    "moves": [
     "e2e4",
     "e7e6"
-   ]
+   ],
+   "notes": "adc54c0fc055dbc683e61a07a506ffc3bde3651164b9bb3e4c93ee76a27fc28e"
   },
   {
    "slug": "scandinavian-defense-black",
    "name": "Scandinavian Defense",
    "color": "black",
-   "counts": {},
-   "generated": "",
-   "hash": "",
+   "counts": {
+    "trap_avoid": 12,
+    "key_move": 26,
+    "line": 42
+   },
+   "generated": "2026-12-09T19:46:51+00:00",
+   "hash": "c2cee4d4f0ded7b0f47e754ec62a3cc97ec705cfb6e1d33848acb2714af3b393",
    "moves": [
     "e2e4",
     "d7d5"
-   ]
+   ],
+   "notes": "d605bab294079979ecbdaea5d10e05054882bc8a7dfd8fcdd1fb73823b0e8b5c"
   },
   {
    "slug": "italian-game-black",
    "name": "Italian Game",
    "color": "black",
-   "counts": {},
-   "generated": "",
-   "hash": "",
+   "counts": {
+    "trap_punish": 5,
+    "trap_avoid": 26,
+    "key_move": 63,
+    "line": 51
+   },
+   "generated": "2026-12-09T20:27:17+00:00",
+   "hash": "0ce41f7b6c5b1b508f24835310c6001304d4ba78e3f51232e757154aa5610d91",
    "moves": [
     "e2e4",
     "e7e5",
     "g1f3",
     "b8c6",
     "f1c4"
-   ]
+   ],
+   "notes": "3520b889049ec36bb97653622ea0af841042babd7499a7c315d1284a0f5da63a"
   },
   {
    "slug": "queens-gambit-declined-black",
    "name": "Queen's Gambit Declined",
    "color": "black",
-   "counts": {},
-   "generated": "",
-   "hash": "",
+   "counts": {
+    "trap_avoid": 2,
+    "key_move": 12,
+    "line": 35
+   },
+   "generated": "2026-12-09T20:41:56+00:00",
+   "hash": "ae9727969d39fb889a51bc1f918e1752d1597dce744cb7f9876b4b677f8dba0b",
    "moves": [
     "d2d4",
     "d7d5",
     "c2c4",
     "e7e6"
-   ]
+   ],
+   "notes": "8cc8397090da90aff4a4f5216657929d0920fc40481a15924f29935c0c6c9deb"
   },
   {
    "slug": "kings-indian-defense-black",
