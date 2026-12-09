@@ -6,7 +6,8 @@ import { dayKey } from "../src/core/progress";
 import { getPlayer, registerName, setLeaderboardConfig, setLeaderboardFetcher } from "../src/core/leaderboard";
 import type { Card } from "../src/core/types";
 import { getMeta, putMeta, resetDb } from "../src/data/db";
-import { LeaderboardCard } from "../src/ui/components/Leaderboard";
+import { TabBar } from "../src/ui/components/TabBar";
+import { RankingScreen } from "../src/ui/screens/Ranking";
 import { SettingsScreen } from "../src/ui/screens/Settings";
 import { trainDeps } from "../src/ui/training";
 
@@ -38,14 +39,30 @@ beforeEach(async () => {
   setLeaderboardConfig({ url: "https://test.supabase.co", key: "public-key" });
 });
 
-test("without access data the leaderboard card is not shown", () => {
+test("the Rangliste tab appears only when the leaderboard is set up, between Analyse and Einstellungen", () => {
+  const { unmount } = render(<TabBar current="home" onSelect={vi.fn()} />);
+  const labels = screen.getAllByRole("button").map(b => b.textContent);
+  expect(labels).toEqual(["Heute", "Eröffnungen", "Analyse", "Rangliste", "Einstellungen"]);
+  expect(document.querySelector(".tabbar")!.className).toContain("tabbar--5");
+  unmount();
   setLeaderboardConfig({ url: undefined, key: undefined });
-  const { container } = render(<LeaderboardCard />);
-  expect(container.textContent).toBe("");
+  render(<TabBar current="home" onSelect={vi.fn()} />);
+  expect(screen.queryByRole("button", { name: "Rangliste" })).toBeNull();
+  expect(screen.getAllByRole("button")).toHaveLength(4);
+});
+
+test("tapping the Rangliste tab opens the ranking", () => {
+  const go = vi.fn();
+  render(<TabBar current="ranking" onSelect={go} />);
+  const tab = screen.getByRole("button", { name: "Rangliste" });
+  expect(tab.getAttribute("aria-current")).toBe("page");
+  fireEvent.click(screen.getByRole("button", { name: "Heute" }));
+  expect(go).toHaveBeenCalledWith("home");
 });
 
 test("first you pick a name, then you see the ranking with your own row", async () => {
-  render(<LeaderboardCard />);
+  render(<RankingScreen />);
+  expect(screen.getByRole("heading", { name: "Rangliste" })).toBeTruthy();
   const input = await screen.findByLabelText("Dein Name für die Rangliste");
   fireEvent.input(input, { target: { value: "ab" } });
   fireEvent.click(screen.getByRole("button", { name: "Mitmachen" }));
@@ -55,7 +72,33 @@ test("first you pick a name, then you see the ranking with your own row", async 
   expect(await screen.findByText("Gegnerin")).toBeTruthy();
   expect(screen.getByText("Tobias").closest(".lb-row")!.className).toContain("lb-row--me");
   expect(screen.getByText("Gegnerin").closest(".lb-row")!.textContent).toContain("42");
-  expect(screen.getByText(/Karten in Folge/)).toBeTruthy();
+  expect(screen.getAllByText(/Karten in Folge/).length).toBeGreaterThan(0);
+});
+
+test("the ranking screen shows the whole list and your own place right away", async () => {
+  await registerName("Tobias");
+  const fetcher = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+    const b = JSON.parse(String(init?.body ?? "{}"));
+    if (!String(url).endsWith("/lb_top")) return new Response("null", { status: 200 });
+    const rows = Array.from({ length: 30 }, (_, i) => ({ rank: i + 1, name: `Spieler${i + 1}`, combo: 100 - i, streak: 1, me: false }));
+    return new Response(JSON.stringify([...rows, { rank: 57, name: "Tobias", combo: 12, streak: 3, me: b.p_id === "id-1" }]), { status: 200 });
+  });
+  setLeaderboardFetcher(fetcher);
+  render(<RankingScreen />);
+  expect(await screen.findByText("Spieler30")).toBeTruthy();   // nicht nur die ersten 5
+  expect(screen.getAllByRole("listitem")).toHaveLength(31);
+  expect(screen.getByText("Tobias").closest(".lb-row")!.className).toContain("lb-row--me");
+  expect(screen.getByText(/Dein Platz/).textContent).toContain("57");
+  const top = fetcher.mock.calls.map(([u, init]) => [String(u), JSON.parse(String(init?.body))]).find(([u]) => u.endsWith("/lb_top"))!;
+  expect(top[1].p_limit).toBe(100);
+  expect(screen.queryByLabelText("Dein Name für die Rangliste")).toBeNull();
+});
+
+test("the ranking screen says so when the list cannot load", async () => {
+  await registerName("Tobias");
+  setLeaderboardFetcher(vi.fn(async () => { throw new Error("net"); }));
+  render(<RankingScreen />);
+  expect(await screen.findByText(/Keine Verbindung/)).toBeTruthy();
 });
 
 test("a solved card reports today's training to the leaderboard", async () => {

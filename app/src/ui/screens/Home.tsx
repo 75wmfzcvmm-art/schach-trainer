@@ -15,7 +15,6 @@ import { ProgressRing } from "../components/ProgressRing";
 import { OpeningCharacter } from "../components/OpeningCharacter";
 import { StorageNotice } from "../components/StorageNotice";
 import { StreakFlame } from "../components/StreakFlame";
-import { LeaderboardCard } from "../components/Leaderboard";
 import { navigate } from "../router";
 import { extraToday, learnMore, moreCount, startTraining } from "../training";
 import { buildSession, unseenCount } from "../../core/scheduler";
@@ -35,17 +34,16 @@ export interface HomeData {
   combo?: number;
 }
 
+/** Eine schmale Zeile: Beschriftung · Balken · „7/10“. */
 function DailyGoal({ solved, goal }: { solved: number; goal: number }) {
   const done = solved >= goal;
   return (
     <div class={`daily ${done ? "daily--done" : ""}`}>
-      <div class="row row--between daily__label">
-        <span>{done ? <><Check aria-hidden="true" /> Tagesziel geschafft</> : "Tagesziel"}</span>
-        <span class="num">{Math.min(solved, goal)}/{goal}</span>
-      </div>
+      <span class="daily__label">{done ? <><Check aria-hidden="true" /> Tagesziel geschafft</> : "Tagesziel"}</span>
       <div class="daily__bar" role="progressbar" aria-label={`Tagesziel: ${solved} von ${goal}`} aria-valuenow={solved} aria-valuemax={goal}>
         <div style={{ transform: `scaleX(${Math.min(1, solved / goal)})` }} />
       </div>
+      <span class="daily__count num">{Math.min(solved, goal)}/{goal}</span>
     </div>
   );
 }
@@ -90,6 +88,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {
           <StreakFlame days={data.streak} />
         </div>
       </header>
+      {data.active.length > 0 && data.daily && <DailyGoal {...data.daily} />}
       <StorageNotice />
 
       {data.active.length === 0 ? (
@@ -117,17 +116,13 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {
         </section>
       )}
 
-      {data.active.length > 0 && data.daily && <DailyGoal {...data.daily} />}
-
       {data.backupDue && (
-        <section class="panel row backup-reminder">
+        <div class="backup-note">
           <Download aria-hidden="true" />
-          <div class="grow"><strong>Sichere deinen Fortschritt</strong><p class="faint">Der Speicher des Browsers kann verloren gehen.</p></div>
-          <Button size="sm" onClick={onBackup}>Sichern</Button>
-        </section>
+          <span class="grow">Sichere deinen Fortschritt, damit nichts verloren geht.</span>
+          <button type="button" class="backup-note__btn" onClick={onBackup}>Sichern</button>
+        </div>
       )}
-
-      <LeaderboardCard />
 
       {data.active.length > 0 && (
         <section class="stack stack--sm">

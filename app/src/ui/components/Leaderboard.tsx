@@ -1,11 +1,7 @@
-import { Trophy, Zap } from "lucide-preact";
-import { useEffect, useState } from "preact/hooks";
-import {
-  errorText, flushCheckIns, getPlayer, leaderboardEnabled, registerName, renameMe, topList, validName,
-  type Player, type Row,
-} from "../../core/leaderboard";
+import { Zap } from "lucide-preact";
+import { useState } from "preact/hooks";
+import { errorText, registerName, renameMe, validName, type Row } from "../../core/leaderboard";
 import { Button } from "./Button";
-import { Sheet } from "./Feedback";
 
 const MEDAL = ["🥇", "🥈", "🥉"];
 
@@ -41,61 +37,17 @@ export function NamePicker({ initial = "", action, onDone }: { initial?: string;
   );
 }
 
-function Rows({ rows }: { rows: Row[] }) {
+/** Ranglisten-Zeilen; die eigene Zeile ist hervorgehoben. */
+export function LeaderboardList({ rows }: { rows: Row[] }) {
   return (
-    <ol class="lb-list">
+    <ol class="lb-list" aria-label="Rangliste">
       {rows.map(r => (
-        <li class={`lb-row ${r.me ? "lb-row--me" : ""}`}>
+        <li key={`${r.rank}-${r.name}`} class={`lb-row ${r.me ? "lb-row--me" : ""}`} aria-current={r.me ? "true" : undefined}>
           <span class="lb-rank num">{MEDAL[r.rank - 1] ?? `${r.rank}.`}</span>
           <span class="lb-name">{r.name}</span>
           <span class="lb-streak num" aria-label={`${r.combo} Karten in Folge`}><Zap aria-hidden="true" />{r.combo}</span>
         </li>
       ))}
     </ol>
-  );
-}
-
-/** Rangliste auf „Heute“: erst Name wählen, dann Top 5 und der eigene Platz; „Alle anzeigen“ öffnet die Top 100. */
-export function LeaderboardCard() {
-  const [player, setPlayer] = useState<Player | null | undefined>(undefined);
-  const [rows, setRows] = useState<Row[] | null>(null);
-  const [all, setAll] = useState<Row[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const enabled = leaderboardEnabled();
-  const load = async () => {
-    const me = await getPlayer();
-    setPlayer(me ?? null);
-    if (!me) return;
-    await flushCheckIns().catch(() => undefined);
-    topList(5).then(r => { setRows(r); setError(null); }, e => setError(errorText(e)));
-  };
-  useEffect(() => { if (enabled) void load(); }, [enabled]);
-  if (!enabled || player === undefined) return null;
-  return (
-    <section class="stack stack--sm">
-      <h2 class="eyebrow">Rangliste · Karten in Folge</h2>
-      <div class="panel stack lb-card">
-        {!player ? (
-          <>
-            <p class="lb-intro"><Trophy aria-hidden="true" /> Wer löst die meisten Karten in Folge richtig? Wähle einen Namen und mach mit.</p>
-            <NamePicker action="register" onDone={() => void load()} />
-          </>
-        ) : error ? (
-          <p class="faint">{error}</p>
-        ) : !rows ? (
-          <p class="faint">Rangliste lädt …</p>
-        ) : (
-          <>
-            <Rows rows={rows} />
-            <Button size="sm" variant="ghost" onClick={() => topList(100).then(setAll, e => setError(errorText(e)))}>Alle anzeigen</Button>
-          </>
-        )}
-      </div>
-      {all && (
-        <Sheet open onClose={() => setAll(null)} title="Rangliste">
-          <Rows rows={all} />
-        </Sheet>
-      )}
-    </section>
   );
 }

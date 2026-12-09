@@ -72,3 +72,18 @@ test("theme styles do not transition width or height", () => {
   const css = themeCss.split("\n").filter(line => !line.startsWith(".dots span")).join("\n");
   expect(css).not.toMatch(/transition\s*:[^;]*(?:^|[,\s])(?:width|height)\b/i);
 });
+
+test("five tabs fit on a 375 px wide phone and stay at least 44 pt tall", () => {
+  // „Einstellungen“ ist in Nunito 800 bei 10 px ca. 65 px breit; eine Spalte hat (375 − 8) / 5 ≈ 73 px, davon 69 px Text
+  expect(css).toMatch(/\.tabbar--5\s*\{[^}]*grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
+  expect(css).toMatch(/\.tabbar--5\s*\{[^}]*padding-inline:\s*4px/);
+  const size = Number(/\.tabbar--5 \.tab\s*\{[^}]*font-size:\s*([\d.]+)px/.exec(css)?.[1]);
+  expect(size).toBeGreaterThanOrEqual(10);
+  expect(size).toBeLessThanOrEqual(10.5);
+});
+
+test("the small backup button is a full-size tap target and reacts when pressed", () => {
+  expect(css).toMatch(/\.backup-note__btn\s*\{[^}]*min-height:\s*44px/);
+  expect(css).toMatch(/\.backup-note__btn\s*\{[^}]*transition:\s*transform var\(--t-fast\) var\(--ease-out\)/);
+  expect(css).toMatch(/\.backup-note__btn:active\s*\{[^}]*transform:\s*scale\(0\.97\)/);
+});
