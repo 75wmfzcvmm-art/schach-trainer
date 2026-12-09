@@ -66,3 +66,9 @@ test("keyframes avoid tiny scale pops", () => {
 test("theme styles do not use transition all", () => {
   expect(themeCss).not.toMatch(/transition\s*:\s*all\b/i);
 });
+
+test("theme styles do not transition width or height", () => {
+  // Ausnahme: Seitenpunkte im Onboarding – scaleX würde die Pillenform verzerren, nur beim ersten Start zu sehen
+  const css = themeCss.split("\n").filter(line => !line.startsWith(".dots span")).join("\n");
+  expect(css).not.toMatch(/transition\s*:[^;]*(?:^|[,\s])(?:width|height)\b/i);
+});

@@ -44,7 +44,7 @@ function DailyGoal({ solved, goal }: { solved: number; goal: number }) {
         <span class="num">{Math.min(solved, goal)}/{goal}</span>
       </div>
       <div class="daily__bar" role="progressbar" aria-label={`Tagesziel: ${solved} von ${goal}`} aria-valuenow={solved} aria-valuemax={goal}>
-        <div style={{ width: `${Math.min(1, solved / goal) * 100}%` }} />
+        <div style={{ transform: `scaleX(${Math.min(1, solved / goal)})` }} />
       </div>
     </div>
   );
