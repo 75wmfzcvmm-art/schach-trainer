@@ -1,5 +1,6 @@
-import { BookOpen, Check, Download, Play, Shield, Sparkles } from "lucide-preact";
+import { BookOpen, Check, Download, Play, Shield, Sparkles, Zap } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
+import { loadCombo } from "../../core/combo";
 import { BACKUP_REMINDER_DAYS } from "../../core/config";
 import { currentStreak, dailyProgress, freezeCount, useFreezes } from "../../core/progress";
 import type { Side } from "../../core/types";
@@ -30,6 +31,8 @@ export interface HomeData {
   daily?: { solved: number; goal: number };
   /** Serienschutz auf Vorrat */
   freezes?: number;
+  /** Karten in Folge richtig, über Sitzungen hinweg */
+  combo?: number;
 }
 
 function DailyGoal({ solved, goal }: { solved: number; goal: number }) {
@@ -77,6 +80,11 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {
           {(data.freezes ?? 0) > 0 && (
             <span class="freeze" aria-label={`${data.freezes} Serienschutz`} title="Serienschutz: rettet deine Serie, wenn du einen Tag verpasst">
               <Shield aria-hidden="true" />{data.freezes}
+            </span>
+          )}
+          {(data.combo ?? 0) > 0 && (
+            <span class="combo-home num" aria-label={`${data.combo} Karten in Folge richtig`} title="Karten in Folge richtig – ein Fehler setzt sie zurück">
+              <Zap aria-hidden="true" />{data.combo}
             </span>
           )}
           <StreakFlame days={data.streak} />
@@ -146,9 +154,9 @@ async function loadHome(): Promise<HomeData> {
   // Verpasste Tage zuerst mit Serienschutz auffüllen, damit die Serie richtig angezeigt wird
   const saved = await useFreezes(new Date());
   if (saved) toast(saved === 1 ? "Dein Serienschutz hat deine Serie gerettet." : `${saved} Serienschutz haben deine Serie gerettet.`);
-  const [cards, states, settings, extra, streak, lastBackup, progress, daily, freezes] = await Promise.all([
+  const [cards, states, settings, extra, streak, lastBackup, progress, daily, freezes, combo] = await Promise.all([
     getTrainingCards(), getStates(), loadSettings(), extraToday(), currentStreak(), getMeta<string>("lastBackup"), getMeta<{ days: string[] }>("progress"),
-    dailyProgress(new Date()), freezeCount(),
+    dailyProgress(new Date()), freezeCount(), loadCombo(),
   ]);
   const session = buildSession(new Date(), cards, states, settings, extra);
   const stats = await entryStats({ cards, states });
@@ -156,7 +164,7 @@ async function loadHome(): Promise<HomeData> {
   const names = new Map(cards.filter(c => c.entry).map(c => [c.entry, { name: c.openingName, color: c.side }]));
   const due = session.filter(c => states.has(c.id)).length;
   return {
-    streak, daily, freezes, due, fresh: session.length - due, hour: new Date().getHours(), unseen, newPerDay: settings.newPerDay,
+    streak, daily, freezes, combo, due, fresh: session.length - due, hour: new Date().getHours(), unseen, newPerDay: settings.newPerDay,
     backupDue: backupDue(lastBackup, progress?.days[0], new Date()),
     active: settings.entries.map(slug => ({
       slug, name: names.get(slug)?.name ?? slug, color: names.get(slug)?.color ?? "white",

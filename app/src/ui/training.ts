@@ -3,6 +3,7 @@ import { signal } from "@preact/signals";
 import { EVAL } from "../core/config";
 import { engine } from "../core/engine";
 import { makeEvaluator } from "../core/evaluate";
+import { loadCombo, saveCombo } from "../core/combo";
 import { checkIn, reportCombo } from "../core/leaderboard";
 import { dayKey } from "../core/progress";
 import { loadNotes, noteKey, type MoveNote } from "../data/notes";
@@ -54,6 +55,7 @@ export async function trainDeps(): Promise<TrainDeps> {
   const settings = await loadSettings();
   const ids = new Set((await getTrainingCards()).map(c => c.id));
   const streakBefore = await currentStreak();
+  const initialCombo = await loadCombo();
   // Zug-Erklärungen der gewählten Eröffnungen aus dem Gerät (ohne Abruf – die kommen mit den Paketen)
   const notes = new Map<string, MoveNote>();
   for (const n of await Promise.all(settings.entries.map(slug => loadNotes(slug).catch(() => null)))) {
@@ -83,7 +85,11 @@ export async function trainDeps(): Promise<TrainDeps> {
     timeLimitMs: settings.timeMode ? settings.timeLimitSec * 1000 : undefined,
     evaluate: settings.evalBar ? evaluatePosition : undefined,
     note: (fen, uci) => notes.get(noteKey(fen, uci)),
-    onCombo: combo => { void reportCombo(combo).catch(() => undefined); },
+    initialCombo,
+    onCombo: combo => {
+      void saveCombo(combo).catch(() => undefined);
+      if (combo > 0) void reportCombo(combo).catch(() => undefined);
+    },
     ...moveTimings(settings.moveSpeed),
   };
 }

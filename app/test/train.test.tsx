@@ -253,6 +253,28 @@ describe("Train", () => {
     expect(screen.queryByRole("meter")).toBeNull();
   });
 
+  test("the run of correct cards continues from the last session and a mistake resets it", async () => {
+    const onCombo = vi.fn();
+    render(<Train cards={[trap]} deps={deps({ initialCombo: 4, onCombo })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    expect(screen.getByLabelText("4 in Folge")).toBeTruthy();
+    move("d2d3");                                                  // Fehler
+    await screen.findByRole("button", { name: "Nochmal (2/3)" });
+    expect(onCombo).toHaveBeenLastCalledWith(0);
+    expect(screen.queryByLabelText(/in Folge$/)).toBeNull();
+  });
+
+  test("a solved card adds to the run carried over from the last session", async () => {
+    const onCombo = vi.fn();
+    render(<Train cards={[trap]} deps={deps({ initialCombo: 4, onCombo })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    await waitFor(() => expect(onCombo).toHaveBeenLastCalledWith(5));
+    expect(screen.getByLabelText("5 in Folge")).toBeTruthy();
+  });
+
   test("the header says the task in plain words, without jargon or an empty combo", async () => {
     render(<Train cards={[trap, example.cards[1] as Card]} deps={deps()} />);
     await waitFor(() => expect(movable()).toBe(true));

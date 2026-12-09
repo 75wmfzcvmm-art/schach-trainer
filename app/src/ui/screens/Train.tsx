@@ -48,6 +48,8 @@ export interface TrainDeps {
   evaluate?(fen: string): Promise<Evaluation>;
   /** Aktuelle Folge richtig gelöster Karten (für die Rangliste). */
   onCombo?(combo: number): void;
+  /** Karten in Folge richtig aus früheren Sitzungen – die Kombo zählt dort weiter. */
+  initialCombo?: number;
   /** Erklärung eines Zugs aus der Erklärungsdatei der Eröffnung (Linien-Karten). */
   note?(fen: string, uci: string): MoveNote | undefined;
   Board?: ComponentType<BoardProps>;
@@ -94,7 +96,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [badge, setBadge] = useState<{ square: string; kind: BadgeKind } | null>(null);
   const [arrows, setArrows] = useState<BoardProps["arrows"]>([]);
   const [coach, setCoach] = useState<{ mood: Mood; text: string }>({ mood: "neutral", text: "" });
-  const [combo, setCombo] = useState(0);
+  const [combo, setCombo] = useState(deps.initialCombo ?? 0);
   const [done, setDone] = useState(0);
   const [cardStart, setCardStart] = useState(Date.now());
   const [now, setNow] = useState(Date.now());
@@ -224,6 +226,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         return;
       }
       setCombo(0);
+      deps.onCombo?.(0);
       retryFrom.current = { fen: before, last: lastMove };
       setPhase("wrong");
       const reaction = say(session.stepMistakes >= ATTEMPTS ? "wrong_last" : session.stepMistakes === 2 ? "wrong_second" : "wrong_first");

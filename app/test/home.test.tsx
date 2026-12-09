@@ -86,3 +86,11 @@ test("streak freezes in stock are shown next to the flame", () => {
   render(<HomeView data={{ ...base, freezes: 0 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
   expect(screen.queryByLabelText(/Serienschutz/)).toBeNull();
 });
+
+test("the run of correct cards in a row is shown next to the flame, also between sessions", () => {
+  const { unmount } = render(<HomeView data={{ ...base, combo: 7 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.getByLabelText("7 Karten in Folge richtig")).toBeTruthy();
+  unmount();
+  render(<HomeView data={{ ...base, combo: 0 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.queryByLabelText(/Karten in Folge richtig/)).toBeNull();
+});

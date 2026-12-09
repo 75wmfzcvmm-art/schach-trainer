@@ -269,6 +269,8 @@
 .home__badges { gap: 10px; align-items: center; }
 .freeze { display: inline-flex; align-items: center; gap: 3px; font-weight: 900; color: var(--sky); }
 .freeze svg { width: 18px; height: 18px; }
+.combo-home { display: inline-flex; align-items: center; gap: 3px; font-weight: 900; color: var(--coral); }
+.combo-home svg { width: 18px; height: 18px; }
 .daily { display: grid; gap: 6px; padding: 0 4px; }
 .daily__label { font-size: 13px; font-weight: 800; color: var(--text-2); }
 .daily__label span { display: inline-flex; align-items: center; gap: 4px; }
