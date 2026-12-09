@@ -23,14 +23,16 @@ cg-board piece.dragging { background-size: 0 0; filter: drop-shadow(0 12px 10px 
 /* Bild statt Element vergrößern: chessground verschiebt das Element per transform, eine Skalierung dort würde es versetzen */
 cg-board piece.dragging::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: inherit; background-size: cover; transform: scale(1.18);
+  background-image: inherit; background-size: cover;
+  /* Wie bei chess.com: deutlich größer und über dem Finger, damit er die Figur nicht verdeckt */
+  transform: translateY(-55%) scale(1.75);
 }
 .cg-wrap piece.ghost { opacity: 0.28; }
 cg-board piece { cursor: pointer; }
-/* Zielfeld unter Finger/Maus beim Ziehen */
+/* Zielfeld unter Finger/Maus beim Ziehen: großer Kreis (zwei Felder breit), sichtbar auch neben dem Finger */
 .board-hover {
-  position: absolute; z-index: 3; width: 12.5%; height: 12.5%; pointer-events: none;
-  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.78); background: rgba(255, 255, 255, 0.08);
+  position: absolute; z-index: 3; width: 25%; height: 25%; pointer-events: none;
+  border-radius: 50%; background: rgba(0, 0, 0, 0.2);
 }
 .cg-wrap coords { font-family: var(--font); font-weight: 800; font-size: 10px; }
 .cg-wrap coords.ranks { left: 3px; top: 2px; }

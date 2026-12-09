@@ -57,8 +57,9 @@ test("while dragging, the square under the finger is highlighted", () => {
   board.appendChild(Object.assign(document.createElement("piece"), { className: "white pawn dragging" }));
   fireEvent.pointerMove(wrap, { clientX: 210, clientY: 210 }); // Feld e4 (Spalte 4, Zeile 4 von oben)
   expect(hover().hidden).toBe(false);
-  expect(hover().style.left).toBe("50%");
-  expect(hover().style.top).toBe("50%");
+  // Zielkreis ist zwei Felder breit und mittig auf e4 (Feldecke 50 % minus halbes Feld)
+  expect(hover().style.left).toBe("43.75%");
+  expect(hover().style.top).toBe("43.75%");
   fireEvent.pointerUp(wrap);
   expect(hover().hidden).toBe(true);
 });

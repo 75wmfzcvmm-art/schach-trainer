@@ -43,7 +43,9 @@ test("piece moves knock like wood (noise through a band-pass), captures knock tw
   playSound("move");
   expect(sources).toHaveLength(1);
   expect(sources[0].start).toHaveBeenCalled();
-  expect(filters[0].type).toBe("bandpass");
+  expect(filters[0].type).toBe("highpass");
+  expect(filters[1].type).toBe("bandpass");
+  expect(filters).toHaveLength(4);
   playSound("capture");
   expect(sources).toHaveLength(3);
 });

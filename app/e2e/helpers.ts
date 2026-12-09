@@ -41,7 +41,7 @@ export const movable = (page: Page) => page.locator(".board cg-board").waitFor()
 export async function onboardWithItalian(page: Page) {
   await page.goto("./");
   await page.getByRole("button", { name: "Weiter" }).click();
-  await page.getByRole("button", { name: /Italian Game, Weiß/ }).click();
+  await page.getByRole("button", { name: /Italienische Partie, Weiß/ }).click();
   await page.getByRole("button", { name: "Trainieren" }).click();
   await page.getByText("Wird trainiert").waitFor();
   await page.getByRole("button", { name: "Fertig" }).click();
@@ -72,7 +72,7 @@ export async function solveCurrent(page: Page) {
   await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
   await page.waitForTimeout(300);
   const kind = await page.locator(".train__head .eyebrow").innerText();
-  const moves = /linie/i.test(kind) ? ["e2e4", "g1f3", "f1c4"] : ["f3d4", "e1g1"];
+  const moves = /linie|eröffnung/i.test(kind) ? ["e2e4", "g1f3", "f1c4"] : ["f3d4", "e1g1"];
   for (const m of moves) await play(page, m);
   await page.locator(".coach--happy, .coach--cheer").first().waitFor();
 }

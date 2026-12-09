@@ -123,8 +123,9 @@ export function Board({ fen, orientation, movable, lastMove, arrows = [], badge,
     const c = Math.floor(((e.clientX - r.left) / r.width) * 8);
     const w = Math.floor(((e.clientY - r.top) / r.height) * 8);
     if (!dragging || !(c >= 0 && c < 8 && w >= 0 && w < 8)) { h.hidden = true; return; }
-    h.style.left = `${c * 12.5}%`;
-    h.style.top = `${w * 12.5}%`;
+    // Kreis ist doppelt so groß wie ein Feld und sitzt mittig darauf
+    h.style.left = `${c * 12.5 - 6.25}%`;
+    h.style.top = `${w * 12.5 - 6.25}%`;
     h.hidden = false;
   };
   const hideHover = () => { if (hover.current) hover.current.hidden = true; };

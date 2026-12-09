@@ -66,7 +66,7 @@ test("wrong again while practising shows the solution again", async ({ page }) =
   await page.getByRole("button", { name: /Training starten/ }).click();
   await skipReplay(page);
   await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
-  const line = /linie/i.test(await page.locator(".train__head .eyebrow").innerText());
+  const line = /linie|eröffnung/i.test(await page.locator(".train__head .eyebrow").innerText());
   const wrong = line ? "d2d4" : "d2d3";
   await play(page, wrong);
   await page.getByRole("button", { name: "Lösung zeigen" }).click();
@@ -112,7 +112,7 @@ test("dragging a piece lifts it and highlights the target square", async ({ page
   await page.getByRole("button", { name: /Training starten/ }).click();
   await skipReplay(page);
   await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
-  const line = /linie/i.test(await page.locator(".train__head .eyebrow").innerText());
+  const line = /linie|eröffnung/i.test(await page.locator(".train__head .eyebrow").innerText());
   const [from, to] = line ? ["e2", "e4"] : ["f3", "d4"];
   await page.locator('.board-wrap[data-movable="white"]').waitFor();
   const box = (await page.locator(".board-wrap .board").boundingBox())!;
@@ -128,11 +128,17 @@ test("dragging a piece lifts it and highlights the target square", async ({ page
   const hb = (await hover.boundingBox())!;
   expect(Math.abs(hb.x + hb.width / 2 - b.x)).toBeLessThan(4);
   expect(Math.abs(hb.y + hb.height / 2 - b.y)).toBeLessThan(4);
+  // Großer Zielkreis wie bei chess.com: zwei Felder breit, rund
+  expect(Math.abs(hb.width - 2 * s)).toBeLessThan(3);
+  expect(await hover.evaluate(h => getComputedStyle(h).borderRadius)).toBe("50%");
   const piece = page.locator("piece.dragging");
   const pb = (await piece.boundingBox())!;   // Figur sitzt unter dem Finger, nicht versetzt
   expect(Math.abs(pb.x + pb.width / 2 - b.x)).toBeLessThan(6);
   expect(Math.abs(pb.y + pb.height / 2 - b.y)).toBeLessThan(6);
-  expect(await piece.evaluate(p => getComputedStyle(p, "::before").transform)).toBe("matrix(1.18, 0, 0, 1.18, 0, 0)");
+  // Angehoben: deutlich größer und über dem Finger, damit er sie nicht verdeckt
+  const lifted = await piece.evaluate(p => new DOMMatrix(getComputedStyle(p, "::before").transform));
+  expect(lifted.a).toBeGreaterThan(1.6);
+  expect(lifted.f).toBeLessThan(-pb.height * 0.4);
   await page.mouse.up();
   await expect(hover).toBeHidden();
   await page.locator('.board-wrap[data-movable="none"]').waitFor({ timeout: 8000 });
@@ -143,7 +149,7 @@ test("a wrong move can be retried on the real board", async ({ page }) => {
   await page.getByRole("button", { name: /Training starten/ }).click();
   await skipReplay(page);
   await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
-  const line = /linie/i.test(await page.locator(".train__head .eyebrow").innerText());
+  const line = /linie|eröffnung/i.test(await page.locator(".train__head .eyebrow").innerText());
   await play(page, line ? "d2d4" : "d2d3");
   await page.getByRole("button", { name: "Nochmal (2/3)" }).click();
   await expect(page.getByText("Versuch 2 von 3 – schau genau hin.")).toBeVisible();
@@ -156,7 +162,7 @@ test("after three wrong tries the app shows the move, then you go on", async ({ 
   await page.getByRole("button", { name: /Training starten/ }).click();
   await skipReplay(page);
   await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
-  const line = /linie/i.test(await page.locator(".train__head .eyebrow").innerText());
+  const line = /linie|eröffnung/i.test(await page.locator(".train__head .eyebrow").innerText());
   const wrong = line ? "d2d4" : "d2d3";
   await play(page, wrong);
   await page.getByRole("button", { name: "Nochmal (2/3)" }).click();
@@ -199,7 +205,7 @@ test("progress ring of an active opening tile is drawn above the mini board piec
 test("an opening's variations can be watched move by move with explanations", async ({ page }) => {
   await onboardWithItalian(page);
   await page.getByRole("button", { name: "Eröffnungen" }).last().click();
-  await page.getByRole("button", { name: /Italian Game, Weiß/ }).click();
+  await page.getByRole("button", { name: /Italienische Partie, Weiß/ }).click();
   await page.getByRole("heading", { name: "Varianten ansehen" }).scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: "Giuoco Piano" }).click();
   const viewer = page.getByRole("region", { name: "Variante Giuoco Piano" });
@@ -215,7 +221,7 @@ test("in a line Gambi explains your move with the opening's explanations", async
   await page.getByRole("button", { name: /Training starten/ }).click();
   await skipReplay(page);
   await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
-  if (!/linie/i.test(await page.locator(".train__head .eyebrow").innerText())) {
+  if (!/linie|eröffnung/i.test(await page.locator(".train__head .eyebrow").innerText())) {
     await solveCurrent(page);
     await page.getByRole("button", { name: "Weiter" }).click();
   }

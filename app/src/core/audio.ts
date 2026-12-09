@@ -20,12 +20,6 @@ const NOTES: Record<SoundKind, [number, number, number, OscillatorType][]> = {
   done: [[523, 0.14, 0, "sine"], [659, 0.14, 0.11, "sine"], [784, 0.14, 0.22, "sine"], [1046, 0.3, 0.33, "sine"]],
 };
 
-// Figurengeräusch wie Holz auf Holz: [Bandpass Hz, Güte, Lautstärke, Versatz s, tiefer Körper Hz (0 = ohne)]
-const KNOCKS: Partial<Record<SoundKind, [number, number, number, number, number][]>> = {
-  move: [[1500, 1.6, 0.9, 0, 190]],
-  capture: [[1050, 1.2, 1, 0, 150], [1750, 1.8, 0.55, 0.035, 0]],
-};
-
 let noise: AudioBuffer | null = null;
 function noiseBuffer(c: Ctx): AudioBuffer {
   if (!noise) {
@@ -37,28 +31,43 @@ function noiseBuffer(c: Ctx): AudioBuffer {
   return noise;
 }
 
-function knock(c: Ctx, [freq, q, level, offset, body]: [number, number, number, number, number]) {
-  const t = c.currentTime + offset;
+function knock(c: Ctx, t: number, strength: number, pitch: number) {
+  // Ein gemeinsamer Summenregler hält auch die zufälligen Varianten im Pegel.
+  const master = c.createGain();
+  master.gain.setValueAtTime(0.58, t);
+  master.connect(c.destination);
   const src = c.createBufferSource();
   src.buffer = noiseBuffer(c);
-  const bp = c.createBiquadFilter();
-  bp.type = "bandpass";
-  bp.frequency.setValueAtTime(freq, t);
-  bp.Q.setValueAtTime(q, t);
-  const g = c.createGain();
-  g.gain.setValueAtTime(0.55 * level, t);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-  src.connect(bp); bp.connect(g); g.connect(c.destination);
+  const clickFilter = c.createBiquadFilter();
+  clickFilter.type = "highpass";
+  clickFilter.frequency.setValueAtTime(1200 * pitch, t);
+  const click = c.createGain();
+  click.gain.setValueAtTime(0.0001, t);
+  click.gain.linearRampToValueAtTime(0.28 * strength, t + 0.002);
+  click.gain.exponentialRampToValueAtTime(0.0001, t + 0.027);
+  src.connect(clickFilter); clickFilter.connect(click); click.connect(master);
+  // Drei leicht unharmonische Holzmoden teilen sich denselben Rauschimpuls.
+  for (const [freq, q, level, decay] of [[620, 12, 0.3, 0.09], [1180, 10, 0.19, 0.06], [2050, 8, 0.12, 0.04]]) {
+    const bp = c.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.setValueAtTime(freq * pitch, t);
+    bp.Q.setValueAtTime(q, t);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(level * strength, t + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+    src.connect(bp); bp.connect(g); g.connect(master);
+  }
   src.start(t); src.stop(t + 0.12);
-  if (!body) return;
   const osc = c.createOscillator();
   const bg = c.createGain();
   osc.type = "sine";
-  osc.frequency.setValueAtTime(body, t);
-  osc.frequency.exponentialRampToValueAtTime(body * 0.7, t + 0.06);
-  bg.gain.setValueAtTime(0.22 * level, t);
+  osc.frequency.setValueAtTime(120 * pitch, t);
+  osc.frequency.exponentialRampToValueAtTime(90 * pitch, t + 0.04);
+  bg.gain.setValueAtTime(0.0001, t);
+  bg.gain.linearRampToValueAtTime((strength > 1 ? 0.2 : 0.12) * strength, t + 0.002);
   bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
-  osc.connect(bg); bg.connect(c.destination);
+  osc.connect(bg); bg.connect(master);
   osc.start(t); osc.stop(t + 0.08);
 }
 
@@ -67,8 +76,15 @@ export function playSound(kind: SoundKind): void {
   try {
     ctx ??= factory();
     if (ctx.state === "suspended") void ctx.resume();
-    const knocks = KNOCKS[kind];
-    if (knocks) { for (const k of knocks) knock(ctx, k); return; }
+    if (kind === "move" || kind === "capture") {
+      const strikes = kind === "move" ? [0] : [0, 0.025];
+      for (let i = 0; i < strikes.length; i++) {
+        const variation = 0.96 + Math.random() * 0.08;
+        const strength = (0.9 + Math.random() * 0.2) * (kind === "capture" && i === 1 ? 1.15 : 1);
+        knock(ctx, ctx.currentTime + strikes[i], strength, variation * (kind === "capture" && i === 1 ? 0.94 : 1));
+      }
+      return;
+    }
     const t0 = ctx.currentTime;
     for (const [freq, dur, offset, type] of NOTES[kind]) {
       const osc = ctx.createOscillator();
