@@ -3,6 +3,7 @@ import { signal } from "@preact/signals";
 import { deleteDB, openDB, type IDBPDatabase } from "idb";
 import type { CardState } from "../core/state";
 import type { Card } from "../core/types";
+import { splitLines } from "../core/lines";
 
 export type { CardState, Result } from "../core/state";
 
@@ -103,6 +104,11 @@ export async function resetDb(): Promise<void> {
 export async function getCards(entry?: string): Promise<Card[]> {
   const all = await (await db()).all<Card>("cards");
   return all.filter(([k]) => entry === undefined || k.startsWith(`${entry}:`)).map(([, c]) => c);
+}
+
+/** Karten, wie das Training sie sieht: lange Linien als kurze Abschnitte (gespeichert bleibt die ganze Linie). */
+export async function getTrainingCards(): Promise<Card[]> {
+  return splitLines(await getCards());
 }
 
 export async function putCards(cards: Card[]): Promise<void> {

@@ -12,7 +12,7 @@ import { loadSettings } from "../core/settings";
 import { moveTimings } from "../core/speed";
 import { describeThreat } from "../core/threat";
 import type { Card } from "../core/types";
-import { getCards, getMeta, getState, getStates, putMeta, putState } from "../data/db";
+import { getMeta, getState, getStates, getTrainingCards, putMeta, putState } from "../data/db";
 import { toast } from "./components/Feedback";
 import { navigate } from "./router";
 import type { SessionSummary } from "./screens/SessionDone";
@@ -32,7 +32,7 @@ export async function extraToday(): Promise<number> {
 }
 
 export async function sessionCards(): Promise<Card[]> {
-  const [cards, states, settings, extra] = await Promise.all([getCards(), getStates(), loadSettings(), extraToday()]);
+  const [cards, states, settings, extra] = await Promise.all([getTrainingCards(), getStates(), loadSettings(), extraToday()]);
   return buildSession(new Date(), cards, states, settings, extra);
 }
 
@@ -52,7 +52,7 @@ export async function startTraining(): Promise<void> {
 
 export async function trainDeps(): Promise<TrainDeps> {
   const settings = await loadSettings();
-  const ids = new Set((await getCards()).map(c => c.id));
+  const ids = new Set((await getTrainingCards()).map(c => c.id));
   const streakBefore = await currentStreak();
   // Zug-Erklärungen der gewählten Eröffnungen aus dem Gerät (ohne Abruf – die kommen mit den Paketen)
   const notes = new Map<string, MoveNote>();

@@ -20,7 +20,8 @@ function selectable(cards: Card[], states: Map<string, CardState>, s: Settings) 
   const unique = new Map<string, Card>();
   for (const c of cards) if (matchesSelection(c, s) && !unique.has(c.id)) unique.set(c.id, c);
   const pool = [...unique.values()];
-  const fresh = pool.filter(c => !states.has(c.id) && (!c.baseId || !unique.has(c.baseId) || states.has(c.baseId)));
+  const unlocked = (c: Card) => !c.after || states.has(c.after);
+  const fresh = pool.filter(c => !states.has(c.id) && unlocked(c) && (!c.baseId || !unique.has(c.baseId) || states.has(c.baseId)));
   return { pool, fresh };
 }
 
