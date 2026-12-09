@@ -13,7 +13,8 @@ alt/
 app/test-results/
 app/playwright-report/
 .DS_Store
-.claude/
+.claude/*
+!.claude/rules/
 .env.*
 !.env.example
 .cache
