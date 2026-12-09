@@ -6,6 +6,7 @@
   box-shadow: 0 0 0 3px var(--board-frame), 0 14px 34px rgba(0, 0, 0, 0.35);
 }
 .board .cg-wrap, .board { position: relative; }
+.cg-wrap { -webkit-user-select: none; -webkit-touch-callout: none; }
 cg-container { position: absolute; width: 100%; height: 100%; display: block; top: 0; }
 cg-board {
   background-color: var(--board-light);
@@ -15,7 +16,9 @@ cg-board {
 cg-board square.last-move { background-color: var(--board-last); }
 cg-board square.selected { background-color: var(--board-select); }
 cg-board square.move-dest { background: radial-gradient(var(--board-dest) 21%, transparent 23%); }
-cg-board square.move-dest:hover { background: rgba(90, 174, 255, 0.35); }
+@media (hover: hover) and (pointer: fine) {
+  cg-board square.move-dest:hover { background: rgba(90, 174, 255, 0.35); }
+}
 cg-board square.oc.move-dest { background: radial-gradient(transparent 0%, transparent 79%, var(--board-dest) 80%); }
 cg-board square.check { background: var(--board-check); }
 /* Gezogene Figur „angehoben“: etwas größer mit Schatten; am Ursprungsfeld bleibt ein blasser Schatten */
@@ -43,7 +46,7 @@ cg-board piece { cursor: pointer; }
   position: absolute; z-index: 5; pointer-events: none;
   animation: badge-pop var(--t-mid) var(--ease-bounce);
 }
-@keyframes badge-pop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes badge-pop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
 /* ---------- Training ---------- */
 .train { display: flex; flex-direction: column; gap: 8px; padding-top: calc(var(--safe-top) + 8px); }
@@ -51,6 +54,7 @@ cg-board piece { cursor: pointer; }
 .icon-btn {
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
   border: 0; background: transparent; color: var(--text-2); cursor: pointer;
+  -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .icon-btn:active { background: var(--surface-3); }
 .icon-btn svg { width: 24px; height: 24px; }
