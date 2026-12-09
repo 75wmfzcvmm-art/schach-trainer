@@ -61,12 +61,9 @@
 }
 
 /* ---------- Heute ---------- */
-.home__counts { display: flex; align-items: center; justify-content: center; gap: 24px; padding: 6px 0 4px; }
-.home__count { display: grid; justify-items: center; }
 .home__num { font-size: 46px; font-weight: 900; line-height: 1; color: var(--coral); }
-.home__num--new { color: var(--sky); }
-.home__divider { width: 1px; height: 44px; background: var(--line-strong); }
-.home__hint { text-align: center; font-size: 13px; margin-top: -6px; }
+.home__time { display: flex; align-items: baseline; justify-content: center; gap: 6px; padding-top: 6px; }
+.home__hint { text-align: center; font-size: 14px; margin-top: -8px; }
 .backup-reminder svg { width: 26px; height: 26px; color: var(--brass); flex: none; }
 .active-list { padding: 4px; display: grid; }
 .active-row {
@@ -77,7 +74,6 @@
 .active-row:active { background: var(--surface-3); }
 .active-row__name { display: flex; align-items: center; gap: 6px; font-weight: 850; }
 .active-row .grow { display: grid; gap: 2px; font-size: 14px; }
-.home__num--zero { color: var(--text-3); }
 
 /* ---------- Einstellungen ---------- */
 .settings-group { padding: 4px 16px; }

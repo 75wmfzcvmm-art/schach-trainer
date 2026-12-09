@@ -56,7 +56,9 @@ export function backupDue(lastBackup: string | undefined, firstDay: string | und
   return now.getTime() - since >= BACKUP_REMINDER_DAYS * DAY;
 }
 
-const minutes = (cards: number) => { const m = Math.max(1, Math.round(cards * 0.4)); return m === 1 ? "1 Minute" : `${m} Minuten`; };
+/** Geschätzte Zeit je Karte: die meisten sitzen beim ersten Versuch, manche brauchen Wiederholungen. */
+const SECONDS_PER_CARD = 30;
+const estimateMinutes = (cards: number) => Math.max(1, Math.round((cards * SECONDS_PER_CARD) / 60));
 export const greeting = (h: number) => (h >= 4 && h < 11 ? "Guten Morgen" : h >= 11 && h < 18 ? "Hallo" : "Guten Abend");
 
 export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {
@@ -89,13 +91,11 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {
         </div>
       ) : total > 0 ? (
         <section class="panel panel--hero stack">
-          <div class="home__counts">
-            <div class="home__count"><span class={`home__num num ${data.due ? "" : "home__num--zero"}`}>{data.due}</span><span class="muted">fällig</span></div>
-            <div class="home__divider" />
-            <div class="home__count"><span class="home__num home__num--new num">{data.fresh}</span><span class="muted">neu</span></div>
+          <div class="home__time" aria-label={`etwa ${estimateMinutes(total)} Minuten`}>
+            <span class="home__num num">{estimateMinutes(total)}</span><span class="muted">Min.</span>
           </div>
+          <p class="muted home__hint">{`${data.due} ${data.due === 1 ? "Wiederholung" : "Wiederholungen"} · ${data.fresh} neu`}</p>
           <Button variant="primary" size="lg" block icon={<Play />} onClick={onStart}>Training starten</Button>
-          <p class="faint home__hint">Etwa {minutes(total)}</p>
         </section>
       ) : data.unseen > 0 ? (
         <section class="panel panel--hero stack">

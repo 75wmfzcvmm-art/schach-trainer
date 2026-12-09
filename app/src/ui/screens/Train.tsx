@@ -9,7 +9,7 @@ import { applyUci } from "../../core/ids";
 import { TASK_LABEL } from "../../core/labels";
 import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
 import { mistakeSummary } from "../../core/mistakes";
-import { SessionQueue, STREAK_TO_FINISH } from "../../core/scheduler";
+import { SessionQueue } from "../../core/scheduler";
 import { CardSession, cardLine } from "../../core/session";
 import { OpeningCharacter } from "../components/OpeningCharacter";
 import { say, setVoiceAccent, type PhraseCategory } from "../../core/voice";
@@ -399,7 +399,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   }
 
   if (!card || !session) return <main class="screen screen--full" />;
-  // Fortschritt = Versuche, die bis „alles 3× in Folge richtig“ noch nötig sind (done hält nur die Anzeige frisch).
+  // Fortschritt = Versuche, die bis „jede Karte sitzt“ noch nötig sind (done hält nur die Anzeige frisch).
   void done;
   const progress = queue.current.progress;
   // Unmerkliche Hilfe: das Feld der Figur, die ziehen soll – nach einem Fehlversuch oder bei Mühe (2 von 3 zuletzt nicht fehlerfrei)
@@ -407,6 +407,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const expectedMove = phase === "play" ? session.expected() : null;
   const hintSquares = expectedMove && (session.stepMistakes > 0 || struggling) ? [expectedMove.slice(0, 2)] : [];
   const streakNow = queue.current.streakOf(card.id);
+  const streakNeeded = queue.current.needed(card.id);
   const turn = fen.split(" ")[1] === "b" ? "black" : "white";
   const canMove = phase === "play" || phase === "practice";
   const timeFrac = deps.timeLimitMs && phase === "play" ? Math.min(1, (now - cardStart) / deps.timeLimitMs) : 0;
@@ -436,9 +437,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         <div class="session-bar" role="progressbar" aria-valuenow={progress.done} aria-valuemax={progress.total} aria-label={`${progress.done} von ${progress.total}`}>
           <div class="session-bar__fill" style={{ width: `${(progress.done / Math.max(1, progress.total)) * 100}%` }} />
         </div>
-        <span class="train__streak" aria-label={`${streakNow} von ${STREAK_TO_FINISH} in Folge richtig`}>
-          {Array.from({ length: STREAK_TO_FINISH }, (_, i) => <i key={i} class={i < streakNow ? "on" : ""} />)}
-        </span>
+        {streakNeeded > 1 && (
+          <span class="train__streak" aria-label={`${streakNow} von ${streakNeeded} in Folge richtig`}>
+            {Array.from({ length: streakNeeded }, (_, i) => <i key={i} class={i < streakNow ? "on" : ""} />)}
+          </span>
+        )}
         {combo >= 2 && <span class="combo combo--on" aria-label={`${combo} in Folge`}>×{combo}</span>}
       </div>
       <StorageNotice />

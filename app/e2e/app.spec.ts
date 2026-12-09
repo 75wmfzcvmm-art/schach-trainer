@@ -9,19 +9,17 @@ test("first start to first solved card", async ({ page }) => {
   await page.getByRole("button", { name: /Training starten/ }).click();
   await skipReplay(page);
   await solveCurrent(page);
-  await expect(page.getByRole("progressbar", { name: "1 von 6" })).toBeVisible();
+  await expect(page.getByRole("progressbar", { name: "1 von 2" })).toBeVisible();
   // Züge der gelösten Karte durchblättern, dann selbst weiter
   const pos = page.locator(".train__navpos");
   const [n] = (await pos.innerText()).split("/").map(Number).slice(1);
   await page.getByRole("button", { name: "Zug zurück" }).click();
   await expect(pos).toHaveText(`${n - 1}/${n}`);
   await page.getByRole("button", { name: "Weiter" }).click();
-  // Karteikarten-Prinzip: jede der 2 Karten 3× hintereinander richtig → noch 5 Durchgänge
-  for (let i = 0; i < 5; i++) {
-    await skipReplay(page);
-    await solveCurrent(page);
-    await page.getByRole("button", { name: "Weiter" }).click();
-  }
+  // Beide Karten sitzen gleich beim ersten Mal → nur noch die zweite Karte
+  await skipReplay(page);
+  await solveCurrent(page);
+  await page.getByRole("button", { name: "Weiter" }).click();
   await expect(page.getByRole("heading", { name: "Sitzung geschafft!" })).toBeVisible();
   await expect(page.getByText("2 von 2 richtig")).toBeVisible();
 });

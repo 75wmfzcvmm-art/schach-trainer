@@ -90,15 +90,16 @@ export function grade(state: CardState | undefined, result: Result, elapsedMs: n
 }
 
 /**
- * Reihenfolge innerhalb einer Sitzung, wie bei Karteikarten: Jede Karte kommt nach einer Runde wieder, bis sie
- * STREAK_TO_FINISH-mal hintereinander fehlerfrei gelöst ist; ein Fehler setzt den Zähler zurück.
- * Entfernte Karten werden übersprungen.
+ * Reihenfolge innerhalb einer Sitzung: Sitzt eine Karte beim ersten Versuch fehlerfrei, ist sie fertig.
+ * Nach einem Fehler kommt sie nach einer Runde wieder, bis sie REPEATS_AFTER_MISTAKE-mal hintereinander
+ * fehlerfrei gelöst ist; jeder weitere Fehler setzt den Zähler zurück. Entfernte Karten werden übersprungen.
  */
-export const STREAK_TO_FINISH = 3;
+export const REPEATS_AFTER_MISTAKE = 2;
 
 export class SessionQueue {
   private queue: Card[];
   private streak = new Map<string, number>();
+  private missed = new Set<string>();
   private current: Card | null = null;
   private done = 0;
   constructor(cards: Card[]) { this.queue = [...cards]; }
@@ -112,21 +113,25 @@ export class SessionQueue {
     return undefined;
   }
 
-  /** Ergebnis eines Versuchs: fehlerfrei zählt hoch, sonst zurück auf 0; nicht fertig → ans Ende. */
+  /** Ergebnis eines Versuchs: fehlerfrei zählt hoch, ein Fehler setzt zurück; nicht fertig → ans Ende. */
   record(c: Card, clean: boolean): void {
-    const n = clean ? (this.streak.get(c.id) ?? 0) + 1 : 0;
+    if (!clean) this.missed.add(c.id);
+    const n = clean ? this.streakOf(c.id) + 1 : 0;
     this.streak.set(c.id, n);
     this.done++;
     this.current = null;
-    if (n < STREAK_TO_FINISH) this.queue.push(c);
+    if (n < this.needed(c.id)) this.queue.push(c);
   }
 
   /** Wie oft diese Karte schon hintereinander richtig war. */
   streakOf(id: string): number { return this.streak.get(id) ?? 0; }
 
+  /** Wie viele fehlerfreie Lösungen in Folge die Karte braucht: 1, nach einem Fehler REPEATS_AFTER_MISTAKE. */
+  needed(id: string): number { return this.missed.has(id) ? REPEATS_AFTER_MISTAKE : 1; }
+
   /** Versuche erledigt / insgesamt nötig (für die Fortschrittsleiste). */
   get progress(): { done: number; total: number } {
-    const need = (c: Card) => STREAK_TO_FINISH - (this.streak.get(c.id) ?? 0);
+    const need = (c: Card) => this.needed(c.id) - this.streakOf(c.id);
     const open = [...this.queue, ...(this.current ? [this.current] : [])];
     return { done: this.done, total: this.done + open.reduce((a, c) => a + need(c), 0) };
   }

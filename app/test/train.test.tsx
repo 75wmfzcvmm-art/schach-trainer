@@ -66,7 +66,7 @@ describe("Train", () => {
     await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "correct", expect.any(Number)));
     await new Promise(r => setTimeout(r, 60));
     expect(screen.queryByText("Zweite Karte")).toBeNull();
-    expect(screen.getByRole("progressbar", { name: "1 von 6" })).toBeTruthy();   // 2 Karten × 3 in Folge
+    expect(screen.getByRole("progressbar", { name: "1 von 2" })).toBeTruthy();   // 2 Karten, beide gleich beim ersten Mal
     fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
     await waitFor(() => expect(screen.getByText("Zweite Karte")).toBeTruthy());
   });
@@ -260,7 +260,7 @@ describe("Train", () => {
     expect(head).not.toMatch(/Linie|Schlüsselzug|Motiv|am Zug/);
     expect(screen.queryByText("×0")).toBeNull();
     expect(screen.queryByText(/Ab Zug 1/)).toBeNull();
-    expect(screen.getByLabelText("0 von 3 in Folge richtig")).toBeTruthy();
+    expect(screen.queryByLabelText(/in Folge richtig/)).toBeNull();   // Punkte erst nach einem Fehler
   });
 
   test("in a line Gambi explains each of your moves as the answer to the opponent's move", async () => {
@@ -311,9 +311,23 @@ describe("Train", () => {
     expect(screen.getByTestId("board").dataset.fen).toBe(solvedFen);
     expect(screen.queryByRole("button", { name: "Zurück zur Lösung" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
-    // Karteikarten-Prinzip: dieselbe Karte kommt wieder (erst 1 von 3 in Folge richtig)
+    // Gleich beim ersten Mal fehlerfrei → Karte ist fertig, die Sitzung endet
+    await waitFor(() => expect(d.onFinish).toHaveBeenCalled());
+  });
+
+  test("a card with a mistake comes back and must be right twice in a row", async () => {
+    const d = deps({ explainMs: 1 });
+    render(<Train cards={[trap]} deps={d} />);
     await waitFor(() => expect(movable()).toBe(true));
-    expect(screen.getByLabelText("1 von 3 in Folge richtig")).toBeTruthy();
+    move("d2d3");
+    fireEvent.click(await screen.findByRole("button", { name: "Nochmal (2/3)" }));
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));
+    await waitFor(() => expect(movable()).toBe(true));
+    expect(screen.getByLabelText("0 von 2 in Folge richtig")).toBeTruthy();
     expect(d.onFinish).not.toHaveBeenCalled();
   });
 

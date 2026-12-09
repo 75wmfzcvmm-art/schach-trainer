@@ -7,12 +7,11 @@ const base: HomeData = {
   active: [{ slug: "italian-game-white", name: "Italian Game", color: "white", mastered: 12, total: 40 }],
 };
 
-test("shows due and new counts and starts", () => {
+test("shows the estimated minutes first, the card counts below, and starts", () => {
   const onStart = vi.fn();
   render(<HomeView data={base} onStart={onStart} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  expect(screen.getByText("8")).toBeTruthy();
-  expect(screen.getByText("fällig")).toBeTruthy();
-  expect(screen.getByText("10")).toBeTruthy();
+  expect(screen.getByLabelText("etwa 9 Minuten")).toBeTruthy();       // 18 Karten à 30 s
+  expect(screen.getByText("8 Wiederholungen · 10 neu")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: /Training starten/ }));
   expect(onStart).toHaveBeenCalled();
 });
