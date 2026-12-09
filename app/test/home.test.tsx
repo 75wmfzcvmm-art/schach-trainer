@@ -69,3 +69,21 @@ test("storage notice appears only when saving is impossible", () => {
   expect(screen.getByText(/Speichern gerade nicht möglich/)).toBeTruthy();
   dbAvailable.value = true;
 });
+
+test("the daily goal shows today's correct cards", () => {
+  render(<HomeView data={{ ...base, daily: { solved: 3, goal: 10 } }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.getByRole("progressbar", { name: "Tagesziel: 3 von 10" })).toBeTruthy();
+});
+
+test("a reached daily goal is celebrated, also when nothing is left to train", () => {
+  render(<HomeView data={{ ...base, due: 0, fresh: 0, daily: { solved: 12, goal: 10 } }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.getByText("Tagesziel geschafft")).toBeTruthy();
+});
+
+test("streak freezes in stock are shown next to the flame", () => {
+  const { unmount } = render(<HomeView data={{ ...base, freezes: 1 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.getByLabelText("1 Serienschutz")).toBeTruthy();
+  unmount();
+  render(<HomeView data={{ ...base, freezes: 0 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.queryByLabelText(/Serienschutz/)).toBeNull();
+});

@@ -268,3 +268,16 @@
 .lb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lb-streak { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; color: var(--brass); }
 .lb-streak svg { width: 16px; height: 16px; }
+
+/* Tagesziel und Serienschutz */
+.home__badges { gap: 10px; align-items: center; }
+.freeze { display: inline-flex; align-items: center; gap: 3px; font-weight: 900; color: var(--sky); }
+.freeze svg { width: 18px; height: 18px; }
+.daily { display: grid; gap: 6px; padding: 0 4px; }
+.daily__label { font-size: 13px; font-weight: 800; color: var(--text-2); }
+.daily__label span { display: inline-flex; align-items: center; gap: 4px; }
+.daily__label svg { width: 14px; height: 14px; }
+.daily__bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.daily__bar > div { height: 100%; border-radius: inherit; background: var(--brass); transition: width var(--t-mid) var(--ease); }
+.daily--done .daily__label { color: var(--mint); }
+.daily--done .daily__bar > div { background: var(--mint); }

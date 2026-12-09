@@ -1,5 +1,7 @@
 /** App-Konstanten an einer Stelle (Design §11, §9). */
 export const MASTERED_STABILITY_DAYS = 21;
+export const DAILY_GOAL = 10;
+export const MAX_FREEZES = 2;
 export const BACKUP_REMINDER_DAYS = 7;
 export const ENGINE = { depth: 12, multipv: 2, movetimeMs: 2000, timeoutMs: 20000 } as const;
 /** Bewertungsbalken: kurz rechnen, damit das Training flüssig bleibt. */

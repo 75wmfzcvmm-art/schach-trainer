@@ -1,7 +1,7 @@
-import { BookOpen, Download, Play, Sparkles } from "lucide-preact";
+import { BookOpen, Check, Download, Play, Shield, Sparkles } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { BACKUP_REMINDER_DAYS } from "../../core/config";
-import { currentStreak } from "../../core/progress";
+import { currentStreak, dailyProgress, freezeCount, useFreezes } from "../../core/progress";
 import type { Side } from "../../core/types";
 import { loadSettings } from "../../core/settings";
 import { getCards, getMeta, getStates } from "../../data/db";
@@ -26,6 +26,25 @@ export interface HomeData {
   streak: number; due: number; fresh: number; backupDue: boolean; hour: number; active: ActiveEntry[];
   /** noch nie geübte Karten der gewählten Eröffnungen (auch über das Tageslimit hinaus) */
   unseen: number; newPerDay: number;
+  /** richtige Karten heute und das Tagesziel */
+  daily?: { solved: number; goal: number };
+  /** Serienschutz auf Vorrat */
+  freezes?: number;
+}
+
+function DailyGoal({ solved, goal }: { solved: number; goal: number }) {
+  const done = solved >= goal;
+  return (
+    <div class={`daily ${done ? "daily--done" : ""}`}>
+      <div class="row row--between daily__label">
+        <span>{done ? <><Check aria-hidden="true" /> Tagesziel geschafft</> : "Tagesziel"}</span>
+        <span class="num">{Math.min(solved, goal)}/{goal}</span>
+      </div>
+      <div class="daily__bar" role="progressbar" aria-label={`Tagesziel: ${solved} von ${goal}`} aria-valuenow={solved} aria-valuemax={goal}>
+        <div style={{ width: `${Math.min(1, solved / goal) * 100}%` }} />
+      </div>
+    </div>
+  );
 }
 
 const DAY = 86_400_000;
@@ -52,7 +71,14 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {
           <span class="eyebrow">{greeting(data.hour)}</span>
           <h1 class="title-xl">Heute</h1>
         </div>
-        <StreakFlame days={data.streak} />
+        <div class="row home__badges">
+          {(data.freezes ?? 0) > 0 && (
+            <span class="freeze" aria-label={`${data.freezes} Serienschutz`} title="Serienschutz: rettet deine Serie, wenn du einen Tag verpasst">
+              <Shield aria-hidden="true" />{data.freezes}
+            </span>
+          )}
+          <StreakFlame days={data.streak} />
+        </div>
       </header>
       <StorageNotice />
 
@@ -82,6 +108,8 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {
           <Button variant="secondary" block icon={<Sparkles />} onClick={onOpenings}>Mehr Eröffnungen wählen</Button>
         </section>
       )}
+
+      {data.active.length > 0 && data.daily && <DailyGoal {...data.daily} />}
 
       {data.backupDue && (
         <section class="panel row backup-reminder">
@@ -115,8 +143,12 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {
 
 async function loadHome(): Promise<HomeData> {
   // Karten und Lernstände nur einmal lesen (bei vielen Paketen spürbar auf dem iPhone)
-  const [cards, states, settings, extra, streak, lastBackup, progress] = await Promise.all([
+  // Verpasste Tage zuerst mit Serienschutz auffüllen, damit die Serie richtig angezeigt wird
+  const saved = await useFreezes(new Date());
+  if (saved) toast(saved === 1 ? "Dein Serienschutz hat deine Serie gerettet." : `${saved} Serienschutz haben deine Serie gerettet.`);
+  const [cards, states, settings, extra, streak, lastBackup, progress, daily, freezes] = await Promise.all([
     getCards(), getStates(), loadSettings(), extraToday(), currentStreak(), getMeta<string>("lastBackup"), getMeta<{ days: string[] }>("progress"),
+    dailyProgress(new Date()), freezeCount(),
   ]);
   const session = buildSession(new Date(), cards, states, settings, extra);
   const stats = await entryStats({ cards, states });
@@ -124,7 +156,7 @@ async function loadHome(): Promise<HomeData> {
   const names = new Map(cards.filter(c => c.entry).map(c => [c.entry, { name: c.openingName, color: c.side }]));
   const due = session.filter(c => states.has(c.id)).length;
   return {
-    streak, due, fresh: session.length - due, hour: new Date().getHours(), unseen, newPerDay: settings.newPerDay,
+    streak, daily, freezes, due, fresh: session.length - due, hour: new Date().getHours(), unseen, newPerDay: settings.newPerDay,
     backupDue: backupDue(lastBackup, progress?.days[0], new Date()),
     active: settings.entries.map(slug => ({
       slug, name: names.get(slug)?.name ?? slug, color: names.get(slug)?.color ?? "white",
