@@ -24,7 +24,7 @@ test("playSound creates audio when enabled", () => {
 function woodCtx() {
   const param = () => ({ setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn(), value: 0 });
   const sources: { start: ReturnType<typeof vi.fn> }[] = [];
-  const filters: { type: string }[] = [];
+  const filters: { type: string; frequency: { setValueAtTime: ReturnType<typeof vi.fn> } }[] = [];
   const ctx = {
     currentTime: 0, sampleRate: 48000, destination: {}, state: "running", resume: vi.fn(),
     createOscillator: () => ({ connect: vi.fn(), start: vi.fn(), stop: vi.fn(), frequency: param(), type: "" }),
@@ -43,9 +43,18 @@ test("piece moves knock like wood (noise through a band-pass), captures knock tw
   playSound("move");
   expect(sources).toHaveLength(1);
   expect(sources[0].start).toHaveBeenCalled();
-  expect(filters[0].type).toBe("highpass");
-  expect(filters[1].type).toBe("bandpass");
-  expect(filters).toHaveLength(4);
+  expect(filters.some(f => f.type === "bandpass")).toBe(true);
   playSound("capture");
   expect(sources).toHaveLength(3);
+});
+
+test("the knock sounds dull: no bright high-pass click, every filter at or below 1.2 kHz, a low-pass before the output", () => {
+  const { ctx, filters } = woodCtx();
+  setAudioFactory((() => ctx) as never);
+  setSoundEnabled(true);
+  playSound("move");
+  expect(filters.some(f => f.type === "highpass")).toBe(false);
+  expect(filters.some(f => f.type === "lowpass")).toBe(true);
+  const freqs = filters.map(f => f.frequency.setValueAtTime.mock.calls[0][0] as number);
+  expect(Math.max(...freqs)).toBeLessThanOrEqual(1200 * 1.04);   // ±4 % Zufall
 });

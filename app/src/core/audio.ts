@@ -31,44 +31,56 @@ function noiseBuffer(c: Ctx): AudioBuffer {
   return noise;
 }
 
+/** Holzklang tief halten: alles darüber wird weich abgeschnitten (Ton soll dumpf „tocken“, nicht klicken). */
+const DULL_CUTOFF_HZ = 1100;
+// Unharmonische Holzmoden: [Frequenz Hz, Güte, Pegel, Abklingzeit s]
+const WOOD_MODES: [number, number, number, number][] = [[340, 5, 1.6, 0.12], [650, 5, 0.9, 0.08], [1000, 4, 0.35, 0.05]];
+
 function knock(c: Ctx, t: number, strength: number, pitch: number) {
-  // Ein gemeinsamer Summenregler hält auch die zufälligen Varianten im Pegel.
+  // Gemeinsamer Summenregler hinter einem Tiefpass: hält Pegel und Klangfarbe auch bei den Zufallsvarianten.
+  const tone = c.createBiquadFilter();
+  tone.type = "lowpass";
+  tone.frequency.setValueAtTime(DULL_CUTOFF_HZ * pitch, t);
+  tone.Q.setValueAtTime(0.7, t);
   const master = c.createGain();
-  master.gain.setValueAtTime(0.58, t);
+  master.gain.setValueAtTime(0.95, t);
+  tone.connect(master);
   master.connect(c.destination);
   const src = c.createBufferSource();
   src.buffer = noiseBuffer(c);
-  const clickFilter = c.createBiquadFilter();
-  clickFilter.type = "highpass";
-  clickFilter.frequency.setValueAtTime(1200 * pitch, t);
-  const click = c.createGain();
-  click.gain.setValueAtTime(0.0001, t);
-  click.gain.linearRampToValueAtTime(0.28 * strength, t + 0.002);
-  click.gain.exponentialRampToValueAtTime(0.0001, t + 0.027);
-  src.connect(clickFilter); clickFilter.connect(click); click.connect(master);
-  // Drei leicht unharmonische Holzmoden teilen sich denselben Rauschimpuls.
-  for (const [freq, q, level, decay] of [[620, 12, 0.3, 0.09], [1180, 10, 0.19, 0.06], [2050, 8, 0.12, 0.04]]) {
+  // Weicher Anschlag statt hellem Klick: kurzer Rauschstoß um 800 Hz.
+  const contactFilter = c.createBiquadFilter();
+  contactFilter.type = "bandpass";
+  contactFilter.frequency.setValueAtTime(800 * pitch, t);
+  contactFilter.Q.setValueAtTime(1.2, t);
+  const contact = c.createGain();
+  contact.gain.setValueAtTime(0.0001, t);
+  contact.gain.linearRampToValueAtTime(0.16 * strength, t + 0.003);
+  contact.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+  src.connect(contactFilter); contactFilter.connect(contact); contact.connect(tone);
+  for (const [freq, q, level, decay] of WOOD_MODES) {
     const bp = c.createBiquadFilter();
     bp.type = "bandpass";
     bp.frequency.setValueAtTime(freq * pitch, t);
     bp.Q.setValueAtTime(q, t);
     const g = c.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(level * strength, t + 0.002);
+    g.gain.linearRampToValueAtTime(level * strength, t + 0.003);
     g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
-    src.connect(bp); bp.connect(g); g.connect(master);
+    src.connect(bp); bp.connect(g); g.connect(tone);
   }
   src.start(t); src.stop(t + 0.12);
+  // Körper: tiefer, kurz absinkender Grundton – das „Tock“ des Bretts.
   const osc = c.createOscillator();
-  const bg = c.createGain();
+  const body = c.createGain();
   osc.type = "sine";
-  osc.frequency.setValueAtTime(120 * pitch, t);
-  osc.frequency.exponentialRampToValueAtTime(90 * pitch, t + 0.04);
-  bg.gain.setValueAtTime(0.0001, t);
-  bg.gain.linearRampToValueAtTime((strength > 1 ? 0.2 : 0.12) * strength, t + 0.002);
-  bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
-  osc.connect(bg); bg.connect(master);
-  osc.start(t); osc.stop(t + 0.08);
+  osc.frequency.setValueAtTime(190 * pitch, t);
+  osc.frequency.exponentialRampToValueAtTime(140 * pitch, t + 0.05);
+  body.gain.setValueAtTime(0.0001, t);
+  body.gain.linearRampToValueAtTime((strength > 1 ? 0.14 : 0.1) * strength, t + 0.003);
+  body.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+  osc.connect(body); body.connect(tone);
+  osc.start(t); osc.stop(t + 0.1);
 }
 
 export function playSound(kind: SoundKind): void {
