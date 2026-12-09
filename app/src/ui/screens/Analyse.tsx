@@ -122,7 +122,7 @@ export function GameView({ game, deps, onBack }: { game: GameSummary; deps: Game
       <Button variant="ghost" icon={<ChevronLeft />} onClick={onBack}>Zurück</Button>
       <div class="panel stack">
         <strong>Analysiere die Partie … {Math.round(progress * 100)} %</strong>
-        <div class="session-bar"><div class="session-bar__fill" style={{ width: `${progress * 100}%` }} /></div>
+        <div class="session-bar"><div class="session-bar__fill" style={{ transform: `scaleX(${progress})` }} /></div>
         <p class="faint">Stockfish rechnet direkt auf deinem Gerät. Das Ergebnis wird gespeichert.</p>
       </div>
     </div>

@@ -72,7 +72,7 @@ export function IntroVideo({ src, poster, onDone }: { src: string; poster?: stri
         {!sound && !blocked ? <Button variant="primary" size="sm" icon={<Volume2 />} onClick={withSound}>Mit Ton ansehen</Button> : <span />}
         <Button size="sm" class="intro__skip" icon={<SkipForward />} onClick={finish}>Überspringen</Button>
       </div>
-      <div class="intro__bar" aria-hidden="true"><div class="intro__fill" style={{ width: `${progress * 100}%` }} /></div>
+      <div class="intro__bar" aria-hidden="true"><div class="intro__fill" style={{ transform: `scaleX(${progress})` }} /></div>
     </main>
   );
 }

@@ -10,6 +10,7 @@ test("settings defaults match spec", () => {
     types: ["trap_punish", "key_move", "motif", "line", "my_mistake"],
     failRatio: 0.15, timeMode: false, timeLimitSec: 20,
     chesscomUser: "", gameCount: 100, excludeBullet: false, sound: true, gambiVoice: true, moveSpeed: 3, evalBar: true,
+    vibration: true,
   });
 });
 
@@ -30,4 +31,17 @@ test("older saved settings get Gambi's voice switched on", async () => {
   const s = await loadSettings();
   expect(s.gambiVoice).toBe(true);
   expect(s.sound).toBe(false);
+});
+
+test("vibration is on by default, also for older saved settings without the field", async () => {
+  expect(DEFAULT_SETTINGS.vibration).toBe(true);
+  await putMeta("settings", { sound: false, evalBar: false });
+  const s = await loadSettings();
+  expect(s.vibration).toBe(true);
+  expect(s.evalBar).toBe(false);
+});
+
+test("vibration switched off stays off", async () => {
+  await saveSettings({ ...DEFAULT_SETTINGS, vibration: false });
+  expect((await loadSettings()).vibration).toBe(false);
 });

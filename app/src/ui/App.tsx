@@ -2,6 +2,7 @@ import { useEffect, useState } from "preact/hooks";
 import { setSoundEnabled } from "../core/audio";
 import { setVoiceEnabled } from "../core/voice";
 import { loadSettings } from "../core/settings";
+import { leaderboardEnabled } from "../core/leaderboard";
 import { Gambi } from "./components/Gambi";
 import { ToastHost } from "./components/Feedback";
 import { TabBar } from "./components/TabBar";
@@ -12,6 +13,7 @@ import { IntroVideo, markIntroSeen, shouldShowIntro } from "./screens/Intro";
 import { Kit } from "./screens/Kit";
 import { Onboarding, shouldOnboard } from "./screens/Onboarding";
 import { OpeningsScreen } from "./screens/Openings";
+import { RankingScreen } from "./screens/Ranking";
 import { SessionDone } from "./screens/SessionDone";
 import { SettingsScreen } from "./screens/Settings";
 import { Train, type TrainDeps } from "./screens/Train";
@@ -61,6 +63,7 @@ function Shell() {
           : view === "done" && lastSummary.value ? <SessionDone summary={lastSummary.value} onClose={() => navigate("home")} />
             : view === "openings" ? <OpeningsScreen />
               : view === "analyse" ? <AnalyseScreen />
+                : view === "ranking" && leaderboardEnabled() ? <RankingScreen />
                 : view === "settings" ? <SettingsScreen />
                   : <HomeScreen />}
       {tabbed && <TabBar current={view} onSelect={navigate} />}

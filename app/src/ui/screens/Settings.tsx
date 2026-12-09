@@ -1,6 +1,7 @@
 import { Download, HardDrive, Upload } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { setSoundEnabled } from "../../core/audio";
+import { canVibrate, setVibrationEnabled } from "../../core/haptics";
 import { setVoiceEnabled } from "../../core/voice";
 import { MOVE_SPEEDS } from "../../core/speed";
 import { LIMITS } from "../../core/config";
@@ -35,6 +36,7 @@ export function SettingsScreen() {
     void saveSettings(next);
     if ("sound" in patch) setSoundEnabled(next.sound);
     if ("sound" in patch || "gambiVoice" in patch) setVoiceEnabled(next.sound, next.gambiVoice);
+    if ("vibration" in patch) setVibrationEnabled(next.vibration);
   };
   const toggleType = (t: CardType, on: boolean) => update({ types: on ? [...new Set([...s.types, t])] : s.types.filter(x => x !== t) });
   const onFile = async (e: Event) => {
@@ -62,6 +64,7 @@ export function SettingsScreen() {
           {s.timeMode && <Stepper label="Zeit pro Karte" value={s.timeLimitSec} min={LIMITS.timeLimitSec[0]} max={LIMITS.timeLimitSec[1]} step={5} format={v => `${v} s`} onChange={v => update({ timeLimitSec: v })} />}
           <Stepper label="Zugtempo" wide value={s.moveSpeed} min={1} max={MOVE_SPEEDS.length} format={v => MOVE_SPEEDS[v - 1].label} onChange={v => update({ moveSpeed: v })} />
           <Switch label="Klang" checked={s.sound} onChange={v => update({ sound: v })} />
+          {canVibrate() && <Switch label="Vibration" checked={s.vibration} onChange={v => update({ vibration: v })} />}
           <Switch label="Gambi spricht" hint="Gambi lobt und erklärt mit Stimme." checked={s.gambiVoice} onChange={v => update({ gambiVoice: v })} />
           <Switch label="Bewertungsbalken" hint="Zeigt neben dem Brett, wie die Stellung steht." checked={s.evalBar} onChange={v => update({ evalBar: v })} />
         </div>

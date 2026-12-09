@@ -1,6 +1,8 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; height: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; height: 100%; }
 body {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   margin: 0;
   min-height: 100%;
   background: var(--bg);
@@ -32,10 +34,10 @@ p { margin: 0; }
   max-width: 560px;
   margin: 0 auto;
   padding: calc(var(--safe-top) + 16px) 16px calc(var(--tabbar-h) + var(--safe-bottom) + 24px);
-  animation: screen-in var(--t-mid) var(--ease);
+  animation: screen-in var(--t-fast) var(--ease-out);
 }
 .screen--full { padding-bottom: calc(var(--safe-bottom) + 16px); }
-@keyframes screen-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes screen-in { from { opacity: 0; } to { opacity: 1; } }
 .stack { display: flex; flex-direction: column; gap: 16px; }
 .stack--sm { gap: 8px; }
 .row { display: flex; align-items: center; gap: 12px; }
@@ -87,9 +89,11 @@ p { margin: 0; }
   box-shadow: 0 4px 0 var(--b-edge);
   transform: translateY(0);
   transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), filter var(--t-fast);
-  cursor: pointer; user-select: none; touch-action: manipulation;
+  cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
 }
-.btn:hover:not(:disabled) { filter: brightness(1.06); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled) { filter: brightness(1.06); }
+}
 .btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--b-edge); }
 .btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -116,6 +120,7 @@ p { margin: 0; }
 .tab {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   border: 0; background: none; color: var(--text-3);
+  -webkit-user-select: none; -webkit-touch-callout: none;
   font-size: 11.5px; font-weight: 800; border-radius: var(--r-sm); cursor: pointer;
   transition: color var(--t-fast), background var(--t-fast);
 }
@@ -142,17 +147,22 @@ p { margin: 0; }
 .coach--think .coach__bubble { background: var(--sky-soft); color: var(--sky); }
 
 /* ---------- Gambi ---------- */
-/* Dauer-Wippen am ganzen Bild (läuft auf der Grafikkarte), kurze Gesten im Inneren der Grafik */
-.gambi { overflow: visible; display: block; animation: gambi-bob 3.2s ease-in-out infinite; will-change: transform; }
+/* Aufmerksamkeitsschleife: ruht die meiste Zeit, wippt nur ~1 s alle 7,5 s (erstmals nach 2,5 s);
+   kurze Gesten im Inneren der Grafik. Alles läuft auf der Grafikkarte (transform/opacity). */
+.gambi { overflow: visible; display: block; animation: gambi-bob 7.5s ease-in-out 2.5s infinite; will-change: transform; }
 .gambi__body { transform-box: fill-box; transform-origin: 50% 100%; }
 .gambi__eyes { transform-box: fill-box; transform-origin: center; animation: gambi-blink 5s infinite; }
 .gambi--cheer .gambi__body { animation: gambi-hop 0.7s var(--ease-bounce) 1; }
 .gambi--happy .gambi__body { animation: gambi-nod 0.5s var(--ease) 1; }
 .gambi--warn .gambi__body { animation: gambi-shake 0.45s ease-in-out 1; }
-.gambi__sparkles path { transform-box: fill-box; transform-origin: center; animation: gambi-twinkle 1.2s ease-in-out infinite; }
-.gambi__sparkles path:nth-child(2) { animation-delay: 0.4s; }
+/* Funkeln nur beim Jubeln/Freuen und nur ein paar Mal, dann bleiben die Sterne stehen */
+.gambi__sparkles path { transform-box: fill-box; transform-origin: center; }
+.gambi--cheer .gambi__sparkles path, .gambi--happy .gambi__sparkles path { animation: gambi-twinkle 1.2s ease-in-out 3; }
+.gambi--cheer .gambi__sparkles path:nth-child(2), .gambi--happy .gambi__sparkles path:nth-child(2) { animation-delay: 0.4s; }
 .gambi__thought circle { animation: gambi-twinkle 1.6s ease-in-out infinite; }
-@keyframes gambi-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5%); } }
+/* Solange eine Figur gehalten wird, hält Gambi still und lenkt nicht ab */
+body:has(cg-board piece.dragging) .gambi, body:has(cg-board piece.dragging) .gambi * { animation-play-state: paused; }
+@keyframes gambi-bob { 0%, 87%, 100% { transform: translateY(0); } 91% { transform: translateY(-3%); } 95% { transform: translateY(0); } 97.5% { transform: translateY(-1.2%); } }
 @keyframes gambi-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
 @keyframes gambi-hop { 0% { transform: none; } 35% { transform: translateY(-16%) scale(0.96, 1.05); } 65% { transform: translateY(0) scale(1.06, 0.94); } 100% { transform: none; } }
 @keyframes gambi-nod { 0%, 100% { transform: none; } 40% { transform: rotate(-4deg) translateY(2%); } }
@@ -162,7 +172,7 @@ p { margin: 0; }
 .coach__bubble {
   position: relative; padding: 10px 14px; border-radius: var(--r-md); border-bottom-left-radius: 4px;
   background: var(--surface-3); font-weight: 750; font-size: 15px;
-  animation: bubble-in var(--t-mid) var(--ease-bounce);
+  animation: bubble-in var(--t-mid) var(--ease-out);
 }
 .coach--happy .coach__bubble { background: var(--mint-soft); color: var(--mint); }
 .coach--warn .coach__bubble { background: var(--coral-soft); color: var(--coral); }
@@ -180,21 +190,46 @@ p { margin: 0; }
 .badge--lg svg { width: 18px; height: 18px; }
 
 /* ---------- Unterseite (Sheet), Toast, Platzhalter ---------- */
+/* Ein-/Ausfahren per Transition (unterbrechbar): Zustand in data-state, Wischen in data-gesture.
+   Rein 300 ms Drawer-Kurve, raus 200 ms ease-out; Hintergrund blendet mit. */
 .sheet-backdrop {
   position: fixed; inset: 0; z-index: 40; background: rgba(4, 8, 16, 0.55);
-  animation: fade-in var(--t-mid) var(--ease);
+  opacity: 0; transition: opacity 300ms var(--ease-drawer);
 }
+.sheet-backdrop[data-state="open"] { opacity: 1; }
+.sheet-backdrop[data-gesture="release"] { transition: opacity 200ms var(--ease-out); }
+.sheet-backdrop[data-state="closing"] { opacity: 0; transition: opacity 200ms var(--ease-out); }
+.sheet-backdrop[data-gesture="drag"] { transition: none; }
 .sheet {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 41;
-  max-height: 85dvh; overflow: auto;
+  max-height: 85dvh; overflow: auto; overscroll-behavior: contain; touch-action: pan-y;
   margin: 0 auto; max-width: 560px;
   padding: 10px 16px calc(var(--safe-bottom) + 20px);
   background: var(--surface-1); border-radius: var(--r-lg) var(--r-lg) 0 0;
   box-shadow: var(--shadow-2);
-  animation: sheet-in var(--t-mid) var(--ease);
+  transform: translate3d(0, 100%, 0); transition: transform 300ms var(--ease-drawer);
 }
-.sheet__grip { width: 42px; height: 5px; border-radius: 3px; background: var(--line-strong); margin: 0 auto 14px; }
-@keyframes sheet-in { from { transform: translateY(100%); } to { transform: none; } }
+.sheet[data-state="open"] { transform: none; }
+.sheet[data-gesture="release"] { transition: transform 200ms var(--ease-out); }
+.sheet[data-state="closing"] { transform: translate3d(0, 100%, 0); transition: transform 200ms var(--ease-out); }
+.sheet[data-gesture="drag"] { transition: none; }
+/* Griff + Kopf: hier greift der Finger immer, auch wenn der Inhalt gescrollt ist */
+.sheet__head {
+  position: sticky; top: -10px; z-index: 6; margin: -10px -16px 12px; padding: 10px 16px 0;
+  background: var(--surface-1); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+}
+.sheet__head:active { cursor: grabbing; }
+.sheet__grip { width: 42px; height: 5px; border-radius: 3px; background: var(--line-strong); margin: 0 auto 6px; }
+.sheet__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+.sheet__close { flex: none; margin-right: -8px; color: var(--text-2); }
+@media (prefers-reduced-motion: reduce) {
+  /* kein Verschieben, nur Ein-/Ausblenden (der Finger selbst darf die Seite weiter ziehen) */
+  .sheet, .sheet[data-state] { transform: none; opacity: 0; transition: opacity var(--t-fast) ease; }
+  .sheet[data-state="open"] { opacity: 1; }
+  .sheet[data-gesture="drag"] { transition: none; }
+  .sheet-backdrop, .sheet-backdrop[data-state] { transition: opacity var(--t-fast) ease; }
+  .sheet-backdrop[data-gesture="drag"] { transition: none; }
+}
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 .toast {
   position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 14px); z-index: 50;
@@ -202,7 +237,7 @@ p { margin: 0; }
   max-width: calc(100% - 32px);
   padding: 12px 16px; border-radius: var(--r-md);
   background: var(--surface-4); color: var(--text); font-weight: 750; box-shadow: var(--shadow-2);
-  animation: bubble-in var(--t-mid) var(--ease-bounce);
+  animation: bubble-in var(--t-mid) var(--ease-out);
 }
 .skeleton {
   border-radius: var(--r-sm);
@@ -227,7 +262,7 @@ p { margin: 0; }
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 10px 10px 10px 16px; border-radius: var(--r-md);
   background: var(--surface-4); color: var(--text); font-weight: 800; box-shadow: var(--shadow-2);
-  animation: bubble-in var(--t-mid) var(--ease-bounce);
+  animation: bubble-in var(--t-mid) var(--ease-out);
 }
 .storage-notice {
   display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-md);
@@ -236,3 +271,10 @@ p { margin: 0; }
 .storage-notice svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
 .splash { min-height: 100dvh; display: grid; place-items: center; gap: 14px; align-content: center; }
 .splash .coach__avatar { animation: badge-pop var(--t-slow) var(--ease-bounce); }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen, .toast, .coach__bubble, .update-banner,
+  .splash .coach__avatar, .board-badge {
+    animation-name: fade-in;
+  }
+}

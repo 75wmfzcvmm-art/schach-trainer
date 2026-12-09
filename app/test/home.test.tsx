@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/preact";
 import { expect, test, vi } from "vitest";
+import { setLeaderboardConfig, setLeaderboardFetcher } from "../src/core/leaderboard";
 import { backupDue, HomeView, type HomeData } from "../src/ui/screens/Home";
 
 const base: HomeData = {
@@ -45,8 +46,47 @@ test("backup reminder after 7 days", () => {
   expect(backupDue("2026-12-06T10:00:00Z", "2026-12-01", now)).toBe(false);
   expect(backupDue("2026-12-04T10:00:00Z", "2026-12-01", now)).toBe(true);
   expect(backupDue(undefined, undefined, now)).toBe(false);
-  render(<HomeView data={{ ...base, backupDue: true }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  expect(screen.getByText(/Sichere deinen Fortschritt/)).toBeTruthy();
+});
+
+test("the backup reminder is a small line with a text button, not a big panel", () => {
+  const onBackup = vi.fn();
+  const { unmount } = render(<HomeView data={base} onStart={vi.fn()} onBackup={onBackup} onOpenings={vi.fn()} />);
+  expect(screen.queryByRole("button", { name: "Sichern" })).toBeNull();
+  unmount();
+  render(<HomeView data={{ ...base, backupDue: true }} onStart={vi.fn()} onBackup={onBackup} onOpenings={vi.fn()} />);
+  const button = screen.getByRole("button", { name: "Sichern" });
+  const line = button.closest(".backup-note")!;
+  expect(line).toBeTruthy();
+  expect(line.className).not.toContain("panel");
+  expect(line.textContent).toMatch(/Sichere deinen Fortschritt/);
+  expect(line.querySelectorAll("p, strong").length).toBeLessThanOrEqual(1);   // ein Satz, keine Überschrift
+  fireEvent.click(button);
+  expect(onBackup).toHaveBeenCalled();
+});
+
+test("the daily goal sits as one line right under the header, before the main card", () => {
+  render(<HomeView data={{ ...base, daily: { solved: 7, goal: 10 } }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  const goal = screen.getByRole("progressbar", { name: "Tagesziel: 7 von 10" });
+  const start = screen.getByRole("button", { name: /Training starten/ });
+  expect(goal.compareDocumentPosition(start) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  const heading = screen.getByRole("heading", { name: "Heute" });
+  expect(heading.compareDocumentPosition(goal) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  const line = goal.closest(".daily")!;
+  expect(line.textContent).toContain("7/10");
+  expect(line.querySelector(".row")).toBeNull();   // Beschriftung, Balken und Zahl in einer Zeile
+});
+
+test("the leaderboard is no longer on the home screen", async () => {
+  setLeaderboardConfig({ url: "https://test.supabase.co", key: "public-key" });
+  setLeaderboardFetcher(vi.fn(async () => new Response("[]", { status: 200 })));
+  try {
+    render(<HomeView data={base} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+    await new Promise(r => setTimeout(r, 50));
+    expect(screen.queryByText(/Rangliste/)).toBeNull();
+    expect(screen.queryByLabelText("Dein Name für die Rangliste")).toBeNull();
+  } finally {
+    setLeaderboardConfig({ url: undefined, key: undefined });
+  }
 });
 
 test("active entries show mastered of total", () => {

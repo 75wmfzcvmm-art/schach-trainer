@@ -1,0 +1,49 @@
+/* ---------- Abschluss-Choreografie („Sitzung geschafft“) ----------
+   Seltener großer Moment, eine Welle statt vieler Einzelbewegungen.
+   Verzögerungen kommen als --d aus SessionDone.tsx (DONE_TIMELINE), die Abstände werden kürzer.
+   Zeitachse (Start + Dauer): Pokal 0 + 420 (Sprung) · Titel 110 + 360 · Gambi 190 + 360 (Hüpfer 700)
+   · Satz 230 + 300 · Werte 290/360/410 + 380 · Serie 450 + 300 · Serie springt 560 + 320 → alles steht bei ~890 ms.
+   Nur transform/opacity; nichts startet kleiner als scale(0.85). Der Knopf „Fertig“ bewegt sich nicht
+   und ist sofort bedienbar. */
+
+/* Hauptdarsteller: der Pokal springt auf (einziger Sprung neben der Serie) */
+.done__trophy { animation: badge-pop var(--t-slow) var(--ease-bounce) both; animation-delay: var(--d, 0ms); }
+
+/* Titel: zweitgrößte Bewegung */
+.done__title { --rise: 12px; animation: done-rise 360ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+
+/* Gambi + Sprechblase kommen zusammen; Gambis Hüpfer startet erst, wenn er sichtbar wird */
+.done__coach { --rise: 8px; animation: done-rise 360ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+.done__coach .gambi--cheer .gambi__body { animation-delay: var(--d, 0ms); }
+
+/* Begleitsatz: nur einblenden */
+.done__text { animation: done-fade 300ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+
+/* Die drei Werte gestaffelt */
+.done__stat { --rise: 14px; animation: done-rise-in 380ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+
+/* Serie: Zeile blendet ein, dann springt die Zahl hoch (Klasse kommt aus SessionDone nach 560 ms) */
+.done__streak { --rise: 6px; animation: done-rise 300ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+.done__streak--up .streak { animation: badge-pop 320ms var(--ease-bounce); animation-delay: 0s; }
+
+@keyframes done-rise {
+  from { opacity: 0; transform: translateY(var(--rise, 10px)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes done-rise-in {
+  from { opacity: 0; transform: translateY(var(--rise, 10px)) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes done-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Weniger Bewegung: alles gleichzeitig, nur einblenden */
+@media (prefers-reduced-motion: reduce) {
+  .done__trophy, .done__title, .done__coach, .done__text, .done__stat, .done__streak {
+    animation: done-fade var(--t-fast) ease both;
+    animation-delay: 0s;
+  }
+  .done__streak--up .streak { animation: done-fade var(--t-fast) ease; animation-delay: 0s; }
+}

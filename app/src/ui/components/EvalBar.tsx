@@ -7,14 +7,14 @@ export function EvalBar({ whiteWin, text, orientation, horizontal }: { whiteWin:
     // Waagrechter Streifen über dem Brett: Weiß auf der Seite, auf der Weiß sitzt (links bei Weiß unten)
     return (
       <div class={`eval-hbar ${orientation === "black" ? "eval-hbar--flip" : ""}`} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={`Bewertung ${text}`}>
-        <div class="eval-hbar__white" style={{ width: `${pct}%` }} />
+        <div class="eval-hbar__white" style={{ transform: `scaleX(${pct / 100})` }} />
         <span class="eval-hbar__text">{text}</span>
       </div>
     );
   }
   return (
     <div class={`eval-bar ${orientation === "black" ? "eval-bar--flip" : ""}`} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={`Bewertung ${text}`}>
-      <div class="eval-bar__white" style={{ height: `${pct}%` }} />
+      <div class="eval-bar__white" style={{ transform: `scaleY(${pct / 100})` }} />
       <span class={`eval-bar__text ${whiteWin >= 0.5 ? "eval-bar__text--white" : ""}`}>{text}</span>
     </div>
   );

@@ -51,7 +51,7 @@ export function RepeatedMistakes({ games, onBack }: { games: GameSummary[]; onBa
       {running && (
         <div class="panel stack">
           <strong>Prüfe Stellung {Math.min((progress?.done ?? 0) + 1, progress?.total ?? 1)} von {progress?.total ?? "…"}</strong>
-          <div class="session-bar"><div class="session-bar__fill" style={{ width: `${progress?.total ? (progress.done / progress.total) * 100 : 0}%` }} /></div>
+          <div class="session-bar"><div class="session-bar__fill" style={{ transform: `scaleX(${progress?.total ? progress.done / progress.total : 0})` }} /></div>
           <Button block icon={<Square />} onClick={stop}>Abbrechen</Button>
         </div>
       )}
