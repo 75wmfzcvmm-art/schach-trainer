@@ -459,7 +459,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       <div class="train__top">
         <button class="icon-btn" aria-label="Training beenden" onClick={() => { token.current++; deps.onExit?.(); }}><X /></button>
         <div class="session-bar" role="progressbar" aria-valuenow={progress.done} aria-valuemax={progress.total} aria-label={`${progress.done} von ${progress.total}`}>
-          <div class="session-bar__fill" style={{ width: `${(progress.done / Math.max(1, progress.total)) * 100}%` }} />
+          <div class="session-bar__fill" style={{ transform: `scaleX(${progress.done / Math.max(1, progress.total)})` }} />
         </div>
         {streakNeeded > 1 && (
           <span class="train__streak" aria-label={`${streakNow} von ${streakNeeded} in Folge richtig`}>
@@ -470,7 +470,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       </div>
       <StorageNotice />
       {celebrating && <DailyCelebration onDone={() => setCelebrating(false)} />}
-      {deps.timeLimitMs ? <div class="time-bar"><div style={{ width: `${(1 - timeFrac) * 100}%` }} /></div> : null}
+      {deps.timeLimitMs ? <div class="time-bar"><div style={{ transform: `scaleX(${Math.max(0, 1 - timeFrac)})` }} /></div> : null}
       <header class="train__head">
         <OpeningCharacter slug={card.entry} color={card.side} name={germanName(card.openingName)} size={40} />
         <div class="train__headtext">
