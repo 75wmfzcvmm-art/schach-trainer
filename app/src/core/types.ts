@@ -30,8 +30,6 @@ export interface Card {
   /** Was ist hier die Falle bzw. die Idee? (ab Paketformat 4) */
   explain?: string;
   source: string;
-  /** Nur in der App (nicht im Paket): Abschnitt einer langen Linie – kommt erst, wenn diese Karte gelernt ist. */
-  after?: string;
   gameUrl?: string | null;
   mistake?: { occurrences: MistakeOccurrence[] };
 }

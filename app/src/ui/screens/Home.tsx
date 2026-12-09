@@ -5,7 +5,7 @@ import { BACKUP_REMINDER_DAYS } from "../../core/config";
 import { currentStreak, dailyProgress, freezeCount, useFreezes } from "../../core/progress";
 import type { Side } from "../../core/types";
 import { loadSettings } from "../../core/settings";
-import { getMeta, getStates, getTrainingCards } from "../../data/db";
+import { getCards, getMeta, getStates } from "../../data/db";
 import { refreshPacks } from "../../data/packs";
 import { downloadBackup } from "../backupActions";
 import { Button } from "../components/Button";
@@ -150,7 +150,7 @@ async function loadHome(): Promise<HomeData> {
   const saved = await useFreezes(new Date());
   if (saved) toast(saved === 1 ? "Dein Serienschutz hat deine Serie gerettet." : `${saved} Serienschutz haben deine Serie gerettet.`);
   const [cards, states, settings, extra, streak, lastBackup, progress, daily, freezes, combo] = await Promise.all([
-    getTrainingCards(), getStates(), loadSettings(), extraToday(), currentStreak(), getMeta<string>("lastBackup"), getMeta<{ days: string[] }>("progress"),
+    getCards(), getStates(), loadSettings(), extraToday(), currentStreak(), getMeta<string>("lastBackup"), getMeta<{ days: string[] }>("progress"),
     dailyProgress(new Date()), freezeCount(), loadCombo(),
   ]);
   const session = buildSession(new Date(), cards, states, settings, extra);

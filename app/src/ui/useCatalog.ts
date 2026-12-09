@@ -4,14 +4,14 @@ import { useCallback, useEffect, useState } from "preact/hooks";
 import { isMastered } from "../core/progress";
 import { loadSettings } from "../core/settings";
 import type { PackIndex } from "../core/types";
-import { getStates, getTrainingCards } from "../data/db";
+import { getCards, getStates } from "../data/db";
 import { activateEntry, deactivateEntry, fetchIndex } from "../data/packs";
 import { toast } from "./components/Feedback";
 
 export interface EntryStats { total: number; mastered: number; variations: string[] }
 
 export async function entryStats(given?: { cards: Card[]; states: Map<string, CardState> }): Promise<Record<string, EntryStats>> {
-  const { cards, states } = given ?? { cards: await getTrainingCards(), states: await getStates() };
+  const { cards, states } = given ?? { cards: await getCards(), states: await getStates() };
   const out: Record<string, EntryStats> = {};
   const freq: Record<string, Map<string, number>> = {};
   for (const c of cards) {

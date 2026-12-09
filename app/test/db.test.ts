@@ -1,7 +1,7 @@
 import { beforeEach, expect, test } from "vitest";
 import { createEmptyCard } from "ts-fsrs";
 import example from "../../schema/fixtures/example-pack.json";
-import { dbAvailable, deleteCards, getCards, getMeta, getTrainingCards, getState, getStates, putCards, putMeta, putState, resetDb, setDbOpener } from "../src/data/db";
+import { dbAvailable, deleteCards, getCards, getMeta, getState, getStates, putCards, putMeta, putState, resetDb, setDbOpener } from "../src/data/db";
 import type { Card } from "../src/core/types";
 
 const [trap, line] = example.cards as Card[];
@@ -61,11 +61,4 @@ test("write failure (storage full) falls back to memory, reads stay consistent",
   expect(await getMeta("x")).toBe(1);
   expect(dbAvailable.value).toBe(false);
   setDbOpener(null);
-});
-
-test("training sees long lines as short parts, the stored pack card stays whole", async () => {
-  const long = { ...line, id: "0123456789ab", solution: ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5", "c2c3", "g8f6"] } as Card;
-  await putCards([long]);
-  expect((await getCards()).map(c => c.id)).toEqual(["0123456789ab"]);
-  expect((await getTrainingCards()).map(c => c.id)).toEqual(["0123456789ab", "012345678901"]);
 });

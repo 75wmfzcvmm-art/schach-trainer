@@ -151,12 +151,3 @@ describe("SessionQueue", () => {
     expect(q.progress.total).toBe(1);
   });
 });
-
-test("a later part of a split line is only offered once the part before it has been learned", () => {
-  const first = card({ type: "line" });
-  const second = card({ type: "line", after: first.id });
-  const lines = { ...S, types: [...S.types, "line" as const] };
-  expect(buildSession(NOW, [first, second], new Map(), lines).map(c => c.id)).toEqual([first.id]);
-  const learned = new Map([[first.id, st(new Date("2026-12-09T12:00:00"))]]);
-  expect(buildSession(NOW, [first, second], learned, lines).map(c => c.id)).toEqual([second.id]);
-});
