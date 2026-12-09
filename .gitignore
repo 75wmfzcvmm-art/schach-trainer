@@ -16,3 +16,6 @@ app/playwright-report/
 .claude/
 .env.*
 !.env.example
+.cache
+.venv
+*.nosync/

@@ -104,9 +104,14 @@
    "slug": "queens-gambit-white",
    "name": "Queen's Gambit",
    "color": "white",
-   "counts": {},
-   "generated": "",
-   "hash": "",
+   "counts": {
+    "trap_punish": 5,
+    "trap_avoid": 16,
+    "key_move": 42,
+    "line": 48
+   },
+   "generated": "2026-12-08T18:40:04+00:00",
+   "hash": "8b3c92a13c7d5de26023c41459938fc81b2c4a985848e2645f3a00814374e682",
    "moves": [
     "d2d4",
     "d7d5",
