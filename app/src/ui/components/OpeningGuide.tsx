@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-preact";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import type { Side } from "../../core/types";
 import { playClip } from "../../core/voice";
 import guide from "../../data/guide.json";
@@ -10,24 +10,33 @@ import { OpeningCharacter, personaName } from "./OpeningCharacter";
 export interface GuideMove { uci: string; san: string; goal: string; say: string }
 export const GUIDE = guide as Record<string, { intro: string; moves: GuideMove[]; pros?: string[]; cons?: string[] }>;
 
-const STEP_MS = 4200;
+/** Pause nach jeder Ansage; ohne Stimme mindestens so lange stehen lassen, dass man den Text lesen kann. */
+export interface GuideTiming { gapMs: number; minMs: number }
+const TIMING: GuideTiming = { gapMs: 700, minMs: 3500 };
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 /** „So funktioniert sie“: Grundzüge einer Eröffnung Zug für Zug, mit dem Ziel jedes Zugs; Gambi liest vor. */
-export function OpeningGuide({ slug, color, name }: { slug: string; color: Side; name?: string }) {
+export function OpeningGuide({ slug, color, name, timing = TIMING }: { slug: string; color: Side; name?: string; timing?: GuideTiming }) {
   const g = GUIDE[slug];
   const [step, setStep] = useState(0);
   const [auto, setAuto] = useState(false);
+  // Ende der gerade laufenden Ansage: erst danach geht es beim Abspielen weiter.
+  const spoken = useRef<Promise<void>>(Promise.resolve());
   const total = g?.moves.length ?? 0;
+  const speak = (n: number) => { spoken.current = playClip(`guide-${slug}-${n}`); };
   const go = (i: number) => {
     const n = Math.max(0, Math.min(total, i));
     setStep(n);
-    playClip(`guide-${slug}-${n}`);
+    speak(n);
   };
   useEffect(() => {
     if (!auto) return;
     if (step >= total) { setAuto(false); return; }
-    const t = setTimeout(() => go(step + 1), step === 0 ? 300 : STEP_MS);
-    return () => clearTimeout(t);
+    let cancelled = false;
+    void Promise.all([spoken.current.then(() => sleep(timing.gapMs)), sleep(timing.minMs)]).then(() => {
+      if (!cancelled) go(step + 1);
+    });
+    return () => { cancelled = true; };
   }, [auto, step]);
   if (!g) return null;
   const cur = step > 0 ? g.moves[step - 1] : null;
@@ -52,7 +61,7 @@ export function OpeningGuide({ slug, color, name }: { slug: string; color: Side;
         <button class="icon-btn" aria-label="Nächster Zug" disabled={step === total} onClick={() => { setAuto(false); go(step + 1); }}><ChevronRight /></button>
         <Button size="sm" icon={auto ? <Pause /> : <Play />} onClick={() => {
           if (auto) { setAuto(false); return; }
-          if (step >= total) go(0); else playClip(`guide-${slug}-${step}`);
+          if (step >= total) go(0); else speak(step);
           setAuto(true);
         }}>{auto ? "Pause" : "Abspielen"}</Button>
       </div>

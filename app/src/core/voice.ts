@@ -13,16 +13,29 @@ export const PHRASE_CATEGORIES = [
 export type PhraseCategory = (typeof PHRASE_CATEGORIES)[number];
 export interface Phrase { id: string; category: string; text: string }
 
+/** play() endet, wenn die Aufnahme zu Ende gespielt (oder angehalten) ist; schlägt fehl, wenn sie nicht abspielbar ist. */
 export interface VoicePlayer { play(src: string): Promise<void> | void; stop(): void }
 
 /** Ein einziges Audio-Element: ein neuer Spruch beendet den alten. */
 function htmlPlayer(): VoicePlayer {
   let audio: HTMLAudioElement | null = null;
+  let current = 0;
   return {
     play(src) {
       audio ??= new Audio();
-      audio.src = src;
-      return audio.play();
+      const a = audio;
+      const mine = ++current;
+      a.src = src;
+      return new Promise<void>((resolve, reject) => {
+        const off = () => { a.removeEventListener("ended", end); a.removeEventListener("pause", end); a.removeEventListener("error", fail); };
+        // Ein später eintreffendes „pause“ des vorigen Spruchs zählt nicht: nur wenn wirklich angehalten.
+        const end = () => { if (mine !== current || a.paused) { off(); resolve(); } };
+        const fail = () => { off(); reject(new Error("Aufnahme nicht abspielbar")); };
+        a.addEventListener("ended", end);
+        a.addEventListener("pause", end);
+        a.addEventListener("error", fail);
+        a.play().catch(e => { off(); reject(e); });
+      });
     },
     stop() { audio?.pause(); },
   };
@@ -41,30 +54,29 @@ export const setVoiceEnabled = (soundOn: boolean, voiceOn: boolean) => { sound =
 
 const url = (id: string) => `${import.meta.env.BASE_URL}voice/${id}.mp3`;
 
-/** Eine bestimmte Aufnahme abspielen (z. B. Eröffnungs-Erklärung); still, wenn Klang oder Gambi aus. */
-export function playClip(id: string): void {
-  play(id, null);
+/**
+ * Eine bestimmte Aufnahme abspielen (z. B. Eröffnungs-Erklärung); still, wenn Klang oder Gambi aus.
+ * Das Ergebnis erfüllt sich, wenn die Aufnahme zu Ende ist (oder gar nicht lief) – nie mit Fehler.
+ */
+export function playClip(id: string): Promise<void> {
+  return play(id, null);
 }
 
 /** Abspielen; mit Akzent zuerst voice/<akzent>/<id>.mp3, fehlt die Datei, die normale Stimme. */
-function play(id: string, withAccent: string | null): void {
-  if (!sound || !voice) return;
+function play(id: string, withAccent: string | null): Promise<void> {
+  if (!sound || !voice) return Promise.resolve();
   try {
     player ??= htmlPlayer();
     player.stop();
     const p = player;
-    const r = p.play(url(withAccent ? `${withAccent}/${id}` : id));
-    if (r && typeof r.catch === "function") {
-      r.catch(() => {
-        if (!withAccent) return;
-        try {
-          const again = p.play(url(id));
-          if (again && typeof again.catch === "function") again.catch(() => undefined);
-        } catch { /* Stimme ist Beiwerk */ }
-      });
-    }
+    return Promise.resolve(p.play(url(withAccent ? `${withAccent}/${id}` : id))).catch(() => {
+      if (!withAccent) return undefined;
+      try {
+        return Promise.resolve(p.play(url(id))).catch(() => undefined);
+      } catch { return undefined; /* Stimme ist Beiwerk */ }
+    });
   } catch {
-    /* Stimme ist Beiwerk */
+    return Promise.resolve();   /* Stimme ist Beiwerk */
   }
 }
 
@@ -75,6 +87,6 @@ export function say(category: PhraseCategory, rnd: () => number = Math.random): 
   const options = list.length > 1 ? list.filter(p => p.id !== last.get(category)) : list;
   const pick = options[Math.min(options.length - 1, Math.floor(rnd() * options.length))];
   last.set(category, pick.id);
-  play(pick.id, accent);
+  void play(pick.id, accent);
   return (accent && OWN[accent]?.[pick.id]) || pick.text;
 }

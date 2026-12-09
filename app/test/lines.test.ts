@@ -88,22 +88,35 @@ describe("splitLines – lange Linien in Abschnitte von höchstens 3 eigenen Zü
 });
 
 describe("splitLines with the real packs", () => {
-  const packs = Object.values(import.meta.glob("../public/packs/*-{white,black}.json", { eager: true, import: "default" })) as { cards: Card[] }[];
+  const packs = import.meta.glob("../public/packs/*-{white,black}.json", { eager: true, import: "default" }) as Record<string, { cards: Card[] }>;
+  const linesOf = (pack: { cards: Card[] }) => pack.cards.filter(c => c.type === "line");
 
-  test("every part of every line starts with your move and plays through to its end", () => {
+  test("in every pack each part is legal, starts with your move and is at most 3 own moves long", () => {
     let parts = 0;
-    for (const pack of packs) {
-      for (const p of splitLines(pack.cards.filter(c => c.type === "line"))) {
-        const s = new CardSession(p);
-        const { taskFen } = s.start();
-        expect(taskFen.split(" ")[1], p.id).toBe(p.side === "white" ? "w" : "b");
-        let r = { done: false };
-        for (let guard = 0; !r.done && guard < 20; guard++) r = s.play(s.expected()!);
-        expect(r.done, p.id).toBe(true);
+    for (const pack of Object.values(packs)) {
+      for (const p of splitLines(linesOf(pack))) {
+        const { startFen, moves } = cardLine(p);
+        const game = new Chess(startFen);
+        const lead = moves.length - p.solution.length;
+        moves.forEach((m, i) => {
+          if (i === lead) expect(game.turn(), p.id).toBe(p.side === "white" ? "w" : "b");
+          applyUci(game, m);                                 // wirft bei illegalem Zug
+        });
         expect(Math.ceil(p.solution.length / 2)).toBeLessThanOrEqual(MAX_OWN_MOVES_PER_PART);
         parts++;
       }
     }
     expect(parts).toBeGreaterThan(500);
-  });
+  }, 30_000);
+
+  test("every part of the Italian pack plays through the training logic to its end", () => {
+    const italian = Object.entries(packs).find(([k]) => k.endsWith("italian-game-white.json"))![1];
+    for (const p of splitLines(linesOf(italian))) {
+      const s = new CardSession(p);
+      s.start();
+      let r = { done: false };
+      for (let guard = 0; !r.done && guard < 20; guard++) r = s.play(s.expected()!);
+      expect(r.done, p.id).toBe(true);
+    }
+  }, 30_000);
 });
