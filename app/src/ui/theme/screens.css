@@ -4,8 +4,8 @@
   width: 100%; border-radius: 10px; overflow: hidden; position: relative;
   box-shadow: 0 0 0 1px var(--line), 0 6px 16px rgba(0, 0, 0, 0.25);
 }
-.mini-sq { position: relative; background: var(--board-light); }
-.mini-sq--dark { background: var(--board-dark); }
+.mini-sq { position: relative; background: var(--board-grain) 0 0 / 240px 240px, var(--board-light); }
+.mini-sq--dark { background: var(--board-grain) 0 0 / 240px 240px, var(--board-dark); }
 .mini-board piece {
   position: absolute; inset: 0; width: 100%; height: 100%;
   background-size: cover; pointer-events: none; transform: none !important;
