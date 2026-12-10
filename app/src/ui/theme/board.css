@@ -37,11 +37,13 @@ cg-board piece { cursor: pointer; }
   position: absolute; z-index: 3; width: 25%; height: 25%; pointer-events: none;
   border-radius: 50%; background: rgba(0, 0, 0, 0.2);
 }
-.cg-wrap coords { font-family: var(--font); font-weight: 800; font-size: 10px; }
-.cg-wrap coords.ranks { left: 3px; top: 2px; }
-.cg-wrap coords coord { color: var(--board-dark) !important; }
-.cg-wrap coords coord:nth-child(odd) { color: var(--board-light) !important; }
-.cg-wrap coords.files { bottom: 0; left: auto; right: 3px; text-align: right; }
+/* Koordinaten 1–8 / a–h: eigene Ebene über den Figuren, Schrift wächst mit dem Brett */
+.board-wrap, .mini-board { container-type: inline-size; }
+.board-coords { position: absolute; inset: 0; z-index: 4; pointer-events: none; font-family: var(--font); font-weight: 800; line-height: 1; }
+.coord { position: absolute; font-size: clamp(7px, 2.9cqw, 13px); color: var(--board-dark); }
+.coord--on-dark { color: var(--board-light); }
+.coord--rank { left: 0.5cqw; padding-top: 0.4cqw; }
+.coord--file { bottom: 0.3cqw; width: 12.5%; text-align: right; padding-right: 0.6cqw; box-sizing: border-box; }
 .board-badge {
   position: absolute; z-index: 5; pointer-events: none;
   animation: badge-pop var(--t-mid) var(--ease-bounce);
@@ -133,5 +135,3 @@ cg-board square.hint { background: rgba(0, 0, 0, 0.07); }
 .train__streak i.on { background: var(--mint, #5fd3a1); }
 .train__moves { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* Platzhalter der Figuren-Skins: kleines Zeichen oben rechts im Feld der Figur */
-.board-mark { position: absolute; width: 12.5%; height: 12.5%; display: flex; justify-content: flex-end; align-items: flex-start; padding: 1px 2px 0 0; font-size: clamp(10px, 3.4vw, 18px); line-height: 1; pointer-events: none; z-index: 3; filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }

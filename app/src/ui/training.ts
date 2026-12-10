@@ -1,4 +1,4 @@
-import { addXp, equippedEmoji, loadWallet } from "../core/wallet";
+import { addXp, loadWallet } from "../core/wallet";
 import { levelFor, levelUps } from "../core/xp";
 import { stageOf } from "../core/stage";
 /** Verbindet Training mit Speicher, Engine und Fortschritt. */
@@ -94,7 +94,7 @@ export async function trainDeps(): Promise<TrainDeps> {
     evaluate: settings.evalBar ? evaluatePosition : undefined,
     note: (fen, uci) => notes.get(noteKey(fen, uci)),
     initialCombo,
-    skins: equippedEmoji(await loadWallet()),
+    skins: (await loadWallet()).equipped,
     // Nacheinander speichern, damit das Sitzungsende den vollständigen Stand sieht.
     onXp: xp => { xpSaved = xpSaved.then(() => addXp(xp)).then(() => undefined, () => undefined); },
     onCombo: combo => {

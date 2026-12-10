@@ -70,13 +70,3 @@ export function mergeWallet(mine: Wallet, file: Partial<Wallet> = {}): Wallet {
     equipped: { ...(file.equipped ?? {}), ...mine.equipped },
   };
 }
-
-/** Emoji je Feld für die Platzhalter auf dem Brett (nur angezogene Skins). */
-export function equippedEmoji(w: Wallet): Partial<Record<PieceSlot, string>> {
-  const out: Partial<Record<PieceSlot, string>> = {};
-  for (const [slot, id] of Object.entries(w.equipped) as [PieceSlot, string][]) {
-    const skin = SKINS.find(s => s.id === id);
-    if (skin) out[slot] = skin.emoji;
-  }
-  return out;
-}

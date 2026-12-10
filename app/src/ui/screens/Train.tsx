@@ -57,7 +57,7 @@ export interface TrainDeps {
   onCombo?(combo: number): void;
   /** Verdiente XP für eine gewertete Karte (nur die erste Wertung je Sitzung). */
   onXp?(xp: number): void;
-  /** Angezogene Skins: Zeichen je eigener Figur (Platzhalter, bis es Grafiken gibt). */
+  /** Angezogene Skins je eigener Figur (Skin-ID); die Figur wird verkleidet gezeichnet. */
   skins?: Partial<Record<PieceSlot, string>>;
   /** Karten in Folge richtig aus früheren Sitzungen – die Kombo zählt dort weiter. */
   initialCombo?: number;

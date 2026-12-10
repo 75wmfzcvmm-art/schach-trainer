@@ -275,13 +275,13 @@ describe("Train", () => {
   });
 
   test("equipped skins mark the own pieces on the board, following them as they move", async () => {
-    render(<Train cards={[trap]} deps={deps({ skins: { king: "👑", "knight-g": "🦄" } })} />);
+    render(<Train cards={[trap]} deps={deps({ skins: { king: "king-echter-koenig", "knight-g": "knight-g-einhorn" } })} />);
     await waitFor(() => expect(movable()).toBe(true));
-    expect(board.marks).toEqual(expect.arrayContaining([{ square: "e1", emoji: "👑" }, { square: "f3", emoji: "🦄" }]));
+    expect(board.marks).toEqual(expect.arrayContaining([{ square: "e1", skin: "king-echter-koenig" }, { square: "f3", skin: "knight-g-einhorn" }]));
     move("f3d4");
     await waitFor(() => expect(movable()).toBe(true));
-    expect(board.marks).toEqual(expect.arrayContaining([{ square: "e1", emoji: "👑" }]));
-    expect(board.marks!.some(m => m.emoji === "🦄")).toBe(false);   // Springer auf d4 wurde geschlagen
+    expect(board.marks).toEqual(expect.arrayContaining([{ square: "e1", skin: "king-echter-koenig" }]));
+    expect(board.marks!.some(m => m.skin === "knight-g-einhorn")).toBe(false);   // Springer auf d4 wurde geschlagen
   });
 
   test("a clean first solve earns 10 XP, a card that comes back after a mistake earns nothing more", async () => {

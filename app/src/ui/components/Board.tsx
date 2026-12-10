@@ -1,4 +1,6 @@
 import { Chessground } from "chessground";
+import { BoardCoords } from "./BoardCoords";
+import { skinImage } from "../skinArt";
 import type { Api } from "chessground/api";
 import type { Key } from "chessground/types";
 import { useEffect, useMemo, useRef } from "preact/hooks";
@@ -21,8 +23,8 @@ export interface BoardProps {
   viewOnly?: boolean;
   /** Unmerkliche Hilfe: diese Felder einen Hauch dunkler (z. B. die Figur, die ziehen soll). */
   hint?: string[];
-  /** Platzhalter der Figuren-Skins: ein Zeichen auf dem Feld der Figur. */
-  marks?: { square: string; emoji: string }[];
+  /** Figuren-Skins: diese Felder zeigen die verkleidete Figur statt der normalen. */
+  marks?: { square: string; skin: string }[];
 }
 
 const BRUSH = { red: "red", green: "green", blue: "blue" } as const;
@@ -55,7 +57,7 @@ export function Board({ fen, orientation, movable, lastMove, arrows = [], badge,
 
   useEffect(() => {
     api.current = Chessground(el.current!, {
-      coordinates: true,
+      coordinates: false,
       animation: { enabled: true, duration: ANIMATION_MS },
       highlight: { lastMove: true, check: true },
       premovable: { enabled: false },
@@ -92,6 +94,30 @@ export function Board({ fen, orientation, movable, lastMove, arrows = [], badge,
     const shown = api.current?.getFen?.();
     if (shown !== undefined && shown !== fen.split(" ")[0]) setPosition();
   });
+
+  // Figuren-Skins: chessground zeichnet die Figuren selbst; die verkleideten bekommen ihr eigenes Bild.
+  // Nach jedem Zeichnen (auch nach Animationen und neu angelegten Figuren) neu zuordnen.
+  const marksKey = marks.map(m => `${m.square}:${m.skin}`).join(" ");
+  useEffect(() => {
+    const bySquare = new Map(marks.map(m => [m.square, m.skin]));
+    const apply = () => {
+      for (const p of el.current?.querySelectorAll<HTMLElement & { cgKey?: string }>("piece") ?? []) {
+        if (p.classList.contains("ghost")) continue;
+        const skin = p.cgKey ? bySquare.get(p.cgKey) : undefined;
+        const color = p.classList.contains("black") ? "black" : "white";
+        const img = skin ? skinImage(skin, color) : null;
+        if (img) {
+          if (p.dataset.skin !== skin) { p.dataset.skin = skin; p.style.backgroundImage = `url("${img}")`; }
+        } else if (p.dataset.skin) { delete p.dataset.skin; p.style.backgroundImage = ""; }
+      }
+    };
+    apply();
+    const raf = requestAnimationFrame(apply);
+    const late = setTimeout(apply, (animationMs ?? ANIMATION_MS) + 60);
+    const obs = new MutationObserver(apply);
+    if (el.current) obs.observe(el.current, { childList: true, subtree: true });
+    return () => { cancelAnimationFrame(raf); clearTimeout(late); obs.disconnect(); };
+  }, [marksKey, fen, orientation]);
 
   // Wer ziehen darf, ändert sich oft ohne neue Stellung (Gegner antwortet, Brett gesperrt).
   const first = useRef(true);
@@ -135,11 +161,8 @@ export function Board({ fen, orientation, movable, lastMove, arrows = [], badge,
   return (
     <div class="board-wrap" ref={wrap} onPointerMove={onPointerMove} onPointerUp={hideHover} onPointerCancel={hideHover} onPointerLeave={hideHover}>
       <div class="board" ref={el} />
+      <BoardCoords orientation={orientation} />
       <div class="board-hover" ref={hover} hidden aria-hidden="true" />
-      {marks.map(m => {
-        const { col, row } = squarePercent(m.square, orientation);
-        return <span class="board-mark" key={m.square} aria-hidden="true" style={{ left: `${col}%`, top: `${row}%` }}>{m.emoji}</span>;
-      })}
       {badge && (
         <div class="board-badge" key={`${badge.square}-${badge.kind}`} style={badgeStyle(badge.square, orientation)}>
           <Badge kind={badge.kind} large />

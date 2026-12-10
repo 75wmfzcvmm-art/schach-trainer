@@ -40,3 +40,10 @@ test("outside December the Christmas special is not offered", () => {
   render(<ShopView {...props({ now: june })} />);
   expect(screen.queryByText("Weihnachtsmann")).toBeNull();
 });
+
+test("the shop shows each skin as its costumed piece", () => {
+  const { container } = render(<ShopView {...props()} />);
+  const imgs = [...container.querySelectorAll(".shop__piece img")] as HTMLImageElement[];
+  expect(imgs).toHaveLength(SKINS.length);
+  expect(imgs.every(i => i.getAttribute("src")!.startsWith("data:image/svg+xml"))).toBe(true);
+});

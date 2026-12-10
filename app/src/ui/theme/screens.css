@@ -1,7 +1,7 @@
 /* ---------- Mini-Brett ---------- */
 .mini-board {
   display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1;
-  width: 100%; border-radius: 10px; overflow: hidden;
+  width: 100%; border-radius: 10px; overflow: hidden; position: relative;
   box-shadow: 0 0 0 1px var(--line), 0 6px 16px rgba(0, 0, 0, 0.25);
 }
 .mini-sq { position: relative; background: var(--board-light); }
@@ -347,5 +347,6 @@
 .shop__item { display: grid; justify-items: center; gap: 4px; padding: 14px 10px; text-align: center; }
 .shop__item--worn { box-shadow: inset 0 0 0 2px var(--mint); }
 .shop__item--special { box-shadow: inset 0 0 0 2px var(--coral); }
-.shop__emoji { font-size: 40px; line-height: 1.1; }
+.shop__piece { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 12px; background: var(--board-light); }
+.shop__piece img { width: 64px; height: 64px; }
 .shop__special { font-size: 11px; }

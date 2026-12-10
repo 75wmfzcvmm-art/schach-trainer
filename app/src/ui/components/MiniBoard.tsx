@@ -1,5 +1,6 @@
 import { Chess } from "chess.js";
 import type { Side } from "../../core/types";
+import { BoardCoords } from "./BoardCoords";
 
 type Sq = { color: Side; role: string } | null;
 const ROLE: Record<string, string> = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
@@ -21,6 +22,7 @@ export function MiniBoard({ moves, fen, orientation, label, size }: { moves: str
         const p = squares[i];
         return <div key={i} class={`mini-sq ${dark ? "mini-sq--dark" : ""}`}>{p && <piece class={`${p.color} ${p.role}`} />}</div>;
       })}
+      <BoardCoords orientation={orientation} />
     </div>
   );
 }

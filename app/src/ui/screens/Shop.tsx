@@ -4,6 +4,7 @@ import { canBuy, shopList, SLOT_LABEL, type PieceSlot, type Skin } from "../../c
 import { balanceOf, buySkin, equipSkin, loadWallet, type Wallet } from "../../core/wallet";
 import { levelFor } from "../../core/xp";
 import { Button } from "../components/Button";
+import { skinImage } from "../skinArt";
 import { toast } from "../components/Feedback";
 import { navigate } from "../router";
 
@@ -32,7 +33,7 @@ export function ShopView({ wallet, now, onBuy, onEquip, onBack }: ShopProps) {
       <div class="panel stack stack--sm">
         <span class="row row--between"><strong>Stufe {lv.level}</strong><span class="faint num">{lv.into} / {lv.needed} XP</span></span>
         <div class="daily__bar"><div style={{ transform: `scaleX(${lv.into / lv.needed})` }} /></div>
-        <p class="faint">Jeder Skin gilt für eine einzelne Figur – zum Beispiel deinen h-Bauern. Die Figuren bekommen bald eigene Bilder; bis dahin trägt die Figur ein Zeichen.</p>
+        <p class="faint">Jeder Skin gilt für eine einzelne Figur – zum Beispiel deinen h-Bauern. Im Training steht deine Figur dann verkleidet auf dem Brett.</p>
       </div>
       <div class="shop__grid">
         {shopList(now, wallet.owned).map(s => {
@@ -41,7 +42,7 @@ export function ShopView({ wallet, now, onBuy, onEquip, onBack }: ShopProps) {
           const check = canBuy(s, balance, wallet.owned, now);
           return (
             <div class={`panel shop__item${s.special ? " shop__item--special" : ""}${worn ? " shop__item--worn" : ""}`}>
-              <span class="shop__emoji" aria-hidden="true">{s.emoji}</span>
+              <span class="shop__piece" aria-hidden="true"><img src={skinImage(s.id, "white") ?? ""} alt="" width={64} height={64} /></span>
               <strong>{s.name}</strong>
               <span class="faint">{SLOT_LABEL[s.slot]}</span>
               {s.special && <span class="chip chip--coral shop__special">{until(s)}</span>}
@@ -68,7 +69,7 @@ export function ShopScreen() {
   return (
     <main class="screen">
       <ShopView wallet={wallet} now={new Date()} onBack={() => navigate("home")}
-        onBuy={async s => { const r = await buySkin(s); if (r.ok) toast(`${s.emoji} ${s.name} gehört jetzt dir – dein ${SLOT_LABEL[s.slot]} trägt ihn.`); await reload(); }}
+        onBuy={async s => { const r = await buySkin(s); if (r.ok) toast(`${s.name} gehört jetzt dir – dein ${SLOT_LABEL[s.slot]} ist verkleidet.`); await reload(); }}
         onEquip={async (slot, id) => { await equipSkin(slot, id); await reload(); }} />
     </main>
   );
