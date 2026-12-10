@@ -29,3 +29,7 @@ test("a skin with its own picture is just that picture – no chess piece undern
   expect(svg).not.toContain("<path");
   expect(skinImage("king-echter-koenig", "black")).toBe(skinImage("king-echter-koenig", "white"));
 });
+
+test("the Christmas king is Tobias' picture too", () => {
+  expect(svgOf(skinImage("king-weihnachtsmann", "white")!)).not.toContain("<path");
+});
