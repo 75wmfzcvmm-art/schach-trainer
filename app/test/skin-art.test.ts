@@ -22,3 +22,10 @@ test("each costumed figure is a valid picture of the right piece in both colours
 test("unknown skins give no picture", () => {
   expect(skinImage("gibt-es-nicht", "white")).toBeNull();
 });
+
+test("a skin with its own picture is just that picture – no chess piece underneath, the same for both colours", () => {
+  const svg = svgOf(skinImage("king-echter-koenig", "white")!);
+  expect(svg).toContain("<image");
+  expect(svg).not.toContain("<path");
+  expect(skinImage("king-echter-koenig", "black")).toBe(skinImage("king-echter-koenig", "white"));
+});

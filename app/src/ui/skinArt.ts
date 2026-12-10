@@ -6,7 +6,7 @@
 import type { Side } from "../core/types";
 import { SKINS } from "../core/skins";
 import { BASE_PIECE } from "./pieceSvg";
-import { CROWN } from "./skinImages";
+import { SKIN_PICTURES } from "./skinImages";
 
 const ROLE_OF_SLOT: Record<string, string> = {
   king: "king", queen: "queen", "rook-a": "rook", "rook-h": "rook", "knight-b": "knight", "knight-g": "knight", "bishop-c": "bishop", "bishop-f": "bishop",
@@ -21,9 +21,6 @@ type Costume = (c: Side) => string;
 
 const COSTUMES: Record<string, Costume> = {
   // ---------- König ----------
-  "king-echter-koenig": () => `
-    <path d="M11.5 37c5.5 3.5 15.5 3.5 21 0" stroke="#c0392b" stroke-width="2.6" fill="none"/>
-    <image href="${CROWN}" x="10" y="-0.5" width="25" height="23.8"/>`,
   "king-weihnachtsmann": c => `
     <path d="M15 13 C16 5 24 1.5 31 6 C29 7 28 9 28.5 13 Z" fill="#d62828" ${S}/>
     <circle cx="31.5" cy="6" r="2.2" fill="#fff" ${S}/>
@@ -123,14 +120,36 @@ const COSTUMES: Record<string, Costume> = {
 
 const cache = new Map<string, string>();
 
+/** Bauern etwas kleiner als die Figuren, damit die Größen auf dem Brett stimmen. */
+const PAWN_SCALE = 0.8;
+/** Rand im Feld (wie bei den normalen Figuren), Raster 45. */
+const PAD = 2.5;
+
+/** Fertiges Bild als Figur: eingepasst, waagerecht mittig, unten bündig. Für beide Farben gleich. */
+function pictureSvg(src: string, ratio: number, scale: number): string {
+  const box = (45 - 2 * PAD) * scale;
+  const w = ratio >= 1 ? box : box * ratio;
+  const h = ratio >= 1 ? box / ratio : box;
+  const x = (45 - w) / 2, y = 45 - PAD - h;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="45" height="45"><image href="${src}" x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}"/></svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
 /** Bild (data-URL) der verkleideten Figur; null für unbekannte Skins. */
 export function skinImage(skinId: string, color: Side): string | null {
   const key = `${skinId}:${color}`;
   const hit = cache.get(key);
   if (hit) return hit;
   const skin = SKINS.find(s => s.id === skinId);
+  if (!skin) return null;
+  const picture = SKIN_PICTURES[skinId];
+  if (picture) {
+    const url = pictureSvg(picture.src, picture.ratio, roleOfSlot(skin.slot) === "pawn" ? PAWN_SCALE : 1);
+    cache.set(key, url);
+    return url;
+  }
   const costume = COSTUMES[skinId];
-  if (!skin || !costume) return null;
+  if (!costume) return null;
   const base = BASE_PIECE[`${color}-${roleOfSlot(skin.slot)}`];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="45" height="45">${base}${costume(color)}</svg>`;
   const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -139,4 +158,4 @@ export function skinImage(skinId: string, color: Side): string | null {
 }
 
 /** Für Tests: welche Skins haben (noch) kein Kostüm? */
-export const missingCostumes = (): string[] => SKINS.filter(s => !COSTUMES[s.id]).map(s => s.id);
+export const missingCostumes = (): string[] => SKINS.filter(s => !COSTUMES[s.id] && !SKIN_PICTURES[s.id]).map(s => s.id);
