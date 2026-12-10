@@ -1,3 +1,4 @@
+import type { Stage } from "../../core/stage";
 import { Check, CloudDownload, Search } from "lucide-preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { SIDE_LABEL, TYPE_LABEL } from "../../core/labels";
@@ -16,6 +17,12 @@ import type { Evaluation } from "../../core/evaluate";
 import { evaluatePosition } from "../training";
 import { germanName, germanVariant } from "../../core/names";
 import { useCatalog, type EntryStats } from "../useCatalog";
+
+/** „12 sitzen · 30 lernen · 50 neu“ – nur Stufen mit Karten. */
+export function stageSummary(st: Record<Stage, number>): string {
+  const parts: [number, string][] = [[st.solid, "sitzen"], [st.learning, "lernen"], [st.new, "neu"]];
+  return parts.filter(([n]) => n > 0).map(([n, w]) => `${n} ${w}`).join(" · ");
+}
 
 export function KingGlyph({ side }: { side: Side }) {
   return <span class={`king-glyph king-glyph--${side}`} aria-hidden="true">{side === "white" ? "♔" : "♚"}</span>;
@@ -94,6 +101,7 @@ function Details({ e, active, busy, stats, onToggle, onClose }: { e: PackIndexEn
               <span class="row row--between faint"><span>{TYPE_LABEL[t]}</span><span class="num">{n}</span></span>
             ))}
             {active && stats && <span class="faint">{stats.mastered} von {stats.total} gemeistert</span>}
+            {active && stats && <span class="faint stage-line">{stageSummary(stats.stages)}</span>}
           </div>
         </div>
         <OpeningGuide slug={e.slug} color={e.color} name={germanName(e.name)} />

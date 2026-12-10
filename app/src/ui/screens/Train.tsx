@@ -28,11 +28,12 @@ import { EvalBar } from "../components/EvalBar";
 import type { Evaluation } from "../../core/evaluate";
 import { germanName } from "../../core/names";
 import { noteSentence, type MoveNote } from "../../data/notes";
+import { nextReviewText, STAGE_LABEL, type Stage } from "../../core/stage";
 
 export interface TrainSummary { total: number; correct: number; ms: number; newlyMastered: number }
 
 export interface TrainDeps {
-  grade(card: Card, result: Result, elapsedMs: number): Promise<{ mastered: boolean }>;
+  grade(card: Card, result: Result, elapsedMs: number): Promise<{ mastered: boolean; due?: Date; stage?: Stage }>;
   threat(fen: string): Promise<{ arrow: [string, string]; text: string }>;
   exists(id: string): boolean;
   onFinish(summary: TrainSummary): void;
@@ -101,6 +102,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [badge, setBadge] = useState<{ square: string; kind: BadgeKind } | null>(null);
   const [arrows, setArrows] = useState<BoardProps["arrows"]>([]);
   const [coach, setCoach] = useState<{ mood: Mood; text: string }>({ mood: "neutral", text: "" });
+  const [review, setReview] = useState<string | null>(null);
   const [combo, setCombo] = useState(deps.initialCombo ?? 0);
   const [done, setDone] = useState(0);
   const [cardStart, setCardStart] = useState(Date.now());
@@ -301,6 +303,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       if (result !== "wrong") stats.current.correct++;
       const g = await deps.grade(card, result, Date.now() - cardStart);
       if (g.mastered) stats.current.mastered++;
+      if (g.due && g.stage) setReview(`${STAGE_LABEL[g.stage]} · kommt ${nextReviewText(g.due, new Date())} wieder`);
       // Nur gewertete Lösungen zählen fürs Tagesziel (siehe recordSolved); die Prüfung hält nichts auf.
       if (result !== "wrong") void celebrateDailyGoal(token.current);
     }
@@ -522,7 +525,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
           </div>
         )}
         {phase === "shown" && <Button variant="primary" size="lg" block onClick={practice}>Selbst nachspielen</Button>}
-        {phase === "solved" && <Button variant="success" size="lg" block onClick={() => { token.current++; load(); }}>Weiter</Button>}
+        {phase === "solved" && review && <p class="faint next-review" data-testid="next-review">{review}</p>}
+        {phase === "solved" && <Button variant="success" size="lg" block onClick={() => { token.current++; setReview(null); load(); }}>Weiter</Button>}
       </div>
     </main>
   );

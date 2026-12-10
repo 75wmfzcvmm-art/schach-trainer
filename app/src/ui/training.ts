@@ -1,3 +1,4 @@
+import { stageOf } from "../core/stage";
 /** Verbindet Training mit Speicher, Engine und Fortschritt. */
 import { signal } from "@preact/signals";
 import { EVAL } from "../core/config";
@@ -71,7 +72,7 @@ export async function trainDeps(): Promise<TrainDeps> {
         await recordSolved(new Date());
         void checkIn(dayKey(new Date())).catch(() => undefined);   // Rangliste: nie das Training aufhalten
       }
-      return { mastered: !isMastered(before) && isMastered(next) };
+      return { mastered: !isMastered(before) && isMastered(next), due: new Date(next.due), stage: stageOf(next) };
     },
     async threat(fen) {
       return describeThreat(fen, await engine.analyse(fen, { multipv: 1 }));

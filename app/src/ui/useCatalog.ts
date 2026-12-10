@@ -1,3 +1,4 @@
+import { stageOf, type Stage } from "../core/stage";
 import type { Card } from "../core/types";
 import type { CardState } from "../core/state";
 import { useCallback, useEffect, useState } from "preact/hooks";
@@ -8,7 +9,7 @@ import { getCards, getStates } from "../data/db";
 import { activateEntry, deactivateEntry, fetchIndex } from "../data/packs";
 import { toast } from "./components/Feedback";
 
-export interface EntryStats { total: number; mastered: number; variations: string[] }
+export interface EntryStats { total: number; mastered: number; variations: string[]; stages: Record<Stage, number> }
 
 export async function entryStats(given?: { cards: Card[]; states: Map<string, CardState> }): Promise<Record<string, EntryStats>> {
   const { cards, states } = given ?? { cards: await getCards(), states: await getStates() };
@@ -16,8 +17,9 @@ export async function entryStats(given?: { cards: Card[]; states: Map<string, Ca
   const freq: Record<string, Map<string, number>> = {};
   for (const c of cards) {
     if (!c.entry) continue;
-    const s = (out[c.entry] ??= { total: 0, mastered: 0, variations: [] });
+    const s = (out[c.entry] ??= { total: 0, mastered: 0, variations: [], stages: { new: 0, learning: 0, solid: 0, mastered: 0 } });
     s.total++;
+    s.stages[stageOf(states.get(c.id))]++;
     if (isMastered(states.get(c.id))) s.mastered++;
     const f = (freq[c.entry] ??= new Map());
     if (c.variation && c.variation !== c.openingName) f.set(c.variation, (f.get(c.variation) ?? 0) + 1);

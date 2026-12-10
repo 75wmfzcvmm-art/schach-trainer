@@ -264,6 +264,16 @@ describe("Train", () => {
     expect(screen.queryByLabelText(/in Folge$/)).toBeNull();
   });
 
+  test("after solving, the stage and the next review are shown", async () => {
+    const due = new Date(); due.setDate(due.getDate() + 6);
+    render(<Train cards={[trap]} deps={deps({ grade: vi.fn(async () => ({ mastered: false, due, stage: "solid" as const })) })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    expect((await screen.findByTestId("next-review")).textContent).toBe("Sitzt · kommt in 6 Tagen wieder");
+  });
+
   test("a card that comes back after a mistake does not add to the run again", async () => {
     const onCombo = vi.fn();
     render(<Train cards={[trap]} deps={deps({ onCombo, explainMs: 1 })} />);
