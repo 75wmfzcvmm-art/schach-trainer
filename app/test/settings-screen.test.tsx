@@ -78,3 +78,9 @@ test("without vibration support there is no vibration switch", async () => {
   await screen.findByRole("switch", { name: "Klang" });
   expect(screen.queryByRole("switch", { name: "Vibration" })).toBeNull();
 });
+
+test("the daily goal can be set in steps of 5 within its limits", async () => {
+  render(<SettingsScreen />);
+  fireEvent.click(await screen.findByRole("button", { name: "Tagesziel: mehr" }));
+  await waitFor(async () => expect((await loadSettings()).dailyGoal).toBe(15));
+});

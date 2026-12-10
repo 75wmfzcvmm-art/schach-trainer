@@ -264,6 +264,25 @@ describe("Train", () => {
     expect(screen.queryByLabelText(/in Folge$/)).toBeNull();
   });
 
+  test("a card that comes back after a mistake does not add to the run again", async () => {
+    const onCombo = vi.fn();
+    render(<Train cards={[trap]} deps={deps({ onCombo, explainMs: 1 })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("d2d3");                                                  // Fehler
+    fireEvent.click(await screen.findByRole("button", { name: "Nochmal (2/3)" }));
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));
+    await waitFor(() => expect(movable()).toBe(true));             // dieselbe Karte als Wiederholung
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    await screen.findByRole("button", { name: "Weiter" });
+    expect(onCombo).not.toHaveBeenCalledWith(1);
+  });
+
   test("a solved card adds to the run carried over from the last session", async () => {
     const onCombo = vi.fn();
     render(<Train cards={[trap]} deps={deps({ initialCombo: 4, onCombo })} />);

@@ -1,4 +1,5 @@
 import { getMeta, putMeta } from "../data/db";
+import { DAILY_GOAL } from "./config";
 import type { CardType } from "./types";
 
 export interface Settings {
@@ -21,6 +22,8 @@ export interface Settings {
   evalBar: boolean;
   /** Kurze Vibration bei Zug, Fehler und Erfolg (nur auf Geräten, die vibrieren können). */
   vibration: boolean;
+  /** Gelöste Karten pro Tag bis zur Feier. */
+  dailyGoal: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -39,6 +42,7 @@ export const DEFAULT_SETTINGS: Settings = {
   moveSpeed: 3,
   evalBar: true,
   vibration: true,
+  dailyGoal: DAILY_GOAL,
 };
 
 export async function loadSettings(): Promise<Settings> {

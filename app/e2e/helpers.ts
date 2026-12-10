@@ -46,6 +46,7 @@ export async function onboardWithItalian(page: Page) {
   await page.getByText("Wird trainiert").waitFor();
   await page.getByRole("button", { name: "Fertig" }).click();
   await page.getByRole("button", { name: /Weiter mit 1 Eröffnung/ }).click();
+  await page.getByRole("button", { name: /^Normal: 10 Karten/ }).click();
   await page.getByRole("button", { name: "Los geht’s" }).click();
 }
 

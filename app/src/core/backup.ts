@@ -2,10 +2,10 @@
 import { getCards, getMeta, getState, getStates, putCards, putMeta, putState, type CardState } from "../data/db";
 import { loadSettings, saveSettings, type Settings } from "./settings";
 import { applyMigration, migrateOld, parseOldBackup } from "./migrate";
+import { mergeProgress, type Progress } from "./progress";
 import type { PackIndexEntry } from "./types";
 import type { Card } from "./types";
 
-export interface Progress { days: string[] }
 export interface ImportReport { states: number; mistakes: number; settings: boolean }
 
 interface BackupV2 {
@@ -102,7 +102,7 @@ export async function importBackup(json: unknown, getCatalog?: () => Promise<Pac
     settings = true;
   }
   const progress = (await getMeta<Progress>("progress")) ?? { days: [] };
-  await putMeta("progress", { days: [...new Set([...progress.days, ...(b.progress?.days ?? [])])].sort() });
+  await putMeta("progress", mergeProgress(progress, b.progress));
   if (b.player && !(await getMeta("player"))) await putMeta("player", b.player);
   return { states, mistakes: mistakes.length, settings };
 }

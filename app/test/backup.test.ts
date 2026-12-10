@@ -3,7 +3,7 @@ import { createEmptyCard } from "ts-fsrs";
 import example from "../../schema/fixtures/example-pack.json";
 import { exportBackup, importBackup } from "../src/core/backup";
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "../src/core/settings";
-import { getCards, getState, putCards, putMeta, putState, resetDb } from "../src/data/db";
+import { getCards, getMeta, getState, putCards, putMeta, putState, resetDb } from "../src/data/db";
 import type { Card } from "../src/core/types";
 
 const mistake: Card = { ...(example.cards[0] as Card), id: "abcdefabcdef", type: "my_mistake", entry: "",
@@ -64,4 +64,30 @@ test("rescue file from the startup guard imports new and old data", async () => 
   expect(await getState("aaaaaaaaaaaa")).toBeTruthy();
   expect((await getCards("")).map(c => c.id)).toContain(mistake.id);
   expect((await loadSettings()).chesscomUser).toBe("neu");
+});
+
+test("restore keeps streak protection and today's count (own and from the file)", async () => {
+  await putMeta("progress", { days: ["2026-12-03"], frozen: ["2026-12-02"], freezes: 2, today: { day: "2026-12-10", solved: 4 } });
+  const json = JSON.parse(await (await exportBackup()).text());
+  expect(json.progress.freezes).toBe(2);
+  // anderes Gerät: eigener Stand, weniger Schutz
+  await resetDb();
+  await putMeta("progress", { days: ["2026-12-09"], frozen: ["2026-12-01"], freezes: 1, today: { day: "2026-12-10", solved: 7 } });
+  await importBackup(json);
+  const p = await getMeta<{ days: string[]; frozen: string[]; freezes: number; today: { day: string; solved: number } }>("progress");
+  expect(p?.days).toEqual(["2026-12-03", "2026-12-09"]);
+  expect(p?.frozen).toEqual(["2026-12-01", "2026-12-02"]);
+  expect(p?.freezes).toBe(2);
+  expect(p?.today).toEqual({ day: "2026-12-10", solved: 7 });
+});
+
+test("restore takes today's count from the file when the device has none for that day", async () => {
+  await putMeta("progress", { days: ["2026-12-10"], today: { day: "2026-12-10", solved: 5 } });
+  const json = JSON.parse(await (await exportBackup()).text());
+  await resetDb();
+  await putMeta("progress", { days: ["2026-12-08"], freezes: 1, today: { day: "2026-12-08", solved: 3 } });
+  await importBackup(json);
+  const p = await getMeta<{ freezes: number; today: { day: string; solved: number } }>("progress");
+  expect(p?.today).toEqual({ day: "2026-12-10", solved: 5 });
+  expect(p?.freezes).toBe(1);
 });

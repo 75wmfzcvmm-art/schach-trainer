@@ -10,7 +10,7 @@ test("settings defaults match spec", () => {
     types: ["trap_punish", "key_move", "motif", "line", "my_mistake"],
     failRatio: 0.15, timeMode: false, timeLimitSec: 20,
     chesscomUser: "", gameCount: 100, excludeBullet: false, sound: true, gambiVoice: true, moveSpeed: 3, evalBar: true,
-    vibration: true,
+    vibration: true, dailyGoal: 10,
   });
 });
 

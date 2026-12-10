@@ -309,7 +309,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     queue.current.record(card, clean);
     recent.current = [...recent.current, clean].slice(-3);
     setDone(d => d + 1);
-    if (result === "correct" && !practice) {
+    // Nur neue Lösungen zählen: eine Karte, die nach einem Fehler wiederkommt, verlängert die Serie nicht.
+    if (first && result === "correct" && !practice) {
       setCombo(c => c + 1);
       deps.onCombo?.(combo + 1);
     }
@@ -319,7 +320,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (!card.works && card.pattern) {
       setCoach({ mood: "happy", text: `Richtig! Hier funktioniert ${toGermanSan(card.pattern)} nicht.` });
     } else {
-      const streak = result === "correct" && !practice ? combo + 1 : 0;
+      const streak = first && result === "correct" && !practice ? combo + 1 : 0;
       if (practice || session.revealed) setCoach({ mood: "happy", text: say("solved_after_help") });
       else if (streak >= 3) setCoach({ mood: "cheer", text: say("combo") });
       else setCoach({ mood: result === "correct" ? "cheer" : "happy", text: say("correct") });

@@ -1,7 +1,7 @@
 import { BookOpen, Check, Download, Play, Shield, Sparkles, Zap } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { loadCombo } from "../../core/combo";
-import { BACKUP_REMINDER_DAYS } from "../../core/config";
+import { BACKUP_REMINDER_DAYS, estimateMinutes } from "../../core/config";
 import { currentStreak, dailyProgress, freezeCount, useFreezes } from "../../core/progress";
 import type { Side } from "../../core/types";
 import { loadSettings } from "../../core/settings";
@@ -58,8 +58,6 @@ export function backupDue(lastBackup: string | undefined, firstDay: string | und
 }
 
 /** Geschätzte Zeit je Karte: die meisten sitzen beim ersten Versuch, manche brauchen Wiederholungen. */
-const SECONDS_PER_CARD = 30;
-const estimateMinutes = (cards: number) => Math.max(1, Math.round((cards * SECONDS_PER_CARD) / 60));
 export const greeting = (h: number) => (h >= 4 && h < 11 ? "Guten Morgen" : h >= 11 && h < 18 ? "Hallo" : "Guten Abend");
 
 export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {

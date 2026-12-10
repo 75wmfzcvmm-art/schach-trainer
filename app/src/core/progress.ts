@@ -1,5 +1,6 @@
 import { getMeta, putMeta } from "../data/db";
-import { DAILY_GOAL, MASTERED_STABILITY_DAYS, MAX_FREEZES } from "./config";
+import { MASTERED_STABILITY_DAYS, MAX_FREEZES } from "./config";
+import { loadSettings } from "./settings";
 import type { CardState } from "./state";
 import type { Card } from "./types";
 
@@ -47,12 +48,29 @@ export async function currentStreak(now = new Date()): Promise<number> {
   return streak(p.days, dayKey(now), p.frozen ?? []);
 }
 
-type Progress = { days: string[]; frozen?: string[]; freezes?: number; today?: { day: string; solved: number } };
+export type Progress = { days: string[]; frozen?: string[]; freezes?: number; today?: { day: string; solved: number } };
+
+/** Zwei Stände zusammenführen (Wiederherstellen einer Sicherung): nichts geht verloren, weder Tage noch Schutz noch Tagesstand. */
+export function mergeProgress(a: Progress, b: Partial<Progress> = {}): Progress {
+  const out: Progress = { ...a, days: [...new Set([...a.days, ...(b.days ?? [])])].sort() };
+  const frozen = [...new Set([...(a.frozen ?? []), ...(b.frozen ?? [])])].sort();
+  if (frozen.length) out.frozen = frozen;
+  const freezes = Math.min(MAX_FREEZES, Math.max(a.freezes ?? 0, b.freezes ?? 0));
+  if (freezes || a.freezes !== undefined || b.freezes !== undefined) out.freezes = freezes;
+  const ta = a.today, tb = b.today;
+  if (ta || tb) {
+    out.today = !ta ? tb! : !tb ? ta
+      : ta.day === tb.day ? { day: ta.day, solved: Math.max(ta.solved, tb.solved) }
+      : ta.day > tb.day ? ta : tb;
+  }
+  return out;
+}
 
 export async function dailyProgress(now = new Date()): Promise<{ solved: number; goal: number }> {
   const p = await getMeta<Progress>("progress");
   const key = dayKey(now);
-  return { solved: p?.today?.day === key ? p.today.solved : 0, goal: DAILY_GOAL };
+  const { dailyGoal } = await loadSettings();
+  return { solved: p?.today?.day === key ? p.today.solved : 0, goal: dailyGoal };
 }
 
 export async function freezeCount(): Promise<number> {

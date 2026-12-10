@@ -5,6 +5,7 @@ import { say } from "../../core/voice";
 import { getMeta, putMeta } from "../../data/db";
 import { Button } from "../components/Button";
 import { Coach } from "../components/Coach";
+import { DailyGoalChoice } from "../components/DailyGoalChoice";
 import { useCatalog } from "../useCatalog";
 import { OpeningsGrid } from "./Openings";
 
@@ -24,7 +25,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   const finish = async () => { await markOnboarded(); onDone(); };
   return (
     <main class="screen screen--full stack onboarding">
-      <div class="dots" aria-hidden="true">{[0, 1, 2].map(i => <span class={i === step ? "on" : ""} />)}</div>
+      <div class="dots" aria-hidden="true">{[0, 1, 2, 3].map(i => <span class={i === step ? "on" : ""} />)}</div>
       {step === 0 && (
         <div class="stack onboarding__hero">
           <h1 class="title-xl">Eröffnungen, die sitzen.</h1>
@@ -46,6 +47,13 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
         </div>
       )}
       {step === 2 && (
+        <div class="stack onboarding__hero">
+          <h1 class="title-lg">Wie viel pro Tag?</h1>
+          <p class="muted">Dein Tagesziel. Du kannst es später in den Einstellungen ändern.</p>
+          <DailyGoalChoice onChosen={() => setStep(3)} />
+        </div>
+      )}
+      {step === 3 && (
         <div class="stack onboarding__hero">
           <h1 class="title-lg">Leg die App auf deinen Home-Bildschirm</h1>
           {isIos() ? (

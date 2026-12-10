@@ -1,3 +1,4 @@
+import { DEFAULT_SETTINGS, saveSettings } from "../src/core/settings";
 import { beforeEach, expect, test } from "vitest";
 import { createEmptyCard } from "ts-fsrs";
 import { currentStreak, dailyProgress, dayKey, freezeCount, isMastered, masteredCount, recordSolved, streak, useFreezes } from "../src/core/progress";
@@ -44,6 +45,11 @@ test("the daily goal counts correct cards of today only", async () => {
   await recordSolved(at("2026-12-05"));
   expect(await dailyProgress(at("2026-12-05"))).toEqual({ solved: 3, goal: 10 });
   expect(await dailyProgress(at("2026-12-06"))).toEqual({ solved: 0, goal: 10 });
+});
+
+test("the daily goal follows the setting", async () => {
+  await saveSettings({ ...DEFAULT_SETTINGS, dailyGoal: 20 });
+  expect((await dailyProgress(at("2026-12-05"))).goal).toBe(20);
 });
 
 test("every 7 days in a row earn one streak freeze, at most MAX_FREEZES", async () => {

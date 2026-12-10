@@ -2,6 +2,9 @@
 export const MASTERED_STABILITY_DAYS = 21;
 export const DAILY_GOAL = 10;
 export const MAX_FREEZES = 2;
+/** Grobe Dauer einer Karte für „ca. N Min.“ (Startseite, Tagesziel-Auswahl). */
+export const SECONDS_PER_CARD = 30;
+export const estimateMinutes = (cards: number): number => Math.max(1, Math.round((cards * SECONDS_PER_CARD) / 60));
 export const BACKUP_REMINDER_DAYS = 7;
 export const ENGINE = { depth: 12, multipv: 2, movetimeMs: 2000, timeoutMs: 20000 } as const;
 /** Bewertungsbalken: kurz rechnen, damit das Training flüssig bleibt. */
@@ -14,5 +17,5 @@ export const ATTEMPTS = 3;
 export const MISTAKE_LOSS = 0.1;
 export const RETRY_ACCEPT_LOSS = 0.05;
 export const LIMITS = {
-  newPerDay: [0, 50], failRatio: [0, 0.5], timeLimitSec: [5, 120], gameCount: [10, 200],
+  newPerDay: [0, 50], failRatio: [0, 0.5], timeLimitSec: [5, 120], gameCount: [10, 200], dailyGoal: [5, 50],
 } as const;
