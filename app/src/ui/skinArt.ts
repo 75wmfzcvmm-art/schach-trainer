@@ -1,11 +1,11 @@
 /**
- * Figuren-Skins als echte, veränderte Figuren: Grundfigur (eigener Satz, pieces.ts) plus Kostüm im selben 45 × 45-Raster.
+ * Figuren-Skins als echte, veränderte Figuren: Grundfigur (cburnett) plus Kostüm im selben 45 × 45-Raster.
  * Erste Fassung – einzelne Kostüme lassen sich später durch Grafiken eines Zeichners ersetzen,
  * ohne dass sich am Rest etwas ändert (nur die Datei hier).
  */
 import type { Side } from "../core/types";
 import { SKINS } from "../core/skins";
-import { pieceInner, type Role } from "./pieces";
+import { BASE_PIECE } from "./pieceSvg";
 import { SKIN_PICTURES } from "./skinImages";
 
 const ROLE_OF_SLOT: Record<string, string> = {
@@ -150,7 +150,7 @@ export function skinImage(skinId: string, color: Side): string | null {
   }
   const costume = COSTUMES[skinId];
   if (!costume) return null;
-  const base = pieceInner(color, roleOfSlot(skin.slot) as Role);
+  const base = BASE_PIECE[`${color}-${roleOfSlot(skin.slot)}`];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="45" height="45">${base}${costume(color)}</svg>`;
   const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   cache.set(key, url);
