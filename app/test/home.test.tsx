@@ -134,3 +134,10 @@ test("the run of correct cards in a row is shown next to the flame, also between
   render(<HomeView data={{ ...base, combo: 0 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
   expect(screen.queryByLabelText(/Karten in Folge richtig/)).toBeNull();
 });
+
+test("the home screen leads to the progress page", () => {
+  const onProgress = vi.fn();
+  render(<HomeView data={base} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onProgress={onProgress} />);
+  fireEvent.click(screen.getByRole("button", { name: "Fortschritt ansehen" }));
+  expect(onProgress).toHaveBeenCalled();
+});

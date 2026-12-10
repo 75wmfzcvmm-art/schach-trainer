@@ -1,7 +1,7 @@
 import { signal } from "@preact/signals";
 
-export type View = "home" | "openings" | "analyse" | "ranking" | "settings" | "train" | "done" | "kit";
-const VIEWS: View[] = ["home", "openings", "analyse", "ranking", "settings", "train", "done", "kit"];
+export type View = "home" | "openings" | "analyse" | "ranking" | "settings" | "train" | "done" | "kit" | "progress";
+const VIEWS: View[] = ["home", "openings", "analyse", "ranking", "settings", "train", "done", "kit", "progress"];
 
 function parse(hash: string): View {
   const v = hash.replace(/^#\/?/, "").split("/")[0] as View;

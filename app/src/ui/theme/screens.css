@@ -309,3 +309,32 @@
 .mistake-row { gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .mistake-row:last-child { border-bottom: 0; }
 .mistake-row a { color: var(--sky); font-weight: 600; }
+
+/* Fortschritt */
+.home__progress { align-self: center; }
+.progress-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.progress-tile { display: grid; justify-items: center; gap: 2px; padding: 14px 8px; text-align: center; }
+.progress-tile__num { font-size: 28px; font-weight: 800; line-height: 1.1; }
+.forecast { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; }
+.forecast__col { display: grid; justify-items: center; gap: 6px; }
+.forecast__n { font-size: 13px; }
+.forecast__track { width: 100%; max-width: 30px; height: 96px; display: flex; align-items: flex-end; border-radius: var(--r-xs); background: var(--surface-3); overflow: hidden; }
+.forecast__bar { width: 100%; height: 100%; background: var(--sky); transform-origin: center bottom; transition: transform var(--t-slow) var(--ease-out); }
+.forecast__bar--today { background: var(--brass); }
+.forecast__day { font-size: 12px; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal__head { text-align: center; font-size: 12px; }
+.cal__cell { display: inline-block; aspect-ratio: 1; border-radius: var(--r-xs); background: var(--surface-3); }
+.cal__legend .cal__cell { width: 12px; vertical-align: -1px; margin-right: 4px; }
+.cal__legend { gap: 14px; flex-wrap: wrap; font-size: 13px; }
+.cal__cell--played { background: var(--mint); }
+.cal__cell--frozen { background: var(--sky-soft); box-shadow: inset 0 0 0 2px var(--sky); }
+.cal__cell--missed { background: var(--surface-3); }
+.cal__cell--future { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.stage-bar { display: flex; gap: 2px; height: 12px; border-radius: var(--r-pill); overflow: hidden; background: var(--surface-3); }
+.stage-bar__seg { flex-basis: 0; min-width: 4px; }
+.stage-bar__seg--mastered { background: var(--mint); }
+.stage-bar__seg--solid { background: var(--brass); }
+.stage-bar__seg--learning { background: var(--coral); }
+.stage-bar__seg--new { background: var(--sky-soft); }
+@media (prefers-reduced-motion: reduce) { .forecast__bar { transition: none; } }

@@ -1,4 +1,4 @@
-import { BookOpen, Check, Download, Play, Shield, Sparkles, Zap } from "lucide-preact";
+import { BookOpen, Check, Download, Play, Shield, Sparkles, Zap, ChartNoAxesColumn } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { loadCombo } from "../../core/combo";
 import { BACKUP_REMINDER_DAYS, estimateMinutes } from "../../core/config";
@@ -60,8 +60,8 @@ export function backupDue(lastBackup: string | undefined, firstDay: string | und
 /** Geschätzte Zeit je Karte: die meisten sitzen beim ersten Versuch, manche brauchen Wiederholungen. */
 export const greeting = (h: number) => (h >= 4 && h < 11 ? "Guten Morgen" : h >= 11 && h < 18 ? "Hallo" : "Guten Abend");
 
-export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {
-  data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void; onMore?: () => void;
+export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgress }: {
+  data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void; onMore?: () => void; onProgress?: () => void;
 }) {
   const total = data.due + data.fresh;
   const more = moreCount(data.newPerDay);
@@ -87,6 +87,9 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore }: {
         </div>
       </header>
       {data.active.length > 0 && data.daily && <DailyGoal {...data.daily} />}
+      {data.active.length > 0 && onProgress && (
+        <Button variant="ghost" size="sm" icon={<ChartNoAxesColumn />} onClick={onProgress} class="home__progress">Fortschritt ansehen</Button>
+      )}
       <StorageNotice />
 
       {data.active.length === 0 ? (
@@ -178,6 +181,6 @@ export function HomeScreen() {
   }, []);
   if (!data) return <main class="screen stack"><Skeleton h={40} w="40%" /><Skeleton h={200} r={26} /><Skeleton h={90} r={18} /></main>;
   return <HomeView data={data} onStart={() => void startTraining()} onOpenings={() => navigate("openings")}
-    onMore={() => void learnMore()}
+    onMore={() => void learnMore()} onProgress={() => navigate("progress")}
     onBackup={() => downloadBackup().then(() => loadHome().then(setData), e => toast((e as Error).message))} />;
 }

@@ -1,0 +1,128 @@
+import { ChevronLeft } from "lucide-preact";
+import { useEffect, useState } from "preact/hooks";
+import { activityGrid, dueForecast, totalSolvedDays } from "../../core/forecast";
+import { germanName } from "../../core/names";
+import { currentStreak, isMastered, type Progress } from "../../core/progress";
+import { loadSettings } from "../../core/settings";
+import type { Stage } from "../../core/stage";
+import type { Side } from "../../core/types";
+import { getCards, getMeta, getStates } from "../../data/db";
+import { OpeningCharacter } from "../components/OpeningCharacter";
+import { navigate } from "../router";
+import { entryStats } from "../useCatalog";
+
+type Cell = ReturnType<typeof activityGrid>[number][number];
+
+export interface ProgressData {
+  streak: number;
+  solvedDays: number;
+  mastered: number;
+  total: number;
+  forecast: number[];
+  today: Date;
+  grid: Cell[][];
+  entries: { slug: string; name: string; color: Side; stages: Record<Stage, number> }[];
+}
+
+const WEEKDAY = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+const CELL_TEXT: Record<Cell["state"], string> = { played: "trainiert", frozen: "Serienschutz", missed: "nicht trainiert", future: "kommt noch" };
+const STAGE_ORDER: [Stage, string][] = [["mastered", "gemeistert"], ["solid", "sitzen"], ["learning", "lernen"], ["new", "neu"]];
+
+function dayLabel(i: number, today: Date): string {
+  if (i === 0) return "heute";
+  if (i === 1) return "morgen";
+  const d = new Date(today); d.setDate(d.getDate() + i);
+  return WEEKDAY[d.getDay()];
+}
+
+const shortDate = (key: string) => { const [, m, d] = key.split("-"); return `${Number(d)}.${Number(m)}.`; };
+
+/** Fortschrittsseite: Summen, Vorschau der nächsten 7 Tage, 4-Wochen-Kalender, Eröffnungen nach Lernstufe. */
+export function ProgressView({ data, onBack }: { data: ProgressData; onBack: () => void }) {
+  const peak = Math.max(1, ...data.forecast);
+  return (
+    <div class="stack progress-page">
+      <header class="row">
+        <button class="icon-btn" aria-label="Zurück" onClick={onBack}><ChevronLeft /></button>
+        <h1 class="title-lg">Fortschritt</h1>
+      </header>
+
+      <div class="progress-tiles">
+        <div class="panel progress-tile" aria-label={`${data.solvedDays} Tage trainiert`}><span class="num progress-tile__num">{data.solvedDays}</span><span class="faint">Tage trainiert</span></div>
+        <div class="panel progress-tile" aria-label={`${data.streak} Tage in Folge`}><span class="num progress-tile__num">{data.streak}</span><span class="faint">in Folge</span></div>
+        <div class="panel progress-tile" aria-label={`${data.mastered} von ${data.total} Karten gemeistert`}><span class="num progress-tile__num">{data.mastered}</span><span class="faint">gemeistert</span></div>
+      </div>
+
+      <section class="panel stack stack--sm">
+        <h2 class="eyebrow">Die nächsten 7 Tage</h2>
+        <div class="forecast">
+          {data.forecast.map((n, i) => (
+            <div class="forecast__col" aria-label={`${dayLabel(i, data.today)}: ${n} Karten`}>
+              <span class="num faint forecast__n">{n}</span>
+              <div class="forecast__track"><div class={`forecast__bar${i === 0 ? " forecast__bar--today" : ""}`} style={{ transform: `scaleY(${n / peak})` }} /></div>
+              <span class="faint forecast__day">{dayLabel(i, data.today)}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="panel stack stack--sm">
+        <h2 class="eyebrow">Letzte 4 Wochen</h2>
+        <div class="cal">
+          {["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(d => <span class="faint cal__head">{d}</span>)}
+          {data.grid.flat().map(c => <span class={`cal__cell cal__cell--${c.state}`} aria-label={`${shortDate(c.day)}: ${CELL_TEXT[c.state]}`} />)}
+        </div>
+        <div class="row cal__legend faint">
+          <span><i class="cal__cell cal__cell--played" /> trainiert</span>
+          <span><i class="cal__cell cal__cell--frozen" /> Serienschutz</span>
+          <span><i class="cal__cell cal__cell--missed" /> ausgelassen</span>
+        </div>
+      </section>
+
+      {data.entries.length > 0 && (
+        <section class="panel stack">
+          <h2 class="eyebrow">Deine Eröffnungen</h2>
+          {data.entries.map(e => {
+            const total = Math.max(1, STAGE_ORDER.reduce((s, [k]) => s + e.stages[k], 0));
+            return (
+              <div class="stack stack--sm">
+                <span class="row"><OpeningCharacter slug={e.slug} color={e.color} name={germanName(e.name)} size={26} /> <strong>{germanName(e.name)}</strong></span>
+                <div class="stage-bar" aria-label={STAGE_ORDER.map(([k, w]) => `${e.stages[k]} ${w}`).join(", ")}>
+                  {STAGE_ORDER.map(([k]) => e.stages[k] > 0 && <span class={`stage-bar__seg stage-bar__seg--${k}`} style={{ flexGrow: e.stages[k] / total }} />)}
+                </div>
+                <span class="faint">{STAGE_ORDER.filter(([k]) => e.stages[k] > 0).map(([k, w]) => `${e.stages[k]} ${w}`).join(" · ")}</span>
+              </div>
+            );
+          })}
+        </section>
+      )}
+    </div>
+  );
+}
+
+/** Lädt alle Zahlen für die Fortschrittsseite. */
+export async function loadProgress(now = new Date()): Promise<ProgressData> {
+  const [cards, states, settings, progress, streak] = await Promise.all([
+    getCards(), getStates(), loadSettings(), getMeta<Progress>("progress"), currentStreak(now),
+  ]);
+  const stats = await entryStats({ cards, states });
+  const names = new Map(cards.filter(c => c.entry).map(c => [c.entry, { name: c.openingName, color: c.side }]));
+  const ids = new Set(cards.map(c => c.id));
+  return {
+    streak,
+    solvedDays: totalSolvedDays(progress?.days ?? []),
+    mastered: [...states].filter(([id, s]) => ids.has(id) && isMastered(s)).length,
+    total: ids.size,
+    forecast: dueForecast([...states].filter(([id]) => ids.has(id)).map(([, s]) => s), now),
+    today: now,
+    grid: activityGrid(progress?.days ?? [], progress?.frozen ?? [], now),
+    entries: settings.entries.filter(slug => names.has(slug) && stats[slug])
+      .map(slug => ({ slug, name: names.get(slug)!.name, color: names.get(slug)!.color, stages: stats[slug].stages })),
+  };
+}
+
+export function ProgressScreen() {
+  const [data, setData] = useState<ProgressData | null>(null);
+  useEffect(() => { void loadProgress().then(setData); }, []);
+  return <main class="screen">{data && <ProgressView data={data} onBack={() => navigate("home")} />}</main>;
+}
