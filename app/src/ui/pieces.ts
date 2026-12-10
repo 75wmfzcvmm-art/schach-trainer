@@ -1,54 +1,69 @@
 /**
- * Eigener Figurensatz „Muster“ (eigene Zeichnung, frei von fremden Lizenzen):
- * schlicht und rund, weiche Schattierung, Raster 45 × 45 wie bei chessground.
+ * Eigener Figurensatz „Muster“ (eigene Zeichnung, frei von fremden Lizenzen), Raster 45 × 45.
+ *
+ * Gestaltungsregeln (Erkennbarkeit vor Schmuck):
+ * - Jede Figur ist EINE Silhouette: Die Kontur läuft nur außen herum, keine Nähte zwischen Kopf, Kragen und Fuß.
+ * - Pro Figur genau ein Erkennungsmerkmal, groß genug für ~40 px auf dem Handy:
+ *   Bauer = Kugel, Turm = Zinnen, Läufer = spitze Mitra mit Schlitz, Springer = Pferdekopf,
+ *   Dame = Krone mit Kugeln, König = Kreuz.
+ * - Gemeinsamer Fuß, gemeinsame Grundlinie; Höhe nach Wert: Bauer < Turm/Läufer/Springer < Dame < König.
+ * - Keine Gravurlinien, keine Kragen, keine Schnörkel: Details nur, wo sie das Merkmal tragen (Schlitz, Auge).
+ * - Comic-Stil: dicke einheitliche Kontur, flache Farbe, harte Schattenseite – nichts Realistisches.
  */
 import type { Side } from "../core/types";
 
 export type Role = "king" | "queen" | "rook" | "bishop" | "knight" | "pawn";
 export const ROLES: Role[] = ["king", "queen", "rook", "bishop", "knight", "pawn"];
 
-const BASE = `<rect x="7" y="35.5" width="31" height="5.6" rx="2.8"/>`;
+/** Gemeinsamer Fuß aller Figuren. */
+const FOOT = `<rect x="9" y="35" width="27" height="5.2" rx="2.6"/>`;
 
-/** Umrisse je Figur (gefüllt mit der Körperfarbe): breit und kräftig, füllen das Feld. */
+/** Silhouette je Figur (Teile überlappen; die Kontur entsteht nur um die Vereinigung). */
 const SHAPE: Record<Role, string> = {
-  pawn: `<path d="M22.5 5.2a6.8 6.8 0 0 1 4.8 11.6c2.3.7 3.8 2.2 4.1 4.2H13.6c.3-2 1.8-3.5 4.1-4.2a6.8 6.8 0 0 1 4.8-11.6z"/>
-    <path d="M16.6 21h11.8c.8 5.6 3.4 10.2 6.6 14.5H10c3.2-4.3 5.8-8.9 6.6-14.5z"/>${BASE}`,
-  rook: `<path d="M9 6.5h5.6v4.2h4.6V6.5h6.6v4.2h4.6V6.5H36v10l-4 3v10.5l4 5.5H9l4-5.5V19.5l-4-3z"/>${BASE}`,
-  bishop: `<circle cx="22.5" cy="5" r="2.6"/>
-    <path d="M22.5 7.4c6 4 9.4 8.6 9.4 13.4 0 3-1.5 5-3.5 6.1H16.6c-2-1.1-3.5-3.1-3.5-6.1 0-4.8 3.4-9.4 9.4-13.4z"/>
-    <rect x="14" y="26.4" width="17" height="3.8" rx="1.9"/>
-    <path d="M16 30.2h13c.8 2.4 2.6 4.1 5 5.3H11c2.4-1.2 4.2-2.9 5-5.3z"/>${BASE}`,
-  queen: `<path d="M11.5 30.5 7.2 14.6l7 7.4.8-11.4 5.6 9.6 1.9-12.4 1.9 12.4 5.6-9.6.8 11.4 7-7.4-4.3 15.9z"/>
-    <circle cx="7" cy="12.8" r="2.4"/><circle cx="14.6" cy="8.6" r="2.4"/><circle cx="22.5" cy="6.4" r="2.5"/><circle cx="30.4" cy="8.6" r="2.4"/><circle cx="38" cy="12.8" r="2.4"/>
-    <path d="M11.5 30.3h22l-1.2 5.2H12.7z"/>${BASE}`,
-  king: `<path d="M20.9 1.8h3.2v2.6h3v3.2h-3v3.8h-3.2V7.6h-3V4.4h3z"/>
-    <path d="M22.5 11.2c-2.8 0-4.6 1.6-5.4 3.4-2.6-2.6-8.2-1.8-9.4 2.2-1.4 5 3 9.6 5.6 12.8h18.4c2.6-3.2 7-7.8 5.6-12.8-1.2-4-6.8-4.8-9.4-2.2-.8-1.8-2.6-3.4-5.4-3.4z"/>
-    <path d="M12.8 29.4h19.4l-1.2 6.1H14z"/>${BASE}`,
-  knight: `<path d="M24 5.2c8.6 1.2 13.4 8.4 13.4 17.6v12.7H13.4c.2-4.8 2.6-8.2 6.4-10.6 1.6-1 1.4-3-.4-3-2.2 0-3.4 1.4-5.6 2.6-2.4 1.2-5.2.6-6.4-1.4-1.3-2.2-.4-4.6 1.6-6.6l6.8-6.4c.8-2.4 2-4.2 4-5.4l.6-4.1z"/>${BASE}`,
+  pawn: `<circle cx="22.5" cy="15.2" r="6"/>
+    <path d="M19 19.5h7c.6 6 3.2 10.6 6.8 15.5H12.2C15.8 30.1 18.4 25.5 19 19.5z"/>${FOOT}`,
+  rook: `<path d="M11 7h5.2v4.4h3.6V7h5.4v4.4h3.6V7H34v9.4l-3 2.4V31l3.2 4H10.8L14 31V18.8l-3-2.4z"/>${FOOT}`,
+  bishop: `<circle cx="22.5" cy="6.6" r="2.7"/>
+    <path d="M22.5 8.4c5.8 4 8.9 8.7 8.9 13.2 0 3.2-1.8 5.4-3.8 6.6h-10.2c-2-1.2-3.8-3.4-3.8-6.6 0-4.5 3.1-9.2 8.9-13.2z"/>
+    <path d="M17.6 27.4h9.8c.6 3.2 2.6 5.8 5.2 7.6H12.4c2.6-1.8 4.6-4.4 5.2-7.6z"/>${FOOT}`,
+  knight: `<path d="M23.4 6.2l2.4 3.6c6.4 1.5 9.4 7.6 9.4 15.4V35H14.6c0-4.7 2.2-7.8 5.7-10 1.2-.8 1-2.4-.4-2.4-1.6 0-2.8 1-4.7 2-2.2 1.2-4.9.6-5.9-1.5-.9-1.8-.3-3.7 1.2-5.3l6.3-6.7c.8-2.2 2-3.9 3.9-5.1z"/>${FOOT}`,
+  queen: `<path d="M12.6 31 9.4 15.6l6.2 6.2.2-9.6 4.6 8 1.5-12.2 1.5 12.2 4.6-8 .2 9.6 6.2-6.2L32.4 31z"/>
+    <circle cx="9.2" cy="13.8" r="2.5"/><circle cx="15.7" cy="10.6" r="2.4"/><circle cx="22.5" cy="6.2" r="2.6"/><circle cx="29.3" cy="10.6" r="2.4"/><circle cx="35.8" cy="13.8" r="2.5"/>
+    <path d="M12.4 30h20.2l-1 5H13.4z"/>${FOOT}`,
+  king: `<path d="M21 1.6h3v3h3v3h-3v4h-3v-4h-3v-3h3z"/>
+    <path d="M13.4 29.6c-3.4-4-4.9-8.1-3.3-11.6 1.8-3.9 7.1-4.7 9.9-1.5.5-2.6 1.4-4.4 2.5-4.4s2 1.8 2.5 4.4c2.8-3.2 8.1-2.4 9.9 1.5 1.6 3.5.1 7.6-3.3 11.6z"/>
+    <path d="M13.2 29.2h18.6l-1 5.8H14.2z"/>${FOOT}`,
 };
 
-/** Feine Linien/Akzente auf dem Körper (Gravur). */
+/** Merkmal-Details (nur wo sie die Figur erkennbar machen). */
 const DETAIL: Record<Role, string> = {
   pawn: ``,
-  rook: `<path d="M13 19.5h19M13 30h19"/>`,
-  bishop: `<path d="M26 12.6l-4.6 5"/>`,
-  queen: `<path d="M12.2 30.3h20.6"/>`,
-  king: `<path d="M13.2 29.4h18.6"/>`,
-  knight: `<circle cx="19.6" cy="13.2" r="1.4" stroke="none" fill="currentColor"/><path d="M27 8.6c4.2 2.4 6.4 7 6.4 13.2"/>`,
+  rook: ``,
+  bishop: `<path d="M26.2 13.6l-4.8 5.4" stroke-width="2.2" stroke-linecap="round" fill="none"/>`,
+  knight: `<circle cx="20.4" cy="15" r="1.6"/>`,
+  queen: ``,
+  king: ``,
 };
 
-const PALETTE: Record<Side, { top: string; bottom: string; edge: string; detail: string; shine: string }> = {
-  white: { top: "#ffffff", bottom: "#d9d2c6", edge: "#3b3733", detail: "#8f877b", shine: "rgba(255,255,255,.9)" },
-  black: { top: "#615c57", bottom: "#2a2724", edge: "#151413", detail: "#8a837b", shine: "rgba(255,255,255,.18)" },
+const PALETTE: Record<Side, { body: string; shade: string; shine: string; edge: string; detail: string }> = {
+  white: { body: "#fffaf1", shade: "#e6d7bf", shine: "#ffffff", edge: "#26211c", detail: "#26211c" },
+  black: { body: "#45403b", shade: "#2b2724", shine: "#6d665e", edge: "#120f0d", detail: "#c9bfb2" },
 };
 
-/** Inhalt ohne äußeres <svg> (für die Skins mit Kostüm). */
+/**
+ * Inhalt ohne äußeres <svg> (auch Grundlage der Skins mit Kostüm).
+ * Comic-Stil: dicke Kontur, flache Farbe, harte Schattenseite rechts (Cel-Shading), kein Verlauf.
+ */
 export function pieceInner(color: Side, role: Role): string {
   const p = PALETTE[color];
-  const id = `g-${color}-${role}`;
-  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="${p.top}"/><stop offset="1" stop-color="${p.bottom}"/></linearGradient></defs>`
-    + `<g fill="url(#${id})" stroke="${p.edge}" stroke-width="1.6" stroke-linejoin="round">${SHAPE[role]}</g>`
-    + `<g fill="none" stroke="${p.detail}" stroke-width="1.3" stroke-linecap="round" color="${p.edge}">${DETAIL[role]}</g>`;
+  const id = `m-${color}-${role}`;
+  return `<defs><clipPath id="${id}"><path d="M27.5 0H45V45H31z"/></clipPath></defs>`
+    // Kontur: dieselben Formen dahinter, dick nachgezogen → nur der äußere Rand bleibt sichtbar
+    + `<g fill="${p.edge}" stroke="${p.edge}" stroke-width="3.6" stroke-linejoin="round">${SHAPE[role]}</g>`
+    // Gleichfarbiger Hauch-Rand schließt die Haarlinien zwischen überlappenden Teilen
+    + `<g fill="${p.body}" stroke="${p.body}" stroke-width="0.8">${SHAPE[role]}</g>`
+    + `<g fill="${p.shade}" stroke="${p.shade}" stroke-width="0.8" clip-path="url(#${id})">${SHAPE[role]}</g>`
+    + `<g fill="${p.detail}" stroke="${p.detail}">${DETAIL[role]}</g>`;
 }
 
 export function pieceSvg(color: Side, role: Role): string {
