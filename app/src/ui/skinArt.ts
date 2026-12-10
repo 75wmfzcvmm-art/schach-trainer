@@ -6,6 +6,7 @@
 import type { Side } from "../core/types";
 import { SKINS } from "../core/skins";
 import { BASE_PIECE } from "./pieceSvg";
+import { CROWN } from "./skinImages";
 
 const ROLE_OF_SLOT: Record<string, string> = {
   king: "king", queen: "queen", "rook-a": "rook", "rook-h": "rook", "knight-b": "knight", "knight-g": "knight", "bishop-c": "bishop", "bishop-f": "bishop",
@@ -21,10 +22,8 @@ type Costume = (c: Side) => string;
 const COSTUMES: Record<string, Costume> = {
   // ---------- König ----------
   "king-echter-koenig": () => `
-    <path d="M14 13 L15.5 4.5 L19 9 L22.5 3 L26 9 L29.5 4.5 L31 13 Z" fill="#f6c23e" ${S}/>
-    <path d="M14 13 h17" stroke="#b7860b" stroke-width="1.6"/>
-    <circle cx="22.5" cy="9.6" r="1.3" fill="#e0245e" ${S}/><circle cx="17.6" cy="10.8" r=".9" fill="#2b7de9"/><circle cx="27.4" cy="10.8" r=".9" fill="#2bb673"/>
-    <path d="M11.5 37c5.5 3.5 15.5 3.5 21 0" stroke="#c0392b" stroke-width="2.6" fill="none"/>`,
+    <path d="M11.5 37c5.5 3.5 15.5 3.5 21 0" stroke="#c0392b" stroke-width="2.6" fill="none"/>
+    <image href="${CROWN}" x="10" y="-0.5" width="25" height="23.8"/>`,
   "king-weihnachtsmann": c => `
     <path d="M15 13 C16 5 24 1.5 31 6 C29 7 28 9 28.5 13 Z" fill="#d62828" ${S}/>
     <circle cx="31.5" cy="6" r="2.2" fill="#fff" ${S}/>
