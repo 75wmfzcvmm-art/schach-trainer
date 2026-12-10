@@ -28,9 +28,12 @@ import { EvalBar } from "../components/EvalBar";
 import type { Evaluation } from "../../core/evaluate";
 import { germanName } from "../../core/names";
 import { noteSentence, type MoveNote } from "../../data/notes";
+import { xpForCard } from "../../core/xp";
+import { skinMarks } from "../../core/skinMarks";
+import type { PieceSlot } from "../../core/skins";
 import { nextReviewText, STAGE_LABEL, type Stage } from "../../core/stage";
 
-export interface TrainSummary { total: number; correct: number; ms: number; newlyMastered: number }
+export interface TrainSummary { total: number; correct: number; ms: number; newlyMastered: number; xp?: number }
 
 export interface TrainDeps {
   grade(card: Card, result: Result, elapsedMs: number): Promise<{ mastered: boolean; due?: Date; stage?: Stage }>;
@@ -52,6 +55,10 @@ export interface TrainDeps {
   evaluate?(fen: string): Promise<Evaluation>;
   /** Aktuelle Folge richtig gelöster Karten (für die Rangliste). */
   onCombo?(combo: number): void;
+  /** Verdiente XP für eine gewertete Karte (nur die erste Wertung je Sitzung). */
+  onXp?(xp: number): void;
+  /** Angezogene Skins: Zeichen je eigener Figur (Platzhalter, bis es Grafiken gibt). */
+  skins?: Partial<Record<PieceSlot, string>>;
   /** Karten in Folge richtig aus früheren Sitzungen – die Kombo zählt dort weiter. */
   initialCombo?: number;
   /** Erklärung eines Zugs aus der Erklärungsdatei der Eröffnung (Linien-Karten). */
@@ -88,7 +95,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const Board = deps.Board ?? RealBoard;
   const queue = useRef(new SessionQueue(cards));
   const graded = useRef(new Map<string, Result>());
-  const stats = useRef({ correct: 0, mastered: 0, started: Date.now() });
+  const stats = useRef({ correct: 0, mastered: 0, xp: 0, started: Date.now() });
   const token = useRef(0);
   const [card, setCard] = useState<Card | null>(null);
   const [session, setSession] = useState<CardSession | null>(null);
@@ -158,7 +165,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setFree(null);
     const c = queue.current.next(deps.exists);
     if (!c) {
-      deps.onFinish({ total: graded.current.size, correct: stats.current.correct, ms: Date.now() - stats.current.started, newlyMastered: stats.current.mastered });
+      deps.onFinish({ total: graded.current.size, correct: stats.current.correct, ms: Date.now() - stats.current.started, newlyMastered: stats.current.mastered, xp: stats.current.xp });
       return;
     }
     setVoiceAccent(accentOf(c.entry));
@@ -303,6 +310,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       if (result !== "wrong") stats.current.correct++;
       const g = await deps.grade(card, result, Date.now() - cardStart);
       if (g.mastered) stats.current.mastered++;
+      const xp = xpForCard(result, { helped: practice || session.revealed || session.mistakes > 0, newlyMastered: g.mastered });
+      if (xp > 0) { stats.current.xp += xp; deps.onXp?.(xp); }
       if (g.due && g.stage) setReview(`${STAGE_LABEL[g.stage]} · kommt ${nextReviewText(g.due, new Date())} wieder`);
       // Nur gewertete Lösungen zählen fürs Tagesziel (siehe recordSolved); die Prüfung hält nichts auf.
       if (result !== "wrong") void celebrateDailyGoal(token.current);
@@ -458,6 +467,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     view = { fen: f, lastMove: lm ? [lm.slice(0, 2), lm.slice(2, 4)] : undefined, badge: null, arrows: [] };
   }
 
+  const marks = deps.skins ? skinMarks(line, view.fen, card.side, deps.skins) : [];
   return (
     <main class="screen screen--full train">
       <div class="train__top">
@@ -484,7 +494,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       </header>
       <div class="train__board">
         <div>
-          <Board fen={view.fen} orientation={card.side} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
+          <Board fen={view.fen} orientation={card.side} marks={marks} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
             check={new Chess(view.fen).inCheck()}
             movable={canMove ? { color: turn, dests: session.dests() } : reviewing ? freeDests(view.fen) : null}
             onMove={(f, t) => void onMove(f, t)} hint={hintSquares} />

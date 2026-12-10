@@ -21,6 +21,8 @@ export interface BoardProps {
   viewOnly?: boolean;
   /** Unmerkliche Hilfe: diese Felder einen Hauch dunkler (z. B. die Figur, die ziehen soll). */
   hint?: string[];
+  /** Platzhalter der Figuren-Skins: ein Zeichen auf dem Feld der Figur. */
+  marks?: { square: string; emoji: string }[];
 }
 
 const BRUSH = { red: "red", green: "green", blue: "blue" } as const;
@@ -43,7 +45,7 @@ function badgeStyle(square: string, orientation: Side) {
 
 const destsKey = (m: Map<string, string[]> | undefined) => (m ? [...m].map(([k, v]) => `${k}:${v.join(",")}`).join(" ") : "");
 
-export function Board({ fen, orientation, movable, lastMove, arrows = [], badge, check, onMove, animationMs, viewOnly = false, hint = [] }: BoardProps) {
+export function Board({ fen, orientation, movable, lastMove, arrows = [], badge, check, onMove, animationMs, viewOnly = false, hint = [], marks = [] }: BoardProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const el = useRef<HTMLDivElement>(null);
   const hover = useRef<HTMLDivElement>(null);
@@ -134,6 +136,10 @@ export function Board({ fen, orientation, movable, lastMove, arrows = [], badge,
     <div class="board-wrap" ref={wrap} onPointerMove={onPointerMove} onPointerUp={hideHover} onPointerCancel={hideHover} onPointerLeave={hideHover}>
       <div class="board" ref={el} />
       <div class="board-hover" ref={hover} hidden aria-hidden="true" />
+      {marks.map(m => {
+        const { col, row } = squarePercent(m.square, orientation);
+        return <span class="board-mark" key={m.square} aria-hidden="true" style={{ left: `${col}%`, top: `${row}%` }}>{m.emoji}</span>;
+      })}
       {badge && (
         <div class="board-badge" key={`${badge.square}-${badge.kind}`} style={badgeStyle(badge.square, orientation)}>
           <Badge kind={badge.kind} large />

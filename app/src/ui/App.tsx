@@ -16,6 +16,7 @@ import { OpeningsScreen } from "./screens/Openings";
 import { RankingScreen } from "./screens/Ranking";
 import { SessionDone } from "./screens/SessionDone";
 import { ProgressScreen } from "./screens/Progress";
+import { ShopScreen } from "./screens/Shop";
 import { SettingsScreen } from "./screens/Settings";
 import { Train, type TrainDeps } from "./screens/Train";
 import { ErrorBoundary } from "./ErrorBoundary";
@@ -67,6 +68,7 @@ function Shell() {
                 : view === "ranking" && leaderboardEnabled() ? <RankingScreen />
                 : view === "settings" ? <SettingsScreen />
                 : view === "progress" ? <ProgressScreen />
+                : view === "shop" ? <ShopScreen />
                   : <HomeScreen />}
       {tabbed && <TabBar current={view} onSelect={navigate} />}
       <ToastHost />

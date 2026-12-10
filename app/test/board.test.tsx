@@ -93,3 +93,15 @@ test("a hint shades the given squares only a little (unobtrusive)", () => {
   const cleared = api.set.mock.calls.map(([c]) => c).filter(c => "highlight" in c).at(-1);
   expect(cleared.highlight.custom.size).toBe(0);
 });
+
+test("skin placeholders are drawn on their squares, mirrored for black", () => {
+  const { container, rerender } = render(<Board fen={START} orientation="white" movable={null} marks={[{ square: "h2", emoji: "🚒" }]} />);
+  const mark = container.querySelector(".board-mark") as HTMLElement;
+  expect(mark.textContent).toBe("🚒");
+  expect(mark.style.left).toBe("87.5%");
+  expect(mark.style.top).toBe("75%");
+  rerender(<Board fen={START} orientation="black" movable={null} marks={[{ square: "h2", emoji: "🚒" }]} />);
+  const m2 = container.querySelector(".board-mark") as HTMLElement;
+  expect(m2.style.left).toBe("0%");
+  expect(m2.style.top).toBe("12.5%");
+});

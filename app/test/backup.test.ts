@@ -91,3 +91,15 @@ test("restore takes today's count from the file when the device has none for tha
   expect(p?.today).toEqual({ day: "2026-12-10", solved: 5 });
   expect(p?.freezes).toBe(1);
 });
+
+test("XP and bought skins travel with the backup", async () => {
+  const { addXp, buySkin, loadWallet } = await import("../src/core/wallet");
+  const { SKINS } = await import("../src/core/skins");
+  await addXp(300);
+  await buySkin(SKINS.find(s => s.id === "pawn-h-feuerwehrmann")!, new Date(2026, 5, 1));
+  const json = JSON.parse(await (await exportBackup()).text());
+  await resetDb();
+  await importBackup(json);
+  const w = await loadWallet();
+  expect(w).toEqual({ earned: 300, spent: 200, owned: ["pawn-h-feuerwehrmann"], equipped: { "pawn-h": "pawn-h-feuerwehrmann" } });
+});
