@@ -1,6 +1,6 @@
 /** Analyse eigener chess.com-Partien (Design §9.4) und Suche nach wiederholten Fehlern (§9.3). */
 import { Chess } from "chess.js";
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Lightbulb, RefreshCw, RotateCcw, Save, Search, SkipForward, Swords } from "lucide-preact";
+import { BookmarkX, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Lightbulb, RefreshCw, RotateCcw, Save, Search, SkipForward, Swords } from "lucide-preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { evalText, judgeRetry, nextMistakeIndex, verdictLabel } from "../../core/analysisNav";
 import { loadBook, type Book } from "../../core/book";
@@ -22,6 +22,7 @@ import { EvalBar } from "../components/EvalBar";
 import { EvalGraph } from "../components/EvalGraph";
 import { MoveList } from "../components/MoveList";
 import { KingGlyph } from "./Openings";
+import { MyMistakes } from "./MyMistakes";
 import { RepeatedMistakes } from "./RepeatedMistakes";
 
 export interface GameDeps {
@@ -210,6 +211,7 @@ export function AnalyseScreen() {
   const [failed, setFailed] = useState<string[]>([]);
   const [open, setOpen] = useState<GameSummary | null>(null);
   const [repeated, setRepeated] = useState(false);
+  const [mine, setMine] = useState(false);
 
   async function load(u: string) {
     setLoading(true);
@@ -235,6 +237,7 @@ export function AnalyseScreen() {
 
   if (user === null) return <main class="screen" />;
   if (open) return <main class="screen"><GameView game={open} deps={realDeps} onBack={() => setOpen(null)} /></main>;
+  if (mine) return <main class="screen"><MyMistakes onBack={() => setMine(false)} /></main>;
   if (repeated && games) return <main class="screen"><RepeatedMistakes games={games} onBack={() => setRepeated(false)} /></main>;
 
   if (!user) return (
@@ -266,6 +269,7 @@ export function AnalyseScreen() {
       {games && games.length > 0 && (
         <Button variant="primary" size="lg" block icon={<Search />} onClick={() => setRepeated(true)}>Wiederholte Fehler suchen</Button>
       )}
+      <Button size="lg" block icon={<BookmarkX />} onClick={() => setMine(true)}>Meine Fehler</Button>
       {failed.length > 0 && <p class="chip chip--coral">Nicht geladen: {failed.join(", ")}</p>}
       {!games && (loading ? <div class="stack">{[0, 1, 2, 3].map(() => <Skeleton h={64} r={18} />)}</div>
         : <Button size="lg" block onClick={() => void load(user)}>Partien laden</Button>)}

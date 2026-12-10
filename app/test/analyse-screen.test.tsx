@@ -55,3 +55,13 @@ test("shows an error with a way back when the opening list cannot be loaded", as
   expect(screen.getByRole("button", { name: "Nochmal versuchen" })).toBeTruthy();
   await waitFor(() => expect(true).toBe(true));
 });
+
+test("the Analyse tab opens the page with my saved mistakes", async () => {
+  render(<AnalyseScreen />);
+  fireEvent.input(await screen.findByLabelText("Dein chess.com-Name"), { target: { value: "organicnapkin" } });
+  fireEvent.click(screen.getByRole("button", { name: "Partien laden" }));
+  await screen.findByText("gegen gegner1");
+  fireEvent.click(screen.getByRole("button", { name: "Meine Fehler" }));
+  expect(await screen.findByRole("heading", { name: "Meine Fehler" })).toBeTruthy();
+  expect(screen.getByText("Noch keine eigenen Fehler")).toBeTruthy();
+});

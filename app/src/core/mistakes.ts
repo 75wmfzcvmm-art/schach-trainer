@@ -7,6 +7,8 @@ import { toGermanSan } from "./notation";
 import { applyUci, epdOf, mistakeId } from "./ids";
 import type { Card, MistakeOccurrence, Side } from "./types";
 import type { EngineLine } from "./uci";
+import { stageOf, type Stage } from './stage';
+import type { CardState } from './state';
 
 export interface Played { uci: string; san: string; gameUrl: string }
 export type MultiAnalyse = (fen: string) => Promise<EngineLine[]>;
@@ -147,4 +149,27 @@ export function mistakeSummary(c: Card): string {
   const moves = [...bySan.entries()].map(([san, n]) => `${n}× ${san}`).join(", ");
   const games = new Set(occ.map(o => o.gameUrl)).size;
   return `Du hast hier ${moves} gespielt (${games} ${games === 1 ? "Partie" : "Partien"}).`;
+}
+
+export interface MistakeRow { card: Card; times: number; games: number; stage: Stage; lastGameUrl?: string }
+
+/** Erstellt sortierte Übersichtszeilen für eigene Fehler. */
+export function mistakeRows(cards: Card[], states: Map<string, CardState>): MistakeRow[] {
+  return cards.filter(card => card.type === 'my_mistake').map(card => {
+    const occurrences = card.mistake?.occurrences ?? [];
+    return {
+      card,
+      times: occurrences.length,
+      games: new Set(occurrences.map(occurrence => occurrence.gameUrl)).size,
+      stage: stageOf(states.get(card.id)),
+      lastGameUrl: occurrences.at(-1)?.gameUrl ?? card.gameUrl ?? undefined,
+    };
+  }).sort((a, b) => Number(a.stage === 'mastered') - Number(b.stage === 'mastered')
+    || b.times - a.times || b.games - a.games || a.card.id.localeCompare(b.card.id));
+}
+
+/** Zählt Fehlerzeilen insgesamt und nach offenem beziehungsweise gemeistertem Stand. */
+export function mistakeStats(rows: MistakeRow[]): { total: number; open: number; mastered: number } {
+  const mastered = rows.filter(row => row.stage === 'mastered').length;
+  return { total: rows.length, open: rows.length - mastered, mastered };
 }

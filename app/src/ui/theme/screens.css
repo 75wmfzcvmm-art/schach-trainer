@@ -303,3 +303,9 @@
 .daily__bar > div { width: 100%; height: 100%; transform-origin: left center; background: var(--brass); transition: transform var(--t-mid) var(--ease-out); }
 .daily--done { color: var(--mint); }
 .daily--done .daily__bar > div { background: var(--mint); }
+
+/* Meine Fehler */
+.mistake-list { display: grid; gap: 0; padding: 4px 16px; }
+.mistake-row { gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.mistake-row:last-child { border-bottom: 0; }
+.mistake-row a { color: var(--sky); font-weight: 600; }
