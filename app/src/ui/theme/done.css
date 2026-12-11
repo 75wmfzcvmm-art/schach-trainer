@@ -23,9 +23,6 @@
 .done__stat { --rise: 14px; animation: done-rise-in 380ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
 
 /* Serie: Zeile blendet ein, dann springt die Zahl hoch (Klasse kommt aus SessionDone nach 560 ms) */
-.done__xp { display: flex; flex-direction: column; align-items: center; gap: 4px; --rise: 6px; animation: done-rise 300ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
-.done__xp .chip { font-size: 17px; padding: 6px 14px; }
-.done__level { color: var(--brass); }
 .done__streak { --rise: 6px; animation: done-rise 300ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
 .done__streak--up .streak { animation: badge-pop 320ms var(--ease-bounce); animation-delay: 0s; }
 
@@ -44,7 +41,7 @@
 
 /* Weniger Bewegung: alles gleichzeitig, nur einblenden */
 @media (prefers-reduced-motion: reduce) {
-  .done__trophy, .done__title, .done__coach, .done__text, .done__stat, .done__streak, .done__xp {
+  .done__trophy, .done__title, .done__coach, .done__text, .done__stat, .done__streak {
     animation: done-fade var(--t-fast) ease both;
     animation-delay: 0s;
   }

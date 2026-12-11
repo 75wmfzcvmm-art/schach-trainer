@@ -60,12 +60,3 @@ test("loadProgress counts days, mastery and the cards due this week", async () =
   expect(d.mastered).toBe(1);
   expect(d.forecast.slice(0, 2)).toEqual([0, 1]);
 });
-
-test("the progress page shows the level bar and leads to the shop", () => {
-  const onShop = vi.fn();
-  render(<ProgressView data={{ ...data, xp: { level: 4, into: 70, needed: 250, balance: 320 } }} onBack={() => {}} onShop={onShop} />);
-  expect(screen.getByText("Stufe 4")).toBeTruthy();
-  expect(screen.getByLabelText("70 von 250 XP bis Stufe 5")).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Zum Shop (320 XP)" }));
-  expect(onShop).toHaveBeenCalled();
-});

@@ -3,7 +3,6 @@ import { getCards, getMeta, getState, getStates, putCards, putMeta, putState, ty
 import { loadSettings, saveSettings, type Settings } from "./settings";
 import { applyMigration, migrateOld, parseOldBackup } from "./migrate";
 import { mergeProgress, type Progress } from "./progress";
-import { loadWallet, restoreWallet, type Wallet } from "./wallet";
 import type { PackIndexEntry } from "./types";
 import type { Card } from "./types";
 
@@ -19,8 +18,6 @@ interface BackupV2 {
   progress: Progress;
   /** Eintrag in der Rangliste (geheime Kennung), damit er mit dem Gerät nicht verloren geht. */
   player?: unknown;
-  /** XP und gekaufte Figuren-Skins. */
-  wallet?: Wallet;
 }
 
 const DATE_KEYS = ["due", "last_review", "introduced"] as const;
@@ -41,7 +38,6 @@ export async function exportBackup(): Promise<Blob> {
     settings: await loadSettings(),
     progress: (await getMeta<Progress>("progress")) ?? { days: [] },
     player: (await getMeta("player")) ?? null,
-    wallet: await loadWallet(),
   };
   await putMeta("lastBackup", data.exported);
   return new Blob([JSON.stringify(data)], { type: "application/json" });
@@ -108,6 +104,5 @@ export async function importBackup(json: unknown, getCatalog?: () => Promise<Pac
   const progress = (await getMeta<Progress>("progress")) ?? { days: [] };
   await putMeta("progress", mergeProgress(progress, b.progress));
   if (b.player && !(await getMeta("player"))) await putMeta("player", b.player);
-  if (b.wallet) await restoreWallet(b.wallet);
   return { states, mistakes: mistakes.length, settings };
 }

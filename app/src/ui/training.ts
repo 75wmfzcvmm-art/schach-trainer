@@ -1,5 +1,3 @@
-import { addXp, loadWallet } from "../core/wallet";
-import { levelFor, levelUps } from "../core/xp";
 import { stageOf } from "../core/stage";
 /** Verbindet Training mit Speicher, Engine und Fortschritt. */
 import { signal } from "@preact/signals";
@@ -64,7 +62,6 @@ export async function trainDeps(): Promise<TrainDeps> {
   for (const n of await Promise.all(settings.entries.map(slug => loadNotes(slug).catch(() => null)))) {
     if (n) for (const [k, v] of Object.entries(n.notes)) if (!notes.has(k)) notes.set(k, v);
   }
-  let xpSaved: Promise<void> = Promise.resolve();
   return {
     exists: id => ids.has(id),
     async grade(card, result, ms) {
@@ -81,11 +78,7 @@ export async function trainDeps(): Promise<TrainDeps> {
       return describeThreat(fen, await engine.analyse(fen, { multipv: 1 }));
     },
     async onFinish(s) {
-      await xpSaved;
-      const wallet = await loadWallet();
-      const xp = s.xp ?? 0;
-      const level = levelFor(wallet.earned).level;
-      lastSummary.value = { ...s, streakBefore, streakAfter: await currentStreak(), xp, level, levelUp: levelUps(wallet.earned - xp, wallet.earned) > 0 };
+      lastSummary.value = { ...s, streakBefore, streakAfter: await currentStreak() };
       trainCards.value = null;
       navigate("done");
     },
@@ -94,9 +87,6 @@ export async function trainDeps(): Promise<TrainDeps> {
     evaluate: settings.evalBar ? evaluatePosition : undefined,
     note: (fen, uci) => notes.get(noteKey(fen, uci)),
     initialCombo,
-    skins: (await loadWallet()).equipped,
-    // Nacheinander speichern, damit das Sitzungsende den vollständigen Stand sieht.
-    onXp: xp => { xpSaved = xpSaved.then(() => addXp(xp)).then(() => undefined, () => undefined); },
     onCombo: combo => {
       void saveCombo(combo).catch(() => undefined);
       if (combo > 0) void reportCombo(combo).catch(() => undefined);

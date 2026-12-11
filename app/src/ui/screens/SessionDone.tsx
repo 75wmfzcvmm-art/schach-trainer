@@ -9,15 +9,13 @@ import { StreakFlame } from "../components/StreakFlame";
 
 export interface SessionSummary {
   total: number; correct: number; ms: number; newlyMastered: number; streakBefore: number; streakAfter: number;
-  /** Verdiente XP dieser Sitzung, Stufe danach und ob eine neue Stufe erreicht wurde. */
-  xp?: number; level?: number; levelUp?: boolean;
 }
 
 /**
  * Choreografie des Abschlusses (ms ab Einblenden): Pokal → Titel → Gambi → Werte gestaffelt → Serie springt.
  * Die Abstände werden kürzer (Welle statt Takt). Der Knopf „Fertig“ ist von Anfang an da und bedienbar.
  */
-export const DONE_TIMELINE = { trophy: 0, title: 110, coach: 190, text: 230, stats: [290, 360, 410], streak: 450, streakJump: 560, xp: 520 } as const;
+export const DONE_TIMELINE = { trophy: 0, title: 110, coach: 190, text: 230, stats: [290, 360, 410], streak: 450, streakJump: 560 } as const;
 const at = (ms: number) => ({ "--d": `${ms}ms` });
 
 const fmtTime = (ms: number) => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
@@ -47,12 +45,6 @@ export function SessionDone({ summary, onClose }: { summary: SessionSummary; onC
         <div class="done__stat" style={at(DONE_TIMELINE.stats[2])}><span class="done__big num">{summary.newlyMastered}</span><span class="faint">neu gemeistert</span></div>
       </div>
       <div class={`done__streak ${days !== summary.streakBefore ? "done__streak--up" : ""}`} style={at(DONE_TIMELINE.streak)}><StreakFlame days={days} /><span class="muted">Tage in Folge</span></div>
-      {!!summary.xp && (
-        <div class="done__xp" style={at(DONE_TIMELINE.xp)} aria-label={`${summary.xp} XP verdient`}>
-          <span class="chip chip--brass num">+{summary.xp} XP</span>
-          {summary.levelUp && summary.level && <strong class="done__level">Stufe {summary.level} erreicht!</strong>}
-        </div>
-      )}
       <Button variant="primary" size="lg" block onClick={onClose}>Fertig</Button>
     </main>
   );

@@ -274,46 +274,6 @@ describe("Train", () => {
     expect((await screen.findByTestId("next-review")).textContent).toBe("Sitzt · kommt in 6 Tagen wieder");
   });
 
-  test("equipped skins mark the own pieces on the board, following them as they move", async () => {
-    render(<Train cards={[trap]} deps={deps({ skins: { king: "king-echter-koenig", "knight-g": "knight-g-einhorn" } })} />);
-    await waitFor(() => expect(movable()).toBe(true));
-    expect(board.marks).toEqual(expect.arrayContaining([{ square: "e1", skin: "king-echter-koenig" }, { square: "f3", skin: "knight-g-einhorn" }]));
-    move("f3d4");
-    await waitFor(() => expect(movable()).toBe(true));
-    expect(board.marks).toEqual(expect.arrayContaining([{ square: "e1", skin: "king-echter-koenig" }]));
-    expect(board.marks!.some(m => m.skin === "knight-g-einhorn")).toBe(false);   // Springer auf d4 wurde geschlagen
-  });
-
-  test("a clean first solve earns 10 XP, a card that comes back after a mistake earns nothing more", async () => {
-    const onXp = vi.fn();
-    render(<Train cards={[trap]} deps={deps({ onXp, explainMs: 1 })} />);
-    await waitFor(() => expect(movable()).toBe(true));
-    move("d2d3");                                                  // Fehler
-    fireEvent.click(await screen.findByRole("button", { name: "Nochmal (2/3)" }));
-    await waitFor(() => expect(movable()).toBe(true));
-    move("f3d4");
-    await waitFor(() => expect(movable()).toBe(true));
-    move("e1g1");
-    await waitFor(() => expect(onXp).toHaveBeenCalledWith(5));    // mit Fehler gelöst
-    fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));
-    await waitFor(() => expect(movable()).toBe(true));             // Wiederholung
-    move("f3d4");
-    await waitFor(() => expect(movable()).toBe(true));
-    move("e1g1");
-    await screen.findByRole("button", { name: "Weiter" });
-    expect(onXp).toHaveBeenCalledTimes(1);
-  });
-
-  test("a clean solve that newly masters the card earns 10 + 25 XP", async () => {
-    const onXp = vi.fn();
-    render(<Train cards={[trap]} deps={deps({ onXp, grade: vi.fn(async () => ({ mastered: true })) })} />);
-    await waitFor(() => expect(movable()).toBe(true));
-    move("f3d4");
-    await waitFor(() => expect(movable()).toBe(true));
-    move("e1g1");
-    await waitFor(() => expect(onXp).toHaveBeenCalledWith(35));
-  });
-
   test("a card that comes back after a mistake does not add to the run again", async () => {
     const onCombo = vi.fn();
     render(<Train cards={[trap]} deps={deps({ onCombo, explainMs: 1 })} />);

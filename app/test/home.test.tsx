@@ -141,10 +141,3 @@ test("the home screen leads to the progress page", () => {
   fireEvent.click(screen.getByRole("button", { name: "Fortschritt ansehen" }));
   expect(onProgress).toHaveBeenCalled();
 });
-
-test("the home screen shows level and XP and opens the shop", () => {
-  const onShop = vi.fn();
-  render(<HomeView data={{ ...base, xp: { level: 4, balance: 320 } }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onShop={onShop} />);
-  fireEvent.click(screen.getByRole("button", { name: "Stufe 4, 320 XP – zum Shop" }));
-  expect(onShop).toHaveBeenCalled();
-});

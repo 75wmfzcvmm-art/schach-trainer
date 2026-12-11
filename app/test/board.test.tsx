@@ -94,22 +94,6 @@ test("a hint shades the given squares only a little (unobtrusive)", () => {
   expect(cleared.highlight.custom.size).toBe(0);
 });
 
-test("a skinned piece is drawn as its costumed figure, and goes back to normal when the skin is gone", () => {
-  const { container, rerender } = render(<Board fen={START} orientation="white" movable={null} />);
-  const cg = container.querySelector(".board")!;
-  const king = document.createElement("piece") as HTMLElement & { cgKey?: string };
-  king.className = "white king"; king.cgKey = "e1"; cg.appendChild(king);
-  const pawn = document.createElement("piece") as HTMLElement & { cgKey?: string };
-  pawn.className = "white pawn"; pawn.cgKey = "h2"; cg.appendChild(pawn);
-  rerender(<Board fen={START} orientation="white" movable={null} marks={[{ square: "e1", skin: "king-echter-koenig" }]} />);
-  expect(king.dataset.skin).toBe("king-echter-koenig");
-  expect(king.style.backgroundImage).toContain("data:image/svg+xml");
-  expect(pawn.dataset.skin).toBeUndefined();
-  rerender(<Board fen={START} orientation="white" movable={null} marks={[]} />);
-  expect(king.dataset.skin).toBeUndefined();
-  expect(king.style.backgroundImage).toBe("");
-});
-
 test("the big board draws its own coordinates above the pieces instead of chessground's", async () => {
   const { Chessground } = await import("chessground");
   const { container } = render(<Board fen={START} orientation="white" movable={null} />);

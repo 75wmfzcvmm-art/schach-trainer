@@ -1,6 +1,4 @@
-import { balanceOf, loadWallet } from "../../core/wallet";
-import { levelFor } from "../../core/xp";
-import { BookOpen, Check, Download, Play, Shield, Sparkles, Zap, ChartNoAxesColumn, Star } from "lucide-preact";
+import { BookOpen, Check, Download, Play, Shield, Sparkles, Zap, ChartNoAxesColumn } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { loadCombo } from "../../core/combo";
 import { BACKUP_REMINDER_DAYS, estimateMinutes } from "../../core/config";
@@ -34,8 +32,6 @@ export interface HomeData {
   freezes?: number;
   /** Karten in Folge richtig, über Sitzungen hinweg */
   combo?: number;
-  /** Stufe und ausgebbare XP (Shop). */
-  xp?: { level: number; balance: number };
 }
 
 /** Eine schmale Zeile: Beschriftung · Balken · „7/10“. */
@@ -64,8 +60,8 @@ export function backupDue(lastBackup: string | undefined, firstDay: string | und
 /** Geschätzte Zeit je Karte: die meisten sitzen beim ersten Versuch, manche brauchen Wiederholungen. */
 export const greeting = (h: number) => (h >= 4 && h < 11 ? "Guten Morgen" : h >= 11 && h < 18 ? "Hallo" : "Guten Abend");
 
-export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgress, onShop }: {
-  data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void; onMore?: () => void; onProgress?: () => void; onShop?: () => void;
+export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgress }: {
+  data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void; onMore?: () => void; onProgress?: () => void;
 }) {
   const total = data.due + data.fresh;
   const more = moreCount(data.newPerDay);
@@ -86,11 +82,6 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
             <span class="combo-home num" aria-label={`${data.combo} Karten in Folge richtig`} title="Karten in Folge richtig – ein Fehler setzt sie zurück">
               <Zap aria-hidden="true" />{data.combo}
             </span>
-          )}
-          {data.xp && onShop && (
-            <button type="button" class="xp-home num" onClick={onShop} aria-label={`Stufe ${data.xp.level}, ${data.xp.balance} XP – zum Shop`}>
-              <Star aria-hidden="true" /> {data.xp.level}
-            </button>
           )}
           <StreakFlame days={data.streak} />
         </div>
@@ -159,9 +150,9 @@ async function loadHome(): Promise<HomeData> {
   // Verpasste Tage zuerst mit Serienschutz auffüllen, damit die Serie richtig angezeigt wird
   const saved = await useFreezes(new Date());
   if (saved) toast(saved === 1 ? "Dein Serienschutz hat deine Serie gerettet." : `${saved} Serienschutz haben deine Serie gerettet.`);
-  const [cards, states, settings, extra, streak, lastBackup, progress, daily, freezes, combo, wallet] = await Promise.all([
+  const [cards, states, settings, extra, streak, lastBackup, progress, daily, freezes, combo] = await Promise.all([
     getCards(), getStates(), loadSettings(), extraToday(), currentStreak(), getMeta<string>("lastBackup"), getMeta<{ days: string[] }>("progress"),
-    dailyProgress(new Date()), freezeCount(), loadCombo(), loadWallet(),
+    dailyProgress(new Date()), freezeCount(), loadCombo(),
   ]);
   const session = buildSession(new Date(), cards, states, settings, extra);
   const stats = await entryStats({ cards, states });
@@ -169,7 +160,7 @@ async function loadHome(): Promise<HomeData> {
   const names = new Map(cards.filter(c => c.entry).map(c => [c.entry, { name: c.openingName, color: c.side }]));
   const due = session.filter(c => states.has(c.id)).length;
   return {
-    streak, daily, freezes, combo, xp: { level: levelFor(wallet.earned).level, balance: balanceOf(wallet) }, due, fresh: session.length - due, hour: new Date().getHours(), unseen, newPerDay: settings.newPerDay,
+    streak, daily, freezes, combo, due, fresh: session.length - due, hour: new Date().getHours(), unseen, newPerDay: settings.newPerDay,
     backupDue: backupDue(lastBackup, progress?.days[0], new Date()),
     active: settings.entries.map(slug => ({
       slug, name: names.get(slug)?.name ?? slug, color: names.get(slug)?.color ?? "white",
@@ -190,6 +181,6 @@ export function HomeScreen() {
   }, []);
   if (!data) return <main class="screen stack"><Skeleton h={40} w="40%" /><Skeleton h={200} r={26} /><Skeleton h={90} r={18} /></main>;
   return <HomeView data={data} onStart={() => void startTraining()} onOpenings={() => navigate("openings")}
-    onMore={() => void learnMore()} onProgress={() => navigate("progress")} onShop={() => navigate("shop")}
+    onMore={() => void learnMore()} onProgress={() => navigate("progress")}
     onBackup={() => downloadBackup().then(() => loadHome().then(setData), e => toast((e as Error).message))} />;
 }

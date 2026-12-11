@@ -1,6 +1,5 @@
 import { Chessground } from "chessground";
 import { BoardCoords } from "./BoardCoords";
-import { skinImage } from "../skinArt";
 import type { Api } from "chessground/api";
 import type { Key } from "chessground/types";
 import { useEffect, useMemo, useRef } from "preact/hooks";
@@ -23,8 +22,6 @@ export interface BoardProps {
   viewOnly?: boolean;
   /** Unmerkliche Hilfe: diese Felder einen Hauch dunkler (z. B. die Figur, die ziehen soll). */
   hint?: string[];
-  /** Figuren-Skins: diese Felder zeigen die verkleidete Figur statt der normalen. */
-  marks?: { square: string; skin: string }[];
 }
 
 const BRUSH = { red: "red", green: "green", blue: "blue" } as const;
@@ -47,7 +44,7 @@ function badgeStyle(square: string, orientation: Side) {
 
 const destsKey = (m: Map<string, string[]> | undefined) => (m ? [...m].map(([k, v]) => `${k}:${v.join(",")}`).join(" ") : "");
 
-export function Board({ fen, orientation, movable, lastMove, arrows = [], badge, check, onMove, animationMs, viewOnly = false, hint = [], marks = [] }: BoardProps) {
+export function Board({ fen, orientation, movable, lastMove, arrows = [], badge, check, onMove, animationMs, viewOnly = false, hint = [] }: BoardProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const el = useRef<HTMLDivElement>(null);
   const hover = useRef<HTMLDivElement>(null);
@@ -95,29 +92,6 @@ export function Board({ fen, orientation, movable, lastMove, arrows = [], badge,
     if (shown !== undefined && shown !== fen.split(" ")[0]) setPosition();
   });
 
-  // Figuren-Skins: chessground zeichnet die Figuren selbst; die verkleideten bekommen ihr eigenes Bild.
-  // Nach jedem Zeichnen (auch nach Animationen und neu angelegten Figuren) neu zuordnen.
-  const marksKey = marks.map(m => `${m.square}:${m.skin}`).join(" ");
-  useEffect(() => {
-    const bySquare = new Map(marks.map(m => [m.square, m.skin]));
-    const apply = () => {
-      for (const p of el.current?.querySelectorAll<HTMLElement & { cgKey?: string }>("piece") ?? []) {
-        if (p.classList.contains("ghost")) continue;
-        const skin = p.cgKey ? bySquare.get(p.cgKey) : undefined;
-        const color = p.classList.contains("black") ? "black" : "white";
-        const img = skin ? skinImage(skin, color) : null;
-        if (img) {
-          if (p.dataset.skin !== skin) { p.dataset.skin = skin; p.style.backgroundImage = `url("${img}")`; }
-        } else if (p.dataset.skin) { delete p.dataset.skin; p.style.backgroundImage = ""; }
-      }
-    };
-    apply();
-    const raf = requestAnimationFrame(apply);
-    const late = setTimeout(apply, (animationMs ?? ANIMATION_MS) + 60);
-    const obs = new MutationObserver(apply);
-    if (el.current) obs.observe(el.current, { childList: true, subtree: true });
-    return () => { cancelAnimationFrame(raf); clearTimeout(late); obs.disconnect(); };
-  }, [marksKey, fen, orientation]);
 
   // Wer ziehen darf, ändert sich oft ohne neue Stellung (Gegner antwortet, Brett gesperrt).
   const first = useRef(true);

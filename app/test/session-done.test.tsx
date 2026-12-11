@@ -62,14 +62,3 @@ test("done.css: only transform/opacity, nothing from scale(0), and reduced motio
   const main = readFileSync(`${process.cwd()}/src/main.tsx`, "utf8");
   expect(main).toContain('import "./ui/theme/done.css"');
 });
-
-test("the session end shows the XP earned and a new level", () => {
-  render(<SessionDone summary={{ total: 4, correct: 4, ms: 60000, newlyMastered: 1, streakBefore: 2, streakAfter: 2, xp: 65, level: 3, levelUp: true }} onClose={() => {}} />);
-  expect(screen.getByLabelText("65 XP verdient")).toBeTruthy();
-  expect(screen.getByText("Stufe 3 erreicht!")).toBeTruthy();
-});
-
-test("without XP there is no XP line", () => {
-  render(<SessionDone summary={{ total: 1, correct: 0, ms: 9000, newlyMastered: 0, streakBefore: 0, streakAfter: 0 }} onClose={() => {}} />);
-  expect(screen.queryByLabelText(/XP verdient/)).toBeNull();
-});

@@ -1,7 +1,4 @@
-import { ChevronLeft, Star } from "lucide-preact";
-import { balanceOf, loadWallet } from "../../core/wallet";
-import { levelFor } from "../../core/xp";
-import { Button } from "../components/Button";
+import { ChevronLeft } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { activityGrid, dueForecast, totalSolvedDays } from "../../core/forecast";
 import { germanName } from "../../core/names";
@@ -25,7 +22,6 @@ export interface ProgressData {
   today: Date;
   grid: Cell[][];
   entries: { slug: string; name: string; color: Side; stages: Record<Stage, number> }[];
-  xp?: { level: number; into: number; needed: number; balance: number };
 }
 
 const WEEKDAY = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -42,7 +38,7 @@ function dayLabel(i: number, today: Date): string {
 const shortDate = (key: string) => { const [, m, d] = key.split("-"); return `${Number(d)}.${Number(m)}.`; };
 
 /** Fortschrittsseite: Summen, Vorschau der nächsten 7 Tage, 4-Wochen-Kalender, Eröffnungen nach Lernstufe. */
-export function ProgressView({ data, onBack, onShop }: { data: ProgressData; onBack: () => void; onShop?: () => void }) {
+export function ProgressView({ data, onBack }: { data: ProgressData; onBack: () => void }) {
   const peak = Math.max(1, ...data.forecast);
   return (
     <div class="stack progress-page">
@@ -56,14 +52,6 @@ export function ProgressView({ data, onBack, onShop }: { data: ProgressData; onB
         <div class="panel progress-tile" aria-label={`${data.streak} Tage in Folge`}><span class="num progress-tile__num">{data.streak}</span><span class="faint">in Folge</span></div>
         <div class="panel progress-tile" aria-label={`${data.mastered} von ${data.total} Karten gemeistert`}><span class="num progress-tile__num">{data.mastered}</span><span class="faint">gemeistert</span></div>
       </div>
-
-      {data.xp && (
-        <section class="panel stack stack--sm">
-          <span class="row row--between"><strong>Stufe {data.xp.level}</strong><span class="faint num">{data.xp.into} / {data.xp.needed} XP</span></span>
-          <div class="daily__bar" aria-label={`${data.xp.into} von ${data.xp.needed} XP bis Stufe ${data.xp.level + 1}`}><div style={{ transform: `scaleX(${data.xp.into / data.xp.needed})` }} /></div>
-          {onShop && <Button size="sm" variant="secondary" block icon={<Star />} onClick={onShop}>{`Zum Shop (${data.xp.balance} XP)`}</Button>}
-        </section>
-      )}
 
       <section class="panel stack stack--sm">
         <h2 class="eyebrow">Die nächsten 7 Tage</h2>
@@ -114,15 +102,14 @@ export function ProgressView({ data, onBack, onShop }: { data: ProgressData; onB
 
 /** Lädt alle Zahlen für die Fortschrittsseite. */
 export async function loadProgress(now = new Date()): Promise<ProgressData> {
-  const [cards, states, settings, progress, streak, wallet] = await Promise.all([
-    getCards(), getStates(), loadSettings(), getMeta<Progress>("progress"), currentStreak(now), loadWallet(),
+  const [cards, states, settings, progress, streak] = await Promise.all([
+    getCards(), getStates(), loadSettings(), getMeta<Progress>("progress"), currentStreak(now),
   ]);
   const stats = await entryStats({ cards, states });
   const names = new Map(cards.filter(c => c.entry).map(c => [c.entry, { name: c.openingName, color: c.side }]));
   const ids = new Set(cards.map(c => c.id));
   return {
     streak,
-    xp: { ...levelFor(wallet.earned), balance: balanceOf(wallet) },
     solvedDays: totalSolvedDays(progress?.days ?? []),
     mastered: [...states].filter(([id, s]) => ids.has(id) && isMastered(s)).length,
     total: ids.size,
@@ -137,5 +124,5 @@ export async function loadProgress(now = new Date()): Promise<ProgressData> {
 export function ProgressScreen() {
   const [data, setData] = useState<ProgressData | null>(null);
   useEffect(() => { void loadProgress().then(setData); }, []);
-  return <main class="screen">{data && <ProgressView data={data} onBack={() => navigate("home")} onShop={() => navigate("shop")} />}</main>;
+  return <main class="screen">{data && <ProgressView data={data} onBack={() => navigate("home")} />}</main>;
 }
