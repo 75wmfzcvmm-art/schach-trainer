@@ -15,6 +15,8 @@ import { Stepper, Switch } from "../components/Controls";
 import { toast } from "../components/Feedback";
 import { NamePicker } from "../components/Leaderboard";
 import { errorText, getPlayer, leaderboardEnabled, removeMe, type Player } from "../../core/leaderboard";
+import { MINUTE_CHOICES, minutesOf, planFor } from "../../core/plan";
+import { navigate } from "../router";
 
 const TYPES: CardType[] = ["trap_punish", "key_move", "motif", "line", "trap_avoid", "my_mistake"];
 const pct = (v: number) => `${Math.round(v * 100)} %`;
@@ -54,6 +56,22 @@ export function SettingsScreen() {
   return (
     <main class="screen stack settings">
       <h1 class="title-xl">Einstellungen</h1>
+
+      <section class="stack stack--sm">
+        <h2 class="eyebrow">Lernplan</h2>
+        <div class="panel settings-group">
+          <div class="setting setting--column">
+            <span class="setting__label">Zeit pro Tag</span>
+            <div class="row" role="group" aria-label="Zeit pro Tag">
+              {MINUTE_CHOICES.map(minutes => <Button key={minutes} size="sm" variant={minutesOf(s) === minutes ? "primary" : "secondary"}
+                aria-pressed={minutesOf(s) === minutes} onClick={() => update(planFor(minutes))}>{minutes} Min.</Button>)}
+            </div>
+          </div>
+          <Switch label="Anfänger-Modus (Begriffe erklären)" checked={s.experience === "beginner"}
+            onChange={v => update({ experience: v ? "beginner" : "known" })} />
+          <Button variant="secondary" block onClick={() => navigate("basics")}>Grundlagen ansehen</Button>
+        </div>
+      </section>
 
       <section class="stack stack--sm">
         <h2 class="eyebrow">Training</h2>

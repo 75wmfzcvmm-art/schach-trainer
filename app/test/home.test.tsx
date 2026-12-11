@@ -141,3 +141,16 @@ test("the home screen leads to the progress page", () => {
   fireEvent.click(screen.getByRole("button", { name: "Fortschritt ansehen" }));
   expect(onProgress).toHaveBeenCalled();
 });
+
+test("unfinished basics are offered below training and open on click", () => {
+  const onBasics = vi.fn();
+  render(<HomeView data={{ ...base, lessons: { done: 2, total: 5 } }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onBasics={onBasics} />);
+  expect(screen.getByText("Grundlagen · 2 von 5")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Weiter lernen" }));
+  expect(onBasics).toHaveBeenCalled();
+});
+
+test("completed basics are hidden", () => {
+  render(<HomeView data={{ ...base, lessons: { done: 5, total: 5 } }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.queryByText(/Grundlagen ·/)).toBeNull();
+});

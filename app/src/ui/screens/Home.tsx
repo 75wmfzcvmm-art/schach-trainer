@@ -20,6 +20,7 @@ import { extraToday, learnMore, moreCount, startTraining } from "../training";
 import { buildSession, unseenCount } from "../../core/scheduler";
 import { germanName } from "../../core/names";
 import { entryStats } from "../useCatalog";
+import { LESSONS, loadLessonsDone } from "../../core/lessons";
 
 export interface ActiveEntry { slug: string; name: string; color: Side; mastered: number; total: number }
 export interface HomeData {
@@ -32,6 +33,7 @@ export interface HomeData {
   freezes?: number;
   /** Karten in Folge richtig, über Sitzungen hinweg */
   combo?: number;
+  lessons?: { done: number; total: number };
 }
 
 /** Eine schmale Zeile: Beschriftung · Balken · „7/10“. */
@@ -60,8 +62,8 @@ export function backupDue(lastBackup: string | undefined, firstDay: string | und
 /** Geschätzte Zeit je Karte: die meisten sitzen beim ersten Versuch, manche brauchen Wiederholungen. */
 export const greeting = (h: number) => (h >= 4 && h < 11 ? "Guten Morgen" : h >= 11 && h < 18 ? "Hallo" : "Guten Abend");
 
-export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgress }: {
-  data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void; onMore?: () => void; onProgress?: () => void;
+export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgress, onBasics }: {
+  data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void; onMore?: () => void; onProgress?: () => void; onBasics?: () => void;
 }) {
   const total = data.due + data.fresh;
   const more = moreCount(data.newPerDay);
@@ -117,6 +119,13 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         </section>
       )}
 
+      {data.active.length > 0 && data.lessons && data.lessons.done < data.lessons.total && (
+        <section class="panel row row--between">
+          <span>Grundlagen · {data.lessons.done} von {data.lessons.total}</span>
+          <Button variant="secondary" size="sm" onClick={onBasics}>Weiter lernen</Button>
+        </section>
+      )}
+
       {data.backupDue && (
         <div class="backup-note">
           <Download aria-hidden="true" />
@@ -150,18 +159,20 @@ async function loadHome(): Promise<HomeData> {
   // Verpasste Tage zuerst mit Serienschutz auffüllen, damit die Serie richtig angezeigt wird
   const saved = await useFreezes(new Date());
   if (saved) toast(saved === 1 ? "Dein Serienschutz hat deine Serie gerettet." : `${saved} Serienschutz haben deine Serie gerettet.`);
-  const [cards, states, settings, extra, streak, lastBackup, progress, daily, freezes, combo] = await Promise.all([
+  const [cards, states, settings, extra, streak, lastBackup, progress, daily, freezes, combo, lessonsDone] = await Promise.all([
     getCards(), getStates(), loadSettings(), extraToday(), currentStreak(), getMeta<string>("lastBackup"), getMeta<{ days: string[] }>("progress"),
-    dailyProgress(new Date()), freezeCount(), loadCombo(),
+    dailyProgress(new Date()), freezeCount(), loadCombo(), loadLessonsDone(),
   ]);
   const session = buildSession(new Date(), cards, states, settings, extra);
   const stats = await entryStats({ cards, states });
   const unseen = unseenCount(cards, states, settings);
   const names = new Map(cards.filter(c => c.entry).map(c => [c.entry, { name: c.openingName, color: c.side }]));
   const due = session.filter(c => states.has(c.id)).length;
+  const doneIds = new Set(lessonsDone);
   return {
     streak, daily, freezes, combo, due, fresh: session.length - due, hour: new Date().getHours(), unseen, newPerDay: settings.newPerDay,
     backupDue: backupDue(lastBackup, progress?.days[0], new Date()),
+    lessons: { done: LESSONS.filter(lesson => doneIds.has(lesson.id)).length, total: LESSONS.length },
     active: settings.entries.map(slug => ({
       slug, name: names.get(slug)?.name ?? slug, color: names.get(slug)?.color ?? "white",
       mastered: stats[slug]?.mastered ?? 0, total: stats[slug]?.total ?? 0,
@@ -182,5 +193,6 @@ export function HomeScreen() {
   if (!data) return <main class="screen stack"><Skeleton h={40} w="40%" /><Skeleton h={200} r={26} /><Skeleton h={90} r={18} /></main>;
   return <HomeView data={data} onStart={() => void startTraining()} onOpenings={() => navigate("openings")}
     onMore={() => void learnMore()} onProgress={() => navigate("progress")}
+    onBasics={() => navigate("basics")}
     onBackup={() => downloadBackup().then(() => loadHome().then(setData), e => toast((e as Error).message))} />;
 }

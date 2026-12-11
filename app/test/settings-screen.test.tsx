@@ -84,3 +84,17 @@ test("the daily goal can be set in steps of 5 within its limits", async () => {
   fireEvent.click(await screen.findByRole("button", { name: "Tagesziel: mehr" }));
   await waitFor(async () => expect((await loadSettings()).dailyGoal).toBe(15));
 });
+
+test("learning plan selects and saves daily minutes and opens basics", async () => {
+  const { currentView } = await import("../src/ui/router");
+  await saveSettings({ ...DEFAULT_SETTINGS, dailyGoal: 20 });
+  render(<SettingsScreen />);
+  expect(await screen.findByRole("heading", { name: "Lernplan" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "10 Min." }).getAttribute("aria-pressed")).toBe("true");
+  fireEvent.click(screen.getByRole("button", { name: "15 Min." }));
+  await waitFor(async () => expect((await loadSettings())).toMatchObject({ dailyGoal: 30, newPerDay: 8 }));
+  fireEvent.click(screen.getByRole("switch", { name: "Anfänger-Modus (Begriffe erklären)" }));
+  await waitFor(async () => expect((await loadSettings()).experience).toBe("beginner"));
+  fireEvent.click(screen.getByRole("button", { name: "Grundlagen ansehen" }));
+  expect(currentView.value).toBe("basics");
+});
