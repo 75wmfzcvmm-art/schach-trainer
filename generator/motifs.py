@@ -35,6 +35,7 @@ class Puzzle:
     ply: int
     tags: tuple[str, ...]
     game_url: str
+    themes: tuple[str, ...]
 
 
 def opening_tag(name: str) -> str:
@@ -85,7 +86,7 @@ def select_puzzles(csv_path: Path | str, tag: str, color: str,
         if solver != color or not config.MIN_OWN_MOVES <= own <= config.MAX_OWN_MOVES:
             continue
         picked.append(Puzzle(row["PuzzleId"], row["FEN"], moves, int(row["Rating"]), int(row["Popularity"]),
-                             gid, ply, tags, row["GameUrl"]))
+                             gid, ply, tags, row["GameUrl"], tuple((row.get("Themes") or "").split())))
     picked.sort(key=lambda p: (-p.popularity, p.id))
     return picked[:limit]
 
@@ -141,5 +142,5 @@ def motif_cards(puzzles: list[Puzzle], histories: dict[str, list[str]]) -> list[
         cid = card_id("motif", task_epd(p.fen, setup), solution[0])
         cards.setdefault(cid, Card(id=cid, type="motif", entry="", opening_name="", variation="", fen=p.fen,
                                    side=side, history=history, setup_move=setup, solution=solution,
-                                   source=f"lichess-puzzle:{p.id}", game_url=p.game_url))
+                                   source=f"lichess-puzzle:{p.id}", game_url=p.game_url, themes=list(p.themes)))
     return list(cards.values())

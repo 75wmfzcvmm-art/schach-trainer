@@ -202,6 +202,10 @@
         },
         "explain": {
           "type": "string"
+        },
+        "themes": {
+          "type": "array",
+          "items": { "type": "string" }
         }
       }
     }

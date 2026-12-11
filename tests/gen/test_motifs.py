@@ -54,8 +54,11 @@ def test_motif_history_reaches_puzzle_fen():
     assert c.type == "motif" and c.side == "black" and c.setup_move == "f3e5"
     assert c.history == ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "c6d4"]
     assert c.source == "lichess-puzzle:P1"
+    assert c.themes == ["advantage"]
     c.entry = "italian-game-black"
     assert check_card(c) == []
+    from generator.model import card_to_json
+    assert card_to_json(c)["themes"] == ["advantage"]
 
 
 def test_truncated_zst_yields_rows_then_stops():
@@ -83,6 +86,7 @@ def test_motifs_command_builds_separate_files_without_touching_packs(tmp_path, m
     index = json.loads((motifs / "index.json").read_text())
     assert pack["version"] == 4 and len(pack["cards"]) == 1
     assert pack["cards"][0]["entry"] == entry.slug and pack["cards"][0]["explain"]
+    assert pack["cards"][0]["themes"] == ["advantage"]
     assert index[entry.slug]["count"] == 1 and len(index[entry.slug]["hash"]) == 64
     assert hashlib.sha256(existing.read_bytes()).hexdigest() == before
     assert sorted(p.name for p in packs.iterdir()) == [existing.name]

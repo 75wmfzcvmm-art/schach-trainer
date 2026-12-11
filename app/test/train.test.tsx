@@ -7,6 +7,7 @@ import { Train, type TrainDeps } from "../src/ui/screens/Train";
 import { cardLine } from "../src/core/session";
 import { setVoicePlayer } from "../src/core/voice";
 import phrases from "../src/data/phrases.json";
+import { motifIntro } from "../src/core/motifTheme";
 
 const voice = { play: vi.fn((_s: string) => Promise.resolve()), stop: vi.fn() };
 setVoicePlayer(voice);
@@ -39,6 +40,20 @@ function deps(over: Partial<TrainDeps> = {}): TrainDeps {
 const movable = () => screen.getByTestId("board").dataset.movable === "1";
 
 describe("Train", () => {
+  test("motif introductions follow theme priority", () => {
+    expect(motifIntro(["fork", "pin"])).toBe("Finde die Gabel.");
+    expect(motifIntro(["advantage", "mateIn2", "mateIn1"])).toBe("Matt in einem Zug – finde es.");
+    expect(motifIntro(["mateIn3"])).toBe("Matt in 3 Zügen – finde es.");
+    expect(motifIntro(["middlegame"])).toBeNull();
+  });
+
+  test("a motif announces its theme, not the opening plan", async () => {
+    const motif = { ...trap, type: "motif", themes: ["fork", "middlegame"] } as Card;
+    render(<Train cards={[motif]} deps={deps({ idea: () => ({ plan: "Plan: schnell rochieren.", variation: "Plan: schnell rochieren." }) })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    expect(screen.getByRole("status").textContent).toContain("Finde die Gabel.");
+  });
+
   test("moves during replay are ignored", async () => {
     const d = deps({ replayMs: 30 });
     render(<Train cards={[trap]} deps={d} />);

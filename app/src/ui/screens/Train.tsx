@@ -13,6 +13,7 @@ import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
 import { mistakeSummary } from "../../core/mistakes";
 import { SessionQueue } from "../../core/scheduler";
 import { CardSession, cardLine } from "../../core/session";
+import { motifIntro } from "../../core/motifTheme";
 import { OpeningCharacter } from "../components/OpeningCharacter";
 import { say, setVoiceAccent, type PhraseCategory } from "../../core/voice";
 import { accentOf } from "../../core/accent";
@@ -163,6 +164,12 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setCardStart(Date.now());
     // Gambi kündigt an, worum es geht – ohne die Lösung zu verraten.
     // Beim ersten Mal je Variante erklärt Gambi stattdessen die Idee dahinter.
+    // Bei Motiven (Taktik mitten in der Partie) zählt das Thema, nicht der Eröffnungsplan.
+    const intro = s.card.type === "motif" ? motifIntro(s.card.themes) : null;
+    if (intro) {
+      setCoach({ mood: "neutral", text: intro });
+      return;
+    }
     const idea = deps.idea?.(s.card);
     const ideaText = idea?.variation ?? idea?.plan;
     if (ideaText && !ideasShown.current.has(ideaText)) {

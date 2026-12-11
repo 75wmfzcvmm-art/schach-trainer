@@ -19,6 +19,7 @@ function cardProblem(c: unknown): string | null {
   if (c.baseId !== null && !(typeof c.baseId === "string" && ID.test(c.baseId))) return "Grundkarte";
   if (typeof c.works !== "boolean") return "geht/geht nicht";
   if (c.explain !== undefined && typeof c.explain !== "string") return "Erklärung";
+  if (c.themes !== undefined && (!Array.isArray(c.themes) || !c.themes.every(t => typeof t === "string"))) return "Themen";
   return null;
 }
 

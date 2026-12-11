@@ -32,6 +32,8 @@ export interface Card {
   source: string;
   gameUrl?: string | null;
   mistake?: { occurrences: MistakeOccurrence[] };
+  /** Lichess-Puzzle-Themen, nur bei Motiv-Karten. */
+  themes?: string[];
 }
 
 export interface PackEntry { slug: string; name: string; color: Side }
