@@ -2,6 +2,9 @@ from pathlib import Path
 
 from generator.invariants import check_card
 from generator.motifs import fetch_histories, game_ref, motif_cards, opening_tag, select_puzzles
+from generator.cli import run_motifs
+from generator.invariants import Entry
+from generator.openings import load_openings
 from tests.gen.helpers import FakeResponse
 
 FIX = Path(__file__).parent / "fixtures"
@@ -58,3 +61,28 @@ def test_motif_history_reaches_puzzle_fen():
 def test_truncated_zst_yields_rows_then_stops():
     puzzles = select_puzzles(FIX / "puzzles_truncated.csv.zst", "Italian_Game", "white", limit=1000)
     assert isinstance(puzzles, list)
+
+
+def test_motifs_command_builds_separate_files_without_touching_packs(tmp_path, monkeypatch):
+    import hashlib
+    import json
+    import generator.cli as cli
+
+    packs = tmp_path / "packs"
+    motifs = tmp_path / "motifs"
+    packs.mkdir()
+    existing = packs / "italian-game-black.json"
+    existing.write_text('{"keep":true}')
+    before = hashlib.sha256(existing.read_bytes()).hexdigest()
+    monkeypatch.setattr(cli, "fetch_histories", lambda ids, **kwargs: {
+        "AbCdEf12": ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "c6d4", "f3e5"]
+    })
+    entry = Entry("italian-game-black", "Italian Game", "Italian Game", "black", True)
+    assert run_motifs([entry], motifs, load_openings(), FIX / "puzzles_sample.csv", [entry]) == 0
+    pack = json.loads((motifs / f"{entry.slug}.json").read_text())
+    index = json.loads((motifs / "index.json").read_text())
+    assert pack["version"] == 4 and len(pack["cards"]) == 1
+    assert pack["cards"][0]["entry"] == entry.slug and pack["cards"][0]["explain"]
+    assert index[entry.slug]["count"] == 1 and len(index[entry.slug]["hash"]) == 64
+    assert hashlib.sha256(existing.read_bytes()).hexdigest() == before
+    assert sorted(p.name for p in packs.iterdir()) == [existing.name]

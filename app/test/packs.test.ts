@@ -12,7 +12,8 @@ let files: Record<string, unknown>;
 function serve() {
   setFetcher(async (url: RequestInfo | URL) => {
     const u = String(url);
-    const name = u.includes("/notes/") ? `notes/${u.split("/notes/")[1]}` : u.split("/packs/")[1];
+    const name = u.includes("/notes/") ? `notes/${u.split("/notes/")[1]}`
+      : u.includes("/motifs/") ? `motifs/${u.split("/motifs/")[1]}` : u.split("/packs/")[1];
     if (!(name in files)) return new Response("nicht da", { status: 404 });
     return new Response(JSON.stringify(files[name]), { status: 200 });
   });
@@ -95,4 +96,29 @@ test("activating and refreshing an opening also keeps its explanations on the de
   files["index.json"] = { ...index("h1"), entries: [{ ...index("h1").entries[0], notes: "n2" }] };
   await refreshPacks();
   expect((await getMeta<{ hash: string }>(`notes:${SLUG}`))?.hash).toBe("n2");
+});
+
+test("motifs are merged into the opening and unchanged hashes are not fetched again", async () => {
+  const motif = { ...example, cards: [{ ...example.cards[0], type: "motif", source: "lichess-puzzle:P1" }] };
+  files["motifs/index.json"] = { [SLUG]: { hash: "m1", count: 1 } };
+  files[`motifs/${SLUG}.json`] = motif;
+  const seen: string[] = [];
+  setFetcher(async (url: RequestInfo | URL) => {
+    seen.push(String(url));
+    const u = String(url);
+    const name = u.includes("/motifs/") ? `motifs/${u.split("/motifs/")[1]}` : u.split("/packs/")[1];
+    return name in files ? new Response(JSON.stringify(files[name]), { status: 200 }) : new Response("nicht da", { status: 404 });
+  });
+  await activateEntry(SLUG);
+  expect((await getCards(SLUG)).map(c => c.type)).toContain("motif");
+  const requests = seen.filter(url => url.includes(`/motifs/${SLUG}.json`)).length;
+  await refreshPacks();
+  expect(seen.filter(url => url.includes(`/motifs/${SLUG}.json`)).length).toBe(requests);
+});
+
+test("fehlender Motivindex oder fehlende Motivdatei lässt die Aktivierung weiterlaufen", async () => {
+  await expect(activateEntry(SLUG)).resolves.toEqual({ added: 2 });
+  files["motifs/index.json"] = { [SLUG]: { hash: "missing", count: 2 } };
+  await expect(activateEntry(SLUG)).resolves.toEqual({ added: 0 });
+  expect(await getCards(SLUG)).toHaveLength(2);
 });

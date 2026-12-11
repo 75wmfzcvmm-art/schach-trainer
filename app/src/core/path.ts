@@ -27,7 +27,8 @@ const ORDER: StationStage[] = ["open", "learned", "solid", "mastered"];
 
 export function buildStations(cards: Card[], entry: string, s: Settings): Station[] {
   const selected = new Map<string, Card>();
-  for (const c of cards) if (c.entry === entry && matchesSelection(c, s) && !selected.has(c.id)) selected.set(c.id, c);
+  // Motive (Taktik-Puzzles) sind Übung neben dem Weg, keine Stationen
+  for (const c of cards) if (c.entry === entry && c.type !== "motif" && matchesSelection(c, s) && !selected.has(c.id)) selected.set(c.id, c);
   // Wie der Scheduler: jede Karte mit baseId ist eine ähnliche Stellung, auch wenn ihre Grundkarte abgewählt ist
   const bases = [...selected.values()].filter(c => !c.baseId);
   const count = new Map<string, number>();

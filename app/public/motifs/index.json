@@ -1,0 +1,66 @@
+{
+ "italian-game-white": {
+  "hash": "68ba4543279621ef468983e84e7cb9f0a2fc67ea844457a65462a00d45c50f53",
+  "count": 100
+ },
+ "sicilian-defense-alapin-variation-white": {
+  "hash": "50564a3265c9419863a914c16d5f0ae83854ac8bc892ac614b420caaba741806",
+  "count": 100
+ },
+ "french-defense-advance-variation-white": {
+  "hash": "b848f04fe65358422e8d15d2c169413a9e416533bc683fe39cc5fb154fef7832",
+  "count": 100
+ },
+ "caro-kann-defense-advance-variation-white": {
+  "hash": "1f274d3cceeb87f3742accd7268b4381a6d092dde0e375a0653383e16042907c",
+  "count": 100
+ },
+ "london-system-white": {
+  "hash": "ae68372c35c44e0d41995ab2a189b7355e9c6074e7d026f0d699a9dcea7ef17d",
+  "count": 99
+ },
+ "queens-gambit-white": {
+  "hash": "e56234086e2bafbc8bf75b44887455cb5cc290a8a5e4e362fa8175ce664c5604",
+  "count": 16
+ },
+ "scotch-game-white": {
+  "hash": "36c5f9dbd78f414943924aaddb6f8c6938b7e77405f32247dd3ab1c73ce94dac",
+  "count": 100
+ },
+ "vienna-game-white": {
+  "hash": "b8e4937073234a063adf1028bbbe6003bd1c0fbac1d3e467c2a81576e60f3982",
+  "count": 100
+ },
+ "caro-kann-defense-black": {
+  "hash": "46151325e317194cdc50d418d23789190325d1eff4a5052fe356ab335bc2c752",
+  "count": 100
+ },
+ "slav-defense-black": {
+  "hash": "3123e52598d94249e2e1583afdf60a72c165cd474df82a7d48272c5c51692ae6",
+  "count": 100
+ },
+ "sicilian-defense-black": {
+  "hash": "1c6b18edf964c5ae0202b4188d6f90ae23536000300d9efaeeedcf32858a9552",
+  "count": 100
+ },
+ "french-defense-black": {
+  "hash": "ae2b8e352605d74e04ba166441236dc5556ab9818e1f24a912132988001d06f2",
+  "count": 100
+ },
+ "scandinavian-defense-black": {
+  "hash": "6ead355a25747b75fc2d0e6f2cdd770e8b2510762e80afc0f64bfb295730f71a",
+  "count": 100
+ },
+ "italian-game-black": {
+  "hash": "efaaa13ccb7842942fe6c507f17ac642340064063c0d111c1bd6c6e4454fba89",
+  "count": 100
+ },
+ "queens-gambit-declined-black": {
+  "hash": "33f37689d9b08fc68274b84b50c6a5c8362e731c370b331dcddffbe897746abf",
+  "count": 100
+ },
+ "kings-indian-defense-black": {
+  "hash": "6f550f11cf6ba039c9a77750aafd673f203494e15568a7330bbd1b2ae90c2bbd",
+  "count": 100
+ }
+}

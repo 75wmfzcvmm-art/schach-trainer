@@ -25,6 +25,10 @@ function state(stability: number): CardState {
 }
 
 describe("buildStations", () => {
+  test("motifs (puzzles) are not part of the path", () => {
+    const cards = [...many(3, CLASSICAL), ...Array.from({ length: 5 }, () => card(TWO_KNIGHTS, { type: "motif" }))];
+    expect(buildStations(cards, ENTRY, S).map(s => [s.name, s.cardIds.length])).toEqual([[CLASSICAL, 3]]);
+  });
   test("a variation with 3 base cards is a station, the bigger one first", () => {
     const cards = [...many(3, CLASSICAL), ...many(4, TWO_KNIGHTS)];
     expect(buildStations(cards, ENTRY, S).map(s => [s.name, s.baseIds.length])).toEqual([[TWO_KNIGHTS, 4], [CLASSICAL, 3]]);

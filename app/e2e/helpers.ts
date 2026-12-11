@@ -18,6 +18,7 @@ export async function servePacks(page: Page) {
   // Vorstellungsvideo in den übrigen Tests nicht laden: Ladefehler → App geht direkt zur Begrüßung.
   await page.route("**/intro/**", r => r.abort());
   await page.route("**/packs/index.json", r => r.fulfill({ json: fixtureIndex }));
+  await page.route("**/motifs/index.json", r => r.fulfill({ json: {} })); // Testkarten ohne echte Motive
   await page.route("**/packs/italian-game-white.json", r => r.fulfill({ json: examplePack }));
   await page.route("**/notes/italian-game-white.json", r => r.fulfill({ json: exampleNotes }));
 }

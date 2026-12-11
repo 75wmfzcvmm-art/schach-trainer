@@ -18,7 +18,7 @@ from .model import Card
 from .motifs import fetch_histories, motif_cards, opening_tag, select_puzzles
 from .openings import export_app_openings, find_opening, load_openings
 from .notes import build_notes
-from .packs import build_pack, update_index, write_pack
+from .packs import build_pack, update_index, write_pack, update_motifs_index, write_motif_pack
 from .similar import find_similar
 from .traps import find_trap_avoid, find_trap_punish
 from .tree import walk_tree
@@ -96,6 +96,35 @@ def run_generate(entries: list[Entry], out_dir: Path, openings, explorer, engine
     return 3 if failed else 0
 
 
+def run_motifs(entries: list[Entry], out_dir: Path, openings, puzzles: Path, catalog: list[Entry],
+               generate: Callable | None = None) -> int:
+    """Nur Motivkarten erzeugen und einen unabhängigen Motivindex pflegen."""
+    failed = False
+    for entry in entries:
+        try:
+            if generate:
+                cards = generate(entry)
+            else:
+                picked = select_puzzles(puzzles, opening_tag(entry.opening), entry.color)
+                histories = fetch_histories([p.game_id for p in picked], token=load_token(ROOT / ".env"))
+                cards = motif_cards(picked, histories)
+            report: list[str] = []
+            pack = build_pack(entry, [c for c in cards if c.type == "motif"], openings, report)
+            if pack["cards"]:
+                write_motif_pack(out_dir, pack)
+                print(f"{entry.slug}: {len(pack['cards'])} Motive")
+            else:
+                (out_dir / f"{entry.slug}.json").unlink(missing_ok=True)
+                print(f"{entry.slug}: keine Motive")
+            for line in report:
+                print(f"  {line}")
+        except (RuntimeError, ValueError, OSError) as e:
+            print(f"FEHLER bei {entry.name}: {e}", file=sys.stderr)
+            failed = True
+    update_motifs_index(out_dir, catalog)
+    return 3 if failed else 0
+
+
 def _tools():
     token = load_token(ROOT / ".env")
     CACHE.mkdir(exist_ok=True)
@@ -131,6 +160,13 @@ def main(argv: list[str] | None = None) -> int:
     who.add_argument("--repertoire", action="store_true", help="nur die 6 Repertoire-Eröffnungen")
     g.add_argument("--out", type=Path, default=PACKS)
     g.add_argument("--puzzles", type=Path)
+    m = sub.add_parser("motifs", help="Motivkarten unabhängig von den Paketen erzeugen")
+    mwho = m.add_mutually_exclusive_group(required=True)
+    mwho.add_argument("--entry")
+    mwho.add_argument("--all", action="store_true")
+    mwho.add_argument("--repertoire", action="store_true", help="nur die 6 Repertoire-Eröffnungen")
+    m.add_argument("--puzzles", type=Path, required=True)
+    m.add_argument("--out", type=Path, default=ROOT / "app" / "public" / "motifs")
     c = sub.add_parser("check", help="Paketdatei prüfen")
     c.add_argument("file", type=Path)
     o = sub.add_parser("openings", help="Eröffnungsliste für die App schreiben")
@@ -172,6 +208,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Unbekannter Eintrag {slug}. Bekannt: {', '.join(by_slug)}", file=sys.stderr)
         return 2
     openings = load_openings()
+    if args.cmd == "motifs":
+        entries = catalog if args.all else [e for e in catalog if e.repertoire] if args.repertoire else [by_slug[slug]]
+        return run_motifs(entries, args.out, openings, args.puzzles, catalog)
     explorer, engine = _tools()
     try:
         if args.cmd == "notes":

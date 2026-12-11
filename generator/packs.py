@@ -58,6 +58,30 @@ def write_pack(out_dir: Path | str, pack: dict) -> Path:
     return path
 
 
+def write_motif_pack(out_dir: Path | str, pack: dict) -> Path:
+    """Motivpaket im normalen Kartenformat, separat vom Pack-Verzeichnis ablegen."""
+    return write_pack(out_dir, pack)
+
+
+def update_motifs_index(out_dir: Path | str, catalog: list[Entry]) -> Path:
+    """Index der vorhandenen Motivdateien; leere Einträge werden ausgelassen."""
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    index = {}
+    for entry in catalog:
+        path = out / f"{entry.slug}.json"
+        if not path.exists():
+            continue
+        raw = path.read_bytes()
+        pack = json.loads(raw)
+        count = sum(card.get("type") == "motif" for card in pack.get("cards", []))
+        if count:
+            index[entry.slug] = {"hash": hashlib.sha256(raw).hexdigest(), "count": count}
+    target = out / "index.json"
+    target.write_text(json.dumps(index, ensure_ascii=False, indent=1))
+    return target
+
+
 def update_index(out_dir: Path | str, catalog: list[Entry], openings: list[Opening] | None = None,
                  notes_dir: Path | str | None = None) -> Path:
     out = Path(out_dir)

@@ -45,15 +45,38 @@ async function install(slug: string, hash?: string): Promise<number> {
   const pack = validatePack(await getPublicJson(`packs/${slug}.json`));
   const { upsert, remove } = mergePack(await getCards(slug), pack);
   await putCards(upsert);
-  await deleteCards(slug, remove);
+  const motifs = (await getCards(slug)).filter(c => c.type === "motif").map(c => c.id);
+  await deleteCards(slug, remove.filter(id => !motifs.includes(id)));
   if (hash !== undefined) await putMeta(`pack:${slug}`, hash);
   return upsert.length;
+}
+
+type MotifIndex = Record<string, { hash: string; count: number }>;
+
+async function installMotifs(slug: string, index?: MotifIndex): Promise<void> {
+  let remote: { hash: string; count: number } | undefined;
+  try {
+    const data = index ?? await getPublicJson("motifs/index.json") as MotifIndex;
+    remote = data?.[slug];
+  } catch { return; }
+  if (!remote?.hash || remote.hash === await getMeta<string>(`motif:${slug}`)) return;
+  try {
+    const pack = validatePack(await getPublicJson(`motifs/${slug}.json`));
+    const motifPack = { ...pack, cards: pack.cards.filter(c => c.type === "motif") };
+    const existing = await getCards(slug);
+    const mine = existing.filter(c => c.type === "motif");
+    const { upsert, remove } = mergePack(mine, motifPack);
+    await putCards(upsert);
+    await deleteCards(slug, remove);
+    await putMeta(`motif:${slug}`, remote.hash);
+  } catch { /* Fehlende oder beschädigte Motive beeinträchtigen das Training nicht. */ }
 }
 
 export async function activateEntry(slug: string, knownHash?: string): Promise<{ added: number }> {
   const remote = (await fetchIndex().catch(() => null))?.entries.find(e => e.slug === slug);
   const hash = knownHash ?? remote?.hash;
   const added = await install(slug, hash);
+  await installMotifs(slug);
   // Zug-Erklärungen gleich mit ins Gerät (für das Training offline); fehlen sie, geht es ohne weiter.
   if (remote?.notes) await loadNotes(slug, remote.notes);
   const s = await loadSettings();
@@ -71,8 +94,11 @@ export async function refreshPacks(): Promise<string[]> {
   const { entries } = await loadSettings();
   if (!entries.length) return [];
   const idx = await fetchIndex();
+  let motifIndex: MotifIndex | undefined;
+  try { motifIndex = await getPublicJson("motifs/index.json") as MotifIndex; } catch { /* offline: gespeicherte Motive behalten */ }
   const updated: string[] = [];
   for (const slug of entries) {
+    await installMotifs(slug, motifIndex);
     const remote = idx.entries.find(e => e.slug === slug);
     if (remote?.notes) await loadNotes(slug, remote.notes);
     if (!remote?.hash || remote.hash === (await getMeta<string>(`pack:${slug}`))) continue;
