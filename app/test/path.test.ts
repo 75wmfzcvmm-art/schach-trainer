@@ -111,6 +111,16 @@ describe("pathView and ranks", () => {
     expect(pathView(cards, states, S, ENTRY).stations[0]).toEqual({ name: CLASSICAL, stage: "open", solid: 2, mastered: 1, total: 4 });
   });
 
+  test("a similar position whose base is deselected never keeps its station open", () => {
+    const base = card(TWO_KNIGHTS);
+    const bases = many(3, CLASSICAL);
+    const orphan = card(CLASSICAL, { baseId: base.id });
+    const s = { ...S, variations: { [ENTRY]: [CLASSICAL] } };
+    const view = pathView([base, ...bases, orphan], new Map(bases.map(c => [c.id, state(1)])), s, ENTRY);
+    expect(view.current).toBeNull();
+    expect(view.stations).toEqual([expect.objectContaining({ name: CLASSICAL, stage: "learned", total: 4 })]);
+  });
+
   test("all learned: no current station; no cards: empty path", () => {
     const cards = many(3, CLASSICAL);
     expect(pathView(cards, new Map(cards.map(c => [c.id, state(1)])), S, ENTRY)).toMatchObject({ current: null, badge: "bronze" });

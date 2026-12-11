@@ -28,25 +28,29 @@ const ORDER: StationStage[] = ["open", "learned", "solid", "mastered"];
 export function buildStations(cards: Card[], entry: string, s: Settings): Station[] {
   const selected = new Map<string, Card>();
   for (const c of cards) if (c.entry === entry && matchesSelection(c, s) && !selected.has(c.id)) selected.set(c.id, c);
-  const baseOf = (c: Card) => (c.baseId && selected.has(c.baseId) ? c.baseId : null);
-  const bases = [...selected.values()].filter(c => !baseOf(c));
+  // Wie der Scheduler: jede Karte mit baseId ist eine ähnliche Stellung, auch wenn ihre Grundkarte abgewählt ist
+  const bases = [...selected.values()].filter(c => !c.baseId);
   const count = new Map<string, number>();
   for (const c of bases) count.set(c.variation, (count.get(c.variation) ?? 0) + 1);
   const nameOf = (variation: string) => shorterNames(variation).find(n => (count.get(n) ?? 0) >= MIN_STATION_CARDS) ?? RARE;
 
   const byName = new Map<string, Station>();
   const stationOfBase = new Map<string, Station>();
-  for (const c of bases) {
-    const name = nameOf(c.variation);
+  const stationNamed = (name: string) => {
     const station = byName.get(name) ?? { name, baseIds: [], cardIds: [] };
     byName.set(name, station);
+    return station;
+  };
+  for (const c of bases) {
+    const station = stationNamed(nameOf(c.variation));
     station.baseIds.push(c.id);
     station.cardIds.push(c.id);
     stationOfBase.set(c.id, station);
   }
   for (const c of selected.values()) {
-    const base = baseOf(c);
-    if (base) stationOfBase.get(base)?.cardIds.push(c.id);
+    if (!c.baseId) continue;
+    // Ohne gewählte Grundkarte zählt die ähnliche Stellung zur Station ihrer eigenen Variante
+    (stationOfBase.get(c.baseId) ?? stationNamed(nameOf(c.variation))).cardIds.push(c.id);
   }
   return [...byName.values()].sort((a, b) =>
     Number(a.name === RARE) - Number(b.name === RARE) || b.baseIds.length - a.baseIds.length || a.name.localeCompare(b.name));

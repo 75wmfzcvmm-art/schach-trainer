@@ -98,7 +98,8 @@
 .path-viewport { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
 .path-viewport::-webkit-scrollbar { display: none; }
 .path-track { display: flex; align-items: center; width: max-content; min-width: 100%; padding: 4px 18px; }
-.path-step { position: relative; display: flex; align-items: center; scroll-snap-align: center; }
+.path-step { position: relative; display: flex; align-items: center; }
+.path-node, .path-goal { scroll-snap-align: center; }
 .path-link { display: block; width: 25px; height: 2px; background: var(--line-strong); }
 .path-node { position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; flex: 0 0 48px; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r-pill); color: var(--text-2); background: var(--surface-2); cursor: pointer; transition: transform var(--t-fast) var(--ease-out); }
 .path-node svg { width: 21px; height: 21px; }

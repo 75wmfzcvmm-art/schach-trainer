@@ -13,16 +13,19 @@ const ICON: Record<StationStage, typeof Check> = { open: Circle, learned: Check,
 const shortName = (name: string) => { const n = germanName(name); const i = n.indexOf(": "); return i < 0 ? n : n.slice(i + 2); };
 const BADGE: Record<string, string> = { bronze: "Bronze", silver: "Silber", gold: "Gold" };
 
+/** Scrollt nur den Streifen (nicht die Seite), bis das Ziel mittig steht – unabhängig von positionierten Eltern. */
+export function centerIn(strip: HTMLElement, target: HTMLElement) {
+  const offset = target.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+  strip.scrollLeft += offset - (strip.clientWidth - target.clientWidth) / 2;
+}
+
 export function PathStrip({ entry, onStation }: { entry: ActiveEntry; onStation: (index: number) => void }) {
   const strip = useRef<HTMLDivElement>(null);
   const nodes = useRef<(HTMLElement | null)[]>([]);
   const path = entry.path ?? { stations: [], current: null, badge: null };
   useLayoutEffect(() => {
     const target = nodes.current[path.current ?? path.stations.length];
-    if (strip.current && target) {
-      const left = target.offsetLeft + (target.offsetParent instanceof HTMLElement ? target.offsetParent.offsetLeft : 0);
-      strip.current.scrollLeft = left - (strip.current.clientWidth - target.clientWidth) / 2;
-    }
+    if (strip.current && target) centerIn(strip.current, target);
   }, [path.current, path.stations.length]);
 
   if (!path.stations.length) return <div class="active-row path-fallback">
