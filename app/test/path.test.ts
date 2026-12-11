@@ -1,0 +1,127 @@
+import { describe, expect, test } from "vitest";
+import { createEmptyCard } from "ts-fsrs";
+import { DEFAULT_SETTINGS, type Settings } from "../src/core/settings";
+import { badgeOf, buildStations, pathView, RARE, stationRanks, stationStage } from "../src/core/path";
+import { MASTERED_STABILITY_DAYS } from "../src/core/config";
+import { SOLID_STABILITY_DAYS } from "../src/core/stage";
+import type { CardState } from "../src/core/state";
+import type { Card } from "../src/core/types";
+
+const ENTRY = "italian-game-white";
+const S: Settings = { ...DEFAULT_SETTINGS, entries: [ENTRY] };
+const CLASSICAL = "Italian Game: Classical Variation";
+const TWO_KNIGHTS = "Italian Game: Two Knights Defense";
+
+let n = 0;
+function card(variation: string, p: Partial<Card> = {}): Card {
+  const id = (++n).toString(16).padStart(12, "0");
+  return { id, type: "trap_punish", entry: ENTRY, openingName: "Italian Game", variation,
+    fen: "", side: "white", history: [], setupMove: null, solution: ["e2e4"], playable: [], baseId: null, works: true, source: "", ...p };
+}
+const many = (k: number, variation: string) => Array.from({ length: k }, () => card(variation));
+function state(stability: number): CardState {
+  const due = new Date("2026-12-20");
+  return { ...createEmptyCard(due), stability, due, last_review: due, lastResult: "correct", introduced: due };
+}
+
+describe("buildStations", () => {
+  test("a variation with 3 base cards is a station, the bigger one first", () => {
+    const cards = [...many(3, CLASSICAL), ...many(4, TWO_KNIGHTS)];
+    expect(buildStations(cards, ENTRY, S).map(s => [s.name, s.baseIds.length])).toEqual([[TWO_KNIGHTS, 4], [CLASSICAL, 3]]);
+  });
+
+  test("equal size goes by name", () => {
+    const cards = [...many(3, TWO_KNIGHTS), ...many(3, CLASSICAL)];
+    expect(buildStations(cards, ENTRY, S).map(s => s.name)).toEqual([CLASSICAL, TWO_KNIGHTS]);
+  });
+
+  test("a small sub-variation joins its parent station", () => {
+    const cards = [...many(3, CLASSICAL), ...many(2, `${CLASSICAL}, Giuoco Pianissimo`)];
+    expect(buildStations(cards, ENTRY, S)).toEqual([expect.objectContaining({ name: CLASSICAL, baseIds: cards.map(c => c.id) })]);
+  });
+
+  test("small variations without a parent go to the rare station, always last", () => {
+    const cards = [...many(2, "Italian Game: Paris Defense"), ...many(3, CLASSICAL), ...many(1, "Italian Game: Rousseau Gambit")];
+    const stations = buildStations(cards, ENTRY, S);
+    expect(stations.map(s => [s.name, s.baseIds.length])).toEqual([[CLASSICAL, 3], [RARE, 3]]);
+  });
+
+  test("an opening with only small variations has exactly the rare station", () => {
+    expect(buildStations(many(2, CLASSICAL), ENTRY, S).map(s => s.name)).toEqual([RARE]);
+  });
+
+  test("similar positions belong to the station of their base card", () => {
+    const bases = many(3, CLASSICAL);
+    const similar = card(TWO_KNIGHTS, { baseId: bases[0].id });
+    const [station] = buildStations([...bases, similar], ENTRY, S);
+    expect(station.baseIds).toEqual(bases.map(c => c.id));
+    expect(station.cardIds).toContain(similar.id);
+  });
+
+  test("deselected variations and other openings are left out; duplicates count once", () => {
+    const keep = many(3, CLASSICAL);
+    const cards = [...keep, keep[0], ...many(4, TWO_KNIGHTS), card(CLASSICAL, { entry: "slav-defense-black" })];
+    const s = { ...S, variations: { [ENTRY]: [CLASSICAL] } };
+    expect(buildStations(cards, ENTRY, s).map(st => [st.name, st.cardIds.length])).toEqual([[CLASSICAL, 3]]);
+  });
+});
+
+describe("stages", () => {
+  const cards = many(3, CLASSICAL);
+  const [station] = buildStations(cards, ENTRY, S);
+  const all = (stability: number) => new Map(cards.map(c => [c.id, state(stability)]));
+
+  test("open while a base card was never seen", () => {
+    expect(stationStage(station, new Map([[cards[0].id, state(1)]]))).toBe("open");
+  });
+  test("learned, solid and mastered", () => {
+    expect(stationStage(station, all(1))).toBe("learned");
+    expect(stationStage(station, all(SOLID_STABILITY_DAYS))).toBe("solid");
+    expect(stationStage(station, all(MASTERED_STABILITY_DAYS))).toBe("mastered");
+  });
+  test("an unseen similar position does not keep the station open but blocks solid", () => {
+    const similar = card(CLASSICAL, { baseId: cards[0].id });
+    const [st] = buildStations([...cards, similar], ENTRY, S);
+    expect(stationStage(st, all(SOLID_STABILITY_DAYS))).toBe("learned");
+  });
+  test("badge follows the weakest station", () => {
+    expect(badgeOf([])).toBeNull();
+    expect(badgeOf(["learned", "open"])).toBeNull();
+    expect(badgeOf(["learned", "mastered"])).toBe("bronze");
+    expect(badgeOf(["solid", "mastered"])).toBe("silver");
+    expect(badgeOf(["mastered", "mastered"])).toBe("gold");
+  });
+});
+
+describe("pathView and ranks", () => {
+  test("current is the first open station and moves on once its bases are seen", () => {
+    const big = many(4, TWO_KNIGHTS), small = many(3, CLASSICAL);
+    const cards = [...small, ...big];
+    expect(pathView(cards, new Map(), S, ENTRY).current).toBe(0);
+    const seen = new Map(big.map(c => [c.id, state(1)]));
+    const view = pathView(cards, seen, S, ENTRY);
+    expect(view.current).toBe(1);
+    expect(view.stations.map(s => s.stage)).toEqual(["learned", "open"]);
+  });
+
+  test("counts include similar positions", () => {
+    const bases = many(3, CLASSICAL);
+    const cards = [...bases, card(CLASSICAL, { baseId: bases[0].id })];
+    const states = new Map([[bases[0].id, state(SOLID_STABILITY_DAYS)], [bases[1].id, state(MASTERED_STABILITY_DAYS)]]);
+    expect(pathView(cards, states, S, ENTRY).stations[0]).toEqual({ name: CLASSICAL, stage: "open", solid: 2, mastered: 1, total: 4 });
+  });
+
+  test("all learned: no current station; no cards: empty path", () => {
+    const cards = many(3, CLASSICAL);
+    expect(pathView(cards, new Map(cards.map(c => [c.id, state(1)])), S, ENTRY)).toMatchObject({ current: null, badge: "bronze" });
+    expect(pathView([], new Map(), S, ENTRY)).toEqual({ stations: [], current: null, badge: null });
+  });
+
+  test("ranks give every card the index of its station within its opening", () => {
+    const big = many(4, TWO_KNIGHTS), small = many(3, CLASSICAL);
+    const similar = card(TWO_KNIGHTS, { baseId: small[0].id });
+    const ranks = stationRanks([...small, ...big, similar], S);
+    expect(big.map(c => ranks.get(c.id))).toEqual([0, 0, 0, 0]);
+    expect([...small, similar].map(c => ranks.get(c.id))).toEqual([1, 1, 1, 1]);
+  });
+});

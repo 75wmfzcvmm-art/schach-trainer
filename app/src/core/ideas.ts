@@ -3,7 +3,7 @@ export interface OpeningIdeas { plan: string; variations: Record<string, string>
 export interface Idea { plan: string; variation?: string }
 
 /** Kürzere Namen derselben Variante: „A: B, C“ → „A: B“ → „A“. */
-function shorterNames(name: string): string[] {
+export function shorterNames(name: string): string[] {
   const names = [name];
   let rest = name;
   while (rest.includes(",")) { rest = rest.slice(0, rest.lastIndexOf(",")).trim(); names.push(rest); }

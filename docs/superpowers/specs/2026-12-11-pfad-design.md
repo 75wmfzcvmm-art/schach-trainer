@@ -42,8 +42,9 @@ Die Startseite zeigt heute je Eröffnung nur eine Zeile „x von y gemeistert“
 - Reihenfolge: nach Anzahl Karten absteigend, bei Gleichstand nach Name; „Seltene Abzweigungen“ immer zuletzt.
 
 ### Stufe einer Station
-- **offen:** mindestens eine Karte noch nie gesehen.
-- **gelernt:** alle gesehen.
+- **offen:** mindestens eine Grundkarte noch nie gesehen.
+- **gelernt:** alle Grundkarten gesehen. Ähnliche Stellungen zählen hier nicht mit, weil der Scheduler sie erst nach allen Grundkarten und höchstens eine je Muster und Tag vergibt – sonst bliebe die Station tagelang „aktuell“, obwohl die neuen Karten schon aus der nächsten kommen (Entscheidung bei der Umsetzung).
+- **sitzt / gemeistert** und die Zählungen nutzen alle Karten.
 - **sitzt:** alle mindestens Stufe „Sitzt“ (`stageOf`).
 - **gemeistert:** alle „Gemeistert“.
 - **Aktuelle Station** = erste offene Station. Sind alle gelernt, gibt es keine aktuelle.
