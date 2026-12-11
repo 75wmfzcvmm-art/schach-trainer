@@ -4,7 +4,7 @@ import { sanOf } from "./notation";
 import type { Side } from "./types";
 import type { EngineLine } from "./uci";
 
-const VICTIM: Record<string, string> = { p: "einen Bauern", n: "einen Springer", b: "einen Läufer", r: "einen Turm", q: "die Dame" };
+export const VICTIM: Record<string, string> = { p: "einen Bauern", n: "einen Springer", b: "einen Läufer", r: "einen Turm", q: "die Dame" };
 
 export function describeThreat(fen: string, lines: EngineLine[]): { arrow: [string, string]; text: string } {
   const move = lines[0]?.moves[0];

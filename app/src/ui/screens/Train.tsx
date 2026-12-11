@@ -1,6 +1,6 @@
 /** Training einer Sitzung (Design §9.2, Spielgefühl §9.9). */
 import { Chess } from "chess.js";
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, Lightbulb, RotateCcw, SkipForward, X } from "lucide-preact";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, HelpCircle, Lightbulb, RotateCcw, SkipForward, X } from "lucide-preact";
 import type { ComponentType } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { playSound } from "../../core/audio";
@@ -29,6 +29,8 @@ import type { Evaluation } from "../../core/evaluate";
 import { germanName } from "../../core/names";
 import { noteSentence, type MoveNote } from "../../data/notes";
 import { nextReviewText, STAGE_LABEL, type Stage } from "../../core/stage";
+import type { Idea } from "../../core/ideas";
+import { Sheet } from "../components/Feedback";
 
 export interface TrainSummary { total: number; correct: number; ms: number; newlyMastered: number }
 
@@ -60,6 +62,10 @@ export interface TrainDeps {
   note?(fen: string, uci: string): MoveNote | undefined;
   /** true genau einmal am Tag, wenn mit dieser Karte das Tagesziel erreicht ist (Standard: Merker in Meta). */
   claimCelebration?(): Promise<boolean>;
+  /** Plan der Eröffnung und Idee der Variante (fehlt: keine Ideen). */
+  idea?(card: Card): Idea | undefined;
+  /** „Warum dieser Zug?“ aus der Engine: kurze Sätze zum Lösungszug in der Stellung fen. */
+  why?(fen: string, uci: string): Promise<string[]>;
   Board?: ComponentType<BoardProps>;
 }
 
@@ -95,6 +101,9 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [card, setCard] = useState<Card | null>(null);
   const [session, setSession] = useState<CardSession | null>(null);
   const [phase, setPhaseState] = useState<Phase>("replay");
+  const ideasShown = useRef(new Set<string>());
+  /** null: Blatt zu; "loading": Engine rechnet; sonst die Sätze. */
+  const [why, setWhy] = useState<string[] | "loading" | "open" | null>(null);
   // Sofort gültige Phase: verhindert, dass ein schneller zweiter Zug während der Gegenantwort durchrutscht.
   const phaseRef = useRef<Phase>("replay");
   const setPhase = (p: Phase) => { phaseRef.current = p; setPhaseState(p); };
@@ -153,11 +162,20 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setPhase("play");
     setCardStart(Date.now());
     // Gambi kündigt an, worum es geht – ohne die Lösung zu verraten.
+    // Beim ersten Mal je Variante erklärt Gambi stattdessen die Idee dahinter.
+    const idea = deps.idea?.(s.card);
+    const ideaText = idea?.variation ?? idea?.plan;
+    if (ideaText && !ideasShown.current.has(ideaText)) {
+      ideasShown.current.add(ideaText);
+      setCoach({ mood: "neutral", text: ideaText });
+      return;
+    }
     setCoach({ mood: "neutral", text: say(`start_${s.card.type}` as PhraseCategory) || pickPhrase("neutral") });
   }
 
   function load() {
     setFree(null);
+    setWhy(null);
     const c = queue.current.next(deps.exists);
     if (!c) {
       deps.onFinish({ total: graded.current.size, correct: stats.current.correct, ms: Date.now() - stats.current.started, newlyMastered: stats.current.mastered });
@@ -199,6 +217,17 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     deps.evaluate(shownFen).then(e => { if (live) setEvaluation(e); }, () => { if (live) setEvaluation("error"); });
     return () => { live = false; };
   }, [shownFen, rating]);
+
+  /** „Warum dieser Zug?“: Engine-Erklärung zum ersten eigenen Zug, dazu Plan und Idee. */
+  function openWhy() {
+    if (!card) return;
+    if (!deps.why) { setWhy("open"); return; }
+    setWhy("loading");
+    const t = token.current;
+    const task = card.setupMove ? after(card.fen, card.setupMove).fen : card.fen;
+    const done = (lines: string[]) => { if (t === token.current) setWhy(w => (w === null ? null : lines)); };
+    deps.why(task, card.solution[0]).then(done, () => done([]));
+  }
 
   function skip() {
     if (!session || phase !== "replay") return;
@@ -447,6 +476,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const history = tokens.length > 9 ? `… ${tokens.slice(-9).join(" ")}` : allMoves;
   // Nach dem Lösen (oder gezeigter Lösung) lassen sich alle Züge der Karte durchblättern.
   const reviewing = phase === "solved" || phase === "shown";
+  const cardIdea = deps.idea?.(card);
+  const canExplain = Boolean(deps.why || cardIdea);
   const line = cardLine(card);
   const cur = nav ?? line.moves.length;
   const goNav = (i: number) => { setFree(null); setNav(Math.max(0, Math.min(line.moves.length, i))); };
@@ -526,10 +557,36 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
             <Button size="lg" icon={<Eye />} onClick={() => void showSolution()} aria-label="Lösung zeigen">Lösung</Button>
           </div>
         )}
-        {phase === "shown" && <Button variant="primary" size="lg" block onClick={practice}>Selbst nachspielen</Button>}
         {phase === "solved" && review && <p class="faint next-review" data-testid="next-review">{review}</p>}
-        {phase === "solved" && <Button variant="success" size="lg" block onClick={() => { token.current++; setReview(null); load(); }}>Weiter</Button>}
+        {(phase === "shown" || phase === "solved") && (
+          <div class="action-row">
+            {phase === "shown"
+              ? <Button variant="primary" size="lg" block onClick={practice}>Selbst nachspielen</Button>
+              : <Button variant="success" size="lg" block onClick={() => { token.current++; setReview(null); load(); }}>Weiter</Button>}
+            {canExplain && <Button size="lg" icon={<HelpCircle />} aria-label="Warum dieser Zug?" onClick={openWhy}>Warum?</Button>}
+          </div>
+        )}
       </div>
+      <Sheet open={why !== null} onClose={() => setWhy(null)} title="Warum dieser Zug?">
+        <div class="why stack stack--sm">
+          {deps.why && (
+            <section class="stack stack--sm">
+              <h3 class="eyebrow">In dieser Stellung</h3>
+              {why === "loading" && <p class="muted">Gambi rechnet nach …</p>}
+              {Array.isArray(why) && (why.length
+                ? why.map(line => <p key={line}>{line}</p>)
+                : <p class="muted">Hier droht nichts Besonderes – der Zug folgt dem Plan der Eröffnung.</p>)}
+            </section>
+          )}
+          {cardIdea && (
+            <section class="stack stack--sm">
+              <h3 class="eyebrow">Der Plan</h3>
+              {cardIdea.variation && <p>{cardIdea.variation}</p>}
+              <p class={cardIdea.variation ? "muted" : ""}>{cardIdea.plan}</p>
+            </section>
+          )}
+        </div>
+      </Sheet>
     </main>
   );
 }

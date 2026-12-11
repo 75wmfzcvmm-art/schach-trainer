@@ -71,6 +71,40 @@ describe("Train", () => {
     await waitFor(() => expect(screen.getByText("Zweite Karte")).toBeTruthy());
   });
 
+  test("the variation idea opens the card the first time this variation comes", async () => {
+    const idea = vi.fn(() => ({ plan: "Plan der Eröffnung.", variation: "Idee dieser Variante." }));
+    render(<Train cards={[trap]} deps={deps({ idea })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    expect(screen.getByRole("status").textContent).toContain("Idee dieser Variante.");
+    expect(idea).toHaveBeenCalledWith(trap);
+  });
+
+  test("Warum? after solving explains the move and the plan", async () => {
+    const why = vi.fn(async () => ["Jetzt droht Lxf7+ – das gewinnt einen Bauern."]);
+    const idea = () => ({ plan: "Plan der Eröffnung.", variation: "Idee dieser Variante." });
+    render(<Train cards={[trap]} deps={deps({ why, idea })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    fireEvent.click(await screen.findByRole("button", { name: "Warum dieser Zug?" }));
+    expect(await screen.findByText("Jetzt droht Lxf7+ – das gewinnt einen Bauern.")).toBeTruthy();
+    expect(screen.getByText("Plan der Eröffnung.")).toBeTruthy();
+    const first = trap.solution[0];
+    expect(why).toHaveBeenCalledWith(expect.any(String), first);
+    expect(new Chess((why.mock.calls[0] as unknown as [string])[0]).moves({ verbose: true }).some(m => m.from + m.to === first.slice(0, 4))).toBe(true);
+  });
+
+  test("without engine or ideas there is no Warum button", async () => {
+    render(<Train cards={[trap]} deps={deps()} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4");
+    await waitFor(() => expect(movable()).toBe(true));
+    move("e1g1");
+    await screen.findByRole("button", { name: "Weiter" });
+    expect(screen.queryByRole("button", { name: "Warum dieser Zug?" })).toBeNull();
+  });
+
   test("after solving you can step through all moves of the card", async () => {
     render(<Train cards={[trap]} deps={deps()} />);
     await waitFor(() => expect(movable()).toBe(true));

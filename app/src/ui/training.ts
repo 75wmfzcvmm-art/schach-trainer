@@ -13,6 +13,9 @@ import { buildSession, grade } from "../core/scheduler";
 import { loadSettings } from "../core/settings";
 import { moveTimings } from "../core/speed";
 import { describeThreat } from "../core/threat";
+import { explainWhy, nullMove } from "../core/why";
+import { ideaFor } from "../core/ideas";
+import { Chess } from "chess.js";
 import type { Card } from "../core/types";
 import { getCards, getMeta, getState, getStates, putMeta, putState } from "../data/db";
 import { toast } from "./components/Feedback";
@@ -25,6 +28,8 @@ export const lastSummary = signal<SessionSummary | null>(null);
 
 /** Zusätzliche neue Karten über das Tageslimit hinaus, nur für den heutigen Tag. */
 interface ExtraNew { day: string; count: number }
+/** Rechenzeit je Engine-Blick für „Warum dieser Zug?“ (drei Blicke). */
+const WHY_MS = 700;
 const today = () => new Date().toDateString();
 export const moreCount = (newPerDay: number) => newPerDay || 10;
 
@@ -62,8 +67,11 @@ export async function trainDeps(): Promise<TrainDeps> {
   for (const n of await Promise.all(settings.entries.map(slug => loadNotes(slug).catch(() => null)))) {
     if (n) for (const [k, v] of Object.entries(n.notes)) if (!notes.has(k)) notes.set(k, v);
   }
+  // Pläne und Ideen erst beim Training laden (eigene Datei im Build)
+  const { IDEAS } = await import("../core/ideas-data");
   return {
     beginner: settings.experience === "beginner",
+    idea: card => ideaFor(IDEAS, card.entry, card.variation),
     exists: id => ids.has(id),
     async grade(card, result, ms) {
       const before = await getState(card.id);
@@ -77,6 +85,15 @@ export async function trainDeps(): Promise<TrainDeps> {
     },
     async threat(fen) {
       return describeThreat(fen, await engine.analyse(fen, { multipv: 1 }));
+    },
+    async why(fen, uci) {
+      const game = new Chess(fen);
+      game.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+      const look = (f: string | null) => (f ? engine.analyse(f, { multipv: 1, movetimeMs: WHY_MS }) : Promise.resolve([]));
+      const alternatives = await engine.analyse(fen, { multipv: 2, movetimeMs: WHY_MS });
+      const before = await look(nullMove(fen));
+      const after = await look(nullMove(game.fen()));
+      return explainWhy({ fen, move: uci, before, after, alternatives });
     },
     async onFinish(s) {
       lastSummary.value = { ...s, streakBefore, streakAfter: await currentStreak() };
