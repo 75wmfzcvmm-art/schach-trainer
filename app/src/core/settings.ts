@@ -3,6 +3,7 @@ import { DAILY_GOAL } from "./config";
 import type { CardType } from "./types";
 
 export interface Settings {
+  experience: "beginner" | "known";
   entries: string[];
   variations: Record<string, string[]>;
   newPerDay: number;
@@ -29,6 +30,7 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
+  experience: "known",
   entries: [],
   variations: {},
   newPerDay: 10,

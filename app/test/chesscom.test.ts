@@ -1,6 +1,6 @@
 import { beforeEach, expect, test } from "vitest";
 import month from "./fixtures/chesscom/month.json";
-import { fetchRecentGames, memoryMonthCache, type MonthCache } from "../src/core/chesscom";
+import { fetchRapidRating, fetchRecentGames, memoryMonthCache, type Fetcher, type MonthCache } from "../src/core/chesscom";
 
 const NOW = new Date("2026-12-06T10:00:00Z");
 const BASE = "https://api.chess.com/pub/player/organicnapkin/games";
@@ -98,4 +98,22 @@ test("real fixture month: colors, results and accuracies", async () => {
   const r = await fetchRecentGames("organicnapkin", 10, opts());
   const first = r.games.find(g => g.url.endsWith("/1"))!;
   expect(first).toMatchObject({ myColor: "black", result: "loss", accuracies: { white: 91, black: 42.5 } });
+});
+
+test("rapid rating fetch returns rating and lowercases username", async () => {
+  let url = "";
+  const f: Fetcher = async input => {
+    url = String(input);
+    return new Response(JSON.stringify({ chess_rapid: { last: { rating: 1234 } } }), { status: 200 });
+  };
+  await expect(fetchRapidRating("  OrganicNapkin ", f)).resolves.toBe(1234);
+  expect(url).toBe("https://api.chess.com/pub/player/organicnapkin/stats");
+});
+
+test("rapid rating returns null for HTTP, network, or missing data errors", async () => {
+  const response = (status: number, body = "{}") => async () => new Response(body, { status });
+  const f = async (_url: RequestInfo | URL) => new Response("{}", { status: 404 });
+  await expect(fetchRapidRating("player", f)).resolves.toBeNull();
+  await expect(fetchRapidRating("player", async () => { throw new Error("offline"); })).resolves.toBeNull();
+  await expect(fetchRapidRating("player", response(200) as Fetcher)).resolves.toBeNull();
 });

@@ -29,7 +29,19 @@ export const idbMonthCache = (): MonthCache => ({
   put: (u, g) => putMeta(`month:${u}`, g),
 });
 
-type Fetcher = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
+export type Fetcher = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
+
+export async function fetchRapidRating(username: string, fetcher: Fetcher = (i, init) => fetch(i, init)): Promise<number | null> {
+  try {
+    const response = await fetcher(`${API}/${encodeURIComponent(username.trim().toLowerCase())}/stats`);
+    if (!response.ok) return null;
+    const data = await response.json() as { chess_rapid?: { last?: { rating?: unknown } } };
+    const rating = data.chess_rapid?.last?.rating;
+    return typeof rating === "number" && Number.isFinite(rating) ? rating : null;
+  } catch {
+    return null;
+  }
+}
 
 async function getJson<T>(f: Fetcher, url: string, notFound: string): Promise<T> {
   let res: Response;

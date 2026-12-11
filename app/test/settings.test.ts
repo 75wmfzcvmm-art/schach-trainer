@@ -11,8 +11,12 @@ test("settings defaults match spec", () => {
     typesVersion: 2,
     failRatio: 0.15, timeMode: false, timeLimitSec: 20,
     chesscomUser: "", gameCount: 100, excludeBullet: false, sound: true, gambiVoice: true, moveSpeed: 3, evalBar: true,
-    vibration: true, dailyGoal: 10,
+    vibration: true, dailyGoal: 10, experience: "known",
   });
+});
+
+test("experience defaults to known", () => {
+  expect(DEFAULT_SETTINGS.experience).toBe("known");
 });
 
 test("load merges saved values over defaults", async () => {
