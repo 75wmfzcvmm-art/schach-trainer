@@ -98,3 +98,8 @@ test("learning plan selects and saves daily minutes and opens basics", async () 
   fireEvent.click(screen.getByRole("button", { name: "Grundlagen ansehen" }));
   expect(currentView.value).toBe("basics");
 });
+
+test("the 'geht nicht' share explains itself in one short line", async () => {
+  render(<SettingsScreen />);
+  expect(await screen.findByText("Ähnliche Stellungen, in denen der gewohnte Zug nicht klappt.")).toBeTruthy();
+});
