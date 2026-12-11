@@ -7,7 +7,8 @@ beforeEach(async () => { await resetDb(); });
 test("settings defaults match spec", () => {
   expect(DEFAULT_SETTINGS).toEqual({
     entries: [], variations: {}, newPerDay: 10,
-    types: ["trap_punish", "key_move", "motif", "line", "my_mistake"],
+    types: ["trap_punish", "key_move", "motif", "line", "trap_avoid", "my_mistake"],
+    typesVersion: 2,
     failRatio: 0.15, timeMode: false, timeLimitSec: 20,
     chesscomUser: "", gameCount: 100, excludeBullet: false, sound: true, gambiVoice: true, moveSpeed: 3, evalBar: true,
     vibration: true, dailyGoal: 10,
@@ -19,6 +20,22 @@ test("load merges saved values over defaults", async () => {
   const s = await loadSettings();
   expect(s.newPerDay).toBe(5);
   expect(s.gameCount).toBe(100);
+});
+
+test("old saved types get trap avoidance enabled", async () => {
+  const saved = { types: ["trap_punish", "line"] as const };
+  await putMeta("settings", saved);
+  const s = await loadSettings();
+  expect(s.types).toEqual(["trap_punish", "line", "trap_avoid"]);
+  expect(s.typesVersion).toBe(2);
+  expect(saved.types).toEqual(["trap_punish", "line"]);
+});
+
+test("trap avoidance stays off for settings at types version 2", async () => {
+  await putMeta("settings", { types: ["trap_punish", "line"], typesVersion: 2 });
+  const s = await loadSettings();
+  expect(s.types).toEqual(["trap_punish", "line"]);
+  expect(s.typesVersion).toBe(2);
 });
 
 test("save then load", async () => {

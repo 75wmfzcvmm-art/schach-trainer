@@ -14,7 +14,7 @@ test("changing value persists immediately", async () => {
   fireEvent.click(screen.getByRole("switch", { name: "Zeitmodus" }));
   await waitFor(async () => expect((await loadSettings()).timeMode).toBe(true));
   fireEvent.click(screen.getByRole("switch", { name: "Falle vermeiden" }));
-  await waitFor(async () => expect((await loadSettings()).types).toContain("trap_avoid"));
+  await waitFor(async () => expect((await loadSettings()).types).not.toContain("trap_avoid"));
 });
 
 test("limits are enforced", async () => {

@@ -91,3 +91,15 @@ test("restore takes today's count from the file when the device has none for tha
   expect(p?.today).toEqual({ day: "2026-12-10", solved: 5 });
   expect(p?.freezes).toBe(1);
 });
+
+test("restoring an old backup without the trap cards switch turns them on like any old setting", async () => {
+  const old = { ...DEFAULT_SETTINGS, types: ["trap_punish", "line"] } as Record<string, unknown>;
+  delete old.typesVersion;
+  await importBackup({ kind: "muster-trainer-backup", version: 2, exported: "2026-12-01T00:00:00Z", states: [], mistakes: [], settings: old, progress: { days: [] } });
+  expect((await loadSettings()).types).toEqual(["trap_punish", "line", "trap_avoid"]);
+});
+
+test("a new backup where trap cards were switched off keeps them off", async () => {
+  await importBackup({ kind: "muster-trainer-backup", version: 2, exported: "2026-12-01T00:00:00Z", states: [], mistakes: [], settings: { ...DEFAULT_SETTINGS, types: ["line"] }, progress: { days: [] } });
+  expect((await loadSettings()).types).toEqual(["line"]);
+});

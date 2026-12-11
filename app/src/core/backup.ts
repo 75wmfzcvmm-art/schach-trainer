@@ -1,6 +1,6 @@
 /** Sicherung als Datei: Lernstand, eigene Karten (Meine Fehler), Einstellungen, Fortschritt (Design §9.6). */
 import { getCards, getMeta, getState, getStates, putCards, putMeta, putState, type CardState } from "../data/db";
-import { loadSettings, saveSettings, type Settings } from "./settings";
+import { loadSettings, saveSettings, withCurrentTypes, type Settings } from "./settings";
 import { applyMigration, migrateOld, parseOldBackup } from "./migrate";
 import { mergeProgress, type Progress } from "./progress";
 import type { PackIndexEntry } from "./types";
@@ -98,7 +98,7 @@ export async function importBackup(json: unknown, getCatalog?: () => Promise<Pac
   let settings = false;
   if (b.settings) {
     const current = await loadSettings();
-    await saveSettings({ ...current, ...b.settings, entries: [...new Set([...current.entries, ...b.settings.entries])] });
+    await saveSettings({ ...current, ...withCurrentTypes(b.settings), entries: [...new Set([...current.entries, ...b.settings.entries])] });
     settings = true;
   }
   const progress = (await getMeta<Progress>("progress")) ?? { days: [] };

@@ -337,5 +337,9 @@
 .stage-bar__seg--solid { background: var(--brass); }
 .stage-bar__seg--learning { background: var(--coral); }
 .stage-bar__seg--new { background: var(--sky-soft); }
+.stage-help summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: inherit; font-weight: 700; }
+.stage-help__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.stage-help__list li { display: flex; align-items: flex-start; gap: 8px; }
+.stage-help__dot { flex: 0 0 10px; width: 10px; height: 10px; min-width: 10px; margin-top: 5px; border-radius: var(--r-pill); }
 @media (prefers-reduced-motion: reduce) { .forecast__bar { transition: none; } }
 

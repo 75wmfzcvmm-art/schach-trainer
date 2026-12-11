@@ -7,6 +7,8 @@ export interface Settings {
   variations: Record<string, string[]>;
   newPerDay: number;
   types: CardType[];
+  /** Version der aktivierten Kartentypen. */
+  typesVersion: number;
   failRatio: number;
   timeMode: boolean;
   timeLimitSec: number;
@@ -30,7 +32,8 @@ export const DEFAULT_SETTINGS: Settings = {
   entries: [],
   variations: {},
   newPerDay: 10,
-  types: ["trap_punish", "key_move", "motif", "line", "my_mistake"],
+  types: ["trap_punish", "key_move", "motif", "line", "trap_avoid", "my_mistake"],
+  typesVersion: 2,
   failRatio: 0.15,
   timeMode: false,
   timeLimitSec: 20,
@@ -45,9 +48,16 @@ export const DEFAULT_SETTINGS: Settings = {
   dailyGoal: DAILY_GOAL,
 };
 
+/** Ältere Stände (ohne typesVersion) bekommen „Vorsicht, Falle“ einmalig dazu; wer es danach abschaltet, behält das. */
+export function withCurrentTypes(saved: Partial<Settings>): Partial<Settings> {
+  if (!Array.isArray(saved.types) || (saved.typesVersion ?? 0) >= 2) return saved;
+  const types = saved.types.includes("trap_avoid") ? [...saved.types] : [...saved.types, "trap_avoid" as const];
+  return { ...saved, types, typesVersion: 2 };
+}
+
 export async function loadSettings(): Promise<Settings> {
   const saved = (await getMeta<Partial<Settings>>("settings")) ?? {};
-  return { ...DEFAULT_SETTINGS, ...saved };
+  return { ...DEFAULT_SETTINGS, ...withCurrentTypes(saved) };
 }
 
 export const saveSettings = (s: Settings) => putMeta("settings", s);

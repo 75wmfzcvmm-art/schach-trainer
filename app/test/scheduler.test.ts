@@ -21,7 +21,8 @@ function st(due: Date, introduced = new Date("2026-12-01T10:00:00"), last?: Date
 test("selection: entry, variation, type, my_mistake always", () => {
   expect(matchesSelection(card(), S)).toBe(true);
   expect(matchesSelection(card({ entry: "slav-defense-black" }), S)).toBe(false);
-  expect(matchesSelection(card({ type: "trap_avoid" }), S)).toBe(false);
+  expect(matchesSelection(card({ type: "trap_avoid" }), S)).toBe(true);
+  expect(matchesSelection(card({ type: "trap_avoid" }), { ...S, types: S.types.filter(t => t !== "trap_avoid") })).toBe(false);
   expect(matchesSelection(card({ type: "my_mistake", entry: "" }), S)).toBe(true);
   const v = { ...S, variations: { "italian-game-white": ["Italian Game: Two Knights Defense"] } };
   expect(matchesSelection(card({ variation: "Italian Game: Two Knights Defense, Fried Liver Attack" }), v)).toBe(true);

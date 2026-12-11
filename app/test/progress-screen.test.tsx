@@ -28,6 +28,12 @@ test("the progress page shows totals, the week ahead and the openings by stage",
   expect(screen.getByLabelText("4 gemeistert, 12 sitzen, 30 lernen, 50 neu")).toBeTruthy();
 });
 
+test("the progress page explains the learning stages", () => {
+  render(<ProgressView data={data} onBack={() => {}} />);
+  expect(screen.getByText("Was bedeuten die Stufen?")).toBeTruthy();
+  expect(screen.getByText("Sitzt sicher – kommt erst in 3 Wochen oder später wieder.")).toBeTruthy();
+});
+
 test("the calendar marks trained, protected and missed days", () => {
   render(<ProgressView data={data} onBack={() => {}} />);
   expect(screen.getAllByLabelText(/: trainiert$/).length).toBeGreaterThan(0);

@@ -4,7 +4,7 @@ import { activityGrid, dueForecast, totalSolvedDays } from "../../core/forecast"
 import { germanName } from "../../core/names";
 import { currentStreak, isMastered, type Progress } from "../../core/progress";
 import { loadSettings } from "../../core/settings";
-import type { Stage } from "../../core/stage";
+import { STAGE_LABEL, type Stage } from "../../core/stage";
 import type { Side } from "../../core/types";
 import { getCards, getMeta, getStates } from "../../data/db";
 import { OpeningCharacter } from "../components/OpeningCharacter";
@@ -82,6 +82,16 @@ export function ProgressView({ data, onBack }: { data: ProgressData; onBack: () 
       {data.entries.length > 0 && (
         <section class="panel stack">
           <h2 class="eyebrow">Deine Eröffnungen</h2>
+          <details class="stage-help">
+            <summary>Was bedeuten die Stufen?</summary>
+            <ul class="stage-help__list">
+              <li><span class="stage-bar__seg stage-bar__seg--new stage-help__dot" aria-hidden="true" /><span><strong>{STAGE_LABEL.new}:</strong> Noch nie geübt.</span></li>
+              <li><span class="stage-bar__seg stage-bar__seg--learning stage-help__dot" aria-hidden="true" /><span><strong>{STAGE_LABEL.learning}:</strong> Kommt bald wieder, oft schon morgen.</span></li>
+              <li><span class="stage-bar__seg stage-bar__seg--solid stage-help__dot" aria-hidden="true" /><span><strong>{STAGE_LABEL.solid}:</strong> Du merkst sie dir mindestens eine Woche.</span></li>
+              <li><span class="stage-bar__seg stage-bar__seg--mastered stage-help__dot" aria-hidden="true" /><span><strong>{STAGE_LABEL.mastered}:</strong> Sitzt sicher – kommt erst in 3 Wochen oder später wieder.</span></li>
+            </ul>
+            <p class="faint">Karten kommen in wachsenden Abständen wieder. Nur der erste Versuch am Tag zählt.</p>
+          </details>
           {data.entries.map(e => {
             const total = Math.max(1, STAGE_ORDER.reduce((s, [k]) => s + e.stages[k], 0));
             return (
