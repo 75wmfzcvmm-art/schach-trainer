@@ -1,8 +1,9 @@
+import { TOUR_VERSION } from "../src/core/tour";
 import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
 import { beforeEach, expect, test } from "vitest";
 import example from "../../schema/fixtures/example-pack.json";
 import notesFixture from "./fixtures/notes-italian.json";
-import { resetDb } from "../src/data/db";
+import { resetDb, putMeta } from "../src/data/db";
 import { setFetcher } from "../src/data/packs";
 import { loadSettings, saveSettings, DEFAULT_SETTINGS } from "../src/core/settings";
 import { markOnboarded, shouldOnboard } from "../src/ui/screens/Onboarding";
@@ -109,12 +110,15 @@ test("search filters entries", async () => {
   expect(screen.getByText("Slawische Verteidigung")).toBeTruthy();
 });
 
-test("onboarding shown only on first start", async () => {
+test("onboarding shown once per tour version, also to people who already use the app", async () => {
   expect(await shouldOnboard()).toBe(true);
   await markOnboarded();
   expect(await shouldOnboard()).toBe(false);
   await resetDb();
+  await putMeta("onboarded", TOUR_VERSION - 1);                       // ältere Fassung durchlaufen
   await saveSettings({ ...DEFAULT_SETTINGS, entries: [SLUG] });
+  expect(await shouldOnboard()).toBe(true);
+  await markOnboarded();
   expect(await shouldOnboard()).toBe(false);
 });
 
@@ -147,4 +151,9 @@ test("the opening sheet lists strengths and weaknesses", async () => {
   fireEvent.click(await screen.findByRole("button", { name: /Italienische Partie/ }));
   expect(await screen.findByRole("heading", { name: "Stärken" })).toBeTruthy();
   expect(screen.getByRole("heading", { name: "Schwächen" })).toBeTruthy();
+});
+
+test("people who trained before the tutorial existed count as version 1", async () => {
+  await saveSettings({ ...DEFAULT_SETTINGS, entries: [SLUG] });
+  expect(await shouldOnboard()).toBe(TOUR_VERSION > 1);
 });

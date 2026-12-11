@@ -4,19 +4,17 @@ import { experienceFromRating } from "../../core/plan";
 import { fetchRapidRating } from "../../core/chesscom";
 import { loadSettings, saveSettings } from "../../core/settings";
 import { say } from "../../core/voice";
-import { getMeta, putMeta } from "../../data/db";
+import { markTourSeen, needsTour } from "../../core/tour";
 import { Button } from "../components/Button";
 import { Coach } from "../components/Coach";
 import { MinutesChoice } from "../components/MinutesChoice";
 import { useCatalog } from "../useCatalog";
 import { OpeningsGrid } from "./Openings";
 
-export async function shouldOnboard(): Promise<boolean> {
-  if (await getMeta<boolean>("onboarded")) return false;
-  return (await loadSettings()).entries.length === 0;
-}
+/** Tutorial einmal je Fassung (TOUR_VERSION); bisherige Nutzer behalten Eröffnungen und Lernstand. */
+export const shouldOnboard = (): Promise<boolean> => needsTour("onboarded");
 
-export const markOnboarded = () => putMeta("onboarded", true);
+export const markOnboarded = () => markTourSeen("onboarded");
 
 const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
 

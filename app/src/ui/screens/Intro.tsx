@@ -1,16 +1,12 @@
 import { Play, SkipForward, Volume2 } from "lucide-preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { getMeta, putMeta } from "../../data/db";
+import { markTourSeen, needsTour } from "../../core/tour";
 import { Button } from "../components/Button";
-import { shouldOnboard } from "./Onboarding";
 
-/** Vorstellungsvideo nur beim allerersten Öffnen (neue Nutzer, noch nie gesehen). */
-export async function shouldShowIntro(): Promise<boolean> {
-  if (await getMeta<boolean>("introSeen")) return false;
-  return shouldOnboard();
-}
+/** Vorstellungsvideo einmal je Fassung (TOUR_VERSION) – für neue und bisherige Nutzer. */
+export const shouldShowIntro = (): Promise<boolean> => needsTour("introSeen");
 
-export const markIntroSeen = () => putMeta("introSeen", true);
+export const markIntroSeen = () => markTourSeen("introSeen");
 
 /** Wartezeit, nach der ein nicht gestartetes Video (z. B. iPhone im Stromsparmodus) einen Abspielknopf bekommt. */
 export const START_TIMEOUT_MS = 2500;

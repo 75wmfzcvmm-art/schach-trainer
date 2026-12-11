@@ -1,9 +1,9 @@
+import { TOUR_VERSION } from "../src/core/tour";
 import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
 import { beforeEach, expect, test, vi } from "vitest";
-import { DEFAULT_SETTINGS, saveSettings } from "../src/core/settings";
-import { resetDb } from "../src/data/db";
+import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "../src/core/settings";
+import { putMeta, resetDb } from "../src/data/db";
 import { IntroVideo, markIntroSeen, shouldShowIntro } from "../src/ui/screens/Intro";
-import { markOnboarded } from "../src/ui/screens/Onboarding";
 
 beforeEach(async () => { await resetDb(); });
 
@@ -13,12 +13,13 @@ test("intro only on the very first start", async () => {
   expect(await shouldShowIntro()).toBe(false);
 });
 
-test("no intro for people who already use the app", async () => {
-  await markOnboarded();
-  expect(await shouldShowIntro()).toBe(false);
-  await resetDb();
+test("people who saw the old intro see the new one once more; their progress stays", async () => {
+  await putMeta("introSeen", TOUR_VERSION - 1);                       // ältere Fassung gesehen
   await saveSettings({ ...DEFAULT_SETTINGS, entries: ["italian-game-white"] });
+  expect(await shouldShowIntro()).toBe(true);
+  await markIntroSeen();
   expect(await shouldShowIntro()).toBe(false);
+  expect((await loadSettings()).entries).toEqual(["italian-game-white"]);
 });
 
 const video = () => document.querySelector("video") as HTMLVideoElement;
@@ -77,4 +78,9 @@ test("video that has not started after a moment shows the play button", async ()
   vi.useRealTimers();
   expect(await screen.findByRole("button", { name: "Video abspielen" })).toBeTruthy();
   play.mockRestore();
+});
+
+test("the old 'seen' flag counts as version 1", async () => {
+  await putMeta("introSeen", true);
+  expect(await shouldShowIntro()).toBe(TOUR_VERSION > 1);
 });
