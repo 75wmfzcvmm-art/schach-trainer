@@ -16,3 +16,20 @@ test("splits text into plain parts and square names for marking", () => {
   expect(splitSquares("zielt auf f7, dann e5")).toEqual(["zielt auf ", { square: "f7" }, ", dann ", { square: "e5" }]);
   expect(splitSquares("Lc4 greift an")).toEqual(["Lc4 greift an"]);
 });
+
+import { focusCorners } from "../src/core/squares";
+
+test("neighbouring squares merge into one area: only the outer corners are rounded", () => {
+  const c = focusCorners(["d4", "e4", "d5", "e5"], "white");
+  expect(c.get("d5")).toEqual(["tl"]);
+  expect(c.get("e5")).toEqual(["tr"]);
+  expect(c.get("d4")).toEqual(["bl"]);
+  expect(c.get("e4")).toEqual(["br"]);
+});
+
+test("a single square is round on all corners; seen from black the sides swap", () => {
+  expect(focusCorners(["f7"], "white").get("f7")).toEqual(["tl", "tr", "bl", "br"]);
+  const black = focusCorners(["d4", "e4"], "black");
+  expect(black.get("e4")).toEqual(["tl", "bl"]);
+  expect(black.get("d4")).toEqual(["tr", "br"]);
+});

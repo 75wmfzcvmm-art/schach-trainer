@@ -1,3 +1,4 @@
+import { focusCorners } from "../../core/squares";
 import { Chessground } from "chessground";
 import { BoardCoords } from "./BoardCoords";
 import type { Api } from "chessground/api";
@@ -115,10 +116,13 @@ function BoardView({ fen, orientation, movable, lastMove, arrows = [], badge, ch
     if (wrap.current) wrap.current.dataset.movable = moveColor ?? "none";
   }, [fen, movableConfig]);
 
-  const hintKey = `${hint.join(",")}|${focus.join(",")}`;
+  const hintKey = `${hint.join(",")}|${focus.join(",")}|${orientation}`;
   useEffect(() => {
     const custom = new Map<Key, string>(hint.map(k => [k as Key, "hint"]));
-    for (const k of focus) custom.set(k as Key, custom.has(k as Key) ? "hint focus" : "focus");
+    // Nebeneinanderliegende Felder als eine Fläche mit runden Außenecken
+    for (const [k, corners] of focusCorners(focus, orientation)) {
+      custom.set(k as Key, [custom.get(k as Key), "focus", ...corners.map(c => `r-${c}`)].filter(Boolean).join(" "));
+    }
     api.current?.set({ highlight: { lastMove: true, check: true, custom } });
   }, [hintKey]);
 

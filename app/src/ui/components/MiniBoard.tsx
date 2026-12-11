@@ -1,5 +1,6 @@
 import { Chess } from "chess.js";
 import type { Side } from "../../core/types";
+import { focusCorners } from "../../core/squares";
 import { BoardCoords } from "./BoardCoords";
 
 type Sq = { color: Side; role: string } | null;
@@ -20,6 +21,7 @@ export function MiniBoard({ moves, fen, orientation, label, size, focus = [] }: 
   focus?: string[];
 }) {
   const squares = boardFromMoves(moves, fen);
+  const corners = focusCorners(focus, orientation);
   const order = orientation === "white" ? squares.map((_, i) => i) : squares.map((_, i) => 63 - i);
   return (
     <div class="cg-wrap mini-board" role="img" aria-label={label} style={size ? { width: `${size}px`, height: `${size}px`, flex: "none" } : undefined}>
@@ -27,7 +29,7 @@ export function MiniBoard({ moves, fen, orientation, label, size, focus = [] }: 
         const dark = (Math.floor(i / 8) + (i % 8)) % 2 === 1;
         const p = squares[i];
         const name = squareName(i);
-        return <div key={i} data-square={name} class={`mini-sq${dark ? " mini-sq--dark" : ""}${focus.includes(name) ? " mini-sq--focus" : ""}`}>{p && <piece class={`${p.color} ${p.role}`} />}</div>;
+        return <div key={i} data-square={name} class={`mini-sq${dark ? " mini-sq--dark" : ""}${corners.has(name) ? ` mini-sq--focus ${corners.get(name)!.map(c => `r-${c}`).join(" ")}` : ""}`}>{p && <piece class={`${p.color} ${p.role}`} />}</div>;
       })}
       <BoardCoords orientation={orientation} />
     </div>
