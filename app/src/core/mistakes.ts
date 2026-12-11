@@ -76,7 +76,7 @@ const stmWin = (lines: EngineLine[], game: Chess) => (lines.length ? winChance(l
 
 export function summaryText(found: number, games: number): string {
   if (!found) return `Keine wiederholten Fehler in ${games} Partien gefunden – stark!`;
-  return `${found} ${found === 1 ? "wiederholter Fehler" : "wiederholte Fehler"} in ${games} Partien gefunden`;
+  return `${found} ${found === 1 ? "wiederholte Fehlerstelle" : "wiederholte Fehlerstellen"} in ${games} Partien gefunden`;
 }
 
 /** Stellungen vor eigenen Zügen sammeln (je Partie einmal), nur aus ≥ 2 Partien. */

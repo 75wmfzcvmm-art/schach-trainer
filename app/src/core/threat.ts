@@ -12,7 +12,7 @@ export function describeThreat(fen: string, lines: EngineLine[]): { arrow: [stri
   const san = sanOf(fen, move);
   const arrow: [string, string] = [move.slice(0, 2), move.slice(2, 4)];
   const { mate, cp } = lines[0];
-  if (mate !== undefined && mate > 0) return { arrow, text: `Der Gegner droht ${san} – Matt in ${mate}.` };
+  if (mate !== undefined && mate > 0) return { arrow, text: `Der Gegner droht ${san} – Matt ${mate === 1 ? "im nächsten Zug" : `in ${mate} Zügen`}.` };
   const victim = new Chess(fen).get(move.slice(2, 4) as Square);
   if (victim) return { arrow, text: `Der Gegner droht ${san} und schlägt ${VICTIM[victim.type]}.` };
   if ((cp ?? 0) >= 150) return { arrow, text: `Der Gegner droht ${san} und steht danach klar besser.` };

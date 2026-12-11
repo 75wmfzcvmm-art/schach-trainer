@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { createEmptyCard } from "ts-fsrs";
 import example from "../../schema/fixtures/example-pack.json";
-import { mistakeRows, mistakeStats } from "../src/core/mistakes";
+import { mistakeRows, mistakeStats, summaryText } from "../src/core/mistakes";
 import type { Card } from "../src/core/types";
 import type { CardState } from "../src/core/state";
 
@@ -42,4 +42,8 @@ describe("mistakeStats", () => {
     const rows = mistakeRows([card("a"), card("b"), card("c")], new Map([["b", state(21)]]));
     expect(mistakeStats(rows)).toEqual({ total: 3, open: 2, mastered: 1 });
   });
+});
+
+test("repeated mistake count is labelled as patterns, not games", () => {
+  expect(summaryText(4, 2)).toBe("4 wiederholte Fehlerstellen in 2 Partien gefunden");
 });

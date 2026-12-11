@@ -256,7 +256,7 @@ describe("Train", () => {
   });
 
   test("while solving there is no eval bar and no engine work – it gives nothing away", async () => {
-    const evaluate = vi.fn(async () => ({ whiteWin: 0.7, text: "+1,2" }));
+    const evaluate = vi.fn(async () => ({ whiteWin: 0.7, text: "+1,2", label: "Bewertung +1,2" }));
     render(<Train cards={[trap]} deps={deps({ evaluate })} />);
     await waitFor(() => expect(movable()).toBe(true));
     await new Promise(r => setTimeout(r, 20));
@@ -265,7 +265,7 @@ describe("Train", () => {
   });
 
   test("after solving the eval bar appears below the board", async () => {
-    const evaluate = vi.fn(async () => ({ whiteWin: 0.7, text: "+1,2" }));
+    const evaluate = vi.fn(async () => ({ whiteWin: 0.7, text: "+1,2", label: "Bewertung +1,2" }));
     render(<Train cards={[trap]} deps={deps({ evaluate, explainMs: 1 })} />);
     await waitFor(() => expect(movable()).toBe(true));
     move("f3d4");
@@ -427,7 +427,7 @@ describe("Train", () => {
   });
 
   test("the eval bar rates the freely played position", async () => {
-    const evaluate = vi.fn(async () => ({ whiteWin: 0.5, text: "0,0" }));
+    const evaluate = vi.fn(async () => ({ whiteWin: 0.5, text: "0,0", label: "Bewertung 0,0" }));
     render(<Train cards={[trap]} deps={deps({ evaluate, explainMs: 1 })} />);
     await waitFor(() => expect(movable()).toBe(true));
     move("f3d4");

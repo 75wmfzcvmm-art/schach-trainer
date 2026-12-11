@@ -28,7 +28,7 @@ test("lists the variations and walks through one with explanations and warnings"
 });
 
 test("play runs through the variation; the eval bar shows the evaluation", async () => {
-  const evaluate = vi.fn(async () => ({ whiteWin: 0.55, text: "+0,3" }));
+  const evaluate = vi.fn(async () => ({ whiteWin: 0.55, text: "+0,3", label: "Bewertung +0,3" }));
   render(<VariationExplorer notes={notes} color="white" name="Italian Game" Board={FakeBoard} evaluate={evaluate} stepMs={5} />);
   fireEvent.click(screen.getByRole("button", { name: "Giuoco Piano" }));
   expect(await screen.findByRole("meter", { name: "Bewertung +0,3" })).toBeTruthy();

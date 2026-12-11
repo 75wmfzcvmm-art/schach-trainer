@@ -72,6 +72,11 @@ test("offline gives German error", async () => {
   await expect(activateEntry(SLUG)).rejects.toThrow(/Internet/);
 });
 
+test("non-JSON pack response gives a German error", async () => {
+  setFetcher(async () => new Response("<html>Fehler</html>", { status: 200 }));
+  await expect(fetchIndex()).rejects.toThrow("Das Kartenpaket ist beschädigt.");
+});
+
 import { setFetchTimeout } from "../src/data/packs";
 
 test("a hanging server times out with a German message", async () => {

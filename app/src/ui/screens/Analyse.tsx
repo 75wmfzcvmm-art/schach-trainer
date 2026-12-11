@@ -2,7 +2,7 @@
 import { Chess } from "chess.js";
 import { BookmarkX, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Lightbulb, RefreshCw, RotateCcw, Save, Search, SkipForward, Swords } from "lucide-preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import { evalText, judgeRetry, nextMistakeIndex, verdictLabel } from "../../core/analysisNav";
+import { evalLabel, evalText, judgeRetry, nextMistakeIndex, verdictLabel } from "../../core/analysisNav";
 import { loadBook, type Book } from "../../core/book";
 import { fetchRecentGames, idbMonthCache, type GameSummary } from "../../core/chesscom";
 import { winChance, type Verdict } from "../../core/classify";
@@ -152,7 +152,7 @@ export function GameView({ game, deps, onBack }: { game: GameSummary; deps: Game
         ))}
       </div>
       <div class="board-row">
-        <EvalBar whiteWin={whiteWin} text={move ? evalText(move.evalWhite) : ""} orientation={me} />
+        <EvalBar whiteWin={whiteWin} text={move ? evalText(move.evalWhite) : ""} label={move ? evalLabel(move.evalWhite) : undefined} orientation={me} />
         <div class="grow">
           <Board fen={boardFen} orientation={me} lastMove={!retry && move ? [move.uci.slice(0, 2), move.uci.slice(2, 4)] : undefined}
             badge={!retry && move ? { square: move.uci.slice(2, 4), kind: move.verdict as BadgeKind } : null} arrows={arrows}

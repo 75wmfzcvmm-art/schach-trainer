@@ -27,3 +27,11 @@ export function evalText(e: { cp?: number; mate?: number }): string {
   const v = (e.cp ?? 0) / 100;
   return `${v > 0 ? "+" : ""}${v.toFixed(1).replace(".", ",")}`;
 }
+
+/** Ausgeschriebene Bewertung für Bildschirmleser: nennt bei Matt die Seite, nach dem Matt nur „Matt“. */
+export function evalLabel(e: { cp?: number; mate?: number }): string {
+  if (e.mate === undefined) return `Bewertung ${evalText(e)}`;
+  if (e.mate === 0) return "Matt";
+  const n = Math.abs(e.mate);
+  return `${e.mate > 0 ? "Weiß" : "Schwarz"} setzt ${n === 1 ? "im nächsten Zug" : `in ${n} Zügen`} matt`;
+}

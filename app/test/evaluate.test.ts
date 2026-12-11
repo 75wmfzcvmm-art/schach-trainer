@@ -14,12 +14,12 @@ test("black to move: the engine's view is turned to white's view", () => {
   const e = evaluationFrom([{ moves: ["e7e5"], cp: 50 }], AFTER_E4);
   expect(e.text).toBe("-0,5");
   expect(e.whiteWin).toBeLessThan(0.5);
-  expect(evaluationFrom([{ moves: ["d8h4"], mate: 2 }], AFTER_E4)).toEqual({ whiteWin: 0, text: "-M2" });
+  expect(evaluationFrom([{ moves: ["d8h4"], mate: 2 }], AFTER_E4)).toEqual({ whiteWin: 0, text: "-M2", label: "Schwarz setzt in 2 Zügen matt" });
 });
 
 test("checkmate and stalemate need no engine lines", () => {
-  expect(evaluationFrom([], "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3")).toEqual({ whiteWin: 0, text: "#" });
-  expect(evaluationFrom([], "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1")).toEqual({ whiteWin: 0.5, text: "0,0" });
+  expect(evaluationFrom([], "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3")).toEqual({ whiteWin: 0, text: "#", label: "Matt" });
+  expect(evaluationFrom([], "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1")).toMatchObject({ whiteWin: 0.5, text: "0,0" });
 });
 
 test("the same position is analysed only once; failures are not remembered", async () => {

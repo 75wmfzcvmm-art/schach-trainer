@@ -523,7 +523,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
             onMove={(f, t) => void onMove(f, t)} hint={hintSquares} />
         </div>
         {rating && evaluation && evaluation !== "error" && (
-          <EvalBar horizontal whiteWin={evaluation.whiteWin} text={evaluation.text} orientation={card.side} />
+          <EvalBar horizontal whiteWin={evaluation.whiteWin} text={evaluation.text} label={evaluation.label} orientation={card.side} />
         )}
       </div>
       {reviewing && (

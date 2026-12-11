@@ -94,8 +94,8 @@ describe("findRepeatedMistakes", () => {
   });
 
   test("summary text names found and games", () => {
-    expect(summaryText(3, 100)).toBe("3 wiederholte Fehler in 100 Partien gefunden");
-    expect(summaryText(1, 30)).toBe("1 wiederholter Fehler in 30 Partien gefunden");
+    expect(summaryText(3, 100)).toBe("3 wiederholte Fehlerstellen in 100 Partien gefunden");
+    expect(summaryText(1, 30)).toBe("1 wiederholte Fehlerstelle in 30 Partien gefunden");
     expect(summaryText(0, 30)).toBe("Keine wiederholten Fehler in 30 Partien gefunden – stark!");
   });
 });

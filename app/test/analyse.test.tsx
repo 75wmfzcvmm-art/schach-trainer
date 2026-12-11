@@ -24,6 +24,18 @@ describe("navigation", () => {
     expect(judgeRetry(0.08, false)).toEqual({ accepted: false, label: "Ungenauigkeit" });
     expect(judgeRetry(0.4, false)).toEqual({ accepted: false, label: "Patzer" });
   });
+  test("eval bar keeps the short text and gets a spoken label naming the mating side", async () => {
+    const { evalLabel, evalText } = await import("../src/core/analysisNav");
+    expect(evalText({ mate: 3 })).toBe("M3");
+    expect(evalLabel({ mate: 3 })).toBe("Weiß setzt in 3 Zügen matt");
+    expect(evalLabel({ mate: -1 })).toBe("Schwarz setzt im nächsten Zug matt");
+    expect(evalLabel({ mate: 0 })).toBe("Matt");
+    expect(evalLabel({ cp: 120 })).toBe("Bewertung +1,2");
+  });
+  test("retry accepts every non-error verdict, including great", () => {
+    expect(judgeRetry(0.08, false).accepted).toBe(false);
+    expect(judgeRetry(0.03, false).accepted).toBe(true);
+  });
 });
 
 test("graph click jumps to move", () => {

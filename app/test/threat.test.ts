@@ -23,7 +23,7 @@ test("threat text names piece and target in German", () => {
   const t = describeThreat(fen, [{ moves: ["h5f7"], mate: 1 }]);
   expect(t.arrow).toEqual(["h5", "f7"]);
   expect(t.text).toContain("Dxf7#");
-  expect(t.text).toContain("Matt");
+  expect(t.text).toBe("Der Gegner droht Dxf7# – Matt im nächsten Zug.");
 });
 
 test("threat text for winning material", () => {

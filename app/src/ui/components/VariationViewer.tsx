@@ -91,7 +91,7 @@ function VariationViewer({ notes, color, name, evaluate, Board = RealBoard, step
       </div>
       <div class="board-row">
         {evaluate && evaluation !== "error" && (
-          <EvalBar whiteWin={evaluation?.whiteWin ?? 0.5} text={evaluation?.text ?? ""} orientation={color} />
+          <EvalBar whiteWin={evaluation?.whiteWin ?? 0.5} text={evaluation?.text ?? ""} label={evaluation?.label} orientation={color} />
         )}
         <div class="grow">
           <Board fen={fen} orientation={color} lastMove={last ? [last.slice(0, 2), last.slice(2, 4)] : undefined} movable={null} viewOnly />
