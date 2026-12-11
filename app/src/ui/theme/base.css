@@ -1,5 +1,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; height: 100%; }
+/* Nichts darf die Seite seitlich verbreitern (sonst zoomt iOS die ganze App kleiner) */
+html, body { overflow-x: clip; }
 body {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;

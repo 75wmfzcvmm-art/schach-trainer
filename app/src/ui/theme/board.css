@@ -3,6 +3,8 @@
 .board-wrap .board {
   width: 100%; height: 100%;
   border-radius: 12px; overflow: hidden;
+  /* Safari schneidet die beim Ziehen vergrößerte Figur sonst nicht ab: die Seite wird breiter und das iPhone zoomt heraus */
+  contain: paint; isolation: isolate;
   box-shadow: 0 0 0 3px var(--board-frame), 0 14px 34px rgba(0, 0, 0, 0.35);
 }
 .board .cg-wrap, .board { position: relative; }

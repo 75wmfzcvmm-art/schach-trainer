@@ -255,3 +255,17 @@ test("the training board uses the full screen width", async ({ page }) => {
   const weiter = (await page.getByRole("button", { name: "Weiter" }).boundingBox())!;
   expect(weiter.y + weiter.height).toBeLessThanOrEqual(vh);
 });
+
+test("dragging a piece over the right edge never widens the page", async ({ page }) => {
+  await onboardWithItalian(page);
+  await page.getByRole("button", { name: /Training starten/ }).click();
+  await skipReplay(page);
+  const box = (await page.locator(".board-wrap .board").boundingBox())!;
+  const sq = box.width / 8;
+  await page.mouse.move(box.x + 7.5 * sq, box.y + 6.5 * sq);   // h2
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width + 40, box.y + 4.5 * sq, { steps: 8 });
+  const widths = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth, view: innerWidth }));
+  await page.mouse.up();
+  expect(widths.doc).toBeLessThanOrEqual(widths.view);
+});
