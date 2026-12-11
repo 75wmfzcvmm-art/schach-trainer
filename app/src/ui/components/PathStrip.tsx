@@ -1,4 +1,4 @@
-import { Award, Check, Circle, CircleDot, Crown } from "lucide-preact";
+import { Award, Check, Circle, CircleDot, Crown, Lock } from "lucide-preact";
 import { useLayoutEffect, useRef } from "preact/hooks";
 import { germanName } from "../../core/names";
 import type { ActiveEntry } from "../screens/Home";
@@ -40,11 +40,12 @@ export function PathStrip({ entry, onStation }: { entry: ActiveEntry; onStation:
     </div>
     <div class="path-viewport" ref={strip}>
       <div class="path-track">
-        {path.stations.map((station, i) => <div class="path-step" key={`${station.name}-${i}`}>
+        {path.stations.map((station, i) => <div class={`path-step${station.locked ? " path-step--locked" : ""}`} key={`${station.name}-${i}`}>
           {i > 0 && <span class="path-link" aria-hidden="true" />}
-          <button ref={el => { nodes.current[i] = el; }} type="button" class={`path-node path-node--${station.stage}${path.current === i ? " path-node--current" : ""}`} aria-label={`${germanName(station.name)}: ${STAGE_TEXT[station.stage]}`} aria-current={path.current === i ? "step" : undefined} onClick={() => onStation(i)}>
-            {(() => { const Icon = ICON[station.stage]; return <Icon aria-hidden="true" />; })()}
+          <button ref={el => { nodes.current[i] = el; }} type="button" class={`path-node path-node--${station.stage}${path.current === i ? " path-node--current" : ""}${station.locked ? " path-node--locked" : ""}`} aria-label={station.locked ? `${germanName(station.name)}, gesperrt – frei ab Spielstärke ${station.unlockAt}` : `${germanName(station.name)}: ${STAGE_TEXT[station.stage]}`} aria-current={path.current === i ? "step" : undefined} onClick={() => onStation(i)}>
+            {station.locked ? <Lock aria-hidden="true" /> : (() => { const Icon = ICON[station.stage]; return <Icon aria-hidden="true" />; })()}
           </button>
+          {station.locked && <span class="path-lock-label">ab {station.unlockAt}</span>}
         </div>)}
         <div class="path-step path-step--badge"><span class="path-link" aria-hidden="true" /><span ref={el => { nodes.current[path.stations.length] = el; }} class={`path-goal path-badge--${path.badge ?? "none"}`} aria-hidden="true"><Award /></span></div>
       </div>

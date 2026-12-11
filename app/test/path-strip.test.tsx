@@ -6,8 +6,8 @@ import type { ActiveEntry } from "../src/ui/screens/Home";
 const entry: ActiveEntry = {
   slug: "italian-game-white", name: "Italian Game", color: "white", mastered: 2, total: 5,
   path: { stations: [
-    { name: "Italian Game: Classical Variation", stage: "learned", solid: 1, mastered: 0, total: 2 },
-    { name: "Italian Game: Two Knights Defense", stage: "open", solid: 0, mastered: 0, total: 3 },
+    { name: "Italian Game: Classical Variation", stage: "learned", solid: 1, mastered: 0, total: 2, locked: false, unlockAt: null },
+    { name: "Italian Game: Two Knights Defense", stage: "open", solid: 0, mastered: 0, total: 3, locked: false, unlockAt: null },
   ], current: 1, badge: "silver" },
 };
 

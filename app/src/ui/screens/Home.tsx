@@ -139,7 +139,11 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         <section class="stack stack--sm">
           <h2 class="eyebrow">Dein Weg</h2>
           <div class="path-list">
-            {data.active.map(e => <PathStrip key={e.slug} entry={e} onStation={index => setSelectedStation({ entry: e, index })} />)}
+            {data.active.map(e => <PathStrip key={e.slug} entry={e} onStation={index => {
+              const station = e.path?.stations[index];
+              if (station?.locked) toast(`Wird frei ab Spielstärke ${station.unlockAt}. Deine Stärke steigt, wenn du Puzzles löst – oder stell sie in den Einstellungen höher.`);
+              else setSelectedStation({ entry: e, index });
+            }} />)}
           </div>
         </section>
       )}

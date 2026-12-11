@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/preact";
 import { expect, test, vi } from "vitest";
 import { setLeaderboardConfig, setLeaderboardFetcher } from "../src/core/leaderboard";
 import { backupDue, HomeView, type HomeData } from "../src/ui/screens/Home";
+import { ToastHost } from "../src/ui/components/Feedback";
 
 const base: HomeData = {
   streak: 4, due: 8, fresh: 10, unseen: 0, newPerDay: 10, backupDue: false, hour: 9,
@@ -98,11 +99,22 @@ test("active entries show mastered of total under Dein Weg", () => {
 });
 
 test("clicking a station opens its sheet", () => {
-  const data = { ...base, active: [{ ...base.active[0], path: { stations: [{ name: "Italian Game: Classical Variation", stage: "learned" as const, solid: 2, mastered: 1, total: 3 }], current: null, badge: "bronze" as const } }] };
+  const data = { ...base, active: [{ ...base.active[0], path: { stations: [{ name: "Italian Game: Classical Variation", stage: "learned" as const, solid: 2, mastered: 1, total: 3, locked: false, unlockAt: null }], current: null, badge: "bronze" as const } }] };
   render(<HomeView data={data} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
   fireEvent.click(screen.getByRole("button", { name: "Italienische Partie: Klassische Variante: gelernt" }));
   expect(screen.getByRole("dialog", { name: "Italienische Partie: Klassische Variante" })).toBeTruthy();
   expect(screen.getByText("2 von 3 sitzen")).toBeTruthy();
+});
+
+test("locked stations show a lock, an accessible label and the strength hint", () => {
+  const data = { ...base, active: [{ ...base.active[0], path: { stations: [
+    { name: "Italian Game: Classical Variation", stage: "open" as const, solid: 0, mastered: 0, total: 3, locked: true, unlockAt: 1400 },
+  ], current: null, badge: null } }] };
+  render(<><HomeView data={data} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} /><ToastHost /></>);
+  const button = screen.getByRole("button", { name: "Italienische Partie: Klassische Variante, gesperrt – frei ab Spielstärke 1400" });
+  expect(button.querySelector("svg")).toBeTruthy();
+  fireEvent.click(button);
+  expect(screen.getByRole("status").textContent).toBe("Wird frei ab Spielstärke 1400. Deine Stärke steigt, wenn du Puzzles löst – oder stell sie in den Einstellungen höher.");
 });
 
 import { dbAvailable } from "../src/data/db";

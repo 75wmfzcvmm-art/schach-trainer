@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import { createEmptyCard } from "ts-fsrs";
 import { DEFAULT_SETTINGS, type Settings } from "../src/core/settings";
 import { badgeOf, buildStations, pathView, RARE, stationRanks, stationStage } from "../src/core/path";
+import { buildSession } from "../src/core/scheduler";
 import { MASTERED_STABILITY_DAYS } from "../src/core/config";
 import { SOLID_STABILITY_DAYS } from "../src/core/stage";
 import type { CardState } from "../src/core/state";
@@ -11,6 +12,7 @@ const ENTRY = "italian-game-white";
 const S: Settings = { ...DEFAULT_SETTINGS, entries: [ENTRY] };
 const CLASSICAL = "Italian Game: Classical Variation";
 const TWO_KNIGHTS = "Italian Game: Two Knights Defense";
+const SICILIAN = "Italian Game: Sicilian Defense";
 
 let n = 0;
 function card(variation: string, p: Partial<Card> = {}): Card {
@@ -112,7 +114,7 @@ describe("pathView and ranks", () => {
     const bases = many(3, CLASSICAL);
     const cards = [...bases, card(CLASSICAL, { baseId: bases[0].id })];
     const states = new Map([[bases[0].id, state(SOLID_STABILITY_DAYS)], [bases[1].id, state(MASTERED_STABILITY_DAYS)]]);
-    expect(pathView(cards, states, S, ENTRY).stations[0]).toEqual({ name: CLASSICAL, stage: "open", solid: 2, mastered: 1, total: 4 });
+    expect(pathView(cards, states, S, ENTRY).stations[0]).toMatchObject({ name: CLASSICAL, stage: "open", solid: 2, mastered: 1, total: 4, locked: false, unlockAt: null });
   });
 
   test("a similar position whose base is deselected never keeps its station open", () => {
@@ -129,6 +131,40 @@ describe("pathView and ranks", () => {
     const cards = many(3, CLASSICAL);
     expect(pathView(cards, new Map(cards.map(c => [c.id, state(1)])), S, ENTRY)).toMatchObject({ current: null, badge: "bronze" });
     expect(pathView([], new Map(), S, ENTRY)).toEqual({ stations: [], current: null, badge: null });
+  });
+
+  test("stations locked by strength show their unlock rating", () => {
+    const cards = [...many(6, TWO_KNIGHTS), ...many(5, CLASSICAL), ...many(4, SICILIAN)];
+    const view = pathView(cards, new Map(), { ...S, strength: 800 }, ENTRY);
+    expect(view.stations.map(st => [st.locked, st.unlockAt])).toEqual([[false, null], [false, null], [true, 1000]]);
+    expect(view.current).toBe(0);
+  });
+
+  test("a started station is open even below its normal strength gate", () => {
+    const cards = [...many(6, TWO_KNIGHTS), ...many(5, CLASSICAL), ...many(4, SICILIAN)];
+    const view = pathView(cards, new Map([[cards[11].id, state(1)]]), { ...S, strength: 800 }, ENTRY);
+    expect(view.stations[2]).toMatchObject({ locked: false, unlockAt: null });
+  });
+
+  test("choosing variations opens their stations", () => {
+    const cards = [...many(6, TWO_KNIGHTS), ...many(5, CLASSICAL), ...many(4, SICILIAN)];
+    const settings = { ...S, strength: 800, variations: { [ENTRY]: [CLASSICAL] } };
+    expect(pathView(cards, new Map(), settings, ENTRY).stations[0]).toMatchObject({ locked: false, unlockAt: null });
+  });
+
+  test("the scheduler rare fallback also opens the rare station in the path", () => {
+    const cards = many(2, "Italian Game: Paris Defense");
+    const settings = { ...S, strength: 800, newPerDay: 10 };
+    expect(pathView(cards, new Map(), settings, ENTRY).stations[0]).toMatchObject({ locked: false, unlockAt: null });
+    expect(buildSession(new Date("2026-12-12"), cards, new Map(), settings).map(c => c.id)).toEqual(cards.map(c => c.id));
+  });
+
+  test("the scheduler does not introduce cards from a locked station", () => {
+    const cards = [...many(6, TWO_KNIGHTS), ...many(5, CLASSICAL), ...many(4, SICILIAN)];
+    const settings = { ...S, strength: 800, newPerDay: 20 };
+    const ranks = stationRanks(cards, settings);
+    const lockedIds = new Set(cards.filter(c => ranks.get(c.id) === 2).map(c => c.id));
+    expect(buildSession(new Date("2026-12-12"), cards, new Map(), settings).some(c => lockedIds.has(c.id))).toBe(false);
   });
 
   test("ranks give every card the index of its station within its opening", () => {

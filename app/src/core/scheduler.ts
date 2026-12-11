@@ -3,28 +3,14 @@ import { createEmptyCard, fsrs, generatorParameters, Rating, type Card as FsrsCa
 import type { Settings } from "./settings";
 import type { CardState, Result } from "./state";
 import type { Card } from "./types";
-import { RARE, stationNames, stationRanks } from "./path";
-import { motifInRange, rareUnlocked, unlockedStationCount } from "./strength";
+import { RARE, selectable, stationNames, stationRanks, stationUnlock } from "./path";
+import { motifInRange } from "./strength";
+
+export { matchesSelection } from "./path";
 
 const f = fsrs(generatorParameters({ enable_fuzz: false }));
 const sameDay = (a: Date | null | undefined, b: Date) => !!a && new Date(a).toDateString() === b.toDateString();
 const group = (c: Card) => c.baseId ?? c.id;
-
-export function matchesSelection(c: Card, s: Settings): boolean {
-  if (!s.types.includes(c.type)) return false;
-  if (c.type === "my_mistake") return true;
-  if (!s.entries.includes(c.entry)) return false;
-  const chosen = s.variations[c.entry] ?? [];
-  return !chosen.length || chosen.some(v => c.variation === v || c.variation.startsWith(`${v},`) || c.variation.startsWith(`${v}:`));
-}
-
-function selectable(cards: Card[], states: Map<string, CardState>, s: Settings) {
-  const unique = new Map<string, Card>();
-  for (const c of cards) if (matchesSelection(c, s) && !unique.has(c.id)) unique.set(c.id, c);
-  const pool = [...unique.values()];
-  const fresh = pool.filter(c => !states.has(c.id) && (!c.baseId || !unique.has(c.baseId) || states.has(c.baseId)));
-  return { pool, fresh };
-}
 
 /** Neue Karten der Eröffnungen abwechselnd, damit eine neu gewählte Eröffnung sofort drankommt. */
 function interleave(list: Card[]): Card[] {
@@ -58,19 +44,13 @@ export function buildSession(now: Date, cards: Card[], states: Map<string, CardS
   const ranks = stationRanks(cards, s);
   const names = stationNames(cards, s);
   const rank = (c: Card) => ranks.get(c.id) ?? Number.MAX_SAFE_INTEGER;
-  let allowedStations = unlockedStationCount(s.strength);
-  let unlockRareFallback = false;
+  const { allowedStations, rareOpen } = stationUnlock(fresh, s, ranks, names);
   const canIntroduce = (c: Card) => {
     if (c.type === "motif") return motifInRange(c, s.strength);
     if ((s.variations[c.entry] ?? []).length) return true;
     const r = rank(c);
-    return r < allowedStations && (names.get(c.id) !== RARE || rareUnlocked(s.strength) || unlockRareFallback);
+    return r < allowedStations && (names.get(c.id) !== RARE || rareOpen);
   };
-  // Nie leer laufen lassen: reicht die aktuelle Freigabe nicht für neue Karten, öffne Stationen schrittweise.
-  while (!fresh.some(canIntroduce) && allowedStations < Infinity) {
-    if (fresh.some(c => c.type !== "motif" && !(s.variations[c.entry] ?? []).length && rank(c) >= allowedStations)) allowedStations++;
-    else { unlockRareFallback = true; break; }
-  }
   const ordered = [...fresh].filter(canIntroduce).sort((a, b) => {
     if (a.type === "motif" && b.type === "motif" && a.rating !== undefined && b.rating !== undefined)
       return Math.abs(a.rating - (s.strength + 50)) - Math.abs(b.rating - (s.strength + 50));
