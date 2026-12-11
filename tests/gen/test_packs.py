@@ -48,6 +48,15 @@ def test_pack_drops_duplicates_and_orphan_variants():
     assert len(pack["cards"]) == 2
 
 
+def test_pack_always_discards_motif_cards():
+    motif = copy.deepcopy(raw_cards()[0])
+    motif.type = "motif"
+    report: list[str] = []
+    pack = build_pack(ENTRY, raw_cards() + [motif], OPENINGS, report)
+    assert all(c["type"] != "motif" for c in pack["cards"])
+    assert any("Motive werden separat erzeugt" in line for line in report)
+
+
 def test_index_lists_counts_and_hash(tmp_path):
     write_pack(tmp_path, build_pack(ENTRY, raw_cards(), OPENINGS))
     other = Entry("slav-defense-black", "Slav Defense", "Slav Defense", "black", True)

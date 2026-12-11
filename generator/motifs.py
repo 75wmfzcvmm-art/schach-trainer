@@ -68,12 +68,13 @@ def _lines(path: Path) -> Iterator[str]:
 
 def select_puzzles(csv_path: Path | str, tag: str, color: str,
                    limit: int = config.MOTIF_MAX_PER_ENTRY) -> list[Puzzle]:
-    lo, hi = config.MOTIF_RATING
-    picked: list[Puzzle] = []
+    candidates: list[Puzzle] = []
+    candidate_ids: set[str] = set()
     for row in csv.DictReader(_lines(Path(csv_path))):
         try:
             tags = tuple((row.get("OpeningTags") or "").split())
-            if tag not in tags or not lo <= int(row["Rating"]) <= hi:
+            rating = int(row["Rating"])
+            if tag not in tags:
                 continue
             gid, ply = game_ref(row["GameUrl"])
             moves = row["Moves"].split()
@@ -85,10 +86,29 @@ def select_puzzles(csv_path: Path | str, tag: str, color: str,
         own = len(moves[1::2])
         if solver != color or not config.MIN_OWN_MOVES <= own <= config.MAX_OWN_MOVES:
             continue
-        picked.append(Puzzle(row["PuzzleId"], row["FEN"], moves, int(row["Rating"]), int(row["Popularity"]),
-                             gid, ply, tags, row["GameUrl"], tuple((row.get("Themes") or "").split())))
-    picked.sort(key=lambda p: (-p.popularity, p.id))
-    return picked[:limit]
+        puzzle_id = row["PuzzleId"]
+        if puzzle_id in candidate_ids:
+            continue
+        candidate_ids.add(puzzle_id)
+        candidates.append(Puzzle(puzzle_id, row["FEN"], moves, rating, int(row["Popularity"]),
+                                 gid, ply, tags, row["GameUrl"], tuple((row.get("Themes") or "").split())))
+    lo, hi = config.MOTIF_RATING
+    narrow = sorted((p for p in candidates if lo <= p.rating <= hi), key=lambda p: (-p.popularity, p.id))
+    picked = narrow[:limit]
+    if len(narrow) >= config.MOTIF_MIN_PER_ENTRY or len(picked) >= limit:
+        return picked
+
+    seen = {p.id for p in picked}
+    for fallback_lo, fallback_hi in config.MOTIF_RATING_FALLBACK:
+        expanded = sorted((p for p in candidates if fallback_lo <= p.rating <= fallback_hi and p.id not in seen),
+                          key=lambda p: (-p.popularity, p.id))
+        needed = min(limit - len(picked), max(0, config.MOTIF_MIN_PER_ENTRY - len(picked)))
+        additions = expanded[:needed]
+        picked.extend(additions)
+        seen.update(p.id for p in additions)
+        if len(picked) >= config.MOTIF_MIN_PER_ENTRY or len(picked) >= limit:
+            break
+    return picked
 
 
 def fetch_histories(game_ids: list[str], post: Callable | None = None, sleep: Callable = time.sleep,

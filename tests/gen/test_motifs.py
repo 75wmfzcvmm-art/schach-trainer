@@ -29,8 +29,34 @@ def test_ply_from_game_url_anchor():
 
 def test_select_filters_rating_ply_color_and_length():
     picked = select_puzzles(FIX / "puzzles_sample.csv", "Italian_Game", "black")
-    assert [p.id for p in picked] == ["P1", "P5"]          # nach Beliebtheit, ohne P2 (Rating), P3 (Zug 21), P4 (1 Zug)
+    assert [p.id for p in picked] == ["P1", "P5", "P2"]  # enges Band zuerst, dann P2 aus dem ersten Fallback
     assert select_puzzles(FIX / "puzzles_sample.csv", "Italian_Game", "white") == []
+
+
+def test_select_puzzles_fallback_fills_widest_bands_without_duplicates(monkeypatch):
+    import io
+    import generator.motifs as motifs
+
+    header = "PuzzleId,FEN,Moves,Rating,RatingDeviation,Popularity,NbPlays,Themes,GameUrl,OpeningTags,DailyDate\n"
+    template = "P{id},r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4,f3e5 d8g5 e5f7 g5g2 e5f7 g5g2,{rating},75,{pop},5000,advantage,https://lichess.org/AbCdEf12/black#7,Italian_Game,\n"
+    rows = [template.format(id=i, rating=rating, pop=100 - i) for i, rating in enumerate([1300, 1500, 900, 1700, 700], 1)]
+    monkeypatch.setattr(motifs, "_lines", lambda _: iter(io.StringIO(header + "".join(rows))))
+    monkeypatch.setattr(motifs.config, "MOTIF_MIN_PER_ENTRY", 4)
+    monkeypatch.setattr(motifs.config, "MOTIF_RATING_FALLBACK", [(1000, 1600), (800, 1800)])
+    picked = motifs.select_puzzles("ignored.csv", "Italian_Game", "black")
+    assert [p.id for p in picked] == ["P1", "P2", "P3", "P4"]
+
+
+def test_enough_narrow_band_keeps_previous_popularity_selection(monkeypatch):
+    import io
+    import generator.motifs as motifs
+
+    header = "PuzzleId,FEN,Moves,Rating,RatingDeviation,Popularity,NbPlays,Themes,GameUrl,OpeningTags,DailyDate\n"
+    template = "{id},r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4,f3e5 d8g5 e5f7 g5g2 e5f7 g5g2,{rating},75,{pop},5000,advantage,https://lichess.org/AbCdEf12/black#7,Italian_Game,\n"
+    text = header + template.format(id="A", rating=1300, pop=20) + template.format(id="B", rating=1400, pop=99) + template.format(id="C", rating=1500, pop=100)
+    monkeypatch.setattr(motifs, "_lines", lambda _: iter(io.StringIO(text)))
+    monkeypatch.setattr(motifs.config, "MOTIF_MIN_PER_ENTRY", 2)
+    assert [p.id for p in motifs.select_puzzles("ignored.csv", "Italian_Game", "black")] == ["B", "A"]
 
 
 def test_fetch_batches_of_300():

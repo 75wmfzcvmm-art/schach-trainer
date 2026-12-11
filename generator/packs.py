@@ -23,12 +23,16 @@ def _path_to_task(c: Card) -> list[str]:
     return c.history + ([c.setup_move] if c.setup_move else [])
 
 
-def build_pack(entry: Entry, cards: list[Card], openings: list[Opening], report: list[str] | None = None) -> dict:
+def build_pack(entry: Entry, cards: list[Card], openings: list[Opening], report: list[str] | None = None,
+               allow_motifs: bool = False) -> dict:
     report = report if report is not None else []
     kept: dict[str, Card] = {}
     # „Falle vermeiden“ erklärt dieselbe Stellung oft besser als ein schlichter Schlüsselzug-Satz.
     avoid_text = {task_epd(c.fen, c.setup_move): c.explain for c in cards if c.type == "trap_avoid" and c.explain}
     for c in sorted(cards, key=lambda c: c.base_id is not None):     # Grundkarten zuerst
+        if c.type == "motif" and not allow_motifs:
+            report.append(f"{c.id}: verworfen – Motive werden separat erzeugt")
+            continue
         if c.id in kept:
             continue
         c.entry, c.opening_name = entry.slug, entry.name

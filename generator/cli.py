@@ -52,13 +52,6 @@ def generate_entry(entry: Entry, explorer, engine, openings, puzzles: Path | Non
             f"{sum(c.works for c in similar)} geht, {sum(not c.works for c in similar)} geht nicht")
         cards += similar
         save(cards)
-    if puzzles:
-        picked = select_puzzles(puzzles, opening_tag(entry.opening), entry.color)
-        histories = fetch_histories([p.game_id for p in picked], token=load_token(ROOT / ".env"))
-        motifs = motif_cards(picked, histories)
-        log(f"  Motive: {len(motifs)} von {len(picked)} Puzzles")
-        cards += motifs
-        save(cards)
     return cards
 
 
@@ -109,7 +102,7 @@ def run_motifs(entries: list[Entry], out_dir: Path, openings, puzzles: Path, cat
                 histories = fetch_histories([p.game_id for p in picked], token=load_token(ROOT / ".env"))
                 cards = motif_cards(picked, histories)
             report: list[str] = []
-            pack = build_pack(entry, [c for c in cards if c.type == "motif"], openings, report)
+            pack = build_pack(entry, [c for c in cards if c.type == "motif"], openings, report, allow_motifs=True)
             if pack["cards"]:
                 write_motif_pack(out_dir, pack)
                 print(f"{entry.slug}: {len(pack['cards'])} Motive")
@@ -219,7 +212,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "generate":
             entries = catalog if args.all else [e for e in catalog if e.repertoire] if args.repertoire \
                 else [by_slug[slug]]
-            return run_generate(entries, args.out, openings, explorer, engine, args.puzzles, catalog=catalog)
+            if args.puzzles:
+                print("Motive werden separat mit dem Befehl motifs erzeugt", file=sys.stderr)
+            return run_generate(entries, args.out, openings, explorer, engine, None, catalog=catalog)
         return measure_similar(by_slug[slug], openings, explorer, engine, args.report)
     finally:
         engine.close()
