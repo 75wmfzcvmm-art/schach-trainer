@@ -140,7 +140,7 @@ cg-board square.hint { background: rgba(0, 0, 0, 0.07); }
 
 /* Felder, über die Gambi gerade spricht: ganz in Blau, Nachbarfelder als eine Fläche mit runden Außenecken.
    Dieselbe Farbe unterstreicht die Feldnamen im Text. */
-cg-board square.focus, .mini-sq--focus::after { background: var(--sky); animation: sq-focus-in var(--t-mid) var(--ease-out); }
+cg-board square.focus, .mini-sq--focus::after { background: color-mix(in srgb, var(--sky) 55%, transparent); animation: sq-focus-in var(--t-mid) var(--ease-out); }
 .mini-sq--focus::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 .mini-sq--focus > piece { z-index: 1; }
 cg-board square.focus.r-tl, .mini-sq--focus.r-tl::after { border-top-left-radius: 30%; }
