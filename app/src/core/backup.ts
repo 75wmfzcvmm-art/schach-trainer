@@ -1,5 +1,6 @@
 /** Sicherung als Datei: Lernstand, eigene Karten (Meine Fehler), Einstellungen, Fortschritt (Design §9.6). */
 import { getCards, getMeta, getState, getStates, putCards, putMeta, putState, type CardState } from "../data/db";
+import { loadLessonsDone, restoreLessonsDone } from "./lessons";
 import { loadSettings, saveSettings, withCurrentTypes, type Settings } from "./settings";
 import { applyMigration, migrateOld, parseOldBackup } from "./migrate";
 import { mergeProgress, type Progress } from "./progress";
@@ -18,6 +19,8 @@ interface BackupV2 {
   progress: Progress;
   /** Eintrag in der Rangliste (geheime Kennung), damit er mit dem Gerät nicht verloren geht. */
   player?: unknown;
+  /** Erledigte Grundlagen-Lektionen. */
+  lessonsDone?: string[];
 }
 
 const DATE_KEYS = ["due", "last_review", "introduced"] as const;
@@ -38,6 +41,7 @@ export async function exportBackup(): Promise<Blob> {
     settings: await loadSettings(),
     progress: (await getMeta<Progress>("progress")) ?? { days: [] },
     player: (await getMeta("player")) ?? null,
+    lessonsDone: await loadLessonsDone(),
   };
   await putMeta("lastBackup", data.exported);
   return new Blob([JSON.stringify(data)], { type: "application/json" });
@@ -104,5 +108,6 @@ export async function importBackup(json: unknown, getCatalog?: () => Promise<Pac
   const progress = (await getMeta<Progress>("progress")) ?? { days: [] };
   await putMeta("progress", mergeProgress(progress, b.progress));
   if (b.player && !(await getMeta("player"))) await putMeta("player", b.player);
+  await restoreLessonsDone(b.lessonsDone);
   return { states, mistakes: mistakes.length, settings };
 }

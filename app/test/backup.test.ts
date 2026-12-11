@@ -103,3 +103,21 @@ test("a new backup where trap cards were switched off keeps them off", async () 
   await importBackup({ kind: "muster-trainer-backup", version: 2, exported: "2026-12-01T00:00:00Z", states: [], mistakes: [], settings: { ...DEFAULT_SETTINGS, types: ["line"] }, progress: { days: [] } });
   expect((await loadSettings()).types).toEqual(["line"]);
 });
+
+test("finished lessons travel with the backup and are merged on restore", async () => {
+  const { markLessonDone, loadLessonsDone } = await import("../src/core/lessons");
+  await markLessonDone("zentrum");
+  const json = JSON.parse(await (await exportBackup()).text());
+  expect(json.lessonsDone).toEqual(["zentrum"]);
+  await resetDb();
+  await markLessonDone("dame");
+  await importBackup(json);
+  expect([...(await loadLessonsDone())].sort()).toEqual(["dame", "zentrum"]);
+});
+
+test("an old backup without lessons leaves finished lessons alone", async () => {
+  const { markLessonDone, loadLessonsDone } = await import("../src/core/lessons");
+  await markLessonDone("tempo");
+  await importBackup({ kind: "muster-trainer-backup", version: 2, exported: "2026-12-01T00:00:00Z", states: [], mistakes: [], settings: { ...DEFAULT_SETTINGS }, progress: { days: [] } });
+  expect(await loadLessonsDone()).toEqual(["tempo"]);
+});
