@@ -42,6 +42,12 @@ test("migration from old idb keeps progress and selection", async ({ page }) => 
   await seedOldDatabases(page, oldBackup);
   await page.goto("./");
   await expect(page.getByText("Dein bisheriger Lernstand wurde übernommen.")).toBeVisible();
+  // Bisherige Nutzer sehen das Tutorial der neuen Fassung (TOUR_VERSION) einmal – die Auswahl bleibt erhalten
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await page.getByRole("button", { name: "Ich kenne schon ein paar" }).click();
+  await page.getByRole("button", { name: /Weiter mit \d+ Eröffnung/ }).click();
+  await page.getByRole("button", { name: "10 Min. · normal" }).click();
+  await page.getByRole("button", { name: "Los geht’s" }).click();
   await expect(page.getByRole("heading", { name: "Heute" })).toBeVisible();
   await expect(page.getByText("Dein Weg")).toBeVisible();
   const migrated = await page.evaluate(() => new Promise<number>(ok => {

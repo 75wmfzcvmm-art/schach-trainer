@@ -4,9 +4,9 @@ import { loadSettings } from "./settings";
 /**
  * Version von Vorstellungsvideo und Tutorial. Hochzählen, wenn beides neu ist:
  * Dann sieht jeder – auch wer die App schon nutzt – beides beim nächsten Öffnen einmal. Der Lernstand bleibt.
- * Auf 2 erst zusammen mit dem neuen Video (app/public/intro/vorstellung.mp4) hochzählen.
+ * Fassung 2: Video vom 11.12.2026 (Fragebogen, Spielstärke, Grundlagen, Dein Weg, Motive). Nächste Fassung nur zusammen mit neuem Video.
  */
-export const TOUR_VERSION = 1;
+export const TOUR_VERSION = 2;
 
 /**
  * Gesehene Version; früher wurde nur „true“ gespeichert, das war Version 1.
