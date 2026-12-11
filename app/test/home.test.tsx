@@ -89,11 +89,20 @@ test("the leaderboard is no longer on the home screen", async () => {
   }
 });
 
-test("active entries show mastered of total", () => {
+test("active entries show mastered of total under Dein Weg", () => {
   render(<HomeView data={base} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
   expect(screen.getByText("12 von 40 gemeistert")).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "Dein Weg" })).toBeTruthy();
   expect(screen.getByLabelText("Serie: 4 Tage")).toBeTruthy();
   expect(screen.getAllByRole("img", { name: /^Figur: / }).length).toBeGreaterThan(0);
+});
+
+test("clicking a station opens its sheet", () => {
+  const data = { ...base, active: [{ ...base.active[0], path: { stations: [{ name: "Italian Game: Classical Variation", stage: "learned" as const, solid: 2, mastered: 1, total: 3 }], current: null, badge: "bronze" as const } }] };
+  render(<HomeView data={data} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  fireEvent.click(screen.getByRole("button", { name: "Italienische Partie: Klassische Variante: gelernt" }));
+  expect(screen.getByRole("dialog", { name: "Italienische Partie: Klassische Variante" })).toBeTruthy();
+  expect(screen.getByText("2 von 3 sitzen")).toBeTruthy();
 });
 
 import { dbAvailable } from "../src/data/db";

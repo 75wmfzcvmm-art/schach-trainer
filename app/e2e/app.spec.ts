@@ -43,7 +43,7 @@ test("migration from old idb keeps progress and selection", async ({ page }) => 
   await page.goto("./");
   await expect(page.getByText("Dein bisheriger Lernstand wurde übernommen.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Heute" })).toBeVisible();
-  await expect(page.getByText("Aktiv trainiert")).toBeVisible();
+  await expect(page.getByText("Dein Weg")).toBeVisible();
   const migrated = await page.evaluate(() => new Promise<number>(ok => {
     const r = indexedDB.open("muster-trainer");
     r.onsuccess = () => { const q = r.result.transaction("states").objectStore("states").count(); q.onsuccess = () => ok(q.result); };

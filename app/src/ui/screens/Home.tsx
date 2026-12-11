@@ -11,18 +11,18 @@ import { downloadBackup } from "../backupActions";
 import { Button } from "../components/Button";
 import { Coach } from "../components/Coach";
 import { EmptyState, Skeleton, toast } from "../components/Feedback";
-import { ProgressRing } from "../components/ProgressRing";
-import { OpeningCharacter } from "../components/OpeningCharacter";
+import { pathView, type PathView } from "../../core/path";
+import { PathStrip } from "../components/PathStrip";
+import { StationSheet } from "../components/StationSheet";
 import { StorageNotice } from "../components/StorageNotice";
 import { StreakFlame } from "../components/StreakFlame";
 import { navigate } from "../router";
 import { extraToday, learnMore, moreCount, startTraining } from "../training";
 import { buildSession, unseenCount } from "../../core/scheduler";
-import { germanName } from "../../core/names";
 import { entryStats } from "../useCatalog";
 import { LESSONS, loadLessonsDone } from "../../core/lessons";
 
-export interface ActiveEntry { slug: string; name: string; color: Side; mastered: number; total: number }
+export interface ActiveEntry { slug: string; name: string; color: Side; mastered: number; total: number; path?: PathView }
 export interface HomeData {
   streak: number; due: number; fresh: number; backupDue: boolean; hour: number; active: ActiveEntry[];
   /** noch nie geübte Karten der gewählten Eröffnungen (auch über das Tageslimit hinaus) */
@@ -65,6 +65,7 @@ export const greeting = (h: number) => (h >= 4 && h < 11 ? "Guten Morgen" : h >=
 export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgress, onBasics }: {
   data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void; onMore?: () => void; onProgress?: () => void; onBasics?: () => void;
 }) {
+  const [selectedStation, setSelectedStation] = useState<{ entry: ActiveEntry; index: number } | null>(null);
   const total = data.due + data.fresh;
   const more = moreCount(data.newPerDay);
   return (
@@ -136,20 +137,13 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
 
       {data.active.length > 0 && (
         <section class="stack stack--sm">
-          <h2 class="eyebrow">Aktiv trainiert</h2>
-          <div class="panel active-list">
-            {data.active.map(e => (
-              <button class="active-row" onClick={onOpenings}>
-                <ProgressRing value={e.total ? e.mastered / e.total : 0} label={`${e.mastered} von ${e.total} gemeistert`} size={40} stroke={5} />
-                <div class="grow">
-                  <span class="active-row__name"><OpeningCharacter slug={e.slug} color={e.color} name={germanName(e.name)} size={26} /> {germanName(e.name)}</span>
-                  <span class="faint">{e.mastered} von {e.total} gemeistert</span>
-                </div>
-              </button>
-            ))}
+          <h2 class="eyebrow">Dein Weg</h2>
+          <div class="path-list">
+            {data.active.map(e => <PathStrip key={e.slug} entry={e} onStation={index => setSelectedStation({ entry: e, index })} />)}
           </div>
         </section>
       )}
+      {selectedStation && <StationSheet entry={selectedStation.entry} station={selectedStation.entry.path!.stations[selectedStation.index]} onClose={() => setSelectedStation(null)} />}
     </main>
   );
 }
@@ -176,6 +170,7 @@ async function loadHome(): Promise<HomeData> {
     active: settings.entries.map(slug => ({
       slug, name: names.get(slug)?.name ?? slug, color: names.get(slug)?.color ?? "white",
       mastered: stats[slug]?.mastered ?? 0, total: stats[slug]?.total ?? 0,
+      path: pathView(cards, states, settings, slug),
     })),
   };
 }
