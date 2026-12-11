@@ -41,12 +41,13 @@ export const movable = (page: Page) => page.locator(".board cg-board").waitFor()
 export async function onboardWithItalian(page: Page) {
   await page.goto("./");
   await page.getByRole("button", { name: "Weiter" }).click();
+  await page.getByRole("button", { name: "Ich kenne schon ein paar" }).click();
   await page.getByRole("button", { name: /Italienische Partie, Weiß/ }).click();
   await page.getByRole("button", { name: "Trainieren" }).click();
   await page.getByText("Wird trainiert").waitFor();
   await page.getByRole("button", { name: "Fertig" }).click();
   await page.getByRole("button", { name: /Weiter mit 1 Eröffnung/ }).click();
-  await page.getByRole("button", { name: /^Normal: 10 Karten/ }).click();
+  await page.getByRole("button", { name: "10 Min. · normal" }).click();
   await page.getByRole("button", { name: "Los geht’s" }).click();
 }
 

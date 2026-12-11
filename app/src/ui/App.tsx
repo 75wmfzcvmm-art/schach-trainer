@@ -56,7 +56,13 @@ function Shell() {
         onDone={() => { void markIntroSeen().catch(() => undefined).finally(() => setIntro(false)); }} />
     </div>
   );
-  if (onboard && view !== "kit") return <div class="app"><Onboarding onDone={() => { setOnboard(false); navigate("home"); }} /><ToastHost /></div>;
+  if (onboard && view !== "kit") return <div class="app"><Onboarding onDone={experience => {
+    setOnboard(false);
+    if (experience === "beginner") {
+      location.hash = "#/basics/zentrum";
+      navigate("basics");
+    } else navigate("home");
+  }} /><ToastHost /></div>;
   const tabbed = view !== "train" && view !== "done";
   return (
     <div class="app">

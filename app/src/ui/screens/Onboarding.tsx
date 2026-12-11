@@ -1,11 +1,13 @@
 import { ArrowRight, Share, SquarePlus } from "lucide-preact";
-import { useState } from "preact/hooks";
-import { loadSettings } from "../../core/settings";
+import { useEffect, useRef, useState } from "preact/hooks";
+import { experienceFromRating } from "../../core/plan";
+import { fetchRapidRating } from "../../core/chesscom";
+import { loadSettings, saveSettings } from "../../core/settings";
 import { say } from "../../core/voice";
 import { getMeta, putMeta } from "../../data/db";
 import { Button } from "../components/Button";
 import { Coach } from "../components/Coach";
-import { DailyGoalChoice } from "../components/DailyGoalChoice";
+import { MinutesChoice } from "../components/MinutesChoice";
 import { useCatalog } from "../useCatalog";
 import { OpeningsGrid } from "./Openings";
 
@@ -18,14 +20,46 @@ export const markOnboarded = () => putMeta("onboarded", true);
 
 const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
 
-export function Onboarding({ onDone }: { onDone: () => void }) {
+export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (experience: "beginner" | "known") => void; rating?: (name: string) => Promise<number | null> }) {
   const [step, setStep] = useState(0);
+  const [experience, setExperience] = useState<"beginner" | "known">("known");
+  const [username, setUsername] = useState("");
+  const [ratingMessage, setRatingMessage] = useState("");
+  const [busy, setBusy] = useState(false);
   const [hello] = useState(() => say("welcome"));
   const catalog = useCatalog();
-  const finish = async () => { await markOnboarded(); onDone(); };
+  const recommendationsApplied = useRef(false);
+  useEffect(() => {
+    if (step !== 2 || experience !== "beginner" || !catalog.index || recommendationsApplied.current) return;
+    recommendationsApplied.current = true;
+    for (const slug of ["italian-game-white", "scandinavian-defense-black"]) {
+      if (catalog.index.entries.some(e => e.slug === slug) && !catalog.active.includes(slug)) void catalog.toggle(slug);
+    }
+  }, [step, experience, catalog.index, catalog.active, catalog.toggle]);
+  const finish = async () => { await markOnboarded(); onDone(experience); };
+  const chooseExperience = async (value: "beginner" | "known") => {
+    setExperience(value);
+    await saveSettings({ ...(await loadSettings()), experience: value });
+    setStep(2);
+  };
+  const assess = async () => {
+    if (!username.trim()) return;
+    setBusy(true); setRatingMessage("");
+    try {
+      const result = await rating(username);
+      if (result === null) setRatingMessage("Konnte keine Wertung finden – wähl einfach selbst.");
+      else {
+        const value = experienceFromRating(result);
+        setExperience(value);
+        setRatingMessage(`Deine Schnellschach-Wertung: ${result}`);
+        await saveSettings({ ...(await loadSettings()), experience: value, chesscomUser: username.trim() });
+      }
+    } catch { setRatingMessage("Konnte keine Wertung finden – wähl einfach selbst."); }
+    finally { setBusy(false); }
+  };
   return (
     <main class="screen screen--full stack onboarding">
-      <div class="dots" aria-hidden="true">{[0, 1, 2, 3].map(i => <span class={i === step ? "on" : ""} />)}</div>
+      <div class="dots" aria-hidden="true">{[0, 1, 2, 3, 4].map(i => <span class={i === step ? "on" : ""} />)}</div>
       {step === 0 && (
         <div class="stack onboarding__hero">
           <h1 class="title-xl">Eröffnungen, die sitzen.</h1>
@@ -36,24 +70,37 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
       )}
       {step === 1 && (
         <div class="stack">
+          <h1 class="title-lg">Wie gut kennst du Eröffnungen?</h1>
+          <Button variant={experience === "beginner" ? "primary" : "secondary"} size="lg" block onClick={() => void chooseExperience("beginner")}>Ich fange gerade an</Button>
+          <Button variant={experience === "known" ? "primary" : "secondary"} size="lg" block onClick={() => void chooseExperience("known")}>Ich kenne schon ein paar</Button>
+          <details class="stack stack--sm">
+            <summary>Mit chess.com-Namen einschätzen</summary>
+            <label class="stack stack--sm">chess.com-Name<input class="input" aria-label="chess.com-Name" value={username} onInput={e => setUsername((e.target as HTMLInputElement).value)} /></label>
+            <Button disabled={busy || !username.trim()} onClick={() => void assess()}>{busy ? "Wird eingeschätzt …" : "Einschätzen"}</Button>
+            {ratingMessage && <p role="status" class="muted">{ratingMessage}</p>}
+          </details>
+        </div>
+      )}
+      {step === 2 && (
+        <div class="stack">
           <h1 class="title-lg">Was spielst du?</h1>
           <p class="muted">Tippe eine oder mehrere Eröffnungen an. Du kannst das später jederzeit ändern.</p>
+          {experience === "beginner" && <p class="muted">Für Anfänger empfohlen: Italienische Partie (Weiß) und Skandinavische Verteidigung (Schwarz) – schon ausgewählt.</p>}
           <OpeningsGrid catalog={catalog} query="" />
           <div class="sticky-cta">
-            <Button variant="primary" size="lg" block disabled={!catalog.active.length} onClick={() => setStep(2)}>
+            <Button variant="primary" size="lg" block disabled={!catalog.active.length} onClick={() => setStep(3)}>
               {catalog.active.length ? `Weiter mit ${catalog.active.length} Eröffnung${catalog.active.length > 1 ? "en" : ""}` : "Wähle mindestens eine"}
             </Button>
           </div>
         </div>
       )}
-      {step === 2 && (
+      {step === 3 && (
         <div class="stack onboarding__hero">
-          <h1 class="title-lg">Wie viel pro Tag?</h1>
-          <p class="muted">Dein Tagesziel. Du kannst es später in den Einstellungen ändern.</p>
-          <DailyGoalChoice onChosen={() => setStep(3)} />
+          <h1 class="title-lg">Wie viel Zeit hast du am Tag?</h1>
+          <MinutesChoice onChosen={() => setStep(4)} />
         </div>
       )}
-      {step === 3 && (
+      {step === 4 && (
         <div class="stack onboarding__hero">
           <h1 class="title-lg">Leg die App auf deinen Home-Bildschirm</h1>
           {isIos() ? (
