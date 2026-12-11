@@ -386,3 +386,4 @@
 
 /* Feldname im Erklärtext – passt zum blauen Ring auf dem Brett */
 .sq-ref { font-weight: 850; text-decoration: underline 2px var(--sky); text-underline-offset: 3px; text-decoration-skip-ink: none; }
+.onboarding__subtitle { margin-top: 12px; }

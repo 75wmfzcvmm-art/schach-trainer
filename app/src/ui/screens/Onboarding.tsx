@@ -99,8 +99,10 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
       )}
       {step === 3 && (
         <div class="stack onboarding__hero">
-          <h1 class="title-lg">Wie viel Zeit hast du am Tag?</h1>
+          {/* Erst die Stärke: die Zeitwahl führt sofort weiter */}
+          <h1 class="title-lg">Wie stark spielst du?</h1>
           <Stepper label="Spielstärke" hint="Puzzles und neue Varianten richten sich danach. Steigt von selbst, wenn du gut löst." value={strength} min={600} max={2400} step={100} onChange={v => { setStrength(v); void loadSettings().then(s => saveSettings({ ...s, strength: v })); }} />
+          <h2 class="title-lg onboarding__subtitle">Wie viel Zeit hast du am Tag?</h2>
           <MinutesChoice onChosen={() => setStep(4)} />
         </div>
       )}
