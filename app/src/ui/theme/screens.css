@@ -95,9 +95,10 @@
 .path-badge--silver { border-color: var(--text-3); background: var(--text-3); }
 .path-badge--gold { border-color: var(--brass); background: var(--brass); }
 .path-badge--none { border-style: dashed; background: var(--surface-3); }
-.path-viewport { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+.path-viewport { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
 .path-viewport::-webkit-scrollbar { display: none; }
-.path-track { display: flex; align-items: center; width: max-content; min-width: 100%; padding: 4px 18px; }
+/* Oben/unten Platz für den Ring der aktuellen Station (3 px + 2 px Abstand), sonst schneidet der Streifen ihn ab. */
+.path-track { display: flex; align-items: center; width: max-content; min-width: 100%; padding: 8px 18px; }
 .path-step { position: relative; display: flex; align-items: center; }
 .path-node, .path-goal { scroll-snap-align: center; }
 .path-link { display: block; width: 25px; height: 2px; background: var(--line-strong); }

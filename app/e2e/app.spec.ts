@@ -283,3 +283,15 @@ test("a beginner can move a piece in the first basics lesson task", async ({ pag
   await play(page, "e2e4");
   await expect(page.getByRole("button", { name: "Nächste Lektion" })).toBeVisible();
 });
+
+test("the ring around the current path station is not clipped by the strip", async ({ page }) => {
+  await servePacks(page);
+  await onboardWithItalian(page);
+  await page.locator(".path-node--current").waitFor();
+  const m = await page.evaluate(() => {
+    const v = document.querySelector(".path-viewport")!.getBoundingClientRect();
+    const n = document.querySelector(".path-node--current")!.getBoundingClientRect();
+    return { top: n.top - 5 >= v.top, bottom: n.bottom + 5 <= v.bottom };
+  });
+  expect(m).toEqual({ top: true, bottom: true });
+});
