@@ -3,6 +3,7 @@ import { createEmptyCard, fsrs, generatorParameters, Rating, type Card as FsrsCa
 import type { Settings } from "./settings";
 import type { CardState, Result } from "./state";
 import type { Card } from "./types";
+import { stationRanks } from "./path";
 
 const f = fsrs(generatorParameters({ enable_fuzz: false }));
 const sameDay = (a: Date | null | undefined, b: Date) => !!a && new Date(a).toDateString() === b.toDateString();
@@ -52,9 +53,13 @@ export function buildSession(now: Date, cards: Card[], states: Map<string, CardS
   for (const c of pool) if (c.baseId && sameDay(states.get(c.id)?.last_review, now)) busy.add(group(c));
   for (const c of due) if (c.baseId) busy.add(group(c));
 
-  const bases = interleave(fresh.filter(c => !c.baseId));
-  const works = interleave(fresh.filter(c => c.baseId && c.works));
-  const fails = interleave(fresh.filter(c => c.baseId && !c.works));
+  // Je Eröffnung die aktuelle Station des Wegs zuerst (stabile Sortierung: innerhalb einer Station Paketreihenfolge)
+  const ranks = stationRanks(cards, s);
+  const rank = (c: Card) => ranks.get(c.id) ?? Number.MAX_SAFE_INTEGER;
+  const ordered = [...fresh].sort((a, b) => rank(a) - rank(b));
+  const bases = interleave(ordered.filter(c => !c.baseId));
+  const works = interleave(ordered.filter(c => c.baseId && c.works));
+  const fails = interleave(ordered.filter(c => c.baseId && !c.works));
   const take = (list: Card[]): Card | undefined => {
     while (list.length) {
       const c = list.shift()!;

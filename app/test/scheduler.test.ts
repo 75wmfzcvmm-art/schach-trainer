@@ -152,3 +152,29 @@ describe("SessionQueue", () => {
     expect(q.progress.total).toBe(1);
   });
 });
+
+describe("path order", () => {
+  const BIG = "Italian Game: Two Knights Defense", SMALL = "Italian Game: Classical Variation";
+  test("new cards come from the first station before the next", () => {
+    const small = Array.from({ length: 3 }, () => card({ variation: SMALL }));
+    const big = Array.from({ length: 4 }, () => card({ variation: BIG }));
+    const session = buildSession(NOW, [...small, ...big], new Map(), { ...S, newPerDay: 5 });
+    expect(session.map(c => c.variation)).toEqual([BIG, BIG, BIG, BIG, SMALL]);
+  });
+
+  test("once the first station is seen, its similar positions do not block the next station", () => {
+    const big = Array.from({ length: 3 }, () => card({ variation: BIG }));
+    const small = Array.from({ length: 3 }, () => card({ variation: SMALL }));
+    const states = new Map(big.map(c => [c.id, st(new Date("2026-12-09"))]));
+    const similar = card({ variation: BIG, baseId: big[0].id });
+    const session = buildSession(NOW, [...big, similar, ...small], states, { ...S, newPerDay: 1 });
+    expect(session.map(c => c.id)).toEqual([small[0].id]);
+  });
+
+  test("two openings stay interleaved", () => {
+    const a = Array.from({ length: 3 }, () => card({ variation: BIG }));
+    const b = Array.from({ length: 3 }, () => card({ entry: "slav-defense-black", variation: "Slav Defense" }));
+    const s = { ...S, entries: ["italian-game-white", "slav-defense-black"], newPerDay: 2 };
+    expect(buildSession(NOW, [...a, ...b], new Map(), s).map(c => c.entry)).toEqual(["italian-game-white", "slav-defense-black"]);
+  });
+});
