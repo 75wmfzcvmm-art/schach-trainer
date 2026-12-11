@@ -44,7 +44,15 @@ function badgeStyle(square: string, orientation: Side) {
 
 const destsKey = (m: Map<string, string[]> | undefined) => (m ? [...m].map(([k, v]) => `${k}:${v.join(",")}`).join(" ") : "");
 
-export function Board({ fen, orientation, movable, lastMove, arrows = [], badge, check, onMove, animationMs, viewOnly = false, hint = [] }: BoardProps) {
+/**
+ * chessground bindet Berührung und Ziehen nur beim Aufbau – und nur, wenn das Brett nicht viewOnly ist.
+ * Wechselt viewOnly (z. B. Lektion: Erklärfolien → Aufgabe), wird das Brett darum neu aufgebaut.
+ */
+export function Board(props: BoardProps) {
+  return <BoardView key={props.viewOnly ? "view" : "play"} {...props} />;
+}
+
+function BoardView({ fen, orientation, movable, lastMove, arrows = [], badge, check, onMove, animationMs, viewOnly = false, hint = [] }: BoardProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const el = useRef<HTMLDivElement>(null);
   const hover = useRef<HTMLDivElement>(null);

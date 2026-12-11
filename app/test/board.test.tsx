@@ -100,3 +100,14 @@ test("the big board draws its own coordinates above the pieces instead of chessg
   expect((Chessground as unknown as { mock: { calls: [unknown, { coordinates: boolean }][] } }).mock.calls.at(-1)![1].coordinates).toBe(false);
   expect(container.querySelectorAll(".board-wrap .coord--file")).toHaveLength(8);
 });
+
+test("a view-only board that becomes playable is rebuilt, so touches and drags work (lesson slides → task)", async () => {
+  const { Chessground } = await import("chessground");
+  const { rerender } = render(<Board fen={START} orientation="white" movable={null} viewOnly />);
+  rerender(<Board fen={START} orientation="white" movable={{ color: "white", dests: dests() }} />);
+  const configs = vi.mocked(Chessground).mock.calls.map(([, c]) => c?.viewOnly);
+  expect(configs).toEqual([true, false]);
+  expect(api.destroy).toHaveBeenCalled(); // das alte Anzeigebrett wird abgebaut
+  const last = api.set.mock.calls.filter(([c]) => "fen" in c).at(-1)![0];
+  expect(last.movable.color).toBe("white");
+});

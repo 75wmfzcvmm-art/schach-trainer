@@ -269,3 +269,17 @@ test("dragging a piece over the right edge never widens the page", async ({ page
   await page.mouse.up();
   expect(widths.doc).toBeLessThanOrEqual(widths.view);
 });
+
+test("a beginner can move a piece in the first basics lesson task", async ({ page }) => {
+  await servePacks(page);
+  await page.goto("./");
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await page.getByRole("button", { name: "Ich fange gerade an" }).click();
+  await page.getByRole("button", { name: /Weiter mit/ }).click();
+  await page.getByRole("button", { name: "10 Min. · normal" }).click();
+  await page.getByRole("button", { name: "Los geht’s" }).click();
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Weiter", exact: true }).click();
+  await expect(page.getByText("Jetzt du")).toBeVisible();
+  await play(page, "e2e4");
+  await expect(page.getByRole("button", { name: "Nächste Lektion" })).toBeVisible();
+});
