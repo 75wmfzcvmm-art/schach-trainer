@@ -4,7 +4,9 @@ import type { Side } from "../../core/types";
 import { playClip } from "../../core/voice";
 import guide from "../../data/guide.json";
 import { Button } from "./Button";
+import { squaresIn } from "../../core/squares";
 import { MiniBoard } from "./MiniBoard";
+import { SquareText } from "./SquareText";
 import { OpeningCharacter, personaName } from "./OpeningCharacter";
 
 export interface GuideMove { uci: string; san: string; goal: string; say: string }
@@ -40,6 +42,8 @@ export function OpeningGuide({ slug, color, name, timing = TIMING }: { slug: str
   }, [auto, step]);
   if (!g) return null;
   const cur = step > 0 ? g.moves[step - 1] : null;
+  const said = cur ? cur.goal : g.intro;
+  const focus = squaresIn(said);
   return (
     <section class="guide" role="region" aria-label="So funktioniert die Eröffnung">
       <div class="guide__head">
@@ -50,10 +54,10 @@ export function OpeningGuide({ slug, color, name, timing = TIMING }: { slug: str
         </div>
       </div>
       <div class="guide__text guide__bubble" aria-live="polite">
-        {cur ? <><strong class="guide__san">{cur.san}</strong><p>{cur.goal}</p></> : <p>{g.intro}</p>}
+        {cur && <strong class="guide__san">{cur.san}</strong>}<p><SquareText text={said} /></p>
       </div>
       <div class="guide__board">
-        <MiniBoard moves={g.moves.slice(0, step).map(m => m.uci)} orientation={color} label={`Stellung nach ${cur?.san ?? "dem Start"}`} size={176} />
+        <MiniBoard moves={g.moves.slice(0, step).map(m => m.uci)} orientation={color} label={`Stellung nach ${cur?.san ?? "dem Start"}${focus.length ? `, markiert: ${focus.join(", ")}` : ""}`} size={176} focus={focus} />
       </div>
       <div class="guide__nav">
         <button class="icon-btn" aria-label="Voriger Zug" disabled={step === 0} onClick={() => { setAuto(false); go(step - 1); }}><ChevronLeft /></button>

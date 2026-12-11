@@ -22,6 +22,8 @@ export interface BoardProps {
   viewOnly?: boolean;
   /** Unmerkliche Hilfe: diese Felder einen Hauch dunkler (z. B. die Figur, die ziehen soll). */
   hint?: string[];
+  /** Felder, über die Gambi gerade spricht: deutlich sichtbarer Ring (anders als die unauffällige Hilfe `hint`). */
+  focus?: string[];
 }
 
 const BRUSH = { red: "red", green: "green", blue: "blue" } as const;
@@ -52,7 +54,7 @@ export function Board(props: BoardProps) {
   return <BoardView key={props.viewOnly ? "view" : "play"} {...props} />;
 }
 
-function BoardView({ fen, orientation, movable, lastMove, arrows = [], badge, check, onMove, animationMs, viewOnly = false, hint = [] }: BoardProps) {
+function BoardView({ fen, orientation, movable, lastMove, arrows = [], badge, check, onMove, animationMs, viewOnly = false, hint = [], focus = [] }: BoardProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const el = useRef<HTMLDivElement>(null);
   const hover = useRef<HTMLDivElement>(null);
@@ -113,9 +115,11 @@ function BoardView({ fen, orientation, movable, lastMove, arrows = [], badge, ch
     if (wrap.current) wrap.current.dataset.movable = moveColor ?? "none";
   }, [fen, movableConfig]);
 
-  const hintKey = hint.join(",");
+  const hintKey = `${hint.join(",")}|${focus.join(",")}`;
   useEffect(() => {
-    api.current?.set({ highlight: { lastMove: true, check: true, custom: new Map(hint.map(k => [k as Key, "hint"])) } });
+    const custom = new Map<Key, string>(hint.map(k => [k as Key, "hint"]));
+    for (const k of focus) custom.set(k as Key, custom.has(k as Key) ? "hint focus" : "focus");
+    api.current?.set({ highlight: { lastMove: true, check: true, custom } });
   }, [hintKey]);
 
   const arrowsKey = JSON.stringify(arrows);

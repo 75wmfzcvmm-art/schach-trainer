@@ -12,7 +12,13 @@ export function boardFromMoves(moves: string[], fen?: string): Sq[] {
   return game.board().flat().map(p => (p ? { color: p.color === "w" ? "white" : "black", role: ROLE[p.type] } : null));
 }
 
-export function MiniBoard({ moves, fen, orientation, label, size }: { moves: string[]; fen?: string; orientation: Side; label: string; size?: number }) {
+const squareName = (i: number) => `${"abcdefgh"[i % 8]}${8 - Math.floor(i / 8)}`;
+
+export function MiniBoard({ moves, fen, orientation, label, size, focus = [] }: {
+  moves: string[]; fen?: string; orientation: Side; label: string; size?: number;
+  /** Felder, über die gerade gesprochen wird (Ring). */
+  focus?: string[];
+}) {
   const squares = boardFromMoves(moves, fen);
   const order = orientation === "white" ? squares.map((_, i) => i) : squares.map((_, i) => 63 - i);
   return (
@@ -20,7 +26,8 @@ export function MiniBoard({ moves, fen, orientation, label, size }: { moves: str
       {order.map(i => {
         const dark = (Math.floor(i / 8) + (i % 8)) % 2 === 1;
         const p = squares[i];
-        return <div key={i} class={`mini-sq ${dark ? "mini-sq--dark" : ""}`}>{p && <piece class={`${p.color} ${p.role}`} />}</div>;
+        const name = squareName(i);
+        return <div key={i} data-square={name} class={`mini-sq${dark ? " mini-sq--dark" : ""}${focus.includes(name) ? " mini-sq--focus" : ""}`}>{p && <piece class={`${p.color} ${p.role}`} />}</div>;
       })}
       <BoardCoords orientation={orientation} />
     </div>

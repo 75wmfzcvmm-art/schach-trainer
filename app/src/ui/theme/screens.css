@@ -383,3 +383,6 @@
 .stage-help__dot { flex: 0 0 10px; width: 10px; height: 10px; min-width: 10px; margin-top: 5px; border-radius: var(--r-pill); }
 @media (prefers-reduced-motion: reduce) { .forecast__bar { transition: none; } }
 
+
+/* Feldname im Erklärtext – passt zum blauen Ring auf dem Brett */
+.sq-ref { font-weight: 850; text-decoration: underline 2px var(--sky); text-underline-offset: 3px; text-decoration-skip-ink: none; }

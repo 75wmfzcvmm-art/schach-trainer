@@ -11,6 +11,8 @@ import { Board as RealBoard, type BoardProps } from "./Board";
 import { Button } from "./Button";
 import { germanVariant } from "../../core/names";
 import { EvalBar } from "./EvalBar";
+import { squaresIn } from "../../core/squares";
+import { SquareText } from "./SquareText";
 
 const STEP_MS = 3000;
 const START = new Chess().fen();
@@ -83,6 +85,10 @@ function VariationViewer({ notes, color, name, evaluate, Board = RealBoard, step
   const cur = noteAt(i);
   const mine = i >= 0 && (fens[i].split(" ")[1] === "w") === (color === "white");
   const last = variation.moves[i];
+  // Nur Felder aus der Erklärung selbst – nicht aus den Zugnamen davor („Auf 1…e5 antwortest du …“).
+  const focus = cur?.why ? squaresIn(cur.why) : [];
+  const sentence = cur ? noteSentence(cur, noteAt(i - 1), mine) : "";
+  const whyAt = cur?.why ? sentence.lastIndexOf(cur.why) : -1;
   return (
     <section class="viewer stack stack--sm" aria-label={`Variante ${shortName(variation.name, name)}`}>
       <div class="row row--between">
@@ -94,11 +100,13 @@ function VariationViewer({ notes, color, name, evaluate, Board = RealBoard, step
           <EvalBar whiteWin={evaluation?.whiteWin ?? 0.5} text={evaluation?.text ?? ""} label={evaluation?.label} orientation={color} />
         )}
         <div class="grow">
-          <Board fen={fen} orientation={color} lastMove={last ? [last.slice(0, 2), last.slice(2, 4)] : undefined} movable={null} viewOnly />
+          <Board fen={fen} orientation={color} lastMove={last ? [last.slice(0, 2), last.slice(2, 4)] : undefined} movable={null} viewOnly focus={focus} />
         </div>
       </div>
       <div class="guide__bubble viewer__text" aria-live="polite">
-        {cur ? <p>{noteSentence(cur, noteAt(i - 1), mine)}</p> : <p>Tippe auf ▶, um die Variante Zug für Zug zu sehen.</p>}
+        {cur ? (
+          <p>{whyAt < 0 ? sentence : <>{sentence.slice(0, whyAt)}<SquareText text={cur.why!} />{sentence.slice(whyAt + cur.why!.length)}</>}</p>
+        ) : <p>Tippe auf ▶, um die Variante Zug für Zug zu sehen.</p>}
         {cur && mine && cur.warn?.length ? (
           <div class="viewer__warn">
             <strong><TriangleAlert aria-hidden="true" /> Vorsicht</strong>
