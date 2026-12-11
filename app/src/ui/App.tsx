@@ -9,6 +9,7 @@ import { TabBar } from "./components/TabBar";
 import { currentView, navigate } from "./router";
 import { AnalyseScreen } from "./screens/Analyse";
 import { HomeScreen } from "./screens/Home";
+import { BasicsScreen } from "./screens/Basics";
 import { IntroVideo, markIntroSeen, shouldShowIntro } from "./screens/Intro";
 import { Kit } from "./screens/Kit";
 import { Onboarding, shouldOnboard } from "./screens/Onboarding";
@@ -66,6 +67,7 @@ function Shell() {
               : view === "analyse" ? <AnalyseScreen />
                 : view === "ranking" && leaderboardEnabled() ? <RankingScreen />
                 : view === "settings" ? <SettingsScreen />
+                  : view === "basics" ? <BasicsScreen />
                 : view === "progress" ? <ProgressScreen />
                   : <HomeScreen />}
       {tabbed && <TabBar current={view} onSelect={navigate} />}

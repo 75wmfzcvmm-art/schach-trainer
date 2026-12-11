@@ -311,6 +311,15 @@
 .mistake-row a { color: var(--sky); font-weight: 600; }
 
 /* Fortschritt */
+.basics-screen { gap: 16px; }
+.basics-list { gap: 0; padding: 4px 12px; }
+.basics-row { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 10px; min-height: 56px; padding: 8px 4px; color: inherit; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.basics-row:last-child { border-bottom: 0; }
+.basics-row__number { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-pill); background: var(--surface-3); font-weight: 900; }
+.basics-row__done { display: grid; place-items: center; color: var(--mint); }
+.basics-row__done svg { width: 20px; height: 20px; }
+.basics-flow > .board-wrap { width: 100%; }
+.basics-flow p { margin: 0; line-height: 1.5; }
 .home__progress { align-self: center; }
 .progress-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .progress-tile { display: grid; justify-items: center; gap: 2px; padding: 14px 8px; text-align: center; }
