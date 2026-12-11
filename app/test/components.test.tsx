@@ -64,3 +64,17 @@ test("Badge has accessible German label", () => {
   render(<Badge kind="blunder" />);
   expect(screen.getByLabelText("Patzer")).toBeTruthy();
 });
+
+test("Coach glossary terms reveal their explanation", async () => {
+  render(<Coach mood="neutral" text="Das Zentrum ist wichtig." glossary />);
+  const term = screen.getByRole("button", { name: "Zentrum" });
+  expect(term.getAttribute("aria-expanded")).toBe("false");
+  fireEvent.click(term);
+  expect(screen.getByText(/^Zentrum: die vier Felder/)).toBeTruthy();
+  expect(term.getAttribute("aria-expanded")).toBe("true");
+});
+
+test("Coach without glossary has no term buttons", () => {
+  render(<Coach mood="neutral" text="Das Zentrum ist wichtig." />);
+  expect(screen.queryByRole("button")).toBeNull();
+});

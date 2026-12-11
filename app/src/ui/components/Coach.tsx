@@ -1,4 +1,6 @@
 import { Gambi, type Mood } from "./Gambi";
+import { useEffect, useState } from "preact/hooks";
+import { GLOSSARY, splitGlossary } from "../../core/glossary";
 
 export type { Mood } from "./Gambi";
 
@@ -15,11 +17,19 @@ export function pickPhrase(mood: Mood, rnd: () => number = Math.random): string 
   return list[Math.min(list.length - 1, Math.floor(rnd() * list.length))];
 }
 
-export function Coach({ mood, text }: { mood: Mood; text: string }) {
+export function Coach({ mood, text, glossary = false }: { mood: Mood; text: string; glossary?: boolean }) {
+  const [openTerm, setOpenTerm] = useState<string | null>(null);
+  useEffect(() => setOpenTerm(null), [text]);
+  const explanation = GLOSSARY.find(entry => entry.term === openTerm);
   return (
     <div class={`coach coach--${mood}`} role="status" aria-live="polite">
       <div class="coach__avatar"><Gambi mood={mood} size={56} /></div>
-      <div class="coach__bubble" key={text}>{text}</div>
+      <div>
+        <div class="coach__bubble" key={text}>{glossary ? splitGlossary(text).map(part => typeof part === "string" ? part : (
+          <button type="button" class="term" aria-expanded={openTerm === part.term} onClick={() => setOpenTerm(openTerm === part.term ? null : part.term)}>{part.word}</button>
+        )) : text}</div>
+        {glossary && explanation && <p class="term-help">{explanation.term}: {explanation.text}</p>}
+      </div>
     </div>
   );
 }

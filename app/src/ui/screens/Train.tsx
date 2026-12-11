@@ -33,6 +33,8 @@ import { nextReviewText, STAGE_LABEL, type Stage } from "../../core/stage";
 export interface TrainSummary { total: number; correct: number; ms: number; newlyMastered: number }
 
 export interface TrainDeps {
+  /** Aktiviert Erklärungen zu Schachbegriffen für Anfänger. */
+  beginner?: boolean;
   grade(card: Card, result: Result, elapsedMs: number): Promise<{ mastered: boolean; due?: Date; stage?: Stage }>;
   threat(fen: string): Promise<{ arrow: [string, string]; text: string }>;
   exists(id: string): boolean;
@@ -512,7 +514,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
           {card.gameUrl && <a href={card.gameUrl} target="_blank" rel="noopener noreferrer">Partie ansehen</a>}
         </p>
       )}
-      <div class="train__coach"><Coach mood={coach.mood} text={coach.text || " "} /></div>
+      <div class="train__coach"><Coach mood={coach.mood} text={coach.text || " "} glossary={deps.beginner} /></div>
       <div class="train__actions">
         {phase === "replay" && <Button size="lg" block icon={<SkipForward />} onClick={skip}>Überspringen</Button>}
         {(phase === "play") && card.history.length > 0 && <Button variant="ghost" icon={<RotateCcw />} onClick={replayAgain}>Nochmal ansehen</Button>}

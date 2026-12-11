@@ -63,6 +63,7 @@ export async function trainDeps(): Promise<TrainDeps> {
     if (n) for (const [k, v] of Object.entries(n.notes)) if (!notes.has(k)) notes.set(k, v);
   }
   return {
+    beginner: settings.experience === "beginner",
     exists: id => ids.has(id),
     async grade(card, result, ms) {
       const before = await getState(card.id);

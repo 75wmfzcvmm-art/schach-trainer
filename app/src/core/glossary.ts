@@ -27,3 +27,28 @@ export const GLOSSARY: GlossaryEntry[] = [
   { term: "Opfer", forms: ["opfer", "opfert", "opfern", "geopfert"],
     text: "man gibt absichtlich Material her, um dafür einen Angriff oder einen anderen Vorteil zu bekommen." },
 ];
+
+export type GlossaryPart = string | { word: string; term: string };
+
+/** Teilt Text an den ersten ganzwortigen Vorkommen der Glossarbegriffe. */
+export function splitGlossary(text: string): GlossaryPart[] {
+  const found = new Set<string>();
+  const parts: GlossaryPart[] = [];
+  const word = /[\p{L}]+/gu;
+  let cursor = 0;
+  for (const match of text.matchAll(word)) {
+    const value = match[0];
+    const start = match.index;
+    const end = start + value.length;
+    if (start > 0 && /[\p{L}]/u.test(text[start - 1])) continue;
+    if (end < text.length && /[\p{L}]/u.test(text[end])) continue;
+    const entry = GLOSSARY.find(item => !found.has(item.term) && item.forms.some(form => form.toLocaleLowerCase("de") === value.toLocaleLowerCase("de")));
+    if (!entry) continue;
+    if (start > cursor) parts.push(text.slice(cursor, start));
+    parts.push({ word: text.slice(start, end), term: entry.term });
+    cursor = end;
+    found.add(entry.term);
+  }
+  if (cursor < text.length || parts.length === 0) parts.push(text.slice(cursor));
+  return parts;
+}

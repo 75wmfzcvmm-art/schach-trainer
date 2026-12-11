@@ -176,6 +176,8 @@ body:has(cg-board piece.dragging) .gambi, body:has(cg-board piece.dragging) .gam
 }
 .coach--happy .coach__bubble { background: var(--mint-soft); color: var(--mint); }
 .coach--warn .coach__bubble { background: var(--coral-soft); color: var(--coral); }
+.term { display: inline; border: 0; padding: 3px 1px; min-height: 28px; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.term-help { margin: 6px 0 0; padding: 8px 10px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text-2); font-size: 13px; line-height: 1.4; }
 @keyframes bubble-in { from { opacity: 0; transform: translateY(6px) scale(0.96); } to { opacity: 1; transform: none; } }
 
 /* ---------- Abzeichen ---------- */
