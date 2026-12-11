@@ -96,3 +96,12 @@ export function stationRanks(cards: Card[], s: Settings): Map<string, number> {
   }
   return ranks;
 }
+
+export function stationNames(cards: Card[], s: Settings): Map<string, string> {
+  const names = new Map<string, string>();
+  for (const entry of new Set(cards.map(c => c.entry))) {
+    if (!entry) continue;
+    buildStations(cards, entry, s).forEach(st => { for (const id of st.cardIds) names.set(id, st.name); });
+  }
+  return names;
+}

@@ -206,6 +206,9 @@
         "themes": {
           "type": "array",
           "items": { "type": "string" }
+        },
+        "rating": {
+          "type": "integer"
         }
       }
     }

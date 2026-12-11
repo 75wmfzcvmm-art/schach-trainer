@@ -10,7 +10,8 @@ import { dayKey } from "../core/progress";
 import { loadNotes, noteKey, type MoveNote } from "../data/notes";
 import { currentStreak, isMastered, recordSolved } from "../core/progress";
 import { buildSession, grade } from "../core/scheduler";
-import { loadSettings } from "../core/settings";
+import { loadSettings, saveSettings } from "../core/settings";
+import { updateStrength } from "../core/strength";
 import { moveTimings } from "../core/speed";
 import { describeThreat } from "../core/threat";
 import { explainWhy, nullMove } from "../core/why";
@@ -60,6 +61,8 @@ export async function startTraining(): Promise<void> {
 export async function trainDeps(): Promise<TrainDeps> {
   const settings = await loadSettings();
   const ids = new Set((await getCards()).map(c => c.id));
+  // Spielstärke zählt nur den ersten Versuch je Puzzle und Sitzung (nicht die Wiederholungen nach einem Fehler).
+  const rated = new Set<string>();
   const streakBefore = await currentStreak();
   const initialCombo = await loadCombo();
   // Zug-Erklärungen der gewählten Eröffnungen aus dem Gerät (ohne Abruf – die kommen mit den Paketen)
@@ -74,6 +77,11 @@ export async function trainDeps(): Promise<TrainDeps> {
     idea: card => ideaFor(IDEAS, card.entry, card.variation),
     exists: id => ids.has(id),
     async grade(card, result, ms) {
+      if (card.type === "motif" && card.rating !== undefined && !rated.has(card.id)) {
+        rated.add(card.id);
+        const current = await loadSettings();
+        await saveSettings({ ...current, strength: updateStrength(current.strength, card.rating, result === "correct" || result === "playable") });
+      }
       const before = await getState(card.id);
       const next = grade(before, result, ms, settings, new Date());
       await putState(card.id, next);

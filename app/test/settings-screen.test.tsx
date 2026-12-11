@@ -17,6 +17,13 @@ test("changing value persists immediately", async () => {
   await waitFor(async () => expect((await loadSettings()).types).not.toContain("trap_avoid"));
 });
 
+test("strength can be changed in steps of 100", async () => {
+  render(<SettingsScreen />);
+  fireEvent.click(await screen.findByRole("button", { name: "Spielstärke: mehr" }));
+  await waitFor(async () => expect((await loadSettings()).strength).toBe(1300));
+  expect(screen.getByText("Puzzles und neue Varianten richten sich danach. Steigt von selbst, wenn du gut löst.")).toBeTruthy();
+});
+
 test("limits are enforced", async () => {
   await saveSettings({ ...DEFAULT_SETTINGS, newPerDay: 50, failRatio: 0 });
   render(<SettingsScreen />);

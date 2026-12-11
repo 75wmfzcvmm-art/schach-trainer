@@ -20,6 +20,7 @@ function cardProblem(c: unknown): string | null {
   if (typeof c.works !== "boolean") return "geht/geht nicht";
   if (c.explain !== undefined && typeof c.explain !== "string") return "Erklärung";
   if (c.themes !== undefined && (!Array.isArray(c.themes) || !c.themes.every(t => typeof t === "string"))) return "Themen";
+  if (c.rating !== undefined && (c.type !== "motif" || typeof c.rating !== "number" || !Number.isFinite(c.rating))) return "Wertung";
   return null;
 }
 

@@ -12,6 +12,7 @@ test("settings defaults match spec", () => {
     failRatio: 0.15, timeMode: false, timeLimitSec: 20,
     chesscomUser: "", gameCount: 100, excludeBullet: false, sound: true, gambiVoice: true, moveSpeed: 3, evalBar: true,
     vibration: true, dailyGoal: 10, experience: "known",
+    strength: 1200,
   });
 });
 
@@ -24,6 +25,15 @@ test("load merges saved values over defaults", async () => {
   const s = await loadSettings();
   expect(s.newPerDay).toBe(5);
   expect(s.gameCount).toBe(100);
+});
+
+test("old settings derive strength from experience and saved strength is clamped", async () => {
+  await putMeta("settings", { experience: "beginner" });
+  expect((await loadSettings()).strength).toBe(800);
+  await putMeta("settings", { experience: "known" });
+  expect((await loadSettings()).strength).toBe(1200);
+  await putMeta("settings", { strength: 2500.4 });
+  expect((await loadSettings()).strength).toBe(2400);
 });
 
 test("old saved types get trap avoidance enabled", async () => {

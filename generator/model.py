@@ -5,7 +5,7 @@ PACK_VERSION = 4
 
 _CAMEL = {"opening_name": "openingName", "setup_move": "setupMove", "base_id": "baseId", "game_url": "gameUrl"}
 _SNAKE = {v: k for k, v in _CAMEL.items()}
-_OPTIONAL = ("pattern", "game_url", "mistake", "explain", "themes")
+_OPTIONAL = ("pattern", "game_url", "mistake", "explain", "themes", "rating")
 
 
 @dataclass
@@ -29,6 +29,7 @@ class Card:
     mistake: dict | None = None
     explain: str | None = None       # Was ist hier die Falle/Idee? (ab Format v4)
     themes: list[str] | None = None
+    rating: int | None = None
 
 
 def card_to_json(card: Card) -> dict:

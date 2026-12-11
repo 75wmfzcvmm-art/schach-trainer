@@ -1,66 +1,66 @@
 {
  "italian-game-white": {
-  "hash": "af8d35f770806ca90b6efcf76f94d67a6e7858060ec043f2c42c75dc80d64f2f",
-  "count": 100
+  "hash": "e6df50465302e7abb6b3f70bac41c95dca0509701808ceb2713c734906952e3a",
+  "count": 240
  },
  "sicilian-defense-alapin-variation-white": {
-  "hash": "1f285eece43c6239e768de3166c2bd1546226235c5210878e16772e142d3caca",
-  "count": 100
+  "hash": "aaa5e1db0c1e9695a1fdc935ed7d8434d25d8409731eb8e2ebc3bc289810ed63",
+  "count": 240
  },
  "french-defense-advance-variation-white": {
-  "hash": "1d9cf9706755ad7aa438a3e4f6c97f14c5beba5c0c2d9d30fdf6f75f534482d9",
-  "count": 100
+  "hash": "6745bd07a937c0d7d83036e881656d180360eb560e3c7aea4f9fddcf679f418e",
+  "count": 240
  },
  "caro-kann-defense-advance-variation-white": {
-  "hash": "6ca78ddc92ba6371d76901b8f9f5c8beb6de90b7aaf1261933c15d554bcf3d57",
-  "count": 100
+  "hash": "69382815165bdba04e4f63da940efd20961166e2dd2c7023851231c93b5fd524",
+  "count": 240
  },
  "london-system-white": {
-  "hash": "89feb48e122b6de39d0ee711216937badf1345461a7ca7759d88bc521d15a9d5",
-  "count": 99
+  "hash": "2e82b2f8f1f905815fcdf18c8ea8f39dd5d3bd550cd168e4628de6719e6f93f8",
+  "count": 240
  },
  "queens-gambit-white": {
-  "hash": "97e4ff1438463701008a54e263cdb9b3b4af877005cad8412f1626db7488133d",
-  "count": 49
+  "hash": "44d89d87e58d6f0933dfec598ada239cc9fb679007f4bfd8b2b1e33d8bd2ffc7",
+  "count": 71
  },
  "scotch-game-white": {
-  "hash": "48ff7ef5d5db9fcc8ec5f261922eaea3f03e58fa43115ec713abd7f08d9efb8a",
-  "count": 100
+  "hash": "ff52b57543ef42589fc20a8eb1ea567775094fab96ade65905b757f746618caa",
+  "count": 240
  },
  "vienna-game-white": {
-  "hash": "3f5cd4b0cefdcb8449e84824eeae264ae16d531f68d5bf95036b6662b9076007",
-  "count": 100
+  "hash": "cdb7e196ee7a033d5f246feaa82a1649f114e72ba6fadfa29853449ca84abef3",
+  "count": 240
  },
  "caro-kann-defense-black": {
-  "hash": "77c06a8e41c903da50dcdbbc6efa592fb9d876913bd87a21d7b0673e871a0520",
-  "count": 100
+  "hash": "579e01dea66b3aca491667daedf1d9ac8947b8329ed13b92566c9919bf7a78da",
+  "count": 239
  },
  "slav-defense-black": {
-  "hash": "8dfd705cc069e737baf64220b792c556b0081790706ef77c026e09c7a1279bf2",
-  "count": 100
+  "hash": "c48a795f1e0956386cefb8dec39609209a7831846ff48fc25a5d2211d7711dab",
+  "count": 240
  },
  "sicilian-defense-black": {
-  "hash": "36bf4dc0ce02b8ac5ce507a3d8cf428b420c1dccdca6e4ca337161ec43cece2e",
-  "count": 100
+  "hash": "d27b90348fea3fbcbd2c6c76e5693e6e56e7fee4ed3ec8cc786561b497120cb6",
+  "count": 240
  },
  "french-defense-black": {
-  "hash": "2fbca9c386a45ab15856772e7672b3df4985c1b2ec2752e45f93914a74d203c9",
-  "count": 100
+  "hash": "f0281f683a3599fbf7bd038014f6afe7e3cc971e4fb8e46067c1b1691d490b71",
+  "count": 240
  },
  "scandinavian-defense-black": {
-  "hash": "2865ec64c74257db74b6165ce8a9cf98cfd2e4c4a294564ceb8d45c5c71004f3",
-  "count": 100
+  "hash": "ec0098661398c12c16d6ba5fd4e77ca22ddd330ca6341a9c382ac9516d71a3a3",
+  "count": 240
  },
  "italian-game-black": {
-  "hash": "f2e6e2aec4d087526394e234c454699ab5b9ecc150a1da9e5934ff76744fdf1a",
-  "count": 100
+  "hash": "42ba39e67dc80cdd3bf9ba2e00a81968a12b059dc0a26f00cb08761476865cec",
+  "count": 240
  },
  "queens-gambit-declined-black": {
-  "hash": "aac1638837d92e000403959c8fba481f7edd196589bdd1f73b00fb2799641a95",
-  "count": 100
+  "hash": "7b7e75c3df4a34ed1a6bb2d78beb9b3e7cc42fbb7131aec01423984b84ad2f86",
+  "count": 240
  },
  "kings-indian-defense-black": {
-  "hash": "6c67ae417223579932a8d937a913865487f971ee88bf44d5958c1cfb3313915a",
-  "count": 100
+  "hash": "da43aaad601369ac8a3a3ebc455b032f24f3c3c4e647b943906e5900e5d0662a",
+  "count": 231
  }
 }

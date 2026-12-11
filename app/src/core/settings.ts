@@ -4,6 +4,7 @@ import type { CardType } from "./types";
 
 export interface Settings {
   experience: "beginner" | "known";
+  strength: number;
   entries: string[];
   variations: Record<string, string[]>;
   newPerDay: number;
@@ -31,6 +32,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   experience: "known",
+  strength: 1200,
   entries: [],
   variations: {},
   newPerDay: 10,
@@ -59,7 +61,8 @@ export function withCurrentTypes(saved: Partial<Settings>): Partial<Settings> {
 
 export async function loadSettings(): Promise<Settings> {
   const saved = (await getMeta<Partial<Settings>>("settings")) ?? {};
-  return { ...DEFAULT_SETTINGS, ...withCurrentTypes(saved) };
+  const merged = { ...DEFAULT_SETTINGS, ...withCurrentTypes(saved) };
+  return { ...merged, strength: Number.isFinite(saved.strength) ? Math.min(2400, Math.max(600, Math.round(saved.strength!))) : (merged.experience === "beginner" ? 800 : 1200) };
 }
 
 export const saveSettings = (s: Settings) => putMeta("settings", s);

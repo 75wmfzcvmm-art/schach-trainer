@@ -69,6 +69,7 @@ export function SettingsScreen() {
           </div>
           <Switch label="Anfänger-Modus (Begriffe erklären)" checked={s.experience === "beginner"}
             onChange={v => update({ experience: v ? "beginner" : "known" })} />
+          <Stepper label="Spielstärke" hint="Puzzles und neue Varianten richten sich danach. Steigt von selbst, wenn du gut löst." value={s.strength} min={600} max={2400} step={100} onChange={v => update({ strength: v })} />
           <Button variant="secondary" block onClick={() => navigate("basics")}>Grundlagen ansehen</Button>
         </div>
       </section>

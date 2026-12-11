@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { experienceFromRating } from "../../core/plan";
 import { fetchRapidRating } from "../../core/chesscom";
 import { loadSettings, saveSettings } from "../../core/settings";
+import { clampStrength } from "../../core/strength";
 import { say } from "../../core/voice";
 import { markTourSeen, needsTour } from "../../core/tour";
 import { Button } from "../components/Button";
@@ -10,6 +11,7 @@ import { Coach } from "../components/Coach";
 import { MinutesChoice } from "../components/MinutesChoice";
 import { useCatalog } from "../useCatalog";
 import { OpeningsGrid } from "./Openings";
+import { Stepper } from "../components/Controls";
 
 /** Tutorial einmal je Fassung (TOUR_VERSION); bisherige Nutzer behalten Eröffnungen und Lernstand. */
 export const shouldOnboard = (): Promise<boolean> => needsTour("onboarded");
@@ -21,6 +23,7 @@ const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
 export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (experience: "beginner" | "known") => void; rating?: (name: string) => Promise<number | null> }) {
   const [step, setStep] = useState(0);
   const [experience, setExperience] = useState<"beginner" | "known">("known");
+  const [strength, setStrength] = useState(1200);
   const [username, setUsername] = useState("");
   const [ratingMessage, setRatingMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -37,7 +40,8 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
   const finish = async () => { await markOnboarded(); onDone(experience); };
   const chooseExperience = async (value: "beginner" | "known") => {
     setExperience(value);
-    await saveSettings({ ...(await loadSettings()), experience: value });
+    setStrength(value === "beginner" ? 800 : 1200);
+    await saveSettings({ ...(await loadSettings()), experience: value, strength: value === "beginner" ? 800 : 1200 });
     setStep(2);
   };
   const assess = async () => {
@@ -49,8 +53,9 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
       else {
         const value = experienceFromRating(result);
         setExperience(value);
+        setStrength(clampStrength(result));
         setRatingMessage(`Deine Schnellschach-Wertung: ${result}`);
-        await saveSettings({ ...(await loadSettings()), experience: value, chesscomUser: username.trim() });
+        await saveSettings({ ...(await loadSettings()), experience: value, strength: clampStrength(result), chesscomUser: username.trim() });
       }
     } catch { setRatingMessage("Konnte keine Wertung finden – wähl einfach selbst."); }
     finally { setBusy(false); }
@@ -95,6 +100,7 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
       {step === 3 && (
         <div class="stack onboarding__hero">
           <h1 class="title-lg">Wie viel Zeit hast du am Tag?</h1>
+          <Stepper label="Spielstärke" hint="Puzzles und neue Varianten richten sich danach. Steigt von selbst, wenn du gut löst." value={strength} min={600} max={2400} step={100} onChange={v => { setStrength(v); void loadSettings().then(s => saveSettings({ ...s, strength: v })); }} />
           <MinutesChoice onChosen={() => setStep(4)} />
         </div>
       )}

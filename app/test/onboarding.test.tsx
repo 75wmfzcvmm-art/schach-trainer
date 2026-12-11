@@ -39,6 +39,7 @@ test("rating 800 marks beginner as primary and saves the username", async () => 
   await screen.findByText("Deine Schnellschach-Wertung: 800");
   expect(screen.getByRole("button", { name: "Ich fange gerade an" }).className).toContain("btn--primary");
   await waitFor(async () => expect((await loadSettings()).chesscomUser).toBe("testuser"));
+  expect((await loadSettings()).strength).toBe(800);
 });
 
 test("a missing rating shows a short fallback", async () => {

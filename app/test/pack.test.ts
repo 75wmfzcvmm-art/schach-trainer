@@ -31,6 +31,11 @@ describe("validatePack", () => {
     expect(pack.cards).toHaveLength(2);
     expect(pack.entry.slug).toBe("italian-game-white");
   });
+  test("keeps Lichess ratings on motif cards", () => {
+    const motif = { ...example.cards[0], type: "motif", rating: 1375 };
+    const pack = validatePack({ ...example, cards: [motif] });
+    expect(pack.cards[0].rating).toBe(1375);
+  });
   test("reads packs of version 3 (no explanations) and 4 (with explanations)", () => {
     expect(validatePack({ ...example, version: 3 }).cards.length).toBe(example.cards.length);
     const v4 = { ...example, version: 4, cards: example.cards.map(c => ({ ...c, explain: "Die Falle: …" })) };

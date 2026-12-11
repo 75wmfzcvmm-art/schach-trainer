@@ -26,4 +26,4 @@ test.each(files)("every motif in %s replays to its position and can be solved", 
     }
     expect(r!.done, card.id).toBe(true);
   }
-});
+}, 30_000);                                               // bis zu 240 Puzzles je Datei

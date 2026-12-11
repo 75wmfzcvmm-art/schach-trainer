@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from generator.invariants import check_card
+from generator.invariants import check_card, check_pack
 from generator.motifs import fetch_histories, game_ref, motif_cards, opening_tag, select_puzzles
 from generator.cli import run_motifs
 from generator.invariants import Entry
@@ -29,34 +29,24 @@ def test_ply_from_game_url_anchor():
 
 def test_select_filters_rating_ply_color_and_length():
     picked = select_puzzles(FIX / "puzzles_sample.csv", "Italian_Game", "black")
-    assert [p.id for p in picked] == ["P1", "P5", "P2"]  # enges Band zuerst, dann P2 aus dem ersten Fallback
+    assert [p.id for p in picked] == ["P1", "P5", "P2"]
     assert select_puzzles(FIX / "puzzles_sample.csv", "Italian_Game", "white") == []
 
 
-def test_select_puzzles_fallback_fills_widest_bands_without_duplicates(monkeypatch):
+def test_select_puzzles_distributes_bands_caps_each_and_sorts_by_rating(monkeypatch):
     import io
     import generator.motifs as motifs
 
     header = "PuzzleId,FEN,Moves,Rating,RatingDeviation,Popularity,NbPlays,Themes,GameUrl,OpeningTags,DailyDate\n"
     template = "P{id},r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4,f3e5 d8g5 e5f7 g5g2 e5f7 g5g2,{rating},75,{pop},5000,advantage,https://lichess.org/AbCdEf12/black#7,Italian_Game,\n"
-    rows = [template.format(id=i, rating=rating, pop=100 - i) for i, rating in enumerate([1300, 1500, 900, 1700, 700], 1)]
+    ratings = [600, 799, 800, 800, 800, 999, 1000, 1199]
+    rows = [template.format(id=i, rating=rating, pop=100 - i) for i, rating in enumerate(ratings, 1)]
     monkeypatch.setattr(motifs, "_lines", lambda _: iter(io.StringIO(header + "".join(rows))))
-    monkeypatch.setattr(motifs.config, "MOTIF_MIN_PER_ENTRY", 4)
-    monkeypatch.setattr(motifs.config, "MOTIF_RATING_FALLBACK", [(1000, 1600), (800, 1800)])
+    monkeypatch.setattr(motifs.config, "MOTIF_BANDS", [(600, 799), (800, 999), (1000, 1199)])
+    monkeypatch.setattr(motifs.config, "MOTIF_PER_BAND", 2)
     picked = motifs.select_puzzles("ignored.csv", "Italian_Game", "black")
-    assert [p.id for p in picked] == ["P1", "P2", "P3", "P4"]
-
-
-def test_enough_narrow_band_keeps_previous_popularity_selection(monkeypatch):
-    import io
-    import generator.motifs as motifs
-
-    header = "PuzzleId,FEN,Moves,Rating,RatingDeviation,Popularity,NbPlays,Themes,GameUrl,OpeningTags,DailyDate\n"
-    template = "{id},r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4,f3e5 d8g5 e5f7 g5g2 e5f7 g5g2,{rating},75,{pop},5000,advantage,https://lichess.org/AbCdEf12/black#7,Italian_Game,\n"
-    text = header + template.format(id="A", rating=1300, pop=20) + template.format(id="B", rating=1400, pop=99) + template.format(id="C", rating=1500, pop=100)
-    monkeypatch.setattr(motifs, "_lines", lambda _: iter(io.StringIO(text)))
-    monkeypatch.setattr(motifs.config, "MOTIF_MIN_PER_ENTRY", 2)
-    assert [p.id for p in motifs.select_puzzles("ignored.csv", "Italian_Game", "black")] == ["B", "A"]
+    assert [p.id for p in picked] == ["P1", "P2", "P3", "P4", "P7", "P8"]
+    assert [sum(lo <= p.rating <= hi for p in picked) for lo, hi in motifs.config.MOTIF_BANDS] == [2, 2, 2]
 
 
 def test_fetch_batches_of_300():
@@ -81,14 +71,16 @@ def test_motif_history_reaches_puzzle_fen():
     assert c.history == ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "c6d4"]
     assert c.source == "lichess-puzzle:P1"
     assert c.themes == ["advantage"]
+    assert c.rating == 1300
     c.entry = "italian-game-black"
     assert check_card(c) == []
     from generator.model import card_to_json
     assert card_to_json(c)["themes"] == ["advantage"]
+    assert card_to_json(c)["rating"] == 1300
 
 
 def test_truncated_zst_yields_rows_then_stops():
-    puzzles = select_puzzles(FIX / "puzzles_truncated.csv.zst", "Italian_Game", "white", limit=1000)
+    puzzles = select_puzzles(FIX / "puzzles_truncated.csv.zst", "Italian_Game", "white")
     assert isinstance(puzzles, list)
 
 
@@ -113,6 +105,8 @@ def test_motifs_command_builds_separate_files_without_touching_packs(tmp_path, m
     assert pack["version"] == 4 and len(pack["cards"]) == 1
     assert pack["cards"][0]["entry"] == entry.slug and pack["cards"][0]["explain"]
     assert pack["cards"][0]["themes"] == ["advantage"]
+    assert pack["cards"][0]["rating"] == 1300
+    assert check_pack(pack) == []
     assert index[entry.slug]["count"] == 1 and len(index[entry.slug]["hash"]) == 64
     assert hashlib.sha256(existing.read_bytes()).hexdigest() == before
     assert sorted(p.name for p in packs.iterdir()) == [existing.name]

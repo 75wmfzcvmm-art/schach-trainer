@@ -6,7 +6,7 @@ import type { CardState } from "../src/core/state";
 import type { Card } from "../src/core/types";
 
 const NOW = new Date("2026-12-05T12:00:00");
-const S: Settings = { ...DEFAULT_SETTINGS, entries: ["italian-game-white"] };
+const S: Settings = { ...DEFAULT_SETTINGS, entries: ["italian-game-white"], strength: 2400 };
 
 let n = 0;
 function card(p: Partial<Card> = {}): Card {
@@ -70,6 +70,35 @@ test("similar only after base and one per base per day", () => {
   expect(buildSession(NOW, [base, v1, v2], new Map(), S).map(c => c.id)).toEqual([base.id]);
   const states = new Map([[base.id, st(new Date("2026-12-09"))]]);
   expect(buildSession(NOW, [base, v1, v2], states, S).map(c => c.id)).toEqual([v1.id]);
+});
+
+test("new motifs stay within the strength band and are ordered near strength plus 50", () => {
+  const outside = card({ type: "motif", rating: 1000 });
+  const farther = card({ type: "motif", rating: 1300 });
+  const closer = card({ type: "motif", rating: 1240 });
+  const selected = buildSession(NOW, [outside, farther, closer], new Map(), { ...S, strength: 1200, newPerDay: 10 });
+  expect(selected.map(c => c.id)).toEqual([closer.id, farther.id]);
+});
+
+test("station lock holds later stations while repetitions remain allowed", () => {
+  const classical = Array.from({ length: 3 }, () => card({ variation: "Italian Game: Classical Variation" }));
+  const knights = Array.from({ length: 4 }, () => card({ variation: "Italian Game: Two Knights Defense" }));
+  const rare = card({ variation: "Italian Game: Paris Defense" });
+  const low = { ...S, strength: 600, newPerDay: 20 };
+  const newCards = buildSession(NOW, [...classical, ...knights, rare], new Map(), low);
+  expect(newCards).not.toContain(rare);
+  const repeated = buildSession(NOW, [rare], new Map([[rare.id, st(new Date("2026-12-01"))]]), low);
+  expect(repeated).toEqual([rare]);
+});
+
+test("fallback releases a station when every new card is otherwise locked", () => {
+  const cards = [card({ variation: "Italian Game: Paris Defense" })];
+  expect(buildSession(NOW, cards, new Map(), { ...S, strength: 600 })).toEqual(cards);
+});
+
+test("chosen variations bypass strength station locks", () => {
+  const rare = card({ variation: "Italian Game: Paris Defense" });
+  expect(buildSession(NOW, [rare], new Map(), { ...S, strength: 600, variations: { [rare.entry]: [rare.variation] } })).toEqual([rare]);
 });
 
 test("fail ratio about 15 percent over 100 cards", () => {

@@ -3,7 +3,8 @@ import { createEmptyCard, fsrs, generatorParameters, Rating, type Card as FsrsCa
 import type { Settings } from "./settings";
 import type { CardState, Result } from "./state";
 import type { Card } from "./types";
-import { stationRanks } from "./path";
+import { RARE, stationNames, stationRanks } from "./path";
+import { motifInRange, rareUnlocked, unlockedStationCount } from "./strength";
 
 const f = fsrs(generatorParameters({ enable_fuzz: false }));
 const sameDay = (a: Date | null | undefined, b: Date) => !!a && new Date(a).toDateString() === b.toDateString();
@@ -55,8 +56,26 @@ export function buildSession(now: Date, cards: Card[], states: Map<string, CardS
 
   // Je Eröffnung die aktuelle Station des Wegs zuerst (stabile Sortierung: innerhalb einer Station Paketreihenfolge)
   const ranks = stationRanks(cards, s);
+  const names = stationNames(cards, s);
   const rank = (c: Card) => ranks.get(c.id) ?? Number.MAX_SAFE_INTEGER;
-  const ordered = [...fresh].sort((a, b) => rank(a) - rank(b));
+  let allowedStations = unlockedStationCount(s.strength);
+  let unlockRareFallback = false;
+  const canIntroduce = (c: Card) => {
+    if (c.type === "motif") return motifInRange(c, s.strength);
+    if ((s.variations[c.entry] ?? []).length) return true;
+    const r = rank(c);
+    return r < allowedStations && (names.get(c.id) !== RARE || rareUnlocked(s.strength) || unlockRareFallback);
+  };
+  // Nie leer laufen lassen: reicht die aktuelle Freigabe nicht für neue Karten, öffne Stationen schrittweise.
+  while (!fresh.some(canIntroduce) && allowedStations < Infinity) {
+    if (fresh.some(c => c.type !== "motif" && !(s.variations[c.entry] ?? []).length && rank(c) >= allowedStations)) allowedStations++;
+    else { unlockRareFallback = true; break; }
+  }
+  const ordered = [...fresh].filter(canIntroduce).sort((a, b) => {
+    if (a.type === "motif" && b.type === "motif" && a.rating !== undefined && b.rating !== undefined)
+      return Math.abs(a.rating - (s.strength + 50)) - Math.abs(b.rating - (s.strength + 50));
+    return rank(a) - rank(b);
+  });
   const bases = interleave(ordered.filter(c => !c.baseId));
   const works = interleave(ordered.filter(c => c.baseId && c.works));
   const fails = interleave(ordered.filter(c => c.baseId && !c.works));

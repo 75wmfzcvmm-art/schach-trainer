@@ -66,8 +66,7 @@ def _lines(path: Path) -> Iterator[str]:
             yield from f
 
 
-def select_puzzles(csv_path: Path | str, tag: str, color: str,
-                   limit: int = config.MOTIF_MAX_PER_ENTRY) -> list[Puzzle]:
+def select_puzzles(csv_path: Path | str, tag: str, color: str) -> list[Puzzle]:
     candidates: list[Puzzle] = []
     candidate_ids: set[str] = set()
     for row in csv.DictReader(_lines(Path(csv_path))):
@@ -92,23 +91,15 @@ def select_puzzles(csv_path: Path | str, tag: str, color: str,
         candidate_ids.add(puzzle_id)
         candidates.append(Puzzle(puzzle_id, row["FEN"], moves, rating, int(row["Popularity"]),
                                  gid, ply, tags, row["GameUrl"], tuple((row.get("Themes") or "").split())))
-    lo, hi = config.MOTIF_RATING
-    narrow = sorted((p for p in candidates if lo <= p.rating <= hi), key=lambda p: (-p.popularity, p.id))
-    picked = narrow[:limit]
-    if len(narrow) >= config.MOTIF_MIN_PER_ENTRY or len(picked) >= limit:
-        return picked
-
-    seen = {p.id for p in picked}
-    for fallback_lo, fallback_hi in config.MOTIF_RATING_FALLBACK:
-        expanded = sorted((p for p in candidates if fallback_lo <= p.rating <= fallback_hi and p.id not in seen),
-                          key=lambda p: (-p.popularity, p.id))
-        needed = min(limit - len(picked), max(0, config.MOTIF_MIN_PER_ENTRY - len(picked)))
-        additions = expanded[:needed]
-        picked.extend(additions)
-        seen.update(p.id for p in additions)
-        if len(picked) >= config.MOTIF_MIN_PER_ENTRY or len(picked) >= limit:
-            break
-    return picked
+    picked: list[Puzzle] = []
+    seen: set[str] = set()
+    for lo, hi in config.MOTIF_BANDS:
+        band = sorted((p for p in candidates if lo <= p.rating <= hi and p.id not in seen),
+                      key=lambda p: (-p.popularity, p.id))
+        selected = band[:config.MOTIF_PER_BAND]
+        picked.extend(selected)
+        seen.update(p.id for p in selected)
+    return sorted(picked, key=lambda p: (p.rating, p.id))
 
 
 def fetch_histories(game_ids: list[str], post: Callable | None = None, sleep: Callable = time.sleep,
@@ -162,5 +153,6 @@ def motif_cards(puzzles: list[Puzzle], histories: dict[str, list[str]]) -> list[
         cid = card_id("motif", task_epd(p.fen, setup), solution[0])
         cards.setdefault(cid, Card(id=cid, type="motif", entry="", opening_name="", variation="", fen=p.fen,
                                    side=side, history=history, setup_move=setup, solution=solution,
-                                   source=f"lichess-puzzle:{p.id}", game_url=p.game_url, themes=list(p.themes)))
+                                   source=f"lichess-puzzle:{p.id}", game_url=p.game_url, themes=list(p.themes),
+                                   rating=p.rating))
     return list(cards.values())
