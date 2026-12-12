@@ -1,5 +1,5 @@
 -- Konten, Meldungen und Lernstand für die Rangliste.
--- Einmal nach leaderboard.sql im SQL-Editor des Supabase-Projekts ausführen.
+-- Einmal nach leaderboard.sql im SQL-Editor des Supabase-Projekts ausführen, danach sicherheit.sql.
 
 alter table public.lb_players
   add column if not exists user_id uuid unique references auth.users(id) on delete cascade,
@@ -68,23 +68,7 @@ begin
   return json_build_object('id', v_id, 'name', v_name, 'secret', v_secret);
 end $$;
 
-create or replace function public.acct_register(p_name text) returns json
-language plpgsql volatile security definer set search_path = public, extensions as $$
-declare
-  v_secret text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
-  v_id uuid;
-begin
-  if auth.uid() is null then raise exception 'not_signed_in'; end if;
-  if exists (select 1 from lb_players where user_id = auth.uid()) then raise exception 'already_has_player'; end if;
-  if not lb_valid_name(p_name) then raise exception 'name_invalid'; end if;
-  begin
-    insert into lb_players (secret_hash, name, user_id) values (lb_hash(v_secret), p_name, auth.uid()) returning id into v_id;
-  exception when unique_violation then
-    if exists (select 1 from lb_players where user_id = auth.uid()) then raise exception 'already_has_player'; end if;
-    raise exception 'name_taken';
-  end;
-  return json_build_object('id', v_id, 'secret', v_secret);
-end $$;
+-- acct_register (mit Altersbestätigung) steht in sicherheit.sql.
 
 create or replace function public.acct_claim(p_id uuid, p_secret text) returns json
 language plpgsql volatile security definer set search_path = public, extensions as $$
@@ -134,34 +118,17 @@ begin
   delete from auth.users where id = auth.uid();
 end $$;
 
--- Rangliste: ID ergänzt, ausgeblendete Spieler bleiben nur für sich selbst sichtbar.
-drop function if exists public.lb_top(int, uuid);
-create function public.lb_top(p_limit int, p_id uuid default null)
-returns table (rank int, name text, combo int, streak int, me boolean, id uuid)
-language sql stable security definer set search_path = public, extensions as $$
-  with s as (
-    select p.id, p.name, p.best_combo, lb_streak(p.id) as streak, p.created_at
-    from lb_players p where not p.hidden or p.id = p_id
-  ), r as (
-    select s.*, (rank() over (order by s.best_combo desc, s.streak desc, s.created_at asc))::int as rk from s
-  )
-  select r.rk, r.name, r.best_combo, r.streak, coalesce(r.id = p_id, false), r.id
-  from r
-  where r.rk <= least(greatest(coalesce(p_limit, 10), 1), 100) or r.id = p_id
-  order by r.rk, r.name
-$$;
+-- lb_top (ohne ausgeblendete und nicht bestätigte Spieler) steht in sicherheit.sql.
 
 -- Nur die vorgesehenen RPCs sind öffentlich erreichbar.
-revoke all on function public.acct_me(), public.acct_register(text), public.acct_claim(uuid, text),
-  public.acct_report(uuid, text), public.acct_delete(), public.lb_top(int, uuid) from public, anon, authenticated;
-grant execute on function public.acct_me(), public.acct_register(text), public.acct_claim(uuid, text),
+revoke all on function public.acct_me(), public.acct_claim(uuid, text),
+  public.acct_report(uuid, text), public.acct_delete() from public, anon, authenticated;
+grant execute on function public.acct_me(), public.acct_claim(uuid, text),
   public.acct_report(uuid, text), public.acct_delete() to authenticated;
-grant execute on function public.lb_top(int, uuid) to anon, authenticated;
 
 -- Freigeben von Hand: update lb_players set hidden = false where name = '…'; delete from lb_blocked_names where name_lower = lower('…');
 -- Prüfung von Hand
 -- select public.acct_me();
--- select public.acct_register('Testname');
 -- select * from public.lb_top(10, null);
 -- select public.acct_report('00000000-0000-0000-0000-000000000000', 'Test');
 -- select public.acct_delete();

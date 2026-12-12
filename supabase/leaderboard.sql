@@ -1,5 +1,6 @@
 -- Rangliste nach Serie für den Schach-Muster-Trainer.
 -- Einmal im SQL-Editor des Supabase-Projekts ausführen (Anleitung: docs/supabase-einrichten.md).
+-- Danach immer auch sicherheit.sql ausführen (Anmelden ab 16, Begrenzung).
 -- Die App (öffentlicher Schlüssel, Rolle „anon“) darf nur die lb_-Funktionen aufrufen, nie die Tabellen lesen.
 
 create table if not exists public.lb_players (
@@ -50,20 +51,7 @@ language sql stable security definer set search_path = public as $$
   select coalesce(max(n), 0)::int from s
 $$;
 
-create or replace function public.lb_register(p_name text) returns json
-language plpgsql volatile security definer set search_path = public as $$
-declare
-  v_secret text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
-  v_id uuid;
-begin
-  if not lb_valid_name(p_name) then raise exception 'name_invalid'; end if;
-  begin
-    insert into lb_players (secret_hash, name) values (lb_hash(v_secret), p_name) returning id into v_id;
-  exception when unique_violation then
-    raise exception 'name_taken';
-  end;
-  return json_build_object('id', v_id, 'secret', v_secret);
-end $$;
+-- lb_register (Anmelden mit Altersbestätigung) steht in sicherheit.sql.
 
 create or replace function public.lb_rename(p_id uuid, p_secret text, p_name text) returns void
 language plpgsql volatile security definer set search_path = public as $$
@@ -129,7 +117,7 @@ $$;
 
 -- Nur die öffentlichen Funktionen sind für die App aufrufbar.
 revoke all on function public.lb_valid_name(text), public.lb_hash(text), public.lb_auth(uuid, text), public.lb_streak(uuid),
-  public.lb_register(text), public.lb_rename(uuid, text, text), public.lb_remove(uuid, text),
+  public.lb_rename(uuid, text, text), public.lb_remove(uuid, text),
   public.lb_check_in(uuid, text, date), public.lb_report_combo(uuid, text, int), public.lb_top(int, uuid) from public, anon, authenticated;
-grant execute on function public.lb_register(text), public.lb_rename(uuid, text, text), public.lb_remove(uuid, text),
+grant execute on function public.lb_rename(uuid, text, text), public.lb_remove(uuid, text),
   public.lb_check_in(uuid, text, date), public.lb_report_combo(uuid, text, int), public.lb_top(int, uuid) to anon, authenticated;
