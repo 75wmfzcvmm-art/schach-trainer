@@ -1,11 +1,9 @@
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { focusCorners } from "../../core/squares";
-import { Chessground } from "chessground";
-import { BoardCoords } from "./BoardCoords";
-import type { Api } from "chessground/api";
-import type { Key } from "chessground/types";
-import { useEffect, useMemo, useRef } from "preact/hooks";
 import type { Side } from "../../core/types";
 import { Badge, type BadgeKind } from "./Badge";
+import { BoardCoords } from "./BoardCoords";
+import { applyMove, cell, parseFen, reconcile, squareAt, type Man } from "./boardModel";
 
 export interface BoardProps {
   fen: string;
@@ -27,132 +25,165 @@ export interface BoardProps {
   focus?: string[];
 }
 
-const BRUSH = { red: "red", green: "green", blue: "blue" } as const;
 /** Kurz und knackig wie bei großen Schach-Apps. */
 export const ANIMATION_MS = 280;
+const ARROW_COLORS = { red: "#882020", green: "#15781B", blue: "#003088" } as const;
 
-/** Position eines Feldes in Prozent (für Abzeichen und Zielfeld-Markierung). */
-function squarePercent(square: string, orientation: Side) {
-  const file = square.charCodeAt(0) - 97;
-  const rank = Number(square[1]) - 1;
-  const col = orientation === "white" ? file : 7 - file;
-  const row = orientation === "white" ? 7 - rank : rank;
-  return { col: col * 12.5, row: row * 12.5 };
-}
+/** Ein Finger, der auf einer eigenen Figur aufsetzt: Tipp oder (ab etwas Bewegung) Ziehen. */
+interface Press { pointerId: number; from: string; id: number; x0: number; y0: number; wasSelected: boolean; dragging: boolean }
 
-function badgeStyle(square: string, orientation: Side) {
-  const { col, row } = squarePercent(square, orientation);
-  return { left: `calc(${col + 12.5}% - 15px)`, top: `calc(${row}% - 9px)` };
-}
+const pct = (square: string, orientation: Side) => {
+  const { col, row } = cell(square, orientation);
+  return { x: col * 12.5, y: row * 12.5 };
+};
+const place = (square: string, orientation: Side) => {
+  const { col, row } = cell(square, orientation);
+  return { transform: `translate(${col * 100}%, ${row * 100}%)` };
+};
 
-const destsKey = (m: Map<string, string[]> | undefined) => (m ? [...m].map(([k, v]) => `${k}:${v.join(",")}`).join(" ") : "");
-
-/**
- * chessground bindet Berührung und Ziehen nur beim Aufbau – und nur, wenn das Brett nicht viewOnly ist.
- * Wechselt viewOnly (z. B. Lektion: Erklärfolien → Aufgabe), wird das Brett darum neu aufgebaut.
- */
 export function Board(props: BoardProps) {
-  return <BoardView key={props.viewOnly ? "view" : "play"} {...props} />;
-}
+  const { fen, orientation, movable, lastMove, arrows = [], badge, check, onMove, animationMs = ANIMATION_MS, viewOnly = false, hint = [], focus = [] } = props;
+  const [men, setMen] = useState(() => parseFen(fen));
+  const [selected, setSelected] = useState<string | null>(null);
+  const [drag, setDrag] = useState<{ id: number; x: number; y: number } | null>(null);
+  const boardEl = useRef<HTMLDivElement>(null);
+  const hoverEl = useRef<HTMLDivElement>(null);
+  const press = useRef<Press | null>(null);
+  const shownFen = useRef(fen);
+  /**
+   * Zug gezeigt, aber noch nicht von der App bestätigt. Rendert die App danach neu (neues props-Objekt),
+   * ohne die Stellung zu ändern, hat sie den Zug abgelehnt: dann springt die Figur zurück.
+   */
+  const pending = useRef<{ fen: string; props: BoardProps } | null>(null);
+  const uid = useId();
 
-function BoardView({ fen, orientation, movable, lastMove, arrows = [], badge, check, onMove, animationMs, viewOnly = false, hint = [], focus = [] }: BoardProps) {
-  const wrap = useRef<HTMLDivElement>(null);
-  const el = useRef<HTMLDivElement>(null);
-  const hover = useRef<HTMLDivElement>(null);
-  const api = useRef<Api | null>(null);
-  const moveRef = useRef(onMove);
-  moveRef.current = onMove;
+  // Neue Stellung von der App: Figuren wiedererkennen, damit gezogene gleiten.
+  useLayoutEffect(() => {
+    if (fen === shownFen.current) return;
+    shownFen.current = fen;
+    pending.current = null;
+    press.current = null;
+    setDrag(null);
+    setSelected(null);
+    setMen(prev => reconcile(prev, parseFen(fen)));
+  }, [fen]);
 
+  // Zug nicht übernommen (gleiche Stellung, App hat neu gerendert): Figur zurück auf die echte Stellung.
   useEffect(() => {
-    api.current = Chessground(el.current!, {
-      coordinates: false,
-      animation: { enabled: true, duration: ANIMATION_MS },
-      highlight: { lastMove: true, check: true },
-      premovable: { enabled: false },
-      draggable: { enabled: true, showGhost: true },
-      drawable: { enabled: false, visible: true },
-      blockTouchScroll: !viewOnly,
-      viewOnly,
-      movable: { free: false, showDests: true, events: { after: (o, d) => moveRef.current?.(o, d) } },
-    });
-    return () => api.current?.destroy();
-  }, []);
-
-  useEffect(() => {
-    if (animationMs) api.current?.set({ animation: { enabled: true, duration: animationMs } });
-  }, [animationMs]);
-
-  const turn: Side = fen.split(" ")[1] === "b" ? "black" : "white";
-  const moveColor = movable?.color;
-  const moveDests = destsKey(movable?.dests);
-  const movableConfig = useMemo(
-    () => movable ? { color: movable.color, dests: movable.dests as Map<Key, Key[]> } : { color: undefined, dests: new Map<Key, Key[]>() },
-    [moveColor, moveDests],
-  );
-
-  // Stellung nur bei echter Änderung setzen – sonst würden laufende Animationen und Züge abgebrochen.
-  const setPosition = () => api.current?.set({
-    fen, orientation, turnColor: turn, check: check ? turn : false,
-    lastMove: lastMove as Key[] | undefined, movable: movableConfig,
-  });
-  useEffect(setPosition, [fen, orientation, lastMove?.[0], lastMove?.[1], check]);
-  // Hat chessground einen Zug ausgeführt, den die App nicht übernimmt (z. B. falsch beim Nachspielen),
-  // weicht das Brett von der Vorgabe ab: dann zurücksetzen. Während Animation/Ziehen stimmt die Stellung überein.
-  useEffect(() => {
-    const shown = api.current?.getFen?.();
-    if (shown !== undefined && shown !== fen.split(" ")[0]) setPosition();
+    const p = pending.current;
+    if (!p || p.props === props) return;
+    pending.current = null;
+    if (p.fen === fen) setMen(prev => reconcile(prev, parseFen(fen)));
   });
 
+  // Gesperrt oder andere Seite am Zug: laufende Auswahl verwerfen.
+  useEffect(() => { if (!movable) { setSelected(null); press.current = null; setDrag(null); } }, [movable?.color]);
 
-  // Wer ziehen darf, ändert sich oft ohne neue Stellung (Gegner antwortet, Brett gesperrt).
-  const first = useRef(true);
-  useEffect(() => {
-    if (first.current) { first.current = false; return; }
-    api.current?.set({ turnColor: turn, movable: movableConfig });
-  }, [movableConfig]);
+  const canMove = !viewOnly && !!movable;
+  const allowed = (from: string, to: string) => !!movable?.dests.get(from)?.includes(to);
+  const ownMovable = (square: string) => canMove && !!movable!.dests.get(square)?.length && men.some(m => m.square === square && m.color === movable!.color);
 
-  // Das Merkmal meldet den echten Zustand erst, wenn chessground ihn übernommen hat (Tests warten darauf).
-  useEffect(() => {
-    if (wrap.current) wrap.current.dataset.movable = moveColor ?? "none";
-  }, [fen, movableConfig]);
+  const play = (from: string, to: string) => {
+    pending.current = { fen, props };
+    setMen(prev => applyMove(prev, from, to));
+    setSelected(null);
+    onMove?.(from, to);
+  };
 
-  const hintKey = `${hint.join(",")}|${focus.join(",")}|${orientation}`;
-  useEffect(() => {
-    const custom = new Map<Key, string>(hint.map(k => [k as Key, "hint"]));
-    // Nebeneinanderliegende Felder als eine Fläche mit runden Außenecken
-    for (const [k, corners] of focusCorners(focus, orientation)) {
-      custom.set(k as Key, [custom.get(k as Key), "focus", ...corners.map(c => `r-${c}`)].filter(Boolean).join(" "));
-    }
-    api.current?.set({ highlight: { lastMove: true, check: true, custom } });
-  }, [hintKey]);
-
-  const arrowsKey = JSON.stringify(arrows);
-  useEffect(() => {
-    api.current?.setAutoShapes(arrows.map(a => ({ orig: a.from as Key, dest: a.to as Key, brush: BRUSH[a.color] })));
-  }, [arrowsKey]);
-
-  // Zielfeld unter Finger/Maus während des Ziehens markieren (direkt am DOM, ohne Neuzeichnen).
-  const onPointerMove = (e: PointerEvent) => {
-    const h = hover.current;
-    const board = el.current;
-    if (!h || !board) return;
-    const r = board.getBoundingClientRect();
-    const dragging = !!board.querySelector("piece.dragging");
-    const c = Math.floor(((e.clientX - r.left) / r.width) * 8);
-    const w = Math.floor(((e.clientY - r.top) / r.height) * 8);
-    if (!dragging || !(c >= 0 && c < 8 && w >= 0 && w < 8)) { h.hidden = true; return; }
-    // Kreis ist doppelt so groß wie ein Feld und sitzt mittig darauf
-    h.style.left = `${c * 12.5 - 6.25}%`;
-    h.style.top = `${w * 12.5 - 6.25}%`;
+  const rect = () => boardEl.current!.getBoundingClientRect();
+  const hideHover = () => { if (hoverEl.current) hoverEl.current.hidden = true; };
+  const showHover = (x: number, y: number) => {
+    const h = hoverEl.current;
+    const sq = h && squareAt(x, y, rect(), orientation);
+    if (!h || !sq) { hideHover(); return; }
+    const p = pct(sq, orientation);
+    h.style.left = `${p.x - 6.25}%`;
+    h.style.top = `${p.y - 6.25}%`;
     h.hidden = false;
   };
-  const hideHover = () => { if (hover.current) hover.current.hidden = true; };
+
+  const onDown = (e: PointerEvent) => {
+    if (!canMove || e.button > 0 || press.current) return;
+    const sq = squareAt(e.clientX, e.clientY, rect(), orientation);
+    if (!sq) return;
+    if (selected && allowed(selected, sq)) { play(selected, sq); return; }
+    if (!ownMovable(sq)) { setSelected(null); return; }
+    const man = men.find(m => m.square === sq)!;
+    press.current = { pointerId: e.pointerId, from: sq, id: man.id, x0: e.clientX, y0: e.clientY, wasSelected: selected === sq, dragging: false };
+    setSelected(sq);
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    e.preventDefault();
+  };
+
+  const onMovePointer = (e: PointerEvent) => {
+    const p = press.current;
+    if (!p || e.pointerId !== p.pointerId) return;
+    const r = rect();
+    // Ein leicht verwackelter Tipp bleibt ein Tipp: erst ab einem Viertel Feld wird gezogen.
+    if (!p.dragging && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < r.width / 32) return;
+    p.dragging = true;
+    setDrag({ id: p.id, x: e.clientX - r.left, y: e.clientY - r.top });
+    showHover(e.clientX, e.clientY);
+  };
+
+  const onUp = (e: PointerEvent) => {
+    const p = press.current;
+    if (!p || e.pointerId !== p.pointerId) return;
+    press.current = null;
+    setDrag(null);
+    hideHover();
+    if (!p.dragging) { if (p.wasSelected) setSelected(null); return; }
+    const to = squareAt(e.clientX, e.clientY, rect(), orientation);
+    if (to && allowed(p.from, to)) play(p.from, to);
+    else if (to !== p.from) setSelected(null);
+  };
+
+  const onCancel = () => { press.current = null; setDrag(null); hideHover(); };
+
+  const turn: Side = fen.split(" ")[1] === "b" ? "black" : "white";
+  const corners = focusCorners(focus, orientation);
+  const marks = new Map<string, string[]>();
+  const mark = (sq: string, cls: string) => marks.set(sq, [...(marks.get(sq) ?? []), cls]);
+  lastMove?.forEach(sq => mark(sq, "last-move"));
+  if (check) men.filter(m => m.role === "king" && m.color === turn).forEach(m => mark(m.square, "check"));
+  if (selected && canMove) {
+    mark(selected, "selected");
+    for (const to of movable!.dests.get(selected) ?? []) mark(to, men.some(m => m.square === to) ? "move-dest oc" : "move-dest");
+  }
+  hint.forEach(sq => mark(sq, "hint"));
+  for (const [sq, cs] of corners) mark(sq, ["focus", ...cs.map(c => `r-${c}`)].join(" "));
+
+  const dragged = drag && men.find(m => m.id === drag.id);
+  const pieceStyle = (m: Man) => {
+    if (drag?.id !== m.id) return place(m.square, orientation);
+    const half = rect().width / 16;
+    return { transform: `translate(${drag.x - half}px, ${drag.y - half}px)` };
+  };
 
   return (
-    <div class="board-wrap" ref={wrap} onPointerMove={onPointerMove} onPointerUp={hideHover} onPointerCancel={hideHover} onPointerLeave={hideHover}>
-      <div class="board" ref={el} />
+    <div class="board-wrap" data-movable={movable?.color ?? "none"}>
+      <div class="board">
+        <cg-container>
+          <cg-board
+            ref={boardEl}
+            class={viewOnly ? "view-only" : undefined}
+            style={{ "--piece-ms": `${animationMs}ms` } as Record<string, string>}
+            onPointerDown={canMove ? onDown : undefined}
+            onPointerMove={canMove ? onMovePointer : undefined}
+            onPointerUp={canMove ? onUp : undefined}
+            onPointerCancel={canMove ? onCancel : undefined}
+          >
+            {[...marks].map(([sq, cls]) => <square key={`${sq}`} class={cls.join(" ")} style={place(sq, orientation)} />)}
+            {dragged && <piece key="ghost" class={`${dragged.color} ${dragged.role} ghost`} style={place(dragged.square, orientation)} />}
+            {men.map(m => (
+              <piece key={m.id} data-square={m.square} class={`${m.color} ${m.role}${drag?.id === m.id ? " dragging" : ""}`} style={pieceStyle(m)} />
+            ))}
+          </cg-board>
+          <Arrows arrows={arrows} orientation={orientation} uid={uid} />
+        </cg-container>
+      </div>
       <BoardCoords orientation={orientation} />
-      <div class="board-hover" ref={hover} hidden aria-hidden="true" />
+      <div class="board-hover" ref={hoverEl} hidden aria-hidden="true" />
       {badge && (
         <div class="board-badge" key={`${badge.square}-${badge.kind}`} style={badgeStyle(badge.square, orientation)}>
           <Badge kind={badge.kind} large />
@@ -160,4 +191,42 @@ function BoardView({ fen, orientation, movable, lastMove, arrows = [], badge, ch
       )}
     </div>
   );
+}
+
+function badgeStyle(square: string, orientation: Side) {
+  const p = pct(square, orientation);
+  return { left: `calc(${p.x + 12.5}% - 15px)`, top: `calc(${p.y}% - 9px)` };
+}
+
+function Arrows({ arrows, orientation, uid }: { arrows: NonNullable<BoardProps["arrows"]>; orientation: Side; uid: string }) {
+  if (!arrows.length) return null;
+  const center = (sq: string) => { const { col, row } = cell(sq, orientation); return { x: col + 0.5, y: row + 0.5 }; };
+  return (
+    <svg class="board-arrows" viewBox="0 0 8 8" aria-hidden="true">
+      <defs>
+        {Object.entries(ARROW_COLORS).map(([name, color]) => (
+          <marker key={name} id={`${uid}-${name}`} markerWidth="4" markerHeight="4" refX="2.05" refY="2" orient="auto">
+            <path d="M0,0 L4,2 L0,4 Z" fill={color} />
+          </marker>
+        ))}
+      </defs>
+      {arrows.map((a, i) => {
+        const p = center(a.from), q = center(a.to);
+        const len = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+        const end = { x: q.x - ((q.x - p.x) / len) * 0.3, y: q.y - ((q.y - p.y) / len) * 0.3 };
+        return <line key={i} class={`arrow arrow--${a.color}`} x1={p.x} y1={p.y} x2={end.x} y2={end.y} stroke={ARROW_COLORS[a.color]} stroke-width="0.16" stroke-opacity="0.8" stroke-linecap="round" marker-end={`url(#${uid}-${a.color})`} />;
+      })}
+    </svg>
+  );
+}
+
+declare module "preact" {
+  namespace JSX {
+    interface IntrinsicElements {
+      "cg-container": JSX.IntrinsicElements["div"];
+      "cg-board": JSX.IntrinsicElements["div"];
+      square: JSX.IntrinsicElements["div"];
+      piece: JSX.IntrinsicElements["div"];
+    }
+  }
 }

@@ -1,113 +1,123 @@
 import { fireEvent, render } from "@testing-library/preact";
-import { beforeEach, expect, test, vi } from "vitest";
-
-const api = {
-  set: vi.fn(), setAutoShapes: vi.fn(), destroy: vi.fn(),
-  getKeyAtDomPos: vi.fn(() => "e4"),
-  board: "",
-  getFen: vi.fn(() => api.board),
-  state: { draggable: { current: undefined as undefined | { started: boolean } } },
-};
-vi.mock("chessground", () => ({ Chessground: vi.fn(() => api) }));
-const { Board } = await import("../src/ui/components/Board");
+import { expect, test, vi } from "vitest";
+import { Board, type BoardProps } from "../src/ui/components/Board";
 
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const AFTER = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1";
 const dests = () => new Map([["e2", ["e3", "e4"]]]);
-const fenCalls = () => api.set.mock.calls.filter(([c]) => "fen" in c);
+const props = (over: Partial<BoardProps> = {}): BoardProps => ({ fen: START, orientation: "white", movable: { color: "white", dests: dests() }, ...over });
 
-beforeEach(() => {
-  vi.clearAllMocks();
-  api.state.draggable.current = undefined;
-  // chessground-Nachbildung: das Brett zeigt, was zuletzt gesetzt wurde
-  api.set.mockImplementation((c: { fen?: string }) => { if (c.fen) api.board = c.fen.split(" ")[0]; });
+/** Brett 400×400 px an (0,0): Feld e2 hat die Mitte (225, 325), e4 (225, 225). */
+function setup(over: Partial<BoardProps> = {}) {
+  const r = render(<Board {...props(over)} />);
+  const board = r.container.querySelector("cg-board") as HTMLElement;
+  board.getBoundingClientRect = () => ({ left: 0, top: 0, width: 400, height: 400, right: 400, bottom: 400, x: 0, y: 0, toJSON: () => ({}) });
+  return { ...r, board };
+}
+const tap = (el: HTMLElement, x: number, y: number, id = 1) => {
+  fireEvent.pointerDown(el, { button: 0, pointerId: id, clientX: x, clientY: y });
+  fireEvent.pointerUp(el, { pointerId: id, clientX: x, clientY: y });
+};
+const pieceOn = (c: Element, sq: string) => c.querySelector(`piece[data-square="${sq}"]`);
+
+test("tapping a piece and then its target square plays the move", () => {
+  const onMove = vi.fn();
+  const { board, container } = setup({ onMove });
+  tap(board, 225, 325);
+  expect(container.querySelectorAll("square.selected")).toHaveLength(1);
+  expect(container.querySelectorAll("square.move-dest")).toHaveLength(2);
+  tap(board, 225, 225, 2);
+  expect(onMove).toHaveBeenCalledWith("e2", "e4");
 });
 
-test("re-render with the same position does not reset the board (no cut animations or drags)", () => {
-  const { rerender } = render(<Board fen={START} orientation="white" movable={{ color: "white", dests: dests() }} />);
-  rerender(<Board fen={START} orientation="white" movable={{ color: "white", dests: dests() }} />);
-  rerender(<Board fen={START} orientation="white" movable={{ color: "white", dests: dests() }} />);
-  expect(fenCalls()).toHaveLength(1);
-  expect(api.setAutoShapes).toHaveBeenCalledTimes(1);
+test("a slightly wobbly tap keeps the piece selected", () => {
+  const { board, container } = setup();
+  fireEvent.pointerDown(board, { button: 0, pointerId: 1, clientX: 225, clientY: 325 });
+  fireEvent.pointerMove(board, { pointerId: 1, clientX: 231, clientY: 329 });
+  fireEvent.pointerUp(board, { pointerId: 1, clientX: 231, clientY: 329 });
+  expect(container.querySelectorAll("square.selected")).toHaveLength(1);
+  expect(container.querySelector("piece.dragging")).toBeNull();
 });
 
-test("locking the board updates movability without touching the position", () => {
-  const { rerender } = render(<Board fen={START} orientation="white" movable={{ color: "white", dests: dests() }} />);
-  rerender(<Board fen={START} orientation="white" movable={null} />);
-  expect(fenCalls()).toHaveLength(1);
-  const last = api.set.mock.calls.at(-1)![0];
-  expect(last).not.toHaveProperty("fen");
-  expect(last.movable.color).toBeUndefined();
+test("dragging lifts the piece and dropping on a target plays the move", () => {
+  const onMove = vi.fn();
+  const { board, container } = setup({ onMove });
+  fireEvent.pointerDown(board, { button: 0, pointerId: 1, clientX: 225, clientY: 325 });
+  fireEvent.pointerMove(board, { pointerId: 1, clientX: 225, clientY: 270 });
+  expect(container.querySelector("piece.dragging")).not.toBeNull();
+  expect(container.querySelector("piece.ghost")).not.toBeNull();
+  fireEvent.pointerUp(board, { pointerId: 1, clientX: 225, clientY: 225 });
+  expect(onMove).toHaveBeenCalledWith("e2", "e4");
+  expect(container.querySelector("piece.dragging")).toBeNull();
 });
 
-test("a new position is passed to the board", () => {
-  const { rerender } = render(<Board fen={START} orientation="white" movable={null} />);
-  rerender(<Board fen={AFTER} orientation="white" movable={null} lastMove={["e2", "e4"]} />);
-  expect(fenCalls().map(([c]) => c.fen)).toEqual([START, AFTER]);
+test("a move the app accepts shows the new position", () => {
+  const { board, container, rerender } = setup();
+  tap(board, 225, 325); tap(board, 225, 225, 2);
+  rerender(<Board {...props({ fen: AFTER, movable: null })} />);
+  expect(pieceOn(container, "e4")).not.toBeNull();
+  expect(pieceOn(container, "e2")).toBeNull();
 });
 
-test("while dragging, the square under the finger is highlighted", () => {
-  const { container } = render(<Board fen={START} orientation="white" movable={{ color: "white", dests: dests() }} />);
-  const wrap = container.querySelector(".board-wrap")!;
-  const board = container.querySelector(".board") as HTMLElement;
-  board.getBoundingClientRect = () => ({ left: 0, top: 0, width: 400, height: 400, right: 400, bottom: 400, x: 0, y: 0, toJSON() {} });
-  const hover = () => container.querySelector(".board-hover") as HTMLElement;
-  fireEvent.pointerMove(wrap, { clientX: 210, clientY: 210 });
-  expect(hover().hidden).toBe(true); // nicht am Ziehen
-  board.appendChild(Object.assign(document.createElement("piece"), { className: "white pawn dragging" }));
-  fireEvent.pointerMove(wrap, { clientX: 210, clientY: 210 }); // Feld e4 (Spalte 4, Zeile 4 von oben)
-  expect(hover().hidden).toBe(false);
-  // Zielkreis ist zwei Felder breit und mittig auf e4 (Feldecke 50 % minus halbes Feld)
-  expect(hover().style.left).toBe("43.75%");
-  expect(hover().style.top).toBe("43.75%");
-  fireEvent.pointerUp(wrap);
-  expect(hover().hidden).toBe(true);
+test("a move the app rejects snaps back on the next render", () => {
+  const { board, container, rerender } = setup();
+  tap(board, 225, 325); tap(board, 225, 225, 2);
+  expect(pieceOn(container, "e4")).not.toBeNull();     // sofort gezeigt
+  rerender(<Board {...props()} />);                      // App rendert, Stellung unverändert
+  expect(pieceOn(container, "e2")).not.toBeNull();
+  expect(pieceOn(container, "e4")).toBeNull();
 });
 
-test("a move the app did not accept snaps back on the next render", () => {
-  const { rerender } = render(<Board fen={START} orientation="white" movable={{ color: "white", dests: dests() }} />);
-  api.board = AFTER.split(" ")[0]; // chessground hat den (falschen) Zug schon ausgeführt
-  rerender(<Board fen={START} orientation="white" movable={null} />);
-  expect(fenCalls().map(([c]) => c.fen)).toEqual([START, START]);
+test("re-rendering the same position keeps the piece elements (no restarted animation)", () => {
+  const { container, rerender } = setup();
+  const before = pieceOn(container, "e2");
+  rerender(<Board {...props()} />);
+  expect(pieceOn(container, "e2")).toBe(before);
 });
 
-test("the board follows the chosen animation speed", () => {
-  const { rerender } = render(<Board fen={START} orientation="white" movable={null} animationMs={300} />);
-  rerender(<Board fen={START} orientation="white" movable={null} animationMs={540} />);
-  expect(api.set.mock.calls.some(([c]) => c.animation?.duration === 540)).toBe(true);
+test("a moved piece keeps its element so it glides to the new square", () => {
+  const { container, rerender } = setup();
+  const pawn = pieceOn(container, "e2");
+  rerender(<Board {...props({ fen: AFTER })} />);
+  expect(pieceOn(container, "e4")).toBe(pawn);
 });
 
-test("a board only for viewing lets the page scroll (no touch blocking, no interaction)", async () => {
-  const { Chessground } = await import("chessground");
-  render(<Board fen={START} orientation="white" movable={null} viewOnly />);
-  const config = (Chessground as unknown as { mock: { calls: [unknown, { viewOnly?: boolean; blockTouchScroll?: boolean }][] } }).mock.calls.at(-1)![1];
-  expect(config.viewOnly).toBe(true);
-  expect(config.blockTouchScroll).toBe(false);
+test("a locked board ignores taps and reports none", () => {
+  const onMove = vi.fn();
+  const { board, container } = setup({ movable: null, onMove });
+  tap(board, 225, 325);
+  expect(container.querySelector("square.selected")).toBeNull();
+  expect(container.querySelector(".board-wrap")!.getAttribute("data-movable")).toBe("none");
 });
 
-test("a hint shades the given squares only a little (unobtrusive)", () => {
-  const { rerender } = render(<Board fen={START} orientation="white" movable={null} hint={["e2"]} />);
-  const withHint = api.set.mock.calls.map(([c]) => c).filter(c => "highlight" in c).at(-1);
-  expect([...withHint.highlight.custom.entries()]).toEqual([["e2", "hint"]]);
-  rerender(<Board fen={START} orientation="white" movable={null} hint={[]} />);
-  const cleared = api.set.mock.calls.map(([c]) => c).filter(c => "highlight" in c).at(-1);
-  expect(cleared.highlight.custom.size).toBe(0);
+test("hint and focus squares get their classes with rounded outer corners", () => {
+  const { container } = setup({ hint: ["e2"], focus: ["d4", "e4"] });
+  expect(container.querySelector("square.hint")).not.toBeNull();
+  expect(container.querySelectorAll("square.focus")).toHaveLength(2);
+  expect(container.querySelector("square.focus.r-tl")).not.toBeNull();
 });
 
-test("the big board draws its own coordinates above the pieces instead of chessground's", async () => {
-  const { Chessground } = await import("chessground");
-  const { container } = render(<Board fen={START} orientation="white" movable={null} />);
-  expect((Chessground as unknown as { mock: { calls: [unknown, { coordinates: boolean }][] } }).mock.calls.at(-1)![1].coordinates).toBe(false);
+test("arrows in all three colors are drawn", () => {
+  const arrows = (["red", "green", "blue"] as const).map(color => ({ from: "e2", to: "e4", color }));
+  const { container } = setup({ arrows });
+  expect(container.querySelectorAll(".board-arrows line")).toHaveLength(3);
+});
+
+test("check marks the king of the side to move", () => {
+  const { container } = setup({ check: true });
+  const sq = container.querySelector("square.check") as HTMLElement;
+  expect(sq).not.toBeNull();
+  expect(sq.style.transform).toBe((pieceOn(container, "e1") as HTMLElement).style.transform);
+});
+
+test("a view-only board lets the page scroll and cannot be moved", () => {
+  const { board, container } = setup({ viewOnly: true });
+  expect(board.classList.contains("view-only")).toBe(true);
+  tap(board, 225, 325);
+  expect(container.querySelector("square.selected")).toBeNull();
+});
+
+test("the big board draws its own coordinates", () => {
+  const { container } = setup();
   expect(container.querySelectorAll(".board-wrap .coord--file")).toHaveLength(8);
-});
-
-test("a view-only board that becomes playable is rebuilt, so touches and drags work (lesson slides → task)", async () => {
-  const { Chessground } = await import("chessground");
-  const { rerender } = render(<Board fen={START} orientation="white" movable={null} viewOnly />);
-  rerender(<Board fen={START} orientation="white" movable={{ color: "white", dests: dests() }} />);
-  const configs = vi.mocked(Chessground).mock.calls.map(([, c]) => c?.viewOnly);
-  expect(configs).toEqual([true, false]);
-  expect(api.destroy).toHaveBeenCalled(); // das alte Anzeigebrett wird abgebaut
-  const last = api.set.mock.calls.filter(([c]) => "fen" in c).at(-1)![0];
-  expect(last.movable.color).toBe("white");
 });

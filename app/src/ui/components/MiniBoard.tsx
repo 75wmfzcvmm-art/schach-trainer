@@ -36,8 +36,3 @@ export function MiniBoard({ moves, fen, orientation, label, size, focus = [] }: 
   );
 }
 
-declare module "preact" {
-  namespace JSX {
-    interface IntrinsicElements { piece: { class?: string } }
-  }
-}

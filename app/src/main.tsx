@@ -1,6 +1,5 @@
 import "@fontsource-variable/nunito";
-import "chessground/assets/chessground.base.css";
-import "chessground/assets/chessground.cburnett.css";
+import "./ui/theme/pieces.css";
 import "./ui/theme/tokens.css";
 import "./ui/theme/base.css";
 import "./ui/theme/screens.css";

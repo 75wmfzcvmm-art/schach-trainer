@@ -1,0 +1,13 @@
+/* Figuren: cburnett-Satz von Colin M.L. Burnett (Wikimedia Commons), hier unter BSD-3-Lizenz verwendet – siehe LICENSES.txt. */
+piece.king.white { background-image: url("./pieces/white-king.svg"); }
+piece.queen.white { background-image: url("./pieces/white-queen.svg"); }
+piece.rook.white { background-image: url("./pieces/white-rook.svg"); }
+piece.bishop.white { background-image: url("./pieces/white-bishop.svg"); }
+piece.knight.white { background-image: url("./pieces/white-knight.svg"); }
+piece.pawn.white { background-image: url("./pieces/white-pawn.svg"); }
+piece.king.black { background-image: url("./pieces/black-king.svg"); }
+piece.queen.black { background-image: url("./pieces/black-queen.svg"); }
+piece.rook.black { background-image: url("./pieces/black-rook.svg"); }
+piece.bishop.black { background-image: url("./pieces/black-bishop.svg"); }
+piece.knight.black { background-image: url("./pieces/black-knight.svg"); }
+piece.pawn.black { background-image: url("./pieces/black-pawn.svg"); }
