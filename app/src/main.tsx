@@ -9,6 +9,10 @@ import "./ui/theme/done.css";
 import { render } from "preact";
 import { App } from "./ui/App";
 import { needRefresh, setUpdater } from "./ui/update";
+import { recordError } from "./core/problem";
+
+window.addEventListener("error", e => recordError(e.error ?? e.message));
+window.addEventListener("unhandledrejection", e => recordError(e.reason));
 
 render(<App />, document.getElementById("app")!);
 (window as unknown as { __appMounted?: boolean }).__appMounted = true;

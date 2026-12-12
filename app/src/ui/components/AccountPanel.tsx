@@ -53,8 +53,8 @@ function AccountSection() {
   return <section class="stack stack--sm"><h2 class="eyebrow">Konto</h2><div class="panel stack">
     {!session ? <>
       <p class="faint">Mit Konto: Rangliste und Sicherung deines Lernstands.</p>
-      <label class="row"><input type="checkbox" checked={age} onChange={e => setAge((e.target as HTMLInputElement).checked)} /> Ich bin mindestens 13 Jahre alt</label>
-      {!age && <p class="faint">Unter 13 kannst du die App ohne Konto nutzen.</p>}
+      <label class="row"><input type="checkbox" checked={age} onChange={e => setAge((e.target as HTMLInputElement).checked)} /> Ich bin mindestens 16 Jahre alt</label>
+      {!age && <p class="faint">Unter 16 kannst du die App ohne Konto und ohne Rangliste nutzen.</p>}
       <label class="field"><span>E-Mail</span><input class="input" type="email" autocomplete="email" value={email} onInput={e => setEmail((e.target as HTMLInputElement).value)} /></label>
       {!codeSent ? <Button block disabled={!age || !email.includes("@")} onClick={() => void requestCode(email).then(() => setCodeSent(true), e => setError(errorText(e)))}>Code senden</Button> : <>
         <label class="field"><span>Code</span><input class="input" inputMode="numeric" autocomplete="one-time-code" maxLength={6} value={code} onInput={e => setCode((e.target as HTMLInputElement).value.replace(/\D/g, "").slice(0, 6))} /></label>

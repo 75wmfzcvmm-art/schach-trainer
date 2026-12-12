@@ -132,7 +132,7 @@ test("dragging a piece lifts it and highlights the target square", async ({ page
   const hb = (await hover.boundingBox())!;
   expect(Math.abs(hb.x + hb.width / 2 - b.x)).toBeLessThan(4);
   expect(Math.abs(hb.y + hb.height / 2 - b.y)).toBeLessThan(4);
-  // Großer Zielkreis wie bei chess.com: zwei Felder breit, rund
+  // Großer Zielkreis: zwei Felder breit, rund
   expect(Math.abs(hb.width - 2 * s)).toBeLessThan(3);
   expect(await hover.evaluate(h => getComputedStyle(h).borderRadius)).toBe("50%");
   const piece = page.locator("piece.dragging");
@@ -209,7 +209,7 @@ test("progress ring of an active opening tile is drawn above the mini board piec
 test("an opening's variations can be watched move by move with explanations", async ({ page }) => {
   await onboardWithItalian(page);
   await page.getByRole("button", { name: "Eröffnungen" }).last().click();
-  await page.getByRole("button", { name: /Italienische Partie, Weiß/ }).click();
+  await page.getByRole("button", { name: /Italienische Partie.*Weiß/ }).click();
   await page.getByRole("heading", { name: "Varianten ansehen" }).scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: "Giuoco Piano" }).click();
   const viewer = page.getByRole("region", { name: "Variante Giuoco Piano" });

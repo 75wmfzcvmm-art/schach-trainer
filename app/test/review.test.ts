@@ -21,7 +21,7 @@ const BOOK = new Set([after("e2e4"), after("e2e4", "e7e5")]);
 test("reviews every move with verdicts, accuracy and eval curve", async () => {
   const progress: number[] = [];
   const r = await reviewGame(PGN, engine, BOOK, n => progress.push(n));
-  expect(r.moves.map(m => m.verdict)).toEqual(["book", "book", "good", "great", "best", "blunder", "best"]);
+  expect(r.moves.map(m => m.verdict)).toEqual(["book", "book", "solid", "strong", "strong", "blunder", "strong"]);
   expect(r.moves.map(m => m.san)).toEqual(["e4", "e5", "Dh5", "Sc6", "Lc4", "Sf6", "Dxf7#"]);
   expect(r.moves[5].bestSan).toBe("g6");
   expect(r.moves[6].evalWhite).toEqual({ mate: 0 });
@@ -30,12 +30,13 @@ test("reviews every move with verdicts, accuracy and eval curve", async () => {
   expect(r.moves[3].accuracy).toBe(100);
   expect(progress.at(-1)).toBe(1);
   expect(r.engineVersion).toBeTruthy();
+  expect(r.format).toBe(2);
 });
 
 test("book stops after the first non book move", async () => {
   const book = new Set([...BOOK, after("e2e4", "e7e5", "d1h5", "b8c6")]);
   const r = await reviewGame(PGN, engine, book);
-  expect(r.moves[3].verdict).toBe("great");   // nicht „book“, obwohl die Stellung im Buch steht
+  expect(r.moves[3].verdict).toBe("strong");   // nicht „book“, obwohl die Stellung im Buch steht
 });
 
 test("unreadable pgn throws and caches nothing", async () => {

@@ -48,16 +48,16 @@ export function ProgressView({ data, onBack }: { data: ProgressData; onBack: () 
       </header>
 
       <div class="progress-tiles">
-        <div class="panel progress-tile" aria-label={`${data.solvedDays} Tage trainiert`}><span class="num progress-tile__num">{data.solvedDays}</span><span class="faint">Tage trainiert</span></div>
-        <div class="panel progress-tile" aria-label={`${data.streak} Tage in Folge`}><span class="num progress-tile__num">{data.streak}</span><span class="faint">in Folge</span></div>
-        <div class="panel progress-tile" aria-label={`${data.mastered} von ${data.total} Karten gemeistert`}><span class="num progress-tile__num">{data.mastered}</span><span class="faint">gemeistert</span></div>
+        <div class="panel progress-tile" role="img" aria-label={`${data.solvedDays} Tage trainiert`}><span class="num progress-tile__num">{data.solvedDays}</span><span class="faint">Tage trainiert</span></div>
+        <div class="panel progress-tile" role="img" aria-label={`${data.streak} Tage in Folge`}><span class="num progress-tile__num">{data.streak}</span><span class="faint">in Folge</span></div>
+        <div class="panel progress-tile" role="img" aria-label={`${data.mastered} von ${data.total} Karten gemeistert`}><span class="num progress-tile__num">{data.mastered}</span><span class="faint">gemeistert</span></div>
       </div>
 
       <section class="panel stack stack--sm">
         <h2 class="eyebrow">Die nächsten 7 Tage</h2>
         <div class="forecast">
           {data.forecast.map((n, i) => (
-            <div class="forecast__col" aria-label={`${dayLabel(i, data.today)}: ${n} Karten`}>
+            <div class="forecast__col" role="img" aria-label={`${dayLabel(i, data.today)}: ${n} Karten`}>
               <span class="num faint forecast__n">{n}</span>
               <div class="forecast__track"><div class={`forecast__bar${i === 0 ? " forecast__bar--today" : ""}`} style={{ transform: `scaleY(${n / peak})` }} /></div>
               <span class="faint forecast__day">{dayLabel(i, data.today)}</span>
@@ -70,7 +70,7 @@ export function ProgressView({ data, onBack }: { data: ProgressData; onBack: () 
         <h2 class="eyebrow">Letzte 4 Wochen</h2>
         <div class="cal">
           {["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(d => <span class="faint cal__head">{d}</span>)}
-          {data.grid.flat().map(c => <span class={`cal__cell cal__cell--${c.state}`} aria-label={`${shortDate(c.day)}: ${CELL_TEXT[c.state]}`} />)}
+          {data.grid.flat().map(c => <span class={`cal__cell cal__cell--${c.state}`} role="img" aria-label={`${shortDate(c.day)}: ${CELL_TEXT[c.state]}`} />)}
         </div>
         <div class="row cal__legend faint">
           <span><i class="cal__cell cal__cell--played" /> trainiert</span>
@@ -97,7 +97,7 @@ export function ProgressView({ data, onBack }: { data: ProgressData; onBack: () 
             return (
               <div class="stack stack--sm">
                 <span class="row"><OpeningCharacter slug={e.slug} color={e.color} name={germanName(e.name)} size={26} /> <strong>{germanName(e.name)}</strong></span>
-                <div class="stage-bar" aria-label={STAGE_ORDER.map(([k, w]) => `${e.stages[k]} ${w}`).join(", ")}>
+                <div class="stage-bar" role="img" aria-label={STAGE_ORDER.map(([k, w]) => `${e.stages[k]} ${w}`).join(", ")}>
                   {STAGE_ORDER.map(([k]) => e.stages[k] > 0 && <span class={`stage-bar__seg stage-bar__seg--${k}`} style={{ flexGrow: e.stages[k] / total }} />)}
                 </div>
                 <span class="faint">{STAGE_ORDER.filter(([k]) => e.stages[k] > 0).map(([k, w]) => `${e.stages[k]} ${w}`).join(" · ")}</span>

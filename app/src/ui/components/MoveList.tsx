@@ -2,9 +2,8 @@ import { useEffect, useRef } from "preact/hooks";
 import type { MoveReview } from "../../core/review";
 import { Badge, type BadgeKind } from "./Badge";
 
-const SHOW: Partial<Record<string, BadgeKind>> = {
-  brilliant: "brilliant", great: "great", best: "best", book: "book", inaccuracy: "inaccuracy", mistake: "mistake", blunder: "blunder", miss: "miss",
-};
+/** In der Zugliste nur auffällige Züge markieren: Theorie, Ungenauigkeiten, Fehler und Patzer. */
+const SHOW: Partial<Record<string, BadgeKind>> = { book: "book", inaccuracy: "inaccuracy", mistake: "mistake", blunder: "blunder" };
 
 export function MoveList({ moves, current, onSelect }: { moves: Pick<MoveReview, "san" | "verdict" | "ply">[]; current: number; onSelect: (ply: number) => void }) {
   const ref = useRef<HTMLDivElement>(null);

@@ -15,7 +15,7 @@ export function FlameIcon() {
 
 export function StreakFlame({ days }: { days: number }) {
   return (
-    <span class={`streak ${days ? "" : "streak--off"}`} aria-label={`Serie: ${days} Tage`}>
+    <span class={`streak ${days ? "" : "streak--off"}`} role="img" aria-label={`Serie: ${days} Tage`}>
       <FlameIcon />
       <span class="num" aria-hidden="true">{days}</span>
     </span>

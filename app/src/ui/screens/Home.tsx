@@ -77,12 +77,12 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         </div>
         <div class="row home__badges">
           {(data.freezes ?? 0) > 0 && (
-            <span class="freeze" aria-label={`${data.freezes} Serienschutz`} title="Serienschutz: rettet deine Serie, wenn du einen Tag verpasst">
+            <span class="freeze" role="img" aria-label={`${data.freezes} Serienschutz`} title="Serienschutz: rettet deine Serie, wenn du einen Tag verpasst">
               <Shield aria-hidden="true" />{data.freezes}
             </span>
           )}
           {(data.combo ?? 0) > 0 && (
-            <span class="combo-home num" aria-label={`${data.combo} Karten in Folge richtig`} title="Karten in Folge richtig – ein Fehler setzt sie zurück">
+            <span class="combo-home num" role="img" aria-label={`${data.combo} Karten in Folge richtig`} title="Karten in Folge richtig – ein Fehler setzt sie zurück">
               <Zap aria-hidden="true" />{data.combo}
             </span>
           )}
@@ -102,7 +102,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         </div>
       ) : total > 0 ? (
         <section class="panel panel--hero stack">
-          <div class="home__time" aria-label={`etwa ${estimateMinutes(total)} Minuten`}>
+          <div class="home__time" role="img" aria-label={`etwa ${estimateMinutes(total)} Minuten`}>
             <span class="home__num num">{estimateMinutes(total)}</span><span class="muted">Min.</span>
           </div>
           <p class="muted home__hint">{`${data.due} ${data.due === 1 ? "Wiederholung" : "Wiederholungen"} · ${data.fresh} neu`}</p>

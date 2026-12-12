@@ -36,7 +36,7 @@ export function PathStrip({ entry, onStation }: { entry: ActiveEntry; onStation:
   return <div class="path-card">
     <div class="path-head">
       <span class="path-name"><OpeningCharacter slug={entry.slug} color={entry.color} name={germanName(entry.name)} size={26} />{germanName(entry.name)}</span>
-      <span class={`path-badge path-badge--${path.badge ?? "none"}`} aria-label={`Abzeichen: ${path.badge ? BADGE[path.badge] : "noch keins"}`} />
+      <span class={`path-badge path-badge--${path.badge ?? "none"}`} role="img" aria-label={`Abzeichen: ${path.badge ? BADGE[path.badge] : "noch keins"}`} />
     </div>
     <div class="path-viewport" ref={strip}>
       <div class="path-track">

@@ -8,7 +8,7 @@ import { fetchRecentGames, idbMonthCache, type GameSummary } from "../../core/ch
 import { winChance, type Verdict } from "../../core/classify";
 import { engine, ENGINE_VERSION } from "../../core/engine";
 import { mergeMistake, mistakeCard } from "../../core/mistakes";
-import { reviewGame, type Review } from "../../core/review";
+import { REVIEW_FORMAT, reviewGame, type Review } from "../../core/review";
 import { loadSettings, saveSettings } from "../../core/settings";
 import type { Card, Side } from "../../core/types";
 import type { EngineLine } from "../../core/uci";
@@ -25,6 +25,7 @@ import { KingGlyph } from "./Openings";
 import { MyMistakes } from "./MyMistakes";
 import { RepeatedMistakes } from "./RepeatedMistakes";
 import { CHESSCOM_NOTE } from "../notices";
+import { PrivacyLink } from "../components/PrivacyLink";
 
 export interface GameDeps {
   analyse(fen: string): Promise<EngineLine[]>;
@@ -51,8 +52,8 @@ const RESULT: Record<GameSummary["result"], { label: string; chip: string }> = {
   win: { label: "Sieg", chip: "chip--mint" }, loss: { label: "Niederlage", chip: "chip--coral" }, draw: { label: "Remis", chip: "" },
 };
 const TIME: Record<string, string> = { bullet: "Bullet", blitz: "Blitz", rapid: "Schnell", daily: "Täglich", classical: "Klassisch" };
-const MY_ERRORS: Verdict[] = ["inaccuracy", "mistake", "blunder", "miss"];
-const COUNTED: BadgeKind[] = ["brilliant", "great", "best", "excellent", "good", "book", "inaccuracy", "mistake", "miss", "blunder"];
+const MY_ERRORS: Verdict[] = ["inaccuracy", "mistake", "blunder"];
+const COUNTED: Verdict[] = ["book", "strong", "solid", "inaccuracy", "mistake", "blunder"];
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit" });
 
 /** Eine Partie: schrittweise Analyse, Brett, Verlauf, Zugliste, Fehler üben und speichern. */
@@ -70,7 +71,7 @@ export function GameView({ game, deps, onBack }: { game: GameSummary; deps: Game
     (async () => {
       try {
         const cached = await deps.loadReview(game.url);
-        if (cached && cached.engineVersion === ENGINE_VERSION) { if (alive.current) setReview(cached); return; }
+        if (cached && cached.engineVersion === ENGINE_VERSION && cached.format === REVIEW_FORMAT) { if (alive.current) setReview(cached); return; }
         const { book } = await deps.book();
         const r = await reviewGame(game.pgn, deps.analyse, book, f => alive.current && setProgress(f));
         if (!alive.current) return;
@@ -148,7 +149,6 @@ export function GameView({ game, deps, onBack }: { game: GameSummary; deps: Game
           <div class={`accuracy__side ${side === me ? "accuracy__side--me" : ""}`}>
             <span class="faint"><KingGlyph side={side} /> {side === me ? "Du" : game.opponent}</span>
             <span class="accuracy__num num">{review.accuracy[side].toFixed(1).replace(".", ",")}</span>
-            {game.accuracies && <span class="faint accuracy__cc">chess.com: {game.accuracies[side].toFixed(1).replace(".", ",")}</span>}
           </div>
         ))}
       </div>
@@ -188,11 +188,11 @@ export function GameView({ game, deps, onBack }: { game: GameSummary; deps: Game
       )}
       <MoveList moves={review.moves} current={ply} onSelect={go} />
       <div class="panel counts">
-        {COUNTED.filter(v => counts[v as Verdict]).map(v => (
-          <span class="count"><Badge kind={v} /> <span class="num">{counts[v as Verdict]}</span> <span class="faint">{verdictLabel(v as Verdict)}</span></span>
+        {COUNTED.filter(v => counts[v]).map(v => (
+          <span class="count"><Badge kind={v} /> <span class="num">{counts[v]}</span> <span class="faint">{verdictLabel(v)}</span></span>
         ))}
       </div>
-      <p class="faint about">Bewertung angelehnt an chess.com (Stockfish im Browser, Tiefe 12).</p>
+      <p class="faint about">Eigene Bewertung: Stockfish rechnet auf deinem Gerät (Tiefe 12), Genauigkeit nach der Lichess-Formel.</p>
     </div>
   );
 }
@@ -256,7 +256,7 @@ export function AnalyseScreen() {
           await saveSettings({ ...(await loadSettings()), chesscomUser: u });
           setUser(u); void load(u);
         }}>Partien laden</Button>
-        <p class="faint" id="cc-user-note">{CHESSCOM_NOTE} Deine Auswertung bleibt auf diesem Gerät.</p>
+        <p class="faint" id="cc-user-note">{CHESSCOM_NOTE} Deine Auswertung bleibt auf diesem Gerät. <PrivacyLink /></p>
       </div>
     </main>
   );

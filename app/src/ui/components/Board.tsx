@@ -3,6 +3,7 @@ import { focusCorners } from "../../core/squares";
 import type { Side } from "../../core/types";
 import { Badge, type BadgeKind } from "./Badge";
 import { BoardCoords } from "./BoardCoords";
+import { MoveInput } from "./MoveInput";
 import { applyMove, cell, parseFen, reconcile, squareAt, type Man } from "./boardModel";
 
 export interface BoardProps {
@@ -161,8 +162,9 @@ export function Board(props: BoardProps) {
   };
 
   return (
+    <>
     <div class="board-wrap" data-movable={movable?.color ?? "none"}>
-      <div class="board">
+      <div class="board" role="img" aria-label={`Schachbrett, ${turn === "black" ? "Schwarz" : "Weiß"} am Zug`}>
         <cg-container>
           <cg-board
             ref={boardEl}
@@ -190,6 +192,8 @@ export function Board(props: BoardProps) {
         </div>
       )}
     </div>
+    {canMove && onMove && <MoveInput fen={fen} dests={movable!.dests} onMove={play} />}
+    </>
   );
 }
 

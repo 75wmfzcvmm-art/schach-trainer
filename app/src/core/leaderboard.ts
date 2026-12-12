@@ -34,6 +34,8 @@ const MESSAGES: Record<string, string> = {
   name_invalid: "Bitte wähle einen anderen Namen.",
   not_allowed: "Dein Eintrag wurde nicht gefunden.",
   offline: "Keine Verbindung – versuch es gleich nochmal.",
+  age_required: "Bitte bestätige, dass du mindestens 16 Jahre alt bist.",
+  too_many: "Gerade melden sich sehr viele an – versuch es in einer Stunde nochmal.",
 };
 export const errorText = (e: unknown) => MESSAGES[(e as Error)?.message] ?? "Das hat nicht geklappt – versuch es gleich nochmal.";
 
@@ -75,16 +77,31 @@ async function rpcOnce<T>(fn: string, body: Record<string, unknown>): Promise<T>
   }
   const text = await res.text();
   const data = text ? JSON.parse(text) : null;
-  if (!res.ok) throw new LeaderboardError(String(data?.message ?? "error").match(/name_taken|name_invalid|not_allowed|day_out_of_range/)?.[0] ?? "error");
+  if (!res.ok) throw new LeaderboardError(String(data?.message ?? "error").match(/name_taken|name_invalid|not_allowed|day_out_of_range|age_required|too_many/)?.[0] ?? "error");
   return data as T;
 }
 
 export const getPlayer = () => getMeta<Player | null>("player");
 
+/** Mindestalter für die Rangliste (DSGVO Art. 8, Rechts-Todo 6). */
+export const MIN_AGE = 16;
+
+/** Hat dieser Spieler bestätigt, dass er mindestens 16 ist? (Ältere Einträge haben das noch nicht.) */
+export const ageConfirmed = async () => (await getMeta<boolean>("lbAge16")) === true;
+
+/** Alter nachträglich bestätigen (Einträge von vor der Altersgrenze). */
+export async function confirmAge(): Promise<void> {
+  const me = await getPlayer();
+  if (!me) return;
+  await rpc("lb_confirm_age", { p_id: me.id, p_secret: me.secret });
+  await putMeta("lbAge16", true);
+}
+
 export async function registerName(name: string): Promise<Player> {
-  const r = await rpc<{ id: string; secret: string }>("lb_register", { p_name: name });
+  const r = await rpc<{ id: string; secret: string }>("lb_register", { p_name: name, p_age16: true });
   const me: Player = { id: r.id, secret: r.secret, name };
   await putMeta("player", me);
+  await putMeta("lbAge16", true);
   await flushCheckIns();
   return me;
 }
@@ -101,6 +118,7 @@ export async function removeMe(): Promise<void> {
   if (!me) return;
   await rpc("lb_remove", { p_id: me.id, p_secret: me.secret });
   await putMeta("player", null);
+  await putMeta("lbAge16", false);
 }
 
 /** „Heute trainiert“ merken und senden; ohne Netz oder ohne Namen wird später nachgemeldet. */

@@ -10,7 +10,7 @@ beforeEach(async () => { await resetDb(); setLeaderboardConfig({ url: "https://t
 test("without the accounts switch no sign-in is offered", async () => {
   setAccountsEnabled(false);
   render(<AccountPanel />);
-  expect(screen.queryByText(/mindestens 13/)).toBeNull();
+  expect(screen.queryByText(/mindestens 16/)).toBeNull();
 });
 
 test("the code can only be requested after confirming the minimum age", async () => {
@@ -18,8 +18,8 @@ test("the code can only be requested after confirming the minimum age", async ()
   render(<AccountPanel />);
   const send = await screen.findByRole("button", { name: "Code senden" });
   expect((send as HTMLButtonElement).disabled).toBe(true);
-  expect(screen.getByText("Unter 13 kannst du die App ohne Konto nutzen.")).toBeTruthy();
-  fireEvent.click(screen.getByLabelText(/mindestens 13 Jahre/));
+  expect(screen.getByText("Unter 16 kannst du die App ohne Konto und ohne Rangliste nutzen.")).toBeTruthy();
+  fireEvent.click(screen.getByLabelText(/mindestens 16 Jahre/));
   fireEvent.input(screen.getByLabelText(/E-Mail/), { target: { value: "a@b.de" } });
   expect((screen.getByRole("button", { name: "Code senden" }) as HTMLButtonElement).disabled).toBe(false);
   setAccountsEnabled(false);

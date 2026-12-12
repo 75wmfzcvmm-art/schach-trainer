@@ -19,6 +19,7 @@ function serve() {
     const b = JSON.parse(String(init?.body ?? "{}"));
     const ok = (v: unknown) => new Response(JSON.stringify(v), { status: 200 });
     if (fn === "lb_register") {
+      if (b.p_age16 !== true) return new Response(JSON.stringify({ message: "age_required" }), { status: 400 });
       if ([...names.values()].includes(b.p_name)) return new Response(JSON.stringify({ message: "name_taken" }), { status: 400 });
       const id = `id-${names.size + 1}`; names.set(id, b.p_name); days.set(id, new Set()); return ok({ id, secret: "s" });
     }
@@ -64,11 +65,16 @@ test("first you pick a name, then you see the ranking with your own row", async 
   render(<RankingScreen />);
   expect(screen.getByRole("heading", { name: "Rangliste" })).toBeTruthy();
   const input = await screen.findByLabelText("Dein Name für die Rangliste");
+  const join = screen.getByRole("button", { name: "Mitmachen" }) as HTMLButtonElement;
+  expect(join.disabled).toBe(true);   // erst ab 16
+  expect(screen.getByText(/Die Rangliste ist erst ab 16/)).toBeTruthy();
+  fireEvent.click(screen.getByLabelText("Ich bin mindestens 16 Jahre alt"));
+  expect(join.disabled).toBe(false);
   fireEvent.input(input, { target: { value: "ab" } });
-  fireEvent.click(screen.getByRole("button", { name: "Mitmachen" }));
+  fireEvent.click(join);
   expect(await screen.findByText(/3 bis 20 Zeichen/)).toBeTruthy();
   fireEvent.input(input, { target: { value: "Tobias" } });
-  fireEvent.click(screen.getByRole("button", { name: "Mitmachen" }));
+  fireEvent.click(join);
   expect(await screen.findByText("Gegnerin")).toBeTruthy();
   expect(screen.getByText("Tobias").closest(".lb-row")!.className).toContain("lb-row--me");
   expect(screen.getByText("Gegnerin").closest(".lb-row")!.textContent).toContain("42");
@@ -123,4 +129,25 @@ test("the backup keeps your leaderboard identity", async () => {
   await putMeta("player", null);
   await importBackup(JSON.parse(await blob.text()));
   expect(await getMeta("player")).toEqual(me);
+});
+
+test("a player from before the age limit must confirm 16+ or is removed", async () => {
+  await putMeta("player", { id: "old", secret: "s", name: "Alt" });
+  names.set("old", "Alt"); days.set("old", new Set());
+  render(<RankingScreen />);
+  expect(await screen.findByText(/erst ab 16 Jahren/)).toBeTruthy();
+  expect(screen.queryByText("Gegnerin")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Ich bin mindestens 16" }));
+  expect(await screen.findByText("Gegnerin")).toBeTruthy();
+  expect(await getMeta("lbAge16")).toBe(true);
+});
+
+test("a younger player can remove the old entry instead", async () => {
+  await putMeta("player", { id: "old", secret: "s", name: "Alt" });
+  names.set("old", "Alt"); days.set("old", new Set());
+  render(<RankingScreen />);
+  fireEvent.click(await screen.findByRole("button", { name: /jünger/ }));
+  expect(await screen.findByLabelText("Dein Name für die Rangliste")).toBeTruthy();
+  expect(await getPlayer()).toBeNull();
+  expect(names.has("old")).toBe(false);
 });

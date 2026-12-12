@@ -86,7 +86,7 @@ export function BasicsView({ done, start, onDone, onBack }: BasicsViewProps) {
       <section class="panel stack basics-list" aria-label="Lektionen">
         {LESSONS.map((item, index) => <button class="basics-row" onClick={() => setActiveId(item.id)}>
           <span class="basics-row__number">{index + 1}</span><strong>{item.title}</strong>
-          {completed.includes(item.id) && <span class="basics-row__done" aria-label="erledigt"><Check aria-hidden="true" /></span>}
+          {completed.includes(item.id) && <span class="basics-row__done" role="img" aria-label="erledigt"><Check aria-hidden="true" /></span>}
         </button>)}
       </section>
     </>}

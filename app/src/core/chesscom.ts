@@ -9,12 +9,12 @@ const DRAWS = new Set(["agreed", "repetition", "stalemate", "insufficient", "50m
 interface ApiPlayer { username: string; result: string; rating?: number }
 export interface ApiGame {
   url: string; pgn?: string; end_time: number; time_class: string; rules: string; initial_setup?: string;
-  white: ApiPlayer; black: ApiPlayer; accuracies?: { white: number; black: number };
+  white: ApiPlayer; black: ApiPlayer;
 }
 
 export interface GameSummary {
   url: string; pgn: string; endTime: number; date: string; myColor: Side; opponent: string;
-  result: "win" | "loss" | "draw"; timeClass: string; accuracies?: { white: number; black: number };
+  result: "win" | "loss" | "draw"; timeClass: string;
 }
 
 export interface MonthCache { get(url: string): Promise<ApiGame[] | undefined>; put(url: string, games: ApiGame[]): Promise<void> }
@@ -66,7 +66,7 @@ function summarize(g: ApiGame, user: string): GameSummary | null {
   const result = me.result === "win" ? "win" : DRAWS.has(me.result) ? "draw" : "loss";
   return {
     url: g.url, pgn: g.pgn!, endTime: g.end_time, date: new Date(g.end_time * 1000).toISOString(), myColor,
-    opponent: opp.username, result, timeClass: g.time_class, ...(g.accuracies ? { accuracies: g.accuracies } : {}),
+    opponent: opp.username, result, timeClass: g.time_class,
   };
 }
 

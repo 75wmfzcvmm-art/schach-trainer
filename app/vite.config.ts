@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vitest/config";
 import preact from "@preact/preset-vite";
@@ -14,11 +15,50 @@ function inlineGuard(): Plugin {
   };
 }
 
+/**
+ * Content-Security-Policy (Rechts-Todo 14), nur im fertigen Build: Skripte nur von der eigenen Seite plus der eingebettete
+ * Startschutz (per Prüfsumme), Verbindungen nur zur eigenen Seite, zu chess.com und zum Supabase-Projekt der Rangliste.
+ * Muss nach inlineGuard laufen, damit die Prüfsumme zum eingebetteten Skript passt.
+ */
+function contentSecurityPolicy(): Plugin {
+  let supabase = "";
+  return {
+    name: "content-security-policy",
+    apply: "build",
+    configResolved(c) {
+      const url = c.env.VITE_SUPABASE_URL as string | undefined;
+      supabase = url ? new URL(url).origin : "";
+    },
+    transformIndexHtml: {
+      order: "post",
+      handler: html => {
+        const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${createHash("sha256").update(m[1]).digest("base64")}'`);
+        const policy = [
+          "default-src 'self'",
+          `script-src 'self' 'wasm-unsafe-eval' ${inline.join(" ")}`.trim(),
+          "style-src 'self' 'unsafe-inline'",
+          "img-src 'self' data: blob:",
+          "font-src 'self' data:",
+          "media-src 'self' blob:",
+          "worker-src 'self' blob:",
+          `connect-src 'self' https://api.chess.com ${supabase}`.trim(),
+          "manifest-src 'self'",
+          "object-src 'none'",
+          "base-uri 'self'",
+          "form-action 'none'",
+        ].join("; ");
+        return html.replace(/<meta charset="UTF-8" \/>/, m => `${m}\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`);
+      },
+    },
+  };
+}
+
 export default defineConfig({
   base: BASE,
   plugins: [
     preact(),
     inlineGuard(),
+    contentSecurityPolicy(),
     VitePWA({
       filename: "sw.js",            // gleicher Name wie früher → ersetzt den alten Service Worker
       scope: BASE,

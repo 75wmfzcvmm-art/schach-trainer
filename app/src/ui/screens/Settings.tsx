@@ -1,4 +1,4 @@
-import { Download, HardDrive, Upload } from "lucide-preact";
+import { Bug, Download, ExternalLink, FileText, HardDrive, LifeBuoy, ShieldCheck, Upload } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { setSoundEnabled } from "../../core/audio";
 import { canVibrate, setVibrationEnabled } from "../../core/haptics";
@@ -17,11 +17,14 @@ import { MINUTE_CHOICES, minutesOf, planFor } from "../../core/plan";
 import { navigate } from "../router";
 import { AccountPanel } from "../components/AccountPanel";
 import { DeleteAllData } from "../components/DeleteAllData";
-import { CHESSCOM_NOTE } from "../notices";
+import { CHESSCOM_NOTE, HELP_URL, PRIVACY_URL, TERMS_URL } from "../notices";
+import { PrivacyLink } from "../components/PrivacyLink";
+import { getLastError, problemMailto } from "../../core/problem";
 import { pushProgress } from "../../core/sync";
 
 const TYPES: CardType[] = ["trap_punish", "key_move", "motif", "line", "trap_avoid", "my_mistake"];
 const pct = (v: number) => `${Math.round(v * 100)} %`;
+const isStandalone = () => window.matchMedia?.("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
 const mb = (b?: number) => (b === undefined ? "–" : `${(b / 1_048_576).toFixed(1)} MB`);
 
 export function SettingsScreen() {
@@ -105,7 +108,7 @@ export function SettingsScreen() {
             <label for="cc-name">chess.com-Name</label>
             <input id="cc-name" class="input" autocomplete="off" autocapitalize="off" spellcheck={false} value={s.chesscomUser} aria-describedby="cc-name-note"
               placeholder="z. B. magnuscarlsen" onChange={e => update({ chesscomUser: (e.target as HTMLInputElement).value.trim().toLowerCase() })} />
-            <p class="faint" id="cc-name-note">{CHESSCOM_NOTE}</p>
+            <p class="faint" id="cc-name-note">{CHESSCOM_NOTE} <PrivacyLink /></p>
           </div>
           <Stepper label="Partien laden" value={s.gameCount} min={LIMITS.gameCount[0]} max={LIMITS.gameCount[1]} step={10} onChange={v => update({ gameCount: v })} />
           <Switch label="Bullet ausschließen" checked={s.excludeBullet} onChange={v => update({ excludeBullet: v })} />
@@ -123,12 +126,24 @@ export function SettingsScreen() {
             </div>
           </div>
           <Button icon={<Download />} block onClick={() => downloadBackup().catch(e => toast((e as Error).message))}>Sicherung herunterladen</Button>
+          <p class="faint">Die Sicherung enthält auch den Schlüssel zu deinem Ranglisten-Namen. Gib die Datei nicht weiter.</p>
           <label class="btn btn--secondary btn--block file-btn">
             <Upload aria-hidden="true" /> Sicherung laden
             <input type="file" accept="application/json,.json" aria-label="Sicherung laden" onChange={onFile} />
           </label>
           {report && <p class="chip chip--mint">{report}</p>}
           <DeleteAllData />
+        </div>
+      </section>
+
+      <section class="stack stack--sm">
+        <h2 class="eyebrow">Hilfe & Kontakt</h2>
+        <div class="panel stack">
+          <a class="btn btn--secondary btn--block" href={HELP_URL} target="_blank" rel="noopener"><LifeBuoy aria-hidden="true" /> Hilfe und Kontakt <ExternalLink aria-hidden="true" class="btn__ext" /></a>
+          <a class="btn btn--secondary btn--block" href={PRIVACY_URL} target="_blank" rel="noopener"><ShieldCheck aria-hidden="true" /> Datenschutz <ExternalLink aria-hidden="true" class="btn__ext" /></a>
+          <a class="btn btn--secondary btn--block" href={TERMS_URL} target="_blank" rel="noopener"><FileText aria-hidden="true" /> Nutzungsbedingungen <ExternalLink aria-hidden="true" class="btn__ext" /></a>
+          <a class="btn btn--secondary btn--block" href={problemMailto({ version: __APP_VERSION__, standalone: isStandalone(), lastError: getLastError() })}><Bug aria-hidden="true" /> Problem melden</a>
+          <p class="faint">„Problem melden“ öffnet eine E-Mail an uns. Darin stehen nur die App-Version, wie du Zugzy geöffnet hast, und die letzte Fehlermeldung, falls es eine gab. Du siehst alles, bevor du sie abschickst.</p>
         </div>
       </section>
 

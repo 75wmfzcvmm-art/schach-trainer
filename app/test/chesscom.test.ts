@@ -90,14 +90,15 @@ test("non json answer gives german message", async () => {
   await expect(fetchRecentGames("organicnapkin", 5, opts())).rejects.toThrow("chess.com hat unerwartet geantwortet");
 });
 
-test("real fixture month: colors, results and accuracies", async () => {
+test("real fixture month: colors and results, no chess.com accuracy", async () => {
   responses = {
     "https://api.chess.com/pub/player/organicnapkin/games/archives": json({ archives: [`${BASE}/2026/12`] }),
     [`${BASE}/2026/12`]: json(month),
   };
   const r = await fetchRecentGames("organicnapkin", 10, opts());
   const first = r.games.find(g => g.url.endsWith("/1"))!;
-  expect(first).toMatchObject({ myColor: "black", result: "loss", accuracies: { white: 91, black: 42.5 } });
+  expect(first).toMatchObject({ myColor: "black", result: "loss" });
+  expect(first).not.toHaveProperty("accuracies");
 });
 
 test("rapid rating fetch returns rating and lowercases username", async () => {

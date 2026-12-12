@@ -1,4 +1,5 @@
 Zugzy (früher Muster-Trainer) – GPL-3.0-or-later
+Quellcode von Zugzy: https://github.com/75wmfzcvmm-art/schach-trainer
 
 Verwendete Werke:
 - Figurensatz „cburnett“ © Colin M.L. Burnett (Wikimedia Commons), verwendet unter der BSD-3-Clause-Lizenz:
@@ -11,7 +12,12 @@ Verwendete Werke:
   THIS SOFTWARE IS PROVIDED BY THE AUTHOR "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES ARE DISCLAIMED. IN NO EVENT
   SHALL THE AUTHOR BE LIABLE FOR ANY DAMAGES ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE.
 - chess.js (BSD-2-Clause)
-- Stockfish 19 (GPL-3.0), npm-Paket „stockfish“ (siehe engine/COPYING.txt)
+- Stockfish 19 (GPL-3.0), als WebAssembly-Build aus dem npm-Paket „stockfish“ 19.0.1 (Lizenztext: engine/COPYING.txt).
+  Unverändert mitgeliefert: engine/stockfish-19-lite-single.js und .wasm. Vollständiger Quellcode:
+  - Build für den Browser (stockfish.js 19.0.1): https://github.com/nmrugg/stockfish.js/tree/v19.0.1
+    bzw. das Paket selbst: https://registry.npmjs.org/stockfish/-/stockfish-19.0.1.tgz
+  - Stockfish 19: https://github.com/official-stockfish/Stockfish/tree/sf_19
+  Auf Anfrage an support@zugzy.app schicken wir den Quellcode auch zu.
 - ts-fsrs (MIT), idb (ISC), Preact (MIT), lucide (ISC)
 - Schrift Nunito (SIL Open Font License 1.1)
 - Daten: Lichess-Eröffnungsliste und Lichess-Puzzle-Datenbank (CC0), Lichess Opening Explorer

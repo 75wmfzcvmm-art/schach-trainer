@@ -31,10 +31,12 @@ export function KingGlyph({ side }: { side: Side }) {
 function Tile({ e, active, busy, stats, onOpen }: { e: PackIndexEntry; active: boolean; busy: boolean; stats?: EntryStats; onOpen: () => void }) {
   const available = !!e.hash;
   const total = Object.values(e.counts).reduce((a, b) => a + (b ?? 0), 0);
+  const meta = busy ? "lädt …" : !available ? "bald verfügbar" : active ? "aktiv" : `${total} Karten`;
   return (
-    <button class={`tile ${active ? "tile--active" : ""}`} onClick={onOpen} disabled={!available} aria-label={`${germanName(e.name)}, ${SIDE_LABEL[e.color]}`}>
+    // Name kommt aus dem sichtbaren Text plus unsichtbarem Zusatz, damit Sprachsteuerung „Italienische Partie“ findet (WCAG 2.5.3).
+    <button class={`tile ${active ? "tile--active" : ""}`} onClick={onOpen} disabled={!available}>
       <div class="tile__board">
-        <MiniBoard moves={e.moves} orientation={e.color} label={`Stellung ${germanName(e.name)}`} />
+        <div class="tile__mini" aria-hidden="true"><MiniBoard moves={e.moves} orientation={e.color} label={`Stellung ${germanName(e.name)}`} /></div>
         <span class="tile__logo"><OpeningCharacter slug={e.slug} color={e.color} name={germanName(e.name)} size={38} /></span>
         {active && (
           <div class="tile__ring">
@@ -44,10 +46,10 @@ function Tile({ e, active, busy, stats, onOpen }: { e: PackIndexEntry; active: b
         )}
       </div>
       <div class="tile__body">
-        <span class="tile__name">{germanName(e.name)}</span>
+        <span class="tile__name">{germanName(e.name)}<span class="sr-only">, {SIDE_LABEL[e.color]}{active && stats ? `, ${stats.mastered} von ${stats.total} gemeistert` : ""},</span></span>
         <span class="tile__meta">
           <KingGlyph side={e.color} />
-          {busy ? "lädt …" : !available ? "bald verfügbar" : active ? <span class="chip chip--mint">aktiv</span> : `${total} Karten`}
+          {active && !busy ? <span class="chip chip--mint">{meta}</span> : meta}
         </span>
       </div>
     </button>

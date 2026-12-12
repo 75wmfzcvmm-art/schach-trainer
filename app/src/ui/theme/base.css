@@ -72,10 +72,10 @@ p { margin: 0; }
   background: var(--surface-3); color: var(--text-2);
   font-size: 13px; font-weight: 750;
 }
-.chip--brass { background: var(--brass-soft); color: var(--brass); }
-.chip--mint { background: var(--mint-soft); color: var(--mint); }
-.chip--coral { background: var(--coral-soft); color: var(--coral); }
-.chip--sky { background: var(--sky-soft); color: var(--sky); }
+.chip--brass { background: var(--brass-soft); color: var(--brass-text); }
+.chip--mint { background: var(--mint-soft); color: var(--mint-text); }
+.chip--coral { background: var(--coral-soft); color: var(--coral-text); }
+.chip--sky { background: var(--sky-soft); color: var(--sky-text); }
 
 /* ---------- Knöpfe zum Anfassen ---------- */
 .btn {
@@ -127,7 +127,7 @@ p { margin: 0; }
   transition: color var(--t-fast), background var(--t-fast);
 }
 .tab svg { width: 24px; height: 24px; transition: transform var(--t-mid) var(--ease-bounce); }
-.tab[aria-current="page"] { color: var(--brass); }
+.tab[aria-current="page"] { color: var(--brass-text); }
 .tab[aria-current="page"] svg { transform: translateY(-1px) scale(1.08); }
 .tab:active { background: var(--surface-3); }
 
@@ -137,7 +137,7 @@ p { margin: 0; }
 .ring__track { stroke: var(--surface-4); }
 .ring__value { stroke: var(--mint); transition: stroke-dashoffset var(--t-slow) var(--ease); }
 .ring__text { position: absolute; font-size: 12px; font-weight: 900; font-variant-numeric: tabular-nums; }
-.streak { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; font-size: 20px; color: var(--brass); }
+.streak { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; font-size: 20px; color: var(--brass-text); }
 .streak svg { width: 28px; height: 28px; filter: drop-shadow(0 2px 6px rgba(242, 181, 68, 0.45)); }
 .streak--off { color: var(--text-3); }
 .streak--off svg { filter: grayscale(1) opacity(0.5); }
@@ -145,8 +145,8 @@ p { margin: 0; }
 /* ---------- Coach ---------- */
 .coach { display: flex; align-items: flex-end; gap: 10px; }
 .coach__avatar { flex: none; display: grid; place-items: end center; margin-bottom: -4px; }
-.coach--cheer .coach__bubble { background: var(--mint-soft); color: var(--mint); }
-.coach--think .coach__bubble { background: var(--sky-soft); color: var(--sky); }
+.coach--cheer .coach__bubble { background: var(--mint-soft); color: var(--mint-text); }
+.coach--think .coach__bubble { background: var(--sky-soft); color: var(--sky-text); }
 
 /* ---------- Gambi ---------- */
 /* Aufmerksamkeitsschleife: ruht die meiste Zeit, wippt nur ~1 s alle 7,5 s (erstmals nach 2,5 s);
@@ -176,8 +176,8 @@ body:has(cg-board piece.dragging) .gambi, body:has(cg-board piece.dragging) .gam
   background: var(--surface-3); font-weight: 750; font-size: 15px;
   animation: bubble-in var(--t-mid) var(--ease-out);
 }
-.coach--happy .coach__bubble { background: var(--mint-soft); color: var(--mint); }
-.coach--warn .coach__bubble { background: var(--coral-soft); color: var(--coral); }
+.coach--happy .coach__bubble { background: var(--mint-soft); color: var(--mint-text); }
+.coach--warn .coach__bubble { background: var(--coral-soft); color: var(--coral-text); }
 .term { display: inline; border: 0; padding: 3px 1px; min-height: 28px; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
 .term-help { margin: 6px 0 0; padding: 8px 10px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text-2); font-size: 13px; line-height: 1.4; }
 @keyframes bubble-in { from { opacity: 0; transform: translateY(6px) scale(0.96); } to { opacity: 1; transform: none; } }
@@ -185,7 +185,7 @@ body:has(cg-board piece.dragging) .gambi, body:has(cg-board piece.dragging) .gam
 /* ---------- Abzeichen ---------- */
 .badge {
   display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
-  background: var(--badge, var(--surface-4)); color: #fff;
+  background: var(--badge, var(--surface-4)); color: #142036;
   font-size: 12px; font-weight: 900; line-height: 1;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.9);
 }
@@ -270,7 +270,7 @@ body:has(cg-board piece.dragging) .gambi, body:has(cg-board piece.dragging) .gam
 }
 .storage-notice {
   display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-md);
-  background: var(--coral-soft); color: var(--coral); font-weight: 750; font-size: 14px;
+  background: var(--coral-soft); color: var(--coral-text); font-weight: 750; font-size: 14px;
 }
 .storage-notice svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
 .splash { min-height: 100dvh; display: grid; place-items: center; gap: 14px; align-content: center; }

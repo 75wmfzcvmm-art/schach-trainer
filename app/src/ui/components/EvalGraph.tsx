@@ -2,7 +2,7 @@ import { useState } from "preact/hooks";
 import type { MoveReview } from "../../core/review";
 import { BADGES, type BadgeKind } from "./Badge";
 
-const MARK: Partial<Record<string, BadgeKind>> = { blunder: "blunder", mistake: "mistake", miss: "miss", brilliant: "brilliant", great: "great" };
+const MARK: Partial<Record<string, BadgeKind>> = { blunder: "blunder", mistake: "mistake" };
 
 /** Bewertungsverlauf: Fläche = Gewinnchance von Weiß, antippbar. */
 export function EvalGraph({ moves, startWhiteWin, current, onSelect }: { moves: Pick<MoveReview, "whiteWin" | "verdict" | "san" | "ply">[]; startWhiteWin: number; current: number; onSelect: (ply: number) => void }) {

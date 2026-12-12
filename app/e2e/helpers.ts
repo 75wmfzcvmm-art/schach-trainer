@@ -43,7 +43,7 @@ export async function onboardWithItalian(page: Page) {
   await page.goto("./");
   await page.getByRole("button", { name: "Weiter" }).click();
   await page.getByRole("button", { name: "Ich kenne schon ein paar" }).click();
-  await page.getByRole("button", { name: /Italienische Partie, Weiß/ }).click();
+  await page.getByRole("button", { name: /Italienische Partie.*Weiß/ }).click();
   await page.getByRole("button", { name: "Trainieren" }).click();
   await page.getByText("Wird trainiert").waitFor();
   await page.getByRole("button", { name: "Fertig" }).click();

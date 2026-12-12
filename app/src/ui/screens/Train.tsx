@@ -1,4 +1,5 @@
 /** Training einer Sitzung (Design §9.2, Spielgefühl §9.9). */
+import { safeGameUrl } from "../../core/links";
 import { Chess } from "chess.js";
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, HelpCircle, Lightbulb, RotateCcw, SkipForward, X } from "lucide-preact";
 import type { ComponentType } from "preact";
@@ -410,7 +411,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     const r = session.reveal();
     const a = after(before, r.applied!);
     show(a.fen, r.applied);
-    setBadge({ square: r.applied!.slice(2, 4), kind: "best" });
+    setBadge({ square: r.applied!.slice(2, 4), kind: "strong" });
     playSound(a.capture ? "capture" : "move");
     if (r.reply) {
       await sleep(replyMs * 2);
@@ -506,11 +507,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
           <div class="session-bar__fill" style={{ transform: `scaleX(${progress.done / Math.max(1, progress.total)})` }} />
         </div>
         {streakNeeded > 1 && (
-          <span class="train__streak" aria-label={`${streakNow} von ${streakNeeded} in Folge richtig`}>
+          <span class="train__streak" role="img" aria-label={`${streakNow} von ${streakNeeded} in Folge richtig`}>
             {Array.from({ length: streakNeeded }, (_, i) => <i key={i} class={i < streakNow ? "on" : ""} />)}
           </span>
         )}
-        {combo >= 2 && <span class="combo combo--on" aria-label={`${combo} in Folge`}>×{combo}</span>}
+        {combo >= 2 && <span class="combo combo--on" role="img" aria-label={`${combo} in Folge`}>×{combo}</span>}
       </div>
       <StorageNotice />
       {celebrating && <DailyCelebration onDone={() => setCelebrating(false)} />}
@@ -537,7 +538,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         <div class="train__nav">
           <button class="icon-btn" aria-label="Zum Anfang" disabled={cur === 0} onClick={() => goNav(0)}><ChevronsLeft /></button>
           <button class="icon-btn" aria-label="Zug zurück" disabled={cur === 0} onClick={() => goNav(cur - 1)}><ChevronLeft /></button>
-          <span class="train__navpos num" aria-label={`Zug ${cur} von ${line.moves.length}`}>{cur}/{line.moves.length}</span>
+          <span class="train__navpos num" role="img" aria-label={`Zug ${cur} von ${line.moves.length}`}>{cur}/{line.moves.length}</span>
           <button class="icon-btn" aria-label="Zug vor" disabled={cur === line.moves.length} onClick={() => goNav(cur + 1)}><ChevronRight /></button>
           <button class="icon-btn" aria-label="Zum Ende" disabled={cur === line.moves.length} onClick={() => goNav(line.moves.length)}><ChevronsRight /></button>
         </div>
@@ -549,7 +550,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       {card.type === "my_mistake" && (
         <p class="train__mistake">
           {mistakeSummary(card)}{" "}
-          {card.gameUrl && <a href={card.gameUrl} target="_blank" rel="noopener noreferrer">Partie ansehen</a>}
+          {safeGameUrl(card.gameUrl) && <a href={safeGameUrl(card.gameUrl)} target="_blank" rel="noopener noreferrer">Partie ansehen</a>}
         </p>
       )}
       <div class="train__coach"><Coach mood={coach.mood} text={coach.text || " "} glossary={deps.beginner} /></div>

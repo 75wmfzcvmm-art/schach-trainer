@@ -3,21 +3,20 @@ import type { MoveReview } from "./review";
 import type { Side } from "./types";
 import { RETRY_ACCEPT_LOSS } from "./config";
 
-const ERRORS: Verdict[] = ["mistake", "blunder", "miss"];
+const ERRORS: Verdict[] = ["mistake", "blunder"];
 const LABEL: Record<Verdict, string> = {
-  brilliant: "Brillant", great: "Großartig", best: "Bester Zug", excellent: "Exzellent", good: "Gut", book: "Buchzug",
-  inaccuracy: "Ungenauigkeit", mistake: "Fehler", miss: "Verpasst", blunder: "Patzer",
+  book: "Theorie", strong: "Stark", solid: "Solide", inaccuracy: "Ungenau", mistake: "Fehler", blunder: "Patzer",
 };
 export const verdictLabel = (v: Verdict) => LABEL[v];
 
-/** Nächster eigener Fehler, Patzer oder verpasste Chance nach Stellung `current` (= Anzahl gespielter Züge); -1 wenn keiner. */
+/** Nächster eigener Fehler oder Patzer nach Stellung `current` (= Anzahl gespielter Züge); -1 wenn keiner. */
 export function nextMistakeIndex(moves: Pick<MoveReview, "ply" | "color" | "verdict">[], current: number, me: Side): number {
   return moves.find(m => m.ply > current && m.color === me && ERRORS.includes(m.verdict))?.ply ?? -1;
 }
 
-/** „Nochmal versuchen“: angenommen bis Verlust 0,05 (Gut oder besser), mit Kategorie. */
+/** „Nochmal versuchen“: angenommen bis Verlust 0,05 (Solide oder besser), mit Kategorie. */
 export function judgeRetry(loss: number, isBest: boolean): { accepted: boolean; label: string } {
-  const v = classify({ loss, isBest, book: false, sacrifice: false, winAfter: 0.5, prevOpponentError: false, recapture: false });
+  const v = classify({ loss, isBest, book: false });
   return { accepted: isBest || loss <= RETRY_ACCEPT_LOSS, label: LABEL[v] };
 }
 

@@ -1,7 +1,7 @@
 /** Partieanalyse mit Stockfish: jede Stellung bewerten, jeden Zug einordnen (Design §9.4). */
 import { Chess } from "chess.js";
 import { gameAccuracy, moveAccuracy } from "./accuracy";
-import { classify, isRecapture, isSacrifice, winChance, type Verdict } from "./classify";
+import { classify, winChance, type Verdict } from "./classify";
 import { ENGINE_VERSION } from "./engine";
 import { epdOf } from "./ids";
 import { sanOf, toGermanSan } from "./notation";
@@ -18,10 +18,10 @@ export interface MoveReview {
   /** Gewinnchance von Weiß nach dem Zug (0..1) für Balken und Verlauf. */
   whiteWin: number;
 }
-export interface Review { moves: MoveReview[]; accuracy: { white: number; black: number }; startWhiteWin: number; engineVersion: string }
+/** Format gespeicherter Analysen; ältere (z. B. mit den früheren Bewertungsstufen) werden neu berechnet. */
+export const REVIEW_FORMAT = 2;
+export interface Review { moves: MoveReview[]; accuracy: { white: number; black: number }; startWhiteWin: number; engineVersion: string; format?: number }
 export type Analyse = (fen: string) => Promise<EngineLine[]>;
-
-const ERROR_VERDICTS: Verdict[] = ["mistake", "blunder", "miss"];
 
 function stmWin(lines: EngineLine[], game: Chess): number {
   if (lines.length) return winChance(lines[0].cp, lines[0].mate);
@@ -64,15 +64,7 @@ export async function reviewGame(pgn: string, analyse: Analyse, book: Set<string
     const loss = Math.max(0, winBest - winAfter);
     const isBest = best === uci;
     inBook = inBook && book.has(epdOf(fens[i + 1]));
-    const second = lines[i][1];
-    const verdict = classify({
-      loss, isBest, book: inBook,
-      secondLoss: second ? winBest - winChance(second.cp, second.mate) : undefined,
-      sacrifice: isSacrifice(fens[i], uci, lines[i + 1][0]?.moves ?? []),
-      winAfter,
-      prevOpponentError: i > 0 && ERROR_VERDICTS.includes(moves[i - 1].verdict),
-      recapture: isRecapture(i > 0 ? moves[i - 1].uci : undefined, fens[i], uci),
-    });
+    const verdict: Verdict = classify({ loss, isBest, book: inBook });
     const accuracy = moveAccuracy(loss * 100, isBest || inBook);
     accs[color].push(accuracy);
     const after = new Chess(fens[i + 1]);
@@ -89,5 +81,5 @@ export async function reviewGame(pgn: string, analyse: Analyse, book: Set<string
     });
   }
   const startWhiteWin = new Chess(fens[0]).turn() === "w" ? wins[0] : 1 - wins[0];
-  return { moves, accuracy: { white: gameAccuracy(accs.white), black: gameAccuracy(accs.black) }, startWhiteWin, engineVersion: ENGINE_VERSION };
+  return { moves, accuracy: { white: gameAccuracy(accs.white), black: gameAccuracy(accs.black) }, startWhiteWin, engineVersion: ENGINE_VERSION, format: REVIEW_FORMAT };
 }

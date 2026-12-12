@@ -11,7 +11,7 @@
   --line-strong: rgba(196, 214, 255, 0.18);
   --text: #eef2f8;
   --text-2: #a9b7cc;
-  --text-3: #6f809b;
+  --text-3: #8b9ab3;
 
   --brass: #f2b544;
   --brass-deep: #b98419;
@@ -29,19 +29,20 @@
   --sky-deep: #2c78c9;
   --sky-soft: rgba(90, 174, 255, 0.14);
   --secondary: #23395c;
+  /* Farbige Schrift (WCAG AA, mind. 4,5:1 auf den Flächen); Füllungen bleiben bei --mint usw. */
+  --mint-text: var(--mint);
+  --coral-text: var(--coral);
+  --sky-text: var(--sky);
+  --brass-text: var(--brass);
   --secondary-deep: #15243d;
 
   /* Bewertungs-Symbole (eigene Farben) */
-  --v-brilliant: #22c8be;
-  --v-great: #5aaeff;
-  --v-best: #36d399;
-  --v-excellent: #6fd3a0;
-  --v-good: #9fc48a;
-  --v-book: #c9a878;
+  --v-book: #8fa3c2;
+  --v-strong: #36d399;
+  --v-solid: #5aaeff;
   --v-inaccuracy: #f2c744;
   --v-mistake: #f2933e;
-  --v-blunder: #ff5252;
-  --v-miss: #ff7a59;
+  --v-blunder: #ff6b6b;
   --v-playable: #5aaeff;
 
   /* Brett: Elfenbein / Schieferblau */
@@ -88,22 +89,26 @@
     --line-strong: rgba(20, 32, 54, 0.18);
     --text: #142036;
     --text-2: #4a5a74;
-    --text-3: #7b879b;
+    --text-3: #56627a;
     --brass: #e3a127;
     --brass-deep: #a8730f;
     --brass-soft: rgba(227, 161, 39, 0.16);
     --mint: #1fb67f;
     --mint-deep: #13865c;
-    --mint-ink: #ffffff;
+    --mint-ink: #022b1c;
     --mint-soft: rgba(31, 182, 127, 0.14);
     --coral: #e5534b;
     --coral-deep: #a93730;
-    --coral-ink: #ffffff;
+    --coral-ink: #2e0505;
     --coral-soft: rgba(229, 83, 75, 0.12);
     --sky: #2f86e0;
     --sky-deep: #1f5fa6;
     --sky-soft: rgba(47, 134, 224, 0.12);
     --secondary: #e6dcc8;
+    --mint-text: #0b6e49;
+    --coral-text: #a93730;
+    --sky-text: #1f5fa6;
+    --brass-text: #8a5d08;
     --secondary-deep: #c9bba0;
     --board-frame: #4a2f19;
     --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 8px 24px rgba(40, 30, 10, 0.08);

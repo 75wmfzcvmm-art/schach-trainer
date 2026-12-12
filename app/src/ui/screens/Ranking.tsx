@@ -1,6 +1,6 @@
 import { RotateCw, Trophy } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
-import { errorText, flushCheckIns, getPlayer, leaderboardEnabled, topList, type Player, type Row } from "../../core/leaderboard";
+import { ageConfirmed, confirmAge, errorText, flushCheckIns, getPlayer, leaderboardEnabled, MIN_AGE, removeMe, topList, type Player, type Row } from "../../core/leaderboard";
 import { Button } from "../components/Button";
 import { Skeleton } from "../components/Feedback";
 import { LeaderboardList, NamePicker } from "../components/Leaderboard";
@@ -16,12 +16,15 @@ export function RankingScreen() {
   const [error, setError] = useState<string | null>(null);
   const [signedIn, setSignedIn] = useState(false);
   const [reporting, setReporting] = useState<Row | null>(null);
+  const [needsAge, setNeedsAge] = useState(false);
   const load = async () => {
     setError(null);
     const me = await getPlayer();
     setSignedIn(!!(await getValidSession()));
     setPlayer(me ?? null);
     if (!me) return;
+    if (!(await ageConfirmed())) { setNeedsAge(true); return; }
+    setNeedsAge(false);
     await flushCheckIns().catch(() => undefined);
     topList(LIMIT).then(setRows, e => setError(errorText(e)));
   };
@@ -42,6 +45,13 @@ export function RankingScreen() {
         <section class="panel stack lb-card">
           <p class="lb-intro"><Trophy aria-hidden="true" /> Wer löst die meisten Karten in Folge richtig? Wähle einen Namen und mach mit.</p>
           <NamePicker action="register" onDone={() => void load()} />
+        </section>
+      ) : needsAge ? (
+        <section class="panel stack lb-card">
+          <p>Die Rangliste ist ab jetzt erst ab {MIN_AGE} Jahren. Bitte bestätige kurz dein Alter, sonst nehmen wir deinen Namen heraus.</p>
+          {error && <p class="lb-error" role="alert">{error}</p>}
+          <Button variant="primary" block onClick={() => void confirmAge().then(load, e => setError(errorText(e)))}>Ich bin mindestens {MIN_AGE}</Button>
+          <Button variant="ghost" block onClick={() => void removeMe().then(() => { setNeedsAge(false); setPlayer(null); }, e => setError(errorText(e)))}>Ich bin jünger – Namen löschen</Button>
         </section>
       ) : error ? (
         <section class="panel stack lb-card">

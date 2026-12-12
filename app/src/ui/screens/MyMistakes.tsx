@@ -1,4 +1,5 @@
 import { ChevronLeft, Dumbbell, Swords } from "lucide-preact";
+import { safeGameUrl } from "../../core/links";
 import { useEffect, useState } from "preact/hooks";
 import { mistakeRows, mistakeStats, mistakeSummary, type MistakeRow } from "../../core/mistakes";
 import { STAGE_LABEL, type Stage } from "../../core/stage";
@@ -41,7 +42,7 @@ export function MyMistakesView({ rows, onBack, onTrain }: ViewProps) {
                 <span class="faint">{mistakeSummary(card)}</span>
                 <span class="row">
                   <span class={`chip ${STAGE_CHIP[stage]}`}>{STAGE_LABEL[stage]}</span>
-                  {lastGameUrl && <a href={lastGameUrl} target="_blank" rel="noopener noreferrer">Partie ansehen</a>}
+                  {safeGameUrl(lastGameUrl) && <a href={safeGameUrl(lastGameUrl)} target="_blank" rel="noopener noreferrer">Partie ansehen</a>}
                 </span>
               </div>
             </div>
