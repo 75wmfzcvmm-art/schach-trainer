@@ -14,6 +14,9 @@ create table if not exists public.lb_reports (
   unique (player, reporter)
 );
 
+-- Wann der Server einen Trainingstag gesehen hat (der Tag selbst darf ±1 vom Datum abweichen und ist daher fälschbar).
+alter table public.lb_days add column if not exists seen_at timestamptz not null default now();
+
 -- Durch Moderation gesperrte Namen bleiben gesperrt, auch wenn der Spieler sich löscht und neu anlegt.
 create table if not exists public.lb_blocked_names (
   name_lower text primary key,
@@ -111,13 +114,13 @@ begin
     raise exception 'too_many_reports';
   end if;
   insert into lb_reports (player, reporter, reason) values (p_player, auth.uid(), p_reason) on conflict (player, reporter) do nothing;
-  -- Nur Meldungen von etablierten Konten zählen (eigener Spieler, an mindestens 3 Tagen trainiert, Konto älter als 2 Tage),
+  -- Nur Meldungen von etablierten Konten zählen (eigener Spieler, an mindestens 3 verschiedenen Server-Tagen trainiert, Konto älter als 2 Tage),
   -- damit niemand mit schnell angelegten Wegwerf-Konten fremde Namen ausblenden kann. Tobias kann jederzeit von Hand freigeben.
   select count(distinct r.reporter) into v_reporters
   from lb_reports r
   join auth.users u on u.id = r.reporter and u.created_at <= now() - interval '2 days'
   join lb_players rp on rp.user_id = r.reporter and not rp.hidden
-  where r.player = p_player and (select count(*) from lb_days d where d.player_id = rp.id) >= 3;
+  where r.player = p_player and (select count(distinct (d.seen_at at time zone 'utc')::date) from lb_days d where d.player_id = rp.id) >= 3;
   if v_reporters >= 3 then
     update lb_players set hidden = true where id = p_player;
     insert into lb_blocked_names (name_lower) select lower(name) from lb_players where id = p_player on conflict do nothing;
