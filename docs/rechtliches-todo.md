@@ -16,6 +16,10 @@ Wir bauen eine iPhone-App (Capacitor) für den App Store. Damit gelten zusätzli
 - **Verkaufen (Punkt 10):** Verkäufe laufen über Apples In-App-Käufe. Apple regelt Steuer, Rechnungen und Rückerstattung. Eigene AGB und Widerrufsbelehrung entfallen, Apples Standard-EULA reicht.
 - **Content-Security-Policy (Punkt 14):** Die App-Dateien liegen im Gerät, Fremdcode kommt nur über ein Update. Sie ist weiter nützlich, aber nicht mehr eilig.
 
+### Entscheidungen (12.12.2026)
+- **GPL:** Das Brett wird durch eine Bibliothek mit MIT-Lizenz ersetzt. Stockfish bleibt als eigenständiges Programm im Gerät, mit Lizenztext und Link zum Quellcode. Restrisiko: Stockfish selbst bleibt GPL. Das ist im Store üblich, aber nicht völlig risikofrei.
+- **Konto:** Anmeldung per E-Mail, selbst gewählter Name, eigenes Konto. Daraus folgen: Konto in der App löschbar (Apple 5.1.1), Melden und Filtern von Namen (Apple 1.2), Altersfrage vor dem öffentlichen Namen, E-Mail als personenbezogenes Datum in Datenschutzerklärung und Store-Angaben, Auftragsverarbeitungsvertrag mit Supabase und EU-Region. Bonus: Lernstand-Sync wird möglich (Punkt 9A).
+
 ### Reihenfolge für die App-Store-Einreichung
 1. Entscheidung GPL (3) und Rangliste: Game Center oder eigene (19)
 2. Impressum und Händlerangaben (1), Datenschutzerklärung als Webseite mit URL (2), Support-Seite (20)
