@@ -97,6 +97,43 @@ Bei bezahlten digitalen Produkten müssen wir eine Zeit lang Updates liefern (§
 - **A ★ Fehler melden und Nutzungsbedingungen:** Ein Knopf „Problem melden“ öffnet eine vorausgefüllte E-Mail mit App-Version und letzter Fehlermeldung, ohne Tracking. Dazu Nutzungsbedingungen mit üblicher Haftungsbegrenzung.
 - **B Absturzberichte mit Einwilligung:** Etwa ein selbst gehostetes Sentry oder GlitchTip, nur mit Einwilligung. Das ist genauer, braucht aber eine Datenschutz-Ergänzung und einen Server.
 
+## Abgleich mit dem Video „20 things to ask Claude so your site doesn't get sued“
+
+| # | Punkt aus dem Video | Unsere App | Wo in der Todo |
+|---|---|---|---|
+| 1 | Datenschutzerklärung | ❌ fehlt | 2 |
+| 2 | Nutzungsbedingungen | ❌ fehlen | 10, 15 |
+| 3 | Cookie-Richtlinie | ✅ keine Cookies; lokale Speicherung ist technisch nötig, kommt in die Datenschutzerklärung | 2 |
+| 4 | Cookie-Einwilligung | ✅ nicht nötig, solange kein Tracking dazukommt | – |
+| 5 | Rückerstattung | ❌ noch nichts | 10 (im Store regelt Apple/Google das) |
+| 6 | Einwilligung bei Formularen | ⚠️ chess.com-Name und Ranglisten-Name ohne Hinweis, wohin sie gehen | 16 (neu) |
+| 7 | Nur nötige Daten | ✅ sehr sparsam | – |
+| 8 | Analyse-Tracking | ✅ keins | – |
+| 9 | Eingebettete Fremdinhalte | ✅ keine Einbettungen; Abfragen an chess.com und Supabase | 2, 12 |
+| 10 | Barrierefreiheit | ⚠️ Grundlagen da | 13 |
+| 11 | Alternativtexte | ✅ Bilder und Symbole beschriftet | – |
+| 12 | Farbkontrast | ⚠️ nie gemessen, v. a. graue Hinweistexte | 17 (neu) |
+| 13 | Tastaturbedienbare Formulare | ⚠️ nie geprüft, v. a. Brett-Züge ohne Maus/Finger | 17 (neu) |
+| 14 | Klare Knopfbeschriftungen | ✅ Knöpfe beschriftet, aria-Labels vorhanden | – |
+| 15 | Falsche Bewertungen entfernen | ✅ keine Bewertungen in der App; im Store später nur echte | 18 (neu) |
+| 16 | Unbelegte Werbeaussagen | ✅ keine Aussagen wie „Nr. 1“ oder „bewiesen“ gefunden | 18 (neu) |
+| 17 | Anbieterangaben | ❌ Impressum fehlt | 1 |
+| 18 | Bildrechte | ✅ Figuren selbst gezeichnet, Schachfiguren mit Lizenzhinweis | 3, 4 |
+| 19 | Örtliche Gesetze | ⚠️ DSGVO, DDG, BFSG, BGB | 1–15 |
+| 20 | Sonstige Risiken | ⚠️ GPL, Stimme, Kinder, Datenverlust | 3, 4, 6, 9 |
+
+### 16. Hinweis an Eingabefeldern (aus dem Video, Punkt 6)
+- **A ★ Kurzer Satz am Feld:** „Dein chess.com-Name wird nur an chess.com geschickt, um deine Partien zu laden“ bzw. „Dein Name ist für alle in der Rangliste sichtbar“, jeweils mit Link zur Datenschutzerklärung.
+- **B Häkchen zum Bestätigen:** Vor der ersten Übertragung ausdrücklich bestätigen lassen. Das ist rechtlich stärker, aber ein Schritt mehr.
+
+### 17. Kontrast und Tastatur (aus dem Video, Punkte 12–13)
+- **A ★ Automatisch messen:** Kontrastprüfung (axe) in die Browser-Tests aufnehmen und gefundene Farben anpassen. Einmal die App nur mit Tastatur und VoiceOver bedienen.
+- **B Nur von Hand prüfen:** Gezielt die grauen Hinweistexte und den Zug-Eingabeweg ohne Maus prüfen. Das ist günstiger, wird aber nicht dauerhaft überwacht.
+
+### 18. Ehrliche Werbung im Store (aus dem Video, Punkte 15–16)
+- **A ★ Regel für Store-Texte:** Nur belegbare Aussagen machen („über 3.500 Puzzles aus echten Partien“), keine gekauften Bewertungen, keine Aussagen wie „Nr. 1“ oder „Elo garantiert“.
+- **B Texte gegenlesen lassen:** Store-Texte vor der Veröffentlichung zusammen mit der Datenschutzerklärung vom Anwalt prüfen lassen.
+
 ## Was du selbst klären musst
 - Gewerbe anmelden (vor dem ersten Euro) und mit Steuerberater oder Finanzamt die Kleinunternehmerregelung klären.
 - Den Plan bei ElevenLabs nachsehen (Punkt 4).
