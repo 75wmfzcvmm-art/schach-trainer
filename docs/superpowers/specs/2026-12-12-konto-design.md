@@ -5,7 +5,7 @@ Für den App Store: Man meldet sich mit seiner E-Mail an, wählt einen Namen und
 
 ## Festgelegt
 - **Anmeldung:** E-Mail eingeben, dann den 6-stelligen Code aus der Mail eintippen (Supabase Auth, Einmal-Code). Kein Passwort.
-- **Alter:** Vor der E-Mail ein Häkchen „Ich bin mindestens 13 Jahre alt“. Ohne Häkchen gibt es kein Konto, die App läuft normal weiter (Variante A).
+- **Alter:** Vor der E-Mail ein Häkchen „Ich bin mindestens 16 Jahre alt“ (seit 12.12.2026; vorher 13, Rechts-Todo 6). Ohne Häkchen gibt es kein Konto, die App läuft normal weiter (Variante A).
 - **Name:** selbst gewählt, mit Prüfung wie bisher (`lb_valid_name`, eindeutig). Wer schon in der Rangliste steht, übernimmt seinen Eintrag beim ersten Anmelden in das Konto.
 - **Melden:** An jedem fremden Namen in der Rangliste gibt es „Melden“. Ab 3 Meldungen verschiedener Konten wird der Name automatisch ausgeblendet. Tobias kann im Dashboard sperren oder freigeben (`hidden`).
 - **Konto löschen:** Knopf in den Einstellungen mit Sicherheitsfrage. Löscht sofort Konto, Ranglisten-Eintrag, Tage, Meldungen des Kontos und gesicherten Lernstand.

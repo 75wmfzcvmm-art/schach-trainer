@@ -43,10 +43,12 @@ Wir bauen eine iPhone-App (Capacitor) für den App Store. Damit gelten zusätzli
 - **B Eigene Rangliste behalten:** Mit vergebenen Namen (5B), Löschfunktion, Begrenzungen (14A) und Auftragsverarbeitungsvertrag (7A). Sie funktioniert überall, aber wir tragen die Verantwortung.
 
 ### 20. Support-Seite und Kontakt (Apple-Pflicht)
+**Erledigt 12.12.2026 (A):** zugzy.app mit Hilfe- und Datenschutzseite, support@zugzy.app, Links in den Einstellungen der App. Impressum fehlt noch (Punkt 1).
 - **A ★ Eine Seite für alles:** Eine einfache Webseite auf GitHub Pages mit Support, Impressum, Datenschutz und Kontakt-E-Mail. Die URL kommt in App Store Connect und in die Einstellungen der App.
 - **B Kontaktformular-Dienst:** Ein externer Support-Dienst, etwa ein Helpdesk. Das ist bequemer, kommt aber als weiterer Datenverarbeiter in die Datenschutzerklärung.
 
 ### 21. Datenschutz-Angaben im Store und Privacy-Manifest
+**Vorbereitet 12.12.2026:** Antworten für „App Privacy“ je nach Ranglisten-Variante und Inhalt des Privacy-Manifests in [app-store-angaben.md](app-store-angaben.md). Das Manifest selbst entsteht mit der Capacitor-App.
 Apple verlangt die „App Privacy“-Angaben und eine Datei PrivacyInfo.xcprivacy, auch für Capacitor-Plugins.
 - **A ★ Datensparsam angeben:** Mit Game Center oder vergebenen Namen kann „Keine Daten erfasst“ bzw. fast keine angegeben werden. Das Manifest legen wir aus den Plugin-Angaben an.
 - **B Ausführlich angeben:** Mit eigener Rangliste und Absturzberichten müssen „Kennungen“ und „Nutzungsdaten“ angegeben werden. Das ist erlaubt, wirkt im Store aber weniger vertrauenswürdig.
@@ -56,6 +58,7 @@ Apple verlangt die „App Privacy“-Angaben und eine Datei PrivacyInfo.xcprivac
 - **B Abo:** Preis, Laufzeit, Verlängerung und Links zu Datenschutz und EULA müssen vor dem Kauf sichtbar sein, dazu eine Testphase. Das bringt mehr Umsatz auf Dauer, aber Apple prüft hier besonders streng.
 
 ### 23. Altersfreigabe und Exportangaben
+**Vorbereitet 12.12.2026 (A):** Angaben in [app-store-angaben.md](app-store-angaben.md).
 - **A ★ Ehrlich ausfüllen:** Altersfreigabe 4+ bzw. passende Stufe (die Rangliste kann sie anheben). Beim Export „nur Standard-HTTPS“ angeben (ITSAppUsesNonExemptEncryption = false). Nicht in die Kinder-Kategorie, wegen der strengen Regeln.
 - **B Kinder-Kategorie:** Ohne Rangliste, ohne Links nach außen und ohne Käufe ohne Elternsperre. Das erschließt eine große Zielgruppe, ist aber sehr streng.
 
@@ -63,27 +66,28 @@ Apple verlangt die „App Privacy“-Angaben und eine Datei PrivacyInfo.xcprivac
 
 | # | Grund | Unsere App heute |
 |---|-------|------------------|
-| 1 | Keine oder falsche Datenschutzerklärung | ❌ fehlt |
-| 2 | Fehlendes Impressum (Deutschland, auch in Apps) | ❌ fehlt |
+| 1 | Keine oder falsche Datenschutzerklärung | ⚠️ Entwurf auf zugzy.app/datenschutz.html, rechtliche Prüfung offen |
+| 2 | Fehlendes Impressum (Deutschland, auch in Apps) | ❌ fehlt (Vorlage bereit, Adresse offen) |
 | 3 | Tracker, Cookies, Google Fonts ohne Einwilligung | ✅ kein Tracking, Schrift lokal |
 | 4 | Offene Datenbank (Supabase ohne RLS) | ✅ RLS an, Zugriff nur über Funktionen |
 | 5 | Geheime Schlüssel im Frontend oder im Git-Verlauf | ✅ nur der öffentliche anon-Key, Verlauf sauber |
-| 6 | Open-Source-Lizenzverstöße (GPL) | ⚠️ GPL-Bausteine (Brett, Stockfish, Figuren) – heikel beim Verkauf |
+| 6 | Open-Source-Lizenzverstöße (GPL) | ⚠️ Brett ersetzt, Figuren BSD; Stockfish GPL mit Quellcode-Hinweis in LICENSES.txt |
 | 7 | Fremde Inhalte/Medien ohne Lizenz (Bilder, Stimmen, Daten) | ⚠️ Gambi-Stimme: ElevenLabs-Plan prüfen |
-| 8 | Fremde Marken und Namen | ⚠️ chess.com-Anbindung ohne Hinweis |
-| 9 | Kinder und Altersgrenzen | ⚠️ Rangliste ohne Altersregel |
-| 10 | Nutzerinhalte ohne Melde- oder Sperrfunktion | ⚠️ Ranglisten-Namen: nur Sperrliste |
-| 11 | Keine Löschung und Auskunft | ⚠️ Rangliste löschbar, lokale Daten nicht |
+| 8 | Fremde Marken und Namen | ✅ „nicht mit chess.com verbunden“ in App und Website, keine chess.com-Bewertung mehr |
+| 9 | Kinder und Altersgrenzen | ✅ Rangliste und Konto ab 16 (App und Server) |
+| 10 | Nutzerinhalte ohne Melde- oder Sperrfunktion | ⚠️ Sperrliste und Melden (mit Konto); Konten noch nicht live |
+| 11 | Keine Löschung und Auskunft | ✅ „Alle meine Daten löschen“, Auskunft per support@zugzy.app |
 | 12 | Verbraucherrecht beim Bezahlen (Widerruf, Abo-Kündigung, Preise) | ❌ noch nichts vorbereitet |
 | 13 | App-Store-Ablehnung (Web-Hülle, Bezahlpflicht über Apple, Datenschutz-Angaben) | ⚠️ PWA allein reicht Apple nicht |
-| 14 | Barrierefreiheit (BFSG seit Juni 2025) | ⚠️ vermutlich ausgenommen, Grundlagen da |
-| 15 | Datenverlust und Abstürze bei zahlenden Nutzern | ⚠️ kein Cloud-Speicher, iOS löscht Daten |
+| 14 | Barrierefreiheit (BFSG seit Juni 2025) | ✅ vermutlich ausgenommen; WCAG AA automatisch geprüft (axe) |
+| 15 | Datenverlust und Abstürze bei zahlenden Nutzern | ✅ dauerhafter Speicher, Sicherungs-Erinnerung, „Problem melden“ |
 
 ## Todo – je zwei Lösungswege
 
 Reihenfolge = Wichtigkeit. ★ = meine Empfehlung.
 
 ### 1. Impressum fehlt
+**Vorbereitet 12.12.2026:** Vorlage mit Platzhaltern in [impressum-vorlage.md](impressum-vorlage.md). Wartet auf deine Entscheidung zur Adresse.
 - **A ★ Impressums-Adresse mieten:** Einen Anschrift-Dienst (etwa 10–20 € im Monat) nutzen, damit nicht deine Wohnadresse öffentlich wird. Impressum in Einstellungen und auf der Website.
 - **B Eigene Adresse:** Kostenlos, aber deine Privatadresse steht dann für alle sichtbar in der App.
 
@@ -93,6 +97,7 @@ Inhalt: GitHub Pages (Server-Logs, USA), Supabase (Rangliste), chess.com-Abfrage
 - **B Selbst schreiben:** Die Datenfluss-Liste aus dieser Prüfung dient als Grundlage, ein Anwalt prüft einmal. Günstiger, aber die Aktualisierung liegt bei uns.
 
 ### 3. GPL-Lizenz und Verkauf
+**Stand 12.12.2026:** Brett ersetzt (eigener Code), Figuren BSD. Für Stockfish stehen in LICENSES.txt jetzt die genauen Quellcode-Links (Paket 19.0.1, stockfish.js v19.0.1, Stockfish sf_19) und ein Angebot, den Quellcode zuzuschicken; die mitgelieferten Dateien sind nachweislich unverändert. Offen: Entscheidung für den App Store.
 Das Brett (chessground), Stockfish und die Figuren stehen unter GPL. Verkaufen ist erlaubt, aber der Quellcode muss offen bleiben. Apples Nutzungsregeln gelten als schwer vereinbar mit der GPL: VLC flog deshalb 2011 aus dem Store. Stockfish hat 2021 ChessBase wegen eines GPL-Verstoßes verklagt.
 - **A ★ GPL behalten, offen verdienen:** Quellcode öffentlich auf GitHub lassen und in der App „Quellcode“ verlinken. Geld kommt über Abo, Inhalte oder Komfort, nicht über geheimen Code. Restrisiko: Apple-Konflikt, falls sich ein Rechteinhaber beschwert.
 - **B GPL ausbauen:** Brett durch eine Bibliothek mit MIT-Lizenz ersetzen (z. B. cm-chessboard), Figuren mit freier Lizenz, Stockfish nicht mehr mitliefern, sondern die Lichess-Cloud-Bewertung nutzen. Dann ist geschlossener Code möglich, aber es ist viel Arbeit, und die Analyse geht offline nicht mehr.
@@ -108,6 +113,7 @@ Apple verlangt dafür eine Meldefunktion, eine Sperrmöglichkeit und eine Kontak
 - **B ★ Keine freien Namen:** Namen werden vergeben, etwa „Mutiger Springer 42“, mit Würfel-Knopf. Dann gibt es nichts zu moderieren, und das löst Punkt 6 gleich mit.
 
 ### 6. Kinder und Rangliste
+**Erledigt 12.12.2026 (A, ohne vergebene Namen):** Rangliste und Konto erst ab 16, mit Häkchen vor dem Anlegen eines Namens (auch auf dem Server geprüft, `supabase/sicherheit.sql`). Wer schon vorher drin war, muss das Alter einmal bestätigen oder wird gelöscht; bis dahin ist er für andere unsichtbar. Das Alter wird nicht nachgeprüft (Selbstauskunft).
 Schach zieht Kinder an. In Deutschland brauchen unter 16-Jährige für öffentliche Profile die Einwilligung der Eltern (DSGVO Art. 8).
 - **A Altersfrage:** Vor dem Eintritt in die Rangliste nach dem Alter fragen. Unter 16 gibt es nur einen vergebenen Namen oder keine Rangliste.
 - **B ★ Rangliste ohne persönliche Angaben:** Mit vergebenen Namen (5B) ist das Alter für die Rangliste egal.
@@ -123,6 +129,7 @@ Das betrifft DSGVO Art. 17 und Apples Richtlinie 5.1.1.
 - **B Nur Anleitung:** Hinweis in der Datenschutzerklärung (App löschen + E-Mail für die Rangliste). Möglich, aber für den App Store zu dünn.
 
 ### 9. Datenverlust bei zahlenden Nutzern
+**Erledigt 12.12.2026 (B):** Dauerhafter Speicher wird beim Start angefragt, die Startseite erinnert an eine Sicherung, Hinweis in den Nutzungsbedingungen. Konto mit Cloud-Sync (A) ist gebaut, aber noch ausgeschaltet.
 iOS löscht die Daten von Webseiten nach 7 Tagen ohne Nutzung, wenn die App nicht auf dem Homescreen liegt. Bei vollem Speicher geht ebenfalls etwas verloren.
 - **A Konto mit Cloud-Sync:** Anmeldung über Supabase mit Apple oder E-Mail, der Lernstand wird gesichert. Das ist ohnehin auf der Liste, und Käufe hängen daran.
 - **B ★ Erst einmal günstig absichern:** Dauerhaften Speicher anfordern (`navigator.storage.persist()`) und nach Möglichkeit automatisch sichern, etwa wöchentlich mit „Sicherung exportieren“ in die Dateien-App. In der Capacitor-App wird nativ gespeichert. Danach A.
@@ -137,21 +144,25 @@ Dazu gehören Gewerbe, Steuern, Widerruf, Abo-Kündigung und Preise.
 - **B Erst Android und Web:** Zuerst Google Play (lockerer) und die Web-Version monetarisieren, iOS später.
 
 ### 12. chess.com und Lichess
+**Nachtrag 12.12.2026:** Eigene Zugbewertung statt chess.com-ähnlicher Klassen, keine chess.com-Genauigkeit mehr. Hinweis „nicht verbunden“ auch auf der Startseite von zugzy.app. Entwurf einer Mail an legal@chess.com: docs/mail-chesscom-entwurf.md (Tobias schickt sie).
 **Erledigt 12.12.2026 (A), bis auf die Kennung:** „Nicht mit chess.com verbunden“ an allen chess.com-Feldern und im Info-Bereich unten in den Einstellungen, Lichess als Quelle genannt, Abfragen laufen schon nacheinander. Eine eigene Kennung (User-Agent mit Kontaktadresse) kann der Browser nicht setzen; in der Capacitor-App nachholen.
 - **A ★ Hinweis und Regeln einhalten:** In der App „Nicht mit chess.com verbunden“ angeben, die API-Regeln von chess.com einhalten (Abfragen nacheinander, Kennung mit Kontaktadresse), Lichess als Datenquelle nennen (Puzzles und Partien CC0).
 - **B Nur Lichess:** chess.com-Import entfernen und nur Lichess nutzen (offene API, freie Daten). Das ist rechtlich am einfachsten, aber viele Nutzer spielen auf chess.com.
 
 ### 13. Barrierefreiheit (BFSG)
+**Erledigt 12.12.2026 (A):** Ausnahme als Kleinstunternehmen und der freiwillige Stand festgehalten in [barrierefreiheit.md](barrierefreiheit.md).
 Kleinstunternehmen mit weniger als 10 Mitarbeitern und höchstens 2 Mio. € Umsatz sind bei Dienstleistungen ausgenommen.
 - **A ★ Ausnahme festhalten, Grundlagen pflegen:** Die Ausnahme schriftlich festhalten und trotzdem Kontraste und die Bedienung per Bildschirmleser einmal prüfen. Das kommt allen zugute.
 - **B Vollständig nach WCAG AA:** Alles prüfen und eine Barrierefreiheitserklärung veröffentlichen. Das wird nötig, sobald wir wachsen.
 
 ### 14. Sicherheit verfeinern
+**Erledigt 12.12.2026 (A):** CSP im fertigen Build (nur eigene Seite, chess.com und das Supabase-Projekt; eingeschleuste Skripte werden blockiert, geprüft). Neue Namen höchstens 5 pro Stunde und Anschluss, 200 pro Stunde insgesamt (`supabase/sicherheit.sql`, muss noch in Supabase ausgeführt werden). Bleibt offen: Punktestände meldet die App selbst, wer die Schnittstelle direkt aufruft, kann schummeln (nur mit B lösbar).
 Die Rangliste ist heute schon dicht. Es fehlen eine Content-Security-Policy und ein Schutz gegen Massen-Anmeldungen.
 - **A ★ CSP und Begrenzung:** Eine CSP in index.html, die nur die eigene Seite, Supabase und chess.com erlaubt. In den Supabase-Funktionen begrenzen, wie viele Anmeldungen und Einträge pro Kennung möglich sind.
 - **B Geräteprüfung:** Rangliste nur noch aus der Store-App mit Apple App Attest bzw. Play Integrity. Das ist sehr sicher, aber aufwendig, und die Web-Version ist ohne Rangliste.
 
 ### 15. Fehler, Haftung, Gewährleistung
+**Teilweise erledigt 12.12.2026:** Knopf „Problem melden“ (E-Mail mit Version und letzter Fehlermeldung). Nutzungsbedingungen als Entwurf auf zugzy.app/nutzungsbedingungen.html, verlinkt in App und Website-Fußzeile. Offen: rechtliche Prüfung.
 Bei bezahlten digitalen Produkten müssen wir eine Zeit lang Updates liefern (§ 327f BGB). Fehler bemerken wir heute nicht.
 - **A ★ Fehler melden und Nutzungsbedingungen:** Ein Knopf „Problem melden“ öffnet eine vorausgefüllte E-Mail mit App-Version und letzter Fehlermeldung, ohne Tracking. Dazu Nutzungsbedingungen mit üblicher Haftungsbegrenzung.
 - **B Absturzberichte mit Einwilligung:** Etwa ein selbst gehostetes Sentry oder GlitchTip, nur mit Einwilligung. Das ist genauer, braucht aber eine Datenschutz-Ergänzung und einen Server.
@@ -160,19 +171,19 @@ Bei bezahlten digitalen Produkten müssen wir eine Zeit lang Updates liefern (§
 
 | # | Punkt aus dem Video | Unsere App | Wo in der Todo |
 |---|---|---|---|
-| 1 | Datenschutzerklärung | ❌ fehlt | 2 |
-| 2 | Nutzungsbedingungen | ❌ fehlen | 10, 15 |
+| 1 | Datenschutzerklärung | ⚠️ Entwurf online | 2 |
+| 2 | Nutzungsbedingungen | ⚠️ Entwurf online | 10, 15 |
 | 3 | Cookie-Richtlinie | ✅ keine Cookies; lokale Speicherung ist technisch nötig, kommt in die Datenschutzerklärung | 2 |
 | 4 | Cookie-Einwilligung | ✅ nicht nötig, solange kein Tracking dazukommt | – |
 | 5 | Rückerstattung | ❌ noch nichts | 10 (im Store regelt Apple/Google das) |
-| 6 | Einwilligung bei Formularen | ⚠️ chess.com-Name und Ranglisten-Name ohne Hinweis, wohin sie gehen | 16 (neu) |
+| 6 | Einwilligung bei Formularen | ✅ Hinweis mit Datenschutz-Link an allen Feldern | 16 |
 | 7 | Nur nötige Daten | ✅ sehr sparsam | – |
 | 8 | Analyse-Tracking | ✅ keins | – |
 | 9 | Eingebettete Fremdinhalte | ✅ keine Einbettungen; Abfragen an chess.com und Supabase | 2, 12 |
-| 10 | Barrierefreiheit | ⚠️ Grundlagen da | 13 |
+| 10 | Barrierefreiheit | ✅ WCAG AA automatisch geprüft | 13, 17 |
 | 11 | Alternativtexte | ✅ Bilder und Symbole beschriftet | – |
-| 12 | Farbkontrast | ⚠️ nie gemessen, v. a. graue Hinweistexte | 17 (neu) |
-| 13 | Tastaturbedienbare Formulare | ⚠️ nie geprüft, v. a. Brett-Züge ohne Maus/Finger | 17 (neu) |
+| 12 | Farbkontrast | ✅ alle Texte ≥ 4,5:1, hell und dunkel | 17 |
+| 13 | Tastaturbedienbare Formulare | ✅ Züge per Tastatur („Sf3“, „e2e4“) | 17 |
 | 14 | Klare Knopfbeschriftungen | ✅ Knöpfe beschriftet, aria-Labels vorhanden | – |
 | 15 | Falsche Bewertungen entfernen | ✅ keine Bewertungen in der App; im Store später nur echte | 18 (neu) |
 | 16 | Unbelegte Werbeaussagen | ✅ keine Aussagen wie „Nr. 1“ oder „bewiesen“ gefunden | 18 (neu) |
@@ -187,14 +198,17 @@ Bei bezahlten digitalen Produkten müssen wir eine Zeit lang Updates liefern (§
 - **B Häkchen zum Bestätigen:** Vor der ersten Übertragung ausdrücklich bestätigen lassen. Das ist rechtlich stärker, aber ein Schritt mehr.
 
 ### 17. Kontrast und Tastatur (aus dem Video, Punkte 12–13)
+**Erledigt 12.12.2026 (A):** Alle Texte ≥ 4,5:1 (eigene Schriftfarben für Grün, Rot, Blau, Messing). Züge per Tastatur über ein Eingabefeld unter dem Brett. axe-Prüfung (WCAG 2.1 AA) in den Browser-Tests, hell und dunkel, auf allen Hauptseiten und im Training. Offen: einmal mit VoiceOver auf dem iPhone durchspielen.
 - **A ★ Automatisch messen:** Kontrastprüfung (axe) in die Browser-Tests aufnehmen und gefundene Farben anpassen. Einmal die App nur mit Tastatur und VoiceOver bedienen.
 - **B Nur von Hand prüfen:** Gezielt die grauen Hinweistexte und den Zug-Eingabeweg ohne Maus prüfen. Das ist günstiger, wird aber nicht dauerhaft überwacht.
 
 ### 18. Ehrliche Werbung im Store (aus dem Video, Punkte 15–16)
+**Vorbereitet 12.12.2026 (A):** Regeln und Entwurf der Store-Texte (mit nachgezählten Zahlen) in [app-store-angaben.md](app-store-angaben.md).
 - **A ★ Regel für Store-Texte:** Nur belegbare Aussagen machen („über 3.500 Puzzles aus echten Partien“), keine gekauften Bewertungen, keine Aussagen wie „Nr. 1“ oder „Elo garantiert“.
 - **B Texte gegenlesen lassen:** Store-Texte vor der Veröffentlichung zusammen mit der Datenschutzerklärung vom Anwalt prüfen lassen.
 
 ## Was du selbst klären musst
+Vollständige, laufend ergänzte Liste: [was-tobias-tun-muss.md](was-tobias-tun-muss.md).
 - Gewerbe anmelden (vor dem ersten Euro) und mit Steuerberater oder Finanzamt die Kleinunternehmerregelung klären.
 - Den Plan bei ElevenLabs nachsehen (Punkt 4).
 - Apple-Developer-Konto (99 € im Jahr) und Google-Play-Konto (25 € einmalig).

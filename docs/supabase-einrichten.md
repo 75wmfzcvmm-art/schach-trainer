@@ -37,6 +37,19 @@ Auf github.com im Projekt **schach-trainer → Settings → Secrets and variable
 
 Danach einmal Claude Bescheid geben – beim nächsten Hochladen ist die Rangliste in der App.
 
+## 4b. Sicherheit und Mindestalter (seit 12.12.2026)
+
+Nach `leaderboard.sql` (und `account.sql`, falls Konten genutzt werden) im SQL-Editor immer auch `supabase/sicherheit.sql` ausführen. Die Datei läuft auch allein auf dem heutigen Stand; mehrfach ausführen schadet nicht.
+Das bewirkt:
+
+- **Rangliste erst ab 16:** Ein Name wird nur mit dem Häkchen „Ich bin mindestens 16 Jahre alt“ angelegt.
+  Wer schon vorher drin war, ist für andere unsichtbar, bis er in der App sein Alter bestätigt oder seinen Namen löscht.
+- **Begrenzung:** höchstens 5 neue Namen pro Stunde und Internet-Anschluss, 200 pro Stunde insgesamt.
+  Gespeichert wird nur ein Prüfwert aus Anschluss und geheimem Zufallswert (Tabelle `lb_signups`), nach einem Tag gelöscht.
+
+Reihenfolge: erst das SQL ausführen, dann gleich die neue App-Version hochladen. Die alte App-Version kann danach keine
+neuen Namen mehr anlegen (sie fragt nicht nach dem Alter).
+
 ## 5. (Optional) Für Tests auf dem Mac
 
 Datei `app/.env.local` anlegen (wird nie hochgeladen):
