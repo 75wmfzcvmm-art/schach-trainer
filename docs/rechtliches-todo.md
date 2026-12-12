@@ -1,0 +1,115 @@
+# Rechtlich sauber vor dem Geldverdienen – Prüfung und Todo
+
+Stand 12.12.2026. Keine Rechtsberatung. Vor dem ersten Verkauf sollte ein Anwalt für IT-Recht die erledigte Liste einmal gegenprüfen (Pauschalpakete kosten etwa 200–500 €).
+
+## Die 15 häufigsten Gründe, warum KI-gebaute („vibe-coded“) Apps Ärger bekommen
+
+| # | Grund | Unsere App heute |
+|---|-------|------------------|
+| 1 | Keine oder falsche Datenschutzerklärung | ❌ fehlt |
+| 2 | Fehlendes Impressum (Deutschland, auch in Apps) | ❌ fehlt |
+| 3 | Tracker, Cookies, Google Fonts ohne Einwilligung | ✅ kein Tracking, Schrift lokal |
+| 4 | Offene Datenbank (Supabase ohne RLS) | ✅ RLS an, Zugriff nur über Funktionen |
+| 5 | Geheime Schlüssel im Frontend oder im Git-Verlauf | ✅ nur der öffentliche anon-Key, Verlauf sauber |
+| 6 | Open-Source-Lizenzverstöße (GPL) | ⚠️ GPL-Bausteine (Brett, Stockfish, Figuren) – heikel beim Verkauf |
+| 7 | Fremde Inhalte/Medien ohne Lizenz (Bilder, Stimmen, Daten) | ⚠️ Gambi-Stimme: ElevenLabs-Plan prüfen |
+| 8 | Fremde Marken und Namen | ⚠️ chess.com-Anbindung ohne Hinweis |
+| 9 | Kinder und Altersgrenzen | ⚠️ Rangliste ohne Altersregel |
+| 10 | Nutzerinhalte ohne Melde- oder Sperrfunktion | ⚠️ Ranglisten-Namen: nur Sperrliste |
+| 11 | Keine Löschung und Auskunft | ⚠️ Rangliste löschbar, lokale Daten nicht |
+| 12 | Verbraucherrecht beim Bezahlen (Widerruf, Abo-Kündigung, Preise) | ❌ noch nichts vorbereitet |
+| 13 | App-Store-Ablehnung (Web-Hülle, Bezahlpflicht über Apple, Datenschutz-Angaben) | ⚠️ PWA allein reicht Apple nicht |
+| 14 | Barrierefreiheit (BFSG seit Juni 2025) | ⚠️ vermutlich ausgenommen, Grundlagen da |
+| 15 | Datenverlust und Abstürze bei zahlenden Nutzern | ⚠️ kein Cloud-Speicher, iOS löscht Daten |
+
+## Todo – je zwei Lösungswege
+
+Reihenfolge = Wichtigkeit. ★ = meine Empfehlung.
+
+### 1. Impressum fehlt
+- **A ★ Impressums-Adresse mieten:** Einen Anschrift-Dienst (etwa 10–20 € im Monat) nutzen, damit nicht deine Wohnadresse öffentlich wird. Impressum in Einstellungen und auf der Website.
+- **B Eigene Adresse:** Kostenlos, aber deine Privatadresse steht dann für alle sichtbar in der App.
+
+### 2. Datenschutzerklärung fehlt
+Inhalt: GitHub Pages (Server-Logs, USA), Supabase (Rangliste), chess.com-Abfrage, lokale Speicherung, keine Tracker, Rechte der Nutzer.
+- **A ★ Generator mit Abmahnschutz:** Etwa eRecht24 oder IT-Recht-Kanzlei, ungefähr 10–20 € im Monat, mit Aktualisierungen.
+- **B Selbst schreiben:** Die Datenfluss-Liste aus dieser Prüfung dient als Grundlage, ein Anwalt prüft einmal. Günstiger, aber die Aktualisierung liegt bei uns.
+
+### 3. GPL-Lizenz und Verkauf
+Das Brett (chessground), Stockfish und die Figuren stehen unter GPL. Verkaufen ist erlaubt, aber der Quellcode muss offen bleiben. Apples Nutzungsregeln gelten als schwer vereinbar mit der GPL: VLC flog deshalb 2011 aus dem Store. Stockfish hat 2021 ChessBase wegen eines GPL-Verstoßes verklagt.
+- **A ★ GPL behalten, offen verdienen:** Quellcode öffentlich auf GitHub lassen und in der App „Quellcode“ verlinken. Geld kommt über Abo, Inhalte oder Komfort, nicht über geheimen Code. Restrisiko: Apple-Konflikt, falls sich ein Rechteinhaber beschwert.
+- **B GPL ausbauen:** Brett durch eine Bibliothek mit MIT-Lizenz ersetzen (z. B. cm-chessboard), Figuren mit freier Lizenz, Stockfish nicht mehr mitliefern, sondern die Lichess-Cloud-Bewertung nutzen. Dann ist geschlossener Code möglich, aber es ist viel Arbeit, und die Analyse geht offline nicht mehr.
+
+### 4. Lizenz der Gambi-Stimme (ElevenLabs)
+Im kostenlosen Plan von ElevenLabs ist die kommerzielle Nutzung nicht erlaubt.
+- **A ★ Bezahlten Plan nutzen:** Prüfen, mit welchem Plan die Sprachdateien und das Video erzeugt wurden. Falls es der kostenlose war, einen Monat Starter-Plan nehmen, alles neu erzeugen und die Rechnung als Nachweis ablegen.
+- **B Andere Stimme:** Selbst einsprechen oder die eingebaute Sprachausgabe des Geräts nutzen. Das ist lizenzfrei, klingt aber weniger nach Gambi.
+
+### 5. Ranglisten-Namen sind Nutzerinhalte
+Apple verlangt dafür eine Meldefunktion, eine Sperrmöglichkeit und eine Kontaktadresse (Richtlinie 1.2).
+- **A Melden und löschen:** Meldeknopf an jedem Namen, eine Supabase-Tabelle für Meldungen, du löschst per Klick, Kontaktadresse in der App.
+- **B ★ Keine freien Namen:** Namen werden vergeben, etwa „Mutiger Springer 42“, mit Würfel-Knopf. Dann gibt es nichts zu moderieren, und das löst Punkt 6 gleich mit.
+
+### 6. Kinder und Rangliste
+Schach zieht Kinder an. In Deutschland brauchen unter 16-Jährige für öffentliche Profile die Einwilligung der Eltern (DSGVO Art. 8).
+- **A Altersfrage:** Vor dem Eintritt in die Rangliste nach dem Alter fragen. Unter 16 gibt es nur einen vergebenen Namen oder keine Rangliste.
+- **B ★ Rangliste ohne persönliche Angaben:** Mit vergebenen Namen (5B) ist das Alter für die Rangliste egal.
+
+### 7. Auftragsverarbeitung und Serverstandort
+- **A ★ Vertrag und EU-Region:** Den Auftragsverarbeitungsvertrag (DPA) mit Supabase im Dashboard abschließen und die Region prüfen (EU, sonst umziehen). GitHub in der Datenschutzerklärung nennen.
+- **B EU-Hoster:** Website zu einem EU-Hoster umziehen, etwa Hetzner, Bunny oder Cloudflare Pages in der EU. In der App-Store-Version liegen die Dateien ohnehin im Gerät.
+
+### 8. „Alle Daten löschen“ fehlt
+Das betrifft DSGVO Art. 17 und Apples Richtlinie 5.1.1.
+- **A ★ Löschknopf:** Knopf „Alle meine Daten löschen“ in den Einstellungen, der Rangliste und lokalen Lernstand entfernt, mit Sicherheitsfrage und Angebot, vorher eine Sicherung zu exportieren.
+- **B Nur Anleitung:** Hinweis in der Datenschutzerklärung (App löschen + E-Mail für die Rangliste). Möglich, aber für den App Store zu dünn.
+
+### 9. Datenverlust bei zahlenden Nutzern
+iOS löscht die Daten von Webseiten nach 7 Tagen ohne Nutzung, wenn die App nicht auf dem Homescreen liegt. Bei vollem Speicher geht ebenfalls etwas verloren.
+- **A Konto mit Cloud-Sync:** Anmeldung über Supabase mit Apple oder E-Mail, der Lernstand wird gesichert. Das ist ohnehin auf der Liste, und Käufe hängen daran.
+- **B ★ Erst einmal günstig absichern:** Dauerhaften Speicher anfordern (`navigator.storage.persist()`) und nach Möglichkeit automatisch sichern, etwa wöchentlich mit „Sicherung exportieren“ in die Dateien-App. In der Capacitor-App wird nativ gespeichert. Danach A.
+
+### 10. Rechtlich verkaufen
+Dazu gehören Gewerbe, Steuern, Widerruf, Abo-Kündigung und Preise.
+- **A ★ Nur über App Store und Play Store:** Apple und Google sind die Verkäufer, sie kümmern sich um Mehrwertsteuer, Rechnungen und Widerruf. Wir brauchen nur kurze Nutzungsbedingungen (Apples Standard-EULA reicht) und ein Gewerbe, eventuell als Kleinunternehmer.
+- **B Im Web verkaufen:** Über einen Anbieter, der selbst als Verkäufer auftritt, etwa Paddle oder Lemon Squeezy. Dafür brauchen wir eigene AGB, eine Widerrufsbelehrung, den Knopf „zahlungspflichtig bestellen“ und einen Kündigungsbutton für Abos (§ 312k BGB). Das bringt mehr Marge, aber mehr Pflichten.
+
+### 11. Apple lehnt reine Web-Hüllen ab (Richtlinie 4.2)
+- **A ★ Capacitor mit echten iPhone-Funktionen:** Erinnerungen, Vibration, Offline-Betrieb, ein Widget und „Mit Apple anmelden“. Dazu Datenschutz-Angaben im Store („keine Daten gesammelt“ außer Rangliste).
+- **B Erst Android und Web:** Zuerst Google Play (lockerer) und die Web-Version monetarisieren, iOS später.
+
+### 12. chess.com und Lichess
+- **A ★ Hinweis und Regeln einhalten:** In der App „Nicht mit chess.com verbunden“ angeben, die API-Regeln von chess.com einhalten (Abfragen nacheinander, Kennung mit Kontaktadresse), Lichess als Datenquelle nennen (Puzzles und Partien CC0).
+- **B Nur Lichess:** chess.com-Import entfernen und nur Lichess nutzen (offene API, freie Daten). Das ist rechtlich am einfachsten, aber viele Nutzer spielen auf chess.com.
+
+### 13. Barrierefreiheit (BFSG)
+Kleinstunternehmen mit weniger als 10 Mitarbeitern und höchstens 2 Mio. € Umsatz sind bei Dienstleistungen ausgenommen.
+- **A ★ Ausnahme festhalten, Grundlagen pflegen:** Die Ausnahme schriftlich festhalten und trotzdem Kontraste und die Bedienung per Bildschirmleser einmal prüfen. Das kommt allen zugute.
+- **B Vollständig nach WCAG AA:** Alles prüfen und eine Barrierefreiheitserklärung veröffentlichen. Das wird nötig, sobald wir wachsen.
+
+### 14. Sicherheit verfeinern
+Die Rangliste ist heute schon dicht. Es fehlen eine Content-Security-Policy und ein Schutz gegen Massen-Anmeldungen.
+- **A ★ CSP und Begrenzung:** Eine CSP in index.html, die nur die eigene Seite, Supabase und chess.com erlaubt. In den Supabase-Funktionen begrenzen, wie viele Anmeldungen und Einträge pro Kennung möglich sind.
+- **B Geräteprüfung:** Rangliste nur noch aus der Store-App mit Apple App Attest bzw. Play Integrity. Das ist sehr sicher, aber aufwendig, und die Web-Version ist ohne Rangliste.
+
+### 15. Fehler, Haftung, Gewährleistung
+Bei bezahlten digitalen Produkten müssen wir eine Zeit lang Updates liefern (§ 327f BGB). Fehler bemerken wir heute nicht.
+- **A ★ Fehler melden und Nutzungsbedingungen:** Ein Knopf „Problem melden“ öffnet eine vorausgefüllte E-Mail mit App-Version und letzter Fehlermeldung, ohne Tracking. Dazu Nutzungsbedingungen mit üblicher Haftungsbegrenzung.
+- **B Absturzberichte mit Einwilligung:** Etwa ein selbst gehostetes Sentry oder GlitchTip, nur mit Einwilligung. Das ist genauer, braucht aber eine Datenschutz-Ergänzung und einen Server.
+
+## Was du selbst klären musst
+- Gewerbe anmelden (vor dem ersten Euro) und mit Steuerberater oder Finanzamt die Kleinunternehmerregelung klären.
+- Den Plan bei ElevenLabs nachsehen (Punkt 4).
+- Apple-Developer-Konto (99 € im Jahr) und Google-Play-Konto (25 € einmalig).
+- Entscheiden, ob deine Wohnadresse ins Impressum darf (Punkt 1).
+
+## Quellen
+- [Heuking: Vibe Coding – Haftungsrisiken](https://www.heuking.de/en/news-events/newsletter-articles/detail/vibe-coding-legal-issues-and-liability-risks-of-ai-generated-software.html)
+- [kukie.io: Vibe Coding und DSGVO](https://kukie.io/blog/vibe-coding-gdpr-compliance-gap) · [Checkliste vor dem Start](https://kukie.io/blog/vibe-coded-app-pre-launch-checklist)
+- [securityscanner.dev: DSGVO-Verstöße](https://securityscanner.dev/blog/your-vibe-coded-app-is-probably-violating-gdpr)
+- [Digital Zoom Studio: 6 rechtliche Fallen](https://digitalzoomstudio.net/2026/11/6-legal-traps-in-vibe-coded-apps-and-the-claude-prompt-that-fixes-them/)
+- [Wiz: Sicherheitsrisiken in vibe-coded Apps](https://www.wiz.io/blog/common-security-risks-in-vibe-coded-apps?r44b=no) · [dev.to: 5 Supabase-Fehler](https://dev.to/jakub_inithouse/5-supabase-mistakes-we-catch-in-every-vibecoded-app-audit-at-inithouse-4bj8)
+- [axonbuild: App-Store-Ablehnungen](https://axonbuild.com/blog/vibe-coded-app-rejected-app-store/) · [Foresight Mobile: Apple-Regeln Okt. 2026](https://foresightmobile.com/blog/apple-rejecting-vibe-coded-apps) · [heise](https://heise.de/-11282315)
+- [eRecht24: Impressum in Apps](https://www.e-recht24.de/impressum/10176-app-impressum.html) · [App veröffentlichen: Rechtliches](https://www.e-recht24.de/datenschutz/13272-app-veroeffentlichen-rechtliches.html)
+- [IT-Recht-Kanzlei: Verkaufen per App](https://www.it-recht-kanzlei.de/shopping-apps-recht.html) · [CMS: BFSG](https://cms.law/de/deu/publication/barrierefreiheitsstaerkungsgesetz-bfsg-rechtssicherheit-fuer-unternehmen)
+- Eigenes Wissen, nicht neu geprüft: VLC-Entfernung aus dem App Store 2011 (GPL), Stockfish gegen ChessBase 2021, ElevenLabs-Bedingungen im kostenlosen Plan.
