@@ -20,6 +20,9 @@ Wir bauen eine iPhone-App (Capacitor) für den App Store. Damit gelten zusätzli
 - **GPL:** Das Brett wird durch eine Bibliothek mit MIT-Lizenz ersetzt. Stockfish bleibt als eigenständiges Programm im Gerät, mit Lizenztext und Link zum Quellcode. Restrisiko: Stockfish selbst bleibt GPL. Das ist im Store üblich, aber nicht völlig risikofrei.
 - **Konto:** Anmeldung per E-Mail, selbst gewählter Name, eigenes Konto. Daraus folgen: Konto in der App löschbar (Apple 5.1.1), Melden und Filtern von Namen (Apple 1.2), Altersfrage vor dem öffentlichen Namen, E-Mail als personenbezogenes Datum in Datenschutzerklärung und Store-Angaben, Auftragsverarbeitungsvertrag mit Supabase und EU-Region. Bonus: Lernstand-Sync wird möglich (Punkt 9A).
 
+- **Supabase (12.12.2026):** Region Irland (EU). Der Vertrag zur Auftragsverarbeitung (DPA Version 2.1 vom 7.12.2026) gilt automatisch mit Supabases Nutzungsbedingungen, ebenso die EU-Standardvertragsklauseln (Abschnitt 12.2). Eine eigene Unterschrift ist nicht nötig. Datenbank und Backups liegen in Irland, Logs und Betriebsdaten können laut Abschnitt 6.1 anderswo verarbeitet werden. Das gehört in die Datenschutzerklärung, mit Link zur Liste der Unterauftragnehmer.
+- **International:** Die App soll international werden. Dafür braucht es eine englische Fassung von App, Store-Texten, Datenschutzerklärung und Nutzungsbedingungen. Außerdem gelten dann Gesetze anderer Länder: in den USA COPPA (unter 13, das ist abgedeckt) und die Datenschutzgesetze der Bundesstaaten wie CCPA, im Vereinigten Königreich UK-GDPR. Der Name muss in allen Märkten funktionieren und darf keine Marke verletzen.
+
 ### Reihenfolge für die App-Store-Einreichung
 1. Entscheidung GPL (3) und Rangliste: Game Center oder eigene (19)
 2. Impressum und Händlerangaben (1), Datenschutzerklärung als Webseite mit URL (2), Support-Seite (20)
