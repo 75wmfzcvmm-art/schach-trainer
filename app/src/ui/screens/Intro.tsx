@@ -53,7 +53,7 @@ export function IntroVideo({ src, poster, onDone }: { src: string; poster?: stri
   return (
     <main class="intro">
       <video ref={ref} class="intro__video" src={src} poster={poster} preload="auto" playsinline
-        aria-label="Vorstellungsvideo: Was der Muster-Trainer kann"
+        aria-label="Vorstellungsvideo: Was Kibitzo kann"
         onClick={() => { if (blocked) withSound(); }}
         onPlaying={() => { playing.current = true; setBlocked(false); }}
         onEnded={finish} onError={finish}

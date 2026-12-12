@@ -25,8 +25,8 @@ export default defineConfig({
       registerType: "prompt",
       injectRegister: false,
       manifest: {
-        name: "Muster-Trainer",
-        short_name: "Muster",
+        name: "Kibitzo – Schach-Eröffnungen",
+        short_name: "Kibitzo",
         description: "Eröffnungsmuster trainieren wie Karteikarten.",
         lang: "de",
         start_url: "./",

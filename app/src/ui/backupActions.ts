@@ -4,11 +4,11 @@ import { dayKey } from "../core/progress";
 /** Sicherung als Datei speichern (iPhone: Teilen-Blatt, sonst Download). */
 export async function downloadBackup(): Promise<void> {
   const blob = await exportBackup();
-  const name = `muster-trainer-sicherung-${dayKey(new Date())}.json`;
+  const name = `kibitzo-sicherung-${dayKey(new Date())}.json`;
   const file = new File([blob], name, { type: "application/json" });
   const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
   if (nav.canShare?.({ files: [file] }) && /iphone|ipad|android/i.test(navigator.userAgent)) {
-    try { await nav.share({ files: [file], title: "Muster-Trainer Sicherung" }); return; } catch { /* abgebrochen → Download */ }
+    try { await nav.share({ files: [file], title: "Kibitzo-Sicherung" }); return; } catch { /* abgebrochen → Download */ }
   }
   const url = URL.createObjectURL(blob);
   const a = Object.assign(document.createElement("a"), { href: url, download: name });

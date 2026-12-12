@@ -40,7 +40,7 @@
       var blob = new Blob([JSON.stringify(data)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "muster-trainer-rettung.json";
+      a.download = "kibitzo-rettung.json";
       document.body.appendChild(a);
       a.click();
       a.remove();

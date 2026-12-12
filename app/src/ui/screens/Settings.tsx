@@ -129,7 +129,7 @@ export function SettingsScreen() {
       </section>
 
       <section class="stack stack--sm faint about">
-        <p>Muster-Trainer · Version {__APP_VERSION__}</p>
+        <p>Kibitzo · Version {__APP_VERSION__}</p>
         <p>Daten: Lichess-Eröffnungsliste und -Puzzles (CC0), Engine: Stockfish (GPL-3.0). <a href={`${import.meta.env.BASE_URL}LICENSES.txt`}>Lizenzen</a></p>
       </section>
     </main>

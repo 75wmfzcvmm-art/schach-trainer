@@ -87,7 +87,7 @@ export async function importBackup(json: unknown, getCatalog?: () => Promise<Pac
   }
   const b = json as Partial<BackupV2>;
   if (b?.kind !== "muster-trainer-backup" || b.version !== 2) {
-    throw new Error("Diese Datei ist keine Sicherung des Muster-Trainers.");
+    throw new Error("Diese Datei ist keine Sicherung von Kibitzo.");
   }
   let states = 0;
   for (const [id, raw] of b.states ?? []) {

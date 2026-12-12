@@ -26,7 +26,7 @@ const revive = (s: OldState): OldState => {
 
 export function parseOldBackup(json: unknown): OldData {
   const d = json as { kind?: string; version?: number; cards?: OldCard[]; state?: [string, OldState][]; meta?: [string, unknown][] };
-  if (d?.kind !== "schach-trainer-backup") throw new Error("Diese Datei ist keine Sicherung des Muster-Trainers.");
+  if (d?.kind !== "schach-trainer-backup") throw new Error("Diese Datei ist keine Sicherung von Kibitzo.");
   return { cards: d.cards ?? [], states: (d.state ?? []).map(([k, s]) => [k, revive(s)]), meta: d.meta ?? [] };
 }
 

@@ -1,4 +1,4 @@
-Muster-Trainer – GPL-3.0-or-later
+Kibitzo (früher Muster-Trainer) – GPL-3.0-or-later
 
 Verwendete Werke:
 - chessground (GPL-3.0), Figurensatz cburnett (GPL-2.0+/CC BY-SA 3.0, über chessground)
