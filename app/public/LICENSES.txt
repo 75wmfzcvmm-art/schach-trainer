@@ -1,7 +1,15 @@
-Kibitzo (früher Muster-Trainer) – GPL-3.0-or-later
+Zugzy (früher Muster-Trainer) – GPL-3.0-or-later
 
 Verwendete Werke:
-- chessground (GPL-3.0), Figurensatz cburnett (GPL-2.0+/CC BY-SA 3.0, über chessground)
+- Figurensatz „cburnett“ © Colin M.L. Burnett (Wikimedia Commons), verwendet unter der BSD-3-Clause-Lizenz:
+  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the
+  following conditions are met: (1) Redistributions of source code must retain the above copyright notice, this list of
+  conditions and the following disclaimer. (2) Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation and/or other materials provided with the
+  distribution. (3) Neither the name of the author nor the names of contributors may be used to endorse or promote
+  products derived from this software without specific prior written permission.
+  THIS SOFTWARE IS PROVIDED BY THE AUTHOR "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES ARE DISCLAIMED. IN NO EVENT
+  SHALL THE AUTHOR BE LIABLE FOR ANY DAMAGES ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE.
 - chess.js (BSD-2-Clause)
 - Stockfish 19 (GPL-3.0), npm-Paket „stockfish“ (siehe engine/COPYING.txt)
 - ts-fsrs (MIT), idb (ISC), Preact (MIT), lucide (ISC)

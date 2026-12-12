@@ -1,4 +1,4 @@
-# Kibitzo
+# Zugzy
 
 Lern-App für Eröffnungsmuster: Der Computer spielt eine echte Partie bis zur entscheidenden Stelle vor, du findest die Kombination. Gelöste Karten kommen nach einem Wiederholungsplan (FSRS) zurück. Dazu: Analyse eigener chess.com-Partien und Karten aus wiederholten Fehlern.
 
