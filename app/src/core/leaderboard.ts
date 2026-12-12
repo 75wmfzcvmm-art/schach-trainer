@@ -3,15 +3,17 @@ import { getMeta, putMeta } from "../data/db";
 
 export interface Player { id: string; secret: string; name: string }
 /** combo = Rekord „Karten in Folge richtig“, streak = Tage in Folge. */
-export interface Row { rank: number; name: string; combo: number; streak: number; me: boolean }
+export interface Row { id?: string; rank: number; name: string; combo: number; streak: number; me: boolean }
 
-interface Config { url?: string; key?: string }
+export interface Config { url?: string; key?: string }
 let config: Config = { url: import.meta.env.VITE_SUPABASE_URL, key: import.meta.env.VITE_SUPABASE_ANON_KEY };
 export const setLeaderboardConfig = (c: Config) => { config = c; };
 
 type Fetcher = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 let fetcher: Fetcher = (input, init) => fetch(input, init);
 export const setLeaderboardFetcher = (f: Fetcher) => { fetcher = f; };
+export const getLeaderboardConfig = () => config;
+export const leaderboardFetch = (input: RequestInfo | URL, init?: RequestInit) => fetcher(input, init);
 
 export const leaderboardEnabled = () => !!(config.url && config.key);
 
@@ -36,6 +38,27 @@ const MESSAGES: Record<string, string> = {
 export const errorText = (e: unknown) => MESSAGES[(e as Error)?.message] ?? "Das hat nicht geklappt – versuch es gleich nochmal.";
 
 async function rpc<T>(fn: string, body: Record<string, unknown>): Promise<T> {
+  try { return await rpcOnce<T>(fn, body); }
+  catch (e) {
+    // Anmeldung auf einem anderen Gerät ersetzt die Geheimkennung – mit Konto holen wir uns eine frische und versuchen es einmal neu.
+    if ((e as Error).message !== "not_allowed" || !("p_secret" in body)) throw e;
+    const fresh = await refreshPlayerFromAccount();
+    if (!fresh) throw e;
+    return rpcOnce<T>(fn, { ...body, p_id: fresh.id, p_secret: fresh.secret });
+  }
+}
+
+async function refreshPlayerFromAccount(): Promise<Player | null> {
+  try {
+    const { accountMe, getValidSession } = await import("./account");
+    const s = await getValidSession();
+    const me = s ? await accountMe(s.access) : null;
+    if (me) await putMeta("player", me);
+    return me;
+  } catch { return null; }
+}
+
+async function rpcOnce<T>(fn: string, body: Record<string, unknown>): Promise<T> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 10000);
   let res: Response;

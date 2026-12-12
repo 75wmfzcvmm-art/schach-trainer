@@ -1,12 +1,13 @@
 import { Zap } from "lucide-preact";
 import { useState } from "preact/hooks";
 import { errorText, registerName, renameMe, validName, type Row } from "../../core/leaderboard";
+import { registerAccountName } from "../../core/account";
 import { Button } from "./Button";
 
 const MEDAL = ["🥇", "🥈", "🥉"];
 
 /** Namenswahl (Anmelden oder Umbenennen). */
-export function NamePicker({ initial = "", action, onDone }: { initial?: string; action: "register" | "rename"; onDone: (name: string) => void }) {
+export function NamePicker({ initial = "", action, onDone }: { initial?: string; action: "register" | "rename" | "account"; onDone: (name: string) => void }) {
   const [name, setName] = useState(initial);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -16,7 +17,7 @@ export function NamePicker({ initial = "", action, onDone }: { initial?: string;
     if (bad) { setError(bad); return; }
     setBusy(true);
     try {
-      if (action === "register") await registerName(n); else await renameMe(n);
+      if (action === "register") await registerName(n); else if (action === "account") await registerAccountName(n); else await renameMe(n);
       onDone(n);
     } catch (e) {
       setError(errorText(e));
@@ -32,13 +33,13 @@ export function NamePicker({ initial = "", action, onDone }: { initial?: string;
           aria-label="Dein Name für die Rangliste" onInput={e => { setName((e.target as HTMLInputElement).value); setError(null); }} />
       </label>
       {error && <p class="lb-error" role="alert">{error}</p>}
-      <Button type="submit" variant="primary" block disabled={busy}>{action === "register" ? "Mitmachen" : "Speichern"}</Button>
+      <Button type="submit" variant="primary" block disabled={busy}>{action === "register" ? "Mitmachen" : action === "account" ? "Weiter" : "Speichern"}</Button>
     </form>
   );
 }
 
 /** Ranglisten-Zeilen; die eigene Zeile ist hervorgehoben. */
-export function LeaderboardList({ rows }: { rows: Row[] }) {
+export function LeaderboardList({ rows, onReport }: { rows: Row[]; onReport?: (r: Row) => void }) {
   return (
     <ol class="lb-list" aria-label="Rangliste">
       {rows.map(r => (
@@ -46,6 +47,7 @@ export function LeaderboardList({ rows }: { rows: Row[] }) {
           <span class="lb-rank num">{MEDAL[r.rank - 1] ?? `${r.rank}.`}</span>
           <span class="lb-name">{r.name}</span>
           <span class="lb-streak num" aria-label={`${r.combo} Karten in Folge`}><Zap aria-hidden="true" />{r.combo}</span>
+          {!r.me && r.id && onReport && <button class="btn btn--ghost btn--sm" aria-label={`Name melden: ${r.name}`} onClick={() => onReport(r)}>Melden</button>}
         </li>
       ))}
     </ol>

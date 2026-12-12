@@ -65,4 +65,7 @@ export async function loadSettings(): Promise<Settings> {
   return { ...merged, strength: Number.isFinite(saved.strength) ? Math.min(2400, Math.max(600, Math.round(saved.strength!))) : (merged.experience === "beginner" ? 800 : 1200) };
 }
 
-export const saveSettings = (s: Settings) => putMeta("settings", s);
+export async function saveSettings(s: Settings): Promise<void> {
+  await putMeta("settings", s);
+  void import("./sync").then(m => m.pushProgress()).catch(() => undefined);
+}

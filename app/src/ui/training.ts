@@ -23,6 +23,7 @@ import { toast } from "./components/Feedback";
 import { navigate } from "./router";
 import type { SessionSummary } from "./screens/SessionDone";
 import type { TrainDeps } from "./screens/Train";
+import { pushProgress } from "../core/sync";
 
 export const trainCards = signal<Card[] | null>(null);
 export const lastSummary = signal<SessionSummary | null>(null);
@@ -107,6 +108,7 @@ export async function trainDeps(): Promise<TrainDeps> {
       lastSummary.value = { ...s, streakBefore, streakAfter: await currentStreak() };
       trainCards.value = null;
       navigate("done");
+      pushProgress();
     },
     onExit() { trainCards.value = null; navigate("home"); },
     timeLimitMs: settings.timeMode ? settings.timeLimitSec * 1000 : undefined,

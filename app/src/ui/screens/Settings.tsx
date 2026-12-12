@@ -13,10 +13,10 @@ import { downloadBackup, restoreFromFile } from "../backupActions";
 import { Button } from "../components/Button";
 import { Stepper, Switch } from "../components/Controls";
 import { toast } from "../components/Feedback";
-import { NamePicker } from "../components/Leaderboard";
-import { errorText, getPlayer, leaderboardEnabled, removeMe, type Player } from "../../core/leaderboard";
 import { MINUTE_CHOICES, minutesOf, planFor } from "../../core/plan";
 import { navigate } from "../router";
+import { AccountPanel } from "../components/AccountPanel";
+import { pushProgress } from "../../core/sync";
 
 const TYPES: CardType[] = ["trap_punish", "key_move", "motif", "line", "trap_avoid", "my_mistake"];
 const pct = (v: number) => `${Math.round(v * 100)} %`;
@@ -26,9 +26,6 @@ export function SettingsScreen() {
   const [s, setS] = useState<Settings | null>(null);
   const [storage, setStorage] = useState<{ persisted: boolean; usage?: number } | null>(null);
   const [report, setReport] = useState<string | null>(null);
-  const [player, setPlayer] = useState<Player | null>(null);
-  const [renaming, setRenaming] = useState(false);
-  useEffect(() => { if (leaderboardEnabled()) void getPlayer().then(p => setPlayer(p ?? null)); }, []);
   useEffect(() => { loadSettings().then(setS); storageStatus().then(setStorage); }, []);
   if (!s) return <main class="screen" />;
 
@@ -36,6 +33,7 @@ export function SettingsScreen() {
     const next = { ...s, ...patch };
     setS(next);
     void saveSettings(next);
+    pushProgress();
     if ("sound" in patch) setSoundEnabled(next.sound);
     if ("sound" in patch || "gambiVoice" in patch) setVoiceEnabled(next.sound, next.gambiVoice);
     if ("vibration" in patch) setVibrationEnabled(next.vibration);
@@ -56,6 +54,7 @@ export function SettingsScreen() {
   return (
     <main class="screen stack settings">
       <h1 class="title-xl">Einstellungen</h1>
+      <AccountPanel />
 
       <section class="stack stack--sm">
         <h2 class="eyebrow">Lernplan</h2>
@@ -128,22 +127,6 @@ export function SettingsScreen() {
           {report && <p class="chip chip--mint">{report}</p>}
         </div>
       </section>
-
-      {leaderboardEnabled() && player && (
-        <section class="stack stack--sm">
-          <h2 class="eyebrow">Rangliste</h2>
-          <div class="panel stack">
-            <div class="row row--between"><span class="faint">Dein Name</span><strong>{player.name}</strong></div>
-            {renaming
-              ? <NamePicker action="rename" initial={player.name} onDone={name => { setPlayer({ ...player, name }); setRenaming(false); toast("Name geändert."); }} />
-              : <Button block onClick={() => setRenaming(true)}>Name ändern</Button>}
-            <Button variant="ghost" block onClick={() => {
-              if (!confirm("Deinen Eintrag aus der Rangliste löschen?")) return;
-              removeMe().then(() => { setPlayer(null); toast("Du bist nicht mehr in der Rangliste."); }, e => toast(errorText(e)));
-            }}>Aus der Rangliste löschen</Button>
-          </div>
-        </section>
-      )}
 
       <section class="stack stack--sm faint about">
         <p>Muster-Trainer · Version {__APP_VERSION__}</p>
