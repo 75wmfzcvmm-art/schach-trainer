@@ -2,6 +2,50 @@
 
 Stand 12.12.2026. Keine Rechtsberatung. Vor dem ersten Verkauf sollte ein Anwalt für IT-Recht die erledigte Liste einmal gegenprüfen (Pauschalpakete kosten etwa 200–500 €).
 
+## Ziel: App im App Store – was sich dadurch ändert
+
+Wir bauen eine iPhone-App (Capacitor) für den App Store. Damit gelten zusätzlich Apples Prüfregeln, und manche Punkte werden wichtiger, andere unwichtiger.
+
+**Wichtiger:**
+- **GPL (Punkt 3)** wird zur Weichenfrage. Apples Nutzungsbedingungen gelten als unvereinbar mit der GPL, und ein Rechteinhaber kann die App entfernen lassen (Fall VLC 2011). Für den Store empfehle ich jetzt Weg B: das Brett durch eine MIT-Bibliothek ersetzen und Stockfish nur behalten, wenn wir den Quellcode offen anbieten. Alternativ fällt Stockfish ganz weg und wir nutzen die Cloud-Bewertung.
+- **Rangliste (Punkte 5, 6, 7, 14):** Neue Möglichkeit **Game Center**. Apple stellt die Rangliste, Namen, Moderation, Kinderschutz und Datenschutz, und wir brauchen kein Supabase mehr für die Rangliste. Siehe 19.
+- **Anbieterangaben:** Wer in der EU Geld verdient, muss im App Store als „Händler“ Adresse, Telefon und E-Mail öffentlich angeben (EU-Gesetz über digitale Dienste, DSA). Punkt 1 betrifft also auch den Store.
+
+**Unwichtiger:**
+- **Datenverlust (Punkt 9):** In einer echten App gilt die 7-Tage-Löschung von Safari nicht, die Daten liegen in der App und sind im iCloud-Backup. Cloud-Sync bleibt sinnvoll, ist aber nicht mehr dringend.
+- **Verkaufen (Punkt 10):** Verkäufe laufen über Apples In-App-Käufe. Apple regelt Steuer, Rechnungen und Rückerstattung. Eigene AGB und Widerrufsbelehrung entfallen, Apples Standard-EULA reicht.
+- **Content-Security-Policy (Punkt 14):** Die App-Dateien liegen im Gerät, Fremdcode kommt nur über ein Update. Sie ist weiter nützlich, aber nicht mehr eilig.
+
+### Reihenfolge für die App-Store-Einreichung
+1. Entscheidung GPL (3) und Rangliste: Game Center oder eigene (19)
+2. Impressum und Händlerangaben (1), Datenschutzerklärung als Webseite mit URL (2), Support-Seite (20)
+3. Stimme lizenzrechtlich klären (4)
+4. Löschknopf (8), Hinweise an Eingabefeldern (16), chess.com-Hinweis (12)
+5. Capacitor-App mit echten iPhone-Funktionen (11), Datenschutz-Angaben und Privacy-Manifest (21)
+6. In-App-Kauf mit „Käufe wiederherstellen“ (22), Altersfreigabe und Exportangaben (23)
+7. Kontrast und Tastatur (17), ehrliche Store-Texte (18), Fehler melden (15)
+
+### 19. Rangliste im App Store
+- **A ★ Game Center:** Apples eigene Bestenliste. Namen, Freundschaften, Melden, Kinderschutz und Datenschutz übernimmt Apple. Unsere Supabase-Rangliste fällt weg, die Punkte 5, 6, 7 und 14 erledigen sich größtenteils. Nachteil: nur auf Apple-Geräten, und die Web-Version hat keine Rangliste.
+- **B Eigene Rangliste behalten:** Mit vergebenen Namen (5B), Löschfunktion, Begrenzungen (14A) und Auftragsverarbeitungsvertrag (7A). Sie funktioniert überall, aber wir tragen die Verantwortung.
+
+### 20. Support-Seite und Kontakt (Apple-Pflicht)
+- **A ★ Eine Seite für alles:** Eine einfache Webseite auf GitHub Pages mit Support, Impressum, Datenschutz und Kontakt-E-Mail. Die URL kommt in App Store Connect und in die Einstellungen der App.
+- **B Kontaktformular-Dienst:** Ein externer Support-Dienst, etwa ein Helpdesk. Das ist bequemer, kommt aber als weiterer Datenverarbeiter in die Datenschutzerklärung.
+
+### 21. Datenschutz-Angaben im Store und Privacy-Manifest
+Apple verlangt die „App Privacy“-Angaben und eine Datei PrivacyInfo.xcprivacy, auch für Capacitor-Plugins.
+- **A ★ Datensparsam angeben:** Mit Game Center oder vergebenen Namen kann „Keine Daten erfasst“ bzw. fast keine angegeben werden. Das Manifest legen wir aus den Plugin-Angaben an.
+- **B Ausführlich angeben:** Mit eigener Rangliste und Absturzberichten müssen „Kennungen“ und „Nutzungsdaten“ angegeben werden. Das ist erlaubt, wirkt im Store aber weniger vertrauenswürdig.
+
+### 22. In-App-Kauf richtig bauen (Apple 3.1.1/3.1.2)
+- **A ★ Einmalkauf „Vollversion“:** Einfache Regeln, nur ein Knopf „Käufe wiederherstellen“ ist Pflicht, kein Abo-Aufwand.
+- **B Abo:** Preis, Laufzeit, Verlängerung und Links zu Datenschutz und EULA müssen vor dem Kauf sichtbar sein, dazu eine Testphase. Das bringt mehr Umsatz auf Dauer, aber Apple prüft hier besonders streng.
+
+### 23. Altersfreigabe und Exportangaben
+- **A ★ Ehrlich ausfüllen:** Altersfreigabe 4+ bzw. passende Stufe (die Rangliste kann sie anheben). Beim Export „nur Standard-HTTPS“ angeben (ITSAppUsesNonExemptEncryption = false). Nicht in die Kinder-Kategorie, wegen der strengen Regeln.
+- **B Kinder-Kategorie:** Ohne Rangliste, ohne Links nach außen und ohne Käufe ohne Elternsperre. Das erschließt eine große Zielgruppe, ist aber sehr streng.
+
 ## Die 15 häufigsten Gründe, warum KI-gebaute („vibe-coded“) Apps Ärger bekommen
 
 | # | Grund | Unsere App heute |
