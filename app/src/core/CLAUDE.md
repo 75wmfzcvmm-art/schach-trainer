@@ -1,0 +1,18 @@
+# Bereich: App-Logik (ohne Oberfläche)
+Stand: 2026-12-12. Tests: `app/test/<name>.test.ts`.
+
+| Thema | Dateien |
+|---|---|
+| Karten lernen | `session.ts` (eine Karte), `scheduler.ts` (FSRS, Sitzung), `progress.ts`, `combo.ts`, `path.ts`, `plan.ts`, `lessons.ts` |
+| Kartendaten | `types.ts`, `pack.ts`, `ids.ts`; `../data/db.ts` (IndexedDB: `schach-cards`, `-state`, `-meta`), `../data/packs.ts` |
+| Analyse eigener Partien | `chesscom.ts`, `review.ts`, `classify.ts` (eigene 6 Stufen), `accuracy.ts`, `mistakes.ts`, `threat.ts`, `why.ts`, `book.ts` |
+| Engine | `engine.ts` (Stockfish-Worker), `evaluate.ts`, `uci.ts`, `strength.ts` |
+| Rangliste und Konto | `leaderboard.ts` (Alter ab 16, `MIN_AGE`), `account.ts`, `sync.ts`, `config.ts` |
+| Sicherung | `backup.ts`, `migrate.ts`, `wipe.ts` |
+| Ton und Sprache | `voice.ts`, `audio.ts`, `accent.ts`, `names.ts` (deutsche Namen) |
+| Eingabe, Links, Hilfe | `moveInput.ts` (Zug per Tastatur), `links.ts` (nur chess.com/lichess), `problem.ts` (Fehler melden) |
+
+## Regeln
+- `ids.ts` muss zu `generator/ids.py` passen; Format-Änderungen auch in `generator/model.py` und `schema/`.
+- Speicher-Schlüssel und Datenbanknamen nicht umbenennen (vorhandener Lernstand).
+- Netzfehler still abfangen und deutsche Meldung zeigen (`errorText`).
