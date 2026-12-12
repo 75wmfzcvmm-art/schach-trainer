@@ -301,3 +301,28 @@ test("the ring around the current path station is not clipped by the strip", asy
   });
   expect(m).toEqual({ top: true, bottom: true });
 });
+
+test("deleting all data wipes learning state and starts fresh", async ({ page }) => {
+  await onboardWithItalian(page);
+  await page.goto("./#/settings");
+  await page.getByRole("button", { name: "Alle meine Daten löschen" }).click();
+  await expect(page.getByText(/lässt sich nicht rückgängig machen/)).toBeVisible();
+  await page.locator('.sheet[data-state="open"]').waitFor();
+  await page.waitForTimeout(400);   // nur fürs Bildschirmfoto: Einfahren abwarten
+  await page.screenshot({ path: "test-results/daten-loeschen-blatt.png" });
+  await page.getByRole("button", { name: "Endgültig löschen" }).click();
+  // Frischer Start: Vorstellung bzw. Begrüßung (WebKit zeigt das Video trotz Ladefehler) statt Startseite
+  await expect(page.getByRole("button", { name: /^(Weiter|Überspringen)$/ }).first()).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Heute" })).toHaveCount(0);
+  const onboarded = await page.evaluate(() => new Promise(res => {
+    const r = indexedDB.open("muster-trainer");
+    r.onsuccess = () => {
+      const db = r.result;
+      if (!db.objectStoreNames.contains("meta")) { db.close(); res(undefined); return; }
+      const g = db.transaction("meta").objectStore("meta").get("onboarded");
+      g.onsuccess = () => { db.close(); res(g.result); };
+    };
+  }));
+  expect(onboarded).toBeFalsy();
+});

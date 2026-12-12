@@ -24,6 +24,7 @@ import { MoveList } from "../components/MoveList";
 import { KingGlyph } from "./Openings";
 import { MyMistakes } from "./MyMistakes";
 import { RepeatedMistakes } from "./RepeatedMistakes";
+import { CHESSCOM_NOTE } from "../notices";
 
 export interface GameDeps {
   analyse(fen: string): Promise<EngineLine[]>;
@@ -247,7 +248,7 @@ export function AnalyseScreen() {
         <Coach mood="neutral" text="Zeig mir deine chess.com-Partien – ich finde, wo du immer wieder Punkte verlierst." />
         <div class="field">
           <label for="cc-user">Dein chess.com-Name</label>
-          <input id="cc-user" class="input" autocapitalize="off" autocomplete="off" spellcheck={false} value={name}
+          <input id="cc-user" class="input" autocapitalize="off" autocomplete="off" spellcheck={false} value={name} aria-describedby="cc-user-note"
             onInput={e => setName((e.target as HTMLInputElement).value)} placeholder="z. B. magnuscarlsen" />
         </div>
         <Button variant="primary" size="lg" block disabled={!name.trim()} onClick={async () => {
@@ -255,7 +256,7 @@ export function AnalyseScreen() {
           await saveSettings({ ...(await loadSettings()), chesscomUser: u });
           setUser(u); void load(u);
         }}>Partien laden</Button>
-        <p class="faint">Es werden nur öffentliche Partien abgerufen. Deine Daten bleiben auf diesem Gerät.</p>
+        <p class="faint" id="cc-user-note">{CHESSCOM_NOTE} Deine Auswertung bleibt auf diesem Gerät.</p>
       </div>
     </main>
   );

@@ -110,3 +110,10 @@ test("the 'geht nicht' share explains itself in one short line", async () => {
   render(<SettingsScreen />);
   expect(await screen.findByText("Ähnliche Stellungen, in denen der gewohnte Zug nicht klappt.")).toBeTruthy();
 });
+
+test("data section offers deleting all data and chess.com field explains what is sent", async () => {
+  render(<SettingsScreen />);
+  expect(await screen.findByRole("button", { name: "Alle meine Daten löschen" })).toBeTruthy();
+  const input = screen.getByLabelText("chess.com-Name");
+  expect(document.getElementById(input.getAttribute("aria-describedby")!)?.textContent).toMatch(/nur an chess.com geschickt.*nicht mit chess.com verbunden/);
+});

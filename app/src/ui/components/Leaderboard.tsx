@@ -1,8 +1,9 @@
 import { Zap } from "lucide-preact";
-import { useState } from "preact/hooks";
+import { useId, useState } from "preact/hooks";
 import { errorText, registerName, renameMe, validName, type Row } from "../../core/leaderboard";
 import { registerAccountName } from "../../core/account";
 import { Button } from "./Button";
+import { LEADERBOARD_NOTE } from "../notices";
 
 const MEDAL = ["🥇", "🥈", "🥉"];
 
@@ -11,6 +12,7 @@ export function NamePicker({ initial = "", action, onDone }: { initial?: string;
   const [name, setName] = useState(initial);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const noteId = useId();
   const submit = async () => {
     const n = name.trim();
     const bad = validName(n);
@@ -30,8 +32,9 @@ export function NamePicker({ initial = "", action, onDone }: { initial?: string;
       <label class="field">
         <span class="lb-label">Dein Name für die Rangliste</span>
         <input class="input" value={name} maxLength={20} autoComplete="nickname" autoCapitalize="none"
-          aria-label="Dein Name für die Rangliste" onInput={e => { setName((e.target as HTMLInputElement).value); setError(null); }} />
+          aria-label="Dein Name für die Rangliste" aria-describedby={noteId} onInput={e => { setName((e.target as HTMLInputElement).value); setError(null); }} />
       </label>
+      <p class="faint" id={noteId}>{LEADERBOARD_NOTE}</p>
       {error && <p class="lb-error" role="alert">{error}</p>}
       <Button type="submit" variant="primary" block disabled={busy}>{action === "register" ? "Mitmachen" : action === "account" ? "Weiter" : "Speichern"}</Button>
     </form>

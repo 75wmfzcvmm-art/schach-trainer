@@ -12,6 +12,7 @@ import { MinutesChoice } from "../components/MinutesChoice";
 import { useCatalog } from "../useCatalog";
 import { OpeningsGrid } from "./Openings";
 import { Stepper } from "../components/Controls";
+import { CHESSCOM_NOTE } from "../notices";
 
 /** Tutorial einmal je Fassung (TOUR_VERSION); bisherige Nutzer behalten Eröffnungen und Lernstand. */
 export const shouldOnboard = (): Promise<boolean> => needsTour("onboarded");
@@ -78,7 +79,8 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
           <Button variant={experience === "known" ? "primary" : "secondary"} size="lg" block onClick={() => void chooseExperience("known")}>Ich kenne schon ein paar</Button>
           <details class="stack stack--sm">
             <summary>Mit chess.com-Namen einschätzen</summary>
-            <label class="stack stack--sm">chess.com-Name<input class="input" aria-label="chess.com-Name" value={username} onInput={e => setUsername((e.target as HTMLInputElement).value)} /></label>
+            <label class="stack stack--sm">chess.com-Name<input class="input" aria-label="chess.com-Name" aria-describedby="ob-cc-note" value={username} onInput={e => setUsername((e.target as HTMLInputElement).value)} /></label>
+            <p class="faint" id="ob-cc-note">{CHESSCOM_NOTE}</p>
             <Button disabled={busy || !username.trim()} onClick={() => void assess()}>{busy ? "Wird eingeschätzt …" : "Einschätzen"}</Button>
             {ratingMessage && <p role="status" class="muted">{ratingMessage}</p>}
           </details>

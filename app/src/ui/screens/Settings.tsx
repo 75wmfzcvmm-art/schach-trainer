@@ -16,6 +16,8 @@ import { toast } from "../components/Feedback";
 import { MINUTE_CHOICES, minutesOf, planFor } from "../../core/plan";
 import { navigate } from "../router";
 import { AccountPanel } from "../components/AccountPanel";
+import { DeleteAllData } from "../components/DeleteAllData";
+import { CHESSCOM_NOTE } from "../notices";
 import { pushProgress } from "../../core/sync";
 
 const TYPES: CardType[] = ["trap_punish", "key_move", "motif", "line", "trap_avoid", "my_mistake"];
@@ -101,8 +103,9 @@ export function SettingsScreen() {
         <div class="panel settings-group">
           <div class="field setting setting--column">
             <label for="cc-name">chess.com-Name</label>
-            <input id="cc-name" class="input" autocomplete="off" autocapitalize="off" spellcheck={false} value={s.chesscomUser}
+            <input id="cc-name" class="input" autocomplete="off" autocapitalize="off" spellcheck={false} value={s.chesscomUser} aria-describedby="cc-name-note"
               placeholder="z. B. magnuscarlsen" onChange={e => update({ chesscomUser: (e.target as HTMLInputElement).value.trim().toLowerCase() })} />
+            <p class="faint" id="cc-name-note">{CHESSCOM_NOTE}</p>
           </div>
           <Stepper label="Partien laden" value={s.gameCount} min={LIMITS.gameCount[0]} max={LIMITS.gameCount[1]} step={10} onChange={v => update({ gameCount: v })} />
           <Switch label="Bullet ausschließen" checked={s.excludeBullet} onChange={v => update({ excludeBullet: v })} />
@@ -125,12 +128,13 @@ export function SettingsScreen() {
             <input type="file" accept="application/json,.json" aria-label="Sicherung laden" onChange={onFile} />
           </label>
           {report && <p class="chip chip--mint">{report}</p>}
+          <DeleteAllData />
         </div>
       </section>
 
       <section class="stack stack--sm faint about">
         <p>Zugzy · Version {__APP_VERSION__}</p>
-        <p>Daten: Lichess-Eröffnungsliste und -Puzzles (CC0), Engine: Stockfish (GPL-3.0). <a href={`${import.meta.env.BASE_URL}LICENSES.txt`}>Lizenzen</a></p>
+        <p>Daten: Lichess-Eröffnungsliste und -Puzzles (CC0), Engine: Stockfish (GPL-3.0). chess.com ist eine Marke von Chess.com, LLC – Zugzy ist nicht mit chess.com verbunden. <a href={`${import.meta.env.BASE_URL}LICENSES.txt`}>Lizenzen</a></p>
       </section>
     </main>
   );

@@ -117,6 +117,7 @@ Schach zieht Kinder an. In Deutschland brauchen unter 16-Jährige für öffentli
 - **B EU-Hoster:** Website zu einem EU-Hoster umziehen, etwa Hetzner, Bunny oder Cloudflare Pages in der EU. In der App-Store-Version liegen die Dateien ohnehin im Gerät.
 
 ### 8. „Alle Daten löschen“ fehlt
+**Erledigt 12.12.2026 (A):** Knopf „Alle meine Daten löschen“ in den Einstellungen, mit Bestätigung und „Vorher Sicherung herunterladen“. Löscht zuerst Ranglisten-Eintrag und Konto auf dem Server (ohne Verbindung wird gar nichts gelöscht), dann Lernstand, Karten, Einstellungen und die Datenbanken der Vorgänger-App; danach startet die App frisch.
 Das betrifft DSGVO Art. 17 und Apples Richtlinie 5.1.1.
 - **A ★ Löschknopf:** Knopf „Alle meine Daten löschen“ in den Einstellungen, der Rangliste und lokalen Lernstand entfernt, mit Sicherheitsfrage und Angebot, vorher eine Sicherung zu exportieren.
 - **B Nur Anleitung:** Hinweis in der Datenschutzerklärung (App löschen + E-Mail für die Rangliste). Möglich, aber für den App Store zu dünn.
@@ -136,6 +137,7 @@ Dazu gehören Gewerbe, Steuern, Widerruf, Abo-Kündigung und Preise.
 - **B Erst Android und Web:** Zuerst Google Play (lockerer) und die Web-Version monetarisieren, iOS später.
 
 ### 12. chess.com und Lichess
+**Erledigt 12.12.2026 (A), bis auf die Kennung:** „Nicht mit chess.com verbunden“ an allen chess.com-Feldern und im Info-Bereich unten in den Einstellungen, Lichess als Quelle genannt, Abfragen laufen schon nacheinander. Eine eigene Kennung (User-Agent mit Kontaktadresse) kann der Browser nicht setzen; in der Capacitor-App nachholen.
 - **A ★ Hinweis und Regeln einhalten:** In der App „Nicht mit chess.com verbunden“ angeben, die API-Regeln von chess.com einhalten (Abfragen nacheinander, Kennung mit Kontaktadresse), Lichess als Datenquelle nennen (Puzzles und Partien CC0).
 - **B Nur Lichess:** chess.com-Import entfernen und nur Lichess nutzen (offene API, freie Daten). Das ist rechtlich am einfachsten, aber viele Nutzer spielen auf chess.com.
 
@@ -180,6 +182,7 @@ Bei bezahlten digitalen Produkten müssen wir eine Zeit lang Updates liefern (§
 | 20 | Sonstige Risiken | ⚠️ GPL, Stimme, Kinder, Datenverlust | 3, 4, 6, 9 |
 
 ### 16. Hinweis an Eingabefeldern (aus dem Video, Punkt 6)
+**Erledigt 12.12.2026 (A), ohne Link:** Hinweissatz an allen chess.com-Namensfeldern (Einstellungen, Analyse, Fragebogen) und am Ranglisten-Namen, per `aria-describedby` verknüpft. Der Link zur Datenschutzerklärung kommt, sobald es sie gibt (Punkt 2).
 - **A ★ Kurzer Satz am Feld:** „Dein chess.com-Name wird nur an chess.com geschickt, um deine Partien zu laden“ bzw. „Dein Name ist für alle in der Rangliste sichtbar“, jeweils mit Link zur Datenschutzerklärung.
 - **B Häkchen zum Bestätigen:** Vor der ersten Übertragung ausdrücklich bestätigen lassen. Das ist rechtlich stärker, aber ein Schritt mehr.
 

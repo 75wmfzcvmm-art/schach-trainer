@@ -91,6 +91,15 @@ function db(): Promise<Backend> {
   return backend;
 }
 
+/** Datenbanken der Vorgänger-App (siehe migrate.ts); „Alle Daten löschen“ entfernt sie mit. */
+const OLD_DB_NAMES = ["schach-cards", "schach-state", "schach-meta"] as const;
+
+/** „Alle meine Daten löschen“: Lernstand, Karten, Einstellungen und Altdaten. Danach neu laden. */
+export async function deleteAllLocalData(): Promise<void> {
+  await resetDb();
+  await Promise.all(OLD_DB_NAMES.map(n => deleteDB(n)));
+}
+
 /** Nur für Tests: alles löschen und neu öffnen. */
 export async function resetDb(): Promise<void> {
   openedDb?.close();
