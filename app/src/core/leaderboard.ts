@@ -162,5 +162,5 @@ export async function flushCheckIns(): Promise<void> {
 
 export async function topList(limit: number): Promise<Row[]> {
   const me = await getPlayer();
-  return rpc<Row[]>("lb_top", { p_limit: limit, p_id: me?.id ?? null });
+  return rpc<Row[]>("lb_top", { p_limit: limit, p_id: me?.id ?? null, p_secret: me?.secret ?? null });
 }

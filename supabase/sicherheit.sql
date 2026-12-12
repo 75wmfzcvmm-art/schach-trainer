@@ -42,7 +42,8 @@ create or replace function public.lb_rate_check() returns void
 language plpgsql volatile security definer set search_path = public, extensions as $$
 declare
   v_headers json := nullif(current_setting('request.headers', true), '')::json;
-  v_ip text := coalesce(v_headers->>'cf-connecting-ip', v_headers->>'x-real-ip');
+  -- Nur die Angabe von Cloudflare (vor Supabase) zählt: die überschreibt jeden Wert, den ein Aufrufer selbst schickt.
+  v_ip text := v_headers->>'cf-connecting-ip';
   v_hash text := case when v_ip is null then null else lb_hash((select pepper from lb_secret) || ':' || v_ip) end;
 begin
   delete from lb_signups where created_at < now() - interval '1 day';
@@ -104,26 +105,30 @@ begin
   update lb_players set age_confirmed_at = coalesce(age_confirmed_at, now()) where id = p_id;
 end $$;
 
--- Rangliste: ausgeblendete und noch nicht bestätigte Spieler sehen nur sich selbst.
+-- Rangliste: ausgeblendete und noch nicht bestätigte Spieler sehen nur sich selbst –
+-- und nur mit ihrer Geheimkennung, damit niemand mit einer fremden ID deren Zeile abrufen kann.
 drop function if exists public.lb_top(int, uuid);
-create function public.lb_top(p_limit int, p_id uuid default null)
+drop function if exists public.lb_top(int, uuid, text);
+create function public.lb_top(p_limit int, p_id uuid default null, p_secret text default null)
 returns table (rank int, name text, combo int, streak int, me boolean, id uuid)
 language sql stable security definer set search_path = public, extensions as $$
   with s as (
-    select p.id, p.name, p.best_combo, lb_streak(p.id) as streak, p.created_at
-    from lb_players p where (not p.hidden and p.age_confirmed_at is not null) or p.id = p_id
+    select p.id, p.name, p.best_combo, lb_streak(p.id) as streak, p.created_at,
+           coalesce(p.id = p_id and p.secret_hash = lb_hash(p_secret), false) as mine
+    from lb_players p
+    where (not p.hidden and p.age_confirmed_at is not null) or (p.id = p_id and p.secret_hash = lb_hash(p_secret))
   ), r as (
     select s.*, (rank() over (order by s.best_combo desc, s.streak desc, s.created_at asc))::int as rk from s
   )
-  select r.rk, r.name, r.best_combo, r.streak, coalesce(r.id = p_id, false), r.id
+  select r.rk, r.name, r.best_combo, r.streak, r.mine, r.id
   from r
-  where r.rk <= least(greatest(coalesce(p_limit, 10), 1), 100) or r.id = p_id
+  where r.rk <= least(greatest(coalesce(p_limit, 10), 1), 100) or r.mine
   order by r.rk, r.name
 $$;
 
 revoke all on function public.lb_rate_check(), public.lb_register(text, boolean), public.acct_register(text, boolean),
-  public.lb_confirm_age(uuid, text), public.lb_top(int, uuid) from public, anon, authenticated;
-grant execute on function public.lb_register(text, boolean), public.lb_confirm_age(uuid, text), public.lb_top(int, uuid) to anon, authenticated;
+  public.lb_confirm_age(uuid, text), public.lb_top(int, uuid, text) from public, anon, authenticated;
+grant execute on function public.lb_register(text, boolean), public.lb_confirm_age(uuid, text), public.lb_top(int, uuid, text) to anon, authenticated;
 grant execute on function public.acct_register(text, boolean) to authenticated;
 
 commit;
