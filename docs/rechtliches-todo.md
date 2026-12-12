@@ -25,6 +25,8 @@ Wir bauen eine iPhone-App (Capacitor) für den App Store. Damit gelten zusätzli
 
 - **Name (12.12.2026):** Tobias hat „Kibitzo“ gewählt. Der Kiebitz ist der Zuschauer, der beim Schach Tipps gibt, so wie Gambi. Gambi bleibt der Trainer in der App. Geprüft wurden: US-App-Store ohne Treffer, kibitzo.app nicht vergeben (laut DNS, noch nicht registriert), kibitzo.com belegt. Im US-Markenregister (USPTO) gibt es keine Marke „Kibitzo“ und keine „Kibitz“-Marke für Software oder Spiele, nur Restaurants, Kleidung und ein Nachbarschaftsnetzwerk. Offen: EUIPO und DPMA, deren Online-Suche lief im Browser hier nicht. Vor der Anmeldung selbst prüfen oder einen Anwalt prüfen lassen. Logo-Entwürfe liegen in docs/brand/.
 
+- **Figur/Logo-Vorlage (12.12.2026):** Die gewünschte Kibitzo-Figur entstand, indem ein Bild aus dem Internet einer KI gegeben wurde. Das ist eine Bearbeitung eines fremden Werks (§ 23 UrhG) und darf ohne Erlaubnis des Urhebers nicht in App, Logo oder Store genutzt werden. Lösung: Quelle und Lizenz klären, oder die Figur neu und eigenständig erstellen lassen (Illustrator mit Rechteübertragung, oder KI nur mit Textbeschreibung, ohne das fremde Bild).
+
 ### Reihenfolge für die App-Store-Einreichung
 1. Entscheidung GPL (3) und Rangliste: Game Center oder eigene (19)
 2. Impressum und Händlerangaben (1), Datenschutzerklärung als Webseite mit URL (2), Support-Seite (20)
