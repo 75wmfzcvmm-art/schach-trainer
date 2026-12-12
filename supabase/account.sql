@@ -14,6 +14,22 @@ create table if not exists public.lb_reports (
   unique (player, reporter)
 );
 
+-- Durch Moderation gesperrte Namen bleiben gesperrt, auch wenn der Spieler sich löscht und neu anlegt.
+create table if not exists public.lb_blocked_names (
+  name_lower text primary key,
+  created_at timestamptz not null default now()
+);
+alter table public.lb_blocked_names enable row level security;
+revoke all on public.lb_blocked_names from anon, authenticated;
+
+create or replace function public.lb_valid_name(p_name text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce(p_name ~ '^[A-Za-z0-9ÄÖÜäöüß_-]{3,20}$', false)
+     and lower(p_name) !~ '(arsch|fick|ficken|hure|nazi|hitler|fotze|wichser|nigg|neger|schwuchtel|vergas|admin|moderator|anthropic|claude)'
+     and not exists (select 1 from lb_blocked_names b where b.name_lower = lower(p_name))
+$$;
+revoke all on function public.lb_valid_name(text) from public, anon, authenticated;
+
 create table if not exists public.user_progress (
   user_id uuid primary key references auth.users(id) on delete cascade default auth.uid(),
   data jsonb not null check (pg_column_size(data) <= 2000000),
@@ -95,8 +111,17 @@ begin
     raise exception 'too_many_reports';
   end if;
   insert into lb_reports (player, reporter, reason) values (p_player, auth.uid(), p_reason) on conflict (player, reporter) do nothing;
-  select count(distinct reporter) into v_reporters from lb_reports where player = p_player;
-  if v_reporters >= 3 then update lb_players set hidden = true where id = p_player; end if;
+  -- Nur Meldungen von etablierten Konten zählen (eigener Spieler, an mindestens 3 Tagen trainiert, Konto älter als 2 Tage),
+  -- damit niemand mit schnell angelegten Wegwerf-Konten fremde Namen ausblenden kann. Tobias kann jederzeit von Hand freigeben.
+  select count(distinct r.reporter) into v_reporters
+  from lb_reports r
+  join auth.users u on u.id = r.reporter and u.created_at <= now() - interval '2 days'
+  join lb_players rp on rp.user_id = r.reporter and not rp.hidden
+  where r.player = p_player and (select count(*) from lb_days d where d.player_id = rp.id) >= 3;
+  if v_reporters >= 3 then
+    update lb_players set hidden = true where id = p_player;
+    insert into lb_blocked_names (name_lower) select lower(name) from lb_players where id = p_player on conflict do nothing;
+  end if;
 end $$;
 
 create or replace function public.acct_delete() returns void
@@ -130,6 +155,7 @@ grant execute on function public.acct_me(), public.acct_register(text), public.a
   public.acct_report(uuid, text), public.acct_delete() to authenticated;
 grant execute on function public.lb_top(int, uuid) to anon, authenticated;
 
+-- Freigeben von Hand: update lb_players set hidden = false where name = '…'; delete from lb_blocked_names where name_lower = lower('…');
 -- Prüfung von Hand
 -- select public.acct_me();
 -- select public.acct_register('Testname');
