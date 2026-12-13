@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "preact/hooks";
+import { ANIMATION_MS } from "../../core/speed";
 import { focusCorners } from "../../core/squares";
 import type { Side } from "../../core/types";
 import { Badge, type BadgeKind } from "./Badge";
@@ -26,8 +27,6 @@ export interface BoardProps {
   focus?: string[];
 }
 
-/** Kurz und knackig wie bei großen Schach-Apps. */
-export const ANIMATION_MS = 280;
 const ARROW_COLORS = { red: "#882020", green: "#15781B", blue: "#003088" } as const;
 
 /** Ein Finger, der auf einer eigenen Figur aufsetzt: Tipp oder (ab etwas Bewegung) Ziehen. */

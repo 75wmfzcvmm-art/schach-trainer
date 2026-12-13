@@ -18,7 +18,7 @@ cg-board {
 }
 cg-board square, cg-board piece { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; box-sizing: border-box; }
 cg-board square { z-index: 1; pointer-events: none; }
-cg-board piece { z-index: 2; background-size: cover; background-repeat: no-repeat; transition: transform var(--piece-ms, 280ms) linear; }
+cg-board piece { z-index: 2; background-size: cover; background-repeat: no-repeat; transition: transform var(--piece-ms, 150ms) linear; }
 /* Gleichmäßig bis kurz vors Zielfeld, dann sitzt die Figur: kein Bild, in dem sie knapp daneben steht */
 @supports (transition-timing-function: linear(0, 1)) { cg-board piece { transition-timing-function: linear(0, 0.88 100%, 1 100%); } }
 cg-board piece.dragging, cg-board piece.ghost, cg-board piece.dropped { transition: none; }

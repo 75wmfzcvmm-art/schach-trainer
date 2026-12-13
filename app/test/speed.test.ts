@@ -1,12 +1,12 @@
 import { expect, test } from "vitest";
 import { MOVE_SPEEDS, moveTimings } from "../src/core/speed";
 
-test("normal speed is clearly slower than before", () => {
+test("normal speed pauses long enough to follow, but pieces glide quickly", () => {
   const t = moveTimings(3);
   expect(MOVE_SPEEDS[2].label).toBe("Normal");
   expect(t.replayMs).toBeGreaterThanOrEqual(700);      // vorher 350 ms
   expect(t.replyMs).toBeGreaterThanOrEqual(600);       // vorher 300 ms
-  expect(t.animationMs).toBeGreaterThanOrEqual(260);   // vorher 200 ms
+  expect(t.animationMs).toBeLessThanOrEqual(160);      // 280 ms wirkte zäh
 });
 
 test("five levels from very slow to very fast, everything scales together", () => {
