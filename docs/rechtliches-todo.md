@@ -27,6 +27,8 @@ Wir bauen eine iPhone-App (Capacitor) für den App Store. Damit gelten zusätzli
 
 - **Figur/Logo-Vorlage (12.12.2026):** Die gewünschte Kibitzo-Figur entstand, indem ein Bild aus dem Internet einer KI gegeben wurde. Das ist eine Bearbeitung eines fremden Werks (§ 23 UrhG) und darf ohne Erlaubnis des Urhebers nicht in App, Logo oder Store genutzt werden. Lösung: Quelle und Lizenz klären, oder die Figur neu und eigenständig erstellen lassen (Illustrator mit Rechteübertragung, oder KI nur mit Textbeschreibung, ohne das fremde Bild). Quelle geprüft: pngtree.com (pngtree-cute-cartoon-blue-horse-chess-piece-illustration). Laut pngtree-Lizenz (pngtree.com/content-license-agreement, gelesen 12.12.2026): kostenlos nur privat; Individual-Plan „Not for embedded use – software applications“; Enterprise „Not for use in trademark registration – logos, cartoon images“. Also für App und Logo nicht nutzbar → eigene Figur.
 
+- **Pferd im App-Symbol (13.12.2026):** Das heutige Pferd (docs/brand/app-symbol/horse.png) ist nicht die verworfene pngtree-Bearbeitung, sondern wurde danach von Tobias mit ChatGPT (kostenloser Tarif) neu erzeugt, nur aus einer Textbeschreibung. Nutzung erlaubt: Laut OpenAI gehört die Ausgabe dem Nutzer, inklusive Verkauf und Merchandise, egal ob kostenloser oder bezahlter Tarif ([Hilfeartikel](https://help.openai.com/en/articles/6783457-what-is-chatgpt), [EU-Nutzungsbedingungen vom 16.1.2026](https://openai.com/policies/eu-terms-of-use/), gelesen 13.12.2026). Bedingungen: Rechte anderer nicht verletzen; nicht behaupten, ein Mensch habe es gezeichnet. Restrisiken: (1) Die Textbeschreibung entstand nach der verworfenen Vorlage, deshalb vor dem Store-Start mit dem pngtree-Bild vergleichen. (2) Reine KI-Bilder sind meist nicht urheberrechtlich geschützt, andere könnten das Pferd also nachnutzen. Für den Schutz als Marke: anwaltlich prüfen lassen oder von einem Illustrator eine eigene Fassung mit Rechteübertragung zeichnen lassen. Keine Rechtsberatung.
+
 - **Brett ohne GPL (12.12.2026):** chessground entfernt, eigenes Brett (src/ui/components/Board.tsx, boardModel.ts) ohne Einblick in chessground-Code geschrieben. Figuren „cburnett“ direkt von Wikimedia Commons unter der dort angebotenen BSD-3-Lizenz, Hinweis in LICENSES.txt. Produktions-Abhängigkeiten jetzt nur MIT/BSD/ISC/OFL. Verbleibende GPL-Software: Stockfish (public/engine) – klären, ob es für den App Store bleiben kann (Quellcode-Angebot) oder durch eine Server-/andere Engine ersetzt wird.
 
 ### Reihenfolge für die App-Store-Einreichung
@@ -97,8 +99,8 @@ Inhalt: GitHub Pages (Server-Logs, USA), Supabase (Rangliste), chess.com-Abfrage
 - **B Selbst schreiben:** Die Datenfluss-Liste aus dieser Prüfung dient als Grundlage, ein Anwalt prüft einmal. Günstiger, aber die Aktualisierung liegt bei uns.
 
 ### 3. GPL-Lizenz und Verkauf
-**Stand 12.12.2026:** Brett ersetzt (eigener Code), Figuren BSD. Für Stockfish stehen in LICENSES.txt jetzt die genauen Quellcode-Links (Paket 19.0.1, stockfish.js v19.0.1, Stockfish sf_19) und ein Angebot, den Quellcode zuzuschicken; die mitgelieferten Dateien sind nachweislich unverändert. Offen: Entscheidung für den App Store.
-Das Brett (chessground), Stockfish und die Figuren stehen unter GPL. Verkaufen ist erlaubt, aber der Quellcode muss offen bleiben. Apples Nutzungsregeln gelten als schwer vereinbar mit der GPL: VLC flog deshalb 2011 aus dem Store. Stockfish hat 2021 ChessBase wegen eines GPL-Verstoßes verklagt.
+**Stand 13.12.2026:** Brett ersetzt (eigener Code), Figuren BSD (alle 12 Dateien mit Wikimedia Commons abgeglichen, vollständiger Lizenztext in LICENSES.txt). Dort stehen jetzt auch die Lizenztexte aller übrigen mitgelieferten Bibliotheken und der Schrift Nunito; bei neuen Abhängigkeiten ergänzen. Für Stockfish stehen in LICENSES.txt jetzt die genauen Quellcode-Links (Paket 19.0.1, stockfish.js v19.0.1, Stockfish sf_19) und ein Angebot, den Quellcode zuzuschicken; die mitgelieferten Dateien sind nachweislich unverändert. Offen: Entscheidung für den App Store.
+Von den mitgelieferten fremden Bausteinen steht nur noch Stockfish unter GPL. Verkaufen ist erlaubt, aber der Quellcode muss offen bleiben. Apples Nutzungsregeln gelten als schwer vereinbar mit der GPL: VLC flog deshalb 2011 aus dem Store. Stockfish hat 2021 ChessBase wegen eines GPL-Verstoßes verklagt.
 - **A ★ GPL behalten, offen verdienen:** Quellcode öffentlich auf GitHub lassen und in der App „Quellcode“ verlinken. Geld kommt über Abo, Inhalte oder Komfort, nicht über geheimen Code. Restrisiko: Apple-Konflikt, falls sich ein Rechteinhaber beschwert.
 - **B GPL ausbauen:** Brett durch eine Bibliothek mit MIT-Lizenz ersetzen (z. B. cm-chessboard), Figuren mit freier Lizenz, Stockfish nicht mehr mitliefern, sondern die Lichess-Cloud-Bewertung nutzen. Dann ist geschlossener Code möglich, aber es ist viel Arbeit, und die Analyse geht offline nicht mehr.
 
@@ -188,7 +190,7 @@ Bei bezahlten digitalen Produkten müssen wir eine Zeit lang Updates liefern (§
 | 15 | Falsche Bewertungen entfernen | ✅ keine Bewertungen in der App; im Store später nur echte | 18 (neu) |
 | 16 | Unbelegte Werbeaussagen | ✅ keine Aussagen wie „Nr. 1“ oder „bewiesen“ gefunden | 18 (neu) |
 | 17 | Anbieterangaben | ❌ Impressum fehlt | 1 |
-| 18 | Bildrechte | ✅ Figuren selbst gezeichnet, Schachfiguren mit Lizenzhinweis | 3, 4 |
+| 18 | Bildrechte | ✅ Gambi in der App selbst gezeichnet, App-Symbol aus ChatGPT (Nutzung erlaubt, Vergleich mit pngtree-Bild offen), Schachfiguren mit Lizenzhinweis | 3, 4 |
 | 19 | Örtliche Gesetze | ⚠️ DSGVO, DDG, BFSG, BGB | 1–15 |
 | 20 | Sonstige Risiken | ⚠️ GPL, Stimme, Kinder, Datenverlust | 3, 4, 6, 9 |
 
