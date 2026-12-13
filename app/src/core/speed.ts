@@ -10,8 +10,8 @@ export const MOVE_SPEEDS = [
 export const DEFAULT_MOVE_SPEED = 3;
 
 /** Gleitdauer einer Figur bei „Normal“: kurz und knackig; zum Mitdenken dienen die Pausen zwischen den Zügen. */
-export const ANIMATION_MS = 150;
-const ANIMATION_MIN_MS = 80;
+export const ANIMATION_MS = 80;
+const ANIMATION_MIN_MS = 40;
 
 // „Normal“ – Pausen bewusst ruhiger als früher (350 / 300 ms), damit man den Zügen folgen kann.
 const BASE = { replayMs: 800, replyMs: 650, replayTotalMs: 12000, animationMs: ANIMATION_MS };

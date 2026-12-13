@@ -6,7 +6,7 @@ test("normal speed pauses long enough to follow, but pieces glide quickly", () =
   expect(MOVE_SPEEDS[2].label).toBe("Normal");
   expect(t.replayMs).toBeGreaterThanOrEqual(700);      // vorher 350 ms
   expect(t.replyMs).toBeGreaterThanOrEqual(600);       // vorher 300 ms
-  expect(t.animationMs).toBeLessThanOrEqual(160);      // 280 ms wirkte zäh
+  expect(t.animationMs).toBeLessThanOrEqual(100);      // 280 und 150 ms wirkten zäh
 });
 
 test("five levels from very slow to very fast, everything scales together", () => {
