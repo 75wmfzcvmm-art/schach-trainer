@@ -121,3 +121,28 @@ test("the big board draws its own coordinates", () => {
   const { container } = setup();
   expect(container.querySelectorAll(".board-wrap .coord--file")).toHaveLength(8);
 });
+
+/** Wird ein Element im DOM umgehängt, bricht der Browser seine laufende Bewegung ab: die Figur springt. */
+const AFTER_E5 = "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2";
+const AFTER_NF3 = "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2";
+const CASTLE_BEFORE = "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4";
+const CASTLE_AFTER = "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4";
+test.each([
+  ["e2-e4", START, AFTER, "e2", "e4"],
+  ["e7-e5", AFTER, AFTER_E5, "e7", "e5"],
+  ["Sg1-f3", AFTER_E5, AFTER_NF3, "g1", "f3"],
+  ["Rochade", CASTLE_BEFORE, CASTLE_AFTER, "e1", "g1"],
+])("a move glides because no piece is re-attached to the board: %s", (_name, before, after, from, to) => {
+  const { container, rerender } = render(<Board {...props({ fen: before, movable: null })} />);
+  const man = pieceOn(container, from);
+  const observer = new MutationObserver(() => {});
+  observer.observe(container, { childList: true, subtree: true });
+
+  rerender(<Board {...props({ fen: after, movable: null, lastMove: [from, to] })} />);
+
+  const attached = observer.takeRecords().flatMap(r => [...r.addedNodes])
+    .filter(n => n.nodeName.toLowerCase() === "piece").map(n => (n as HTMLElement).dataset.square);
+  observer.disconnect();
+  expect(attached).toEqual([]);
+  expect(pieceOn(container, to)).toBe(man);
+});

@@ -29,6 +29,7 @@ const distance = (a: string, b: string) =>
 /**
  * Übernimmt die Kennungen der alten Figuren für die neue Stellung: stehen geblieben → gleiche Kennung,
  * gezogen → nächstgelegene verschwundene Figur gleicher Art. So gleiten gezogene Figuren statt neu zu erscheinen.
+ * Die Rückgabe ist nach Kennung sortiert, damit Preact die Elemente nicht im DOM umhängt und CSS-Übergänge weiterlaufen.
  */
 export function reconcile(old: Man[], next: Man[]): Man[] {
   const free = [...old];
@@ -43,7 +44,7 @@ export function reconcile(old: Man[], next: Man[]): Man[] {
     if (!same.length) return n;
     const best = same.reduce((a, b) => (distance(a.square, n.square) <= distance(b.square, n.square) ? a : b));
     return { ...n, id: take(free.indexOf(best)).id };
-  });
+  }).sort((a, b) => a.id - b.id);
 }
 
 /** Spalte/Zeile (0–7) eines Feldes aus Sicht der Brettausrichtung. */
