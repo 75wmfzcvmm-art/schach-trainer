@@ -227,3 +227,8 @@ def test_h6_keeps_the_knight_away_from_f7():
 def test_blocking_a_check():
     b = after(*ITALIAN_BC5, "c2c3", "g8f6", "d2d4", "e5d4", "c3d4", "c5b4")
     assert reasons(b, "b1c3", [], "c5b4")[0] == "stellt sich dem Schach in den Weg"
+
+
+def test_a_captured_piece_loses_no_square():
+    fen = "r1bqk2r/pppp1ppp/2n2n2/4p3/2B1P3/2bP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6"
+    assert not any(r.startswith("nimmt dem Läufer c3") for r in reasons(chess.Board(fen), "b2c3", []))

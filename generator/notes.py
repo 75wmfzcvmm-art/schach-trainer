@@ -149,6 +149,8 @@ def reasons(board: chess.Board, uci: str, future: list[str], prev: str | None = 
             if board.piece_at(x):
                 continue
             for e_sq in board.attackers(not me, x):
+                if e_sq == move.to_square:                 # wird mit diesem Zug geschlagen
+                    continue
                 e = board.piece_at(e_sq)
                 if e.piece_type not in (chess.KNIGHT, chess.BISHOP):
                     continue

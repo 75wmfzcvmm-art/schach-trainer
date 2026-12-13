@@ -22,11 +22,13 @@ from .packs import build_pack, update_index, write_pack, update_motifs_index, wr
 from .similar import find_similar
 from .traps import find_trap_avoid, find_trap_punish
 from .tree import walk_tree
+from .why import explain_pack
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKS = ROOT / "app" / "public" / "packs"
 NOTES = ROOT / "app" / "public" / "notes"
 CACHE = ROOT / ".cache"
+HANDWRITTEN = ROOT / "data" / "explain"     # von Hand geschriebene Erklärungen: {Karten-ID: {move, text}}
 
 
 def generate_entry(entry: Entry, explorer, engine, openings, puzzles: Path | None = None,
@@ -80,12 +82,43 @@ def run_generate(entries: list[Entry], out_dir: Path, openings, explorer, engine
             print(f"FEHLER bei {entry.name}: keine gültigen Karten – Paket wird nicht veröffentlicht.", file=sys.stderr)
             failed.append(entry.slug)
             continue
+        if engine:
+            pack, _ = explain_pack(pack, engine, load_handwritten(entry.slug))
         write_pack(out_dir, pack)
         counts = Counter(c["type"] for c in pack["cards"])
         print(f"{entry.slug}: {len(pack['cards'])} Karten {dict(counts)}; verworfen: {len(report)}")
         for line in report[:20]:
             print(f"  {line}")
     update_index(out_dir, catalog or entries, openings)
+    return 3 if failed else 0
+
+
+def load_handwritten(slug: str, folder: Path = HANDWRITTEN) -> dict[str, dict]:
+    path = folder / f"{slug}.json"
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def run_explain(entries: list[Entry], packs_dir: Path, openings, engine, catalog: list[Entry],
+                handwritten: Path = HANDWRITTEN) -> int:
+    """Nur die Erklärtexte fertiger Pakete erneuern; Karten, Lösungen und IDs bleiben gleich."""
+    failed = False
+    for e in entries:
+        path = packs_dir / f"{e.slug}.json"
+        if not path.exists():
+            print(f"{e.slug}: kein Paket – übersprungen", flush=True)
+            continue
+        pack = json.loads(path.read_text())
+        new, weak = explain_pack(pack, engine, load_handwritten(e.slug, handwritten))
+        errors = check_pack(new)
+        if errors:
+            print(f"FEHLER bei {e.slug}: {errors[:3]} – Paket bleibt unverändert", file=sys.stderr, flush=True)
+            failed = True
+            continue
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(new, ensure_ascii=False, separators=(",", ":")))
+        tmp.replace(path)
+        update_index(packs_dir, catalog, openings)
+        print(f"{e.slug}: {len(new['cards'])} Karten erklärt, ohne klaren Grund: {len(weak)} {' '.join(weak)}", flush=True)
     return 3 if failed else 0
 
 
@@ -172,6 +205,11 @@ def main(argv: list[str] | None = None) -> int:
     nwho.add_argument("--all", action="store_true")
     n.add_argument("--packs", type=Path, default=PACKS)
     n.add_argument("--out", type=Path, default=NOTES)
+    x = sub.add_parser("explain", help="Nur die Erklärtexte der fertigen Pakete erneuern (ohne Lichess)")
+    xwho = x.add_mutually_exclusive_group(required=True)
+    xwho.add_argument("--entry")
+    xwho.add_argument("--all", action="store_true")
+    x.add_argument("--packs", type=Path, default=PACKS)
     m = sub.add_parser("measure-similar", help="Ähnliche Stellungen je Muster zählen")
     m.add_argument("--entry", required=True)
     m.add_argument("--report", type=Path)
@@ -204,6 +242,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "motifs":
         entries = catalog if args.all else [e for e in catalog if e.repertoire] if args.repertoire else [by_slug[slug]]
         return run_motifs(entries, args.out, openings, args.puzzles, catalog)
+    if args.cmd == "explain":
+        CACHE.mkdir(exist_ok=True)
+        engine = StockfishEngine(find_stockfish(), CACHE / "explain.sqlite")
+        try:
+            return run_explain(catalog if args.all else [by_slug[slug]], args.packs, openings, engine, catalog)
+        finally:
+            engine.close()
     explorer, engine = _tools()
     try:
         if args.cmd == "notes":

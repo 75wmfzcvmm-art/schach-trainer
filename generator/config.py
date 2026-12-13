@@ -34,3 +34,7 @@ MATE_CP = 10000
 NOTE_RATINGS = [1200, 1400, 1600]   # Zug-Erklärungen: welche Alternativen Spieler wie Tobias wählen
 NOTE_ALT_SHARE = 0.05               # Warnung nur bei Alternativen, die mindestens so oft gespielt werden
 NOTE_WARN_CP = 60                   # Warnung, wenn die Alternative mindestens so viel schlechter ist
+EXPLAIN_DEPTH = 16                  # Karten-Erklärungen: Drohungen, Widerlegungen, Fortsetzungen
+EXPLAIN_THREAT_CP = 150             # „droht“ nur, wenn Nichtstun mindestens so viel kostet
+EXPLAIN_MAX_DIFF = 4                # ähnliche Karte: höchstens so viele Felder Unterschied
+EXPLAIN_MAX_CHARS = 300
