@@ -1,6 +1,7 @@
 import { ChevronLeft, Dumbbell, Swords } from "lucide-preact";
 import { safeGameUrl } from "../../core/links";
 import { useEffect, useState } from "preact/hooks";
+import { logView } from "../../core/practiceLog";
 import { mistakeRows, mistakeStats, mistakeSummary, type MistakeRow } from "../../core/mistakes";
 import { STAGE_LABEL, type Stage } from "../../core/stage";
 import type { Card } from "../../core/types";
@@ -55,6 +56,7 @@ export function MyMistakesView({ rows, onBack, onTrain }: ViewProps) {
 
 /** Lädt die Fehler-Karten und startet auf Wunsch eine Übung nur mit ihnen. */
 export function MyMistakes({ onBack }: { onBack: () => void }) {
+  useEffect(() => { void logView("mistakes").catch(() => undefined); }, []);
   const [rows, setRows] = useState<MistakeRow[] | null>(null);
   useEffect(() => {
     void Promise.all([getCards(), getStates()]).then(([cards, states]) => setRows(mistakeRows(cards, states)));

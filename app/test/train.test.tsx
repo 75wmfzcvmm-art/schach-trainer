@@ -40,11 +40,160 @@ function deps(over: Partial<TrainDeps> = {}): TrainDeps {
 const movable = () => screen.getByTestId("board").dataset.movable === "1";
 
 describe("Train", () => {
+  test("wartet vor dem Ende auf die letzte Bewertung und beendet nur einmal", async () => {
+    let fertig!: (v: { mastered: boolean }) => void;
+    const d = deps({ grade: () => new Promise(resolve => { fertig = resolve; }) });
+    render(<Train cards={[trap]} deps={d} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4"); await waitFor(() => expect(movable()).toBe(true)); move("e1g1");
+    const weiter = await screen.findByRole("button", { name: "Weiter" });
+    fireEvent.click(weiter); fireEvent.click(weiter);
+    expect(d.onFinish).not.toHaveBeenCalled();
+    await act(async () => { fertig({ mastered: true }); });
+    await waitFor(() => expect(d.onFinish).toHaveBeenCalledTimes(1));
+    expect(d.onFinish).toHaveBeenCalledWith(expect.objectContaining({ newlyMastered: 1 }));
+  });
+
+  test("merkt die Wiederholung vor Abschluss einer Bewertung mit Fehler", async () => {
+    let fertig!: (v: { mastered: boolean }) => void;
+    const d = deps({ grade: () => new Promise(resolve => { fertig = resolve; }) });
+    render(<Train cards={[trap]} deps={d} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("d2d3");
+    fireEvent.click(await screen.findByRole("button", { name: /Nochmal/ }));
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4"); await waitFor(() => expect(movable()).toBe(true)); move("e1g1");
+    await screen.findByRole("button", { name: "Weiter" });
+    fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    await waitFor(() => expect(screen.getByRole("progressbar", { name: "1 von 3" })).toBeTruthy());
+    expect(d.onFinish).not.toHaveBeenCalled();
+    await act(async () => { fertig({ mastered: false }); });
+  });
+
+  test("beim Beenden während der Bewertung gibt es kein Sitzungsende", async () => {
+    let fertig!: (v: { mastered: boolean }) => void;
+    const d = deps({ grade: () => new Promise(resolve => { fertig = resolve; }) });
+    render(<Train cards={[trap]} deps={d} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4"); await waitFor(() => expect(movable()).toBe(true)); move("e1g1");
+    await screen.findByRole("button", { name: "Weiter" });
+    fireEvent.click(screen.getByRole("button", { name: "Training beenden" }));
+    await act(async () => { fertig({ mastered: true }); });
+    expect(d.onFinish).not.toHaveBeenCalled();
+  });
+
+  test("zeigt nach schnellem „Weiter“ nicht die Erklärung der alten Karte", async () => {
+    let fertig!: (v: { mastered: boolean }) => void;
+    const d = deps({ explainMs: 0, grade: () => new Promise(resolve => { fertig = resolve; }) });
+    render(<Train cards={[{ ...trap, explain: "ALTE ERKLÄRUNG" }, { ...trap, id: "zweite", explain: undefined }]} deps={d} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("f3d4"); await waitFor(() => expect(movable()).toBe(true)); move("e1g1");
+    fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));
+    await act(async () => { fertig({ mastered: false }); await new Promise(r => setTimeout(r, 30)); });
+    expect(screen.queryByText(/ALTE ERKLÄRUNG/)).toBeNull();
+  });
+
   test("motif introductions follow theme priority", () => {
     expect(motifIntro(["fork", "pin"])).toBe("Finde die Gabel.");
     expect(motifIntro(["advantage", "mateIn2", "mateIn1"])).toBe("Matt in einem Zug – finde es.");
     expect(motifIntro(["mateIn3"])).toBe("Matt in 3 Zügen – finde es.");
     expect(motifIntro(["middlegame"])).toBeNull();
+  });
+
+  describe("unmerkliche Anpassung", () => {
+    const ready = () => waitFor(() => expect(movable()).toBe(true));
+    const miss = async (button: RegExp) => {
+      move("d2d3");
+      fireEvent.click(await screen.findByRole("button", { name: button }));
+      await ready();
+    };
+    const solve = async () => {
+      await ready();
+      move("f3d4");
+      await ready();
+      move("e1g1");
+    };
+    const weiter = async () => fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));
+    // Zeichencodes: „A“ = 65 (keine Kontrollkarte), „B“ = 66 (durch 3 teilbar: Kontrollkarte)
+    const named = (id: string, over: Partial<Card> = {}) => ({ ...trap, id, explain: undefined, ...over }) as Card;
+
+    test("calm marks a new card right away, but not a control card", async () => {
+      const first = render(<Train cards={[named("A")]} deps={deps({ tempo: "calm", isNew: () => true })} />);
+      await ready();
+      expect(board.hint).toEqual(["f3"]);
+      first.unmount();
+      render(<Train cards={[named("B")]} deps={deps({ tempo: "calm", isNew: () => true })} />);
+      await ready();
+      expect(board.hint).toEqual([]);
+    });
+
+    test("calm offers the move after two misses and marks the target square", async () => {
+      render(<Train cards={[named("B")]} deps={deps({ tempo: "calm" })} />);
+      await ready();
+      await miss(/Nochmal \(2\/3\)/);
+      expect(board.hint).toEqual(["f3"]);
+      expect(screen.queryByRole("button", { name: "Zug zeigen" })).toBeNull();
+      move("d2d3");
+      expect(await screen.findByRole("button", { name: "Zug zeigen" })).toBeTruthy();
+      fireEvent.click(screen.getByRole("button", { name: /Nochmal \(3\/3\)/ }));
+      await ready();
+      expect(board.hint).toEqual(["f3", "d4"]);
+    });
+
+    test("medium does not offer the move after two misses", async () => {
+      render(<Train cards={[named("B")]} deps={deps()} />);
+      await ready();
+      await miss(/Nochmal \(2\/3\)/);
+      move("d2d3");
+      await screen.findByRole("button", { name: /Nochmal \(3\/3\)/ });
+      expect(screen.queryByRole("button", { name: "Zug zeigen" })).toBeNull();
+    });
+
+    test("fast helps only after the second miss", async () => {
+      const d = deps({ tempo: "fast" });
+      render(<Train cards={[named("B")]} deps={d} />);
+      await ready();
+      await miss(/Nochmal \(2\/3\)/);
+      expect(board.hint).toEqual([]);
+      await miss(/Nochmal \(3\/3\)/);
+      expect(board.hint).toEqual(["f3"]);
+      await solve();
+      await waitFor(() => expect(d.grade).toHaveBeenCalledWith(expect.anything(), "playable", expect.any(Number), expect.objectContaining({ hinted: false, helped: true })));
+    });
+
+    test("a puzzle is never marked up front, even after two bad cards", async () => {
+      render(<Train cards={[named("a"), named("b"), named("m", { type: "motif", themes: ["fork"] })]} deps={deps()} />);
+      for (let i = 0; i < 2; i++) {
+        await ready();
+        await miss(/Nochmal/);
+        await solve();
+        await weiter();
+      }
+      await ready();
+      expect(board.hint).toEqual([]);
+    });
+
+    test("opening and closing cards are logged as guided, the rest is not", async () => {
+      const d = deps({ plan: { openingId: "a", closing: named("z"), encore: false } });
+      render(<Train cards={[named("a"), named("b")]} deps={d} />);
+      for (let i = 0; i < 3; i++) { await solve(); await weiter(); }
+      await waitFor(() => expect(d.onFinish).toHaveBeenCalledWith(expect.objectContaining({ total: 3, correct: 3 })));
+      expect(vi.mocked(d.grade).mock.calls.map(c => [c[0].id, c[3]?.guided])).toEqual([["a", true], ["b", false], ["z", true]]);
+    });
+
+    test("the encore is not graded and a miss there keeps the combo", async () => {
+      const onCombo = vi.fn();
+      const d = deps({ onCombo, plan: { encore: true } });
+      render(<Train cards={[named("a"), named("b")]} deps={d} />);
+      for (let i = 0; i < 2; i++) { await solve(); await weiter(); }
+      await ready();
+      await miss(/Nochmal/);
+      await solve();
+      await weiter();
+      await waitFor(() => expect(d.onFinish).toHaveBeenCalledWith(expect.objectContaining({ total: 2, correct: 2 })));
+      expect(d.grade).toHaveBeenCalledTimes(2);
+      expect(onCombo.mock.calls.map(c => c[0])).toEqual([1, 2]);
+    });
   });
 
   test("a motif announces its theme, not the opening plan", async () => {
@@ -78,7 +227,7 @@ describe("Train", () => {
     move("f3d4");
     await waitFor(() => expect(movable()).toBe(true));
     move("e1g1");
-    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "correct", expect.any(Number)));
+    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "correct", expect.any(Number), expect.objectContaining({ mistakes: 0, hinted: false, revealed: false })));
     await new Promise(r => setTimeout(r, 60));
     expect(screen.queryByText("Zweite Karte")).toBeNull();
     expect(screen.getByRole("progressbar", { name: "1 von 2" })).toBeTruthy();   // 2 Karten, beide gleich beim ersten Mal
@@ -155,7 +304,7 @@ describe("Train", () => {
     move("f3d4");
     await waitFor(() => expect(movable()).toBe(true));
     move("e1g1");
-    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "wrong", expect.any(Number)));
+    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "wrong", expect.any(Number), expect.objectContaining({ mistakes: 0, hinted: false, revealed: true })));
     expect(d.grade).toHaveBeenCalledTimes(1);
   });
 
@@ -177,8 +326,27 @@ describe("Train", () => {
     move("f3d4");
     await waitFor(() => expect(movable()).toBe(true));
     move("e1g1");
-    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "wrong", expect.any(Number)));
+    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "wrong", expect.any(Number), expect.objectContaining({ mistakes: 0, hinted: false, revealed: true })));
     expect(d.grade).toHaveBeenCalledTimes(1);
+  });
+
+  test("after two cards with mistakes the next card is logged as helped", async () => {
+    const d = deps();
+    const cards = ["a", "b", "c"].map(id => ({ ...trap, id, explain: undefined }) as Card);
+    render(<Train cards={cards} deps={d} />);
+    for (const card of cards) {
+      await waitFor(() => expect(movable()).toBe(true));
+      if (card.id !== "c") {
+        move("d2d3");
+        fireEvent.click(await screen.findByRole("button", { name: /Nochmal/ }));
+        await waitFor(() => expect(movable()).toBe(true));
+      }
+      move("f3d4");
+      await waitFor(() => expect(movable()).toBe(true));
+      move("e1g1");
+      await waitFor(() => expect(d.grade).toHaveBeenLastCalledWith(card, expect.anything(), expect.any(Number), expect.objectContaining({ hinted: card.id === "c" })));
+      fireEvent.click(await screen.findByRole("button", { name: /Weiter/ }));
+    }
   });
 
   test("a wrong move offers a retry; solving on the second try counts as hard, not as wrong", async () => {
@@ -196,7 +364,7 @@ describe("Train", () => {
     move("f3d4");
     await waitFor(() => expect(movable()).toBe(true));
     move("e1g1");
-    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "playable", expect.any(Number)));
+    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "playable", expect.any(Number), expect.objectContaining({ mistakes: 1, hinted: false, helped: true, revealed: false })));
     expect(d.grade).toHaveBeenCalledTimes(1);
   });
 
@@ -221,7 +389,7 @@ describe("Train", () => {
     fireEvent.click(screen.getByRole("button", { name: /Nochmal \(2\/3\)/ }));
     await waitFor(() => expect(movable()).toBe(true));
     move("e1g1");
-    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "wrong", expect.any(Number)));
+    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "wrong", expect.any(Number), expect.objectContaining({ mistakes: 4, hinted: false, helped: true, revealed: true })));
   });
 
   test("Gambi announces the task and praises the solution with his voice", async () => {
@@ -556,5 +724,5 @@ test("a second move during the opponent's reply is ignored", async () => {
   await new Promise(r => setTimeout(r, 400));
   expect(screen.queryByText("Lösung zeigen")).toBeNull();
   move("e1g1");
-  await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "correct", expect.any(Number)));
+  await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "correct", expect.any(Number), expect.objectContaining({ mistakes: 0, hinted: false, revealed: false })));
 });

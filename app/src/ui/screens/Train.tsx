@@ -12,6 +12,8 @@ import { TASK_LABEL } from "../../core/labels";
 import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
 import { mistakeSummary } from "../../core/mistakes";
 import { SessionQueue } from "../../core/scheduler";
+import { ADAPT, hintFromStart, hintSquares as adaptiveHintSquares, type Tempo } from "../../core/adapt";
+import type { SessionPlan } from "../../core/sessionPlan";
 import { CardSession, cardLine } from "../../core/session";
 import { motifIntro } from "../../core/motifTheme";
 import { OpeningCharacter } from "../components/OpeningCharacter";
@@ -35,10 +37,31 @@ import { Sheet } from "../components/Feedback";
 
 export interface TrainSummary { total: number; correct: number; ms: number; newlyMastered: number }
 
+/** Was beim ersten Durchgang einer Karte passiert ist. */
+export interface Attempt {
+  mistakes: number;
+  /** Startfeld war schon vor dem ersten Versuch markiert. */
+  hinted: boolean;
+  /** Irgendwann war ein Feld markiert, auch erst nach einem Fehler. */
+  helped: boolean;
+  revealed: boolean;
+  /** Anfangs-, Schluss- oder Trostkarte. */
+  guided: boolean;
+}
+export const NO_HELP: Attempt = { mistakes: 0, hinted: false, helped: false, revealed: false, guided: false };
+
 export interface TrainDeps {
   /** Aktiviert Erklärungen zu Schachbegriffen für Anfänger. */
   beginner?: boolean;
-  grade(card: Card, result: Result, elapsedMs: number): Promise<{ mastered: boolean; due?: Date; stage?: Stage }>;
+  grade(card: Card, result: Result, elapsedMs: number, attempt?: Attempt): Promise<{ mastered: boolean; due?: Date; stage?: Stage }>;
+  /** Lerntempo: steuert die unauffällige Hilfe (Standard: medium). */
+  tempo?: Tempo;
+  /** Noch nie geübt (Stand zu Beginn der Einheit). */
+  isNew?(id: string): boolean;
+  /** Leichter Anfang und sicherer Schluss der Einheit. */
+  plan?: Pick<SessionPlan, "openingId" | "closing" | "encore">;
+  /** Leichte Karte, die nach einem Fehler zuerst kommt. */
+  comfort?(rest: Card[]): Card | undefined;
   threat(fen: string): Promise<{ arrow: [string, string]; text: string }>;
   exists(id: string): boolean;
   onFinish(summary: TrainSummary): void;
@@ -95,10 +118,12 @@ function after(fen: string, uci: string): { fen: string; capture: boolean } {
 
 export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const Board = deps.Board ?? RealBoard;
-  const queue = useRef(new SessionQueue(cards));
+  const queue = useRef(new SessionQueue(cards, { ...deps.plan, comfort: deps.comfort }));
   const graded = useRef(new Map<string, Result>());
   const stats = useRef({ correct: 0, mastered: 0, started: Date.now() });
   const token = useRef(0);
+  const grading = useRef<Promise<{ mastered: boolean; due?: Date; stage?: Stage }> | null>(null);
+  const finished = useRef(false);
   const [card, setCard] = useState<Card | null>(null);
   const [session, setSession] = useState<CardSession | null>(null);
   const [phase, setPhaseState] = useState<Phase>("replay");
@@ -133,6 +158,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const opponentMove = useRef<{ fen: string; uci: string } | null>(null);
   // Letzte Ergebnisse (fehlerfrei ja/nein) – wer gerade Mühe hat, bekommt unmerkliche Hilfe.
   const recent = useRef<boolean[]>([]);
+  // Je Karte beim Laden festgelegt, damit Anzeige und Wertung dasselbe meinen.
+  const fromStart = useRef(false);
+  const helpedThisCard = useRef(false);
+  const tempo = deps.tempo ?? "medium";
+  const isStruggling = () => recent.current.filter(c => !c).length >= 2;
   const show = (f: string, mv?: string) => { setFen(f); setLastMove(mv ? [mv.slice(0, 2), mv.slice(2, 4)] : undefined); };
 
   async function runReplay(s: CardSession, t: number) {
@@ -180,11 +210,15 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setCoach({ mood: "neutral", text: say(`start_${s.card.type}` as PhraseCategory) || pickPhrase("neutral") });
   }
 
-  function load() {
+  async function load() {
     setFree(null);
     setWhy(null);
     const c = queue.current.next(deps.exists);
     if (!c) {
+      const t = token.current;
+      if (grading.current) await grading.current.catch(() => undefined);
+      if (t !== token.current || finished.current) return;
+      finished.current = true;
       deps.onFinish({ total: graded.current.size, correct: stats.current.correct, ms: Date.now() - stats.current.started, newlyMastered: stats.current.mastered });
       return;
     }
@@ -192,12 +226,15 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     const s = new CardSession(c);
     setNav(null);
     setCard(c);
+    const firstPass = !graded.current.has(c.id);
+    fromStart.current = hintFromStart({ card: c, tempo, isNew: deps.isNew?.(c.id) ?? false, firstPass, struggling: isStruggling() });
+    helpedThisCard.current = fromStart.current;
     setSession(s);
     const t = ++token.current;
     void runReplay(s, t);
   }
 
-  useEffect(() => { load(); return () => { token.current++; setVoiceAccent(null); }; }, []);
+  useEffect(() => { void load(); return () => { token.current++; setVoiceAccent(null); }; }, []);
   useEffect(() => { void syncVibrationSetting().catch(() => undefined); }, []);
   useEffect(() => {
     if (!deps.timeLimitMs || phase !== "play") return;
@@ -273,8 +310,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         await playSolution(session, "Schau genau hin:");
         return;
       }
-      setCombo(0);
-      deps.onCombo?.(0);
+      // Die Zugabe am Schluss zählt nicht, also kostet sie auch keine Serie.
+      if (!queue.current.isEncore) {
+        setCombo(0);
+        deps.onCombo?.(0);
+      }
       retryFrom.current = { fen: before, last: lastMove };
       setPhase("wrong");
       const reaction = say(session.stepMistakes >= ATTEMPTS ? "wrong_last" : session.stepMistakes === 2 ? "wrong_second" : "wrong_first");
@@ -331,6 +371,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
 
   async function solved(practice: boolean) {
     if (!card || !session) return;
+    const t = token.current;
+    const guided = card.id === deps.plan?.openingId || card === deps.plan?.closing || queue.current.isComfort;
     setPhase("solved");
     const first = !graded.current.has(card.id);
     // Im 2. oder 3. Versuch gelöst: „schwer“ (kommt früher wieder), aber nicht sofort nochmal in dieser Sitzung.
@@ -339,13 +381,9 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (first) {
       graded.current.set(card.id, result);
       if (result !== "wrong") stats.current.correct++;
-      const g = await deps.grade(card, result, Date.now() - cardStart);
-      if (g.mastered) stats.current.mastered++;
-      if (g.due && g.stage) setReview(`${STAGE_LABEL[g.stage]} · kommt ${nextReviewText(g.due, new Date())} wieder`);
-      // Nur gewertete Lösungen zählen fürs Tagesziel (siehe recordSolved); die Prüfung hält nichts auf.
-      if (result !== "wrong") void celebrateDailyGoal(token.current);
     }
-    // Wie Karteikarten: erst nach 3× hintereinander fehlerfrei ist die Karte für heute fertig.
+    // Wie Karteikarten: nach einem Fehler erst fertig, wenn sie mehrmals hintereinander sitzt (REPEATS_AFTER_MISTAKE).
+    // Vor jedem Warten verbuchen: „Weiter“ ist schon klickbar, und die nächste Karte muss den Stand kennen.
     const clean = !practice && !session.revealed && session.mistakes === 0;
     queue.current.record(card, clean);
     recent.current = [...recent.current, clean].slice(-3);
@@ -357,7 +395,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     }
     playSound("correct");
     haptic("success");
-    // Kein automatischer Wechsel mehr: „Weiter“ führt zur nächsten Karte, vorher kann man die Züge durchblättern.
+    // Kein automatischer Wechsel: „Weiter“ führt zur nächsten Karte, vorher kann man die Züge durchblättern.
     if (!card.works && card.pattern) {
       setCoach({ mood: "happy", text: `Richtig! Hier funktioniert ${toGermanSan(card.pattern)} nicht.` });
     } else {
@@ -366,12 +404,28 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       else if (streak >= 3) setCoach({ mood: "cheer", text: say("combo") });
       else setCoach({ mood: result === "correct" ? "cheer" : "happy", text: say("correct") });
     }
+    if (first) {
+      const pending = deps.grade(card, result, Date.now() - cardStart, {
+        mistakes: session.mistakes,
+        hinted: fromStart.current,
+        revealed: practice || session.revealed,
+        helped: helpedThisCard.current,
+        guided,
+      });
+      grading.current = pending;
+      const g = await pending;
+      if (g.mastered) stats.current.mastered++;
+      if (g.due && g.stage && t === token.current) setReview(`${STAGE_LABEL[g.stage]} · kommt ${nextReviewText(g.due, new Date())} wieder`);
+      // Nur gewertete Lösungen zählen fürs Tagesziel (siehe recordSolved); die Prüfung hält nichts auf.
+      if (result !== "wrong") void celebrateDailyGoal(t);
+      if (grading.current === pending) grading.current = null;
+    }
     // Nach dem Lob erklärt Gambi, was hier die Falle bzw. die Idee war.
-    if (card.explain) {
-      const t = token.current;
+    if (card.explain && t === token.current) {
       await sleep(deps.explainMs ?? 1600);
+      if (t !== token.current) return;
       const intro = say(card.type === "trap_punish" || card.type === "trap_avoid" ? "explain_trap" : "explain");
-      if (t === token.current) setCoach({ mood: "happy", text: `${intro} ${card.explain}` });
+      setCoach({ mood: "happy", text: `${intro} ${card.explain}` });
     }
   }
 
@@ -468,10 +522,12 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   // Fortschritt = Versuche, die bis „jede Karte sitzt“ noch nötig sind (done hält nur die Anzeige frisch).
   void done;
   const progress = queue.current.progress;
-  // Unmerkliche Hilfe: das Feld der Figur, die ziehen soll – nach einem Fehlversuch oder bei Mühe (2 von 3 zuletzt nicht fehlerfrei)
-  const struggling = recent.current.filter(c => !c).length >= 2;
+  // Unmerkliche Hilfe: das Feld der Figur, die ziehen soll (Regeln in core/adapt.ts)
   const expectedMove = phase === "play" ? session.expected() : null;
-  const hintSquares = expectedMove && (session.stepMistakes > 0 || struggling) ? [expectedMove.slice(0, 2)] : [];
+  const hintSquares = expectedMove
+    ? adaptiveHintSquares(expectedMove, session.stepMistakes, fromStart.current, tempo)
+    : [];
+  if (hintSquares.length) helpedThisCard.current = true;
   const streakNow = queue.current.streakOf(card.id);
   const streakNeeded = queue.current.needed(card.id);
   const turn = fen.split(" ")[1] === "b" ? "black" : "white";
@@ -563,6 +619,9 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
               : <Button variant="primary" size="lg" block icon={<Lightbulb />} onClick={() => void showMove()}>Zug zeigen</Button>}
             <Button size="lg" icon={<Eye />} onClick={() => void showSolution()} aria-label="Lösung zeigen">Lösung</Button>
           </div>
+        )}
+        {phase === "wrong" && session.stepMistakes >= ADAPT[tempo].revealAfter && session.stepMistakes < ATTEMPTS && (
+          <Button variant="secondary" size="lg" block icon={<Lightbulb />} onClick={() => void showMove()}>Zug zeigen</Button>
         )}
         {phase === "solved" && review && <p class="faint next-review" data-testid="next-review">{review}</p>}
         {(phase === "shown" || phase === "solved") && (

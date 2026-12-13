@@ -127,6 +127,44 @@ describe("grade", () => {
     expect(slow.due.getTime()).toBe(hard.due.getTime());
     expect(fast.due.getTime()).toBeGreaterThan(slow.due.getTime());
   });
+  test("assisted correct is hard but stays marked correct", () => {
+    const assisted = grade(undefined, "correct", 1000, S, NOW, true);
+    const unassisted = grade(undefined, "correct", 1000, S, NOW);
+    expect(assisted.lastResult).toBe("correct");
+    expect(assisted.due.getTime()).toBeLessThan(unassisted.due.getTime());
+  });
+});
+
+test("calm backlog still honors extra new cards without over-introducing", () => {
+  const cards = Array.from({ length: 60 }, () => card());
+  const states = new Map(cards.slice(0, 20).map(c => [c.id, st(new Date("2026-12-05T08:00:00"))]));
+  const six = cards.slice(20, 26).map(c => [c.id, st(new Date("2026-12-08"), NOW)] as const);
+  for (const [id, state] of six) states.set(id, state);
+  expect(buildSession(NOW, cards, states, { ...S, newPerDay: 10 }, 10, "calm").filter(c => !states.has(c.id))).toHaveLength(10);
+  const sixteen = cards.slice(20, 36).map(c => [c.id, st(new Date("2026-12-08"), NOW)] as const);
+  for (const [id, state] of sixteen) states.set(id, state);
+  expect(buildSession(NOW, cards, states, { ...S, newPerDay: 10 }, 20, "calm").filter(c => !states.has(c.id))).toHaveLength(10);
+});
+
+test("Zusatzbudget am vollen Tag rechnet Einführung seit erster Wahl", () => {
+  const cards = Array.from({ length: 80 }, () => card());
+  const states = new Map(cards.slice(0, 20).map(c => [c.id, st(new Date("2026-12-05T08:00:00"))]));
+  for (const c of cards.slice(20, 25)) states.set(c.id, st(new Date("2026-12-08"), NOW));
+  expect(buildSession(NOW, cards, states, { ...S, newPerDay: 10 }, 10, "calm", 0).filter(c => !states.has(c.id))).toHaveLength(5);
+  expect(buildSession(NOW, cards, states, { ...S, newPerDay: 10 }, 10, "calm", 10).filter(c => !states.has(c.id))).toHaveLength(10);
+});
+
+test("medium pauses new cards from 40 reviews on, also after working through them", () => {
+  const cards = Array.from({ length: 80 }, () => card());
+  const due = (n: number) => new Map(cards.slice(0, n).map(c => [c.id, st(new Date("2026-12-05T08:00:00"))]));
+  const fresh = (states: Map<string, CardState>, extra = 0) =>
+    buildSession(NOW, cards, states, { ...S, newPerDay: 10 }, extra).filter(c => !states.has(c.id)).length;
+  expect(fresh(due(39))).toBe(10);
+  expect(fresh(due(40))).toBe(0);
+  expect(buildSession(NOW, cards, due(40), { ...S, newPerDay: 10 })).toHaveLength(40);   // Wiederholungen fehlen nie
+  expect(fresh(due(40), 10)).toBe(10);                                                   // „Noch 10 neue“ gilt trotzdem
+  const worked = new Map([...due(40)].map(([id, s]) => [id, { ...s, due: new Date("2027-01-05"), last_review: NOW }]));
+  expect(fresh(worked)).toBe(0);
 });
 
 describe("SessionQueue – sitzt sie gleich, ist sie fertig; nach einem Fehler 2× in Folge", () => {
@@ -179,6 +217,41 @@ describe("SessionQueue", () => {
     const q = new SessionQueue([a, b]);
     expect(q.next(id => id !== a.id)?.id).toBe(b.id);
     expect(q.progress.total).toBe(1);
+  });
+  test("closing is counted from the start, runs last, and may be deleted", () => {
+    const [a, b, close] = [card(), card(), card()]; const q = new SessionQueue([a, b], { closing: close });
+    expect(q.progress.total).toBe(3); expect(q.next(() => true)).toBe(a); q.record(a, true); expect(q.next(() => true)).toBe(b); q.record(b, true);
+    expect(q.next(id => id !== close.id)).toBeUndefined();
+  });
+  test("encore repeats first clean first-pass card, never last, and cannot repeat after wrong", () => {
+    const [a, b] = [card(), card()]; const q = new SessionQueue([a, b], { encore: true });
+    q.record(q.next(() => true)!, true); q.record(q.next(() => true)!, true);
+    const encore = q.next(() => true)!; expect(encore).toBe(a); expect(q.isEncore).toBe(true); q.record(encore, false); expect(q.next(() => true)).toBeUndefined(); expect(q.progress.done).toBeLessThanOrEqual(q.progress.total);
+  });
+  test("the closing card comes after all repeats and the bar is full only at the very end", () => {
+    const [a, b, close] = [card(), card(), card()];
+    const q = new SessionQueue([a, b], { closing: close });
+    const played: string[] = [];
+    for (let c = q.next(() => true); c; c = q.next(() => true)) {
+      expect(q.progress.done).toBeLessThan(q.progress.total);
+      q.record(c, !(c === a && !played.includes(a.id)));
+      played.push(c.id);
+    }
+    expect(played).toEqual([a.id, b.id, a.id, a.id, close.id]);
+    expect(q.progress.done).toBe(q.progress.total);
+  });
+  test("the encore counts in the bar while it is being played", () => {
+    const [a, b] = [card(), card()];
+    const q = new SessionQueue([a, b], { encore: true });
+    expect(q.progress.total).toBe(3);
+    q.record(q.next(() => true)!, true);
+    q.record(q.next(() => true)!, true);
+    q.next(() => true);
+    expect(q.progress).toEqual({ done: 2, total: 3 });
+  });
+  test("comfort card is chosen ahead of a missed card and original array is untouched", () => {
+    const [a, b, c] = [card(), card(), card()]; const input = [a, b, c]; const q = new SessionQueue(input, { comfort: rest => rest[0] });
+    q.record(q.next(() => true)!, false); expect(q.next(() => true)).toBe(b); expect(q.isComfort).toBe(true); expect(input).toEqual([a, b, c]);
   });
 });
 

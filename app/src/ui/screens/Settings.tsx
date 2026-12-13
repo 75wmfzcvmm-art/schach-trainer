@@ -7,6 +7,7 @@ import { MOVE_SPEEDS } from "../../core/speed";
 import { LIMITS } from "../../core/config";
 import { TYPE_LABEL } from "../../core/labels";
 import { loadSettings, saveSettings, type Settings } from "../../core/settings";
+import { clearPracticeLog } from "../../core/practiceLog";
 import type { CardType } from "../../core/types";
 import { dbAvailable, storageStatus } from "../../data/db";
 import { downloadBackup, restoreFromFile } from "../backupActions";
@@ -37,7 +38,9 @@ export function SettingsScreen() {
   const update = (patch: Partial<Settings>) => {
     const next = { ...s, ...patch };
     setS(next);
-    void saveSettings(next);
+    const saved = saveSettings(next);
+    if (patch.adaptive === false) void saved.then(clearPracticeLog).catch(() => undefined);
+    else void saved;
     pushProgress();
     if ("sound" in patch) setSoundEnabled(next.sound);
     if ("sound" in patch || "gambiVoice" in patch) setVoiceEnabled(next.sound, next.gambiVoice);
@@ -82,7 +85,9 @@ export function SettingsScreen() {
         <h2 class="eyebrow">Training</h2>
         <div class="panel settings-group">
           <Stepper label="Tagesziel" value={s.dailyGoal} min={LIMITS.dailyGoal[0]} max={LIMITS.dailyGoal[1]} step={5} format={v => `${v} Karten`} onChange={v => update({ dailyGoal: v })} />
-          <Stepper label="Neue Karten pro Tag" value={s.newPerDay} min={LIMITS.newPerDay[0]} max={LIMITS.newPerDay[1]} onChange={v => update({ newPerDay: v })} />
+          <Stepper label="Neue Karten pro Tag" hint="Weniger, wenn viele Wiederholungen anstehen." value={s.newPerDay} min={LIMITS.newPerDay[0]} max={LIMITS.newPerDay[1]} onChange={v => update({ newPerDay: v })} />
+          <Switch label="Training an mich anpassen" hint="Zugzy passt Tempo und Hilfen an dein Training an." checked={s.adaptive}
+            onChange={v => update({ adaptive: v })} />
           <Stepper label="Anteil „geht nicht“" hint="Ähnliche Stellungen, in denen der gewohnte Zug nicht klappt." value={s.failRatio} min={LIMITS.failRatio[0]} max={LIMITS.failRatio[1]} step={0.05} format={pct} onChange={v => update({ failRatio: v })} />
           <Switch label="Zeitmodus" hint="Zu langsam gelöst zählt als „schwer“." checked={s.timeMode} onChange={v => update({ timeMode: v })} />
           {s.timeMode && <Stepper label="Zeit pro Karte" value={s.timeLimitSec} min={LIMITS.timeLimitSec[0]} max={LIMITS.timeLimitSec[1]} step={5} format={v => `${v} s`} onChange={v => update({ timeLimitSec: v })} />}

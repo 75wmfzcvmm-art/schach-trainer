@@ -2,7 +2,8 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
 import { beforeEach, expect, test, vi } from "vitest";
 import { loadSettings, saveSettings, DEFAULT_SETTINGS } from "../src/core/settings";
 import { exportBackup } from "../src/core/backup";
-import { resetDb } from "../src/data/db";
+import { getMeta, putMeta, resetDb } from "../src/data/db";
+import { logView } from "../src/core/practiceLog";
 import { SettingsScreen } from "../src/ui/screens/Settings";
 
 beforeEach(async () => { await resetDb(); });
@@ -15,6 +16,19 @@ test("changing value persists immediately", async () => {
   await waitFor(async () => expect((await loadSettings()).timeMode).toBe(true));
   fireEvent.click(screen.getByRole("switch", { name: "Falle vermeiden" }));
   await waitFor(async () => expect((await loadSettings()).types).not.toContain("trap_avoid"));
+});
+
+test("adaptive training switch appears below the new card limit and persists", async () => {
+  render(<SettingsScreen />);
+  await logView("analyse");
+  await putMeta("tempo", { day: "2026-12-13", level: "calm" });
+  expect(await getMeta("practiceLog")).toBeDefined();
+  const toggle = await screen.findByRole("switch", { name: "Training an mich anpassen" });
+  expect(toggle.parentElement?.textContent).toContain("Zugzy passt Tempo und Hilfen an dein Training an.");
+  fireEvent.click(toggle);
+  await waitFor(async () => expect((await loadSettings()).adaptive).toBe(false));
+  await waitFor(async () => expect(await getMeta("practiceLog")).toBeUndefined());
+  expect(await getMeta("tempo")).toBeUndefined();
 });
 
 test("strength can be changed in steps of 100", async () => {

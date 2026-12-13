@@ -3,7 +3,7 @@ Stand: 2026-12-12. Tests: `app/test/<name>.test.ts`.
 
 | Thema | Dateien |
 |---|---|
-| Karten lernen | `session.ts` (eine Karte), `scheduler.ts` (FSRS, Sitzung), `progress.ts`, `combo.ts`, `path.ts`, `plan.ts`, `lessons.ts` |
+| Karten lernen | `session.ts` (eine Karte), `scheduler.ts` (FSRS, Sitzung), `progress.ts`, `combo.ts`, `path.ts`, `plan.ts`, `sessionPlan.ts` (Anfang und Ende der Einheit), `lessons.ts`, `adapt.ts` (Stufenregeln und Hilfen), `practiceLog.ts` (lokales Übungsprotokoll), `tempo.ts` (Lerntempo) |
 | Kartendaten | `types.ts`, `pack.ts`, `ids.ts`; `../data/db.ts` (IndexedDB: `schach-cards`, `-state`, `-meta`), `../data/packs.ts` |
 | Analyse eigener Partien | `chesscom.ts`, `review.ts`, `classify.ts` (eigene 6 Stufen), `accuracy.ts`, `mistakes.ts`, `threat.ts`, `why.ts`, `book.ts` |
 | Engine | `engine.ts` (Stockfish-Worker), `evaluate.ts`, `uci.ts`, `strength.ts` |
@@ -16,3 +16,5 @@ Stand: 2026-12-12. Tests: `app/test/<name>.test.ts`.
 - `ids.ts` muss zu `generator/ids.py` passen; Format-Änderungen auch in `generator/model.py` und `schema/`.
 - Speicher-Schlüssel und Datenbanknamen nicht umbenennen (vorhandener Lernstand).
 - Netzfehler still abfangen und deutsche Meldung zeigen (`errorText`).
+
+Die 30-Tage-Simulation für Lerntempo und fällige Karten steht in `app/test/adapt-simulation.test.ts`.

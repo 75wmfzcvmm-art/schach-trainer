@@ -5,6 +5,7 @@ import type { CardState, Result } from "./state";
 import type { Card } from "./types";
 import { RARE, selectable, stationNames, stationRanks, stationUnlock } from "./path";
 import { motifInRange } from "./strength";
+import { DUE_LIMIT, newCardsPerDay, trickShare, type Tempo } from "./adapt";
 
 export { matchesSelection } from "./path";
 
@@ -28,14 +29,22 @@ export function unseenCount(cards: Card[], states: Map<string, CardState>, s: Se
 }
 
 /** Fällige zuerst (nach Fälligkeit), dann neue bis newPerDay (+ extraNew); ähnliche Stellungen erst nach ihrer Grundkarte, eine je Muster und Tag. */
-export function buildSession(now: Date, cards: Card[], states: Map<string, CardState>, s: Settings, extraNew = 0): Card[] {
+export function buildSession(now: Date, cards: Card[], states: Map<string, CardState>, s: Settings, extraNew = 0, tempo: Tempo = "medium", introducedBeforeExtra = newCardsPerDay(s.newPerDay, tempo)): Card[] {
   const { pool, fresh } = selectable(cards, states, s);
   const due = pool
     .filter(c => states.has(c.id) && new Date(states.get(c.id)!.due) <= now)
     .sort((a, b) => new Date(states.get(a.id)!.due).getTime() - new Date(states.get(b.id)!.due).getTime());
 
   const introducedToday = [...states.values()].filter(st => sameDay(st.introduced, now)).length;
-  const budget = Math.max(0, s.newPerDay + extraNew - introducedToday);
+  const base = newCardsPerDay(s.newPerDay, tempo);
+  const load = pool.filter(c => {
+    const state = states.get(c.id);
+    return !!state && (new Date(state.due) <= now || (sameDay(state.last_review, now) && !sameDay(state.introduced, now)));
+  }).length;
+  const busyDay = load >= DUE_LIMIT[tempo];
+  const budget = busyDay
+    ? Math.max(0, extraNew - Math.max(0, introducedToday - introducedBeforeExtra))
+    : Math.max(0, base + extraNew - introducedToday);
   const busy = new Set<string>();
   for (const c of pool) if (c.baseId && sameDay(states.get(c.id)?.last_review, now)) busy.add(group(c));
   for (const c of due) if (c.baseId) busy.add(group(c));
@@ -73,7 +82,7 @@ export function buildSession(now: Date, cards: Card[], states: Map<string, CardS
   while (picked.length < budget) {
     let c = take(bases);
     if (!c) {
-      const wantFail = nFail < Math.round(s.failRatio * (picked.length + 1));
+      const wantFail = nFail < Math.round(trickShare(s.failRatio, tempo) * (picked.length + 1));
       c = wantFail ? take(fails) ?? take(works) : take(works) ?? take(fails);
       if (c && !c.works) nFail++;
     }
@@ -85,8 +94,9 @@ export function buildSession(now: Date, cards: Card[], states: Map<string, CardS
 
 const RATING = { wrong: Rating.Again, playable: Rating.Hard, correct: Rating.Good } as const;
 
-export function grade(state: CardState | undefined, result: Result, elapsedMs: number, s: Settings, now: Date): CardState {
+export function grade(state: CardState | undefined, result: Result, elapsedMs: number, s: Settings, now: Date, assisted = false): CardState {
   let r: Rating = RATING[result];
+  if (result === "correct" && assisted) r = Rating.Hard;
   if (result === "correct" && s.timeMode && elapsedMs > s.timeLimitSec * 1000) r = Rating.Hard;
   const prev: FsrsCard = state ?? createEmptyCard(now);
   const next = f.next(prev, now, r as Rating.Again | Rating.Hard | Rating.Good).card;
@@ -100,31 +110,79 @@ export function grade(state: CardState | undefined, result: Result, elapsedMs: n
  */
 export const REPEATS_AFTER_MISTAKE = 2;
 
+export interface SessionQueueOptions {
+  /** Kommt ganz zum Schluss, auch nach allen Wiederholungen. */
+  closing?: Card;
+  /** Ohne Schlusskarte: eine heute fehlerfrei gelöste Karte zum Abschluss noch einmal, ohne Wertung. */
+  encore?: boolean;
+  /** Leichte Karte, die nach einem Fehler vor der Wiederholung kommt. */
+  comfort?: (rest: Card[]) => Card | undefined;
+}
+
+type Role = "normal" | "comfort" | "encore";
+
 export class SessionQueue {
   private queue: Card[];
   private streak = new Map<string, number>();
   private missed = new Set<string>();
   private current: Card | null = null;
+  private role: Role = "normal";
   private done = 0;
-  constructor(cards: Card[]) { this.queue = [...cards]; }
+  private closing?: Card;
+  private encorePending: boolean;
+  private encoreCard?: Card;
+  private comfortCard?: Card;
+  private lastPlayed?: Card;
+  private readonly comfort?: SessionQueueOptions["comfort"];
+
+  constructor(cards: Card[], opts: SessionQueueOptions = {}) {
+    this.queue = [...cards];
+    this.closing = opts.closing;
+    this.encorePending = !!opts.encore && !opts.closing;
+    this.comfort = opts.comfort;
+  }
 
   next(exists: (id: string) => boolean): Card | undefined {
     while (this.queue.length) {
       const c = this.queue.shift()!;
-      if (exists(c.id)) { this.current = c; return c; }
+      const role = c === this.comfortCard ? "comfort" : "normal";
+      this.comfortCard = undefined;
+      if (exists(c.id)) return this.give(c, role);
     }
+    const closing = this.closing;
+    this.closing = undefined;
+    if (closing && exists(closing.id)) return this.give(closing, "normal");
+    const encore = this.encorePending ? this.encoreCard : undefined;
+    this.encorePending = false;
+    if (encore && encore !== this.lastPlayed && exists(encore.id)) return this.give(encore, "encore");
     this.current = null;
+    this.role = "normal";
     return undefined;
+  }
+
+  private give(c: Card, role: Role): Card {
+    this.current = c;
+    this.role = role;
+    return c;
   }
 
   /** Ergebnis eines Versuchs: fehlerfrei zählt hoch, ein Fehler setzt zurück; nicht fertig → ans Ende. */
   record(c: Card, clean: boolean): void {
-    if (!clean) this.missed.add(c.id);
-    const n = clean ? this.streakOf(c.id) + 1 : 0;
-    this.streak.set(c.id, n);
+    const role = this.role;
     this.done++;
     this.current = null;
-    if (n < this.needed(c.id)) this.queue.push(c);
+    this.role = "normal";
+    if (role === "encore") return;
+    this.lastPlayed = c;
+    if (!clean) this.missed.add(c.id);
+    else if (!this.missed.has(c.id)) this.encoreCard ??= c;
+    const n = clean ? this.streakOf(c.id) + 1 : 0;
+    this.streak.set(c.id, n);
+    if (n >= this.needed(c.id)) return;
+    // Nach einer missglückten Trostkarte keine weitere: sonst wandern die sicheren Karten alle nach vorn.
+    const easy = !clean && role !== "comfort" ? this.comfort?.(this.queue.filter(q => !this.missed.has(q.id))) : undefined;
+    this.comfortCard = easy;
+    this.queue = easy ? [easy, c, ...this.queue.filter(q => q.id !== easy.id)] : [...this.queue, c];
   }
 
   /** Wie oft diese Karte schon hintereinander richtig war. */
@@ -136,7 +194,13 @@ export class SessionQueue {
   /** Versuche erledigt / insgesamt nötig (für die Fortschrittsleiste). */
   get progress(): { done: number; total: number } {
     const need = (c: Card) => this.needed(c.id) - this.streakOf(c.id);
-    const open = [...this.queue, ...(this.current ? [this.current] : [])];
-    return { done: this.done, total: this.done + open.reduce((a, c) => a + need(c), 0) };
+    const open = [...this.queue, ...(this.current && this.role !== "encore" ? [this.current] : []), ...(this.closing ? [this.closing] : [])];
+    const encore = this.encorePending || this.role === "encore" ? 1 : 0;
+    return { done: this.done, total: this.done + encore + open.reduce((a, c) => a + need(c), 0) };
   }
+
+  /** Aktuelle Karte ist die Zugabe am Schluss (ohne Wertung). */
+  get isEncore(): boolean { return this.role === "encore"; }
+  /** Aktuelle Karte wurde nach einem Fehler als leichte Karte vorgezogen. */
+  get isComfort(): boolean { return this.role === "comfort"; }
 }

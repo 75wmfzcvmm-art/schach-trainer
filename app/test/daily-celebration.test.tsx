@@ -149,7 +149,7 @@ describe("Training: vibration and daily goal", () => {
     move("f3d4");
     await waitFor(() => expect(movable()).toBe(true));
     move("e1g1");
-    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "wrong", expect.any(Number)));
+    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "wrong", expect.any(Number), expect.objectContaining({ mistakes: 0, hinted: false, revealed: true })));
     expect(claim).not.toHaveBeenCalled();
     expect(screen.queryByText("Tagesziel geschafft!")).toBeNull();
   });

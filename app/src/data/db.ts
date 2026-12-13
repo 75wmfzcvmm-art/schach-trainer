@@ -132,6 +132,7 @@ export async function getStates(): Promise<Map<string, CardState>> {
 
 export const getMeta = async <T,>(k: string) => (await db()).get<T>("meta", k);
 export const putMeta = async (k: string, v: unknown) => (await db()).put("meta", k, v);
+export const deleteMeta = async (k: string) => (await db()).del("meta", k);
 
 export async function storageStatus(): Promise<{ persisted: boolean; usage?: number; quota?: number }> {
   const sm = typeof navigator !== "undefined" ? navigator.storage : undefined;

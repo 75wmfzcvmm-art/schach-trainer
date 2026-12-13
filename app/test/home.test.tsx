@@ -28,7 +28,7 @@ test("daily limit reached: offers more new cards instead of 'all done'", () => {
   const onMore = vi.fn();
   render(<HomeView data={{ ...base, due: 0, fresh: 0, unseen: 117 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onMore={onMore} />);
   expect(screen.queryByText(/Alles erledigt/)).toBeNull();
-  expect(screen.getByText(/Tageslimit von 10 neuen Karten/)).toBeTruthy();
+  expect(screen.getByText("Stark! Für heute ist alles geschafft. Lust auf neue Karten?")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Noch 10 neue Karten lernen" }));
   expect(onMore).toHaveBeenCalled();
 });

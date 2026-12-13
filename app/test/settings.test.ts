@@ -7,6 +7,7 @@ beforeEach(async () => { await resetDb(); });
 test("settings defaults match spec", () => {
   expect(DEFAULT_SETTINGS).toEqual({
     entries: [], variations: {}, newPerDay: 10,
+    adaptive: true,
     types: ["trap_punish", "key_move", "motif", "line", "trap_avoid", "my_mistake"],
     typesVersion: 2,
     failRatio: 0.15, timeMode: false, timeLimitSec: 20,
@@ -14,6 +15,11 @@ test("settings defaults match spec", () => {
     vibration: true, dailyGoal: 10, experience: "known",
     strength: 1200,
   });
+});
+
+test("adaptive is enabled for settings saved before the switch existed", async () => {
+  await putMeta("settings", { newPerDay: 5 });
+  expect((await loadSettings()).adaptive).toBe(true);
 });
 
 test("experience defaults to known", () => {

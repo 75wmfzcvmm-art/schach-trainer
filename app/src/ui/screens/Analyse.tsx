@@ -26,6 +26,7 @@ import { MyMistakes } from "./MyMistakes";
 import { RepeatedMistakes } from "./RepeatedMistakes";
 import { CHESSCOM_NOTE } from "../notices";
 import { PrivacyLink } from "../components/PrivacyLink";
+import { logView } from "../../core/practiceLog";
 
 export interface GameDeps {
   analyse(fen: string): Promise<EngineLine[]>;
@@ -205,6 +206,7 @@ function dests(fen: string): Map<string, string[]> {
 
 /** Reiter „Analyse“: Name, Partieliste, wiederholte Fehler. */
 export function AnalyseScreen() {
+  useEffect(() => { void logView("analyse").catch(() => undefined); }, []);
   const [user, setUser] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [games, setGames] = useState<GameSummary[] | null>(null);

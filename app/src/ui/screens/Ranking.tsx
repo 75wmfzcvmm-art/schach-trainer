@@ -5,12 +5,14 @@ import { Button } from "../components/Button";
 import { Skeleton } from "../components/Feedback";
 import { LeaderboardList, NamePicker } from "../components/Leaderboard";
 import { getValidSession, reportPlayer, accountsEnabled } from "../../core/account";
+import { logView } from "../../core/practiceLog";
 
 /** So viele Plätze zeigt der Reiter (mehr gibt der Server nicht her); der eigene kommt immer dazu. */
 const LIMIT = 100;
 
 /** Reiter „Rangliste“: erst Name wählen, dann die ganze Liste mit dem eigenen Platz. */
 export function RankingScreen() {
+  useEffect(() => { void logView("ranking").catch(() => undefined); }, []);
   const [player, setPlayer] = useState<Player | null | undefined>(undefined);
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState<string | null>(null);

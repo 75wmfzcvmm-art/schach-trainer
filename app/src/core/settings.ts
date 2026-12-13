@@ -8,6 +8,8 @@ export interface Settings {
   entries: string[];
   variations: Record<string, string[]>;
   newPerDay: number;
+  /** Hilfe, neue Karten und Schwierigkeit ans Lerntempo anpassen; aus: nichts wird mitgeschrieben. */
+  adaptive: boolean;
   types: CardType[];
   /** Version der aktivierten Kartentypen. */
   typesVersion: number;
@@ -36,6 +38,7 @@ export const DEFAULT_SETTINGS: Settings = {
   entries: [],
   variations: {},
   newPerDay: 10,
+  adaptive: true,
   types: ["trap_punish", "key_move", "motif", "line", "trap_avoid", "my_mistake"],
   typesVersion: 2,
   failRatio: 0.15,

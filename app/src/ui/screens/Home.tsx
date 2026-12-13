@@ -19,6 +19,7 @@ import { StreakFlame } from "../components/StreakFlame";
 import { navigate } from "../router";
 import { extraToday, learnMore, moreCount, startTraining } from "../training";
 import { buildSession, unseenCount } from "../../core/scheduler";
+import { loadTempo } from "../../core/tempo";
 import { entryStats } from "../useCatalog";
 import { LESSONS, loadLessonsDone } from "../../core/lessons";
 
@@ -110,7 +111,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         </section>
       ) : data.unseen > 0 ? (
         <section class="panel panel--hero stack">
-          <Coach mood="happy" text={`Stark! Dein Tageslimit von ${data.newPerDay} neuen Karten ist erreicht. Lust auf mehr?`} />
+          <Coach mood="happy" text="Stark! Für heute ist alles geschafft. Lust auf neue Karten?" />
           <Button variant="primary" size="lg" block icon={<Sparkles />} onClick={onMore}>{`Noch ${Math.min(more, data.unseen)} neue Karten lernen`}</Button>
         </section>
       ) : (
@@ -157,11 +158,12 @@ async function loadHome(): Promise<HomeData> {
   // Verpasste Tage zuerst mit Serienschutz auffüllen, damit die Serie richtig angezeigt wird
   const saved = await useFreezes(new Date());
   if (saved) toast(saved === 1 ? "Dein Serienschutz hat deine Serie gerettet." : `${saved} Serienschutz haben deine Serie gerettet.`);
-  const [cards, states, settings, extra, streak, lastBackup, progress, daily, freezes, combo, lessonsDone] = await Promise.all([
+  const [cards, states, settings, extra, streak, lastBackup, progress, daily, freezes, combo, lessonsDone, tempo] = await Promise.all([
     getCards(), getStates(), loadSettings(), extraToday(), currentStreak(), getMeta<string>("lastBackup"), getMeta<{ days: string[] }>("progress"),
     dailyProgress(new Date()), freezeCount(), loadCombo(), loadLessonsDone(),
+    loadTempo(),
   ]);
-  const session = buildSession(new Date(), cards, states, settings, extra);
+  const session = buildSession(new Date(), cards, states, settings, extra, tempo);
   const stats = await entryStats({ cards, states });
   const unseen = unseenCount(cards, states, settings);
   const names = new Map(cards.filter(c => c.entry).map(c => [c.entry, { name: c.openingName, color: c.side }]));

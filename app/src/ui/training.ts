@@ -6,7 +6,10 @@ import { engine } from "../core/engine";
 import { makeEvaluator } from "../core/evaluate";
 import { loadCombo, saveCombo } from "../core/combo";
 import { checkIn, reportCombo } from "../core/leaderboard";
-import { dayKey } from "../core/progress";
+import { dayKey, dailyProgress } from "../core/progress";
+import { loadTempo } from "../core/tempo";
+import { planSession, safeCards, type SessionPlan } from "../core/sessionPlan";
+import { daysBetween, logCard, logSession } from "../core/practiceLog";
 import { loadNotes, noteKey, type MoveNote } from "../data/notes";
 import { currentStreak, isMastered, recordSolved } from "../core/progress";
 import { buildSession, grade } from "../core/scheduler";
@@ -22,14 +25,16 @@ import { getCards, getMeta, getState, getStates, putMeta, putState } from "../da
 import { toast } from "./components/Feedback";
 import { navigate } from "./router";
 import type { SessionSummary } from "./screens/SessionDone";
-import type { TrainDeps } from "./screens/Train";
+import { NO_HELP, type TrainDeps } from "./screens/Train";
 import { pushProgress } from "../core/sync";
 
 export const trainCards = signal<Card[] | null>(null);
 export const lastSummary = signal<SessionSummary | null>(null);
+/** Gilt nur für genau dieses Karten-Array – „Meine Fehler“ startet mit eigenen Karten und ohne Plan. */
+let activePlan: { cards: Card[]; plan: SessionPlan } | undefined;
 
 /** Zusätzliche neue Karten über das Tageslimit hinaus, nur für den heutigen Tag. */
-interface ExtraNew { day: string; count: number }
+interface ExtraNew { day: string; count: number; before?: number }
 /** Rechenzeit je Engine-Blick für „Warum dieser Zug?“ (drei Blicke). */
 const WHY_MS = 700;
 const today = () => new Date().toDateString();
@@ -41,26 +46,42 @@ export async function extraToday(): Promise<number> {
 }
 
 export async function sessionCards(): Promise<Card[]> {
-  const [cards, states, settings, extra] = await Promise.all([getCards(), getStates(), loadSettings(), extraToday()]);
-  return buildSession(new Date(), cards, states, settings, extra);
+  const now = new Date();
+  const [cards, states, settings, extraMeta, tempo] = await Promise.all([getCards(), getStates(), loadSettings(), getMeta<ExtraNew>("extraNew"), loadTempo(now)]);
+  const extra = extraMeta?.day === today() ? extraMeta.count : 0;
+  const before = extraMeta?.day === today() ? extraMeta.before : undefined;
+  return buildSession(now, cards, states, settings, extra, tempo, before);
 }
 
 /** „Noch N neue Karten lernen“: erhöht das heutige Limit und startet das Training. */
 export async function learnMore(): Promise<void> {
-  const [settings, extra] = await Promise.all([loadSettings(), extraToday()]);
-  await putMeta("extraNew", { day: today(), count: extra + moreCount(settings.newPerDay) } satisfies ExtraNew);
+  const [settings, extraMeta, states] = await Promise.all([loadSettings(), getMeta<ExtraNew>("extraNew"), getStates()]);
+  const day = today();
+  const extra = extraMeta?.day === day ? extraMeta.count : 0;
+  const before = extraMeta?.day === day ? extraMeta.before : [...states.values()].filter(st => st.introduced && new Date(st.introduced).toDateString() === day).length;
+  await putMeta("extraNew", { day, count: extra + moreCount(settings.newPerDay), before } satisfies ExtraNew);
   await startTraining();
 }
 
 export async function startTraining(): Promise<void> {
   const cards = await sessionCards();
   if (!cards.length) { toast("Gerade steht nichts an – komm später wieder oder wähle mehr Eröffnungen."); return; }
-  trainCards.value = cards;
+  const plan = planSession(cards, await getStates(), new Date());
+  activePlan = { cards: plan.cards, plan };
+  trainCards.value = plan.cards;
   navigate("train");
 }
 
 export async function trainDeps(): Promise<TrainDeps> {
-  const settings = await loadSettings();
+  const sessionStarted = new Date();
+  const [settings, tempo, states] = await Promise.all([loadSettings(), loadTempo(sessionStarted), getStates()]);
+  const startPlan = activePlan?.cards === trainCards.value ? activePlan.plan : undefined;
+  const progressAtStart = await dailyProgress(sessionStarted).catch(() => ({ solved: 0, goal: settings.dailyGoal }));
+  const afterGoal = progressAtStart.solved >= progressAtStart.goal;
+  let solved = 0;
+  const noteSession = (finished: boolean) => {
+    if (solved > 0) void logSession({ at: sessionStarted.toISOString(), ms: Date.now() - sessionStarted.getTime(), solved, finished, afterGoal });
+  };
   const ids = new Set((await getCards()).map(c => c.id));
   // Spielstärke zählt nur den ersten Versuch je Puzzle und Sitzung (nicht die Wiederholungen nach einem Fehler).
   const rated = new Set<string>();
@@ -75,17 +96,28 @@ export async function trainDeps(): Promise<TrainDeps> {
   const { IDEAS } = await import("../core/ideas-data");
   return {
     beginner: settings.experience === "beginner",
+    tempo,
+    isNew: id => !states.has(id),
+    plan: startPlan,
+    comfort: tempo === "calm" ? rest => safeCards(rest, states, sessionStarted)[0] : undefined,
     idea: card => ideaFor(IDEAS, card.entry, card.variation),
     exists: id => ids.has(id),
-    async grade(card, result, ms) {
+    async grade(card, result, ms, attempt = NO_HELP) {
       if (card.type === "motif" && card.rating !== undefined && !rated.has(card.id)) {
         rated.add(card.id);
-        const current = await loadSettings();
-        await saveSettings({ ...current, strength: updateStrength(current.strength, card.rating, result === "correct" || result === "playable") });
+        // Mit Hilfe gelöst sagt nichts über die Spielstärke; falsch trotz Hilfe schon.
+        if (!attempt.helped || result === "wrong") {
+          const current = await loadSettings();
+          await saveSettings({ ...current, strength: updateStrength(current.strength, card.rating, result !== "wrong") });
+        }
       }
       const before = await getState(card.id);
-      const next = grade(before, result, ms, settings, new Date());
+      const now = new Date();
+      const next = grade(before, result, ms, settings, now, attempt.hinted);
       await putState(card.id, next);
+      if (result !== "wrong") solved++;
+      const gapDays = before?.last_review ? daysBetween(new Date(before.last_review), now) : 0;
+      void logCard({ at: now.toISOString(), id: card.id, type: card.type, trick: !card.works, isNew: !before, gapDays, mistakes: attempt.mistakes, hinted: attempt.hinted, revealed: attempt.revealed, ms, guided: attempt.guided }).catch(() => undefined);
       if (result !== "wrong") {
         await recordSolved(new Date());
         void checkIn(dayKey(new Date())).catch(() => undefined);   // Rangliste: nie das Training aufhalten
@@ -105,12 +137,16 @@ export async function trainDeps(): Promise<TrainDeps> {
       return explainWhy({ fen, move: uci, before, after, alternatives });
     },
     async onFinish(s) {
+      noteSession(true);
       lastSummary.value = { ...s, streakBefore, streakAfter: await currentStreak() };
       trainCards.value = null;
       navigate("done");
       pushProgress();
     },
-    onExit() { trainCards.value = null; navigate("home"); },
+    onExit() {
+      noteSession(false);
+      trainCards.value = null; navigate("home");
+    },
     timeLimitMs: settings.timeMode ? settings.timeLimitSec * 1000 : undefined,
     evaluate: settings.evalBar ? evaluatePosition : undefined,
     note: (fen, uci) => notes.get(noteKey(fen, uci)),
