@@ -8,7 +8,6 @@ import { playSound } from "../../core/audio";
 import { claimDailyCelebration } from "../../core/celebration";
 import { haptic, syncVibrationSetting } from "../../core/haptics";
 import { ATTEMPTS, REPLAY_MS, REPLAY_TOTAL_MS, REPLY_DELAY_MS } from "../../core/config";
-import { applyUci } from "../../core/ids";
 import { TASK_LABEL } from "../../core/labels";
 import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
 import { mistakeSummary } from "../../core/mistakes";
@@ -89,8 +88,8 @@ function freeDests(fen: string): { color: "white" | "black"; dests: Map<string, 
 
 function after(fen: string, uci: string): { fen: string; capture: boolean } {
   const g = new Chess(fen);
-  const capture = !!g.get(uci.slice(2, 4) as never);
-  applyUci(g, uci);
+  const move = g.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+  const capture = !!move.captured;
   return { fen: g.fen(), capture };
 }
 

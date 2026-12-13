@@ -12,9 +12,7 @@ export const setSoundEnabled = (on: boolean) => { enabled = on; };
 export const setAudioFactory = (f: () => Ctx) => { factory = f; ctx = null; noise = null; };
 
 // [Frequenz Hz, Dauer s, Startversatz s, Wellenform]
-const NOTES: Record<SoundKind, [number, number, number, OscillatorType][]> = {
-  move: [[220, 0.07, 0, "triangle"]],
-  capture: [[160, 0.09, 0, "square"], [120, 0.08, 0.03, "triangle"]],
+const NOTES: Record<Exclude<SoundKind, "move" | "capture">, [number, number, number, OscillatorType][]> = {
   correct: [[660, 0.12, 0, "sine"], [880, 0.16, 0.09, "sine"]],
   wrong: [[220, 0.18, 0, "sawtooth"], [180, 0.2, 0.08, "sawtooth"]],
   done: [[523, 0.14, 0, "sine"], [659, 0.14, 0.11, "sine"], [784, 0.14, 0.22, "sine"], [1046, 0.3, 0.33, "sine"]],
@@ -33,6 +31,8 @@ function noiseBuffer(c: Ctx): AudioBuffer {
 
 /** Holzklang tief halten: alles darüber wird weich abgeschnitten (Ton soll dumpf „tocken“, nicht klicken). */
 const DULL_CUTOFF_HZ = 1100;
+/** Schlagton bei Schlagzügen etwas heller. */
+const CAPTURE_PITCH = 1.4;
 // Unharmonische Holzmoden: [Frequenz Hz, Güte, Pegel, Abklingzeit s]
 const WOOD_MODES: [number, number, number, number][] = [[340, 5, 1.6, 0.12], [650, 5, 0.9, 0.08], [1000, 4, 0.35, 0.05]];
 
@@ -89,12 +89,9 @@ export function playSound(kind: SoundKind): void {
     ctx ??= factory();
     if (ctx.state === "suspended") void ctx.resume();
     if (kind === "move" || kind === "capture") {
-      const strikes = kind === "move" ? [0] : [0, 0.025];
-      for (let i = 0; i < strikes.length; i++) {
-        const variation = 0.96 + Math.random() * 0.08;
-        const strength = (0.9 + Math.random() * 0.2) * (kind === "capture" && i === 1 ? 1.15 : 1);
-        knock(ctx, ctx.currentTime + strikes[i], strength, variation * (kind === "capture" && i === 1 ? 0.94 : 1));
-      }
+      const variation = 0.96 + Math.random() * 0.08;
+      const strength = 0.9 + Math.random() * 0.2;
+      knock(ctx, ctx.currentTime, strength, variation * (kind === "capture" ? CAPTURE_PITCH : 1));
       return;
     }
     const t0 = ctx.currentTime;

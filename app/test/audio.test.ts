@@ -36,7 +36,7 @@ function woodCtx() {
   return { ctx, sources, filters };
 }
 
-test("piece moves knock like wood (noise through a band-pass), captures knock twice", () => {
+test("piece moves and captures knock once like wood (noise through a band-pass)", () => {
   const { ctx, sources, filters } = woodCtx();
   setAudioFactory((() => ctx) as never);
   setSoundEnabled(true);
@@ -45,7 +45,24 @@ test("piece moves knock like wood (noise through a band-pass), captures knock tw
   expect(sources[0].start).toHaveBeenCalled();
   expect(filters.some(f => f.type === "bandpass")).toBe(true);
   playSound("capture");
-  expect(sources).toHaveLength(3);
+  expect(sources).toHaveLength(2);
+});
+
+test("capture knock has a 1.4 times higher filter frequency than move", () => {
+  const { ctx, filters } = woodCtx();
+  setAudioFactory((() => ctx) as never);
+  setSoundEnabled(true);
+  const randomSpy = vi.spyOn(Math, "random").mockReturnValue(0.5);
+  try {
+    playSound("move");
+    const moveMax = Math.max(...filters.map(f => f.frequency.setValueAtTime.mock.calls[0][0] as number));
+    filters.length = 0;
+    playSound("capture");
+    const captureMax = Math.max(...filters.map(f => f.frequency.setValueAtTime.mock.calls[0][0] as number));
+    expect(captureMax / moveMax).toBeCloseTo(1.4, 5);
+  } finally {
+    randomSpy.mockRestore();
+  }
 });
 
 test("the knock sounds dull: no bright high-pass click, every filter at or below 1.2 kHz, a low-pass before the output", () => {

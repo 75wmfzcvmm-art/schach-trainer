@@ -47,6 +47,8 @@ export function Board(props: BoardProps) {
   const [men, setMen] = useState(() => parseFen(fen));
   const [selected, setSelected] = useState<string | null>(null);
   const [drag, setDrag] = useState<{ id: number; x: number; y: number } | null>(null);
+  /** Gerade losgelassene Figur: sie sitzt sofort auf dem Zielfeld, ohne nachzugleiten. */
+  const [dropped, setDropped] = useState<number | null>(null);
   const boardEl = useRef<HTMLDivElement>(null);
   const hoverEl = useRef<HTMLDivElement>(null);
   const press = useRef<Press | null>(null);
@@ -68,6 +70,13 @@ export function Board(props: BoardProps) {
     setSelected(null);
     setMen(prev => reconcile(prev, parseFen(fen)));
   }, [fen]);
+
+  // Der Browser muss die neue Lage einmal ohne Übergang berechnet haben, dann darf die Figur wieder gleiten.
+  useLayoutEffect(() => {
+    if (dropped === null) return;
+    boardEl.current?.getBoundingClientRect();
+    setDropped(null);
+  }, [dropped]);
 
   // Zug nicht übernommen (gleiche Stellung, App hat neu gerendert): Figur zurück auf die echte Stellung.
   useEffect(() => {
@@ -135,7 +144,7 @@ export function Board(props: BoardProps) {
     hideHover();
     if (!p.dragging) { if (p.wasSelected) setSelected(null); return; }
     const to = squareAt(e.clientX, e.clientY, rect(), orientation);
-    if (to && allowed(p.from, to)) play(p.from, to);
+    if (to && allowed(p.from, to)) { setDropped(p.id); play(p.from, to); }
     else if (to !== p.from) setSelected(null);
   };
 
@@ -178,7 +187,7 @@ export function Board(props: BoardProps) {
             {[...marks].map(([sq, cls]) => <square key={`${sq}`} class={cls.join(" ")} style={place(sq, orientation)} />)}
             {dragged && <piece key="ghost" class={`${dragged.color} ${dragged.role} ghost`} style={place(dragged.square, orientation)} />}
             {men.map(m => (
-              <piece key={m.id} data-square={m.square} class={`${m.color} ${m.role}${drag?.id === m.id ? " dragging" : ""}`} style={pieceStyle(m)} />
+              <piece key={m.id} data-square={m.square} class={`${m.color} ${m.role}${drag?.id === m.id ? " dragging" : ""}${dropped === m.id ? " dropped" : ""}`} style={pieceStyle(m)} />
             ))}
           </cg-board>
           <Arrows arrows={arrows} orientation={orientation} uid={uid} />
