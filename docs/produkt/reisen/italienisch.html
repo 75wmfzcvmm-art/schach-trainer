@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entwurf</title>
+<link rel="stylesheet" href="reise.css">
+</head>
+<body>
+<div class="page">
+  <section class="demo" aria-label="Steuerung für den Entwurf">
+    <h1>Entwurf ausprobieren</h1>
+    <p>Diese Knöpfe gehören nicht zur App. Damit spielst du durch, was sonst beim Training passiert.</p>
+    <div class="demo__row"><button id="learn">3 Karten lernen</button><button id="jump">Bis zum nächsten Ort</button></div>
+    <div class="demo__row"><button data-set="start">Anfang</button><button data-set="middle">Unterwegs</button><button data-set="total">Alles geschafft</button></div>
+    <label class="demo__pick">Reise <select id="pick"></select></label>
+    <div class="demo__row"><button id="theme" aria-pressed="false">Dunkel</button><button id="calm" aria-pressed="false">Weniger Bewegung</button></div>
+  </section>
+
+  <main class="phone" id="phone">
+    <div class="screen home" id="home">
+      <h1>Heute</h1>
+      <div class="hero"><strong>4</strong> Min.<p>2 Wiederholungen, 8 neue Karten</p><button class="cta" data-learn>Training starten</button></div>
+      <h2>Deine Reise</h2>
+      <button class="trip" id="trip"></button>
+    </div>
+    <div id="journey" hidden>
+      <div class="top">
+        <button class="icon" id="back" aria-label="Zurück zu Heute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div><h2 id="journey-title"></h2><p id="sub"></p></div>
+      </div>
+      <div class="screen trip-screen" id="scroller"><div class="map" id="map"></div></div>
+      <section class="next" id="next" aria-label="Nächstes Ziel"></section>
+    </div>
+    <div class="backdrop" id="backdrop"></div>
+    <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Ort"></section>
+    <div class="sr" role="status" id="live"></div>
+  </main>
+</div>
+
+<script>const REISEN = {};</script>
+<script src="zeichnungen.js"></script>
+<script src="orte-sueditalien.js"></script>
+<script src="orte-london.js"></script>
+<script src="orte-skandinavien.js"></script>
+<script src="italienisch-weiss.js"></script>
+<script src="italienisch-schwarz.js"></script>
+<script src="london.js"></script>
+<script src="skandinavisch.js"></script>
+<script src="orte-eis.js"></script>
+<script src="orte-frankreich-a.js"></script>
+<script src="orte-frankreich-b.js"></script>
+<script src="orte-frankreich-c.js"></script>
+<script src="orte-indien.js"></script>
+<script src="orte-maerchen.js"></script>
+<script src="orte-mittelalter.js"></script>
+<script src="orte-rosen.js"></script>
+<script src="orte-schottland.js"></script>
+<script src="orte-sizilien-a.js"></script>
+<script src="orte-sizilien-b.js"></script>
+<script src="orte-sizilien-c.js"></script>
+<script src="orte-slawisch.js"></script>
+<script src="orte-wien.js"></script>
+<script src="karte.js"></script>
+<script src="reisen-katalog.js"></script>
+<script src="reise.js"></script>
+</body>
+</html>

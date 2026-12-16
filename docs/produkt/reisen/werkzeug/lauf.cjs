@@ -1,0 +1,3 @@
+const {chromium}=require('@playwright/test');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:900}});let k='';p.on('pageerror',e=>console.log(k,'FEHLER',e.message));const u=require('url').pathToFileURL(require('path').join(__dirname,'../italienisch.html')).href;await p.goto(u);const o=await p.$$eval('#pick option',e=>e.map(x=>x.value));console.log(o.length,'Reisen');
+for(k of o){await p.goto(u+'?view=reise&reise='+k);const r=await p.evaluate(()=>[...DATA.places.filter(q=>!ART[q.id]).map(q=>q.id),...DATA.legs.filter(l=>!TRAVELLERS[l.traveller]).map(l=>l.traveller)].join());if(r)console.log(k,'fehlt',r);}await b.close()})()
