@@ -1,6 +1,9 @@
-import { BookOpen, Check, Download, Play, Shield, Sparkles, Zap, ChartNoAxesColumn } from "lucide-preact";
+import { BookOpen, Check, Download, Play, Shield, Sparkles, ChartNoAxesColumn } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { loadCombo } from "../../core/combo";
+import { loadBlitze } from "../../core/blitze";
+import { BlitzIcon, zahl } from "../components/Blitz";
+import { GeschenkKarte } from "../components/Geschenk";
 import { BACKUP_REMINDER_DAYS, estimateMinutes } from "../../core/config";
 import { currentStreak, dailyProgress, freezeCount, useFreezes } from "../../core/progress";
 import type { Side } from "../../core/types";
@@ -42,6 +45,8 @@ export interface HomeData {
   /** Karten in Folge richtig, über Sitzungen hinweg */
   combo?: number;
   lessons?: { done: number; total: number };
+  /** Blitz-Guthaben (fehlt: keine Anzeige) */
+  balance?: number;
 }
 
 /** Eine schmale Zeile: Beschriftung · Balken · „7/10“. */
@@ -70,8 +75,8 @@ export function backupDue(lastBackup: string | undefined, firstDay: string | und
 /** Geschätzte Zeit je Karte: die meisten sitzen beim ersten Versuch, manche brauchen Wiederholungen. */
 export const greeting = (h: number) => (h >= 4 && h < 11 ? "Guten Morgen" : h >= 11 && h < 18 ? "Hallo" : "Guten Abend");
 
-export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgress, onBasics }: {
-  data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void; onMore?: () => void; onProgress?: () => void; onBasics?: () => void;
+export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgress, onBasics, onShop }: {
+  data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void; onMore?: () => void; onProgress?: () => void; onBasics?: () => void; onShop?: () => void;
 }) {
   const [selectedStation, setSelectedStation] = useState<{ entry: ActiveEntry; index: number } | null>(null);
   const total = data.due + data.fresh;
@@ -91,10 +96,15 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
           )}
           {(data.combo ?? 0) > 0 && (
             <span class="combo-home num" role="img" aria-label={`${data.combo} Karten in Folge richtig`} title="Karten in Folge richtig – ein Fehler setzt sie zurück">
-              <Zap aria-hidden="true" />{data.combo}
+              ×{data.combo}
             </span>
           )}
           <StreakFlame days={data.streak} />
+          {data.balance !== undefined && onShop && (
+            <button type="button" class="blitz-btn blitz num" aria-label={`${zahl(data.balance)} Blitze, Shop öffnen`} onClick={onShop}>
+              <BlitzIcon />{zahl(data.balance)}
+            </button>
+          )}
         </div>
       </header>
       {data.active.length > 0 && data.daily && <DailyGoal {...data.daily} />}
@@ -102,6 +112,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         <Button variant="ghost" size="sm" icon={<ChartNoAxesColumn />} onClick={onProgress} class="home__progress">Fortschritt ansehen</Button>
       )}
       <StorageNotice />
+      {data.active.length > 0 && onShop && <GeschenkKarte onShop={onShop} />}
 
       {data.active.length === 0 ? (
         <div class="panel panel--hero">
@@ -171,6 +182,7 @@ async function loadHome(): Promise<HomeData> {
     loadTempo(),
   ]);
   const journeys = await loadJourneyMemory();
+  const blitze = await loadBlitze().catch(() => null);
   const session = buildSession(new Date(), cards, states, settings, extra, tempo);
   const stats = await entryStats({ cards, states });
   const unseen = unseenCount(cards, states, settings);
@@ -178,7 +190,7 @@ async function loadHome(): Promise<HomeData> {
   const due = session.filter(c => states.has(c.id)).length;
   const doneIds = new Set(lessonsDone);
   return {
-    streak, daily, freezes, combo, due, fresh: session.length - due, hour: new Date().getHours(), unseen, newPerDay: settings.newPerDay,
+    streak, daily, freezes, combo, balance: blitze?.guthaben, due, fresh: session.length - due, hour: new Date().getHours(), unseen, newPerDay: settings.newPerDay,
     backupDue: backupDue(lastBackup, progress?.days[0], new Date()),
     lessons: { done: LESSONS.filter(lesson => doneIds.has(lesson.id)).length, total: LESSONS.length },
     active: settings.entries.map(slug => ({
@@ -206,6 +218,6 @@ export function HomeScreen() {
   if (!data) return <main class="screen stack"><Skeleton h={40} w="40%" /><Skeleton h={200} r={26} /><Skeleton h={90} r={18} /></main>;
   return <HomeView data={data} onStart={() => void startTraining()} onOpenings={() => navigate("openings")}
     onMore={() => void learnMore()} onProgress={() => navigate("progress")}
-    onBasics={() => navigate("basics")}
+    onBasics={() => navigate("basics")} onShop={() => navigate("shop")}
     onBackup={() => downloadBackup().then(() => loadHome().then(setData), e => toast((e as Error).message))} />;
 }

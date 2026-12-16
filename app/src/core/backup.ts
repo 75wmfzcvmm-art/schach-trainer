@@ -5,6 +5,8 @@ import { loadJourneyMemory, mergeJourneyMemory, type JourneyMemory } from "./jou
 import { loadSettings, saveSettings, withCurrentTypes, type Settings } from "./settings";
 import { applyMigration, migrateOld, parseOldBackup } from "./migrate";
 import { mergeProgress, type Progress } from "./progress";
+import { loadBlitze, mergeBlitze, type Blitze } from "./blitze";
+import { loadSkins, mergeSkins, type SkinState } from "./skins";
 import type { PackIndexEntry } from "./types";
 import type { Card } from "./types";
 
@@ -24,6 +26,10 @@ interface BackupV2 {
   lessonsDone?: string[];
   /** Erreichte Orte der Reisen (fehlt in älteren Sicherungen). */
   journeys?: JourneyMemory;
+  /** Blitze: Guthaben, insgesamt gesammelt, Grundwerte je Tag. */
+  blitze?: Blitze;
+  /** Gekaufte und angelegte Figuren-Skins. */
+  skins?: SkinState;
 }
 
 const DATE_KEYS = ["due", "last_review", "introduced"] as const;
@@ -46,6 +52,8 @@ export async function exportBackup(): Promise<Blob> {
     player: (await getMeta("player")) ?? null,
     lessonsDone: await loadLessonsDone(),
     journeys: await loadJourneyMemory(),
+    blitze: await loadBlitze(),
+    skins: await loadSkins(),
   };
   await putMeta("lastBackup", data.exported);
   return new Blob([JSON.stringify(data)], { type: "application/json" });
@@ -114,5 +122,7 @@ export async function importBackup(json: unknown, getCatalog?: () => Promise<Pac
   if (b.player && !(await getMeta("player"))) await putMeta("player", b.player);
   await restoreLessonsDone(b.lessonsDone);
   await mergeJourneyMemory(b.journeys);
+  if (b.blitze) await putMeta("blitze", mergeBlitze(await loadBlitze(), b.blitze));
+  if (b.skins) await putMeta("skins", mergeSkins(await loadSkins(), b.skins));
   return { states, mistakes: mistakes.length, settings };
 }

@@ -181,6 +181,44 @@ describe("Train", () => {
       expect(vi.mocked(d.grade).mock.calls.map(c => [c[0].id, c[3]?.guided])).toEqual([["a", true], ["b", false], ["z", true]]);
     });
 
+    test("Blitze gibt es nur für die erste Wertung und mit der Serie, nicht für die Zugabe am Schluss", async () => {
+      const credit = vi.fn(async (serie: number) => serie + 10);
+      const d = deps({ credit, initialCombo: 2, plan: { encore: true } });
+      render(<Train cards={[named("a"), named("b")]} deps={d} />);
+      for (let i = 0; i < 2; i++) { await solve(); await weiter(); }
+      await ready();
+      await solve();                                   // Zugabe: keine Gutschrift
+      await weiter();
+      await waitFor(() => expect(d.onFinish).toHaveBeenCalled());
+      expect(credit.mock.calls.map(c => c[0])).toEqual([3, 4]);
+      expect(await screen.findByText(/14 Blitze gutgeschrieben/)).toBeTruthy();
+    });
+
+    test("nach einem Fehler gelöst gibt es Blitze mit Serie 0, die Wiederholung bringt keine neuen", async () => {
+      const credit = vi.fn(async () => 1);
+      render(<Train cards={[named("a")]} deps={deps({ credit, initialCombo: 5 })} />);
+      await ready();
+      await miss(/Nochmal/);
+      await solve();
+      await weiter();
+      await solve();                                   // Wiederholung derselben Karte
+      await screen.findByRole("button", { name: "Weiter" });
+      expect(credit.mock.calls.map(c => (c as unknown[])[0])).toEqual([0]);
+    });
+
+    test("Lösung zeigen und selbst nachspielen bringt keine Blitze", async () => {
+      const credit = vi.fn(async () => 1);
+      const d = deps({ credit });
+      render(<Train cards={[named("a")]} deps={d} />);
+      await ready();
+      move("d2d3");
+      fireEvent.click(await screen.findByRole("button", { name: "Lösung zeigen" }));
+      fireEvent.click(await screen.findByRole("button", { name: "Selbst nachspielen" }, { timeout: 2000 }));
+      await solve();
+      await waitFor(() => expect(d.grade).toHaveBeenCalledTimes(1));
+      expect(credit).not.toHaveBeenCalled();
+    });
+
     test("the encore is not graded and a miss there keeps the combo", async () => {
       const onCombo = vi.fn();
       const d = deps({ onCombo, plan: { encore: true } });

@@ -400,3 +400,35 @@ a.btn { text-decoration: none; }
 .btn__ext { opacity: 0.6; width: 16px; height: 16px; }
 .age-check { gap: 10px; align-items: center; font-weight: 700; }
 .age-check input { width: 22px; height: 22px; accent-color: var(--brass); flex: none; }
+
+/* ---------- Blitze auf „Heute“ und Startgeschenk ---------- */
+.blitz-btn {
+  min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-pill);
+  background: var(--surface-2); color: var(--brass-text); font: inherit; font-weight: 900; font-size: 17px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.blitz-btn:active { transform: scale(0.97); }
+.geschenk-karte {
+  display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center;
+  padding: 12px 14px; border-radius: var(--r-lg); background: var(--surface-2); border: 2px solid var(--brass-text);
+}
+.geschenk-karte .paket { width: 64px; height: 64px; }
+.geschenk-karte b { font-size: 17px; }
+.geschenk-karte .btn { justify-self: start; }
+.geschenk { align-items: center; text-align: center; padding-bottom: 8px; }
+.geschenk p { margin: 0; max-width: 32ch; }
+.geschenk .paket { width: 140px; height: 140px; overflow: visible; }
+.paket__deckel { transition: transform var(--t-slow) var(--ease-bounce); transform-origin: 20px 45px; }
+.paket--offen .paket__deckel { transform: translate(-9px, -28px) rotate(-18deg); }
+.geschenk__auf { align-items: center; width: 100%; animation: geschenk-auf var(--t-mid) var(--ease-out) 160ms backwards; }
+@keyframes geschenk-auf { from { opacity: 0; transform: translateY(10px); } }
+.geschenk__summe { display: inline-flex; align-items: center; gap: 6px; font-size: 44px; font-weight: 900; color: var(--brass-text); }
+.geschenk__summe .blitz-icon { width: 44px; height: 44px; }
+.geschenk__familie { display: flex; justify-content: center; }
+.geschenk__familie span, .geschenk__familie svg { display: block; width: 56px; height: 56px; }
+.geschenk h2:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .paket__deckel { transition: none; }
+  .geschenk__auf { animation: none; }
+  .blitz-btn:active { transform: none; }
+}

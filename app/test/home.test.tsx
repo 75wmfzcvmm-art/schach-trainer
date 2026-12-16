@@ -175,3 +175,34 @@ test("completed basics are hidden", () => {
   render(<HomeView data={{ ...base, lessons: { done: 5, total: 5 } }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
   expect(screen.queryByText(/Grundlagen ·/)).toBeNull();
 });
+
+test("die Serie heißt „×7“ ohne Blitz; der Blitz zeigt das Guthaben und öffnet den Shop", () => {
+  const onShop = vi.fn();
+  render(<HomeView data={{ ...base, combo: 7, balance: 1240 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onShop={onShop} />);
+  const serie = screen.getByLabelText("7 Karten in Folge richtig");
+  expect(serie.textContent).toBe("×7");
+  expect(serie.querySelector("svg")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "1.240 Blitze, Shop öffnen" }));
+  expect(onShop).toHaveBeenCalled();
+});
+
+test("vor dem ersten Training kündigt „Heute“ das Startgeschenk an", async () => {
+  const { resetDb } = await import("../src/data/db");
+  await resetDb();
+  render(<HomeView data={{ ...base, balance: 0 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onShop={vi.fn()} />);
+  expect(await screen.findByText("Dein Startgeschenk wartet")).toBeTruthy();
+  expect(screen.getByText("Löse dein erstes Training, dann darfst du es öffnen.")).toBeTruthy();
+});
+
+test("nach dem ersten Training lässt sich das Geschenk genau einmal öffnen", async () => {
+  const { resetDb } = await import("../src/data/db");
+  const { creditCard, loadBlitze } = await import("../src/core/blitze");
+  await resetDb();
+  await creditCard(1);
+  render(<HomeView data={{ ...base, balance: 3 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onShop={vi.fn()} />);
+  fireEvent.click(await screen.findByRole("button", { name: "Geschenk öffnen" }));
+  const buttons = await screen.findAllByRole("button", { name: "Geschenk öffnen" });
+  fireEvent.click(buttons.at(-1)!);
+  expect(await screen.findByText("Für jede gelöste Karte. Je länger deine Serie, desto mehr.")).toBeTruthy();
+  expect((await loadBlitze()).guthaben).toBe(103);
+});

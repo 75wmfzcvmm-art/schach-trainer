@@ -1,0 +1,35 @@
+/** Welche Figur auf dem Brett welchen Skin trägt. Skins gehören zu Startfiguren (e2, g1 …) der eigenen Seite. */
+import type { Side } from "../../core/types";
+import type { Man } from "../components/boardModel";
+import type { SkinId } from "./art";
+
+export interface WornSkins { side: Side; worn: Record<string, string> }
+
+const mirror = (sq: string, side: Side) => (side === "white" ? sq : `${sq[0]}${9 - Number(sq[1])}`);
+const light = (sq: string) => (sq.charCodeAt(0) - 97 + Number(sq[1])) % 2 === 1;
+const dist = (a: string, b: string) => Math.hypot(a.charCodeAt(0) - b.charCodeAt(0), Number(a[1]) - Number(b[1]));
+
+/**
+ * Ordnet Skins den eigenen Figuren zu. Bisherige Zuordnung (prev, nach Figuren-Kennung) bleibt, solange die Figur noch da ist,
+ * damit ein Skin beim Ziehen nicht springt. Neue Zuordnung: gleiche Art, Läufer auf gleicher Feldfarbe, sonst die nächste zum Startfeld.
+ */
+export function assignSkins(men: Man[], skins: WornSkins | undefined, prev: Map<number, SkinId> = new Map()): Map<number, SkinId> {
+  const out = new Map<number, SkinId>();
+  if (!skins) return out;
+  const own = men.filter(m => m.color === skins.side);
+  const wanted = Object.entries(skins.worn);
+  const done = new Set<string>();
+  for (const [platz, id] of wanted) {
+    const keep = own.find(m => prev.get(m.id) === id && id.startsWith(`${m.role}-`));
+    if (keep) { out.set(keep.id, id as SkinId); done.add(platz); }
+  }
+  for (const [platz, id] of wanted) {
+    if (done.has(platz)) continue;
+    const start = mirror(platz, skins.side);
+    const free = own.filter(m => !out.has(m.id) && id.startsWith(`${m.role}-`));
+    const pool = id.startsWith("bishop-") ? free.filter(m => light(m.square) === light(start)) : free;
+    const best = pool.sort((a, b) => dist(a.square, start) - dist(b.square, start))[0];
+    if (best) out.set(best.id, id as SkinId);
+  }
+  return out;
+}

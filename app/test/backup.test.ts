@@ -132,3 +132,31 @@ test("reached journey places travel with the backup and never shrink on restore"
   await importBackup(json);
   expect(await loadJourneyMemory()).toEqual({ "london-system-white": { reached: 3, shown: 2 } });
 });
+
+test("Blitze, Guthaben und gekaufte Skins gehen mit in die Sicherung und kommen zurück", async () => {
+  const { creditCard, oeffneGeschenk, loadBlitze } = await import("../src/core/blitze");
+  const { buy, loadSkins } = await import("../src/core/skins");
+  await creditCard(3, new Date("2026-12-04T12:00:00"));
+  await oeffneGeschenk();
+  await putMeta("blitze", { ...(await loadBlitze()), guthaben: 900, gesamt: 1500 });
+  expect(await buy("e2", "pawn-knappe")).not.toBeNull();
+  const json = JSON.parse(await (await exportBackup()).text());
+  await resetDb();
+  await importBackup(json);
+  const b = await loadBlitze();
+  expect(b.guthaben).toBe(500);
+  expect(b.gesamt).toBe(1500);
+  expect(b.geschenk).toBe(true);
+  expect(Object.keys(b.tage)).toEqual(["2026-12-04"]);
+  expect(await loadSkins()).toEqual({ owned: ["pawn-knappe"], worn: { e2: "pawn-knappe" } });
+});
+
+test("Wiederherstellen einer alten Sicherung ohne Blitze lässt den Stand unverändert", async () => {
+  const { creditCard, loadBlitze } = await import("../src/core/blitze");
+  const json = JSON.parse(await (await exportBackup()).text());
+  delete json.blitze; delete json.skins;
+  await creditCard(1, new Date("2026-12-04T12:00:00"));
+  const before = await loadBlitze();
+  await importBackup(json);
+  expect(await loadBlitze()).toEqual(before);
+});

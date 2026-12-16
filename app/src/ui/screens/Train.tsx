@@ -34,6 +34,8 @@ import { noteSentence, type MoveNote } from "../../data/notes";
 import { nextReviewText, STAGE_LABEL, type Stage } from "../../core/stage";
 import type { Idea } from "../../core/ideas";
 import { Sheet } from "../components/Feedback";
+import { BlitzPlus, BlitzZahl, SerieRahmen, zahl } from "../components/Blitz";
+import { cell } from "../components/boardModel";
 
 export interface TrainSummary { total: number; correct: number; ms: number; newlyMastered: number }
 
@@ -82,6 +84,12 @@ export interface TrainDeps {
   onCombo?(combo: number): void;
   /** Karten in Folge richtig aus früheren Sitzungen – die Kombo zählt dort weiter. */
   initialCombo?: number;
+  /** Blitze für eine gelöste Karte verbuchen (serie: richtige in Folge einschließlich dieser, 0 = nach Fehler gelöst); liefert die Gutschrift. */
+  credit?(serie: number): Promise<number>;
+  /** Blitz-Guthaben beim Start der Sitzung (fehlt: keine Anzeige). */
+  initialBalance?: number;
+  /** Angelegte Skins (Startfeld aus Sicht von Weiß → Skin); gelten für die eigene Seite der Karte. */
+  skinsWorn?: Record<string, string>;
   /** Erklärung eines Zugs aus der Erklärungsdatei der Eröffnung (Linien-Karten). */
   note?(fen: string, uci: string): MoveNote | undefined;
   /** true genau einmal am Tag, wenn mit dieser Karte das Tagesziel erreicht ist (Standard: Merker in Meta). */
@@ -136,6 +144,10 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [fen, setFen] = useState(new Chess().fen());
   const [taskFen, setTaskFen] = useState("");
   const [lastMove, setLastMove] = useState<[string, string] | undefined>();
+  /** Letzte Blitz-Gutschrift (key: neu abspielen) und Guthaben für die Anzeige oben. */
+  const [gain, setGain] = useState<{ n: number; key: number; square?: string } | null>(null);
+  const [balance, setBalance] = useState(deps.initialBalance ?? 0);
+  const ownTo = useRef<string | undefined>(undefined);
   const [badge, setBadge] = useState<{ square: string; kind: BadgeKind } | null>(null);
   const [arrows, setArrows] = useState<BoardProps["arrows"]>([]);
   const [coach, setCoach] = useState<{ mood: Mood; text: string }>({ mood: "neutral", text: "" });
@@ -332,6 +344,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       return;
     }
     const shown = res.applied ?? expected;
+    ownTo.current = shown.slice(2, 4);
     const intended = after(before, shown);
     show(intended.fen, shown);
     setBadge({ square: shown.slice(2, 4), kind: res.kind === "playable" ? "playable" : "correct" });
@@ -392,6 +405,14 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (first && result === "correct" && !practice) {
       setCombo(c => c + 1);
       deps.onCombo?.(combo + 1);
+    }
+    // Blitze nur dort, wo die Serie zählt: erste Wertung, nicht geübt, nicht die Zugabe am Schluss.
+    if (first && result !== "wrong" && !practice && !queue.current.isEncore && deps.credit) {
+      const serie = result === "correct" ? combo + 1 : session.mistakes > 0 ? 0 : combo;
+      const square = ownTo.current;
+      void deps.credit(serie).then(n => {
+        if (n > 0) { setGain(g => ({ n, key: (g?.key ?? 0) + 1, square })); setBalance(b => b + n); }
+      }, () => undefined);
     }
     playSound("correct");
     haptic("success");
@@ -544,6 +565,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const line = cardLine(card);
   const cur = nav ?? line.moves.length;
   const goNav = (i: number) => { setFree(null); setNav(Math.max(0, Math.min(line.moves.length, i))); };
+  const skins = deps.skinsWorn && Object.keys(deps.skinsWorn).length ? { side: card.side, worn: deps.skinsWorn } : undefined;
   let view = { fen, lastMove, badge, arrows };
   if (reviewing && free) {
     view = { fen: free.fen, lastMove: free.last, badge: null, arrows: [] };
@@ -567,7 +589,9 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
           </span>
         )}
         {combo >= 2 && <span class="combo combo--on" role="img" aria-label={`${combo} in Folge`}>×{combo}</span>}
+        {deps.initialBalance !== undefined && <BlitzZahl n={balance} label="Blitze Guthaben" class={`train__konto${gain ? " train__konto--neu" : ""}`} key={`k${gain?.key ?? 0}`} />}
       </div>
+      <div class="sr-only" aria-live="polite">{gain ? `${gain.n === 1 ? "1 Blitz" : `${zahl(gain.n)} Blitze`} gutgeschrieben` : ""}</div>
       <StorageNotice />
       {celebrating && <DailyCelebration onDone={() => setCelebrating(false)} />}
       {deps.timeLimitMs ? <div class="time-bar"><div style={{ transform: `scaleX(${Math.max(0, 1 - timeFrac)})` }} /></div> : null}
@@ -579,11 +603,13 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         </div>
       </header>
       <div class="train__board">
-        <div>
+        <div class="train__brett">
           <Board fen={view.fen} orientation={card.side} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
             check={new Chess(view.fen).inCheck()}
             movable={canMove ? { color: turn, dests: session.dests() } : reviewing ? freeDests(view.fen) : null}
-            onMove={(f, t) => void onMove(f, t)} hint={hintSquares} />
+            onMove={(f, t) => void onMove(f, t)} hint={hintSquares} skins={skins} />
+          <SerieRahmen serie={combo} />
+          {gain?.square && <BlitzPlus key={gain.key} n={gain.n} {...cell(gain.square, card.side)} />}
         </div>
         {rating && evaluation && evaluation !== "error" && (
           <EvalBar horizontal whiteWin={evaluation.whiteWin} text={evaluation.text} label={evaluation.label} orientation={card.side} />

@@ -5,6 +5,8 @@ import { EVAL } from "../core/config";
 import { engine } from "../core/engine";
 import { makeEvaluator } from "../core/evaluate";
 import { loadCombo, saveCombo } from "../core/combo";
+import { creditCard, loadBlitze } from "../core/blitze";
+import { loadSkins } from "../core/skins";
 import { checkIn, reportCombo } from "../core/leaderboard";
 import { dayKey, dailyProgress } from "../core/progress";
 import { loadTempo } from "../core/tempo";
@@ -87,6 +89,7 @@ export async function trainDeps(): Promise<TrainDeps> {
   const rated = new Set<string>();
   const streakBefore = await currentStreak();
   const initialCombo = await loadCombo();
+  const [blitze, skins] = await Promise.all([loadBlitze().catch(() => null), loadSkins().catch(() => null)]);
   // Zug-Erklärungen der gewählten Eröffnungen aus dem Gerät (ohne Abruf – die kommen mit den Paketen)
   const notes = new Map<string, MoveNote>();
   for (const n of await Promise.all(settings.entries.map(slug => loadNotes(slug).catch(() => null)))) {
@@ -151,6 +154,10 @@ export async function trainDeps(): Promise<TrainDeps> {
     evaluate: settings.evalBar ? evaluatePosition : undefined,
     note: (fen, uci) => notes.get(noteKey(fen, uci)),
     initialCombo,
+    initialBalance: blitze?.guthaben,
+    credit: serie => creditCard(serie, new Date()),
+    // Skins für die eigenen Figuren: die Seite steht auf der Karte, deshalb hier nur die Auswahl
+    skinsWorn: skins?.worn,
     onCombo: combo => {
       void saveCombo(combo).catch(() => undefined);
       if (combo > 0) void reportCombo(combo).catch(() => undefined);

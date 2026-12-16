@@ -172,3 +172,48 @@ cg-board square.focus.r-br, .mini-sq--focus.r-br::after { border-bottom-right-ra
 .move-input:focus-within { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; display: grid; gap: 6px; margin-top: 10px; }
 .move-input label { font-weight: 800; font-size: 14px; }
 .move-input__msg { margin: 0; min-height: 1.2em; font-size: 14px; color: var(--coral-text); }
+
+/* ---------- Blitze und Serie (Entwurf entwurf/figuren/animation.html) ---------- */
+.blitz { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.blitz-icon { width: 1.05em; height: 1.05em; flex: none; }
+.train__konto { font-size: 18px; color: var(--brass-text); min-height: 44px; }
+.train__konto--neu { animation: blitz-tick var(--t-mid) var(--ease-out); }
+@keyframes blitz-tick { from { transform: scale(1.18); } }
+.train__brett { position: relative; width: min(100%, calc(100dvh - 345px - var(--safe-top) - var(--safe-bottom))); margin: 0 auto; }
+.train__board .train__brett .board-wrap { width: 100%; }
+.serie-rahmen, .serie-puls, .serie-ruf { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1; pointer-events: none; z-index: 6; }
+.serie-rahmen { overflow: visible; }
+.serie-rahmen__glut {
+  fill: none; stroke: var(--brass); stroke-width: 6px; vector-effect: non-scaling-stroke; stroke-linecap: round;
+  stroke-dasharray: 100 200; transition: stroke-dashoffset var(--t-slow) var(--ease-in-out), opacity var(--t-mid) var(--ease-out);
+}
+.serie-rahmen__kern { stroke: color-mix(in srgb, var(--brass) 25%, white); stroke-width: 2px; }
+.serie-rahmen--leer .serie-rahmen__glut { opacity: 0; }
+.serie-puls { opacity: 0; box-shadow: inset 0 0 0 6px var(--brass), inset 0 0 46px 12px color-mix(in srgb, var(--brass) 80%, transparent); }
+.serie-ruf { display: grid; place-items: start center; padding-top: 14%; opacity: 0; }
+.serie-ruf div {
+  background: var(--surface-2); color: var(--text); border: 3px solid var(--brass); border-radius: var(--r-md);
+  padding: 8px 18px; font-size: 24px; font-weight: 900; box-shadow: var(--shadow-2);
+}
+.blitz-plus {
+  position: absolute; z-index: 7; display: inline-flex; align-items: center; gap: 3px; pointer-events: none;
+  padding: 3px 11px 3px 6px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--brass-text);
+  font-size: 18px; font-weight: 900; box-shadow: var(--shadow-1);
+  animation: blitz-plus 1000ms var(--ease-out) forwards;
+}
+.blitz-plus .blitz-icon { width: 20px; height: 20px; }
+@keyframes blitz-plus {
+  0% { opacity: 0; transform: translateY(12px) scale(0.9); }
+  20%, 75% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .serie-rahmen__glut { transition: opacity var(--t-fast); }
+  .train__konto--neu { animation: none; }
+  .blitz-plus { animation: blitz-plus-ruhig 1000ms linear forwards; }
+  @keyframes blitz-plus-ruhig { 0% { opacity: 0; } 15%, 80% { opacity: 1; } 100% { opacity: 0; } }
+}
+/* Figuren-Skins: eigenes Bild statt Hintergrund */
+cg-board piece.skin { background-image: none !important; }
+piece.skin > .skin-art, piece.skin > .skin-art > svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+cg-board piece.skin.dragging > .skin-art { transform: translateY(-55%) scale(1.75); filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.4)); }

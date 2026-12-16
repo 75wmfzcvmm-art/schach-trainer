@@ -6,6 +6,8 @@ import { Coach } from "../components/Coach";
 import { Confetti } from "../components/Confetti";
 import { ProgressRing } from "../components/ProgressRing";
 import { StreakFlame } from "../components/StreakFlame";
+import { GeschenkKarte } from "../components/Geschenk";
+import { navigate } from "../router";
 
 export interface SessionSummary {
   total: number; correct: number; ms: number; newlyMastered: number; streakBefore: number; streakAfter: number;
@@ -45,6 +47,7 @@ export function SessionDone({ summary, onClose }: { summary: SessionSummary; onC
         <div class="done__stat" style={at(DONE_TIMELINE.stats[2])}><span class="done__big num">{summary.newlyMastered}</span><span class="faint">neu gemeistert</span></div>
       </div>
       <div class={`done__streak ${days !== summary.streakBefore ? "done__streak--up" : ""}`} style={at(DONE_TIMELINE.streak)}><StreakFlame days={days} /><span class="muted">Tage in Folge</span></div>
+      <GeschenkKarte announce={false} onShop={() => navigate("shop")} />
       <Button variant="primary" size="lg" block onClick={onClose}>Fertig</Button>
     </main>
   );

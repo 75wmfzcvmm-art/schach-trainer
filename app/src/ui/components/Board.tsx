@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import { ANIMATION_MS } from "../../core/speed";
 import { focusCorners } from "../../core/squares";
 import type { Side } from "../../core/types";
@@ -6,6 +6,8 @@ import { Badge, type BadgeKind } from "./Badge";
 import { BoardCoords } from "./BoardCoords";
 import { MoveInput } from "./MoveInput";
 import { applyMove, cell, parseFen, reconcile, squareAt, type Man } from "./boardModel";
+import { skinSvg, type SkinId } from "../skins/art";
+import { assignSkins, type WornSkins } from "../skins/wear";
 
 export interface BoardProps {
   fen: string;
@@ -25,6 +27,8 @@ export interface BoardProps {
   hint?: string[];
   /** Felder, über die Gambi gerade spricht: deutlich sichtbarer Ring (anders als die unauffällige Hilfe `hint`). */
   focus?: string[];
+  /** Angelegte Skins der eigenen Figuren (Shop). */
+  skins?: WornSkins;
 }
 
 const ARROW_COLORS = { red: "#882020", green: "#15781B", blue: "#003088" } as const;
@@ -58,6 +62,8 @@ export function Board(props: BoardProps) {
    */
   const pending = useRef<{ fen: string; props: BoardProps } | null>(null);
   const uid = useId();
+  /** Skin je Figuren-Kennung, damit ein Skin beim Ziehen bei seiner Figur bleibt. */
+  const skinOf = useRef(new Map<number, SkinId>());
 
   // Neue Stellung von der App: Figuren wiedererkennen, damit gezogene gleiten.
   useLayoutEffect(() => {
@@ -163,6 +169,15 @@ export function Board(props: BoardProps) {
   for (const [sq, cs] of corners) mark(sq, ["focus", ...cs.map(c => `r-${c}`)].join(" "));
 
   const dragged = drag && men.find(m => m.id === drag.id);
+  const worn = useMemo(() => {
+    const next = assignSkins(men, props.skins, skinOf.current);
+    skinOf.current = next;
+    return next;
+  }, [men, props.skins]);
+  const art = (m: Man) => {
+    const id = worn.get(m.id);
+    return id ? <span class="skin-art" dangerouslySetInnerHTML={{ __html: skinSvg(id, m.color) }} /> : null;
+  };
   const pieceStyle = (m: Man) => {
     if (drag?.id !== m.id) return place(m.square, orientation);
     const half = rect().width / 16;
@@ -184,9 +199,9 @@ export function Board(props: BoardProps) {
             onPointerCancel={canMove ? onCancel : undefined}
           >
             {[...marks].map(([sq, cls]) => <square key={`${sq}`} class={cls.join(" ")} style={place(sq, orientation)} />)}
-            {dragged && <piece key="ghost" class={`${dragged.color} ${dragged.role} ghost`} style={place(dragged.square, orientation)} />}
+            {dragged && <piece key="ghost" class={`${dragged.color} ${dragged.role} ghost${worn.has(dragged.id) ? " skin" : ""}`} style={place(dragged.square, orientation)}>{art(dragged)}</piece>}
             {men.map(m => (
-              <piece key={m.id} data-square={m.square} class={`${m.color} ${m.role}${drag?.id === m.id ? " dragging" : ""}${dropped === m.id ? " dropped" : ""}`} style={pieceStyle(m)} />
+              <piece key={m.id} data-square={m.square} data-skin={worn.get(m.id)} class={`${m.color} ${m.role}${worn.has(m.id) ? " skin" : ""}${drag?.id === m.id ? " dragging" : ""}${dropped === m.id ? " dropped" : ""}`} style={pieceStyle(m)}>{art(m)}</piece>
             ))}
           </cg-board>
           <Arrows arrows={arrows} orientation={orientation} uid={uid} />
