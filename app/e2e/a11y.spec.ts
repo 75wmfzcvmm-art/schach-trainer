@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { onboardWithItalian, servePacks } from "./helpers";
 
 /** Barrierefreiheit nach WCAG 2.1 AA (Rechts-Todo 17): jede Hauptseite im hellen und im dunklen Modus. */
-const SCREENS = ["", "openings", "analyse", "progress", "settings", "kit", "journey/italian-game-white"];
+const SCREENS = ["", "openings", "analyse", "progress", "settings", "shop", "kit", "journey/italian-game-white"];
 
 async function violations(page: Page) {
   await page.waitForTimeout(600);   // Seitenwechsel-Animation abwarten (sonst misst axe halb durchsichtige Elemente)
