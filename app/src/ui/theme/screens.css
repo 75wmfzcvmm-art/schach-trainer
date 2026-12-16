@@ -449,7 +449,8 @@ a.btn { text-decoration: none; }
 .shop__art svg { display: block; width: 100%; height: 100%; }
 .shop__feld .shop__art { animation: shop-pop var(--t-slow) var(--ease-bounce); }
 @keyframes shop-pop { from { transform: scale(0.85); } }
-.shop__hinweis { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.shop__hinweis { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+.shop__hinweis p { flex: 1 1 15em; }
 .shop__hinweis p, .shop__text { margin: 0; font-size: 14px; color: var(--text-2); }
 .shop__seite { min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface-2); color: var(--text); font: inherit; font-size: 14px; font-weight: 750; cursor: pointer; white-space: nowrap; }
 .shop__liste h2 { margin: 0 0 10px; }
