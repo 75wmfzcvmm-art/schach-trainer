@@ -6,7 +6,7 @@ import type { SkinId } from "./art";
 export interface WornSkins { side: Side; worn: Record<string, string> }
 
 const mirror = (sq: string, side: Side) => (side === "white" ? sq : `${sq[0]}${9 - Number(sq[1])}`);
-const light = (sq: string) => (sq.charCodeAt(0) - 97 + Number(sq[1])) % 2 === 1;
+const farbe = (sq: string) => (sq.charCodeAt(0) - 97 + Number(sq[1])) % 2 === 1;
 const dist = (a: string, b: string) => Math.hypot(a.charCodeAt(0) - b.charCodeAt(0), Number(a[1]) - Number(b[1]));
 
 /**
@@ -27,7 +27,7 @@ export function assignSkins(men: Man[], skins: WornSkins | undefined, prev: Map<
     if (done.has(platz)) continue;
     const start = mirror(platz, skins.side);
     const free = own.filter(m => !out.has(m.id) && id.startsWith(`${m.role}-`));
-    const pool = id.startsWith("bishop-") ? free.filter(m => light(m.square) === light(start)) : free;
+    const pool = id.startsWith("bishop-") ? free.filter(m => farbe(m.square) === farbe(start)) : free;
     const best = pool.sort((a, b) => dist(a.square, start) - dist(b.square, start))[0];
     if (best) out.set(best.id, id as SkinId);
   }

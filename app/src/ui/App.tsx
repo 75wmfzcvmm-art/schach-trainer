@@ -19,6 +19,7 @@ import { RankingScreen } from "./screens/Ranking";
 import { SessionDone } from "./screens/SessionDone";
 import { ProgressScreen } from "./screens/Progress";
 import { SettingsScreen } from "./screens/Settings";
+import { ShopScreen } from "./screens/Shop";
 import { Train, type TrainDeps } from "./screens/Train";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { UpdateBanner } from "./components/UpdateBanner";
@@ -75,6 +76,7 @@ function Shell() {
                 : view === "ranking" && leaderboardEnabled() ? <RankingScreen />
                 : view === "settings" ? <SettingsScreen />
                   : view === "basics" ? <BasicsScreen />
+                  : view === "shop" ? <ShopScreen />
                 : view === "progress" ? <ProgressScreen />
                 : view === "journey" ? <JourneyScreen />
                   : <HomeScreen />}
