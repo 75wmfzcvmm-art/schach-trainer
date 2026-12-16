@@ -121,3 +121,14 @@ test("an old backup without lessons leaves finished lessons alone", async () => 
   await importBackup({ kind: "muster-trainer-backup", version: 2, exported: "2026-12-01T00:00:00Z", states: [], mistakes: [], settings: { ...DEFAULT_SETTINGS }, progress: { days: [] } });
   expect(await loadLessonsDone()).toEqual(["tempo"]);
 });
+
+test("reached journey places travel with the backup and never shrink on restore", async () => {
+  const { rememberJourney, loadJourneyMemory } = await import("../src/core/journey");
+  await rememberJourney("london-system-white", { reached: 2, shown: 2 });
+  const json = JSON.parse(await (await exportBackup()).text());
+  expect(json.journeys).toEqual({ "london-system-white": { reached: 2, shown: 2 } });
+  await resetDb();
+  await rememberJourney("london-system-white", { reached: 3, shown: 1 });
+  await importBackup(json);
+  expect(await loadJourneyMemory()).toEqual({ "london-system-white": { reached: 3, shown: 2 } });
+});

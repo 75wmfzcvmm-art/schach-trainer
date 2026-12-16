@@ -290,14 +290,16 @@ test("a beginner can move a piece in the first basics lesson task", async ({ pag
   await expect(page.getByRole("button", { name: "Nächste Lektion" })).toBeVisible();
 });
 
-test("the ring around the current path station is not clipped by the strip", async ({ page }) => {
+test("opening a journey scrolls the next place into view", async ({ page }) => {
   await servePacks(page);
   await onboardWithItalian(page);
-  await page.locator(".path-node--current").waitFor();
+  await page.getByRole("button", { name: /Italienische Partie \d+ von \d+ Orten/ }).click();
+  const next = page.locator(".jplace--next .jchip");
+  await next.waitFor();
   const m = await page.evaluate(() => {
-    const v = document.querySelector(".path-viewport")!.getBoundingClientRect();
-    const n = document.querySelector(".path-node--current")!.getBoundingClientRect();
-    return { top: n.top - 5 >= v.top, bottom: n.bottom + 5 <= v.bottom };
+    const v = document.querySelector(".journey__scroll")!.getBoundingClientRect();
+    const n = document.querySelector(".jplace--next .jchip")!.getBoundingClientRect();
+    return { top: n.top >= v.top, bottom: n.bottom <= v.bottom };
   });
   expect(m).toEqual({ top: true, bottom: true });
 });

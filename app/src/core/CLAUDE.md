@@ -3,7 +3,7 @@ Stand: 2026-12-12. Tests: `app/test/<name>.test.ts`.
 
 | Thema | Dateien |
 |---|---|
-| Karten lernen | `session.ts` (eine Karte), `scheduler.ts` (FSRS, Sitzung), `progress.ts`, `combo.ts`, `path.ts`, `plan.ts`, `sessionPlan.ts` (Anfang und Ende der Einheit), `lessons.ts`, `adapt.ts` (Stufenregeln und Hilfen), `practiceLog.ts` (lokales Übungsprotokoll), `tempo.ts` (Lerntempo) |
+| Karten lernen | `session.ts` (eine Karte), `scheduler.ts` (FSRS, Sitzung), `progress.ts`, `combo.ts`, `path.ts`, `plan.ts`, `sessionPlan.ts` (Anfang und Ende der Einheit), `lessons.ts`, `journey.ts` (Reisen: Orte aus den Stationen, Meta-Schlüssel `journeys` wächst nur), `adapt.ts` (Stufenregeln und Hilfen), `practiceLog.ts` (lokales Übungsprotokoll), `tempo.ts` (Lerntempo) |
 | Kartendaten | `types.ts`, `pack.ts`, `ids.ts`; `../data/db.ts` (IndexedDB: `schach-cards`, `-state`, `-meta`), `../data/packs.ts` |
 | Analyse eigener Partien | `chesscom.ts`, `review.ts`, `classify.ts` (eigene 6 Stufen), `accuracy.ts`, `mistakes.ts`, `threat.ts`, `why.ts`, `book.ts` |
 | Engine | `engine.ts` (Stockfish-Worker), `evaluate.ts`, `uci.ts`, `strength.ts` |

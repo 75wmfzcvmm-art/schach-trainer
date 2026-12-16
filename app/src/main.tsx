@@ -6,6 +6,7 @@ import "./ui/theme/screens.css";
 import "./ui/theme/board.css";
 import "./ui/theme/celebrate.css";
 import "./ui/theme/done.css";
+import "./ui/theme/journey.css";
 import { render } from "preact";
 import { App } from "./ui/App";
 import { needRefresh, setUpdater } from "./ui/update";

@@ -9,6 +9,7 @@ import { TabBar } from "./components/TabBar";
 import { currentView, navigate } from "./router";
 import { AnalyseScreen } from "./screens/Analyse";
 import { HomeScreen } from "./screens/Home";
+import { JourneyScreen } from "./screens/Journey";
 import { BasicsScreen } from "./screens/Basics";
 import { IntroVideo, markIntroSeen, shouldShowIntro } from "./screens/Intro";
 import { Kit } from "./screens/Kit";
@@ -63,7 +64,7 @@ function Shell() {
       navigate("basics");
     } else navigate("home");
   }} /><ToastHost /></div>;
-  const tabbed = view !== "train" && view !== "done";
+  const tabbed = view !== "train" && view !== "done" && view !== "journey";
   return (
     <div class="app">
       {view === "kit" && import.meta.env.DEV ? <Kit />
@@ -75,6 +76,7 @@ function Shell() {
                 : view === "settings" ? <SettingsScreen />
                   : view === "basics" ? <BasicsScreen />
                 : view === "progress" ? <ProgressScreen />
+                : view === "journey" ? <JourneyScreen />
                   : <HomeScreen />}
       {tabbed && <TabBar current={view} onSelect={navigate} />}
       <ToastHost />

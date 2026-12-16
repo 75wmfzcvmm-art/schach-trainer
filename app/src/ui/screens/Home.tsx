@@ -13,17 +13,24 @@ import { Coach } from "../components/Coach";
 import { EmptyState, Skeleton, toast } from "../components/Feedback";
 import { pathView, type PathView } from "../../core/path";
 import { PathStrip } from "../components/PathStrip";
+import { JourneyCard } from "../components/JourneyCard";
+import { hasJourney } from "../journeys";
+import { journeyProgress, loadJourneyMemory, type JourneyMemo, type JourneyProgress } from "../../core/journey";
 import { StationSheet } from "../components/StationSheet";
 import { StorageNotice } from "../components/StorageNotice";
 import { StreakFlame } from "../components/StreakFlame";
-import { navigate } from "../router";
+import { navigate, openJourney } from "../router";
 import { extraToday, learnMore, moreCount, startTraining } from "../training";
 import { buildSession, unseenCount } from "../../core/scheduler";
 import { loadTempo } from "../../core/tempo";
 import { entryStats } from "../useCatalog";
 import { LESSONS, loadLessonsDone } from "../../core/lessons";
 
-export interface ActiveEntry { slug: string; name: string; color: Side; mastered: number; total: number; path?: PathView }
+export interface ActiveEntry {
+  slug: string; name: string; color: Side; mastered: number; total: number; path?: PathView;
+  /** Fortschritt der Reise (nur Eröffnungen mit Reise); Anzahl Orte kommt aus der Reise selbst. */
+  journey?: (places: number) => JourneyProgress; journeyMemo?: JourneyMemo;
+}
 export interface HomeData {
   streak: number; due: number; fresh: number; backupDue: boolean; hour: number; active: ActiveEntry[];
   /** noch nie geübte Karten der gewählten Eröffnungen (auch über das Tageslimit hinaus) */
@@ -140,7 +147,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         <section class="stack stack--sm">
           <h2 class="eyebrow">Dein Weg</h2>
           <div class="path-list">
-            {data.active.map(e => <PathStrip key={e.slug} entry={e} onStation={index => {
+            {data.active.map(e => e.journey ? <JourneyCard key={e.slug} slug={e.slug} name={e.name} progressFor={e.journey} memo={e.journeyMemo} onOpen={() => openJourney(e.slug)} /> : <PathStrip key={e.slug} entry={e} onStation={index => {
               const station = e.path?.stations[index];
               if (station?.locked) toast(`Wird frei ab Spielstärke ${station.unlockAt}. Deine Stärke steigt, wenn du Puzzles löst – oder stell sie in den Einstellungen höher.`);
               else setSelectedStation({ entry: e, index });
@@ -163,6 +170,7 @@ async function loadHome(): Promise<HomeData> {
     dailyProgress(new Date()), freezeCount(), loadCombo(), loadLessonsDone(),
     loadTempo(),
   ]);
+  const journeys = await loadJourneyMemory();
   const session = buildSession(new Date(), cards, states, settings, extra, tempo);
   const stats = await entryStats({ cards, states });
   const unseen = unseenCount(cards, states, settings);
@@ -177,6 +185,10 @@ async function loadHome(): Promise<HomeData> {
       slug, name: names.get(slug)?.name ?? slug, color: names.get(slug)?.color ?? "white",
       mastered: stats[slug]?.mastered ?? 0, total: stats[slug]?.total ?? 0,
       path: pathView(cards, states, settings, slug),
+      ...(hasJourney(slug) ? {
+        journey: (places: number) => journeyProgress(cards, states, settings, slug, places, journeys[slug]?.reached ?? 0),
+        journeyMemo: journeys[slug],
+      } : {}),
     })),
   };
 }
