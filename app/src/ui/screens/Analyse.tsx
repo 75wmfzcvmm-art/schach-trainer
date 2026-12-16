@@ -27,6 +27,7 @@ import { RepeatedMistakes } from "./RepeatedMistakes";
 import { CHESSCOM_NOTE } from "../notices";
 import { PrivacyLink } from "../components/PrivacyLink";
 import { logView } from "../../core/practiceLog";
+import { loadSkins } from "../../core/skins";
 
 export interface GameDeps {
   analyse(fen: string): Promise<EngineLine[]>;
@@ -86,6 +87,8 @@ export function GameView({ game, deps, onBack }: { game: GameSummary; deps: Game
   }, [game.url]);
 
   const me = game.myColor;
+  const [worn, setWorn] = useState<Record<string, string> | null>(null);
+  useEffect(() => { loadSkins().then(s => setWorn(Object.keys(s.worn).length ? s.worn : null), () => undefined); }, []);
   const move = review && ply > 0 ? review.moves[ply - 1] : null;
   const fen = move ? move.fenAfter : review?.moves[0]?.fenBefore ?? new Chess().fen();
   const counts = useMemo(() => {
@@ -158,7 +161,8 @@ export function GameView({ game, deps, onBack }: { game: GameSummary; deps: Game
         <div class="grow">
           <Board fen={boardFen} orientation={me} lastMove={!retry && move ? [move.uci.slice(0, 2), move.uci.slice(2, 4)] : undefined}
             badge={!retry && move ? { square: move.uci.slice(2, 4), kind: move.verdict as BadgeKind } : null} arrows={arrows}
-            movable={retry ? { color: turn, dests: dests(retry.fen) } : null} onMove={(f, t) => void tryMove(f, t)} />
+            movable={retry ? { color: turn, dests: dests(retry.fen) } : null} onMove={(f, t) => void tryMove(f, t)}
+            skins={worn ? { side: me, worn } : undefined} />
         </div>
       </div>
       {move && (

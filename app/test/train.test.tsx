@@ -682,6 +682,11 @@ describe("Train", () => {
     await waitFor(() => expect(onCombo).toHaveBeenCalledWith(1));
   });
 
+  test("die angelegten Skins gelten für die eigene Seite der Karte", async () => {
+    render(<Train cards={[trap]} deps={deps({ skinsWorn: { e2: "pawn-pirat" } })} />);
+    await waitFor(() => expect(board.skins).toEqual({ side: trap.side, worn: { e2: "pawn-pirat" } }));
+  });
+
   test("the card header shows the person of its opening", async () => {
     render(<Train cards={[trap]} deps={deps()} />);
     expect(await screen.findByRole("img", { name: /^Figur: Luca/ })).toBeTruthy();

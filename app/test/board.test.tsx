@@ -146,3 +146,22 @@ test.each([
   expect(attached).toEqual([]);
   expect(pieceOn(container, to)).toBe(man);
 });
+
+test("angelegte Skins erscheinen nur auf den eigenen Figuren und bleiben beim Ziehen bei ihrer Figur", () => {
+  const skins = { side: "white" as const, worn: { e2: "pawn-pirat", d1: "queen-zauberin" } };
+  const { container, rerender } = render(<Board {...props({ skins })} />);
+  expect(pieceOn(container, "e2")?.getAttribute("data-skin")).toBe("pawn-pirat");
+  expect(pieceOn(container, "d1")?.getAttribute("data-skin")).toBe("queen-zauberin");
+  expect(pieceOn(container, "d1")?.querySelector("svg")).toBeTruthy();
+  expect(pieceOn(container, "e7")?.getAttribute("data-skin")).toBeNull();
+  expect(container.querySelectorAll("piece.skin")).toHaveLength(2);
+  rerender(<Board {...props({ skins, fen: AFTER })} />);
+  expect(pieceOn(container, "e4")?.getAttribute("data-skin")).toBe("pawn-pirat");
+  expect(pieceOn(container, "e2")).toBeNull();
+});
+
+test("ohne Skins zeigt das Brett die gewohnten Figuren", () => {
+  const { container } = render(<Board {...props()} />);
+  expect(container.querySelectorAll("piece.skin")).toHaveLength(0);
+  expect(container.querySelector("piece svg")).toBeNull();
+});
