@@ -5,6 +5,7 @@
  */
 import { getMeta, putMeta } from "../data/db";
 import { dayKey } from "./progress";
+import { loadSettings } from "./settings";
 
 export const BLITZE = {
   folge: [1, 2, 3, 5, 8, 13, 21, 34, 55, 89], // Fibonacci
@@ -69,10 +70,11 @@ export function letzteTage(b: Blitze, heute: string, feld: keyof Tag = "g"): num
 }
 
 /** Reine Rechnung für eine gelöste Karte. */
-export function gutschreiben(b: Blitze, serie: number, now: Date): { b: Blitze; n: number } {
+/** angepasst = false (Schalter „Training an mich anpassen“ aus): ohne Vorsprung, nur Grundwerte – Ausschalten bringt nie mehr Blitze. Der angepasste Stand bleibt liegen. */
+export function gutschreiben(b: Blitze, serie: number, now: Date, angepasst = true): { b: Blitze; n: number } {
   const heute = dayKey(now);
-  const stand = b.stand.tag === heute ? b.stand : { ...naechsterStand(b.stand, letzteTage(b, heute)), tag: heute };
-  const n = blitzeFuer(serie, stand.heute);
+  const stand = !angepasst || b.stand.tag === heute ? b.stand : { ...naechsterStand(b.stand, letzteTage(b, heute)), tag: heute };
+  const n = blitzeFuer(serie, angepasst ? stand.heute : 0);
   const alt = b.tage[heute] ?? { g: 0, b: 0, k: 0 };
   const grenze = plusTage(heute, -BLITZE.aufbewahren);
   const tage = Object.fromEntries(Object.entries(b.tage).filter(([d]) => d > grenze));
@@ -110,8 +112,9 @@ function aendern<T>(f: (b: Blitze) => { b: Blitze; out: T }): Promise<T> {
 }
 
 /** Gutschrift für eine Karte verbuchen; gibt die Zahl der Blitze zurück. */
-export function creditCard(serie: number, now = new Date()): Promise<number> {
-  return aendern(b => { const r = gutschreiben(b, serie, now); return { b: r.b, out: r.n }; });
+export async function creditCard(serie: number, now = new Date()): Promise<number> {
+  const { adaptive } = await loadSettings();
+  return aendern(b => { const r = gutschreiben(b, serie, now, adaptive); return { b: r.b, out: r.n }; });
 }
 
 /** Das Startgeschenk wartet, sobald das erste Training Blitze gebracht hat. */

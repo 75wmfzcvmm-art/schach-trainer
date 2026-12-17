@@ -128,3 +128,24 @@ test("Wiederherstellen läuft über dieselbe Kette wie Gutschriften", async () =
   await offen;
   expect((await loadBlitze()).tage["2026-12-04"].k).toBe(2);
 });
+
+test("Anpassung aus: kein Vorsprung, Tageswerte werden trotzdem gezählt", () => {
+  const tage = Object.fromEntries(["2026-12-01", "2026-12-02", "2026-12-03"].map(d => [d, { g: 1, b: 1, k: 1 }]));
+  const b: Blitze = { ...leer(), tage, stand: { ziel: 4, rest: 0, heute: 4, tag: "2026-12-03" } };
+  const r = gutschreiben(b, 6, tag("2026-12-04"), false);
+  expect(r.n).toBe(blitzeFuer(6, 0));
+  expect(r.b.tage["2026-12-04"].k).toBe(1);
+  expect(r.b.stand).toEqual(b.stand);   // angepasster Stand bleibt für später unberührt
+});
+
+test("creditCard folgt dem Schalter „Training an mich anpassen“", async () => {
+  const { saveSettings, loadSettings } = await import("../src/core/settings");
+  await saveSettings({ ...(await loadSettings()), adaptive: false });
+  await putMetaStand();
+  expect(await creditCard(6, tag("2026-12-04"))).toBe(blitzeFuer(6, 0));
+});
+
+async function putMetaStand() {
+  const { putMeta } = await import("../src/data/db");
+  await putMeta("blitze", { ...leer(), stand: { ziel: 4, rest: 0, heute: 4, tag: "2026-12-04" } });
+}

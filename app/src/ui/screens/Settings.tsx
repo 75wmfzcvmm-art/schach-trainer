@@ -86,7 +86,7 @@ export function SettingsScreen() {
         <div class="panel settings-group">
           <Stepper label="Tagesziel" value={s.dailyGoal} min={LIMITS.dailyGoal[0]} max={LIMITS.dailyGoal[1]} step={5} format={v => `${v} Karten`} onChange={v => update({ dailyGoal: v })} />
           <Stepper label="Neue Karten pro Tag" hint="Weniger, wenn viele Wiederholungen anstehen." value={s.newPerDay} min={LIMITS.newPerDay[0]} max={LIMITS.newPerDay[1]} onChange={v => update({ newPerDay: v })} />
-          <Switch label="Training an mich anpassen" hint="Zugzy passt Tempo und Hilfen an dein Training an." checked={s.adaptive}
+          <Switch label="Training an mich anpassen" hint="Zugzy passt Tempo, Hilfen und Blitze an dein Training an." checked={s.adaptive}
             onChange={v => update({ adaptive: v })} />
           <Stepper label="Anteil „geht nicht“" hint="Ähnliche Stellungen, in denen der gewohnte Zug nicht klappt." value={s.failRatio} min={LIMITS.failRatio[0]} max={LIMITS.failRatio[1]} step={0.05} format={pct} onChange={v => update({ failRatio: v })} />
           <Switch label="Zeitmodus" hint="Zu langsam gelöst zählt als „schwer“." checked={s.timeMode} onChange={v => update({ timeMode: v })} />

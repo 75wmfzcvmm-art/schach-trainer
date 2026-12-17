@@ -24,7 +24,7 @@ test("adaptive training switch appears below the new card limit and persists", a
   await putMeta("tempo", { day: "2026-12-13", level: "calm" });
   expect(await getMeta("practiceLog")).toBeDefined();
   const toggle = await screen.findByRole("switch", { name: "Training an mich anpassen" });
-  expect(toggle.parentElement?.textContent).toContain("Zugzy passt Tempo und Hilfen an dein Training an.");
+  expect(toggle.parentElement?.textContent).toContain("Zugzy passt Tempo, Hilfen und Blitze an dein Training an.");
   fireEvent.click(toggle);
   await waitFor(async () => expect((await loadSettings()).adaptive).toBe(false));
   await waitFor(async () => expect(await getMeta("practiceLog")).toBeUndefined());
