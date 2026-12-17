@@ -122,3 +122,17 @@ test("mergeSkins: ohne Sicherung unverändert", () => {
   expect(mergeSkins(a, null)).toBe(a);
   expect(mergeSkins(a, undefined)).toBe(a);
 });
+
+test("zwei schnelle Käufe: derselbe Skin wird nur einmal bezahlt", async () => {
+  await setGuthaben(5000);
+  const [a, b] = await Promise.all([buy("g1", "knight-einhorn"), buy("g1", "knight-einhorn")]);
+  expect([a, b].filter(Boolean)).toHaveLength(1);
+  expect((await loadBlitze()).guthaben).toBe(2500);
+});
+
+test("zwei schnelle Käufe verschiedener Skins: beide gehören dir", async () => {
+  await setGuthaben(5000);
+  await Promise.all([buy("g1", "knight-einhorn"), buy("b1", "knight-ritterross")]);
+  expect((await loadSkins()).owned.sort()).toEqual(["knight-einhorn", "knight-ritterross"]);
+  expect((await loadBlitze()).guthaben).toBe(0);
+});

@@ -80,9 +80,21 @@ export function gutschreiben(b: Blitze, serie: number, now: Date): { b: Blitze; 
   return { b: { ...b, guthaben: b.guthaben + n, gesamt: b.gesamt + n, tage, stand }, n };
 }
 
+const ganz = (x: unknown) => (typeof x === "number" && Number.isFinite(x) ? Math.max(0, Math.round(x)) : 0);
+/** Fängt kaputte oder bearbeitete Werte ab: nichts negativ, Guthaben nie über dem Gesammelten, Vorsprung im erlaubten Bereich. */
+function sauber(b: Partial<Blitze>): Blitze {
+  const gesamt = ganz(b.gesamt);
+  const s = b.stand ?? START_STAND;
+  const stufe = (x: unknown, fallback: number) => (typeof x === "number" && Number.isFinite(x) ? begrenze(x, 0, BLITZE.vorsprung.max) : fallback);
+  const stand: Stand = { ziel: stufe(s.ziel, START_STAND.ziel), rest: begrenze(Number(s.rest) || 0, 0, 1), heute: Math.floor(stufe(s.heute, START_STAND.heute)), ...(typeof s.tag === "string" ? { tag: s.tag } : {}) };
+  const tage = Object.fromEntries(Object.entries(b.tage && typeof b.tage === "object" ? b.tage : {})
+    .filter(([d]) => /^\d{4}-\d{2}-\d{2}$/.test(d)).map(([d, t]) => [d, { g: ganz(t?.g), b: ganz(t?.b), k: ganz(t?.k) }]));
+  return { guthaben: Math.min(ganz(b.guthaben), gesamt), gesamt, tage, stand, ...(b.geschenk ? { geschenk: true } : {}) };
+}
+
 export async function loadBlitze(): Promise<Blitze> {
   const b = await getMeta<Blitze>(KEY);
-  return b ? { ...leer(), ...b } : leer();
+  return b ? sauber(b) : leer();
 }
 
 /** Lesen und Schreiben nacheinander, damit schnelle Karten sich nicht überschreiben. */
@@ -132,7 +144,15 @@ export function schaetzung(b: Blitze, heute: string): { proKarte: number; proWoc
 /** Wiederherstellen: der weiter fortgeschrittene Stand gewinnt, Tage werden vereinigt, das Geschenk bleibt geöffnet. */
 export function mergeBlitze(a: Blitze, b?: Partial<Blitze> | null): Blitze {
   if (!b || typeof b.gesamt !== "number") return a;
-  const inc: Blitze = { ...leer(), ...b } as Blitze;
+  const inc = sauber(b);
   const [sieger, anderer] = inc.gesamt > a.gesamt ? [inc, a] : [a, inc];
-  return { ...sieger, tage: { ...anderer.tage, ...sieger.tage }, geschenk: !!(a.geschenk || inc.geschenk) || undefined };
+  // Hat nur der unterlegene Stand das Geschenk geöffnet, fehlen dem Sieger sonst die 100.
+  const nachtrag = anderer.geschenk && !sieger.geschenk ? BLITZE.geschenk : 0;
+  const out: Blitze = { ...sieger, guthaben: sieger.guthaben + nachtrag, gesamt: sieger.gesamt + nachtrag, tage: { ...anderer.tage, ...sieger.tage } };
+  return a.geschenk || inc.geschenk ? { ...out, geschenk: true } : out;
+}
+
+/** Wiederherstellen über dieselbe Kette wie Gutschriften, damit keine wartende Gutschrift verloren geht. */
+export function restoreBlitze(b?: Partial<Blitze> | null): Promise<void> {
+  return aendern(a => ({ b: mergeBlitze(a, b), out: undefined }));
 }

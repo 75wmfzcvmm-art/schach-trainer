@@ -1,6 +1,6 @@
 /** Startgeschenk: vor dem ersten Training angekündigt, danach einmal zu öffnen (Entwurf animation.html). */
 import { useEffect, useRef, useState } from "preact/hooks";
-import { BLITZE, geschenkAngekuendigt, geschenkFaellig, loadBlitze, oeffneGeschenk } from "../../core/blitze";
+import { geschenkAngekuendigt, geschenkFaellig, loadBlitze, oeffneGeschenk } from "../../core/blitze";
 import { skinSvg, type SkinId } from "../skins/art";
 import { BlitzIcon, zahl } from "./Blitz";
 import { Button } from "./Button";
@@ -33,7 +33,8 @@ export function Geschenk({ onShop, onOpened }: { onShop: () => void; onOpened?: 
   const oeffnen = async () => {
     if (summe !== null) return;
     const n = await oeffneGeschenk();
-    setSumme(n || BLITZE.geschenk);
+    // 0: schon geöffnet (z. B. in einem anderen Tab) – keine zweite Gutschrift vortäuschen.
+    if (n > 0) setSumme(n);
     onOpened?.(n);
   };
   return (

@@ -44,6 +44,13 @@ export async function loadSkins(): Promise<SkinState> {
   return { owned: s?.owned ?? [], worn: s?.worn ?? {} };
 }
 const save = (s: SkinState) => putMeta(KEY, s);
+/** Kaufen, Anlegen und Wiederherstellen nacheinander: zwei schnelle Tipps lesen nie denselben alten Stand. */
+let kette: Promise<unknown> = Promise.resolve();
+function nacheinander<T>(f: () => Promise<T>): Promise<T> {
+  const next = kette.then(f);
+  kette = next.catch(() => undefined);
+  return next;
+}
 
 /** Skin an eine Startfigur legen; trägt ihn schon eine andere Figur, wechselt er hierher. */
 export function anlegen(s: SkinState, platz: string, id: string): SkinState {
@@ -57,19 +64,19 @@ export function ablegen(s: SkinState, platz: string): SkinState {
   return { ...s, worn };
 }
 
-export async function wear(platz: string, id: string): Promise<SkinState> {
+export const wear = (platz: string, id: string): Promise<SkinState> => nacheinander(async () => {
   const s = anlegen(await loadSkins(), platz, id);
   await save(s);
   return s;
-}
-export async function takeOff(platz: string): Promise<SkinState> {
+});
+export const takeOff = (platz: string): Promise<SkinState> => nacheinander(async () => {
   const s = ablegen(await loadSkins(), platz);
   await save(s);
   return s;
-}
+});
 
 /** Kaufen: senkt nur das Guthaben, dann gleich anlegen. null, wenn das Guthaben nicht reicht oder der Skin schon gehört. */
-export async function buy(platz: string, id: string): Promise<SkinState | null> {
+export const buy = (platz: string, id: string): Promise<SkinState | null> => nacheinander(async () => {
   const skin = skinById(id);
   const s = await loadSkins();
   if (!skin || s.owned.includes(id) || PLATZ[platz] !== skin.role) return null;
@@ -77,7 +84,7 @@ export async function buy(platz: string, id: string): Promise<SkinState | null> 
   const next = anlegen({ ...s, owned: [...s.owned, id] }, platz, id);
   await save(next);
   return next;
-}
+});
 
 /** Wiederherstellen: gekaufte Skins vereinigen; angelegte bleiben, fehlende kommen aus der Sicherung. */
 export function mergeSkins(a: SkinState, b?: Partial<SkinState> | null): SkinState {
@@ -88,4 +95,5 @@ export function mergeSkins(a: SkinState, b?: Partial<SkinState> | null): SkinSta
   for (const [p, id] of Object.entries(b.worn ?? {})) if (!out.worn[p] && !Object.values(out.worn).includes(id)) out = anlegen(out, p, id);
   return out;
 }
+export const restoreSkins = (b?: Partial<SkinState> | null): Promise<void> => nacheinander(async () => { await save(mergeSkins(await loadSkins(), b)); });
 export const emptySkins = (): SkinState => ({ ...LEER, owned: [], worn: {} });

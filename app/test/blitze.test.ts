@@ -95,9 +95,36 @@ test("Zusammenführen beim Wiederherstellen: höherer Stand gewinnt, Tage und Ge
   const a: Blitze = { ...leer(), guthaben: 50, gesamt: 300, tage: { "2026-12-01": { g: 1, b: 1, k: 1 } }, geschenk: true };
   const b: Blitze = { ...leer(), guthaben: 900, gesamt: 1000, tage: { "2026-12-02": { g: 2, b: 2, k: 2 } } };
   const m = mergeBlitze(a, b);
-  expect(m.guthaben).toBe(900);
-  expect(m.gesamt).toBe(1000);
+  // Nur a hatte das Geschenk geöffnet: der Sieger b bekommt die 100 nachgetragen.
+  expect(m.guthaben).toBe(1000);
+  expect(m.gesamt).toBe(1100);
   expect(Object.keys(m.tage).sort()).toEqual(["2026-12-01", "2026-12-02"]);
   expect(m.geschenk).toBe(true);
   expect(mergeBlitze(b, undefined)).toEqual(b);
+});
+
+test("Wiederherstellen: Geschenk nur in der Sicherung geöffnet, Gerät weiter vorn → die 100 kommen dazu", () => {
+  const a: Blitze = { ...leer(), guthaben: 1000, gesamt: 1000, tage: { "2026-12-04": { g: 1, b: 1, k: 1 } } };
+  const m = mergeBlitze(a, { ...leer(), guthaben: 100, gesamt: 100, geschenk: true });
+  expect(m.geschenk).toBe(true);
+  expect(m.guthaben).toBe(1100);
+  expect(m.gesamt).toBe(1100);
+});
+
+test("Wiederherstellen: kaputte Zahlen werden abgefangen", () => {
+  const m = mergeBlitze(leer(), { ...leer(), gesamt: 999999, guthaben: -5000, stand: { ziel: 2, rest: 0, heute: 100, tag: "2026-12-04" } });
+  expect(m.guthaben).toBe(0);
+  expect(m.stand.heute).toBeLessThanOrEqual(BLITZE.vorsprung.max);
+  const n = mergeBlitze(leer(), { ...leer(), gesamt: 500, guthaben: 900 });
+  expect(n.guthaben).toBe(500);
+  expect(gutschreiben(m, 6, tag("2026-12-04")).n).toBeGreaterThan(0);
+});
+
+test("Wiederherstellen läuft über dieselbe Kette wie Gutschriften", async () => {
+  const { restoreBlitze } = await import("../src/core/blitze");
+  await creditCard(1, tag("2026-12-04"));
+  const offen = creditCard(1, tag("2026-12-04"));
+  await restoreBlitze({ ...leer(), gesamt: 0 });
+  await offen;
+  expect((await loadBlitze()).tage["2026-12-04"].k).toBe(2);
 });

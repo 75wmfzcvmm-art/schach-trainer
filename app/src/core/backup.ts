@@ -5,8 +5,8 @@ import { loadJourneyMemory, mergeJourneyMemory, type JourneyMemory } from "./jou
 import { loadSettings, saveSettings, withCurrentTypes, type Settings } from "./settings";
 import { applyMigration, migrateOld, parseOldBackup } from "./migrate";
 import { mergeProgress, type Progress } from "./progress";
-import { loadBlitze, mergeBlitze, type Blitze } from "./blitze";
-import { loadSkins, mergeSkins, type SkinState } from "./skins";
+import { loadBlitze, restoreBlitze, type Blitze } from "./blitze";
+import { loadSkins, restoreSkins, type SkinState } from "./skins";
 import type { PackIndexEntry } from "./types";
 import type { Card } from "./types";
 
@@ -122,7 +122,7 @@ export async function importBackup(json: unknown, getCatalog?: () => Promise<Pac
   if (b.player && !(await getMeta("player"))) await putMeta("player", b.player);
   await restoreLessonsDone(b.lessonsDone);
   await mergeJourneyMemory(b.journeys);
-  if (b.blitze) await putMeta("blitze", mergeBlitze(await loadBlitze(), b.blitze));
-  if (b.skins) await putMeta("skins", mergeSkins(await loadSkins(), b.skins));
+  if (b.blitze) await restoreBlitze(b.blitze);
+  if (b.skins) await restoreSkins(b.skins);
   return { states, mistakes: mistakes.length, settings };
 }
