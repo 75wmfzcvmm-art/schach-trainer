@@ -1,0 +1,14 @@
+{ "slug": "italian-game-white",
+  "variants": [
+    { "id": "giuoco-piano", "name": "Ruhige Italienische",
+      "match": [["e2e4","e7e5","g1f3","b8c6","f1c4","f8c5"]],
+      "worum": "Beide Seiten entwickeln ruhig ihre Figuren.", "ziel": "Mit c3 und d4 baust du dir ein starkes Zentrum.",
+      "gegner": "Schwarz will mit dem Läufer auf c5 Druck auf f2 machen.", "falle": "Schlag nicht zu früh auf f7, sonst fehlt dir eine Figur.",
+      "verwechslung": "Nicht verwechseln mit dem Zweispringerspiel: dort zieht Schwarz Sf6 statt Lc5." },
+    { "id": "zwei-springer", "name": "Zweispringerspiel",
+      "match": [["e2e4","e7e5","g1f3","b8c6","f1c4","g8f6"]],
+      "worum": "Schwarz greift sofort deinen Bauern auf e4 an.", "ziel": "Mit Sg5 greifst du f7 an.",
+      "gegner": "Schwarz will schnell mit d5 zurückschlagen.", "falle": "Nach Sg5 d5 nicht mit dem Springer zurückschlagen." }
+  ],
+  "landkarte": [ { "nach": ["e2e4","e7e5","g1f3","b8c6","f1c4"], "zweige": [
+    { "zug": "f8c5", "san": "3…Lc5", "variante": "giuoco-piano" }, { "zug": "g8f6", "san": "3…Sf6", "variante": "zwei-springer" } ] } ] }

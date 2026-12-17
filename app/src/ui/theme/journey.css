@@ -65,3 +65,26 @@
   .waves, .aurora, .jplace--stamped .jmark, .journey__next--arrived { animation: none; }
   .jcard, .jchip, .jbar i { transition: none; }
 }
+
+/* Varianten: Knopf oben rechts, Blatt mit Landkarte und Steckbriefen */
+.journey__guide { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface-2); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.journey__guide svg { width: 18px; height: 18px; }
+.vguide { display: grid; gap: 20px; }
+.vguide h3 { margin: 0 0 8px; font-size: 1rem; }
+.vguide__fork { padding: 12px; border-radius: 16px; background: var(--surface-2); }
+.vguide__line { margin: 0 0 8px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.vguide__fork ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.vguide__fork button { display: flex; gap: 10px; align-items: baseline; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-3); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.vguide__fork button b { color: var(--brass); }
+.vguide__card { border-bottom: 1px solid var(--line); }
+.vguide__card summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.vguide__card dl { display: grid; gap: 10px; margin: 0 0 12px; }
+.vguide__card dt { color: var(--text-3); font-size: 0.85rem; font-weight: 600; }
+.vguide__card dd { margin: 2px 0 0; line-height: 1.4; }
+.vguide__more { min-height: 44px; margin-bottom: 8px; padding: 0; border: 0; background: none; color: var(--sky-text); font: inherit; font-weight: 600; cursor: pointer; }
+.vguide__mixup { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--sky-soft); line-height: 1.4; }
+.vguide__card summary { list-style: none; justify-content: space-between; }
+.vguide__card summary::-webkit-details-marker { display: none; }
+.vguide__card summary::after { content: ""; width: 8px; height: 8px; margin-right: 4px; border-right: 2px solid var(--text-3); border-bottom: 2px solid var(--text-3); transform: rotate(45deg); transition: transform 160ms ease-out; }
+.vguide__card[open] summary::after { transform: rotate(-135deg); }
+@media (prefers-reduced-motion: reduce) { .vguide__card summary::after { transition: none; } }

@@ -1,4 +1,4 @@
-import { ChevronLeft, Map as MapIcon, Play } from "lucide-preact";
+import { BookOpen, ChevronLeft, Map as MapIcon, Play } from "lucide-preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { journeyProgress, loadJourneyMemory, rememberJourney, type JourneyProgress, type PlaceStatus } from "../../core/journey";
 import { loadSettings } from "../../core/settings";
@@ -7,6 +7,8 @@ import { Button } from "../components/Button";
 import { EmptyState, Sheet, Skeleton } from "../components/Feedback";
 import { cardsText } from "../components/JourneyCard";
 import { JourneyMap } from "../components/JourneyMap";
+import { VariantGuide } from "../components/VariantGuide";
+import { loadVariants, type Variants } from "../variants";
 import { legPart, placeArt, type JourneyData } from "../journeyMap";
 import { loadJourney } from "../journeys";
 import { journeyParam, navigate } from "../router";
@@ -44,7 +46,10 @@ export function JourneyScreen() {
   const [data, setData] = useState<Loaded | null | undefined>(undefined);
   const [arrived, setArrived] = useState(-1);
   const [sheet, setSheet] = useState<number | null>(null);
+  const [variants, setVariants] = useState<Variants | null>(null);
+  const [guide, setGuide] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
+  useEffect(() => { void loadVariants(slug).then(setVariants); }, [slug]);
   useEffect(() => { load(slug).then(d => { setData(d); setArrived(d?.arrivedAt ?? -1); }, () => setData(null)); }, [slug]);
 
   if (data === undefined) return <main class="screen stack"><Skeleton h={40} w="60%" /><Skeleton h={420} r={26} /></main>;
@@ -64,6 +69,7 @@ export function JourneyScreen() {
     <header class="journey__top">
       <button type="button" class="journey__back" aria-label="Zurück zu Heute" onClick={() => navigate("home")}><ChevronLeft aria-hidden="true" /></button>
       <div><h1 class="journey__title">{journey.title} {journey.side}</h1><p class="journey__sub">{journey.from}: {p.reached} von {n} Orten</p></div>
+      {variants && <button type="button" class="journey__guide" onClick={() => setGuide(true)}><BookOpen aria-hidden="true" />Varianten</button>}
     </header>
     <div class="journey__scroll" ref={scroller}>
       <div class="journey__map">
@@ -97,6 +103,7 @@ export function JourneyScreen() {
         <Button variant="primary" size="lg" block icon={<Play />} onClick={() => void startTraining()}>Training starten</Button>
       </>}
     </section>
+    {guide && variants && <Sheet open onClose={() => setGuide(false)} title="Varianten"><VariantGuide data={variants} /></Sheet>}
     {sheet !== null && <PlaceSheet journey={journey} progress={p} index={sheet} onClose={() => setSheet(null)} />}
   </main>;
 }

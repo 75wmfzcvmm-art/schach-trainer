@@ -15,3 +15,4 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Design-Vorgaben: `docs/superpowers/specs/2026-12-09-design-politur-design.md`, Marke in `docs/brand/`.
 
 - Training: Unter der Überschrift sagt ein Satz vor dem Zug, was gefragt ist (`taskSentence` in `core/labels.ts`, je Kartentyp; bei `works: false` ohne Lösung zu verraten).
+- Reise: Knopf „Varianten“ öffnet ein Blatt mit Zug-Landkarte und Steckbriefen (`components/VariantGuide.tsx`, Laden und Prüfen in `ui/variants.ts`). Daten: `public/notes/<slug>.variants.json` vom Karten-Chat; fehlt die Datei, gibt es keinen Knopf. `verwechslung` steht hinter „Nicht verwechseln mit …“.
