@@ -8,7 +8,7 @@ import { playSound } from "../../core/audio";
 import { claimDailyCelebration } from "../../core/celebration";
 import { haptic, syncVibrationSetting } from "../../core/haptics";
 import { ATTEMPTS, REPLAY_MS, REPLAY_TOTAL_MS, REPLY_DELAY_MS } from "../../core/config";
-import { TASK_LABEL } from "../../core/labels";
+import { TASK_LABEL, taskSentence } from "../../core/labels";
 import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
 import { mistakeSummary } from "../../core/mistakes";
 import { SessionQueue } from "../../core/scheduler";
@@ -602,6 +602,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         <h1 class="title-md">{germanName(card.variation || card.openingName)}</h1>
         </div>
       </header>
+      {phase !== "solved" && phase !== "shown" && <p class="train__task" data-testid="task">{taskSentence(card)}</p>}
       <div class="train__board">
         <div class="train__brett">
           <Board fen={view.fen} orientation={card.side} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}

@@ -13,3 +13,5 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Hell und dunkel prüfen, Zielbreite 390 px.
 - Texte sind Deutsch, Anrede „du“.
 - Design-Vorgaben: `docs/superpowers/specs/2026-12-09-design-politur-design.md`, Marke in `docs/brand/`.
+
+- Training: Unter der Überschrift sagt ein Satz vor dem Zug, was gefragt ist (`taskSentence` in `core/labels.ts`, je Kartentyp; bei `works: false` ohne Lösung zu verraten).
