@@ -66,13 +66,14 @@ export function Geschenk({ onShop, onOpened }: { onShop: () => void; onOpened?: 
  * Karte für „Heute“ und den Abschluss: kündigt das Geschenk an (vor dem ersten Training)
  * oder lässt es öffnen (danach). Nach dem Öffnen verschwindet sie.
  */
-export function GeschenkKarte({ onShop, announce = true }: { onShop: () => void; announce?: boolean }) {
+/** nur: auf „Heute“ steht das fällige Geschenk oben (ein Tipp), die Ankündigung unten als Hinweis. */
+export function GeschenkKarte({ onShop, announce = true, nur }: { onShop: () => void; announce?: boolean; nur?: "faellig" | "angekuendigt" }) {
   const [stand, setStand] = useState<"leer" | "angekuendigt" | "faellig">("leer");
   const [open, setOpen] = useState(false);
   useEffect(() => {
     loadBlitze().then(b => setStand(geschenkFaellig(b) ? "faellig" : geschenkAngekuendigt(b) ? "angekuendigt" : "leer"), () => undefined);
   }, []);
-  if (stand === "leer" || (stand === "angekuendigt" && !announce)) return null;
+  if (stand === "leer" || (stand === "angekuendigt" && !announce) || (nur && stand !== nur)) return null;
   return (
     <>
       <section class={`geschenk-karte${stand === "faellig" ? " geschenk-karte--faellig" : ""}`}>

@@ -161,3 +161,13 @@ describe("alternatives belong to their own step", () => {
     expect(s.play("f3e5").kind).toBe("wrong");
   });
 });
+
+test("merkt sich die in der Aufgabe gespielten Züge samt Gegenantwort", () => {
+  const s = new CardSession(example.cards[0] as Card);
+  s.start();
+  expect(s.played()).toEqual([]);
+  s.play((example.cards[0] as Card).solution[0]);
+  expect(s.played()).toEqual((example.cards[0] as Card).solution.slice(0, 2));
+  s.start();
+  expect(s.played()).toEqual([]);
+});

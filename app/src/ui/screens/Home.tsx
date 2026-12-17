@@ -112,7 +112,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         <Button variant="ghost" size="sm" icon={<ChartNoAxesColumn />} onClick={onProgress} class="home__progress">Fortschritt ansehen</Button>
       )}
       <StorageNotice />
-      {data.active.length > 0 && onShop && <GeschenkKarte onShop={onShop} />}
+      {data.active.length > 0 && onShop && <GeschenkKarte onShop={onShop} nur="faellig" />}
 
       {data.active.length === 0 ? (
         <div class="panel panel--hero">
@@ -138,6 +138,8 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
           <Button variant="secondary" block icon={<Sparkles />} onClick={onOpenings}>Mehr Eröffnungen wählen</Button>
         </section>
       )}
+
+      {data.active.length > 0 && onShop && <GeschenkKarte onShop={onShop} nur="angekuendigt" />}
 
       {data.active.length > 0 && data.lessons && data.lessons.done < data.lessons.total && (
         <section class="panel row row--between">

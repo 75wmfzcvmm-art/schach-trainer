@@ -20,6 +20,7 @@ export function cardLine(card: Card): { startFen: string; moves: string[] } {
 export class CardSession {
   private game = new Chess();
   private step = 0;
+  private moves: string[] = [];
   private outcome: Result = "correct";
   private misses = 0;
   private stepMiss = 0;
@@ -35,6 +36,7 @@ export class CardSession {
     this.game = new Chess(startFen);
     for (const m of replay) applyUci(this.game, m);
     this.step = 0;
+    this.moves = [];
     this.outcome = "correct";
     this.misses = 0;
     this.stepMiss = 0;
@@ -85,6 +87,7 @@ export class CardSession {
       applyUci(this.game, reply);
       this.step++;
     }
+    this.moves = [...this.moves, applied, ...(reply ? [reply] : [])];
     this.stepMiss = 0;
     return { reply, done: this.step >= this.card.solution.length, fen: this.game.fen(), applied };
   }
@@ -115,6 +118,8 @@ export class CardSession {
   }
 
   solution(): string[] { return this.card.solution; }
+  /** In dieser Aufgabe schon gespielte Züge (eigene und Gegenantworten), für die Zugliste. */
+  played(): string[] { return this.moves; }
   result(): Result { return this.outcome; }
   /** Fehlversuche in dieser Karte (die Stellung bleibt dabei stehen). */
   get mistakes(): number { return this.misses; }

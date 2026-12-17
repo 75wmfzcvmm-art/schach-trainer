@@ -16,3 +16,6 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 
 - Training: Unter der Überschrift sagt ein Satz vor dem Zug, was gefragt ist (`taskSentence` in `core/labels.ts`, je Kartentyp; bei `works: false` ohne Lösung zu verraten).
 - Reise: Knopf „Varianten“ öffnet ein Blatt mit Zug-Landkarte und Steckbriefen (`components/VariantGuide.tsx`, Laden und Prüfen in `ui/variants.ts`). Daten: `public/notes/<slug>.variants.json` vom Karten-Chat; fehlt die Datei, gibt es keinen Knopf. `verwechslung` steht hinter „Nicht verwechseln mit …“.
+- Training: „Weiter“ läuft über `next()` (genau einmal, auch bei Doppeltipp; aus `shown` zählt die Karte als falsch). Beim Vorspielen der Lösung gibt es „Überspringen“. Kein Erfolgston nach gezeigter Lösung.
+- Training: Vorspielen mit `replaySteps` (Anfangszüge zügiger, letzte zwei in Ruhe). Gambi sagt am Anfang die Aufgabe, die Variantenidee beim ersten Mal unter „Warum?“ (goldener Punkt am Knopf, nicht in der Blase – sonst rutscht „Weiter“ unter den Rand); kurzes Lob nach richtigem Zwischenzug. Zugliste zeigt auch die schon gespielten Aufgabenzüge (`CardSession.played()`).
+- Heute: fälliges Geschenk oben, Ankündigung unter dem Training (`GeschenkKarte nur=…`). Shop hat Zurück-Knopf. Einstellungen: „Trickaufgaben“ statt „Anteil geht nicht“, Grundlagen als eigene Zeile.

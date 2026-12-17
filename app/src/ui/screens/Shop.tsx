@@ -1,4 +1,5 @@
 /** Shop (Entwurf entwurf/figuren/shop.html): Skins für einzelne eigene Figuren kaufen, an- und ablegen. */
+import { ChevronLeft } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { loadBlitze, schaetzung } from "../../core/blitze";
 import { dayKey } from "../../core/progress";
@@ -9,6 +10,7 @@ import { Button } from "../components/Button";
 import { toast } from "../components/Feedback";
 import { BLITZ_TEXT } from "../components/Geschenk";
 import { skinSvg, type SkinId } from "../skins/art";
+import { navigate } from "../router";
 
 type Estimate = { proKarte: number; proWoche: number } | null;
 const FILES = "abcdefgh";
@@ -81,12 +83,14 @@ export function ShopView({ balance, total, skins, estimate, onBuy, onWear, onTak
   return (
     <main class="screen shop">
       <header class="shop__kopf">
-        <h1 class="title-xl">Shop</h1>
+        <button type="button" class="icon-btn" aria-label="Zurück zu Heute" onClick={() => navigate("home")}><ChevronLeft /></button>
+        <h1 class="title-xl grow">Shop</h1>
         <div class="shop__konto">
           <BlitzZahl n={balance} label="Blitze Guthaben" class="shop__guthaben" />
           <span class="shop__gesamt blitz num" role="img" aria-label={`${zahl(total)} Blitze insgesamt gesammelt`}><BlitzIcon />{zahl(total)} insgesamt gesammelt</span>
         </div>
       </header>
+      <p class="faint shop__text">{BLITZ_TEXT}</p>
       <div class="shop__brett" role="group" aria-label="Deine Figuren">
         {files.map((f, i) => cell(`${f}2`, i % 2 === 0))}
         {files.map((f, i) => cell(`${f}1`, i % 2 === 1))}
@@ -97,7 +101,6 @@ export function ShopView({ balance, total, skins, estimate, onBuy, onWear, onTak
           {side === "white" ? "Als Schwarz ansehen" : "Als Weiß ansehen"}
         </button>
       </div>
-      <p class="faint shop__text">{BLITZ_TEXT}</p>
       <section class="shop__liste">
         <h2 class="title-md">{platzName(sel)}</h2>
         <div class="shop__skins">

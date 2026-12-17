@@ -42,7 +42,7 @@ test("limits are enforced", async () => {
   await saveSettings({ ...DEFAULT_SETTINGS, newPerDay: 50, failRatio: 0 });
   render(<SettingsScreen />);
   fireEvent.click(await screen.findByRole("button", { name: "Neue Karten pro Tag: mehr" }));
-  fireEvent.click(screen.getByRole("button", { name: "Anteil „geht nicht“: weniger" }));
+  fireEvent.click(screen.getByRole("button", { name: "Trickaufgaben: weniger" }));
   await new Promise(r => setTimeout(r, 30));
   const s = await loadSettings();
   expect(s.newPerDay).toBe(50);
@@ -122,7 +122,7 @@ test("learning plan selects and saves daily minutes and opens basics", async () 
 
 test("the 'geht nicht' share explains itself in one short line", async () => {
   render(<SettingsScreen />);
-  expect(await screen.findByText("Ähnliche Stellungen, in denen der gewohnte Zug nicht klappt.")).toBeTruthy();
+  expect(await screen.findByText("Stellungen, die bekannt aussehen – aber der gewohnte Zug klappt hier nicht. So viel Prozent deiner Karten.")).toBeTruthy();
 });
 
 test("data section offers deleting all data and chess.com field explains what is sent", async () => {

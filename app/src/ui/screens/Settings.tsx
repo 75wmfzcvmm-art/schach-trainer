@@ -74,10 +74,13 @@ export function SettingsScreen() {
                 aria-pressed={minutesOf(s) === minutes} onClick={() => update(planFor(minutes))}>{minutes} Min.</Button>)}
             </div>
           </div>
+          <Stepper label="Spielstärke" hint="Puzzles und neue Varianten richten sich danach. Steigt von selbst, wenn du gut löst." value={s.strength} min={600} max={2400} step={100} onChange={v => update({ strength: v })} />
           <Switch label="Anfänger-Modus (Begriffe erklären)" checked={s.experience === "beginner"}
             onChange={v => update({ experience: v ? "beginner" : "known" })} />
-          <Stepper label="Spielstärke" hint="Puzzles und neue Varianten richten sich danach. Steigt von selbst, wenn du gut löst." value={s.strength} min={600} max={2400} step={100} onChange={v => update({ strength: v })} />
-          <Button variant="secondary" block onClick={() => navigate("basics")}>Grundlagen ansehen</Button>
+          <div class="setting">
+            <span class="setting__label">Grundlagen<small class="faint">Die wichtigsten Schachideen in kurzen Lektionen.</small></span>
+            <Button variant="secondary" size="sm" aria-label="Grundlagen ansehen" onClick={() => navigate("basics")}>Ansehen</Button>
+          </div>
         </div>
       </section>
 
@@ -88,7 +91,7 @@ export function SettingsScreen() {
           <Stepper label="Neue Karten pro Tag" hint="Weniger, wenn viele Wiederholungen anstehen." value={s.newPerDay} min={LIMITS.newPerDay[0]} max={LIMITS.newPerDay[1]} onChange={v => update({ newPerDay: v })} />
           <Switch label="Training an mich anpassen" hint="Zugzy passt Tempo, Hilfen und Blitze an dein Training an." checked={s.adaptive}
             onChange={v => update({ adaptive: v })} />
-          <Stepper label="Anteil „geht nicht“" hint="Ähnliche Stellungen, in denen der gewohnte Zug nicht klappt." value={s.failRatio} min={LIMITS.failRatio[0]} max={LIMITS.failRatio[1]} step={0.05} format={pct} onChange={v => update({ failRatio: v })} />
+          <Stepper label="Trickaufgaben" hint="Stellungen, die bekannt aussehen – aber der gewohnte Zug klappt hier nicht. So viel Prozent deiner Karten." value={s.failRatio} min={LIMITS.failRatio[0]} max={LIMITS.failRatio[1]} step={0.05} format={pct} onChange={v => update({ failRatio: v })} />
           <Switch label="Zeitmodus" hint="Zu langsam gelöst zählt als „schwer“." checked={s.timeMode} onChange={v => update({ timeMode: v })} />
           {s.timeMode && <Stepper label="Zeit pro Karte" value={s.timeLimitSec} min={LIMITS.timeLimitSec[0]} max={LIMITS.timeLimitSec[1]} step={5} format={v => `${v} s`} onChange={v => update({ timeLimitSec: v })} />}
           <Stepper label="Zugtempo" wide value={s.moveSpeed} min={1} max={MOVE_SPEEDS.length} format={v => MOVE_SPEEDS[v - 1].label} onChange={v => update({ moveSpeed: v })} />

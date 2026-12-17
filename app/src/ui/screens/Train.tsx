@@ -107,6 +107,13 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 /** Kurze Wege in lesbarem Tempo, lange schneller – zusammen etwa 6 s. */
 export const replayStepMs = (n: number, base = REPLAY_MS, total = REPLAY_TOTAL_MS) => Math.min(base, total / Math.max(1, n));
+/** Pausen je Zug beim Vorspielen: die bekannten Anfangszüge zügiger, die letzten zwei (was gerade passiert ist) in Ruhe. */
+const CALM_PLIES = 2, EARLY_FACTOR = 0.6;
+export function replaySteps(n: number, base = REPLAY_MS, total = REPLAY_TOTAL_MS): number[] {
+  const calm = Math.min(n, CALM_PLIES), early = n - calm;
+  const fast = Math.min(base * EARLY_FACTOR, Math.max(0, total - calm * base) / Math.max(1, early));
+  return Array.from({ length: n }, (_, i) => (i < early ? Math.floor(fast) : base));
+}
 
 /** Zugmöglichkeiten der Seite am Zug – für das freie Weiterziehen nach dem Lösen. */
 function freeDests(fen: string): { color: "white" | "black"; dests: Map<string, string[]> } | null {
@@ -150,6 +157,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const ownTo = useRef<string | undefined>(undefined);
   const [badge, setBadge] = useState<{ square: string; kind: BadgeKind } | null>(null);
   const [arrows, setArrows] = useState<BoardProps["arrows"]>([]);
+  const [ideaNew, setIdeaNew] = useState(false);
   const [coach, setCoach] = useState<{ mood: Mood; text: string }>({ mood: "neutral", text: "" });
   const [review, setReview] = useState<string | null>(null);
   const [combo, setCombo] = useState(deps.initialCombo ?? 0);
@@ -185,16 +193,16 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setCoach({ mood: "neutral", text: r.replay.length > 2 ? "So entsteht die Stellung …" : pickPhrase("neutral") });
     let f = r.startFen;
     show(f);
-    const step = replayStepMs(r.replay.length, replayMs, deps.replayTotalMs ?? REPLAY_TOTAL_MS);
-    for (const m of r.replay) {
-      await sleep(step);
+    const steps = replaySteps(r.replay.length, replayMs, deps.replayTotalMs ?? REPLAY_TOTAL_MS);
+    for (const [i, m] of r.replay.entries()) {
+      await sleep(steps[i]);
       if (t !== token.current) return;
       const a = after(f, m);
       f = a.fen;
       show(f, m);
       playSound(a.capture ? "capture" : "move");
     }
-    await sleep(step);
+    await sleep(replayMs);
     if (t !== token.current) return;
     startPlay(s, r.taskFen, r.replay.at(-1));
   }
@@ -204,19 +212,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     opponentMove.current = s.card.setupMove ? { fen: s.card.fen, uci: s.card.setupMove } : null;
     setPhase("play");
     setCardStart(Date.now());
-    // Gambi kündigt an, worum es geht – ohne die Lösung zu verraten.
-    // Beim ersten Mal je Variante erklärt Gambi stattdessen die Idee dahinter.
+    // Gambi kündigt an, worum es geht – ohne die Lösung zu verraten. Die Idee der Variante kommt nach dem Lösen.
     // Bei Motiven (Taktik mitten in der Partie) zählt das Thema, nicht der Eröffnungsplan.
     const intro = s.card.type === "motif" ? motifIntro(s.card.themes) : null;
     if (intro) {
       setCoach({ mood: "neutral", text: intro });
-      return;
-    }
-    const idea = deps.idea?.(s.card);
-    const ideaText = idea?.variation ?? idea?.plan;
-    if (ideaText && !ideasShown.current.has(ideaText)) {
-      ideasShown.current.add(ideaText);
-      setCoach({ mood: "neutral", text: ideaText });
       return;
     }
     setCoach({ mood: "neutral", text: say(`start_${s.card.type}` as PhraseCategory) || pickPhrase("neutral") });
@@ -224,6 +224,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
 
   async function load() {
     setFree(null);
+    setIdeaNew(false);
     setWhy(null);
     const c = queue.current.next(deps.exists);
     if (!c) {
@@ -277,6 +278,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   /** „Warum dieser Zug?“: Engine-Erklärung zum ersten eigenen Zug, dazu Plan und Idee. */
   function openWhy() {
     if (!card) return;
+    setIdeaNew(false);
     if (!deps.why) { setWhy("open"); return; }
     setWhy("loading");
     const t = token.current;
@@ -348,10 +350,12 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     const intended = after(before, shown);
     show(intended.fen, shown);
     setBadge({ square: shown.slice(2, 4), kind: res.kind === "playable" ? "playable" : "correct" });
-    playSound(intended.capture ? "capture" : "move");
-    // Der lösende Zug vibriert einmal als Erfolg (in solved), nicht zusätzlich als Zug.
+    // Der lösende Zug klingt und vibriert einmal als Erfolg (in solved), nicht zusätzlich als Zug.
+    if (!res.done) playSound(intended.capture ? "capture" : "move");
     if (!res.done) haptic("move");
     if (res.kind === "playable") setCoach({ mood: "neutral", text: `${say("alternative")} (${sanOf(before, expected)})` });
+    // Zwischenzug richtig: kurz loben, damit man weiß, dass es weitergeht (Linien erklären stattdessen den Zug).
+    else if (res.kind === "correct" && !res.done && card.type !== "line") setCoach({ mood: "happy", text: say("correct") });
     // Linien: Gambi erklärt den eigenen Zug als Antwort auf den Gegnerzug.
     if (res.kind === "correct" && card.type === "line" && deps.note) {
       const own = deps.note(before, shown);
@@ -414,8 +418,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         if (n > 0) { setGain(g => ({ n, key: (g?.key ?? 0) + 1, square })); setBalance(b => b + n); }
       }, () => undefined);
     }
-    playSound("correct");
-    haptic("success");
+    // Mit gezeigter Lösung oder nachgespielt zählt die Karte als falsch – dann kein Erfolgston.
+    if (!practice && !session.revealed) { playSound("correct"); haptic("success"); }
     // Kein automatischer Wechsel: „Weiter“ führt zur nächsten Karte, vorher kann man die Züge durchblättern.
     if (!card.works && card.pattern) {
       setCoach({ mood: "happy", text: `Richtig! Hier funktioniert ${toGermanSan(card.pattern)} nicht.` });
@@ -424,6 +428,14 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       if (practice || session.revealed) setCoach({ mood: "happy", text: say("solved_after_help") });
       else if (streak >= 3) setCoach({ mood: "cheer", text: say("combo") });
       else setCoach({ mood: result === "correct" ? "cheer" : "happy", text: say("correct") });
+      // Beim ersten Mal je Variante: die Idee dahinter steht unter „Warum?“ – ein Punkt am Knopf zeigt es an.
+      // (Nicht in Gambis Blase: sonst rutscht „Weiter“ auf kleinen Handys unter den Rand.)
+      const idea = card.type === "motif" ? null : deps.idea?.(card);
+      const ideaText = idea?.variation ?? idea?.plan;
+      if (ideaText && !ideasShown.current.has(ideaText)) {
+        ideasShown.current.add(ideaText);
+        setIdeaNew(true);
+      }
     }
     if (first) {
       const pending = deps.grade(card, result, Date.now() - cardStart, {
@@ -521,8 +533,34 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       show(f, m);
       playSound(a.capture ? "capture" : "move");
     }
+    solutionShown();
+  }
+
+  function solutionShown() {
     setPhase("shown");
     setCoach({ mood: "neutral", text: `${card?.explain ? `${card.explain} ` : ""}Jetzt du – spiel es selbst nach.` });
+  }
+
+  /** Lösung nicht abwarten: gleich die Endstellung zeigen. */
+  function skipSolution() {
+    if (!session || phaseRef.current !== "showing") return;
+    token.current++;
+    let f = taskFen, last: string | undefined;
+    for (const m of session.solution()) { f = after(f, m).fen; last = m; }
+    show(f, last);
+    solutionShown();
+  }
+
+  /** Zur nächsten Karte – genau einmal, auch bei schnellem Doppeltipp. */
+  function next() {
+    const p = phaseRef.current;
+    if (p !== "solved" && p !== "shown") return;
+    // Lösung gesehen, aber nicht nachgespielt: zählt wie nachgespielt als falsch.
+    if (p === "shown") void solved(true);
+    setPhase("busy");
+    token.current++;
+    setReview(null);
+    void load();
   }
 
   function practice() {
@@ -555,7 +593,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const canMove = phase === "play" || phase === "practice";
   const timeFrac = deps.timeLimitMs && phase === "play" ? Math.min(1, (now - cardStart) / deps.timeLimitMs) : 0;
   // Zugfolge einzeilig: bei langen Partien nur das Ende (das Brett zeigt den Rest)
-  const allMoves = card.type === "line" ? "" : formatMoves([...card.history, ...(card.setupMove ? [card.setupMove] : [])], card.history.length ? undefined : card.fen);
+  // Zugliste wächst mit: Vorgeschichte, Gegnerzug und die in der Aufgabe schon gespielten Züge.
+  const allMoves = card.type === "line" ? "" : formatMoves([...card.history, ...(card.setupMove ? [card.setupMove] : []), ...session.played()], card.history.length ? undefined : card.fen);
   const tokens = allMoves.split(" ").filter(Boolean);
   const history = tokens.length > 9 ? `… ${tokens.slice(-9).join(" ")}` : allMoves;
   // Nach dem Lösen (oder gezeigter Lösung) lassen sich alle Züge der Karte durchblättern.
@@ -638,6 +677,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       <div class="train__coach"><Coach mood={coach.mood} text={coach.text || " "} glossary={deps.beginner} /></div>
       <div class="train__actions">
         {phase === "replay" && <Button size="lg" block icon={<SkipForward />} onClick={skip}>Überspringen</Button>}
+        {phase === "showing" && <Button size="lg" block icon={<SkipForward />} onClick={skipSolution}>Überspringen</Button>}
         {(phase === "play") && card.history.length > 0 && <Button variant="ghost" icon={<RotateCcw />} onClick={replayAgain}>Nochmal ansehen</Button>}
         {phase === "wrong" && (
           <div class="action-row">
@@ -654,9 +694,9 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         {(phase === "shown" || phase === "solved") && (
           <div class="action-row">
             {phase === "shown"
-              ? <Button variant="primary" size="lg" block onClick={practice}>Selbst nachspielen</Button>
-              : <Button variant="success" size="lg" block onClick={() => { token.current++; setReview(null); load(); }}>Weiter</Button>}
-            {canExplain && <Button size="lg" icon={<HelpCircle />} aria-label="Warum dieser Zug?" onClick={openWhy}>Warum?</Button>}
+              ? <><Button variant="primary" size="lg" block onClick={practice}>Selbst nachspielen</Button><Button size="lg" onClick={next}>Weiter</Button></>
+              : <Button variant="success" size="lg" block onClick={next}>Weiter</Button>}
+            {canExplain && <Button size="lg" icon={<HelpCircle />} aria-label={ideaNew ? "Warum dieser Zug? Neu: Idee der Variante" : "Warum dieser Zug?"} class={ideaNew ? "btn--neu" : undefined} onClick={openWhy}>Warum?</Button>}
           </div>
         )}
       </div>

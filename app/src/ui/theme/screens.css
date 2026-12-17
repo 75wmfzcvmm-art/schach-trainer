@@ -63,7 +63,7 @@
 }
 
 /* ---------- Heute ---------- */
-.home__num { font-size: 46px; font-weight: 900; line-height: 1; color: var(--coral-text); }
+.home__num { font-size: 46px; font-weight: 900; line-height: 1; color: var(--brass-text); }
 .home__time { display: flex; align-items: baseline; justify-content: center; gap: 6px; padding-top: 6px; }
 .home__hint { text-align: center; font-size: 14px; margin-top: -8px; }
 /* Sicherungs-Hinweis: eine unaufdringliche Zeile statt eines Panels */

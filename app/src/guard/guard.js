@@ -55,9 +55,11 @@
     return Promise.all([sw, cs]).then(function () { location.reload(); });
   }
 
-  function rescue(reason) {
-    if (W.__guardShown) return;
+  var onlySlow = false;
+  function rescue(reason, slow) {
+    if (W.__guardShown) { onlySlow = onlySlow && !!slow; return; }
     W.__guardShown = true;
+    onlySlow = !!slow;
     var box = document.createElement("div");
     box.id = "rescue";
     box.setAttribute("style", "position:fixed;inset:0;z-index:9999;background:#0a1322;color:#eef2f8;font:16px/1.5 system-ui,-apple-system,sans-serif;padding:48px 24px;display:flex;flex-direction:column;gap:16px;max-width:520px;margin:0 auto");
@@ -74,10 +76,17 @@
     document.getElementById("rescue-repair").onclick = function () { repair(); };
   }
 
-  W.__guard = { rescue: rescue, collect: collect, repair: repair };
+  // Die App ist doch noch gestartet: ein reiner Zeit-Hinweis (langsames Gerät oder Netz) verschwindet wieder.
+  function mounted() {
+    W.__appMounted = true;
+    var box = document.getElementById("rescue");
+    if (box && onlySlow) { box.remove(); W.__guardShown = false; }
+  }
+
+  W.__guard = { rescue: rescue, collect: collect, repair: repair, mounted: mounted };
   W.addEventListener("error", function (e) { if (!W.__appMounted) rescue(e.message || "Fehler beim Start"); });
   W.addEventListener("unhandledrejection", function (e) {
     if (!W.__appMounted) rescue(String((e.reason && e.reason.message) || e.reason || "Fehler beim Start"));
   });
-  setTimeout(function () { if (!W.__appMounted) rescue("Die App hat nach 10 Sekunden nicht gestartet."); }, 10000);
+  setTimeout(function () { if (!W.__appMounted) rescue("Die App hat nach 10 Sekunden nicht gestartet.", true); }, 10000);
 })();

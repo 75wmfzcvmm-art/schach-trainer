@@ -273,11 +273,14 @@ describe("Train", () => {
     await waitFor(() => expect(screen.getByText("Zweite Karte")).toBeTruthy());
   });
 
-  test("the variation idea opens the card the first time this variation comes", async () => {
+  test("die Idee der Variante kommt nach dem Lösen, vorher sagt Gambi die Aufgabe", async () => {
     const idea = vi.fn(() => ({ plan: "Plan der Eröffnung.", variation: "Idee dieser Variante." }));
     render(<Train cards={[trap]} deps={deps({ idea })} />);
     await waitFor(() => expect(movable()).toBe(true));
-    expect(screen.getByRole("status").textContent).toContain("Idee dieser Variante.");
+    expect(screen.getByRole("status").textContent).not.toContain("Idee dieser Variante.");
+    move("f3d4"); await waitFor(() => expect(movable()).toBe(true)); move("e1g1");
+    fireEvent.click(await screen.findByRole("button", { name: /Neu: Idee der Variante/ }));
+    expect(await screen.findByText(/Idee dieser Variante\./)).toBeTruthy();
     expect(idea).toHaveBeenCalledWith(trap);
   });
 
@@ -289,7 +292,7 @@ describe("Train", () => {
     move("f3d4");
     await waitFor(() => expect(movable()).toBe(true));
     move("e1g1");
-    fireEvent.click(await screen.findByRole("button", { name: "Warum dieser Zug?" }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Warum dieser Zug\?/ }));
     expect(await screen.findByText("Jetzt droht Lxf7+ – das gewinnt einen Bauern.")).toBeTruthy();
     expect(screen.getByText("Plan der Eröffnung.")).toBeTruthy();
     const first = trap.solution[0];
@@ -304,7 +307,7 @@ describe("Train", () => {
     await waitFor(() => expect(movable()).toBe(true));
     move("e1g1");
     await screen.findByRole("button", { name: "Weiter" });
-    expect(screen.queryByRole("button", { name: "Warum dieser Zug?" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Warum dieser Zug\?/ })).toBeNull();
   });
 
   test("after solving you can step through all moves of the card", async () => {
@@ -742,7 +745,17 @@ describe("Train", () => {
   });
 });
 
-import { replayStepMs } from "../src/ui/screens/Train";
+import { replayStepMs, replaySteps } from "../src/ui/screens/Train";
+
+test("Vorspielen: bekannte Anfangszüge zügiger, die letzten zwei Züge in Ruhe", () => {
+  const d = replaySteps(12);
+  expect(d.slice(-2)).toEqual([800, 800]);                     // was gerade passiert ist, sieht man in Ruhe
+  expect(Math.max(...d.slice(0, -2))).toBeLessThan(800);       // davor etwas schneller …
+  expect(Math.min(...d.slice(0, -2))).toBeGreaterThanOrEqual(400); // … aber nicht zu schnell
+  expect(d.reduce((a, b) => a + b, 0)).toBeLessThan(12 * 800);
+  expect(replaySteps(2)).toEqual([800, 800]);
+  expect(replaySteps(40).reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(12000);
+});
 
 test("plays short paths at a readable pace and long paths faster, within about 12 s", () => {
   expect(replayStepMs(4)).toBe(800);              // „Normal“: ruhiger als früher (350 ms)

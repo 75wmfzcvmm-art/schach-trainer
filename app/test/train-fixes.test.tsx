@@ -1,0 +1,86 @@
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/preact";
+import { describe, expect, test, vi } from "vitest";
+import example from "../../schema/fixtures/example-pack.json";
+import type { BoardProps } from "../src/ui/components/Board";
+import type { Card } from "../src/core/types";
+import phrases from "../src/data/phrases.json";
+import accent from "../src/data/phrases-accent.json";
+
+const sounds: string[] = [];
+vi.mock("../src/core/audio", async orig => ({ ...(await orig<object>()), playSound: (s: string) => { sounds.push(s); } }));
+const { Train } = await import("../src/ui/screens/Train");
+const { describeThreat } = await import("../src/core/threat");
+
+const trap = example.cards[0] as Card;
+let board: BoardProps;
+function FakeBoard(p: BoardProps) { board = p; return <div data-testid="board" data-movable={p.movable ? "1" : "0"} />; }
+const move = (uci: string) => act(() => board.onMove!(uci.slice(0, 2), uci.slice(2, 4)));
+const movable = () => screen.getByTestId("board").dataset.movable === "1";
+const deps = (over = {}) => ({
+  grade: vi.fn(async () => ({ mastered: false })),
+  threat: vi.fn(async () => ({ arrow: ["d8", "h4"] as [string, string], text: "Der Gegner droht Dh4." })),
+  exists: () => true, onFinish: vi.fn(), replayMs: 5, replyMs: 1, nextMs: 1, Board: FakeBoard, ...over,
+});
+const solve = async () => {
+  await waitFor(() => expect(movable()).toBe(true));
+  move("f3d4"); await waitFor(() => expect(movable()).toBe(true)); move("e1g1");
+};
+
+describe("Fehler aus dem Rundgang", () => {
+  test("nach einem richtigen Zwischenzug lobt Gambi kurz", async () => {
+    render(<Train cards={[trap]} deps={deps()} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    const vorher = screen.getByRole("status").textContent;
+    move("f3d4");
+    await waitFor(() => expect(screen.getByRole("status").textContent).not.toBe(vorher));
+    const lob = phrases.filter(p => p.category === "correct").flatMap(p => [p.text, ...Object.values(accent as Record<string, Record<string, string>>).map(m => m[p.id]).filter(Boolean)]);
+    expect(lob.some(t => screen.getByRole("status").textContent!.includes(t))).toBe(true);
+  });
+
+  test("Doppeltipp auf „Weiter“ überspringt keine Karte", async () => {
+    const zweite = { ...trap, id: "zwei", variation: "Zweite Karte" } as Card;
+    const dritte = { ...trap, id: "drei", variation: "Dritte Karte" } as Card;
+    render(<Train cards={[trap, zweite, dritte]} deps={deps()} />);
+    await solve();
+    const weiter = await screen.findByRole("button", { name: "Weiter" });
+    fireEvent.click(weiter); fireEvent.click(weiter);
+    await waitFor(() => expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/Zweite Karte/));
+  });
+
+  test("beim Vorspielen der Lösung gibt es „Überspringen“, danach auch „Weiter“", async () => {
+    render(<Train cards={[trap, { ...trap, id: "zwei", variation: "Zweite Karte" } as Card]} deps={deps({ replyMs: 400 })} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("d2d3");
+    fireEvent.click(await screen.findByRole("button", { name: "Lösung zeigen" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Überspringen" }));
+    expect(await screen.findByRole("button", { name: "Selbst nachspielen" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
+    await waitFor(() => expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/Zweite Karte/));
+  });
+
+  test("lösender Zug: nur der Erfolgston; nach gezeigter Lösung kein Erfolgston", async () => {
+    sounds.length = 0;
+    render(<Train cards={[trap]} deps={deps()} />);
+    await solve();
+    await screen.findByRole("button", { name: "Weiter" });
+    expect(sounds.slice(-2)).not.toContain("move");
+    expect(sounds.at(-1)).toBe("correct");
+  });
+
+  test("nach gezeigter Lösung und Nachspielen kein Erfolgston", async () => {
+    render(<Train cards={[trap]} deps={deps()} />);
+    await waitFor(() => expect(movable()).toBe(true));
+    move("d2d3");
+    fireEvent.click(await screen.findByRole("button", { name: "Lösung zeigen" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Selbst nachspielen" }, { timeout: 2000 }));
+    sounds.length = 0;
+    await solve();
+    await screen.findByRole("button", { name: "Weiter" });
+    expect(sounds).not.toContain("correct");
+  });
+
+  test("die einfache Gegnerantwort wiederholt Gambis „Der Gegner hat eine Antwort“ nicht", () => {
+    const t = describeThreat("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", [{ moves: ["e7e5"], cp: 0 } as never]);
+    expect(t.text).not.toMatch(/Der Gegner/);
+  });
+});

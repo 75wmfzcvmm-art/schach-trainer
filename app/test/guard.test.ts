@@ -49,3 +49,20 @@ test("rescue export contains old and new data", async () => {
   expect(data.databases["schach-cards"]).toBeUndefined();
   expect((await indexedDB.databases()).map(d => d.name)).not.toContain("schach-cards");
 });
+
+test("startet die App nach dem 10-s-Hinweis doch noch, verschwindet der Hinweis", () => {
+  vi.useFakeTimers();
+  install();
+  vi.advanceTimersByTime(10000);
+  expect(document.querySelector("#rescue")).toBeTruthy();
+  (w.__guard as unknown as { mounted(): void }).mounted();
+  expect(document.querySelector("#rescue")).toBeNull();
+  expect(w.__appMounted).toBe(true);
+});
+
+test("nach einem echten Startfehler bleibt der Hinweis stehen", () => {
+  install();
+  window.dispatchEvent(new ErrorEvent("error", { message: "kaputt" }));
+  (w.__guard as unknown as { mounted(): void }).mounted();
+  expect(document.querySelector("#rescue")).toBeTruthy();
+});

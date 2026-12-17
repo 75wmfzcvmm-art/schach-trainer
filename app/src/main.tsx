@@ -16,7 +16,8 @@ window.addEventListener("error", e => recordError(e.error ?? e.message));
 window.addEventListener("unhandledrejection", e => recordError(e.reason));
 
 render(<App />, document.getElementById("app")!);
-(window as unknown as { __appMounted?: boolean }).__appMounted = true;
+const w = window as unknown as { __appMounted?: boolean; __guard?: { mounted?: () => void } };
+if (w.__guard?.mounted) w.__guard.mounted(); else w.__appMounted = true;
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   import("virtual:pwa-register").then(({ registerSW }) => {

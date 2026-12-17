@@ -16,7 +16,7 @@ export function describeThreat(fen: string, lines: EngineLine[]): { arrow: [stri
   const victim = new Chess(fen).get(move.slice(2, 4) as Square);
   if (victim) return { arrow, text: `Der Gegner droht ${san} und schlägt ${VICTIM[victim.type]}.` };
   if ((cp ?? 0) >= 150) return { arrow, text: `Der Gegner droht ${san} und steht danach klar besser.` };
-  return { arrow, text: `Der Gegner antwortet am besten mit ${san}.` };
+  return { arrow, text: `Er spielt dann am besten ${san}.` };
 }
 
 /** mate > 0: die Seite am Zug setzt matt. 0 = Matt steht bereits auf dem Brett. */
