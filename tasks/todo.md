@@ -56,3 +56,6 @@ Details, Schnittstellen und Tests je Aufgabe: `tasks/plan.md`. Design: `docs/sup
 
 ### Checkpoint D: Fertig
 - [ ] Unabhängiger Review, Funde behoben, Tobias' OK, Merge + Push
+
+## Offen: Oberfläche
+- [x] Felder immer markieren, sobald etwas erklärt wird (erledigt 18.12.2026, Sprechblase nach dem Lösen und „Jetzt du“; Warum?-Blatt über „Am Brett zeigen“): Jede Erklärung zur Karte (Gambis Sprechblase nach dem Lösen, „Jetzt du – spiel es selbst nach“, das Blatt „Warum?“, Drohungen) markiert die genannten Felder und Züge auf dem sichtbaren Brett, nicht nur „Am Brett zeigen“. Wunsch von Tobias, 18.12.2026: Am Ende der Karte waren in den Erklärungen keine Felder markiert. Bausteine: `movesInText` und `squaresInText` (`app/src/core/explainMoves.ts`), `buildWalk` (`app/src/ui/explainWalk.ts`), Board-Props `arrows` und `focus`.

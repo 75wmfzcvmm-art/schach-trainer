@@ -21,7 +21,8 @@ import { say, setVoiceAccent, type PhraseCategory } from "../../core/voice";
 import { accentOf } from "../../core/accent";
 import type { Result } from "../../core/state";
 import type { Card } from "../../core/types";
-import { buildWalk, type WalkStep } from "../explainWalk";
+import { buildWalk, type Arrow, type WalkStep } from "../explainWalk";
+import { movesInText, squaresInText } from "../../core/explainMoves";
 import type { BadgeKind } from "../components/Badge";
 import { Board as RealBoard, type BoardProps } from "../components/Board";
 import { Button } from "../components/Button";
@@ -163,6 +164,9 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [ideaNew, setIdeaNew] = useState(false);
   /** Erklärung am Brett: Schritt i, davon schon `shown` Pfeile sichtbar. */
   const [walk, setWalk] = useState<{ steps: WalkStep[]; i: number; shown: number } | null>(null);
+  /** Markierungen der kurzen Erklärung nach dem Lösen (Pfeile und genannte Felder). */
+  const [explainMarks, setExplainMarks] = useState<{ arrows: Arrow[]; focus: string[] } | null>(null);
+  const walkOpen = useRef(false);
   const [coach, setCoach] = useState<{ mood: Mood; text: string }>({ mood: "neutral", text: "" });
   const [review, setReview] = useState<string | null>(null);
   const [combo, setCombo] = useState(deps.initialCombo ?? 0);
@@ -230,6 +234,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   async function load() {
     setFree(null);
     setWalk(null);
+    walkOpen.current = false;
+    setExplainMarks(null);
     setIdeaNew(false);
     setWhy(null);
     const c = queue.current.next(deps.exists);
@@ -283,11 +289,28 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
 
   /** „Warum dieser Zug?“: Engine-Erklärung zum ersten eigenen Zug, dazu Plan und Idee. */
   /** Schritt i der Erklärung am Brett zeigen: Gambi liest den Teil vor, die Pfeile kommen nacheinander. */
+  function endWalk() {
+    walkOpen.current = false;
+    setWalk(null);
+    setExplainMarks(null);
+  }
   function goWalk(i: number, steps = walk?.steps ?? []) {
     const st = steps[i];
-    if (!st) { setWalk(null); return; }
+    if (!st) { endWalk(); return; }
+    walkOpen.current = true;
+    setExplainMarks(null);
     setWalk({ steps, i, shown: reducedMotion() ? st.arrows.length : Math.min(1, st.arrows.length) });
     setCoach({ mood: "neutral", text: `${st.title}: ${st.text}` });
+  }
+
+  /** Pfeile und Felder aus einem Erklärtext: Züge erst in der aktuellen Stellung, sonst in der Aufgabe. */
+  function marksFromText(text: string, currentFen: string): { arrows: Arrow[]; focus: string[] } | null {
+    const here = movesInText(currentFen, text);
+    const moves = here.length ? here : movesInText(taskFen, text);
+    const arrows = moves.map((m, i): Arrow => ({ from: m.slice(0, 2), to: m.slice(2, 4), color: i === 0 ? "green" : "blue" }));
+    const last = moves.at(-1);
+    const focus = [...new Set([...squaresInText(text), ...(last ? [last.slice(2, 4)] : [])])];
+    return arrows.length || focus.length ? { arrows, focus } : null;
   }
   useEffect(() => {
     if (!walk || walk.shown >= walk.steps[walk.i].arrows.length) return;
@@ -477,6 +500,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (shortExplain && t === token.current) {
       await sleep(deps.explainMs ?? 1600);
       if (t !== token.current) return;
+      if (!walkOpen.current) setExplainMarks(marksFromText(shortExplain, session.fen()));
       const intro = say(card.type === "trap_punish" || card.type === "trap_avoid" ? "explain_trap" : "explain");
       setCoach({ mood: "happy", text: `${intro} ${shortExplain}` });
     }
@@ -559,6 +583,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   function solutionShown() {
     setPhase("shown");
     const kurz = card?.explainParts?.why ?? card?.explain;
+    if (kurz && session && !walkOpen.current) {
+      let f = taskFen;
+      try { for (const m of session.solution()) f = after(f, m).fen; } catch { /* unvollständige Lösung: bisherige Stellung */ }
+      setExplainMarks(marksFromText(kurz, f));
+    }
     setCoach({ mood: "neutral", text: `${kurz ? `${kurz} ` : ""}Jetzt du – spiel es selbst nach.` });
   }
 
@@ -626,7 +655,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const step = walk ? walk.steps[walk.i] : null;
   const line = cardLine(card);
   const cur = nav ?? line.moves.length;
-  const goNav = (i: number) => { setFree(null); setNav(Math.max(0, Math.min(line.moves.length, i))); };
+  const goNav = (i: number) => { setFree(null); setExplainMarks(null); setNav(Math.max(0, Math.min(line.moves.length, i))); };
   const skins = deps.skinsWorn && Object.keys(deps.skinsWorn).length ? { side: card.side, worn: deps.skinsWorn } : undefined;
   let view = { fen, lastMove, badge, arrows };
   if (step) {
@@ -638,7 +667,10 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     for (const m of line.moves.slice(0, nav)) f = after(f, m).fen;
     const lm = line.moves[nav - 1];
     view = { fen: f, lastMove: lm ? [lm.slice(0, 2), lm.slice(2, 4)] : undefined, badge: null, arrows: [] };
+  } else if (reviewing && explainMarks) {
+    view = { ...view, arrows: explainMarks.arrows };
   }
+  const marksFocus = !step && reviewing && !free && nav === null && explainMarks ? explainMarks.focus : [];
 
   return (
     <main class="screen screen--full train">
@@ -673,7 +705,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
             check={new Chess(view.fen).inCheck()}
             movable={canMove ? { color: turn, dests: session.dests() } : reviewing ? freeDests(view.fen) : null}
             onMove={(f, t) => void onMove(f, t)} hint={hintSquares} skins={skins}
-            focus={step && walk!.shown >= step.arrows.length ? step.focus : []} />
+            focus={step && walk!.shown >= step.arrows.length ? step.focus : marksFocus} />
           <SerieRahmen serie={combo} />
           {gain?.square && <BlitzPlus key={gain.key} n={gain.n} {...cell(gain.square, card.side)} />}
         </div>
@@ -721,8 +753,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
           <div class="action-row">
             {walk!.i < walk!.steps.length - 1
               ? <Button variant="primary" size="lg" block onClick={() => goWalk(walk!.i + 1)}>Nächster Schritt ({walk!.i + 2}/{walk!.steps.length})</Button>
-              : <Button variant="primary" size="lg" block onClick={() => setWalk(null)}>Fertig</Button>}
-            {walk!.i < walk!.steps.length - 1 && <Button size="lg" onClick={() => setWalk(null)}>Beenden</Button>}
+              : <Button variant="primary" size="lg" block onClick={endWalk}>Fertig</Button>}
+            {walk!.i < walk!.steps.length - 1 && <Button size="lg" onClick={endWalk}>Beenden</Button>}
           </div>
         )}
         {!step && (phase === "shown" || phase === "solved") && (

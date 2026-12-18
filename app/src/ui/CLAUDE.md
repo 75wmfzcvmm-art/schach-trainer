@@ -22,3 +22,4 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Warum?-Blatt: Erklärteile mit Überschriften (Warum, Was droht, Vorsicht, Was du davon hast), „Nicht verwechseln“ hinter Knopf (`ExplainParts` in Train.tsx).
 - Erklärung am Brett: „Am Brett zeigen“ im Warum?-Blatt führt Teil für Teil durch die Erklärung (`explainWalk.ts`, Züge aus dem Text über `core/explainMoves.ts`); Pfeile kommen nacheinander (rot Gefahr, grün gut, blau Folgezug), Zielfeld mit Ring.
 - Heute rechnet neu, wenn die App aus dem Hintergrund zurückkommt (`refreshOnReturn.ts`); die Minutenzahl enthält erwartete Wiederholungen nach Fehlern und die Zugabe (`estimateMinutes` in core/config.ts).
+- Gambis kurze Erklärung nach dem Lösen und bei „Jetzt du“ markiert genannte Züge (Pfeile) und Felder (Ring) auf dem Brett (`explainMarks` in Train.tsx); beim Durchblättern weg.
