@@ -1,5 +1,6 @@
 import { BookOpen, Check, Download, Play, Shield, Sparkles, ChartNoAxesColumn } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
+import { useRefreshOnReturn } from "../refreshOnReturn";
 import { loadCombo } from "../../core/combo";
 import { loadBlitze } from "../../core/blitze";
 import { BlitzIcon, zahl } from "../components/Blitz";
@@ -217,6 +218,7 @@ export function HomeScreen() {
       loadHome().then(setData);
     }, () => { /* offline: später erneut */ });
   }, []);
+  useRefreshOnReturn(() => void loadHome().then(setData));
   if (!data) return <main class="screen stack"><Skeleton h={40} w="40%" /><Skeleton h={200} r={26} /><Skeleton h={90} r={18} /></main>;
   return <HomeView data={data} onStart={() => void startTraining()} onOpenings={() => navigate("openings")}
     onMore={() => void learnMore()} onProgress={() => navigate("progress")}

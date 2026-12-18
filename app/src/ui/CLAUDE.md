@@ -21,3 +21,4 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Heute: fälliges Geschenk oben, Ankündigung unter dem Training (`GeschenkKarte nur=…`). Shop hat Zurück-Knopf. Einstellungen: „Trickaufgaben“ statt „Anteil geht nicht“, Grundlagen als eigene Zeile.
 - Warum?-Blatt: Erklärteile mit Überschriften (Warum, Was droht, Vorsicht, Was du davon hast), „Nicht verwechseln“ hinter Knopf (`ExplainParts` in Train.tsx).
 - Erklärung am Brett: „Am Brett zeigen“ im Warum?-Blatt führt Teil für Teil durch die Erklärung (`explainWalk.ts`, Züge aus dem Text über `core/explainMoves.ts`); Pfeile kommen nacheinander (rot Gefahr, grün gut, blau Folgezug), Zielfeld mit Ring.
+- Heute rechnet neu, wenn die App aus dem Hintergrund zurückkommt (`refreshOnReturn.ts`); die Minutenzahl enthält erwartete Wiederholungen nach Fehlern und die Zugabe (`estimateMinutes` in core/config.ts).

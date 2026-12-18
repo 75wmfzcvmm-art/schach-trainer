@@ -12,7 +12,7 @@ const base: HomeData = {
 test("shows the estimated minutes first, the card counts below, and starts", () => {
   const onStart = vi.fn();
   render(<HomeView data={base} onStart={onStart} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  expect(screen.getByLabelText("etwa 9 Minuten")).toBeTruthy();       // 18 Karten à 30 s
+  expect(screen.getByLabelText("etwa 14 Minuten")).toBeTruthy();      // 18 Karten, mit erwarteten Wiederholungen und Zugabe
   expect(screen.getByText("8 Wiederholungen · 10 neu")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: /Training starten/ }));
   expect(onStart).toHaveBeenCalled();
