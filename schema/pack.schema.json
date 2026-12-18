@@ -203,6 +203,20 @@
         "explain": {
           "type": "string"
         },
+        "explainParts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["why"],
+          "properties": {
+            "why": { "type": "string" },
+            "threat": { "type": "string" },
+            "caution": { "type": "string" },
+            "gain": { "type": "string" }
+          }
+        },
+        "mixup": {
+          "type": "string"
+        },
         "themes": {
           "type": "array",
           "items": { "type": "string" }

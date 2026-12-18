@@ -3,9 +3,9 @@ from dataclasses import dataclass, field, fields
 
 PACK_VERSION = 4
 
-_CAMEL = {"opening_name": "openingName", "setup_move": "setupMove", "base_id": "baseId", "game_url": "gameUrl"}
+_CAMEL = {"opening_name": "openingName", "setup_move": "setupMove", "base_id": "baseId", "game_url": "gameUrl", "explain_parts": "explainParts"}
 _SNAKE = {v: k for k, v in _CAMEL.items()}
-_OPTIONAL = ("pattern", "game_url", "mistake", "explain", "themes", "rating")
+_OPTIONAL = ("pattern", "game_url", "mistake", "explain", "themes", "rating", "explain_parts", "mixup")
 
 
 @dataclass
@@ -30,6 +30,8 @@ class Card:
     explain: str | None = None       # Was ist hier die Falle/Idee? (ab Format v4)
     themes: list[str] | None = None
     rating: int | None = None
+    explain_parts: dict | None = None   # Teile der Erklärung: why, threat, caution, gain
+    mixup: str | None = None            # Vergleich mit einer ähnlichen Karte („Nicht verwechseln“)
 
 
 def card_to_json(card: Card) -> dict:

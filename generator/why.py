@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import chess
 
@@ -32,6 +32,21 @@ EQUAL_CP = 50                 # darunter gilt die Stellung als ausgeglichen
 class Text:
     text: str
     weak: bool            # kein echter Grund gefunden: Text von Hand schreiben
+    parts: dict[str, str] = field(default_factory=dict)   # why / threat / caution / gain
+    mixup: str | None = None                              # Vergleich mit einer ähnlichen Karte, nur hinter dem Knopf
+
+
+PART_ORDER = ("why", "threat", "caution", "gain")
+
+
+def _assemble(found: dict[str, str | None], mixup: str | None, weak: bool) -> Text:
+    """Teile in fester Reihenfolge, zusammen höchstens EXPLAIN_MAX_CHARS; „Warum“ ist immer dabei."""
+    parts: dict[str, str] = {}
+    for key in PART_ORDER:
+        value = found.get(key)
+        if value and (not parts or len(" ".join([*parts.values(), value])) <= config.EXPLAIN_MAX_CHARS):
+            parts[key] = value
+    return Text(" ".join(parts.values()), weak, parts, mixup)
 
 
 # ---------- Material ----------
@@ -380,14 +395,6 @@ def contrast(card: Card, others: list[Card], engine, depth: int = config.EXPLAIN
 
 
 # ---------- Karten ----------
-def _fit(parts: list[str | None], limit: int = 3) -> str:
-    out: list[str] = []
-    for p in parts:
-        if p and len(out) < limit and len(" ".join(out + [p])) <= config.EXPLAIN_MAX_CHARS:
-            out.append(p)
-    return " ".join(out)
-
-
 def _followup(board: chess.Board, line: list[str]) -> tuple[str, bool] | None:
     """„Nach 8…Sf5 kommt 9.Sa4 – das greift die Dame b6 an.“ und ob der Grund mehr als allgemein ist."""
     if len(line) < 3:
@@ -427,16 +434,9 @@ def _future(card: Card, board: chess.Board, engine, depth: int) -> list[str]:
     return out
 
 
-def _after_colon(reason: str, san: str) -> str:
-    """„6.d4 greift …“ nach „Richtig ist 6.d4:“ ohne den Zug zu wiederholen."""
-    if reason.startswith(f"{san}! – "):
-        return f": {reason.removeprefix(f'{san}! – ')}"
-    rest = reason.removeprefix(san).lstrip("!").strip()
-    return f": Das {rest}" if rest else "."
-
-
-def _lead(card: Card, board: chess.Board, trap: tuple[str, str] | None, engine, depth: int) -> tuple[str, bool]:
-    """Erster Satz und ob er einen echten Grund enthält."""
+def _lead(card: Card, board: chess.Board, trap: tuple[str, str] | None, engine,
+          depth: int) -> tuple[str, str | None, bool]:
+    """Satz „Warum“, Satz „Vorsicht“ (verlockender Fehlzug) und ob ein echter Grund dabei ist."""
     first = card.solution[0]
     san, why = san_de(board, first), _why(board, first, card.solution[1:])
     sac = _sacrifice(board, card.solution)
@@ -448,11 +448,10 @@ def _lead(card: Card, board: chess.Board, trap: tuple[str, str] | None, engine, 
         reason, strong = f"{san}!", False
     if trap:
         bad, ref = trap
-        return f"{bad}? sieht verlockend aus, aber {ref} Richtig ist {san}" \
-               f"{_after_colon(reason, san)}", True
+        return reason, f"{bad}? sieht verlockend aus, aber {ref}", True
     if card.type == "trap_punish" and card.works and card.setup_move:
-        return f"{san_de(chess.Board(card.fen), card.setup_move)}? ist ein Fehler: {reason}", strong
-    return reason, strong
+        return f"{san_de(chess.Board(card.fen), card.setup_move)}? ist ein Fehler: {reason}", None, strong
+    return reason, None, strong
 
 
 def _trap(card: Card, board: chess.Board, tempting: str | None, engine, depth: int) -> tuple[str, str] | None:
@@ -470,7 +469,7 @@ def explain_position(card: Card, others: list[Card], engine, tempting: str | Non
                      depth: int = config.EXPLAIN_DEPTH) -> Text:
     board = _task(card)
     trap = _trap(card, board, tempting, engine, depth)
-    lead, strong = _lead(card, board, trap, engine, depth)
+    lead, caution, strong = _lead(card, board, trap, engine, depth)
     future = _future(card, board, engine, depth)
     follow = _followup(board, card.solution)
     if follow and " Nach " in lead and "Opfer" in lead or "opfer. Nach" in lead:
@@ -482,7 +481,9 @@ def explain_position(card: Card, others: list[Card], engine, tempting: str | Non
     if not future and follow:
         future = [follow[0]]
     weak = not (strong or compare or (follow and follow[1]) or (future and future != [follow and follow[0]]))
-    return Text(_fit([lead, future[0] if future else None, compare] + future[1:]), weak)
+    threat = next((f for f in future if " droht" in f or f.startswith("Danach drohst")), None)
+    gain = next((f for f in future if f != threat), None)
+    return _assemble({"why": lead, "threat": threat, "caution": caution, "gain": gain}, compare, weak)
 
 
 def _targets(text: str) -> set[str]:
@@ -561,8 +562,7 @@ def explain_line_card(card: Card, others: list[Card], engine, depth: int = confi
         threat = (f"Danach drohst du {mine}.".replace(" und gewinnt ", " und gewinnst ") if mine
                   else f"{_color(not me)} droht sonst {theirs}." if theirs else None)
     useful = threat or (later if follow and follow[1] and not strong else None)
-    order = [useful, compare, later] if useful else [compare, later]
-    return Text(_fit(parts + [p for i, p in enumerate(order) if p not in order[:i]]), not (strong or useful))
+    return _assemble({"why": " ".join(parts), "threat": threat, "gain": later}, compare, not (strong or useful))
 
 
 
@@ -577,6 +577,15 @@ def tempting_move(explain: str | None) -> str | None:
     return found[1].translate(_TO_ENGLISH) if found else None
 
 
+def _handwritten(card: dict, mine: dict) -> dict:
+    """Handtext: entweder nur „text“ oder Teile (why, threat, caution, gain) und optional „mixup“."""
+    parts = {k: mine["parts"][k] for k in PART_ORDER if mine.get("parts", {}).get(k)}
+    if not parts:
+        return {**card, "explain": mine["text"]}
+    extra = {"mixup": mine["mixup"]} if mine.get("mixup") else {}
+    return {**card, "explain": " ".join(parts.values()), "explainParts": parts, **extra}
+
+
 def explain_pack(pack: dict, engine, handwritten: dict[str, dict] | None = None,
                  depth: int = config.EXPLAIN_DEPTH) -> tuple[dict, list[str]]:
     """Neues Paket mit neuen Erklärungen (sonst unverändert) und die IDs der Karten ohne echten Grund."""
@@ -585,12 +594,17 @@ def explain_pack(pack: dict, engine, handwritten: dict[str, dict] | None = None,
     out, weak = [], []
     for raw, card in zip(pack["cards"], cards):
         mine = own.get(card.id)
+        base = {k: v for k, v in raw.items() if k not in ("explainParts", "mixup")}
         if mine and mine["move"] == card.solution[0]:
-            out.append({**raw, "explain": mine["text"]})
+            out.append(_handwritten(base, mine))
             continue
         new = (explain_line_card(card, cards, engine, depth) if card.type == "line"
                else explain_position(card, cards, engine, tempting_move(card.explain), depth))
         if new.weak:
             weak.append(card.id)
-        out.append({**raw, "explain": new.text} if new.text else raw)
+        if not new.text:
+            out.append(raw)
+            continue
+        extra = {"explainParts": new.parts} if new.parts else {}
+        out.append({**base, "explain": new.text, **extra, **({"mixup": new.mixup} if new.mixup else {})})
     return {**pack, "cards": out}, weak

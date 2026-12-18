@@ -94,7 +94,7 @@ def test_line_says_where_the_opponent_deviates_and_what_to_answer():
     b = line("b", "e2e4 e7e5 g1f3 g8f6 f3e5")
     text = explain_line_card(a, [a, b], FakeEngine({}), 1).text
     assert text == ("Statt 2…Sf6 spielt Schwarz hier 2…Sc6 und deckt den Bauern e5. Deine Antwort 3.Lc4 zielt auf den "
-                    "schwachen Punkt f7 und entwickelt den Läufer. Nach 2…Sf6 spielst du dagegen 3.Sxe5.")
+                    "schwachen Punkt f7 und entwickelt den Läufer.")
 
 
 def test_line_from_blacks_side_starts_with_whites_move():
@@ -118,7 +118,7 @@ def test_explain_pack_changes_nothing_but_the_text_and_prefers_handwritten_ones(
     assert pack == copy
     assert [c["explain"] for c in new["cards"]][0] == "Von Hand."
     assert "Veraltet" not in new["cards"][1]["explain"]
-    strip = lambda p: [{k: v for k, v in c.items() if k != "explain"} for c in p["cards"]]
+    strip = lambda p: [{k: v for k, v in c.items() if k not in ("explain", "explainParts", "mixup")} for c in p["cards"]]
     assert strip(new) == strip(pack)
 
 
@@ -126,8 +126,9 @@ def test_position_text_is_short_and_explains_the_trap():
     trap = card(type="trap_avoid", fen=BLACKBURNE, solution=["f3d4", "e5d4", "e1g1"])
     engine = FakeEngine({epd(BLACKBURNE): [Line(["f3d4"], 60)], epd(BLACKBURNE, "f3e5"): [Line(["d8g5"], 200)]})
     text = explain_position(trap, [trap], engine, "Nxe5", 1).text
-    assert text.startswith("4.Sxe5? sieht verlockend aus, aber dann kommt 4…Dg5! mit Doppelangriff")
-    assert "Richtig ist 4.Sxd4" in text and len(text) <= config.EXPLAIN_MAX_CHARS
+    assert text.startswith("4.Sxd4 ")
+    assert "4.Sxe5? sieht verlockend aus, aber dann kommt 4…Dg5! mit Doppelangriff" in text
+    assert len(text) <= config.EXPLAIN_MAX_CHARS
 
 
 def test_explain_command_rewrites_texts_and_keeps_the_index_moves(tmp_path):
@@ -176,3 +177,44 @@ def test_recapture_says_what_would_be_missing():
     a = line("a", "c7c6 d2d4 d7d5 e4d5 c6d5", setup_move="e2e4", side="black")
     b = line("b", "c7c6 d2d4 d7d5 e4e5 c8f5", setup_move="e2e4", side="black")
     assert "schlägt zurück, sonst fehlt dir ein Bauer" in explain_line_card(a, [a, b], FakeEngine({}), 1).text
+
+
+# ---------- Teile: Warum / Was droht / Vorsicht / Was du davon hast, Vergleich getrennt ----------
+def test_trap_text_is_split_into_why_and_caution():
+    trap = card(type="trap_avoid", fen=BLACKBURNE, solution=["f3d4", "e5d4", "e1g1"])
+    engine = FakeEngine({epd(BLACKBURNE): [Line(["f3d4"], 60)], epd(BLACKBURNE, "f3e5"): [Line(["d8g5"], 200)]})
+    new = explain_position(trap, [trap], engine, "Nxe5", 1)
+    assert new.parts["why"].startswith("4.Sxd4 ")
+    assert new.parts["caution"].startswith("4.Sxe5? sieht verlockend aus, aber dann kommt 4…Dg5! mit Doppelangriff")
+    assert "Richtig ist" not in new.parts["why"]
+    assert new.text.startswith(new.parts["why"]) and new.parts["caution"] in new.text
+
+
+def test_line_comparison_goes_to_mixup_not_into_the_text():
+    a = line("a", "e2e4 e7e5 g1f3 b8c6 f1c4")
+    b = line("b", "e2e4 e7e5 g1f3 g8f6 f3e5")
+    new = explain_line_card(a, [a, b], FakeEngine({}), 1)
+    assert new.mixup == "Nach 2…Sf6 spielst du dagegen 3.Sxe5."
+    assert new.parts["why"] == ("Statt 2…Sf6 spielt Schwarz hier 2…Sc6 und deckt den Bauern e5. Deine Antwort 3.Lc4 zielt "
+                                "auf den schwachen Punkt f7 und entwickelt den Läufer.")
+    assert "Sxe5" not in new.text
+
+
+def test_explain_pack_writes_parts_and_mixup_but_not_for_handwritten_texts():
+    cards = [line("a", "e2e4 e7e5 g1f3 b8c6 f1c4"), line("b", "e2e4 e7e5 g1f3 g8f6 f3e5")]
+    pack = {"version": 4, "cards": [card_to_json(c) for c in cards]}
+    new, _ = explain_pack(pack, FakeEngine({}), {"b": {"move": "e2e4", "text": "Von Hand."}}, depth=1)
+    a, b = new["cards"]
+    assert a["explainParts"]["why"].startswith("Statt 2…Sf6") and a["mixup"].startswith("Nach 2…Sf6")
+    assert set(a["explainParts"]) <= {"why", "threat", "caution", "gain"}
+    assert b["explain"] == "Von Hand." and "explainParts" not in b and "mixup" not in b
+
+
+def test_handwritten_parts_become_explain_parts_and_mixup():
+    cards = [line("a", "e2e4 e7e5 g1f3 b8c6 f1c4")]
+    pack = {"version": 4, "cards": [card_to_json(c) for c in cards]}
+    own = {"a": {"move": "e2e4", "parts": {"why": "Kurz.", "gain": "Mehr Platz."}, "mixup": "Nicht verwechseln."}}
+    new, _ = explain_pack(pack, FakeEngine({}), own, depth=1)
+    a = new["cards"][0]
+    assert a["explainParts"] == {"why": "Kurz.", "gain": "Mehr Platz."}
+    assert a["explain"] == "Kurz. Mehr Platz." and a["mixup"] == "Nicht verwechseln."

@@ -1,22 +1,853 @@
 {
+ "7a61acef1bbc": {
+  "move": "d1a4",
+  "parts": {
+   "why": "Nach 4…Sb4 greift 5.Da4+ König e8 und Springer b4 zugleich an.",
+   "gain": "Unterm Strich gewinnst du eine Figur."
+  },
+  "mixup": "Steht dein Bauer auf d4 statt auf d5 und der schwarze Springer auf c6 statt auf b4, ist 4.e4 richtig."
+ },
+ "4e0eb77b7429": {
+  "move": "d1a4",
+  "parts": {
+   "why": "Nach 4…Sb4 greift 5.Da4+ König e8 und Springer b4 zugleich an.",
+   "threat": "Sonst droht Schwarz 5…Dxd4 und gewinnt einen Bauern."
+  },
+  "mixup": "Steht der schwarze Springer auf f6 statt auf b4, ist 5.Ld3 richtig."
+ },
+ "4784d99f6a5d": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.e4 öffnet dem Läufer f1 den Weg und besetzt das Zentrum.",
+   "caution": "4.g3 wirkt verlockend, aber nach 4…e5 ist dein Vorteil weg.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  }
+ },
+ "9624475c643e": {
+  "move": "d1a4",
+  "parts": {
+   "why": "5.Da4+ greift König e8 und Springer b4 zugleich an.",
+   "caution": "5.e4 wirkt verlockend, aber nach 5…e6 ist dein Vorteil weg.",
+   "gain": "Unterm Strich gewinnst du eine Figur."
+  }
+ },
+ "41e1518d0514": {
+  "move": "d1a4",
+  "parts": {
+   "why": "5.Da4+ greift König e8 und Springer a5 zugleich an.",
+   "caution": "5.Sc3 wirkt verlockend, aber nach 5…e6 ist dein Vorteil weg.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  }
+ },
+ "cea3ae628c26": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.e4 öffnet dem Läufer f1 den Weg und besetzt das Zentrum.",
+   "caution": "5.b3 wirkt verlockend, aber nach 5…c3 steht Schwarz klar besser.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  }
+ },
+ "871b1ba15d1a": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.e4 greift den Läufer f5 an und öffnet dem Läufer f1 den Weg.",
+   "caution": "5.Lf4 wirkt verlockend, aber 5…Lb4! fesselt deinen Springer c3.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  }
+ },
+ "b7fafff6abff": {
+  "move": "f1c4",
+  "parts": {
+   "why": "5.Lxc4 schlägt den Bauern c4 und entwickelt den Läufer.",
+   "caution": "5.Ld2 wirkt verlockend, aber nach 5…Dxd4! verlierst du einen Bauern.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  }
+ },
+ "f7ba370ee878": {
+  "move": "g1f3",
+  "parts": {
+   "why": "5.Sf3 deckt den Bauern d4 und entwickelt den Springer.",
+   "caution": "5.Lxc4 wirkt verlockend, aber nach 5…Dxd4 hat Schwarz das bessere Spiel.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  }
+ },
+ "023263fba4d4": {
+  "move": "d1a4",
+  "parts": {
+   "why": "5.Da4+ greift König e8 und Springer b4 zugleich an.",
+   "threat": "Sonst droht Schwarz 5…Dxd4 und gewinnt einen Bauern.",
+   "caution": "5.a3 wirkt verlockend, aber nach 5…S4a6 ist dein Vorteil deutlich kleiner."
+  }
+ },
+ "c895aea5ad38": {
+  "move": "c4d5",
+  "parts": {
+   "why": "5.cxd5 schlägt den Bauern d5 und besetzt das Zentrum.",
+   "caution": "5.Sc3 wirkt verlockend, aber nach 5…f6 ist dein Vorteil deutlich kleiner.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  }
+ },
+ "f08d474c0b30": {
+  "move": "d1b3",
+  "parts": {
+   "why": "6.Db3 greift den Bauern b7 an.",
+   "caution": "6.Sc3 wirkt verlockend, aber nach 6…e6 ist dein Vorteil weg.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  }
+ },
+ "c3b655a00f42": {
+  "move": "c1d2",
+  "parts": {
+   "why": "6.Ld2 erhöht den Druck auf a5 und entwickelt den Läufer.",
+   "caution": "6.dxc6 wirkt verlockend, aber nach 6…Sxc6 ist dein Vorteil weg.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  }
+ },
+ "c4fb09d51386": {
+  "move": "d4d5",
+  "parts": {
+   "why": "6.d5 greift den Springer c6 an und bereitet e6 vor.",
+   "threat": "Danach drohst du 7.Da4 mit Fesselung des Springers c6.",
+   "caution": "6.Sf3 wirkt verlockend, aber nach 6…e6 ist dein Vorteil deutlich kleiner.",
+   "gain": "Sonst droht Schwarz 6…Dxd4 und gewinnt einen Bauern."
+  }
+ },
+ "749febedb2a7": {
+  "move": "a2a3",
+  "parts": {
+   "why": "7.a3 greift den Läufer b4 an.",
+   "caution": "7.d5 wirkt verlockend, aber nach 7…exd5 steht Schwarz klar besser.",
+   "gain": "Nach 7…Lxc3+ schlägst du mit 8.bxc3 zurück."
+  }
+ },
+ "f4399a9ba941": {
+  "move": "f1d3",
+  "parts": {
+   "why": "7.Ld3 deckt den Bauern e4 und entwickelt den Läufer.",
+   "caution": "7.Ld2 wirkt verlockend, aber 7…Lxc3! fesselt den Läufer d2.",
+   "gain": "Nach 7…c5 greift 8.a3 den Läufer b4 an."
+  }
+ },
+ "708d0a3bbb59": {
+  "move": "a2a3",
+  "parts": {
+   "why": "8.a3 greift den Läufer b4 an.",
+   "caution": "8.Lc4 wirkt verlockend, aber nach 8…Sxc4! verlierst du eine Figur.",
+   "gain": "Nach 8…Lxc3+ schlägst du mit 9.bxc3 zurück."
+  }
+ },
+ "79b00cff159e": {
+  "move": "e4e5",
+  "parts": {
+   "why": "8.e5 greift den Springer f6 an und besetzt das Zentrum.",
+   "caution": "8.0-0 wirkt verlockend, aber nach 8…Le7 ist dein Vorteil deutlich kleiner.",
+   "gain": "Nach 8…Sg4 zielt 9.Lc2 auf h7 vor dem schwarzen Königsflügel."
+  }
+ },
+ "a0097345a26f": {
+  "move": "c4d5",
+  "parts": {
+   "why": "3.cxd5 tauscht auf d5 ab, danach greift 4.e4 den Springer d5 an."
+  }
+ },
+ "23b4a63200a4": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.e4 bereitet d5 vor und öffnet dem Läufer f1 den Weg.",
+   "gain": "Nach 4…c5 besetzt 5.d5 das Zentrum."
+  },
+  "mixup": "Stehen deine Springer auf b1 und f3 statt auf g1 und c3, ist 4.Ld2 richtig."
+ },
+ "0e0b99119213": {
+  "move": "b1c3",
+  "parts": {
+   "why": "4.Sc3 greift die Dame d5 an und deckt den Bauern a2.",
+   "gain": "Nach 4…Da5 deckt 5.Ld2 den Springer c3."
+  },
+  "mixup": "Steht dein Springer schon auf c3 und die schwarze Dame auf a5, ist 5.Ld2 richtig."
+ },
+ "667f39efc1e1": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.e4 greift den Läufer f5 an und öffnet dem Läufer f1 den Weg.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  },
+  "mixup": "Steht dein Springer noch auf b1 und der schwarze Läufer auf c8, ist 4.Ld2 richtig."
+ },
+ "7c4b16fc9656": {
+  "move": "f1c4",
+  "parts": {
+   "why": "5.Lxc4 schlägt den Bauern c4 und entwickelt den Läufer.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  },
+  "mixup": "Steht der schwarze Springer auf c6 statt auf b8 und der Läufer auf f8 statt auf b4, ist 5.Sf3 richtig."
+ },
+ "5fc7ae9f439f": {
+  "move": "g1f3",
+  "parts": {
+   "why": "5.Sf3 deckt den Bauern d4 und entwickelt den Springer.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  },
+  "mixup": "Steht der schwarze Läufer auf b4 statt auf f8 und der Springer auf b8 statt auf c6, ist 5.Lxc4 richtig."
+ },
+ "828f7f81f8c8": {
+  "move": "c1d2",
+  "parts": {
+   "why": "5.Ld2 deckt den Springer c3 und entwickelt den Läufer.",
+   "gain": "Nach 5…c6 besetzt 6.e4 das Zentrum."
+  },
+  "mixup": "Steht die schwarze Dame auf d8 statt auf a5, ist 5.Sf3 richtig und nicht 5.Ld2."
+ },
+ "b2f4aeac8d57": {
+  "move": "g1f3",
+  "parts": {
+   "why": "5.Sf3 deckt den Bauern d4 und entwickelt den Springer.",
+   "gain": "Nach 5…e6 besetzt 6.e4 das Zentrum."
+  },
+  "mixup": "Steht der schwarze Bauer auf d5 statt auf e7, ist 5.Ld2 richtig."
+ },
+ "84ab4cb92bed": {
+  "move": "c1e3",
+  "parts": {
+   "why": "6.Le3 deckt den Bauern d4 und entwickelt den Läufer.",
+   "threat": "Sonst droht Schwarz 6…Dxd4 und gewinnt einen Bauern."
+  },
+  "mixup": "Steht der schwarze Bauer auf e6 statt auf e7 und der Springer auf b8 statt auf c6, ist 6.Ld3 richtig."
+ },
+ "691bb81080de": {
+  "move": "f1d3",
+  "parts": {
+   "why": "7.Ld3 deckt den Bauern e4 und entwickelt den Läufer.",
+   "gain": "Nach 7…c5 greift 8.a3 den Läufer b4 an."
+  }
+ },
+ "1c5cfbd30f7f": {
+  "move": "g1f3",
+  "parts": {
+   "why": "7.Sf3 deckt den Bauern d4 und entwickelt den Springer.",
+   "gain": "Nach 7…a6 tauscht 8.Lxc6 auf c6 ab."
+  },
+  "mixup": "Stehen dein Läufer auf f1 statt auf b5 und der schwarze Läufer auf c8 statt auf d7, ist 6.d5 richtig und nicht 6.Sf3."
+ },
  "159797b2284c": {
   "move": "d2d4",
-  "text": "4.e3 öffnet dem Läufer f1 den Weg, er deckt jetzt c4. Danach kommen Ld3, Sf3 und die Rochade. Nach 3…Sf6 tauschst du dagegen mit 4.cxd5."
+  "parts": {
+   "why": "4.e3 öffnet dem Läufer f1 den Weg, er deckt jetzt c4.",
+   "gain": "Danach kommen Ld3, Sf3 und die Rochade."
+  },
+  "mixup": "Nach 3…Sf6 tauschst du dagegen mit 4.cxd5."
+ },
+ "50b1890ad459": {
+  "move": "d2d4",
+  "parts": {
+   "why": "Gegen 3…Sc6 deckt 4.Sf3 den Bauern d4 und entwickelt den Springer."
+  },
+  "mixup": "Nach 3…Sf6 spielst du dagegen 4.cxd5."
+ },
+ "7721971930af": {
+  "move": "d2d4",
+  "parts": {
+   "why": "Gegen 4…Le6 entwickelt 5.Sc3 den Springer und kontrolliert e4 und d5."
+  },
+  "mixup": "Nach 4…Sc6 spielst du dagegen 5.Lxc4."
+ },
+ "251b02aec253": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Lxc4 schlägt den Bauern c4 und zielt auf den schwachen Punkt f7."
+  },
+  "mixup": "Nach 4…b5 spielst du dagegen 5.a4."
+ },
+ "cbbefc1729c4": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.e4 deckt den Bauern d5 und öffnet dem Läufer f1 den Weg."
+  },
+  "mixup": "Nach 4…Sb4 spielst du dagegen 5.Da4+."
+ },
+ "817f4ac0ec05": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Lxc4 schlägt den Bauern c4 und entwickelt den Läufer."
+  },
+  "mixup": "Nach 4…b5 spielst du dagegen 5.a4."
+ },
+ "821c7f9a7249": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.e3 deckt den Bauern d4 und öffnet dem Läufer f1 den Weg."
+  },
+  "mixup": "Nach 4…b4 spielst du dagegen 5.e4."
  },
  "dc42255e294c": {
   "move": "d2d4",
-  "text": "Schwarz hat den Bauern nach b4 gezogen und deckt c4 nicht mehr. 5.e4 besetzt das Zentrum und öffnet dem Läufer f1 den Weg, der c4 zurückholt. Nach 4…c6 spielst du dagegen 5.e3."
+  "parts": {
+   "why": "Schwarz deckt c4 nicht mehr, darum holt dein Läufer f1 den Bauern nach 5.e4 zurück.",
+   "gain": "5.e4 besetzt auch das Zentrum."
+  },
+  "mixup": "Nach 4…c6 spielst du dagegen 5.e3."
+ },
+ "9a8f6ce8bdb2": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Dxf3 schlägt zurück, sonst fehlt dir eine Figur, und greift den Bauern b7 an."
+  },
+  "mixup": "Nach 4…e6 spielst du dagegen 5.Lxc4."
+ },
+ "f68248d16630": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Lxc4 schlägt den Bauern c4 und entwickelt den Läufer."
+  },
+  "mixup": "Nach 4…Lxf3 spielst du dagegen 5.Dxf3."
+ },
+ "3d17d4c0d33f": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.Sc3 entwickelt den Springer und kontrolliert e4 und d5.",
+   "gain": "Nach 4…e6 greift 5.e4 den Läufer f5 an."
+  },
+  "mixup": "Nach 3…Sf6 spielst du dagegen 4.e3."
+ },
+ "f72d8c562cb4": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Sf3 deckt den Bauern d4 und entwickelt den Springer."
+  },
+  "mixup": "Nach 4…Lb4 spielst du dagegen 5.Lxc4."
+ },
+ "26b1a7071c93": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Lg5 fesselt den Springer f6 an die Dame d8 und entwickelt den Läufer."
+  },
+  "mixup": "Nach 4…Lxc3+ spielst du dagegen 5.bxc3."
+ },
+ "ccc00475a880": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.bxc3 schlägt zurück, sonst fehlt dir eine Figur."
+  },
+  "mixup": "Nach 4…Sf6 spielst du dagegen 5.Lg5."
+ },
+ "a35bb42f0df4": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Ld2 deckt den Springer c3 und entwickelt den Läufer."
+  },
+  "mixup": "Nach 4…Dd8 spielst du dagegen 5.Sf3."
+ },
+ "d7bfa8e7d9a8": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Sf3 deckt den Bauern d4 und entwickelt den Springer."
+  },
+  "mixup": "Nach 4…Da5 spielst du dagegen 5.Ld2."
+ },
+ "f0968b07aff8": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Se5 zielt auf den schwachen Punkt f7 und deckt den Bauern c4."
+  },
+  "mixup": "Nach 4…Lf5 spielst du dagegen 5.cxd5."
+ },
+ "44b2bf58a17f": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.Sc3 erhöht den Druck auf d5 und entwickelt den Springer.",
+   "gain": "Nach 4…e6 greift 5.Db3 den Bauern b7 an."
+  },
+  "mixup": "Nach 3…Lg4 spielst du dagegen 4.Se5."
+ },
+ "2260620b8cfc": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.Se5 greift den Läufer g4 an und zielt auf den schwachen Punkt f7.",
+   "gain": "Nach 4…Lf5 erhöht 5.Sc3 den Druck auf d5."
+  },
+  "mixup": "Nach 3…Sf6 spielst du dagegen 4.Sc3."
+ },
+ "efc7d0a0e602": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.e3 öffnet dem Läufer f1 den Weg.",
+   "gain": "Nach 4…Sf6 macht 5.Ld3 den Weg für die kurze Rochade frei."
+  },
+  "mixup": "Nach 3…Sf6 spielst du dagegen 4.Sc3."
+ },
+ "b699d5c13815": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.e3 deckt den Bauern d4 und öffnet dem Läufer f1 den Weg."
+  },
+  "mixup": "Nach 3…Sf6 spielst du dagegen 4.Sc3."
+ },
+ "823e08d991d8": {
+  "move": "d2d4",
+  "parts": {
+   "why": "6.Sc3 entwickelt den Springer und kontrolliert e4 und d5."
+  },
+  "mixup": "Nach 5…Lg4 spielst du dagegen 6.Db3."
+ },
+ "5a709b4685dd": {
+  "move": "d2d4",
+  "parts": {
+   "why": "6.Db3 greift den Bauern b7 an."
+  },
+  "mixup": "Nach 5…e6 spielst du dagegen 6.Sc3."
+ },
+ "c8db6494a522": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Lxc4 schlägt den Bauern c4 und entwickelt den Läufer.",
+   "gain": "Nach 5…Lb4+ stellt sich 6.Ld2 dem Schach in den Weg."
+  },
+  "mixup": "Nach 4…b5 spielst du dagegen 5.a4."
+ },
+ "157e427479d9": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Lxc4 schlägt den Bauern c4 und zielt auf den schwachen Punkt f7.",
+   "gain": "Nach 5…e6 greift 6.h3 den Läufer g4 an."
+  },
+  "mixup": "Nach 4…b5 spielst du dagegen 5.a4."
+ },
+ "4086ff66e251": {
+  "move": "d2d4",
+  "parts": {
+   "why": "6.Dxb4 schlägt den Springer b4 und greift zugleich die Bauern c4 und b7 an."
+  },
+  "mixup": "Nach 5…Sc6 spielst du dagegen 6.dxc6."
+ },
+ "a5f1260f49b5": {
+  "move": "d2d4",
+  "parts": {
+   "why": "6.Dxb4 schlägt den Springer b4 und greift den Bauern c4 an."
+  },
+  "mixup": "Nach 5…Sc6 spielst du dagegen 6.dxc6."
+ },
+ "aae3be1fd426": {
+  "move": "d2d4",
+  "parts": {
+   "why": "6.dxc6 schlägt den Springer c6, der sich dem Schach in den Weg gestellt hat."
+  },
+  "mixup": "Nach 5…c6 spielst du dagegen 6.Dxb4."
+ },
+ "e2b52603ee8e": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Da4+ greift König e8 und Springer a5 zugleich an.",
+   "gain": "Nach 5…c6 erhöht 6.Ld2 den Druck auf a5."
+  },
+  "mixup": "Nach 4…Sb8 spielst du dagegen 5.e4."
+ },
+ "86d0fa0a61c0": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Ld2 stellt sich dem Schach in den Weg und greift den Läufer b4 an.",
+   "gain": "Nach 5…Lxd2+ schlägt 6.Sbxd2 zurück."
+  },
+  "mixup": "Nach 4…b5 spielst du dagegen 5.a4."
  },
  "0b7dc6908919": {
   "move": "d2d4",
-  "text": "Schwarz fesselt mit 5…Lb4 den Springer c3 an den König. 6.e3 öffnet dem Läufer f1 den Weg, damit du bald rochieren kannst: Dann ist die Fesselung vorbei. Den Zug spielst du auch nach 5…Le7."
+  "parts": {
+   "why": "6.e3 öffnet dem Läufer f1 den Weg, damit du bald rochieren kannst.",
+   "gain": "Dann ist die Fesselung des Springers c3 vorbei."
+  },
+  "mixup": "Den Zug spielst du auch nach 5…Le7."
  },
  "995cf22cd067": {
   "move": "d2d4",
-  "text": "6.e3 öffnet dem Läufer f1 den Weg nach d3, von dort zielt er auf h7. Dein anderer Läufer steht schon auf g5, deshalb sperrt e3 ihn nicht ein. Den Zug spielst du auch nach 5…Le7."
+  "parts": {
+   "why": "6.e3 öffnet dem Läufer f1 den Weg nach d3, von dort zielt er auf h7.",
+   "gain": "Dein anderer Läufer steht schon auf g5, deshalb sperrt e3 ihn nicht ein."
+  },
+  "mixup": "Den Zug spielst du auch nach 5…Le7."
+ },
+ "25d4dcba5faf": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Lxc4 schlägt den Bauern c4 und entwickelt den Läufer.",
+   "gain": "Nach 5…Lxc3+ schlägt 6.bxc3 zurück."
+  },
+  "mixup": "Nach 4…Sc6 spielst du dagegen 5.Sf3."
+ },
+ "97f82487d753": {
+  "move": "d2d4",
+  "parts": {
+   "why": "Gegen 3…c5 tauscht 4.cxd5 auf d5 ab.",
+   "gain": "Nach 4…exd5 deckt 5.Sf3 den Bauern d4."
+  },
+  "mixup": "Nach 3…dxc4 spielst du dagegen 4.e4."
+ },
+ "855e846ad759": {
+  "move": "d2d4",
+  "parts": {
+   "why": "6.Le3 deckt den Bauern d4 und entwickelt den Läufer."
+  },
+  "mixup": "Den Zug spielst du auch nach 5…e6."
+ },
+ "25fb263efbe7": {
+  "move": "d2d4",
+  "parts": {
+   "why": "6.Db3 weicht dem Läufer g4 aus, greift den Bauern b7 an und zielt auf f7."
+  },
+  "mixup": "Nach 5…Sc6 spielst du dagegen 6.Lb5."
+ },
+ "51e4660576e3": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Da4+ greift König e8 und Springer b4 zugleich an.",
+   "gain": "Nach 5…S4c6 greift 6.d5 den Springer c6 an."
+  },
+  "mixup": "Nach 4…Sf6 spielst du dagegen 5.Sc3."
+ },
+ "803786fee60f": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.cxd5 tauscht auf d5 ab.",
+   "gain": "Nach 5…cxd5 greift 6.Db3 den Bauern b7 an."
+  },
+  "mixup": "Nach 4…Lg4 spielst du dagegen 5.Se5."
+ },
+ "bcd828e648b1": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.Lg5 fesselt den Springer f6 an die Dame d8 und entwickelt den Läufer.",
+   "gain": "Nach 5…Le7 öffnet 6.e3 dem Läufer f1 den Weg."
+  },
+  "mixup": "Nach 4…Lf5 spielst du dagegen 5.cxd5."
+ },
+ "a39ebf45514b": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.a4 greift den Bauern b5 an.",
+   "gain": "Nach 5…c6 tauscht 6.axb5 auf b5 ab."
+  },
+  "mixup": "Nach 4…Sc6 spielst du dagegen 5.Lxc4."
+ },
+ "2a182eb3a80d": {
+  "move": "d2d4",
+  "parts": {
+   "why": "5.a4 greift den Bauern b5 an.",
+   "gain": "Nach 5…c6 tauscht 6.axb5 auf b5 ab."
+  },
+  "mixup": "Nach 4…Sc6 spielst du dagegen 5.Lxc4."
+ },
+ "9ef36a55369f": {
+  "move": "d2d4",
+  "parts": {
+   "why": "7.Ld3 entwickelt den Läufer und zielt auf h7 vor dem schwarzen Königsflügel."
+  },
+  "mixup": "Nach 6…h6 spielst du dagegen 7.Lh4."
+ },
+ "ff43be45c0df": {
+  "move": "d2d4",
+  "parts": {
+   "why": "7.Lh4 bringt den Läufer in Sicherheit, denn 6…h6 greift ihn an."
+  },
+  "mixup": "Nach 6…0-0 spielst du dagegen 7.Ld3."
+ },
+ "e5e5b931b2cd": {
+  "move": "d2d4",
+  "parts": {
+   "why": "7.Sf3 deckt den Bauern d4 und entwickelt den Springer."
+  },
+  "mixup": "Den Zug spielst du auch nach 6…Sc6."
+ },
+ "65db4a7c65aa": {
+  "move": "d2d4",
+  "parts": {
+   "why": "7.Sf3 deckt den Bauern d4 und entwickelt den Springer."
+  },
+  "mixup": "Den Zug spielst du auch nach 6…Le7."
+ },
+ "58af10490e2a": {
+  "move": "d2d4",
+  "parts": {
+   "why": "6.Lb5 fesselt den Springer c6 an den König und entwickelt den Läufer.",
+   "gain": "Nach 6…Ld7 deckt 7.Sf3 den Bauern d4."
+  },
+  "mixup": "Nach 5…Lg4 spielst du dagegen 6.Db3."
+ },
+ "3e3371746a32": {
+  "move": "d2d4",
+  "parts": {
+   "why": "6.Le3 deckt den Bauern d4 und entwickelt den Läufer.",
+   "gain": "Nach 6…Lb4 deckt 7.Sf3 den Bauern d4."
+  },
+  "mixup": "Den Zug spielst du auch nach 5…Sc6."
+ },
+ "c6dd29632c7d": {
+  "move": "d2d4",
+  "parts": {
+   "why": "6.Sf3 deckt den Bauern d4 und entwickelt den Springer.",
+   "gain": "Nach 6…Lb4 deckt 7.Ld3 den Bauern e4."
+  },
+  "mixup": "Nach 5…Sc6 spielst du dagegen 6.Lb5."
+ },
+ "4447e7922dca": {
+  "move": "d4d5",
+  "parts": {
+   "why": "6.d5 greift den Springer c6 an und bereitet e6 vor.",
+   "threat": "Danach drohst du 7.Da4 mit Fesselung des Springers c6.",
+   "caution": "6.Da4 wirkt verlockend, aber 6…Dxd4! kostet dich einen Bauern."
+  }
+ },
+ "c140a150150a": {
+  "move": "c4d5",
+  "parts": {
+   "why": "5.cxd5 schlägt den Bauern d5 und besetzt das Zentrum.",
+   "caution": "5.Da4 wirkt verlockend, aber nach 5…e6 ist dein Vorteil weg.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  }
+ },
+ "3f5854f6551c": {
+  "move": "e4e5",
+  "parts": {
+   "why": "8.e5 greift den Springer f6 an und besetzt das Zentrum.",
+   "caution": "8.Da4 wirkt verlockend, aber nach 8…c5 ist dein Vorteil deutlich kleiner.",
+   "gain": "Nach 8…Sg4 greift 9.a3 den Läufer b4 an."
+  }
+ },
+ "368317f97e85": {
+  "move": "c4d5",
+  "parts": {
+   "why": "3.cxd5 tauscht auf d5 ab.",
+   "gain": "Nach 3…Dxd5 deckt 4.e3 den Bauern d4."
+  }
+ },
+ "0711087d14b5": {
+  "move": "c4d5",
+  "parts": {
+   "why": "4.cxd5 tauscht auf d5 ab.",
+   "gain": "Nach 4…cxd5 greift 5.Db3 den Bauern b7 an."
+  }
+ },
+ "8cb15728e1c3": {
+  "move": "c4d5",
+  "parts": {
+   "why": "4.cxd5 schlägt den Bauern d5 und besetzt das Zentrum.",
+   "gain": "Nach 4…Lxf3 schlägt 5.gxf3 zurück."
+  }
+ },
+ "e2f960489462": {
+  "move": "c4d5",
+  "parts": {
+   "why": "5.cxd5 schlägt den Bauern d5 und besetzt das Zentrum.",
+   "gain": "Nach 5…Lxf3 schlägt 6.gxf3 zurück."
+  }
+ },
+ "38ef106abb9b": {
+  "move": "c4d5",
+  "parts": {
+   "why": "5.cxd5 tauscht auf d5 ab.",
+   "gain": "Nach 5…cxd5 greift 6.Db3 den Bauern b7 an."
+  }
+ },
+ "d35e9639d521": {
+  "move": "e2e4",
+  "parts": {
+   "why": "3.e4 öffnet dem Läufer f1 den Weg und besetzt das Zentrum.",
+   "threat": "Danach drohst du 4.Lxc4 und gewinnst einen Bauern."
+  },
+  "mixup": "Steht dein Springer schon auf f3 und der schwarze auf f6, ist 4.Ld2 richtig."
+ },
+ "889ecc510edd": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.e4 öffnet dem Läufer f1 den Weg und besetzt das Zentrum.",
+   "gain": "Nach 4…Lg4 deckt 5.Le3 den Bauern d4."
+  },
+  "mixup": "Steht der schwarze Springer auf b4 statt auf c6 und dein Bauer auf d5 statt auf d4, ist 5.Da4+ richtig."
+ },
+ "1deb1154e873": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.e4 greift den Springer d5 an und besetzt das Zentrum.",
+   "gain": "Nach 5…Sxc3 schlägt 6.bxc3 zurück."
+  },
+  "mixup": "Stehen der schwarze Bauer auf d5 und der Springer auf f6, ist 5.Ld2 richtig und nicht 5.e4."
+ },
+ "3d229d315c91": {
+  "move": "d1a4",
+  "parts": {
+   "why": "5.Da4+ greift König e8 und Springer b4 zugleich an.",
+   "caution": "5.e4 wirkt verlockend, aber nach 5…e6 ist dein Vorteil weg.",
+   "gain": "Unterm Strich gewinnst du eine Figur."
+  }
+ },
+ "9fd7d27d3cd3": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.e4 erhöht den Druck auf d5 und öffnet dem Läufer f1 den Weg.",
+   "gain": "Nach 4…dxe4 schlägt 5.Sxe4 zurück."
+  },
+  "mixup": "Steht der schwarze Bauer auf c5 statt auf c6, ist 4.Sf3 richtig und nicht 4.e4."
+ },
+ "6eef1503c398": {
+  "move": "b1c3",
+  "parts": {
+   "why": "3.Sc3 erhöht den Druck auf d5 und entwickelt den Springer.",
+   "gain": "Nach 3…dxc4 deckt 4.e3 den Bauern d4."
+  }
+ },
+ "2a7b028d9ae6": {
+  "move": "b1c3",
+  "parts": {
+   "why": "3.Sc3 erhöht den Druck auf d5 und entwickelt den Springer.",
+   "gain": "Nach 3…dxc4 deckt 4.e3 den Bauern d4."
+  },
+  "mixup": "Steht dein Springer schon auf c3 und der schwarze Bauer auf e6, ist 4.e4 richtig."
+ },
+ "a762a6909c40": {
+  "move": "b1c3",
+  "parts": {
+   "why": "5.Sc3 entwickelt den Springer und deckt den Bauern e4 zusätzlich.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  },
+  "mixup": "Steht der schwarze Springer auf b4 statt auf b6, ist 5.Da4+ richtig."
+ },
+ "bca1bdae3388": {
+  "move": "b1c3",
+  "parts": {
+   "why": "4.Sc3 entwickelt den Springer und kontrolliert e4 und d5."
+  },
+  "mixup": "Steht der schwarze Bauer auf f6 statt auf e6, ist 4.e4 richtig und nicht 4.Sc3."
+ },
+ "f8c9963df7fd": {
+  "move": "b1c3",
+  "parts": {
+   "why": "4.Sc3 greift den Bauern b5 an und entwickelt den Springer.",
+   "gain": "Nach 4…a6 erhöht 5.a4 den Druck auf b5."
+  },
+  "mixup": "Stehen die schwarzen Bauern auf f6 und b7 statt auf b5 und f7, ist 4.e4 richtig und nicht 4.Sc3."
+ },
+ "6d73c513f571": {
+  "move": "g1f3",
+  "parts": {
+   "why": "4.Sf3 entwickelt den Springer und deckt den Bauern d4 zusätzlich.",
+   "gain": "Nach 4…Lf5 kontrolliert 5.Sbd2 das Feld e4."
+  },
+  "mixup": "Steht dein Bauer schon auf e4 und der schwarze Springer auf b4, ist 5.Da4+ richtig."
+ },
+ "f27700e9e60c": {
+  "move": "g1f3",
+  "parts": {
+   "why": "6.Sf3 deckt den Bauern d4 und entwickelt den Springer.",
+   "gain": "Nach 6…c5 besetzt 7.d5 das Zentrum."
+  },
+  "mixup": "Steht dein Springer noch auf b1 und der schwarze Bauer auf e7, ist 5.Ld3 richtig und nicht 5.Sf3."
+ },
+ "cc89e7b7d0da": {
+  "move": "g1f3",
+  "parts": {
+   "why": "4.Sf3 deckt den Bauern d4 und entwickelt den Springer.",
+   "gain": "Nach 4…cxd4 schlägt 5.Sxd4 zurück."
+  },
+  "mixup": "Steht der schwarze Bauer auf c6 statt auf c5, ist 4.e4 richtig."
+ },
+ "c90b1c4add81": {
+  "move": "g1f3",
+  "parts": {
+   "why": "4.Sf3 erhöht den Druck auf d4 und entwickelt den Springer.",
+   "threat": "Danach drohst du 5.Dxd4 und gewinnst einen Bauern."
+  }
+ },
+ "475e0fc8a706": {
+  "move": "c1d2",
+  "parts": {
+   "why": "4.Ld2 entwickelt den Läufer.",
+   "gain": "Nach 4…c5 deckt 5.e3 den Bauern d4."
+  },
+  "mixup": "Steht der schwarze Bauer auf f6 und der Springer auf g8, ist 4.e4 richtig und nicht 4.Ld2."
+ },
+ "42b8fb64f396": {
+  "move": "c1d2",
+  "parts": {
+   "why": "5.Ld2 entwickelt den Läufer.",
+   "gain": "Nach 5…c5 deckt 6.Sf3 den Bauern d4."
+  },
+  "mixup": "Steht der schwarze Springer auf d5 statt auf f6 und der Bauer auf e6 statt auf d5, ist 5.e4 richtig."
+ },
+ "853536625b11": {
+  "move": "c1d2",
+  "parts": {
+   "why": "4.Ld2 entwickelt den Läufer."
+  },
+  "mixup": "Stehen deine Springer auf g1 und c3 statt auf b1 und f3, ist 4.e4 richtig und nicht 4.Ld2."
  },
  "a90ecc50ca5a": {
   "move": "c1d2",
-  "text": "5.Ld2 entwickelt den Läufer und nimmt b4 ins Visier. Danach greifst du mit a4 den Bauern b5 an. Weicht er nach b4 aus, schlägt ihn dein Läufer."
+  "parts": {
+   "why": "5.Ld2 entwickelt den Läufer und nimmt b4 ins Visier.",
+   "threat": "Danach greifst du mit a4 den Bauern b5 an.",
+   "gain": "Weicht er nach b4 aus, schlägt ihn dein Läufer."
+  }
+ },
+ "f30cf7946cce": {
+  "move": "d1a4",
+  "parts": {
+   "why": "5.Da4+ greift König e8 und Springer b4 zugleich an.",
+   "threat": "Sonst droht Schwarz 5…Dxd4 und gewinnt einen Bauern.",
+   "caution": "5.Sf3 wirkt verlockend, aber nach 5…e6 ist dein Vorteil deutlich kleiner."
+  }
+ },
+ "d7c08f03e34e": {
+  "move": "d1a4",
+  "parts": {
+   "why": "5.Da4+ greift König e8 und Springer a5 zugleich an.",
+   "caution": "5.Le3 wirkt verlockend, aber nach 5…b6 hat Schwarz das bessere Spiel.",
+   "gain": "Nach 5…c6 erhöht 6.Ld2 den Druck auf a5."
+  }
+ },
+ "dfc36c264109": {
+  "move": "d4d5",
+  "parts": {
+   "why": "6.d5 greift den Springer c6 an und bereitet e6 vor.",
+   "threat": "Danach drohst du 7.Da4 mit Fesselung des Springers c6.",
+   "caution": "6.Le3 wirkt verlockend, aber nach 6…Sg4 ist dein Vorteil deutlich kleiner.",
+   "gain": "Sonst droht Schwarz 6…Dxd4 und gewinnt einen Bauern."
+  }
+ },
+ "ee61ca049138": {
+  "move": "a4b4",
+  "parts": {
+   "why": "6.Dxb4 schlägt den Springer b4 und greift zugleich die Bauern c4 und b7 an.",
+   "caution": "6.Le3 wirkt verlockend, aber 6…Lxa4! kostet dich die Dame.",
+   "gain": "Unterm Strich gewinnst du eine Figur."
+  }
+ },
+ "404708b4b018": {
+  "move": "f1d3",
+  "parts": {
+   "why": "5.Ld3 deckt den Bauern e4 und entwickelt den Läufer.",
+   "gain": "Nach 5…Sc6 greift 6.e5 den Springer f6 an."
+  },
+  "mixup": "Steht der schwarze Springer auf b4 statt auf f6, ist 5.Da4+ richtig und nicht 5.Ld3."
+ },
+ "a76e0f3de15d": {
+  "move": "f1d3",
+  "parts": {
+   "why": "6.Ld3 entwickelt den Läufer und deckt den Bauern e4 zusätzlich.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  },
+  "mixup": "Steht der schwarze Springer auf c6 statt auf b8 und der Bauer auf e7 statt auf e6, ist 6.Le3 richtig und nicht 6.Ld3."
+ },
+ "41a1692aff95": {
+  "move": "f1d3",
+  "parts": {
+   "why": "6.Ld3 deckt den Bauern e4 und entwickelt den Läufer.",
+   "gain": "Nach 6…c5 bringt 7.d5 den Bauern in Sicherheit."
+  },
+  "mixup": "Steht dein Bauer noch auf e2 und der schwarze Bauer auf d5, ist 5.Ld2 richtig."
+ },
+ "8221bad246a3": {
+  "move": "f1d3",
+  "parts": {
+   "why": "7.Ld3 entwickelt den Läufer und deckt den Bauern e4 zusätzlich.",
+   "gain": "Unterm Strich gewinnst du einen Bauern."
+  }
  }
 }
