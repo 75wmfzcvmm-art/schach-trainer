@@ -19,6 +19,8 @@ function cardProblem(c: unknown): string | null {
   if (c.baseId !== null && !(typeof c.baseId === "string" && ID.test(c.baseId))) return "Grundkarte";
   if (typeof c.works !== "boolean") return "geht/geht nicht";
   if (c.explain !== undefined && typeof c.explain !== "string") return "Erklärung";
+  if (c.explainParts != null && !validParts(c.explainParts)) return "Erklärteile";
+  if (c.mixup != null && typeof c.mixup !== "string") return "Verwechslung";
   if (c.themes !== undefined && (!Array.isArray(c.themes) || !c.themes.every(t => typeof t === "string"))) return "Themen";
   if (c.rating !== undefined && (c.type !== "motif" || typeof c.rating !== "number" || !Number.isFinite(c.rating))) return "Wertung";
   return null;
@@ -51,4 +53,12 @@ export function mergePack(existing: Card[], pack: Pack): { upsert: Card[]; remov
   const upsert = pack.cards.filter(c => !mine.has(c.id) || stable(mine.get(c.id)) !== stable(c));
   const remove = [...mine.keys()].filter(id => !incoming.has(id));
   return { upsert, remove };
+}
+
+/** Erklärung mit Überschriften: why Pflicht, threat/caution/gain optional (null = fehlt). */
+function validParts(x: unknown): boolean {
+  if (typeof x !== "object" || x === null) return false;
+  const p = x as Record<string, unknown>;
+  const opt = (v: unknown) => v == null || typeof v === "string";
+  return typeof p.why === "string" && opt(p.threat) && opt(p.caution) && opt(p.gain);
 }

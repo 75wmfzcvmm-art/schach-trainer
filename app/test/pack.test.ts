@@ -44,6 +44,15 @@ describe("validatePack", () => {
     expect(() => validatePack({ ...v4, cards: [{ ...v4.cards[0], explain: 42 }] })).toThrow();
   });
 
+  test("liest Erklärteile mit Überschriften und den Verwechslungs-Hinweis", () => {
+    const parts = { why: "4…f6? ist ein Fehler: 5.Sh4!", threat: "Danach drohst du 6.Dh5+." };
+    const p = validatePack({ ...example, version: 4, cards: [{ ...example.cards[0], explainParts: parts, mixup: "Nicht mit Sxe5 verwechseln." }] });
+    expect(p.cards[0].explainParts).toEqual(parts);
+    expect(p.cards[0].mixup).toBe("Nicht mit Sxe5 verwechseln.");
+    expect(() => validatePack({ ...example, cards: [{ ...example.cards[0], explainParts: { threat: "ohne why" } }] })).toThrow(/Karte/);
+    expect(() => validatePack({ ...example, cards: [{ ...example.cards[0], mixup: 3 }] })).toThrow(/Karte/);
+  });
+
   test("rejects version 1 with German message", () => {
     expect(() => validatePack({ ...example, version: 1 })).toThrow(/Version/);
   });

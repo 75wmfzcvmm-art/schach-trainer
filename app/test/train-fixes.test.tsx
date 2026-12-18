@@ -26,6 +26,22 @@ const solve = async () => {
   move("f3d4"); await waitFor(() => expect(movable()).toBe(true)); move("e1g1");
 };
 
+describe("Erklärung mit Überschriften", () => {
+  test("Gambi sagt nach dem Lösen nur den kurzen Teil, das Blatt hinter Warum? zeigt alle Teile", async () => {
+    const c = { ...trap, explain: "LANG", explainParts: { why: "Kurz: Sxd4!", threat: "Danach droht Lxf7+.", caution: "Nicht d3 spielen.", gain: "Du gewinnst einen Bauern." }, mixup: "Nicht verwechseln mit Sxe5." } as Card;
+    render(<Train cards={[c]} deps={deps({ explainMs: 1 })} />);
+    await solve();
+    await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Kurz: Sxd4!"));
+    expect(screen.getByRole("status").textContent).not.toContain("LANG");
+    fireEvent.click(await screen.findByRole("button", { name: /^Warum dieser Zug\?/ }));
+    for (const t of ["Warum", "Was droht", "Vorsicht", "Was du davon hast"]) expect(screen.getByRole("heading", { name: t })).toBeTruthy();
+    expect(screen.getByText("Danach droht Lxf7+.")).toBeTruthy();
+    expect(screen.queryByText("Nicht verwechseln mit Sxe5.")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Nicht verwechseln" }));
+    expect(screen.getByText("Nicht verwechseln mit Sxe5.")).toBeTruthy();
+  });
+});
+
 describe("Fehler aus dem Rundgang", () => {
   test("nach einem richtigen Zwischenzug lobt Gambi kurz", async () => {
     render(<Train cards={[trap]} deps={deps()} />);

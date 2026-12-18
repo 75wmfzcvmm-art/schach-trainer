@@ -454,11 +454,12 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       if (grading.current === pending) grading.current = null;
     }
     // Nach dem Lob erklärt Gambi, was hier die Falle bzw. die Idee war.
-    if (card.explain && t === token.current) {
+    const shortExplain = card.explainParts?.why ?? card.explain;
+    if (shortExplain && t === token.current) {
       await sleep(deps.explainMs ?? 1600);
       if (t !== token.current) return;
       const intro = say(card.type === "trap_punish" || card.type === "trap_avoid" ? "explain_trap" : "explain");
-      setCoach({ mood: "happy", text: `${intro} ${card.explain}` });
+      setCoach({ mood: "happy", text: `${intro} ${shortExplain}` });
     }
   }
 
@@ -538,7 +539,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
 
   function solutionShown() {
     setPhase("shown");
-    setCoach({ mood: "neutral", text: `${card?.explain ? `${card.explain} ` : ""}Jetzt du – spiel es selbst nach.` });
+    const kurz = card?.explainParts?.why ?? card?.explain;
+    setCoach({ mood: "neutral", text: `${kurz ? `${kurz} ` : ""}Jetzt du – spiel es selbst nach.` });
   }
 
   /** Lösung nicht abwarten: gleich die Endstellung zeigen. */
@@ -600,7 +602,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   // Nach dem Lösen (oder gezeigter Lösung) lassen sich alle Züge der Karte durchblättern.
   const reviewing = phase === "solved" || phase === "shown";
   const cardIdea = deps.idea?.(card);
-  const canExplain = Boolean(deps.why || cardIdea);
+  const canExplain = Boolean(deps.why || cardIdea || card.explainParts);
   const line = cardLine(card);
   const cur = nav ?? line.moves.length;
   const goNav = (i: number) => { setFree(null); setNav(Math.max(0, Math.min(line.moves.length, i))); };
@@ -702,6 +704,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       </div>
       <Sheet open={why !== null} onClose={() => setWhy(null)} title="Warum dieser Zug?">
         <div class="why stack stack--sm">
+          {card.explainParts && <ExplainParts parts={card.explainParts} mixup={card.mixup} />}
           {deps.why && (
             <section class="stack stack--sm">
               <h3 class="eyebrow">In dieser Stellung</h3>
@@ -721,5 +724,22 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         </div>
       </Sheet>
     </main>
+  );
+}
+
+const PART_TITLE = [["why", "Warum"], ["threat", "Was droht"], ["caution", "Vorsicht"], ["gain", "Was du davon hast"]] as const;
+
+/** Erklärung der Karte mit Überschriften; die Verwechslungsgefahr erst auf Knopfdruck. */
+function ExplainParts({ parts, mixup }: { parts: NonNullable<Card["explainParts"]>; mixup?: string | null }) {
+  const [showMixup, setShowMixup] = useState(false);
+  return (
+    <section class="stack stack--sm explain-parts">
+      {PART_TITLE.filter(([k]) => parts[k]).map(([k, title]) => (
+        <div key={k}><h3 class="eyebrow">{title}</h3><p>{parts[k]}</p></div>
+      ))}
+      {mixup && (showMixup
+        ? <div><h3 class="eyebrow">Nicht verwechseln</h3><p>{mixup}</p></div>
+        : <Button variant="ghost" onClick={() => setShowMixup(true)}>Nicht verwechseln</Button>)}
+    </section>
   );
 }

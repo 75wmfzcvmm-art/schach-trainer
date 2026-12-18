@@ -29,6 +29,10 @@ export interface Card {
   pattern?: string;
   /** Was ist hier die Falle bzw. die Idee? (ab Paketformat 4) */
   explain?: string;
+  /** Dieselbe Erklärung in Teilen mit Überschriften (Warum, Was droht, Vorsicht, Was du davon hast). */
+  explainParts?: { why: string; threat?: string | null; caution?: string | null; gain?: string | null } | null;
+  /** Womit man diese Karte leicht verwechselt – hinter dem Knopf „Nicht verwechseln“. */
+  mixup?: string | null;
   source: string;
   gameUrl?: string | null;
   mistake?: { occurrences: MistakeOccurrence[] };

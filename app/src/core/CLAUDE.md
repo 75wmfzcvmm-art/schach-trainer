@@ -19,3 +19,4 @@ Stand: 2026-12-12. Tests: `app/test/<name>.test.ts`.
 - Netzfehler still abfangen und deutsche Meldung zeigen (`errorText`).
 
 Die 30-Tage-Simulation für Lerntempo und fällige Karten steht in `app/test/adapt-simulation.test.ts`.
+- Karten: optional `explainParts` {why, threat?, caution?, gain?} und `mixup` (Paketformat 4, Prüfung in `pack.ts`). Die Blase zeigt nur `why` (sonst `explain`), alle Teile mit Überschriften stehen im Blatt „Warum?“.
