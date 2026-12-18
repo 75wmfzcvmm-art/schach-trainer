@@ -42,6 +42,25 @@ describe("Erklärung mit Überschriften", () => {
   });
 });
 
+describe("Erklärung am Brett", () => {
+  test("zeigt die Teile nacheinander mit Pfeilen, Folgezüge kommen nach und nach", async () => {
+    const c = { ...trap, explainParts: { why: "4.Sxd4! nimmt den Bauern zurück.", caution: "4.d3? sieht ruhig aus, aber nach 4…Lc5 steht Schwarz gut." } } as Card;
+    render(<Train cards={[c]} deps={deps({ explainMs: 1, walkStepMs: 1 })} />);
+    await solve();
+    fireEvent.click(await screen.findByRole("button", { name: /^Warum dieser Zug\?/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Am Brett zeigen" }));
+    await waitFor(() => expect(board.arrows).toEqual([{ from: "f3", to: "d4", color: "green" }]));
+    expect(screen.getByRole("status").textContent).toContain("nimmt den Bauern zurück");
+    fireEvent.click(screen.getByRole("button", { name: /Nächster Schritt/ }));
+    await waitFor(() => expect(board.arrows).toHaveLength(2));
+    expect(board.arrows![0]).toEqual({ from: "d2", to: "d3", color: "red" });
+    expect(board.focus).toEqual(["c5"]);
+    fireEvent.click(screen.getByRole("button", { name: "Fertig" }));
+    expect(board.arrows).toEqual([]);
+    expect(screen.getByRole("button", { name: "Weiter" })).toBeTruthy();
+  });
+});
+
 describe("Fehler aus dem Rundgang", () => {
   test("nach einem richtigen Zwischenzug lobt Gambi kurz", async () => {
     render(<Train cards={[trap]} deps={deps()} />);

@@ -1,7 +1,7 @@
 /** Training einer Sitzung (Design §9.2, Spielgefühl §9.9). */
 import { safeGameUrl } from "../../core/links";
 import { Chess } from "chess.js";
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, HelpCircle, Lightbulb, RotateCcw, SkipForward, X } from "lucide-preact";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, HelpCircle, Lightbulb, Play, RotateCcw, SkipForward, X } from "lucide-preact";
 import type { ComponentType } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { playSound } from "../../core/audio";
@@ -21,6 +21,7 @@ import { say, setVoiceAccent, type PhraseCategory } from "../../core/voice";
 import { accentOf } from "../../core/accent";
 import type { Result } from "../../core/state";
 import type { Card } from "../../core/types";
+import { buildWalk, type WalkStep } from "../explainWalk";
 import type { BadgeKind } from "../components/Badge";
 import { Board as RealBoard, type BoardProps } from "../components/Board";
 import { Button } from "../components/Button";
@@ -77,6 +78,8 @@ export interface TrainDeps {
   nextMs?: number;
   /** Pause zwischen Lob und Erklärung der Karte. */
   explainMs?: number;
+  /** Abstand, in dem bei „Am Brett zeigen“ die Pfeile eines Schritts nacheinander erscheinen. */
+  walkStepMs?: number;
   timeLimitMs?: number;
   /** Bewertung der gezeigten Stellung für den Balken neben dem Brett (fehlt: kein Balken). */
   evaluate?(fen: string): Promise<Evaluation>;
@@ -158,6 +161,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [badge, setBadge] = useState<{ square: string; kind: BadgeKind } | null>(null);
   const [arrows, setArrows] = useState<BoardProps["arrows"]>([]);
   const [ideaNew, setIdeaNew] = useState(false);
+  /** Erklärung am Brett: Schritt i, davon schon `shown` Pfeile sichtbar. */
+  const [walk, setWalk] = useState<{ steps: WalkStep[]; i: number; shown: number } | null>(null);
   const [coach, setCoach] = useState<{ mood: Mood; text: string }>({ mood: "neutral", text: "" });
   const [review, setReview] = useState<string | null>(null);
   const [combo, setCombo] = useState(deps.initialCombo ?? 0);
@@ -224,6 +229,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
 
   async function load() {
     setFree(null);
+    setWalk(null);
     setIdeaNew(false);
     setWhy(null);
     const c = queue.current.next(deps.exists);
@@ -276,6 +282,19 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   }, [shownFen, rating]);
 
   /** „Warum dieser Zug?“: Engine-Erklärung zum ersten eigenen Zug, dazu Plan und Idee. */
+  /** Schritt i der Erklärung am Brett zeigen: Gambi liest den Teil vor, die Pfeile kommen nacheinander. */
+  function goWalk(i: number, steps = walk?.steps ?? []) {
+    const st = steps[i];
+    if (!st) { setWalk(null); return; }
+    setWalk({ steps, i, shown: reducedMotion() ? st.arrows.length : Math.min(1, st.arrows.length) });
+    setCoach({ mood: "neutral", text: `${st.title}: ${st.text}` });
+  }
+  useEffect(() => {
+    if (!walk || walk.shown >= walk.steps[walk.i].arrows.length) return;
+    const t = setTimeout(() => setWalk(w => w && { ...w, shown: w.shown + 1 }), deps.walkStepMs ?? 900);
+    return () => clearTimeout(t);
+  }, [walk]);
+
   function openWhy() {
     if (!card) return;
     setIdeaNew(false);
@@ -603,12 +622,16 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const reviewing = phase === "solved" || phase === "shown";
   const cardIdea = deps.idea?.(card);
   const canExplain = Boolean(deps.why || cardIdea || card.explainParts);
+  const walkSteps = card.explainParts && taskFen ? buildWalk(taskFen, card.solution, card.explainParts) : [];
+  const step = walk ? walk.steps[walk.i] : null;
   const line = cardLine(card);
   const cur = nav ?? line.moves.length;
   const goNav = (i: number) => { setFree(null); setNav(Math.max(0, Math.min(line.moves.length, i))); };
   const skins = deps.skinsWorn && Object.keys(deps.skinsWorn).length ? { side: card.side, worn: deps.skinsWorn } : undefined;
   let view = { fen, lastMove, badge, arrows };
-  if (reviewing && free) {
+  if (step) {
+    view = { fen: step.fen, lastMove: undefined, badge: null, arrows: step.arrows.slice(0, walk!.shown) };
+  } else if (reviewing && free) {
     view = { fen: free.fen, lastMove: free.last, badge: null, arrows: [] };
   } else if (reviewing && nav !== null) {
     let f = line.startFen;
@@ -649,7 +672,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
           <Board fen={view.fen} orientation={card.side} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
             check={new Chess(view.fen).inCheck()}
             movable={canMove ? { color: turn, dests: session.dests() } : reviewing ? freeDests(view.fen) : null}
-            onMove={(f, t) => void onMove(f, t)} hint={hintSquares} skins={skins} />
+            onMove={(f, t) => void onMove(f, t)} hint={hintSquares} skins={skins}
+            focus={step && walk!.shown >= step.arrows.length ? step.focus : []} />
           <SerieRahmen serie={combo} />
           {gain?.square && <BlitzPlus key={gain.key} n={gain.n} {...cell(gain.square, card.side)} />}
         </div>
@@ -693,7 +717,15 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
           <Button variant="secondary" size="lg" block icon={<Lightbulb />} onClick={() => void showMove()}>Zug zeigen</Button>
         )}
         {phase === "solved" && review && <p class="faint next-review" data-testid="next-review">{review}</p>}
-        {(phase === "shown" || phase === "solved") && (
+        {step && (
+          <div class="action-row">
+            {walk!.i < walk!.steps.length - 1
+              ? <Button variant="primary" size="lg" block onClick={() => goWalk(walk!.i + 1)}>Nächster Schritt ({walk!.i + 2}/{walk!.steps.length})</Button>
+              : <Button variant="primary" size="lg" block onClick={() => setWalk(null)}>Fertig</Button>}
+            {walk!.i < walk!.steps.length - 1 && <Button size="lg" onClick={() => setWalk(null)}>Beenden</Button>}
+          </div>
+        )}
+        {!step && (phase === "shown" || phase === "solved") && (
           <div class="action-row">
             {phase === "shown"
               ? <><Button variant="primary" size="lg" block onClick={practice}>Selbst nachspielen</Button><Button size="lg" onClick={next}>Weiter</Button></>
@@ -704,7 +736,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       </div>
       <Sheet open={why !== null} onClose={() => setWhy(null)} title="Warum dieser Zug?">
         <div class="why stack stack--sm">
-          {card.explainParts && <ExplainParts parts={card.explainParts} mixup={card.mixup} />}
+          {card.explainParts && <ExplainParts parts={card.explainParts} mixup={card.mixup}
+            onWalk={walkSteps.some(s => s.arrows.length) ? () => { setWhy(null); goWalk(0, walkSteps); } : undefined} />}
           {deps.why && (
             <section class="stack stack--sm">
               <h3 class="eyebrow">In dieser Stellung</h3>
@@ -730,10 +763,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
 const PART_TITLE = [["why", "Warum"], ["threat", "Was droht"], ["caution", "Vorsicht"], ["gain", "Was du davon hast"]] as const;
 
 /** Erklärung der Karte mit Überschriften; die Verwechslungsgefahr erst auf Knopfdruck. */
-function ExplainParts({ parts, mixup }: { parts: NonNullable<Card["explainParts"]>; mixup?: string | null }) {
+function ExplainParts({ parts, mixup, onWalk }: { parts: NonNullable<Card["explainParts"]>; mixup?: string | null; onWalk?: () => void }) {
   const [showMixup, setShowMixup] = useState(false);
   return (
     <section class="stack stack--sm explain-parts">
+      {onWalk && <Button variant="primary" block icon={<Play />} onClick={onWalk}>Am Brett zeigen</Button>}
       {PART_TITLE.filter(([k]) => parts[k]).map(([k, title]) => (
         <div key={k}><h3 class="eyebrow">{title}</h3><p>{parts[k]}</p></div>
       ))}
@@ -743,3 +777,5 @@ function ExplainParts({ parts, mixup }: { parts: NonNullable<Card["explainParts"
     </section>
   );
 }
+
+const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
