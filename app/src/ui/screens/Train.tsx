@@ -37,6 +37,8 @@ import { nextReviewText, STAGE_LABEL, type Stage } from "../../core/stage";
 import type { Idea } from "../../core/ideas";
 import { Sheet } from "../components/Feedback";
 import { BlitzPlus, BlitzZahl, SerieRahmen, zahl } from "../components/Blitz";
+import { BlitzFlug, type BlitzPunkt } from "../components/BlitzFlug";
+import { RichtigRing, SerieFeier } from "../components/Effekte";
 import { cell } from "../components/boardModel";
 
 export interface TrainSummary { total: number; correct: number; ms: number; newlyMastered: number }
@@ -135,6 +137,34 @@ function after(fen: string, uci: string): { fen: string; capture: boolean } {
   return { fen: g.fen(), capture };
 }
 
+/** Bildschirmpunkte für den Blitzflug: Mitte des Zielfelds → Mitte des Guthabens oben; null ohne Layout. */
+function blitzPunkte(square: string | undefined, seite: Card["side"]): { from: BlitzPunkt; to: BlitzPunkt } | null {
+  if (!square || typeof document === "undefined") return null;
+  const brett = document.querySelector<HTMLElement>(".train__brett");
+  const konto = document.querySelector<HTMLElement>(".train__konto");
+  if (!brett || !konto) return null;
+  const b = brett.getBoundingClientRect();
+  const k = konto.getBoundingClientRect();
+  if (!b.width || !b.height || !k.width || !k.height) return null;
+  const { col, row } = cell(square, seite);
+  const from = { x: b.left + (col + 0.5) * (b.width / 8), y: b.top + (row + 0.5) * (b.height / 8) };
+  const to = { x: k.left + k.width / 2, y: k.top + k.height / 2 };
+  if ((from.x === 0 && from.y === 0) || (to.x === 0 && to.y === 0)) return null;
+  return { from, to };
+}
+
+/** Mitte des Bretts für die Serien-Feier; ohne Layout die Mitte des Fensters. */
+function brettMitte(): { x: number; y: number } {
+  if (typeof document !== "undefined") {
+    const brett = document.querySelector<HTMLElement>(".train__brett");
+    const r = brett?.getBoundingClientRect();
+    if (r && r.width && r.height) return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+  const x = (typeof window !== "undefined" ? window.innerWidth : 0) || 195;
+  const y = (typeof window !== "undefined" ? window.innerHeight : 0) || 300;
+  return { x, y };
+}
+
 export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const Board = deps.Board ?? RealBoard;
   const queue = useRef(new SessionQueue(cards, { ...deps.plan, comfort: deps.comfort }));
@@ -155,9 +185,12 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [fen, setFen] = useState(new Chess().fen());
   const [taskFen, setTaskFen] = useState("");
   const [lastMove, setLastMove] = useState<[string, string] | undefined>();
-  /** Letzte Blitz-Gutschrift (key: neu abspielen) und Guthaben für die Anzeige oben. */
-  const [gain, setGain] = useState<{ n: number; key: number; square?: string } | null>(null);
+  /** Letzte Blitz-Gutschrift (key: neu abspielen), Guthaben oben und der gerade angezeigte Zählwert. */
+  const [gain, setGain] = useState<{ n: number; key: number; square?: string; from?: BlitzPunkt; to?: BlitzPunkt; base: number } | null>(null);
   const [balance, setBalance] = useState(deps.initialBalance ?? 0);
+  const [shown, setShown] = useState(deps.initialBalance ?? 0);
+  const balanceRef = useRef(deps.initialBalance ?? 0);
+  const [hop, setHop] = useState(0);
   const ownTo = useRef<string | undefined>(undefined);
   const [badge, setBadge] = useState<{ square: string; kind: BadgeKind } | null>(null);
   const [arrows, setArrows] = useState<BoardProps["arrows"]>([]);
@@ -170,6 +203,13 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [coach, setCoach] = useState<{ mood: Mood; text: string }>({ mood: "neutral", text: "" });
   const [review, setReview] = useState<string | null>(null);
   const [combo, setCombo] = useState(deps.initialCombo ?? 0);
+  const brettRef = useRef<HTMLDivElement>(null);
+  const wackelTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const serieVorher = useRef(combo);
+  const feierKey = useRef(0);
+  const [feier, setFeier] = useState<{ serie: number; key: number; x: number; y: number } | null>(null);
+  const ringKey = useRef(0);
+  const [ring, setRing] = useState<{ square: string; key: number } | null>(null);
   const [done, setDone] = useState(0);
   const [cardStart, setCardStart] = useState(Date.now());
   const [now, setNow] = useState(Date.now());
@@ -261,6 +301,40 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
 
   useEffect(() => { void load(); return () => { token.current++; setVoiceAccent(null); }; }, []);
   useEffect(() => { void syncVibrationSetting().catch(() => undefined); }, []);
+
+  // Serien-Feier bei 5, 10, 15 … – einmal je neuer Serie.
+  useEffect(() => {
+    const alt = serieVorher.current;
+    serieVorher.current = combo;
+    if (combo <= alt || combo < 5 || combo % 5 !== 0) return;
+    const mitte = brettMitte();
+    setFeier({ serie: combo, key: ++feierKey.current, x: mitte.x, y: mitte.y });
+  }, [combo]);
+  useEffect(() => {
+    if (!feier) return;
+    const id = setTimeout(() => setFeier(f => (f && f.key === feier.key ? null : f)), 1400);
+    return () => clearTimeout(id);
+  }, [feier?.key]);
+  useEffect(() => {
+    if (!ring) return;
+    const id = setTimeout(() => setRing(r => (r && r.key === ring.key ? null : r)), 520);
+    return () => clearTimeout(id);
+  }, [ring?.key]);
+  useEffect(() => () => { if (wackelTimer.current) clearTimeout(wackelTimer.current); }, []);
+
+  /** Brett wackelt nach einem Fehlzug und bekommt einen roten Innenschein; per Klasse erneut auslösbar. */
+  function wackelnLassen() {
+    const el = brettRef.current;
+    if (!el) return;
+    el.classList.remove("train__brett--falsch");
+    void el.offsetWidth;
+    el.classList.add("train__brett--falsch");
+    if (wackelTimer.current) clearTimeout(wackelTimer.current);
+    wackelTimer.current = setTimeout(() => {
+      el.classList.remove("train__brett--falsch");
+      wackelTimer.current = null;
+    }, 420);
+  }
   useEffect(() => {
     if (!deps.timeLimitMs || phase !== "play") return;
     const id = setInterval(() => setNow(Date.now()), 200);
@@ -356,6 +430,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       setBadge({ square: to, kind: "wrong" });
       playSound("wrong");
       haptic("error");
+      wackelnLassen();
       if (session.isPractice) {
         // Nochmal falsch: Lösung erneut vorspielen, dann wieder selbst nachspielen.
         const t = token.current;
@@ -392,6 +467,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     const intended = after(before, shown);
     show(intended.fen, shown);
     setBadge({ square: shown.slice(2, 4), kind: res.kind === "playable" ? "playable" : "correct" });
+    if (res.done) setRing({ square: shown.slice(2, 4), key: ++ringKey.current });
     // Der lösende Zug klingt und vibriert einmal als Erfolg (in solved), nicht zusätzlich als Zug.
     if (!res.done) playSound(intended.capture ? "capture" : "move");
     if (!res.done) haptic("move");
@@ -456,8 +532,20 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (first && result !== "wrong" && !practice && !queue.current.isEncore && deps.credit) {
       const serie = result === "correct" ? combo + 1 : session.mistakes > 0 ? 0 : combo;
       const square = ownTo.current;
+      const creditToken = token.current;
       void deps.credit(serie).then(n => {
-        if (n > 0) { setGain(g => ({ n, key: (g?.key ?? 0) + 1, square })); setBalance(b => b + n); }
+        if (n <= 0) return;
+        // Schon zur nächsten Karte gewechselt: nur gutschreiben, kein Flug vom alten Feld.
+        const stale = creditToken !== token.current;
+        const alt = balanceRef.current;
+        const neu = alt + n;
+        balanceRef.current = neu;
+        setBalance(neu);
+        const punkte = reducedMotion() || stale ? null : blitzPunkte(square, card.side);
+        setShown(alt);
+        setHop(0);
+        setGain(g => ({ n, key: (g?.key ?? 0) + 1, square, from: punkte?.from, to: punkte?.to, base: alt }));
+        if (!punkte) setShown(neu);
       }, () => undefined);
     }
     // Mit gezeigter Lösung oder nachgespielt zählt die Karte als falsch – dann kein Erfolgston.
@@ -671,6 +759,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     view = { ...view, arrows: explainMarks.arrows };
   }
   const marksFocus = !step && reviewing && !free && nav === null && explainMarks ? explainMarks.focus : [];
+  const ringPos = ring ? cell(ring.square, card.side) : null;
 
   return (
     <main class="screen screen--full train">
@@ -685,9 +774,24 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
           </span>
         )}
         {combo >= 2 && <span class="combo combo--on" role="img" aria-label={`${combo} in Folge`}>×{combo}</span>}
-        {deps.initialBalance !== undefined && <BlitzZahl n={balance} label="Blitze Guthaben" class={`train__konto${gain ? " train__konto--neu" : ""}`} key={`k${gain?.key ?? 0}`} />}
+        {deps.initialBalance !== undefined && <BlitzZahl n={shown} gesprochen={balance} label="Blitze Guthaben" class={`train__konto${hop > 0 ? " train__konto--neu" : ""}`} key={`k${gain?.key ?? 0}-${hop}`} />}
       </div>
       <div class="sr-only" aria-live="polite">{gain ? `${gain.n === 1 ? "1 Blitz" : `${zahl(gain.n)} Blitze`} gutgeschrieben` : ""}</div>
+      {gain?.from && gain.to && (
+        <BlitzFlug
+          key={gain.key}
+          n={gain.n}
+          from={gain.from}
+          to={gain.to}
+          onLand={i => {
+            const anzahl = Math.min(8, Math.max(3, gain.n));
+            setShown(i >= anzahl - 1 ? gain.base + gain.n : gain.base + Math.round((gain.n * (i + 1)) / anzahl));
+            setHop(h => h + 1);
+          }}
+          onDone={() => setShown(gain.base + gain.n)}
+        />
+      )}
+      {feier && <SerieFeier key={feier.key} serie={feier.serie} originX={feier.x} originY={feier.y} />}
       <StorageNotice />
       {celebrating && <DailyCelebration onDone={() => setCelebrating(false)} />}
       {deps.timeLimitMs ? <div class="time-bar"><div style={{ transform: `scaleX(${Math.max(0, 1 - timeFrac)})` }} /></div> : null}
@@ -700,13 +804,14 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       </header>
       {phase !== "solved" && phase !== "shown" && <p class="train__task" data-testid="task">{taskSentence(card)}</p>}
       <div class="train__board">
-        <div class="train__brett">
+        <div class="train__brett" ref={brettRef}>
           <Board fen={view.fen} orientation={card.side} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
             check={new Chess(view.fen).inCheck()}
             movable={canMove ? { color: turn, dests: session.dests() } : reviewing ? freeDests(view.fen) : null}
             onMove={(f, t) => void onMove(f, t)} hint={hintSquares} skins={skins}
             focus={step && walk!.shown >= step.arrows.length ? step.focus : marksFocus} />
           <SerieRahmen serie={combo} />
+          {ring && ringPos && <RichtigRing key={ring.key} col={ringPos.col} row={ringPos.row} />}
           {gain?.square && <BlitzPlus key={gain.key} n={gain.n} {...cell(gain.square, card.side)} />}
         </div>
         {rating && evaluation && evaluation !== "error" && (

@@ -11,12 +11,12 @@ export function BlitzIcon({ size }: { size?: number }) {
   );
 }
 
-/** „⚡ 1.240“ mit vorgelesenem Wort „Blitze“. */
-export function BlitzZahl({ n, label = "Blitze", class: cls = "" }: { n: number; label?: string; class?: string }) {
-  return <span class={`blitz num ${cls}`} role="img" aria-label={`${zahl(n)} ${label}`}><BlitzIcon />{zahl(n)}</span>;
+/** „⚡ 1.240“ mit vorgelesenem Wort „Blitze“. `gesprochen` überschreibt den vorgelesenen Wert (z. B. Endwert beim Hochzählen). */
+export function BlitzZahl({ n, gesprochen, label = "Blitze", class: cls = "" }: { n: number; gesprochen?: number; label?: string; class?: string }) {
+  return <span class={`blitz num ${cls}`} role="img" aria-label={`${zahl(gesprochen ?? n)} ${label}`}><BlitzIcon />{zahl(n)}</span>;
 }
 
-const ruhig = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const ruhig = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * Serien-Rahmen um das Brett (Entwurf animation.html): lädt sich mit jeder richtigen Karte auf, 10 Karten sind eine volle Runde.

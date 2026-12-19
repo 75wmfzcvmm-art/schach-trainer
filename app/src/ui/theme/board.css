@@ -178,8 +178,11 @@ cg-board square.focus.r-br, .mini-sq--focus.r-br::after { border-bottom-right-ra
 .blitz { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .blitz-icon { width: 1.05em; height: 1.05em; flex: none; }
 .train__konto { font-size: 18px; color: var(--brass-text); min-height: 44px; }
-.train__konto--neu { animation: blitz-tick var(--t-mid) var(--ease-out); }
-@keyframes blitz-tick { from { transform: scale(1.18); } }
+.train__konto--neu { animation: blitz-tick 180ms var(--ease-out); }
+@keyframes blitz-tick {
+  0% { transform: scale(1.25); text-shadow: 0 0 12px var(--brass), 0 0 22px var(--brass); }
+  100% { transform: scale(1); text-shadow: none; }
+}
 .train__brett { position: relative; width: min(100%, calc(100dvh - 345px - var(--safe-top) - var(--safe-bottom))); margin: 0 auto; }
 .train__board .train__brett .board-wrap { width: 100%; }
 .serie-rahmen, .serie-puls, .serie-ruf { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1; pointer-events: none; z-index: 6; }
@@ -200,7 +203,7 @@ cg-board square.focus.r-br, .mini-sq--focus.r-br::after { border-bottom-right-ra
   position: absolute; z-index: 7; display: inline-flex; align-items: center; gap: 3px; pointer-events: none;
   padding: 3px 11px 3px 6px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--brass-text);
   font-size: 18px; font-weight: 900; box-shadow: var(--shadow-1);
-  animation: blitz-plus 1000ms var(--ease-out) forwards;
+  animation: blitz-plus 800ms var(--ease-out) forwards;
 }
 .blitz-plus .blitz-icon { width: 20px; height: 20px; }
 @keyframes blitz-plus {
@@ -208,11 +211,30 @@ cg-board square.focus.r-br, .mini-sq--focus.r-br::after { border-bottom-right-ra
   20%, 75% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: translateY(-10px); }
 }
+/* Blitzflug: Funkenkranz am Feld, Icons im Bogen zum Zähler */
+.blitz-funken { position: fixed; z-index: 9999; width: 0; height: 0; pointer-events: none; }
+.blitz-funken i {
+  position: absolute; left: 0; top: 0; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+  background: var(--brass); box-shadow: 0 0 8px var(--brass);
+  animation: blitz-funke 450ms var(--ease-out) forwards;
+}
+@keyframes blitz-funke {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.8); }
+}
+.blitz-flug { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
+.blitz-flug__icon {
+  position: fixed; left: 0; top: 0; width: 22px; height: 22px; pointer-events: none;
+  will-change: transform, opacity; transform-origin: center;
+  filter: drop-shadow(0 0 6px var(--brass));
+}
+.blitz-flug__icon .blitz-icon { display: block; width: 100%; height: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .serie-rahmen__glut { transition: opacity var(--t-fast); }
   .train__konto--neu { animation: none; }
-  .blitz-plus { animation: blitz-plus-ruhig 1000ms linear forwards; }
+  .blitz-plus { animation: blitz-plus-ruhig 800ms linear forwards; }
   @keyframes blitz-plus-ruhig { 0% { opacity: 0; } 15%, 80% { opacity: 1; } 100% { opacity: 0; } }
+  .blitz-flug, .blitz-funken { display: none; }
 }
 /* Figuren-Skins: eigenes Bild statt Hintergrund */
 cg-board piece.skin { background-image: none !important; }
@@ -221,3 +243,122 @@ cg-board piece.skin.dragging > .skin-art { transform: translateY(-55%) scale(1.7
 /* Neues unter „Warum?“ (Idee der Variante beim ersten Mal): kleiner goldener Punkt */
 .btn--neu { position: relative; }
 .btn--neu::after { content: ""; position: absolute; top: 8px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0 2px var(--surface-1); }
+
+/* ---------- Spieleffekte: Konfetti, Serien-Feier, Fehler, Richtig, Abschluss ---------- */
+.konfetti { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.konfetti__teil {
+  position: fixed; left: 0; top: 0; pointer-events: none; border-radius: 2px;
+  will-change: transform, opacity;
+  animation-name: konfetti-stoss;
+  animation-duration: var(--dur, 1100ms);
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.35, 1);
+  animation-delay: var(--delay, 0ms);
+  animation-fill-mode: both;
+}
+.konfetti--regen .konfetti__teil { animation-name: konfetti-regen; animation-timing-function: linear; }
+@keyframes konfetti-stoss {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  55% { opacity: 1; transform: translate(calc(var(--dx) * 0.7), calc(var(--dy) * 0.5 - 44px)) rotate(calc(var(--rot) * 0.55)); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.7); }
+}
+@keyframes konfetti-regen {
+  0% { opacity: 0; transform: translate(0, -12px) rotate(0deg); }
+  8% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
+}
+
+.serie-feier {
+  position: fixed; z-index: 38; width: min(86vw, 360px); aspect-ratio: 1;
+  display: grid; place-items: center; transform: translate(-50%, -50%);
+  pointer-events: none; user-select: none;
+}
+.serie-feier__kranz {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, var(--brass) 0deg 5deg, color-mix(in srgb, var(--brass) 45%, transparent) 5deg 10deg, transparent 10deg 30deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 20%, var(--text) 38%, transparent 72%);
+  mask-image: radial-gradient(circle, transparent 20%, var(--text) 38%, transparent 72%);
+  animation: serie-kranz 1350ms linear both;
+}
+@keyframes serie-kranz {
+  0% { opacity: 0; transform: rotate(0deg) scale(0.8); }
+  10% { opacity: 0.9; }
+  81% { opacity: 0.9; }
+  100% { opacity: 0; transform: rotate(210deg) scale(1.04); }
+}
+.serie-feier__text {
+  position: relative; z-index: 1; white-space: nowrap;
+  font-size: clamp(34px, 10vw, 48px); font-weight: 900; letter-spacing: -0.01em;
+  color: var(--brass-text); -webkit-text-stroke: 2px var(--surface-1); paint-order: stroke fill;
+  text-shadow: 0 3px 0 var(--brass-deep), 0 10px 28px color-mix(in srgb, var(--surface-1) 75%, transparent);
+  animation: serie-text 1350ms var(--ease-out) both;
+}
+@keyframes serie-text {
+  0% { opacity: 0; transform: scale(.4); }
+  10% { opacity: 1; }
+  18% { transform: scale(1.15); }
+  37% { transform: scale(1); }
+  81% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+.train__brett--falsch { animation: brett-wackeln 350ms linear both; }
+.train__brett::after {
+  content: ""; position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: 0;
+  box-shadow: inset 0 0 0 4px var(--coral), inset 0 0 52px 14px color-mix(in srgb, var(--coral) 78%, transparent);
+}
+.train__brett--falsch::after { animation: brett-falsch-glow 400ms ease-out both; }
+@keyframes brett-wackeln {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-8px); }
+  35% { transform: translateX(7px); }
+  55% { transform: translateX(-5px); }
+  75% { transform: translateX(3px); }
+}
+@keyframes brett-falsch-glow {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.richtig-ring {
+  position: absolute; z-index: 7; width: 12.5%; aspect-ratio: 1; border-radius: 50%;
+  border: 3px solid var(--brass); pointer-events: none;
+  box-shadow: 0 0 14px var(--brass), inset 0 0 10px color-mix(in srgb, var(--brass) 70%, transparent);
+  transform: translate(-50%, -50%) scale(.3);
+  animation: richtig-ring 500ms var(--ease-out) forwards;
+}
+@keyframes richtig-ring {
+  0% { opacity: 0.9; transform: translate(-50%, -50%) scale(.3); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); }
+}
+
+.done .done__title--pop { animation: done-titel-pop 450ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+@keyframes done-titel-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  45% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes serie-feier-fade {
+  0% { opacity: 0; }
+  10%, 81% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes richtig-ring-ruhig {
+  0% { opacity: 0; }
+  35% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+@keyframes done-titel-ruhig {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .konfetti { display: none; }
+  .serie-feier__kranz, .serie-feier__text { animation: serie-feier-fade 1350ms linear both; }
+  .serie-feier__kranz { transform: none; }
+  .train__brett--falsch { animation: none; }
+  .richtig-ring { animation: richtig-ring-ruhig 500ms linear both; transform: translate(-50%, -50%); }
+  .done .done__title--pop { animation: done-titel-ruhig 150ms linear both; animation-delay: 0s; }
+}

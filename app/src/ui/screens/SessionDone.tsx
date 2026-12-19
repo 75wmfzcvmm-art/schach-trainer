@@ -1,9 +1,9 @@
 import { Trophy } from "lucide-preact";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import { say } from "../../core/voice";
 import { Button } from "../components/Button";
 import { Coach } from "../components/Coach";
-import { Confetti } from "../components/Confetti";
+import { Konfetti } from "../components/Effekte";
 import { ProgressRing } from "../components/ProgressRing";
 import { StreakFlame } from "../components/StreakFlame";
 import { GeschenkKarte } from "../components/Geschenk";
@@ -21,6 +21,9 @@ export const DONE_TIMELINE = { trophy: 0, title: 110, coach: 190, text: 230, sta
 const at = (ms: number) => ({ "--d": `${ms}ms` });
 
 const fmtTime = (ms: number) => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const ruhig = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+interface Zaehlwerte { prozent: number; richtig: number; gesamt: number; zeit: number; gemeistert: number }
 
 export function SessionDone({ summary, onClose }: { summary: SessionSummary; onClose: () => void }) {
   const [days, setDays] = useState(summary.streakBefore);
@@ -31,20 +34,56 @@ export function SessionDone({ summary, onClose }: { summary: SessionSummary; onC
     return () => clearTimeout(t);
   }, [summary]);
   const rate = summary.total ? summary.correct / summary.total : 0;
+  const ziel: Zaehlwerte = {
+    prozent: Math.round(rate * 100),
+    richtig: summary.correct,
+    gesamt: summary.total,
+    zeit: summary.ms,
+    gemeistert: summary.newlyMastered,
+  };
+  const summaryKey = `${summary.total}|${summary.correct}|${summary.ms}|${summary.newlyMastered}|${summary.streakBefore}|${summary.streakAfter}`;
+  const [werte, setWerte] = useState<Zaehlwerte>(() => (ruhig() ? ziel : { prozent: 0, richtig: 0, gesamt: 0, zeit: 0, gemeistert: 0 }));
+  const zaehlKey = useRef<string | null>(null);
+  // Zahlen einmal je Zusammenfassung in 700 ms von 0 hochzählen (ease-out); erneutes Rendern startet nicht neu.
+  useEffect(() => {
+    if (zaehlKey.current === summaryKey) return;
+    zaehlKey.current = summaryKey;
+    if (ruhig()) { setWerte(ziel); return; }
+    let start: number | null = null;
+    let raf = 0;
+    let live = true;
+    const tick = (jetzt: number) => {
+      if (!live) return;
+      if (start === null) start = jetzt;
+      const t = Math.min(1, Math.max(0, (jetzt - start) / 700));
+      const e = 1 - Math.pow(1 - t, 3);
+      setWerte({
+        prozent: Math.round(ziel.prozent * e),
+        richtig: Math.round(ziel.richtig * e),
+        gesamt: Math.round(ziel.gesamt * e),
+        zeit: Math.round(ziel.zeit * e),
+        gemeistert: Math.round(ziel.gemeistert * e),
+      });
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    setWerte({ prozent: 0, richtig: 0, gesamt: 0, zeit: 0, gemeistert: 0 });
+    raf = requestAnimationFrame(tick);
+    return () => { live = false; cancelAnimationFrame(raf); };
+  }, [summaryKey]);
   return (
     <main class="screen screen--full done">
-      {rate >= 0.5 && <Confetti />}
+      <Konfetti count={40} originX={0} originY={0} regen />
       <div class="done__trophy" style={at(DONE_TIMELINE.trophy)}><Trophy aria-hidden="true" /></div>
-      <h1 class="title-xl done__title" style={at(DONE_TIMELINE.title)}>Sitzung geschafft!</h1>
+      <h1 class="title-xl done__title done__title--pop" style={at(DONE_TIMELINE.title)}>Sitzung geschafft!</h1>
       <div class="done__coach" style={at(DONE_TIMELINE.coach)}><Coach mood="cheer" text={cheer} /></div>
       <p class="muted done__text" style={at(DONE_TIMELINE.text)}>{rate >= 0.8 ? "Starke Leistung – die Muster sitzen." : rate >= 0.5 ? "Gut gemacht. Was hakt, kommt bald wieder." : "Dranbleiben – genau dafür ist das Training da."}</p>
       <div class="done__stats">
         <div class="done__stat" style={at(DONE_TIMELINE.stats[0])}>
-          <ProgressRing value={rate} size={64} stroke={7} label="Trefferquote" text={`${Math.round(rate * 100)}%`} />
-          <span class="faint">{summary.correct} von {summary.total} richtig</span>
+          <ProgressRing value={werte.prozent / 100} size={64} stroke={7} label="Trefferquote" text={`${werte.prozent}%`} />
+          <span class="faint">{werte.richtig} von {werte.gesamt} richtig</span>
         </div>
-        <div class="done__stat" style={at(DONE_TIMELINE.stats[1])}><span class="done__big num">{fmtTime(summary.ms)}</span><span class="faint">Zeit</span></div>
-        <div class="done__stat" style={at(DONE_TIMELINE.stats[2])}><span class="done__big num">{summary.newlyMastered}</span><span class="faint">neu gemeistert</span></div>
+        <div class="done__stat" style={at(DONE_TIMELINE.stats[1])}><span class="done__big num">{fmtTime(werte.zeit)}</span><span class="faint">Zeit</span></div>
+        <div class="done__stat" style={at(DONE_TIMELINE.stats[2])}><span class="done__big num">{werte.gemeistert}</span><span class="faint">neu gemeistert</span></div>
       </div>
       <div class={`done__streak ${days !== summary.streakBefore ? "done__streak--up" : ""}`} style={at(DONE_TIMELINE.streak)}><StreakFlame days={days} /><span class="muted">Tage in Folge</span></div>
       <GeschenkKarte announce={false} onShop={() => navigate("shop")} />
