@@ -58,3 +58,34 @@ test("ohne skins leere Map; fremde Farbe bekommt nie einen Skin", () => {
   expect(out2.has(at(men, "e7").id)).toBe(false);
   expect(out2.get(at(men, "e2").id)).toBe("pawn-koch");
 });
+
+test("geschlagene Figur: ihr Skin springt nicht auf eine andere Figur", () => {
+  const old = parseFen(START);
+  const skins = { side: "white" as const, worn: { e2: "pawn-knappe" } };
+  const first = assignSkins(old, skins);
+  // Der e-Bauer ist weg (geschlagen), d2 steht noch daneben
+  const next = reconcile(old, parseFen("rnbqkbnr/pppppppp/8/8/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1"));
+  const second = assignSkins(next, skins, first, old.map(m => m.id));
+  const shown = (m: Map<number, string>) => next.filter(n => m.has(n.id));
+  expect(shown(second)).toHaveLength(0);
+  // auch beim nächsten Neuzeichnen nicht
+  expect(shown(assignSkins(next, skins, second, next.map(m => m.id)))).toHaveLength(0);
+});
+
+test("neue Stellung ohne bekannte Figuren: Skins werden neu verteilt", () => {
+  const skins = { side: "white" as const, worn: { e2: "pawn-knappe" } };
+  const first = assignSkins(parseFen(START), skins);
+  const fresh = parseFen(START).map(m => ({ ...m, id: m.id + 1000 }));
+  expect(assignSkins(fresh, skins, first, parseFen(START).map(m => m.id)).get(at(fresh, "e2").id)).toBe("pawn-knappe");
+});
+
+test("nächste Karte (Figuren kommen zurück): der Skin ist wieder da", () => {
+  const old = parseFen(START);
+  const skins = { side: "white" as const, worn: { e2: "pawn-knappe" } };
+  const first = assignSkins(old, skins);
+  const after = reconcile(old, parseFen("rnbqkbnr/pppppppp/8/8/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1"));
+  const lost = assignSkins(after, skins, first, old.map(m => m.id));
+  const back = reconcile(after, parseFen(START));
+  const again = assignSkins(back, skins, lost, after.map(m => m.id));
+  expect(again.get(at(back, "e2").id)).toBe("pawn-knappe");
+});

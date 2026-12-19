@@ -13,7 +13,7 @@ const dist = (a: string, b: string) => Math.hypot(a.charCodeAt(0) - b.charCodeAt
  * Ordnet Skins den eigenen Figuren zu. Bisherige Zuordnung (prev, nach Figuren-Kennung) bleibt, solange die Figur noch da ist,
  * damit ein Skin beim Ziehen nicht springt. Neue Zuordnung: gleiche Art, Läufer auf gleicher Feldfarbe, sonst die nächste zum Startfeld.
  */
-export function assignSkins(men: Man[], skins: WornSkins | undefined, prev: Map<number, SkinId> = new Map()): Map<number, SkinId> {
+export function assignSkins(men: Man[], skins: WornSkins | undefined, prev: Map<number, SkinId> = new Map(), prevMen: number[] = []): Map<number, SkinId> {
   const out = new Map<number, SkinId>();
   if (!skins) return out;
   const own = men.filter(m => m.color === skins.side);
@@ -23,8 +23,18 @@ export function assignSkins(men: Man[], skins: WornSkins | undefined, prev: Map<
     const keep = own.find(m => prev.get(m.id) === id && id.startsWith(`${m.role}-`));
     if (keep) { out.set(keep.id, id as SkinId); done.add(platz); }
   }
+  // Kennt das Brett schon Figuren von vorher, ist es dieselbe Partie: Ein Skin, dessen Figur fehlt
+  // (geschlagen, umgewandelt), bleibt weg – sonst springt er mitten im Spiel auf eine Nachbarfigur.
+  const known = new Set(prevMen);
+  // Kommen Figuren dazu (neue Karte, Zurückblättern), ist es eine neue Stellung: dann neu verteilen.
+  const sameGame = men.some(m => known.has(m.id)) && men.length <= prevMen.length;
+  const here = new Set(men.map(m => m.id));
+  const gone = new Map([...prev].filter(([holder]) => !here.has(holder)).map(([holder, skin]) => [skin, holder]));
   for (const [platz, id] of wanted) {
     if (done.has(platz)) continue;
+    // Bleibt bei der verschwundenen Figur hängen (nicht sichtbar), bis eine neue Stellung kommt.
+    const ghost = sameGame ? gone.get(id as SkinId) : undefined;
+    if (ghost !== undefined) { out.set(ghost, id as SkinId); continue; }
     const start = mirror(platz, skins.side);
     const free = own.filter(m => !out.has(m.id) && id.startsWith(`${m.role}-`));
     const pool = id.startsWith("bishop-") ? free.filter(m => farbe(m.square) === farbe(start)) : free;

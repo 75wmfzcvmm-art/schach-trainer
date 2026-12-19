@@ -64,6 +64,8 @@ export function Board(props: BoardProps) {
   const uid = useId();
   /** Skin je Figuren-Kennung, damit ein Skin beim Ziehen bei seiner Figur bleibt. */
   const skinOf = useRef(new Map<number, SkinId>());
+  /** Figuren der vorigen Darstellung: zeigt, ob noch dieselbe Partie läuft (dann wandert kein Skin auf eine andere Figur). */
+  const menIds = useRef<number[]>([]);
 
   // Neue Stellung von der App: Figuren wiedererkennen, damit gezogene gleiten.
   useLayoutEffect(() => {
@@ -170,8 +172,9 @@ export function Board(props: BoardProps) {
 
   const dragged = drag && men.find(m => m.id === drag.id);
   const worn = useMemo(() => {
-    const next = assignSkins(men, props.skins, skinOf.current);
+    const next = assignSkins(men, props.skins, skinOf.current, menIds.current);
     skinOf.current = next;
+    menIds.current = men.map(m => m.id);
     return next;
   }, [men, props.skins]);
   const art = (m: Man) => {
