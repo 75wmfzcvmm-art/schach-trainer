@@ -1,13 +1,13 @@
 /** Training einer Sitzung (Design §9.2, Spielgefühl §9.9). */
 import { safeGameUrl } from "../../core/links";
 import { Chess } from "chess.js";
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, HelpCircle, Lightbulb, Play, RotateCcw, SkipForward, X } from "lucide-preact";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, HelpCircle, Lightbulb, Play, RotateCcw, Shield, SkipForward, X } from "lucide-preact";
 import type { ComponentType } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { playSound } from "../../core/audio";
 import { claimDailyCelebration } from "../../core/celebration";
 import { haptic, syncVibrationSetting } from "../../core/haptics";
-import { ATTEMPTS, REPLAY_MS, REPLAY_TOTAL_MS, REPLY_DELAY_MS } from "../../core/config";
+import { ATTEMPTS, MIN_RESCUE_COMBO, REPLAY_MS, REPLAY_TOTAL_MS, REPLY_DELAY_MS } from "../../core/config";
 import { TASK_LABEL, taskSentence } from "../../core/labels";
 import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
 import { mistakeSummary } from "../../core/mistakes";
@@ -36,6 +36,7 @@ import { noteSentence, type MoveNote } from "../../data/notes";
 import { nextReviewText, STAGE_LABEL, type Stage } from "../../core/stage";
 import type { Idea } from "../../core/ideas";
 import { Sheet } from "../components/Feedback";
+import { VideoPause } from "../components/VideoPause";
 import { BlitzPlus, BlitzZahl, SerieRahmen, zahl } from "../components/Blitz";
 import { BlitzFlug, type BlitzPunkt } from "../components/BlitzFlug";
 import { RichtigRing, SerieFeier } from "../components/Effekte";
@@ -90,6 +91,8 @@ export interface TrainDeps {
   onCombo?(combo: number): void;
   /** Karten in Folge richtig aus früheren Sitzungen – die Kombo zählt dort weiter. */
   initialCombo?: number;
+  /** Serienschutz für die Blitz-Serie: Vorrat, Video-Möglichkeit, Verbrauch und Verdienst. */
+  shields?: { count: number; canVideo: boolean; use: () => Promise<boolean>; earnByVideo: () => Promise<number> };
   /** Blitze für eine gelöste Karte verbuchen (serie: richtige in Folge einschließlich dieser, 0 = nach Fehler gelöst); liefert die Gutschrift. */
   credit?(serie: number): Promise<number>;
   /** Blitz-Guthaben beim Start der Sitzung (fehlt: keine Anzeige). */
@@ -203,6 +206,12 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [coach, setCoach] = useState<{ mood: Mood; text: string }>({ mood: "neutral", text: "" });
   const [review, setReview] = useState<string | null>(null);
   const [combo, setCombo] = useState(deps.initialCombo ?? 0);
+  const [shieldCount, setShieldCount] = useState(deps.shields?.count ?? 0);
+  const [canShieldVideo, setCanShieldVideo] = useState(deps.shields?.canVideo ?? false);
+  const [rescue, setRescue] = useState<{ lost: number; saved?: boolean } | null>(null);
+  const [shieldVideo, setShieldVideo] = useState(false);
+  const rescueTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const rescuing = useRef(false);
   const brettRef = useRef<HTMLDivElement>(null);
   const wackelTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const serieVorher = useRef(combo);
@@ -271,7 +280,55 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setCoach({ mood: "neutral", text: say(`start_${s.card.type}` as PhraseCategory) || pickPhrase("neutral") });
   }
 
+  function clearRescue() {
+    if (rescueTimer.current) { clearTimeout(rescueTimer.current); rescueTimer.current = null; }
+    setRescue(null);
+  }
+
+  /** Serie wiederherstellen: Combo zurück auf den verlorenen Stand und kurz „Serie gerettet!“ zeigen. */
+  function completeRescue(lost: number) {
+    serieVorher.current = lost;
+    setCombo(lost);
+    deps.onCombo?.(lost);
+    setRescue({ lost, saved: true });
+    if (rescueTimer.current) clearTimeout(rescueTimer.current);
+    rescueTimer.current = setTimeout(() => {
+      rescueTimer.current = null;
+      setRescue(r => (r && r.lost === lost ? null : r));
+    }, 1200);
+  }
+
+  async function useRescueShield() {
+    if (!rescue || rescue.saved || rescuing.current || !deps.shields) return;
+    rescuing.current = true;
+    const t = token.current;
+    const lost = rescue.lost;
+    try {
+      const used = await deps.shields.use().catch(() => false);
+      if (!used) { setShieldCount(0); return; }
+      setShieldCount(c => Math.max(0, c - 1));
+      if (t === token.current) completeRescue(lost);
+    } finally {
+      rescuing.current = false;
+    }
+  }
+
+  async function rescueByVideo() {
+    if (!deps.shields) return;
+    const t = token.current;
+    const lost = rescue?.lost;
+    const earned = await deps.shields.earnByVideo().catch(() => 0);
+    setCanShieldVideo(false);
+    const used = await deps.shields.use().catch(() => false);
+    setShieldVideo(false);
+    if (!used) { setShieldCount(0); return; }
+    setShieldCount(Math.max(0, earned - 1));
+    if (lost !== undefined && t === token.current) completeRescue(lost);
+  }
+
   async function load() {
+    clearRescue();
+    setShieldVideo(false);
     setFree(null);
     setWalk(null);
     walkOpen.current = false;
@@ -320,7 +377,10 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     const id = setTimeout(() => setRing(r => (r && r.key === ring.key ? null : r)), 520);
     return () => clearTimeout(id);
   }, [ring?.key]);
-  useEffect(() => () => { if (wackelTimer.current) clearTimeout(wackelTimer.current); }, []);
+  useEffect(() => () => {
+    if (wackelTimer.current) clearTimeout(wackelTimer.current);
+    if (rescueTimer.current) clearTimeout(rescueTimer.current);
+  }, []);
 
   /** Brett wackelt nach einem Fehlzug und bekommt einen roten Innenschein; per Klasse erneut auslösbar. */
   function wackelnLassen() {
@@ -443,8 +503,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       }
       // Die Zugabe am Schluss zählt nicht, also kostet sie auch keine Serie.
       if (!queue.current.isEncore) {
+        const lost = combo;
         setCombo(0);
         deps.onCombo?.(0);
+        if (rescueTimer.current) { clearTimeout(rescueTimer.current); rescueTimer.current = null; }
+        setRescue(lost >= MIN_RESCUE_COMBO ? { lost } : null);
       }
       retryFrom.current = { fen: before, last: lastMove };
       setPhase("wrong");
@@ -838,6 +901,26 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         </p>
       )}
       <div class="train__coach"><Coach mood={coach.mood} text={coach.text || " "} glossary={deps.beginner} /></div>
+      {rescue && (
+        <div class={`train__rescue${rescue.saved ? " train__rescue--rettung" : ""}`} role="status">
+          {rescue.saved ? (
+            <>
+              <Shield class="train__rescue__schild" aria-hidden="true" />
+              <span class="train__rescue__text">Serie gerettet!</span>
+            </>
+          ) : (
+            <>
+              <span class="train__rescue__text">×{rescue.lost} Serie gerissen!</span>
+              {deps.shields && shieldCount > 0 && (
+                <Button variant="secondary" size="sm" onClick={() => void useRescueShield()}>Serienschutz einsetzen ({shieldCount})</Button>
+              )}
+              {deps.shields && shieldCount <= 0 && canShieldVideo && (
+                <Button variant="secondary" size="sm" onClick={() => setShieldVideo(true)}>Video ansehen und retten</Button>
+              )}
+            </>
+          )}
+        </div>
+      )}
       <div class="train__actions">
         {phase === "replay" && <Button size="lg" block icon={<SkipForward />} onClick={skip}>Überspringen</Button>}
         {phase === "showing" && <Button size="lg" block icon={<SkipForward />} onClick={skipSolution}>Überspringen</Button>}
@@ -893,6 +976,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
           )}
         </div>
       </Sheet>
+      {shieldVideo && <VideoPause onDone={() => void rescueByVideo()} onClose={() => setShieldVideo(false)} />}
     </main>
   );
 }

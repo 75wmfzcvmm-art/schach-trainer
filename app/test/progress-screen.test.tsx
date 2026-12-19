@@ -13,6 +13,10 @@ const data: ProgressData = {
   today: new Date(2026, 11, 10, 9),
   grid,
   entries: [{ slug: "italian-game-white", name: "Italian Game", color: "white", stages: { new: 50, learning: 30, solid: 12, mastered: 4 } }],
+  review: {
+    tage: [], trainingTage: 0, geloest: 0, neuGemeistert: 0, blitze: 0,
+    staerksteEroeffnung: null, trainingTageVorwoche: 0, blitzeVorwoche: 0,
+  },
 };
 
 test("the progress page shows totals, the week ahead and the openings by stage", () => {

@@ -8,6 +8,9 @@ import { ProgressRing } from "../components/ProgressRing";
 import { StreakFlame } from "../components/StreakFlame";
 import { GeschenkKarte } from "../components/Geschenk";
 import { navigate } from "../router";
+import { getCards, getStates } from "../../data/db";
+import { loadSettings } from "../../core/settings";
+import { tomorrowPreview } from "../../core/tomorrow";
 
 export interface SessionSummary {
   total: number; correct: number; ms: number; newlyMastered: number; streakBefore: number; streakAfter: number;
@@ -25,7 +28,7 @@ const ruhig = () => typeof matchMedia === "function" && matchMedia("(prefers-red
 
 interface Zaehlwerte { prozent: number; richtig: number; gesamt: number; zeit: number; gemeistert: number }
 
-export function SessionDone({ summary, onClose }: { summary: SessionSummary; onClose: () => void }) {
+export function SessionDone({ summary, onClose, loadTomorrow }: { summary: SessionSummary; onClose: () => void; loadTomorrow?: () => Promise<{ due: number; fresh: number; opening?: string }> }) {
   const [days, setDays] = useState(summary.streakBefore);
   const [cheer] = useState(() => say("session_done"));
   useEffect(() => {
@@ -33,6 +36,27 @@ export function SessionDone({ summary, onClose }: { summary: SessionSummary; onC
     const t = setTimeout(() => setDays(summary.streakAfter), DONE_TIMELINE.streakJump);
     return () => clearTimeout(t);
   }, [summary]);
+  const [tomorrow, setTomorrow] = useState<{ due: number; fresh: number; opening?: string } | null>(null);
+  const [tomorrowShow, setTomorrowShow] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    const run = async () => {
+      try {
+        const data = await (loadTomorrow ?? defaultLoadTomorrow)();
+        if (!cancelled) setTomorrow(data);
+      } catch {
+        // Fehler beim Laden still ignorieren – Karte wird nicht gezeigt
+      }
+    };
+    run();
+    return () => { cancelled = true; };
+  }, [loadTomorrow]);
+  useEffect(() => {
+    if (tomorrow !== null) {
+      const t = setTimeout(() => setTomorrowShow(true), 50);
+      return () => clearTimeout(t);
+    }
+  }, [tomorrow]);
   const rate = summary.total ? summary.correct / summary.total : 0;
   const ziel: Zaehlwerte = {
     prozent: Math.round(rate * 100),
@@ -86,8 +110,34 @@ export function SessionDone({ summary, onClose }: { summary: SessionSummary; onC
         <div class="done__stat" style={at(DONE_TIMELINE.stats[2])}><span class="done__big num">{werte.gemeistert}</span><span class="faint">neu gemeistert</span></div>
       </div>
       <div class={`done__streak ${days !== summary.streakBefore ? "done__streak--up" : ""}`} style={at(DONE_TIMELINE.streak)}><StreakFlame days={days} /><span class="muted">Tage in Folge</span></div>
+      {tomorrow && (
+        <div class={`tomorrow-card ${tomorrowShow ? "tomorrow-card--show" : ""}`} aria-label="Morgen wartet">
+          <span aria-hidden="true">🌅</span>
+          <div class="tomorrow-card__text">
+            {tomorrow.due === 0 && tomorrow.fresh === 0 ? (
+              <span class="tomorrow-card__sub">Morgen ist frei – oder lern ein paar neue Karten.</span>
+            ) : (
+              <>
+                <span class="tomorrow-card__head">
+                  Morgen: {tomorrow.due} {tomorrow.due === 1 ? "Wiederholung" : "Wiederholungen"} ·
+                  {tomorrow.fresh} neue {tomorrow.fresh === 1 ? "Karte" : "Karten"}
+                  {tomorrow.opening ? ` (${tomorrow.opening})` : ""}
+                </span>
+                {summary.streakAfter > 0 && (
+                  <span class="tomorrow-card__sub">Komm morgen wieder, sonst reißt deine Serie.</span>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+      )}
       <GeschenkKarte announce={false} onShop={() => navigate("shop")} />
       <Button variant="primary" size="lg" block onClick={onClose}>Fertig</Button>
     </main>
   );
+}
+
+async function defaultLoadTomorrow(): Promise<{ due: number; fresh: number; opening?: string }> {
+  const [cards, states, settings] = await Promise.all([getCards(), getStates(), loadSettings()]);
+  return tomorrowPreview(new Date(), cards, states, settings);
 }

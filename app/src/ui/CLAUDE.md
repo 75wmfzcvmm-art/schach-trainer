@@ -25,3 +25,11 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Gambis kurze Erklärung nach dem Lösen und bei „Jetzt du“ markiert genannte Züge (Pfeile) und Felder (Ring) auf dem Brett (`explainMarks` in Train.tsx); beim Durchblättern weg.
 - Spieleffekte: Blitzflug vom Zielfeld zum Zähler mit Hochzählen und Funken (`BlitzFlug.tsx`), Serien-Feier ab ×5 mit Konfetti, Brett wackelt bei Fehlern, goldener Ring beim richtigen Zug, Konfetti-Regen am Trainingsende (`Effekte.tsx`, `SessionDone.tsx`). Alles ohne Klicksperre, bei weniger Bewegung nur Aufleuchten.
 - Skins: Ein Skin bleibt bei seiner Figur; wird sie geschlagen, ist er weg statt auf eine Nachbarfigur zu springen. Neu verteilt wird erst, wenn Figuren dazukommen (neue Karte, Zurückblättern) – `assignSkins(men, skins, prev, prevMen)`.
+
+## Bindung (2026-12-19)
+- Blitz-Serienschutz: `core/combo.ts` (comboShield, MAX_SHIELDS 2, MIN_RESCUE_COMBO 3), Banner `train__rescue` in Train.tsx, Video-Platzhalter `components/VideoPause.tsx` (später Belohnungswerbung), Karte „Serienschutz holen“ auf Heute.
+- Schilde oben auf Heute antippbar → Erklärblatt (Tage- und Blitz-Serie).
+- Tagesaufgaben: `core/quests.ts`, `components/Tagesaufgaben.tsx`; Fortschritt aus training.ts.
+- „Morgen wartet“: `core/tomorrow.ts`, Karte in SessionDone.
+- Wochenrückblick: `core/weekReview.ts`, `components/Wochenrueckblick.tsx` oben in Progress.
+- Wochen-Truhe: `core/chest.ts`, `components/Truhe.tsx` auf Heute.

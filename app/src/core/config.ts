@@ -2,6 +2,10 @@
 export const MASTERED_STABILITY_DAYS = 21;
 export const DAILY_GOAL = 10;
 export const MAX_FREEZES = 2;
+/** Serienschutz für die Blitz-Serie: höchstens so viele auf Vorrat. */
+export const MAX_SHIELDS = 2;
+/** Ab dieser Serie lohnt sich der Serienschutz nach einem Fehler. */
+export const MIN_RESCUE_COMBO = 3;
 /** Grobe Dauer einer Karte für „ca. N Min.“ (Startseite, Tagesziel-Auswahl). */
 export const SECONDS_PER_CARD = 30;
 /** Erfahrungswert: so viele Karten gehen beim ersten Versuch schief – jede kommt dann noch zweimal. */

@@ -3,11 +3,14 @@ import { useEffect, useState } from "preact/hooks";
 import { activityGrid, dueForecast, totalSolvedDays } from "../../core/forecast";
 import { germanName } from "../../core/names";
 import { currentStreak, isMastered, type Progress } from "../../core/progress";
+import { weekReview, type WeekReview } from "../../core/weekReview";
 import { loadSettings } from "../../core/settings";
 import { STAGE_LABEL, type Stage } from "../../core/stage";
 import type { Side } from "../../core/types";
 import { getCards, getMeta, getStates } from "../../data/db";
+import { loadBlitze } from "../../core/blitze";
 import { OpeningCharacter } from "../components/OpeningCharacter";
+import { Wochenrueckblick } from "../components/Wochenrueckblick";
 import { navigate } from "../router";
 import { entryStats } from "../useCatalog";
 
@@ -22,6 +25,7 @@ export interface ProgressData {
   today: Date;
   grid: Cell[][];
   entries: { slug: string; name: string; color: Side; stages: Record<Stage, number> }[];
+  review: WeekReview;
 }
 
 const WEEKDAY = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -46,6 +50,8 @@ export function ProgressView({ data, onBack }: { data: ProgressData; onBack: () 
         <button class="icon-btn" aria-label="Zurück" onClick={onBack}><ChevronLeft /></button>
         <h1 class="title-lg">Fortschritt</h1>
       </header>
+
+      <Wochenrueckblick review={data.review} />
 
       <div class="progress-tiles">
         <div class="panel progress-tile" role="img" aria-label={`${data.solvedDays} Tage trainiert`}><span class="num progress-tile__num">{data.solvedDays}</span><span class="faint">Tage trainiert</span></div>
@@ -112,12 +118,13 @@ export function ProgressView({ data, onBack }: { data: ProgressData; onBack: () 
 
 /** Lädt alle Zahlen für die Fortschrittsseite. */
 export async function loadProgress(now = new Date()): Promise<ProgressData> {
-  const [cards, states, settings, progress, streak] = await Promise.all([
-    getCards(), getStates(), loadSettings(), getMeta<Progress>("progress"), currentStreak(now),
+  const [cards, states, settings, progress, streak, blitze] = await Promise.all([
+    getCards(), getStates(), loadSettings(), getMeta<Progress>("progress"), currentStreak(now), loadBlitze().catch(() => null),
   ]);
   const stats = await entryStats({ cards, states });
   const names = new Map(cards.filter(c => c.entry).map(c => [c.entry, { name: c.openingName, color: c.side }]));
   const ids = new Set(cards.map(c => c.id));
+  const review = weekReview(now, states, cards, progress ?? { days: [] }, blitze ?? undefined);
   return {
     streak,
     solvedDays: totalSolvedDays(progress?.days ?? []),
@@ -128,6 +135,7 @@ export async function loadProgress(now = new Date()): Promise<ProgressData> {
     grid: activityGrid(progress?.days ?? [], progress?.frozen ?? [], now),
     entries: settings.entries.filter(slug => names.has(slug) && stats[slug])
       .map(slug => ({ slug, name: names.get(slug)!.name, color: names.get(slug)!.color, stages: stats[slug].stages })),
+    review,
   };
 }
 

@@ -4,8 +4,9 @@ import { signal } from "@preact/signals";
 import { EVAL } from "../core/config";
 import { engine } from "../core/engine";
 import { makeEvaluator } from "../core/evaluate";
-import { loadCombo, saveCombo } from "../core/combo";
+import { canEarnShieldByVideo, earnShieldByVideo, loadCombo, loadShields, saveCombo, useShield } from "../core/combo";
 import { creditCard, loadBlitze } from "../core/blitze";
+import { reportCard } from "../core/quests";
 import { loadSkins } from "../core/skins";
 import { checkIn, reportCombo } from "../core/leaderboard";
 import { dayKey, dailyProgress } from "../core/progress";
@@ -89,7 +90,9 @@ export async function trainDeps(): Promise<TrainDeps> {
   const rated = new Set<string>();
   const streakBefore = await currentStreak();
   const initialCombo = await loadCombo();
+  let comboNow = initialCombo;
   const [blitze, skins] = await Promise.all([loadBlitze().catch(() => null), loadSkins().catch(() => null)]);
+  const [shieldCount, shieldVideo] = await Promise.all([loadShields(), canEarnShieldByVideo(sessionStarted)]);
   // Zug-Erklärungen der gewählten Eröffnungen aus dem Gerät (ohne Abruf – die kommen mit den Paketen)
   const notes = new Map<string, MoveNote>();
   for (const n of await Promise.all(settings.entries.map(slug => loadNotes(slug).catch(() => null)))) {
@@ -124,6 +127,8 @@ export async function trainDeps(): Promise<TrainDeps> {
       if (result !== "wrong") {
         await recordSolved(new Date());
         void checkIn(dayKey(new Date())).catch(() => undefined);   // Rangliste: nie das Training aufhalten
+        // Tagesaufgaben: Fehler hier nie das Training aufhalten.
+        await reportCard(now, { clean: attempt.mistakes === 0 && !attempt.revealed, combo: comboNow, fresh: !before }).catch(() => undefined);
       }
       return { mastered: !isMastered(before) && isMastered(next), due: new Date(next.due), stage: stageOf(next) };
     },
@@ -154,11 +159,18 @@ export async function trainDeps(): Promise<TrainDeps> {
     evaluate: settings.evalBar ? evaluatePosition : undefined,
     note: (fen, uci) => notes.get(noteKey(fen, uci)),
     initialCombo,
+    shields: {
+      count: shieldCount,
+      canVideo: shieldVideo,
+      use: useShield,
+      earnByVideo: () => earnShieldByVideo(new Date()),
+    },
     initialBalance: blitze?.guthaben,
     credit: serie => creditCard(serie, new Date()),
     // Skins für die eigenen Figuren: die Seite steht auf der Karte, deshalb hier nur die Auswahl
     skinsWorn: skins?.worn,
     onCombo: combo => {
+      comboNow = combo;
       void saveCombo(combo).catch(() => undefined);
       if (combo > 0) void reportCombo(combo).catch(() => undefined);
     },

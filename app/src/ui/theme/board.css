@@ -101,6 +101,33 @@ cg-board piece { cursor: pointer; }
 .action-row .btn--lg { padding: 0 16px; }
 .train__actions { display: grid; gap: 8px; margin-top: auto; padding-bottom: 4px; min-height: 60px; align-content: end; }
 
+/* Serienschutz-Banner nach einem Fehler */
+.train__rescue {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--r-sm);
+  background: var(--surface-2); border: 1px solid var(--line-strong);
+  font-size: 14px; font-weight: 800;
+}
+.train__rescue__text { flex: 1; min-width: 0; }
+.train__rescue--rettung { justify-content: center; color: var(--brass-text); border-color: var(--brass); background: var(--brass-soft); }
+.train__rescue__schild { width: 28px; height: 28px; flex: none; color: var(--brass); }
+.train__rescue--rettung .train__rescue__schild {
+  animation: schild-rettung 600ms var(--ease-bounce);
+  filter: drop-shadow(0 0 8px var(--brass));
+}
+@keyframes schild-rettung {
+  0% { opacity: 0; transform: scale(0.6) rotate(-18deg); filter: drop-shadow(0 0 0 var(--brass)); }
+  45% { opacity: 1; transform: scale(1.7) rotate(6deg); filter: drop-shadow(0 0 18px var(--brass)); }
+  100% { opacity: 1; transform: scale(1) rotate(0); filter: drop-shadow(0 0 6px var(--brass)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .train__rescue--rettung .train__rescue__schild { animation: schild-leuchten 600ms linear; }
+  @keyframes schild-leuchten {
+    0%, 100% { filter: none; opacity: 1; }
+    50% { filter: drop-shadow(0 0 16px var(--brass)); opacity: 1; }
+  }
+}
+
 /* ---------- Abschluss ---------- */
 .done { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding-top: calc(var(--safe-top) + 10vh); }
 .confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
