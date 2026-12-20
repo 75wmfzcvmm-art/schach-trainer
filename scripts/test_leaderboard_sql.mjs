@@ -1,4 +1,4 @@
-// Prüft supabase/leaderboard.sql + sicherheit.sql mit PGlite (Postgres als WebAssembly) – ohne Supabase-Konto.
+// Prüft supabase/leaderboard.sql + sicherheit.sql + liga.sql mit PGlite (Postgres als WebAssembly) – ohne Supabase-Konto.
 // Aufruf: node scripts/test_leaderboard_sql.mjs <Pfad zu node_modules mit @electric-sql/pglite>
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -20,6 +20,8 @@ const load = f => db.exec(readFileSync(new URL(`../supabase/${f}`, import.meta.u
 await load("leaderboard.sql");
 await load("sicherheit.sql");
 await load("sicherheit.sql"); // mehrfach ausführen darf nicht schaden
+await load("liga.sql");
+await load("liga.sql");
 // Adresse des Aufrufers, wie Cloudflare sie mitschickt
 const fromIp = ip => db.query("select set_config('request.headers', $1, false)", [JSON.stringify({ "cf-connecting-ip": ip })]);
 await fromIp("1.1.1.1");
@@ -106,4 +108,70 @@ assert.equal((await asAnon("select count(*)::int as n from public.lb_top(p_limit
 await db.query("update public.lb_players set hidden = true where id = $1", [c.id]);
 assert.deepEqual((await order(1, null, null, "blitze")), [["Mama", 500]]);
 assert.deepEqual((await order(2, c.id, c.secret, "blitze")), [["Andere", 900], ["Mama", 500]], "eigene Zeile mit Geheimkennung");
+
+// Wochenliga: Beitritt mit den ersten Punkten der Woche, Summe steigt nur, nur die laufende Woche
+const W = (await db.query("select public.league_week()::text as w")).rows[0].w;
+const shift = days => new Date(Date.parse(W + "T00:00:00Z") + days * 864e5).toISOString().slice(0, 10);
+const pts = async (p, n, week = W) => (await asAnon("select public.league_report_points($1, $2, $3, $4) as v", [p.id, p.secret, week, n]))[0].v;
+assert.equal(await pts(b, 0), null, "ohne Punkte nicht dabei");
+assert.equal(await pts(b, 120), 120);
+assert.equal(await pts(b, 80), 120, "Wochensumme sinkt nicht");
+await fails("select public.league_report_points($1, $2, $3, 50)", [b.id, b.secret, shift(-7)], "week_over");
+await fails("select public.league_report_points($1, $2, $3, -1)", [b.id, b.secret, W], "points_out_of_range");
+await fails("select public.league_report_points($1, $2, $3, 1000000000)", [b.id, b.secret, W], "points_out_of_range");
+await fails("select public.league_report_points($1, $2, $3, 50)", [b.id, "falsch", W], "not_allowed");
+assert.equal(await pts(c, 300), null, "ausgeblendete Spieler kommen in keine Gruppe");
+const jung = (await db.query("insert into public.lb_players (secret_hash, name) values (lb_hash('j'), 'Jung') returning id")).rows[0].id;
+await fails("select public.league_report_points($1, 'j', $2, 10)", [jung, W], "age_required");
+const stand = async p => asAnon("select * from public.league_standings($1, $2)", [p.id, p.secret]);
+assert.deepEqual((await stand(b)).map(r => [r.rank, r.name, r.points, r.me, r.zone]), [[1, "Mama", 120, true, null]]);
+await fails("select * from public.league_standings($1, 'falsch')", [b.id], "not_allowed");
+await fails("select * from public.league_members", [], "permission denied");
+await fails("select * from public.league_ranked", [], "permission denied");
+await fails("select * from public.league_weeks", [], "permission denied");
+await fails("select public.league_rollover()", [], "permission denied");
+
+// Wochenwechsel: vergangene Woche nachbilden (Gruppen in Holz, Bronze und Diamant)
+const mk = async (name, tier = 0) => {
+  const id = (await db.query("insert into public.lb_players (secret_hash, name, age_confirmed_at, league_tier) values (lb_hash($1), $1, now(), $2) returning id", [name, tier])).rows[0].id;
+  return { id, secret: name, name };
+};
+const past = async (p, tier, points, grp = 1) => db.query(
+  "insert into public.league_members (week, player_id, tier, grp, points, joined_at) values ($1, $2, $3, $4, $5, now() - interval '8 days')",
+  [shift(-7), p.id, tier, grp, points]);
+const bronze = [];
+for (let i = 0; i < 8; i++) { const p = await mk(`Bronze${i}`, 1); bronze.push(p); await past(p, 1, 80 - i * 10); }
+const diamant = [];
+for (let i = 0; i < 4; i++) { const p = await mk(`Diamant${i}`, 4); diamant.push(p); await past(p, 4, 40 - i * 10); }
+const holz = [];
+for (let i = 0; i < 4; i++) { const p = await mk(`Holz${i}`, 0); holz.push(p); await past(p, 0, 40 - i * 10); }
+const status = async p => (await asAnon("select public.league_status($1, $2) as s", [p.id, p.secret]))[0].s;
+const s0 = await status(bronze[0]);                       // löst den Wechsel aus
+assert.equal(s0.tier, 2); assert.equal(s0.last_result, 1); assert.equal(s0.last_tier, 1); assert.equal(s0.joined, false);
+assert.equal(s0.week, W);
+const tiers = async list => (await db.query("select league_tier from public.lb_players where id = any($1) order by name", [list.map(p => p.id)])).rows.map(r => r.league_tier);
+assert.deepEqual(await tiers(bronze), [2, 2, 1, 1, 1, 1, 0, 0], "8 Spieler: je 2 auf und ab");
+assert.deepEqual(await tiers(diamant), [4, 4, 4, 3], "Diamant: kein Aufstieg");
+assert.deepEqual(await tiers(holz), [1, 0, 0, 0], "Holz: kein Abstieg");
+await status(bronze[7]); await status(holz[0]);           // zweiter Aufruf ändert nichts
+assert.deepEqual(await tiers(bronze), [2, 2, 1, 1, 1, 1, 0, 0]);
+assert.equal((await db.query("select count(*)::int as n from public.league_weeks")).rows[0].n, 1);
+// Neue Woche: Beitritt in der neuen Stufe; man sieht nur die eigene Gruppe
+await pts(bronze[0], 10); await pts(bronze[1], 20);
+assert.deepEqual((await stand(bronze[0])).map(r => r.name), ["Bronze1", "Bronze0"]);
+assert.ok(!(await stand(bronze[0])).some(r => r.name === "Mama"));
+assert.equal((await status(bronze[0])).joined, true);
+// Höchstens 20 je Gruppe
+const many = [];
+for (let i = 0; i < 21; i++) { const p = await mk(`Viele${i}`, 3); many.push(p); await pts(p, 5 + i); }
+assert.deepEqual((await db.query("select grp, count(*)::int as n from public.league_members where week = $1 and tier = 3 group by grp order by grp", [W])).rows.map(r => [r.grp, r.n]), [[1, 20], [2, 1]]);
+const g1 = await stand(many[0]);
+assert.equal(g1.length, 20);
+assert.deepEqual(g1.filter(r => r.zone === "up").length, 5); assert.deepEqual(g1.filter(r => r.zone === "down").length, 5);
+// Alte Wochen werden gelöscht; Austragen löscht auch die Liga-Zeilen
+await db.query("insert into public.league_members (week, player_id, tier, grp) values ($1, $2, 0, 1)", [shift(-35), holz[1].id]);
+await status(holz[1]);
+assert.equal((await db.query("select count(*)::int as n from public.league_members where week < $1", [shift(-28)])).rows[0].n, 0);
+await asAnon("select public.lb_remove($1, $2)", [bronze[1].id, bronze[1].secret]);
+assert.equal((await db.query("select count(*)::int as n from public.league_members where player_id = $1", [bronze[1].id])).rows[0].n, 0);
 console.log("SQL-Test: alles bestanden");

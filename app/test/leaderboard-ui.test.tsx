@@ -83,9 +83,9 @@ test("first you pick a name, then you see the ranking with your own row", async 
   expect(screen.getByRole("img", { name: "900 Blitze gesammelt" })).toBeTruthy();
   expect(screen.getByText(/Dein Platz/).textContent).toContain("1");
   // Umschalten: meiste Karten in Folge
-  fireEvent.click(screen.getByRole("button", { name: "Karten in Folge" }));
+  fireEvent.click(screen.getByRole("button", { name: "In Folge" }));
   expect(await screen.findByRole("img", { name: "42 Karten in Folge" })).toBeTruthy();
-  expect(screen.getByRole("button", { name: "Karten in Folge" }).getAttribute("aria-pressed")).toBe("true");
+  expect(screen.getByRole("button", { name: "In Folge" }).getAttribute("aria-pressed")).toBe("true");
   expect(screen.getByText(/Dein Platz/).textContent).toContain("2");
   expect(screen.getByText("Meiste Karten in Folge richtig")).toBeTruthy();
 });

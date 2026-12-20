@@ -42,7 +42,8 @@ const MESSAGES: Record<string, string> = {
 };
 export const errorText = (e: unknown) => MESSAGES[(e as Error)?.message] ?? "Das hat nicht geklappt – versuch es gleich nochmal.";
 
-async function rpc<T>(fn: string, body: Record<string, unknown>): Promise<T> {
+/** Aufruf einer Supabase-Funktion; auch für league.ts. */
+export async function rpc<T>(fn: string, body: Record<string, unknown>): Promise<T> {
   try { return await rpcOnce<T>(fn, body); }
   catch (e) {
     // Anmeldung auf einem anderen Gerät ersetzt die Geheimkennung – mit Konto holen wir uns eine frische und versuchen es einmal neu.
@@ -80,7 +81,7 @@ async function rpcOnce<T>(fn: string, body: Record<string, unknown>): Promise<T>
   }
   const text = await res.text();
   const data = text ? JSON.parse(text) : null;
-  if (!res.ok) throw new LeaderboardError(String(data?.message ?? "error").match(/name_taken|name_invalid|not_allowed|day_out_of_range|age_required|too_many|blitze_out_of_range/)?.[0] ?? "error");
+  if (!res.ok) throw new LeaderboardError(String(data?.message ?? "error").match(/name_taken|name_invalid|not_allowed|day_out_of_range|age_required|too_many|blitze_out_of_range|week_over|points_out_of_range/)?.[0] ?? "error");
   return data as T;
 }
 
@@ -153,6 +154,7 @@ export async function flushCheckIns(): Promise<void> {
     } catch { /* später nochmal */ }
   }
   await flushBlitze(me);
+  await (await import("./league")).flushLeague(me);
   let pending = (await getMeta<string[]>("lbPending")) ?? [];
   for (const day of [...pending]) {
     try {

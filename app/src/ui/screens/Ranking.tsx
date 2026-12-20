@@ -4,16 +4,19 @@ import { ageConfirmed, confirmAge, errorText, flushCheckIns, getPlayer, leaderbo
 import { Button } from "../components/Button";
 import { Skeleton } from "../components/Feedback";
 import { LeaderboardList, NamePicker } from "../components/Leaderboard";
+import { LeagueView } from "../components/League";
 import { getValidSession, reportPlayer, accountsEnabled } from "../../core/account";
 import { logView } from "../../core/practiceLog";
 
 /** So viele Plätze zeigt der Reiter (mehr gibt der Server nicht her); der eigene kommt immer dazu. */
 const LIMIT = 100;
 
-/** Die beiden Listen der Rangliste. */
-const SORTS: { id: Sort; label: string; eyebrow: string }[] = [
+/** Die Listen der Rangliste: zwei für alle, dazu die eigene Wochenliga. */
+type View = Sort | "liga";
+const VIEWS: { id: View; label: string; eyebrow: string }[] = [
   { id: "blitze", label: "Blitze", eyebrow: "Insgesamt gesammelte Blitze" },
-  { id: "combo", label: "Karten in Folge", eyebrow: "Meiste Karten in Folge richtig" },
+  { id: "combo", label: "In Folge", eyebrow: "Meiste Karten in Folge richtig" },
+  { id: "liga", label: "Liga", eyebrow: "Wochenliga" },
 ];
 
 /** Reiter „Rangliste“: erst Name wählen, dann die ganze Liste mit dem eigenen Platz. */
@@ -25,14 +28,15 @@ export function RankingScreen() {
   const [signedIn, setSignedIn] = useState(false);
   const [reporting, setReporting] = useState<Row | null>(null);
   const [needsAge, setNeedsAge] = useState(false);
-  const [sort, setSort] = useState<Sort>("blitze");
+  const [sort, setSort] = useState<View>("blitze");
   /** Nur die Antwort zur zuletzt gewählten Liste zählt (schnelles Umschalten). */
-  const wanted = useRef<Sort>("blitze");
-  const fetchRows = (by: Sort) => {
+  const wanted = useRef<View>("blitze");
+  const fetchRows = (by: View) => {
     wanted.current = by;
+    if (by === "liga") return;   // die Liga lädt sich selbst
     topList(LIMIT, by).then(r => { if (wanted.current === by) setRows(r); }, e => { if (wanted.current === by) setError(errorText(e)); });
   };
-  const load = async (by: Sort = sort) => {
+  const load = async (by: View = sort) => {
     setError(null);
     const me = await getPlayer();
     setSignedIn(!!(await getValidSession()));
@@ -43,7 +47,7 @@ export function RankingScreen() {
     await flushCheckIns().catch(() => undefined);
     fetchRows(by);
   };
-  const choose = (by: Sort) => {
+  const choose = (by: View) => {
     if (by === sort) return;
     setSort(by);
     setRows(null);
@@ -56,7 +60,7 @@ export function RankingScreen() {
   return (
     <main class="screen stack ranking">
       <header>
-        <span class="eyebrow">{SORTS.find(x => x.id === sort)!.eyebrow}</span>
+        <span class="eyebrow">{VIEWS.find(x => x.id === sort)!.eyebrow}</span>
         <h1 class="title-xl">Rangliste</h1>
       </header>
       {!leaderboardEnabled() ? (
@@ -77,9 +81,9 @@ export function RankingScreen() {
         </section>
       ) : (<>
         <div class="ranking__sort" role="group" aria-label="Rangliste nach">
-          {SORTS.map(x => <Button key={x.id} size="sm" variant={x.id === sort ? "primary" : "secondary"} aria-pressed={x.id === sort} onClick={() => choose(x.id)}>{x.label}</Button>)}
+          {VIEWS.map(x => <Button key={x.id} size="sm" variant={x.id === sort ? "primary" : "secondary"} aria-pressed={x.id === sort} onClick={() => choose(x.id)}>{x.label}</Button>)}
         </div>
-        {error ? (
+        {sort === "liga" ? <LeagueView /> : error ? (
         <section class="panel stack lb-card">
           <p class="faint">{error}</p>
           <Button size="sm" icon={<RotateCw />} onClick={() => void load()}>Nochmal versuchen</Button>
@@ -90,7 +94,7 @@ export function RankingScreen() {
         <>
           {mine && <p class="ranking__me">Dein Platz: <strong class="num">{mine.rank}</strong></p>}
           <section class="panel lb-card">
-            <LeaderboardList rows={rows} sort={sort} onReport={!accountsEnabled() ? undefined : r => {
+            <LeaderboardList rows={rows} sort={sort as Sort} onReport={!accountsEnabled() ? undefined : r => {
               if (!signedIn) { setError("Zum Melden anmelden"); return; }
               setReporting(r);
             }} />

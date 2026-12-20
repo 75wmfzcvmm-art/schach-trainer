@@ -317,7 +317,21 @@
 .lb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lb-value { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; color: var(--brass-text); }
 .lb-value svg { width: 16px; height: 16px; }
-.ranking__sort { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ranking__sort { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.league-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.league-head__icon { flex: none; width: 36px; height: 36px; color: var(--brass-text); }
+.league-head__text { display: grid; gap: 2px; }
+.league-head__tier { font-size: 20px; font-weight: 900; }
+.league-last { margin: 0; padding: 0 4px; font-weight: 800; color: var(--text-2); }
+.league-last--up { color: var(--mint-text); }
+.league-row--up { background: var(--mint-soft); }
+.league-row--down { background: var(--coral-soft); }
+.league-row.lb-row--me { box-shadow: inset 0 0 0 2px var(--brass); }
+.league-zone { display: inline-flex; vertical-align: middle; margin-left: 6px; }
+.league-zone svg { width: 14px; height: 14px; }
+.league-row--up .league-zone { color: var(--mint-text); }
+.league-row--down .league-zone { color: var(--coral-text); }
+.league-note { margin: 10px 4px 0; font-size: 13px; }
 .ranking__me { margin: 0; padding: 0 4px; font-weight: 800; color: var(--text-2); }
 .ranking__me strong { color: var(--brass-text); font-weight: 900; }
 

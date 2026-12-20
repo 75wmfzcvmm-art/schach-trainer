@@ -42,5 +42,6 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Train.tsx aufgeteilt in `screens/train/` (Hooks useWalk/useRescue/useBlitzFlug/useWackeln, Unterkomponenten).
 
 ## Rangliste (2026-12-20)
-- Zwei Listen mit Umschalter „Blitze | Karten in Folge“ (`screens/Ranking.tsx`, `LeaderboardList sort=…`); zuerst Blitze insgesamt, Karten in Folge als „×N“ wie auf Heute.
+- Drei Reiter „Blitze | In Folge | Liga“ (`screens/Ranking.tsx`, `LeaderboardList sort=…`); zuerst Blitze insgesamt, Karten in Folge als „×N“ wie auf Heute.
+- Wochenliga: `components/League.tsx` (Stufe, „Noch N Tage“, Ergebnis der Vorwoche, eigene Gruppe; Aufstieg grün, Abstieg rot getönt mit Pfeil). Daten aus `core/league.ts` (Server-Chat, `supabase/liga.sql`).
 - Gesammelte Blitze meldet `flushCheckIns` (nach jeder Runde und beim Öffnen der Rangliste). Braucht `lb_report_blitze` und `lb_top(…, p_sort)` vom Server-Chat; vorher nicht pushen.
