@@ -13,10 +13,13 @@ export function FlameIcon() {
   );
 }
 
-export function StreakFlame({ days }: { days: number }) {
+export function StreakFlame({ days, badge }: { days: number; badge?: number }) {
   return (
     <span class={`streak ${days ? "" : "streak--off"}`} role="img" aria-label={`Serie: ${days} Tage`}>
-      <FlameIcon />
+      <span class="streak__flamme">
+        <FlameIcon />
+        {badge !== undefined && badge > 0 && <span class="streak__schutz num" aria-hidden="true">{badge}</span>}
+      </span>
       <span class="num" aria-hidden="true">{days}</span>
     </span>
   );

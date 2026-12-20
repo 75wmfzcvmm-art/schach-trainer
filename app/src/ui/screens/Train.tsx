@@ -1,192 +1,52 @@
 /** Training einer Sitzung (Design §9.2, Spielgefühl §9.9). */
 import { safeGameUrl } from "../../core/links";
 import { Chess } from "chess.js";
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, HelpCircle, Lightbulb, Play, RotateCcw, Share2, Shield, SkipForward, X } from "lucide-preact";
-import type { ComponentType } from "preact";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, RotateCcw } from "lucide-preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { playSound } from "../../core/audio";
 import { claimDailyCelebration } from "../../core/celebration";
 import { haptic, syncVibrationSetting } from "../../core/haptics";
-import { ATTEMPTS, MIN_RESCUE_COMBO, REPLAY_MS, REPLAY_TOTAL_MS, REPLY_DELAY_MS } from "../../core/config";
-import { TASK_LABEL, taskSentence } from "../../core/labels";
+import { ATTEMPTS, REPLAY_MS, REPLY_DELAY_MS } from "../../core/config";
 import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
 import { mistakeSummary } from "../../core/mistakes";
-import { challengeLink, type ChallengeResult } from "../../core/challenge";
 import { SessionQueue } from "../../core/scheduler";
-import { ADAPT, hintFromStart, hintSquares as adaptiveHintSquares, type Tempo } from "../../core/adapt";
-import type { SessionPlan } from "../../core/sessionPlan";
-import { CardSession, cardLine } from "../../core/session";
+import { hintFromStart, hintSquares as adaptiveHintSquares } from "../../core/adapt";
+import { CardSession, cardLine, type PlayResult } from "../../core/session";
 import { motifIntro } from "../../core/motifTheme";
-import { OpeningCharacter } from "../components/OpeningCharacter";
 import { say, setVoiceAccent, type PhraseCategory } from "../../core/voice";
 import { accentOf } from "../../core/accent";
 import type { Result } from "../../core/state";
 import type { Card } from "../../core/types";
-import { buildWalk, type Arrow, type WalkStep } from "../explainWalk";
-import { movesInText, squaresInText } from "../../core/explainMoves";
+import { buildWalk } from "../explainWalk";
 import type { BadgeKind } from "../components/Badge";
 import { Board as RealBoard, type BoardProps } from "../components/Board";
-import { Button } from "../components/Button";
 import { Coach, pickPhrase, type Mood } from "../components/Coach";
 import { DailyCelebration } from "../components/DailyCelebration";
 import { StorageNotice } from "../components/StorageNotice";
 import { EvalBar } from "../components/EvalBar";
 import type { Evaluation } from "../../core/evaluate";
-import { germanName } from "../../core/names";
-import { noteSentence, type MoveNote } from "../../data/notes";
+import { noteSentence } from "../../data/notes";
 import { nextReviewText, STAGE_LABEL, type Stage } from "../../core/stage";
-import type { Idea } from "../../core/ideas";
-import { Sheet, toast } from "../components/Feedback";
 import { VideoPause } from "../components/VideoPause";
-import { BlitzPlus, BlitzZahl, SerieRahmen, zahl } from "../components/Blitz";
-import { BlitzFlug, type BlitzPunkt } from "../components/BlitzFlug";
+import { BlitzPlus, SerieRahmen, zahl } from "../components/Blitz";
+import { BlitzFlug } from "../components/BlitzFlug";
 import { RichtigRing, SerieFeier } from "../components/Effekte";
 import { cell } from "../components/boardModel";
+import { after, brettMitte, freeDests, marksFromText, replaySteps, sleep } from "./train/helpers";
+import { TrainActions } from "./train/TrainActions";
+import { TrainHeader } from "./train/TrainHeader";
+import { TrainTop } from "./train/TrainTop";
+import { RescueBanner } from "./train/RescueBanner";
+import { WhySheet } from "./train/WhySheet";
+import { useWalk } from "./train/useWalk";
+import { useBlitzFlug } from "./train/useBlitzFlug";
+import { useRescue } from "./train/useRescue";
+import { useWackeln } from "./train/useWackeln";
+import type { Phase, TrainDeps } from "./train/types";
 
-export interface TrainSummary { total: number; correct: number; ms: number; newlyMastered: number }
-
-/** Was beim ersten Durchgang einer Karte passiert ist. */
-export interface Attempt {
-  mistakes: number;
-  /** Startfeld war schon vor dem ersten Versuch markiert. */
-  hinted: boolean;
-  /** Irgendwann war ein Feld markiert, auch erst nach einem Fehler. */
-  helped: boolean;
-  revealed: boolean;
-  /** Anfangs-, Schluss- oder Trostkarte. */
-  guided: boolean;
-}
-export const NO_HELP: Attempt = { mistakes: 0, hinted: false, helped: false, revealed: false, guided: false };
-
-/** Ergebnis der Karte für eine Herausforderung: Versuche = Fehler + 1, Sekunden seit Kartenstart (beide 0–999). */
-export function challengeResult(mistakes: number, elapsedMs: number): ChallengeResult {
-  const clamp = (n: number) => Math.max(0, Math.min(999, Math.round(n)));
-  return { tries: clamp(mistakes + 1), seconds: clamp(elapsedMs / 1000) };
-}
-
-/** Link teilen (Handy) oder in die Zwischenablage kopieren (Rechner); Abbrechen und Fehler bleiben still. */
-export async function shareChallenge(cardId: string, result: ChallengeResult): Promise<void> {
-  const url = challengeLink(cardId, result);
-  try {
-    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-      await navigator.share({ title: "Zugzy-Herausforderung", text: "Schaffst du diese Falle?", url });
-      return;
-    }
-    await navigator.clipboard.writeText(url);
-    toast("Link kopiert");
-  } catch { /* Teilen ist freiwillig: Abbruch oder verweigerte Freigabe nicht melden */ }
-}
-
-export interface TrainDeps {
-  /** Aktiviert Erklärungen zu Schachbegriffen für Anfänger. */
-  beginner?: boolean;
-  grade(card: Card, result: Result, elapsedMs: number, attempt?: Attempt): Promise<{ mastered: boolean; due?: Date; stage?: Stage }>;
-  /** Lerntempo: steuert die unauffällige Hilfe (Standard: medium). */
-  tempo?: Tempo;
-  /** Noch nie geübt (Stand zu Beginn der Einheit). */
-  isNew?(id: string): boolean;
-  /** Leichter Anfang und sicherer Schluss der Einheit. */
-  plan?: Pick<SessionPlan, "openingId" | "closing" | "encore">;
-  /** Leichte Karte, die nach einem Fehler zuerst kommt. */
-  comfort?(rest: Card[]): Card | undefined;
-  threat(fen: string): Promise<{ arrow: [string, string]; text: string }>;
-  exists(id: string): boolean;
-  onFinish(summary: TrainSummary): void;
-  onExit?(): void;
-  replayMs?: number;
-  replyMs?: number;
-  /** Obergrenze für das ganze Vorspiel (lange Vorspiele laufen schneller). */
-  replayTotalMs?: number;
-  /** Gleitdauer der Figuren. */
-  animationMs?: number;
-  nextMs?: number;
-  /** Pause zwischen Lob und Erklärung der Karte. */
-  explainMs?: number;
-  /** Abstand, in dem bei „Am Brett zeigen“ die Pfeile eines Schritts nacheinander erscheinen. */
-  walkStepMs?: number;
-  timeLimitMs?: number;
-  /** Bewertung der gezeigten Stellung für den Balken neben dem Brett (fehlt: kein Balken). */
-  evaluate?(fen: string): Promise<Evaluation>;
-  /** Aktuelle Folge richtig gelöster Karten (für die Rangliste). */
-  onCombo?(combo: number): void;
-  /** Karten in Folge richtig aus früheren Sitzungen – die Kombo zählt dort weiter. */
-  initialCombo?: number;
-  /** Serienschutz für die Blitz-Serie: Vorrat, Video-Möglichkeit, Verbrauch und Verdienst. */
-  shields?: { count: number; canVideo: boolean; use: () => Promise<boolean>; earnByVideo: () => Promise<number> };
-  /** Blitze für eine gelöste Karte verbuchen (serie: richtige in Folge einschließlich dieser, 0 = nach Fehler gelöst); liefert die Gutschrift. */
-  credit?(serie: number): Promise<number>;
-  /** Blitz-Guthaben beim Start der Sitzung (fehlt: keine Anzeige). */
-  initialBalance?: number;
-  /** Angelegte Skins (Startfeld aus Sicht von Weiß → Skin); gelten für die eigene Seite der Karte. */
-  skinsWorn?: Record<string, string>;
-  /** Erklärung eines Zugs aus der Erklärungsdatei der Eröffnung (Linien-Karten). */
-  note?(fen: string, uci: string): MoveNote | undefined;
-  /** true genau einmal am Tag, wenn mit dieser Karte das Tagesziel erreicht ist (Standard: Merker in Meta). */
-  claimCelebration?(): Promise<boolean>;
-  /** Plan der Eröffnung und Idee der Variante (fehlt: keine Ideen). */
-  idea?(card: Card): Idea | undefined;
-  /** „Warum dieser Zug?“ aus der Engine: kurze Sätze zum Lösungszug in der Stellung fen. */
-  why?(fen: string, uci: string): Promise<string[]>;
-  Board?: ComponentType<BoardProps>;
-}
-
-type Phase = "replay" | "play" | "busy" | "wrong" | "showing" | "shown" | "practice" | "solved";
-
-const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
-
-/** Kurze Wege in lesbarem Tempo, lange schneller – zusammen etwa 6 s. */
-export const replayStepMs = (n: number, base = REPLAY_MS, total = REPLAY_TOTAL_MS) => Math.min(base, total / Math.max(1, n));
-/** Pausen je Zug beim Vorspielen: die bekannten Anfangszüge zügiger, die letzten zwei (was gerade passiert ist) in Ruhe. */
-const CALM_PLIES = 2, EARLY_FACTOR = 0.6;
-export function replaySteps(n: number, base = REPLAY_MS, total = REPLAY_TOTAL_MS): number[] {
-  const calm = Math.min(n, CALM_PLIES), early = n - calm;
-  const fast = Math.min(base * EARLY_FACTOR, Math.max(0, total - calm * base) / Math.max(1, early));
-  return Array.from({ length: n }, (_, i) => (i < early ? Math.floor(fast) : base));
-}
-
-/** Zugmöglichkeiten der Seite am Zug – für das freie Weiterziehen nach dem Lösen. */
-function freeDests(fen: string): { color: "white" | "black"; dests: Map<string, string[]> } | null {
-  const g = new Chess(fen);
-  if (g.isGameOver()) return null;
-  const dests = new Map<string, string[]>();
-  for (const m of g.moves({ verbose: true })) dests.set(m.from, [...(dests.get(m.from) ?? []), m.to]);
-  return { color: g.turn() === "w" ? "white" : "black", dests };
-}
-
-function after(fen: string, uci: string): { fen: string; capture: boolean } {
-  const g = new Chess(fen);
-  const move = g.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
-  const capture = !!move.captured;
-  return { fen: g.fen(), capture };
-}
-
-/** Bildschirmpunkte für den Blitzflug: Mitte des Zielfelds → Mitte des Guthabens oben; null ohne Layout. */
-function blitzPunkte(square: string | undefined, seite: Card["side"]): { from: BlitzPunkt; to: BlitzPunkt } | null {
-  if (!square || typeof document === "undefined") return null;
-  const brett = document.querySelector<HTMLElement>(".train__brett");
-  const konto = document.querySelector<HTMLElement>(".train__konto");
-  if (!brett || !konto) return null;
-  const b = brett.getBoundingClientRect();
-  const k = konto.getBoundingClientRect();
-  if (!b.width || !b.height || !k.width || !k.height) return null;
-  const { col, row } = cell(square, seite);
-  const from = { x: b.left + (col + 0.5) * (b.width / 8), y: b.top + (row + 0.5) * (b.height / 8) };
-  const to = { x: k.left + k.width / 2, y: k.top + k.height / 2 };
-  if ((from.x === 0 && from.y === 0) || (to.x === 0 && to.y === 0)) return null;
-  return { from, to };
-}
-
-/** Mitte des Bretts für die Serien-Feier; ohne Layout die Mitte des Fensters. */
-function brettMitte(): { x: number; y: number } {
-  if (typeof document !== "undefined") {
-    const brett = document.querySelector<HTMLElement>(".train__brett");
-    const r = brett?.getBoundingClientRect();
-    if (r && r.width && r.height) return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-  }
-  const x = (typeof window !== "undefined" ? window.innerWidth : 0) || 195;
-  const y = (typeof window !== "undefined" ? window.innerHeight : 0) || 300;
-  return { x, y };
-}
+export { NO_HELP, challengeResult, shareChallenge } from "./train/types";
+export type { TrainSummary, Attempt, TrainDeps } from "./train/types";
+export { replayStepMs, replaySteps } from "./train/helpers";
 
 export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const Board = deps.Board ?? RealBoard;
@@ -208,32 +68,14 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [fen, setFen] = useState(new Chess().fen());
   const [taskFen, setTaskFen] = useState("");
   const [lastMove, setLastMove] = useState<[string, string] | undefined>();
-  /** Letzte Blitz-Gutschrift (key: neu abspielen), Guthaben oben und der gerade angezeigte Zählwert. */
-  const [gain, setGain] = useState<{ n: number; key: number; square?: string; from?: BlitzPunkt; to?: BlitzPunkt; base: number } | null>(null);
-  const [balance, setBalance] = useState(deps.initialBalance ?? 0);
-  const [shown, setShown] = useState(deps.initialBalance ?? 0);
-  const balanceRef = useRef(deps.initialBalance ?? 0);
-  const [hop, setHop] = useState(0);
   const ownTo = useRef<string | undefined>(undefined);
   const [badge, setBadge] = useState<{ square: string; kind: BadgeKind } | null>(null);
   const [arrows, setArrows] = useState<BoardProps["arrows"]>([]);
   const [ideaNew, setIdeaNew] = useState(false);
-  /** Erklärung am Brett: Schritt i, davon schon `shown` Pfeile sichtbar. */
-  const [walk, setWalk] = useState<{ steps: WalkStep[]; i: number; shown: number } | null>(null);
-  /** Markierungen der kurzen Erklärung nach dem Lösen (Pfeile und genannte Felder). */
-  const [explainMarks, setExplainMarks] = useState<{ arrows: Arrow[]; focus: string[] } | null>(null);
-  const walkOpen = useRef(false);
   const [coach, setCoach] = useState<{ mood: Mood; text: string }>({ mood: "neutral", text: "" });
   const [review, setReview] = useState<string | null>(null);
   const [combo, setCombo] = useState(deps.initialCombo ?? 0);
-  const [shieldCount, setShieldCount] = useState(deps.shields?.count ?? 0);
-  const [canShieldVideo, setCanShieldVideo] = useState(deps.shields?.canVideo ?? false);
-  const [rescue, setRescue] = useState<{ lost: number; saved?: boolean } | null>(null);
-  const [shieldVideo, setShieldVideo] = useState(false);
-  const rescueTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const rescuing = useRef(false);
   const brettRef = useRef<HTMLDivElement>(null);
-  const wackelTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const serieVorher = useRef(combo);
   const feierKey = useRef(0);
   const [feier, setFeier] = useState<{ serie: number; key: number; x: number; y: number } | null>(null);
@@ -263,6 +105,13 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const isStruggling = () => recent.current.filter(c => !c).length >= 2;
   const show = (f: string, mv?: string) => { setFen(f); setLastMove(mv ? [mv.slice(0, 2), mv.slice(2, 4)] : undefined); };
 
+  const { walk, explainMarks, setExplainMarks, walkOpen, endWalk, goWalk, resetWalk } = useWalk(deps.walkStepMs, setCoach);
+  const blitz = useBlitzFlug(deps.initialBalance, deps.credit, token);
+  const { gain, balance, shown, hop, setShown, setHop } = blitz;
+  const { rescue, shieldCount, canShieldVideo, shieldVideo, setShieldVideo, clearRescue, breakSeries, useRescueShield, rescueByVideo } =
+    useRescue(deps, setCombo, token, serieVorher);
+  const wackelnLassen = useWackeln(brettRef);
+
   async function runReplay(s: CardSession, t: number) {
     const r = s.start();
     setTaskFen(r.taskFen);
@@ -271,7 +120,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setCoach({ mood: "neutral", text: r.replay.length > 2 ? "So entsteht die Stellung …" : pickPhrase("neutral") });
     let f = r.startFen;
     show(f);
-    const steps = replaySteps(r.replay.length, replayMs, deps.replayTotalMs ?? REPLAY_TOTAL_MS);
+    const steps = replaySteps(r.replay.length, replayMs, deps.replayTotalMs ?? REPLAY_MS);
     for (const [i, m] of r.replay.entries()) {
       await sleep(steps[i]);
       if (t !== token.current) return;
@@ -300,59 +149,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setCoach({ mood: "neutral", text: say(`start_${s.card.type}` as PhraseCategory) || pickPhrase("neutral") });
   }
 
-  function clearRescue() {
-    if (rescueTimer.current) { clearTimeout(rescueTimer.current); rescueTimer.current = null; }
-    setRescue(null);
-  }
-
-  /** Serie wiederherstellen: Combo zurück auf den verlorenen Stand und kurz „Serie gerettet!“ zeigen. */
-  function completeRescue(lost: number) {
-    serieVorher.current = lost;
-    setCombo(lost);
-    deps.onCombo?.(lost);
-    setRescue({ lost, saved: true });
-    if (rescueTimer.current) clearTimeout(rescueTimer.current);
-    rescueTimer.current = setTimeout(() => {
-      rescueTimer.current = null;
-      setRescue(r => (r && r.lost === lost ? null : r));
-    }, 1200);
-  }
-
-  async function useRescueShield() {
-    if (!rescue || rescue.saved || rescuing.current || !deps.shields) return;
-    rescuing.current = true;
-    const t = token.current;
-    const lost = rescue.lost;
-    try {
-      const used = await deps.shields.use().catch(() => false);
-      if (!used) { setShieldCount(0); return; }
-      setShieldCount(c => Math.max(0, c - 1));
-      if (t === token.current) completeRescue(lost);
-    } finally {
-      rescuing.current = false;
-    }
-  }
-
-  async function rescueByVideo() {
-    if (!deps.shields) return;
-    const t = token.current;
-    const lost = rescue?.lost;
-    const earned = await deps.shields.earnByVideo().catch(() => 0);
-    setCanShieldVideo(false);
-    const used = await deps.shields.use().catch(() => false);
-    setShieldVideo(false);
-    if (!used) { setShieldCount(0); return; }
-    setShieldCount(Math.max(0, earned - 1));
-    if (lost !== undefined && t === token.current) completeRescue(lost);
-  }
-
   async function load() {
     clearRescue();
     setShieldVideo(false);
     setFree(null);
-    setWalk(null);
-    walkOpen.current = false;
-    setExplainMarks(null);
+    resetWalk();
     setIdeaNew(false);
     setWhy(null);
     const c = queue.current.next(deps.exists);
@@ -397,24 +198,6 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     const id = setTimeout(() => setRing(r => (r && r.key === ring.key ? null : r)), 520);
     return () => clearTimeout(id);
   }, [ring?.key]);
-  useEffect(() => () => {
-    if (wackelTimer.current) clearTimeout(wackelTimer.current);
-    if (rescueTimer.current) clearTimeout(rescueTimer.current);
-  }, []);
-
-  /** Brett wackelt nach einem Fehlzug und bekommt einen roten Innenschein; per Klasse erneut auslösbar. */
-  function wackelnLassen() {
-    const el = brettRef.current;
-    if (!el) return;
-    el.classList.remove("train__brett--falsch");
-    void el.offsetWidth;
-    el.classList.add("train__brett--falsch");
-    if (wackelTimer.current) clearTimeout(wackelTimer.current);
-    wackelTimer.current = setTimeout(() => {
-      el.classList.remove("train__brett--falsch");
-      wackelTimer.current = null;
-    }, 420);
-  }
   useEffect(() => {
     if (!deps.timeLimitMs || phase !== "play") return;
     const id = setInterval(() => setNow(Date.now()), 200);
@@ -442,36 +225,6 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   }, [shownFen, rating]);
 
   /** „Warum dieser Zug?“: Engine-Erklärung zum ersten eigenen Zug, dazu Plan und Idee. */
-  /** Schritt i der Erklärung am Brett zeigen: Gambi liest den Teil vor, die Pfeile kommen nacheinander. */
-  function endWalk() {
-    walkOpen.current = false;
-    setWalk(null);
-    setExplainMarks(null);
-  }
-  function goWalk(i: number, steps = walk?.steps ?? []) {
-    const st = steps[i];
-    if (!st) { endWalk(); return; }
-    walkOpen.current = true;
-    setExplainMarks(null);
-    setWalk({ steps, i, shown: reducedMotion() ? st.arrows.length : Math.min(1, st.arrows.length) });
-    setCoach({ mood: "neutral", text: `${st.title}: ${st.text}` });
-  }
-
-  /** Pfeile und Felder aus einem Erklärtext: Züge erst in der aktuellen Stellung, sonst in der Aufgabe. */
-  function marksFromText(text: string, currentFen: string): { arrows: Arrow[]; focus: string[] } | null {
-    const here = movesInText(currentFen, text);
-    const moves = here.length ? here : movesInText(taskFen, text);
-    const arrows = moves.map((m, i): Arrow => ({ from: m.slice(0, 2), to: m.slice(2, 4), color: i === 0 ? "green" : "blue" }));
-    const last = moves.at(-1);
-    const focus = [...new Set([...squaresInText(text), ...(last ? [last.slice(2, 4)] : [])])];
-    return arrows.length || focus.length ? { arrows, focus } : null;
-  }
-  useEffect(() => {
-    if (!walk || walk.shown >= walk.steps[walk.i].arrows.length) return;
-    const t = setTimeout(() => setWalk(w => w && { ...w, shown: w.shown + 1 }), deps.walkStepMs ?? 900);
-    return () => clearTimeout(t);
-  }, [walk]);
-
   function openWhy() {
     if (!card) return;
     setIdeaNew(false);
@@ -506,51 +259,52 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     const uci = from + to;
     const res = session.play(uci);
     if (res.kind === "illegal") { phaseRef.current = mode; return; }
-    if (res.kind === "wrong") {
-      setBadge({ square: to, kind: "wrong" });
-      playSound("wrong");
-      haptic("error");
-      wackelnLassen();
-      if (session.isPractice) {
-        // Nochmal falsch: Lösung erneut vorspielen, dann wieder selbst nachspielen.
-        const t = token.current;
-        setCoach({ mood: "warn", text: "Nicht ganz – ich zeig’s dir nochmal." });
-        setPhase("busy");
-        await sleep(700);
-        if (t !== token.current) return;
-        await playSolution(session, "Schau genau hin:");
-        return;
-      }
-      // Die Zugabe am Schluss zählt nicht, also kostet sie auch keine Serie.
-      if (!queue.current.isEncore) {
-        const lost = combo;
-        setCombo(0);
-        deps.onCombo?.(0);
-        if (rescueTimer.current) { clearTimeout(rescueTimer.current); rescueTimer.current = null; }
-        setRescue(lost >= MIN_RESCUE_COMBO ? { lost } : null);
-      }
-      retryFrom.current = { fen: before, last: lastMove };
-      setPhase("wrong");
-      const reaction = say(session.stepMistakes >= ATTEMPTS ? "wrong_last" : session.stepMistakes === 2 ? "wrong_second" : "wrong_first");
-      let wrongFen = before;
-      try { wrongFen = after(before, uci + (uci.length === 4 && /[18]$/.test(to) && new Chess(before).get(from as never)?.type === "p" ? "q" : "")).fen; } catch { /* illegal: Brett bleibt */ }
-      show(wrongFen, uci);
-      setCoach({ mood: "warn", text: reaction || pickPhrase("warn") });
+    if (res.kind === "wrong") { await onWrongMove(before, from, to, uci); return; }
+    await onCorrectMove(before, expected, res);
+  }
+
+  async function onWrongMove(before: string, from: string, to: string, uci: string) {
+    if (!session) return;
+    setBadge({ square: to, kind: "wrong" });
+    playSound("wrong");
+    haptic("error");
+    wackelnLassen();
+    if (session.isPractice) {
+      // Nochmal falsch: Lösung erneut vorspielen, dann wieder selbst nachspielen.
       const t = token.current;
-      try {
-        const threat = await deps.threat(wrongFen);
-        if (t !== token.current) return;
-        setArrows([{ from: threat.arrow[0], to: threat.arrow[1], color: "red" }]);
-        setCoach({ mood: "warn", text: `${reaction} ${threat.text}`.trim() });
-      } catch { /* ohne Engine: nur die Lösung zeigen */ }
+      setCoach({ mood: "warn", text: "Nicht ganz – ich zeig’s dir nochmal." });
+      setPhase("busy");
+      await sleep(700);
+      if (t !== token.current) return;
+      await playSolution(session, "Schau genau hin:");
       return;
     }
-    const shown = res.applied ?? expected;
-    ownTo.current = shown.slice(2, 4);
-    const intended = after(before, shown);
-    show(intended.fen, shown);
-    setBadge({ square: shown.slice(2, 4), kind: res.kind === "playable" ? "playable" : "correct" });
-    if (res.done) setRing({ square: shown.slice(2, 4), key: ++ringKey.current });
+    // Die Zugabe am Schluss zählt nicht, also kostet sie auch keine Serie.
+    if (!queue.current.isEncore) breakSeries(combo);
+    retryFrom.current = { fen: before, last: lastMove };
+    setPhase("wrong");
+    const reaction = say(session.stepMistakes >= ATTEMPTS ? "wrong_last" : session.stepMistakes === 2 ? "wrong_second" : "wrong_first");
+    let wrongFen = before;
+    try { wrongFen = after(before, uci + (uci.length === 4 && /[18]$/.test(to) && new Chess(before).get(from as never)?.type === "p" ? "q" : "")).fen; } catch { /* illegal: Brett bleibt */ }
+    show(wrongFen, uci);
+    setCoach({ mood: "warn", text: reaction || pickPhrase("warn") });
+    const t = token.current;
+    try {
+      const threat = await deps.threat(wrongFen);
+      if (t !== token.current) return;
+      setArrows([{ from: threat.arrow[0], to: threat.arrow[1], color: "red" }]);
+      setCoach({ mood: "warn", text: `${reaction} ${threat.text}`.trim() });
+    } catch { /* ohne Engine: nur die Lösung zeigen */ }
+  }
+
+  async function onCorrectMove(before: string, expected: string, res: PlayResult) {
+    if (!session || !card) return;
+    const shownMove = res.applied ?? expected;
+    ownTo.current = shownMove.slice(2, 4);
+    const intended = after(before, shownMove);
+    show(intended.fen, shownMove);
+    setBadge({ square: shownMove.slice(2, 4), kind: res.kind === "playable" ? "playable" : "correct" });
+    if (res.done) setRing({ square: shownMove.slice(2, 4), key: ++ringKey.current });
     // Der lösende Zug klingt und vibriert einmal als Erfolg (in solved), nicht zusätzlich als Zug.
     if (!res.done) playSound(intended.capture ? "capture" : "move");
     if (!res.done) haptic("move");
@@ -559,7 +313,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     else if (res.kind === "correct" && !res.done && card.type !== "line") setCoach({ mood: "happy", text: say("correct") });
     // Linien: Gambi erklärt den eigenen Zug als Antwort auf den Gegnerzug.
     if (res.kind === "correct" && card.type === "line" && deps.note) {
-      const own = deps.note(before, shown);
+      const own = deps.note(before, shownMove);
       const prev = opponentMove.current ? deps.note(opponentMove.current.fen, opponentMove.current.uci) : undefined;
       if (own) setCoach({ mood: "happy", text: noteSentence(own, prev, true) });
     }
@@ -614,22 +368,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     // Blitze nur dort, wo die Serie zählt: erste Wertung, nicht geübt, nicht die Zugabe am Schluss.
     if (first && result !== "wrong" && !practice && !queue.current.isEncore && deps.credit) {
       const serie = result === "correct" ? combo + 1 : session.mistakes > 0 ? 0 : combo;
-      const square = ownTo.current;
-      const creditToken = token.current;
-      void deps.credit(serie).then(n => {
-        if (n <= 0) return;
-        // Schon zur nächsten Karte gewechselt: nur gutschreiben, kein Flug vom alten Feld.
-        const stale = creditToken !== token.current;
-        const alt = balanceRef.current;
-        const neu = alt + n;
-        balanceRef.current = neu;
-        setBalance(neu);
-        const punkte = reducedMotion() || stale ? null : blitzPunkte(square, card.side);
-        setShown(alt);
-        setHop(0);
-        setGain(g => ({ n, key: (g?.key ?? 0) + 1, square, from: punkte?.from, to: punkte?.to, base: alt }));
-        if (!punkte) setShown(neu);
-      }, () => undefined);
+      blitz.credit(serie, ownTo.current, card.side);
     }
     // Mit gezeigter Lösung oder nachgespielt zählt die Karte als falsch – dann kein Erfolgston.
     if (!practice && !session.revealed) { playSound("correct"); haptic("success"); }
@@ -671,7 +410,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (shortExplain && t === token.current) {
       await sleep(deps.explainMs ?? 1600);
       if (t !== token.current) return;
-      if (!walkOpen.current) setExplainMarks(marksFromText(shortExplain, session.fen()));
+      if (!walkOpen.current) setExplainMarks(marksFromText(shortExplain, session.fen(), taskFen));
       const intro = say(card.type === "trap_punish" || card.type === "trap_avoid" ? "explain_trap" : "explain");
       setCoach({ mood: "happy", text: `${intro} ${shortExplain}` });
     }
@@ -757,7 +496,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (kurz && session && !walkOpen.current) {
       let f = taskFen;
       try { for (const m of session.solution()) f = after(f, m).fen; } catch { /* unvollständige Lösung: bisherige Stellung */ }
-      setExplainMarks(marksFromText(kurz, f));
+      setExplainMarks(marksFromText(kurz, f, taskFen));
     }
     setCoach({ mood: "neutral", text: `${kurz ? `${kurz} ` : ""}Jetzt du – spiel es selbst nach.` });
   }
@@ -846,19 +585,18 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
 
   return (
     <main class="screen screen--full train">
-      <div class="train__top">
-        <button class="icon-btn" aria-label="Training beenden" onClick={() => { token.current++; deps.onExit?.(); }}><X /></button>
-        <div class="session-bar" role="progressbar" aria-valuenow={progress.done} aria-valuemax={progress.total} aria-label={`${progress.done} von ${progress.total}`}>
-          <div class="session-bar__fill" style={{ transform: `scaleX(${progress.done / Math.max(1, progress.total)})` }} />
-        </div>
-        {streakNeeded > 1 && (
-          <span class="train__streak" role="img" aria-label={`${streakNow} von ${streakNeeded} in Folge richtig`}>
-            {Array.from({ length: streakNeeded }, (_, i) => <i key={i} class={i < streakNow ? "on" : ""} />)}
-          </span>
-        )}
-        {combo >= 2 && <span class="combo combo--on" role="img" aria-label={`${combo} in Folge`}>×{combo}</span>}
-        {deps.initialBalance !== undefined && <BlitzZahl n={shown} gesprochen={balance} label="Blitze Guthaben" class={`train__konto${hop > 0 ? " train__konto--neu" : ""}`} key={`k${gain?.key ?? 0}-${hop}`} />}
-      </div>
+      <TrainTop
+        onExit={() => { token.current++; deps.onExit?.(); }}
+        progress={progress}
+        streakNow={streakNow}
+        streakNeeded={streakNeeded}
+        combo={combo}
+        showBalance={deps.initialBalance !== undefined}
+        shown={shown}
+        balance={balance}
+        hop={hop}
+        gainKey={gain?.key ?? 0}
+      />
       <div class="sr-only" aria-live="polite">{gain ? `${gain.n === 1 ? "1 Blitz" : `${zahl(gain.n)} Blitze`} gutgeschrieben` : ""}</div>
       {gain?.from && gain.to && (
         <BlitzFlug
@@ -878,14 +616,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       <StorageNotice />
       {celebrating && <DailyCelebration onDone={() => setCelebrating(false)} />}
       {deps.timeLimitMs ? <div class="time-bar"><div style={{ transform: `scaleX(${Math.max(0, 1 - timeFrac)})` }} /></div> : null}
-      <header class="train__head">
-        <OpeningCharacter slug={card.entry} color={card.side} name={germanName(card.openingName)} size={40} />
-        <div class="train__headtext">
-        <span class="eyebrow">{TASK_LABEL[card.type]}{!card.works ? " · geht das hier?" : ""}</span>
-        <h1 class="title-md">{germanName(card.variation || card.openingName)}</h1>
-        </div>
-      </header>
-      {phase !== "solved" && phase !== "shown" && <p class="train__task" data-testid="task">{taskSentence(card)}</p>}
+      <TrainHeader card={card} showTask={phase !== "solved" && phase !== "shown"} />
       <div class="train__board">
         <div class="train__brett" ref={brettRef}>
           <Board fen={view.fen} orientation={card.side} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
@@ -922,107 +653,49 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       )}
       <div class="train__coach"><Coach mood={coach.mood} text={coach.text || " "} glossary={deps.beginner} /></div>
       {rescue && (
-        <div class={`train__rescue${rescue.saved ? " train__rescue--rettung" : ""}`} role="status">
-          {rescue.saved ? (
-            <>
-              <Shield class="train__rescue__schild" aria-hidden="true" />
-              <span class="train__rescue__text">Serie gerettet!</span>
-            </>
-          ) : (
-            <>
-              <span class="train__rescue__text">×{rescue.lost} Serie gerissen!</span>
-              {deps.shields && shieldCount > 0 && (
-                <Button variant="secondary" size="sm" onClick={() => void useRescueShield()}>Serienschutz einsetzen ({shieldCount})</Button>
-              )}
-              {deps.shields && shieldCount <= 0 && canShieldVideo && (
-                <Button variant="secondary" size="sm" onClick={() => setShieldVideo(true)}>Video ansehen und retten</Button>
-              )}
-            </>
-          )}
-        </div>
+        <RescueBanner
+          rescue={rescue}
+          hasShields={Boolean(deps.shields)}
+          shieldCount={shieldCount}
+          canShieldVideo={canShieldVideo}
+          onUseShield={useRescueShield}
+          onVideo={() => setShieldVideo(true)}
+        />
       )}
-      <div class="train__actions">
-        {phase === "replay" && <Button size="lg" block icon={<SkipForward />} onClick={skip}>Überspringen</Button>}
-        {phase === "showing" && <Button size="lg" block icon={<SkipForward />} onClick={skipSolution}>Überspringen</Button>}
-        {(phase === "play") && card.history.length > 0 && <Button variant="ghost" icon={<RotateCcw />} onClick={replayAgain}>Nochmal ansehen</Button>}
-        {phase === "wrong" && (
-          <div class="action-row">
-            {session.stepMistakes < ATTEMPTS
-              ? <Button variant="primary" size="lg" block icon={<RotateCcw />} onClick={retry}>{`Nochmal (${session.stepMistakes + 1}/${ATTEMPTS})`}</Button>
-              : <Button variant="primary" size="lg" block icon={<Lightbulb />} onClick={() => void showMove()}>Zug zeigen</Button>}
-            <Button size="lg" icon={<Eye />} onClick={() => void showSolution()} aria-label="Lösung zeigen">Lösung</Button>
-          </div>
-        )}
-        {phase === "wrong" && session.stepMistakes >= ADAPT[tempo].revealAfter && session.stepMistakes < ATTEMPTS && (
-          <Button variant="secondary" size="lg" block icon={<Lightbulb />} onClick={() => void showMove()}>Zug zeigen</Button>
-        )}
-        {phase === "solved" && review && <p class="faint next-review" data-testid="next-review">{review}</p>}
-        {step && (
-          <div class="action-row">
-            {walk!.i < walk!.steps.length - 1
-              ? <Button variant="primary" size="lg" block onClick={() => goWalk(walk!.i + 1)}>Nächster Schritt ({walk!.i + 2}/{walk!.steps.length})</Button>
-              : <Button variant="primary" size="lg" block onClick={endWalk}>Fertig</Button>}
-            {walk!.i < walk!.steps.length - 1 && <Button size="lg" onClick={endWalk}>Beenden</Button>}
-          </div>
-        )}
-        {!step && (phase === "shown" || phase === "solved") && (
-          <div class="action-row">
-            {phase === "shown"
-              ? <><Button variant="primary" size="lg" block onClick={practice}>Selbst nachspielen</Button><Button size="lg" onClick={next}>Weiter</Button></>
-              : <Button variant="success" size="lg" block onClick={next}>Weiter</Button>}
-            {canExplain && <Button size="lg" icon={<HelpCircle />} aria-label={ideaNew ? "Warum dieser Zug? Neu: Idee der Variante" : "Warum dieser Zug?"} class={ideaNew ? "btn--neu" : undefined} onClick={openWhy}>Warum?</Button>}
-            {phase === "solved" && (card.type === "trap_punish" || card.type === "trap_avoid") && (
-              <Button size="sm" class="train__challenge" icon={<Share2 />}
-                onClick={() => void shareChallenge(card.id, challengeResult(session.mistakes, Date.now() - cardStart))}>
-                Freund herausfordern
-              </Button>
-            )}
-          </div>
-        )}
-      </div>
-      <Sheet open={why !== null} onClose={() => setWhy(null)} title="Warum dieser Zug?">
-        <div class="why stack stack--sm">
-          {card.explainParts && <ExplainParts parts={card.explainParts} mixup={card.mixup}
-            onWalk={walkSteps.some(s => s.arrows.length) ? () => { setWhy(null); goWalk(0, walkSteps); } : undefined} />}
-          {deps.why && (
-            <section class="stack stack--sm">
-              <h3 class="eyebrow">In dieser Stellung</h3>
-              {why === "loading" && <p class="muted">Gambi rechnet nach …</p>}
-              {Array.isArray(why) && (why.length
-                ? why.map(line => <p key={line}>{line}</p>)
-                : <p class="muted">Hier droht nichts Besonderes – der Zug folgt dem Plan der Eröffnung.</p>)}
-            </section>
-          )}
-          {cardIdea && (
-            <section class="stack stack--sm">
-              <h3 class="eyebrow">Der Plan</h3>
-              {cardIdea.variation && <p>{cardIdea.variation}</p>}
-              <p class={cardIdea.variation ? "muted" : ""}>{cardIdea.plan}</p>
-            </section>
-          )}
-        </div>
-      </Sheet>
+      <TrainActions
+        phase={phase}
+        card={card}
+        session={session}
+        tempo={tempo}
+        review={review}
+        walk={walk}
+        step={step}
+        canExplain={canExplain}
+        ideaNew={ideaNew}
+        cardStart={cardStart}
+        onSkip={skip}
+        onSkipSolution={skipSolution}
+        onReplayAgain={replayAgain}
+        onRetry={retry}
+        onShowMove={showMove}
+        onShowSolution={showSolution}
+        onGoWalk={goWalk}
+        onEndWalk={endWalk}
+        onPractice={practice}
+        onNext={next}
+        onOpenWhy={openWhy}
+      />
+      <WhySheet
+        open={why !== null}
+        onClose={() => setWhy(null)}
+        card={card}
+        why={why}
+        hasWhy={Boolean(deps.why)}
+        cardIdea={cardIdea}
+        walkSteps={walkSteps}
+        onWalk={goWalk}
+      />
       {shieldVideo && <VideoPause onDone={() => void rescueByVideo()} onClose={() => setShieldVideo(false)} />}
     </main>
   );
 }
-
-const PART_TITLE = [["why", "Warum"], ["threat", "Was droht"], ["caution", "Vorsicht"], ["gain", "Was du davon hast"]] as const;
-
-/** Erklärung der Karte mit Überschriften; die Verwechslungsgefahr erst auf Knopfdruck. */
-function ExplainParts({ parts, mixup, onWalk }: { parts: NonNullable<Card["explainParts"]>; mixup?: string | null; onWalk?: () => void }) {
-  const [showMixup, setShowMixup] = useState(false);
-  return (
-    <section class="stack stack--sm explain-parts">
-      {onWalk && <Button variant="primary" block icon={<Play />} onClick={onWalk}>Am Brett zeigen</Button>}
-      {PART_TITLE.filter(([k]) => parts[k]).map(([k, title]) => (
-        <div key={k}><h3 class="eyebrow">{title}</h3><p>{parts[k]}</p></div>
-      ))}
-      {mixup && (showMixup
-        ? <div><h3 class="eyebrow">Nicht verwechseln</h3><p>{mixup}</p></div>
-        : <Button variant="ghost" onClick={() => setShowMixup(true)}>Nicht verwechseln</Button>)}
-    </section>
-  );
-}
-
-const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;

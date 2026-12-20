@@ -326,16 +326,26 @@
 .tabbar--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-inline: 4px; }
 .tabbar--5 .tab { font-size: 10px; }
 
-/* Tagesziel und Serienschutz */
+/* Kopfzeile: Flamme, Serie, Blitze */
 .home__badges { gap: 10px; align-items: center; }
-.freeze, .shield-blitz { display: inline-flex; align-items: center; gap: 3px; padding: 0; font-weight: 900; background: transparent; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.freeze { color: var(--sky-text); }
-.shield-blitz { color: var(--brass-text); }
-.freeze--leer { opacity: 0.5; }
-.freeze svg, .shield-blitz svg { width: 18px; height: 18px; }
-.freeze:focus-visible, .shield-blitz:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: var(--r-xs); }
-.combo-home { display: inline-flex; align-items: center; gap: 3px; font-weight: 900; color: var(--coral-text); }
-.combo-home svg { width: 18px; height: 18px; }
+.home__flamme, .combo-home {
+  position: relative; display: inline-flex; align-items: center; padding: 0;
+  background: transparent; border: 0; font: inherit; color: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.home__flamme { color: var(--brass-text); }
+.combo-home { font-weight: 900; font-size: 20px; color: var(--coral-text); }
+.combo-home--leer { opacity: 0.5; }
+.home__flamme:focus-visible, .combo-home:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: var(--r-xs); }
+.streak__flamme { position: relative; display: inline-flex; }
+.home__schutz-badge, .streak__schutz {
+  position: absolute; min-width: 16px; height: 16px; padding: 0 4px;
+  display: inline-grid; place-items: center; border-radius: var(--r-pill);
+  background: var(--brass); color: var(--brass-ink); font-size: 10px; font-weight: 900; line-height: 1;
+  box-shadow: 0 0 0 2px var(--bg); pointer-events: none;
+}
+.home__schutz-badge { right: -7px; bottom: -5px; }
+.streak__schutz { right: -6px; bottom: -4px; }
 /* Tagesziel als eine Zeile: Beschriftung · Balken · Zahl */
 .daily { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 0 4px; font-size: 13px; font-weight: 800; color: var(--text-2); }
 .daily__label { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
@@ -347,6 +357,26 @@
 
 /* Tagesaufgaben unter der Trainingskarte */
 .tagesaufgaben { gap: 12px; }
+.tagesaufgaben__kopf {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  width: 100%; min-height: 44px; padding: 0; background: transparent; border: 0; color: inherit;
+  font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.tagesaufgaben__kopf:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: var(--r-xs); }
+.tagesaufgaben__titel { font-size: 15px; font-weight: 850; }
+.tagesaufgaben__kreise { display: inline-flex; align-items: center; gap: 6px; }
+.tagesaufgaben__zahl { font-size: 13px; font-weight: 800; color: var(--text-2); white-space: nowrap; }
+.tageskreis { position: relative; display: inline-grid; place-items: center; width: 24px; height: 24px; }
+.tageskreis__ring-svg { width: 24px; height: 24px; transform: rotate(-90deg); }
+.tageskreis__spur { fill: none; stroke: var(--surface-4); stroke-width: 3; }
+.tageskreis__ring { fill: none; stroke: var(--brass); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset var(--t-mid) var(--ease-out); }
+.tageskreis--bereit .tageskreis__ring, .tageskreis--fertig .tageskreis__ring { stroke: var(--mint); }
+.tageskreis__haken { position: absolute; width: 13px; height: 13px; color: var(--brass-text); stroke-width: 3.5; }
+.tageskreis__punkt { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--brass); animation: tageskreis-puls 1.4s ease-in-out infinite; }
+@keyframes tageskreis-puls {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.55; }
+}
 .tagesaufgaben__liste { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .tagesaufgabe {
   display: grid; gap: 8px; padding: 10px 12px; border-radius: var(--r-sm);
@@ -373,6 +403,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .tagesaufgabe--plopp { animation: none; }
+  .tageskreis__punkt { animation: none; }
+  .tageskreis__ring { transition: none; }
 }
 
 /* Meine Fehler */
@@ -543,10 +575,8 @@ a.btn { text-decoration: none; }
 }
 
 /* ---------- Serienschutz per Video (Platzhalter für Belohnungswerbung) ---------- */
-.video-karte { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; }
-.video-karte__schild { width: 26px; height: 26px; color: var(--sky-text); }
-.video-karte b { font-size: 16px; }
-.video-karte p { margin: 2px 0 0; font-size: 14px; line-height: 1.35; }
+.video-zeile { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 0 4px; font-size: 14px; font-weight: 800; color: var(--text-2); }
+.video-zeile__schild { width: 22px; height: 22px; color: var(--sky-text); }
 
 .video-pause {
   position: fixed; inset: 0; z-index: 60;

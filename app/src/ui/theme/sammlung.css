@@ -1,0 +1,22 @@
+/* ---------- Sammelalbum-Karte auf „Fortschritt & Sammlung“ ---------- */
+.sammlung-karte {
+  display: grid;
+  grid-template-columns: 1fr auto 32px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease), background var(--t-fast), border-color var(--t-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+.sammlung-karte:active { transform: scale(0.98); background: var(--surface-3); }
+.sammlung-karte:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; border-radius: var(--r-xs); }
+.sammlung-karte__text { display: grid; gap: 2px; }
+.sammlung-karte__titel { font-weight: 900; font-size: 17px; color: var(--text); }
+.sammlung-karte__stand { font-size: 14px; color: var(--text-2); font-weight: 800; }
+.sammlung-karte__balken { width: 80px; height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; flex: none; }
+.sammlung-karte__balken > div { height: 100%; background: var(--brass); transform-origin: left center; transition: transform var(--t-mid) var(--ease-out); }
+.sammlung-karte__pfeil { width: 20px; height: 20px; color: var(--text-2); flex: none; }

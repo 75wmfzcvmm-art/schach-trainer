@@ -1,0 +1,75 @@
+import { Eye, HelpCircle, Lightbulb, RotateCcw, Share2, SkipForward } from "lucide-preact";
+import { ADAPT, type Tempo } from "../../../core/adapt";
+import { ATTEMPTS } from "../../../core/config";
+import type { CardSession } from "../../../core/session";
+import type { Card } from "../../../core/types";
+import type { WalkStep } from "../../explainWalk";
+import { Button } from "../../components/Button";
+import { challengeResult, shareChallenge, type Phase } from "./types";
+
+/** Aktionsleiste unter dem Brett: Überspringen, Nochmal, Zug zeigen, Weiter und Warum?. */
+export function TrainActions({ phase, card, session, tempo, review, walk, step, canExplain, ideaNew, cardStart, onSkip, onSkipSolution, onReplayAgain, onRetry, onShowMove, onShowSolution, onGoWalk, onEndWalk, onPractice, onNext, onOpenWhy }: {
+  phase: Phase;
+  card: Card;
+  session: CardSession;
+  tempo: Tempo;
+  review: string | null;
+  walk: { steps: WalkStep[]; i: number; shown: number } | null;
+  step: WalkStep | null;
+  canExplain: boolean;
+  ideaNew: boolean;
+  cardStart: number;
+  onSkip: () => void;
+  onSkipSolution: () => void;
+  onReplayAgain: () => void;
+  onRetry: () => void;
+  onShowMove: () => void | Promise<void>;
+  onShowSolution: () => void | Promise<void>;
+  onGoWalk: (i: number) => void;
+  onEndWalk: () => void;
+  onPractice: () => void;
+  onNext: () => void;
+  onOpenWhy: () => void;
+}) {
+  return (
+    <div class="train__actions">
+      {phase === "replay" && <Button size="lg" block icon={<SkipForward />} onClick={onSkip}>Überspringen</Button>}
+      {phase === "showing" && <Button size="lg" block icon={<SkipForward />} onClick={onSkipSolution}>Überspringen</Button>}
+      {(phase === "play") && card.history.length > 0 && <Button variant="ghost" icon={<RotateCcw />} onClick={onReplayAgain}>Nochmal ansehen</Button>}
+      {phase === "wrong" && (
+        <div class="action-row">
+          {session.stepMistakes < ATTEMPTS
+            ? <Button variant="primary" size="lg" block icon={<RotateCcw />} onClick={onRetry}>{`Nochmal (${session.stepMistakes + 1}/${ATTEMPTS})`}</Button>
+            : <Button variant="primary" size="lg" block icon={<Lightbulb />} onClick={() => void onShowMove()}>Zug zeigen</Button>}
+          <Button size="lg" icon={<Eye />} onClick={() => void onShowSolution()} aria-label="Lösung zeigen">Lösung</Button>
+        </div>
+      )}
+      {phase === "wrong" && session.stepMistakes >= ADAPT[tempo].revealAfter && session.stepMistakes < ATTEMPTS && (
+        <Button variant="secondary" size="lg" block icon={<Lightbulb />} onClick={() => void onShowMove()}>Zug zeigen</Button>
+      )}
+      {phase === "solved" && review && <p class="faint next-review" data-testid="next-review">{review}</p>}
+      {step && (
+        <div class="action-row">
+          {walk!.i < walk!.steps.length - 1
+            ? <Button variant="primary" size="lg" block onClick={() => onGoWalk(walk!.i + 1)}>Nächster Schritt ({walk!.i + 2}/{walk!.steps.length})</Button>
+            : <Button variant="primary" size="lg" block onClick={onEndWalk}>Fertig</Button>}
+          {walk!.i < walk!.steps.length - 1 && <Button size="lg" onClick={onEndWalk}>Beenden</Button>}
+        </div>
+      )}
+      {!step && (phase === "shown" || phase === "solved") && (
+        <div class="action-row">
+          {phase === "shown"
+            ? <><Button variant="primary" size="lg" block onClick={onPractice}>Selbst nachspielen</Button><Button size="lg" onClick={onNext}>Weiter</Button></>
+            : <Button variant="success" size="lg" block onClick={onNext}>Weiter</Button>}
+          {canExplain && <Button size="lg" icon={<HelpCircle />} aria-label={ideaNew ? "Warum dieser Zug? Neu: Idee der Variante" : "Warum dieser Zug?"} class={ideaNew ? "btn--neu" : undefined} onClick={onOpenWhy}>Warum?</Button>}
+          {phase === "solved" && (card.type === "trap_punish" || card.type === "trap_avoid") && (
+            <Button size="sm" class="train__challenge" icon={<Share2 />}
+              onClick={() => void shareChallenge(card.id, challengeResult(session.mistakes, Date.now() - cardStart))}>
+              Freund herausfordern
+            </Button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,6 +1,9 @@
 import { fireEvent, render, screen } from "@testing-library/preact";
 import { expect, test, vi } from "vitest";
 import { ProgressView, type ProgressData } from "../src/ui/screens/Progress";
+import { navigate } from "../src/ui/router";
+
+vi.mock("../src/ui/router", () => ({ navigate: vi.fn() }));
 
 const grid = [0, 1, 2, 3].map(w => Array.from({ length: 7 }, (_, d) => ({
   day: `2026-11-${String(16 + w * 7 + d).padStart(2, "0")}`,
@@ -17,11 +20,13 @@ const data: ProgressData = {
     tage: [], trainingTage: 0, geloest: 0, neuGemeistert: 0, blitze: 0,
     staerksteEroeffnung: null, trainingTageVorwoche: 0, blitzeVorwoche: 0,
   },
+  chest: { days: 5, need: 5, ready: true, opened: false },
+  album: { filled: 3, total: 10 },
 };
 
 test("the progress page shows totals, the week ahead and the openings by stage", () => {
-  render(<ProgressView data={data} onBack={() => {}} />);
-  expect(screen.getByRole("heading", { name: "Fortschritt" })).toBeTruthy();
+  render(<ProgressView data={data} onBack={() => {}} onReload={() => {}} />);
+  expect(screen.getByRole("heading", { name: "Fortschritt & Sammlung" })).toBeTruthy();
   expect(screen.getByLabelText("12 Tage trainiert")).toBeTruthy();
   expect(screen.getByLabelText("9 von 120 Karten gemeistert")).toBeTruthy();
   expect(screen.getByLabelText("3 Tage in Folge")).toBeTruthy();
@@ -32,14 +37,24 @@ test("the progress page shows totals, the week ahead and the openings by stage",
   expect(screen.getByLabelText("4 gemeistert, 12 sitzen, 30 lernen, 50 neu")).toBeTruthy();
 });
 
+test("the progress page shows the album card with counts and opens the album", () => {
+  const nav = navigate as unknown as ReturnType<typeof vi.fn>;
+  render(<ProgressView data={data} onBack={() => {}} onReload={() => {}} />);
+  const karte = screen.getByRole("button", { name: /3 von 10 gesammelt/ });
+  expect(karte).toBeTruthy();
+  expect(screen.getByText("Sammelalbum")).toBeTruthy();
+  fireEvent.click(karte);
+  expect(nav).toHaveBeenCalledWith("album");
+});
+
 test("the progress page explains the learning stages", () => {
-  render(<ProgressView data={data} onBack={() => {}} />);
+  render(<ProgressView data={data} onBack={() => {}} onReload={() => {}} />);
   expect(screen.getByText("Was bedeuten die Stufen?")).toBeTruthy();
   expect(screen.getByText("Sitzt sicher – kommt erst in 3 Wochen oder später wieder.")).toBeTruthy();
 });
 
 test("the calendar marks trained, protected and missed days", () => {
-  render(<ProgressView data={data} onBack={() => {}} />);
+  render(<ProgressView data={data} onBack={() => {}} onReload={() => {}} />);
   expect(screen.getAllByLabelText(/: trainiert$/).length).toBeGreaterThan(0);
   expect(screen.getAllByLabelText(/: Serienschutz$/).length).toBe(3);
   expect(screen.getAllByLabelText(/: nicht trainiert$/).length).toBe(4);
@@ -47,7 +62,7 @@ test("the calendar marks trained, protected and missed days", () => {
 
 test("back leaves the page", () => {
   const onBack = vi.fn();
-  render(<ProgressView data={data} onBack={onBack} />);
+  render(<ProgressView data={data} onBack={onBack} onReload={() => {}} />);
   fireEvent.click(screen.getByRole("button", { name: "Zurück" }));
   expect(onBack).toHaveBeenCalled();
 });

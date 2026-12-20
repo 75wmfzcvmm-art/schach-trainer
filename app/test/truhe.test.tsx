@@ -5,6 +5,7 @@ import { dayKey } from "../src/core/progress";
 import { SKINS } from "../src/core/skins";
 import { putMeta, resetDb } from "../src/data/db";
 import { HomeView, type HomeData } from "../src/ui/screens/Home";
+import { Truhe } from "../src/ui/components/Truhe";
 
 beforeEach(async () => { await resetDb(); });
 
@@ -23,12 +24,26 @@ const view = (chest: NonNullable<HomeData["chest"]>, onReload?: () => void) => (
 );
 
 test("die Karte „Wochen-Truhe“ zeigt Fortschritt mit sieben Kästchen", () => {
-  const { container } = render(view({ days: 3, need: 5, ready: false, opened: false }));
+  const { container } = render(<Truhe status={{ days: 3, need: 5, ready: false, opened: false }} />);
   expect(screen.getByRole("heading", { name: "Wochen-Truhe" })).toBeTruthy();
   expect(screen.getByText("3 von 5 Tagen")).toBeTruthy();
   expect(container.querySelectorAll(".truhe__tag")).toHaveLength(7);
   expect(container.querySelectorAll(".truhe__tag--an")).toHaveLength(3);
   expect(screen.queryByRole("button", { name: "Truhe öffnen" })).toBeNull();
+});
+
+test("auf „Heute“ erscheint die Truhe nur, wenn sie bereit ist und noch nicht geöffnet wurde", () => {
+  const nichtBereit = render(view({ days: 3, need: 5, ready: false, opened: false }));
+  expect(screen.queryByRole("heading", { name: "Wochen-Truhe" })).toBeNull();
+  nichtBereit.unmount();
+
+  const geoeffnet = render(view({ days: 5, need: 5, ready: true, opened: true }));
+  expect(screen.queryByRole("heading", { name: "Wochen-Truhe" })).toBeNull();
+  geoeffnet.unmount();
+
+  render(view({ days: 5, need: 5, ready: true, opened: false }));
+  expect(screen.getByRole("heading", { name: "Wochen-Truhe" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Truhe öffnen" })).toBeTruthy();
 });
 
 test("bei 5 Trainingstagen erscheint „Truhe öffnen“ und die Truhe wackelt", () => {

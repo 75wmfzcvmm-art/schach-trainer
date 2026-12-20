@@ -17,6 +17,8 @@ import type { Evaluation } from "../../core/evaluate";
 import { evaluatePosition } from "../training";
 import { germanName, germanVariant } from "../../core/names";
 import { useCatalog, type EntryStats } from "../useCatalog";
+import { LESSONS, loadLessonsDone } from "../../core/lessons";
+import { navigate } from "../router";
 
 /** „12 sitzen · 30 lernen · 50 neu“ – nur Stufen mit Karten. */
 export function stageSummary(st: Record<Stage, number>): string {
@@ -181,6 +183,11 @@ export function OpeningsGrid({ catalog, query }: { catalog: ReturnType<typeof us
 export function OpeningsScreen() {
   const catalog = useCatalog();
   const [query, setQuery] = useState("");
+  const [lessonsDone, setLessonsDone] = useState<string[]>([]);
+  useEffect(() => {
+    void loadLessonsDone().then(setLessonsDone);
+  }, []);
+  const alleFertig = lessonsDone.length > 0 && LESSONS.every(l => lessonsDone.includes(l.id));
   return (
     <main class="screen stack">
       <header class="stack stack--sm">
@@ -192,6 +199,12 @@ export function OpeningsScreen() {
         <input class="input" type="search" placeholder="Eröffnung suchen" value={query} onInput={e => setQuery((e.target as HTMLInputElement).value)} />
       </label>
       <OpeningsGrid catalog={catalog} query={query} />
+      {alleFertig && (
+        <section class="panel row row--between">
+          <span>Grundlagen wiederholen</span>
+          <Button variant="secondary" size="sm" onClick={() => navigate("basics")}>Wiederholen</Button>
+        </section>
+      )}
     </main>
   );
 }

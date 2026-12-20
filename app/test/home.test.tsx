@@ -65,13 +65,13 @@ test("the backup reminder is a small line with a text button, not a big panel", 
   expect(onBackup).toHaveBeenCalled();
 });
 
-test("the daily goal sits as one line right under the header, before the main card", () => {
+test("the daily goal sits at the bottom of the training card", () => {
   render(<HomeView data={{ ...base, daily: { solved: 7, goal: 10 } }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
   const goal = screen.getByRole("progressbar", { name: "Tagesziel: 7 von 10" });
   const start = screen.getByRole("button", { name: /Training starten/ });
-  expect(goal.compareDocumentPosition(start) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  const heading = screen.getByRole("heading", { name: "Heute" });
-  expect(heading.compareDocumentPosition(goal) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  const card = start.closest(".panel--hero")!;
+  expect(goal.closest(".panel--hero")).toBe(card);
+  expect(start.compareDocumentPosition(goal) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   const line = goal.closest(".daily")!;
   expect(line.textContent).toContain("7/10");
   expect(line.querySelector(".row")).toBeNull();   // Beschriftung, Balken und Zahl in einer Zeile
@@ -94,7 +94,7 @@ test("active entries show mastered of total under Dein Weg", () => {
   render(<HomeView data={base} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
   expect(screen.getByText("12 von 40 gemeistert")).toBeTruthy();
   expect(screen.getByRole("heading", { name: "Dein Weg" })).toBeTruthy();
-  expect(screen.getByLabelText("Serie: 4 Tage")).toBeTruthy();
+  expect(screen.getByRole("button", { name: "4 Tage Serie, 0 Serienschutz" })).toBeTruthy();
   expect(screen.getAllByRole("img", { name: /^Figur: / }).length).toBeGreaterThan(0);
 });
 
@@ -140,69 +140,98 @@ test("a reached daily goal is celebrated, also when nothing is left to train", (
   expect(screen.getByText("Tagesziel geschafft")).toBeTruthy();
 });
 
-test("streak freezes in stock are shown next to the flame, also dimmed when empty", () => {
-  const { unmount } = render(<HomeView data={{ ...base, freezes: 1 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  expect(screen.getByLabelText("1 Serienschutz für deine Tage-Serie")).toBeTruthy();
-  unmount();
-  render(<HomeView data={{ ...base, freezes: 0 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  const leer = screen.getByRole("button", { name: "0 Serienschutz für deine Tage-Serie" });
-  expect(leer.className).toContain("freeze--leer");
+test("die Kopfzeile hat nur drei Anzeigen: Flamme, Serie und Blitze", () => {
+  const { container } = render(<HomeView data={{ ...base, freezes: 2, combo: 7, shields: 1, balance: 1240 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onShop={vi.fn()} />);
+  const badges = container.querySelector(".home__badges")!;
+  expect(badges.children).toHaveLength(3);
+  const flamme = screen.getByRole("button", { name: "4 Tage Serie, 2 Serienschutz" });
+  const serie = screen.getByRole("button", { name: "7 Karten in Folge richtig, 1 Serienschutz" });
+  const blitz = screen.getByRole("button", { name: "1.240 Blitze, Shop öffnen" });
+  expect([...badges.children]).toEqual([flamme, serie, blitz]);
+  expect(serie.textContent).toBe("×71");
+  expect(serie.querySelector(".home__schutz-badge")?.textContent).toBe("1");
+  expect(screen.queryByLabelText("2 Serienschutz für deine Tage-Serie")).toBeNull();
+  expect(screen.queryByLabelText("1 Serienschutz für Blitz-Serie")).toBeNull();
 });
 
-test("Klick auf den Tages-Schild öffnet das Blatt mit „Serienschutz für deine Tage-Serie“", () => {
+test("die Flamme zeigt den Tages-Serienschutz als kleines Abzeichen nur wenn vorhanden", () => {
+  const { container, unmount } = render(<HomeView data={{ ...base, freezes: 1 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  const flamme = screen.getByRole("button", { name: "4 Tage Serie, 1 Serienschutz" });
+  expect(flamme.querySelector(".streak__schutz")?.textContent).toBe("1");
+  unmount();
+
+  const zweite = render(<HomeView data={{ ...base, freezes: 0 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.getByRole("button", { name: "4 Tage Serie, 0 Serienschutz" })).toBeTruthy();
+  expect(zweite.container.querySelector(".streak__schutz")).toBeNull();
+  expect(container).toBeTruthy();
+});
+
+test("Klick auf die Flamme öffnet das Blatt mit „Serienschutz für deine Tage-Serie“", () => {
   render(<HomeView data={{ ...base, freezes: 1 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  fireEvent.click(screen.getByRole("button", { name: "1 Serienschutz für deine Tage-Serie" }));
+  fireEvent.click(screen.getByRole("button", { name: "4 Tage Serie, 1 Serienschutz" }));
   expect(screen.getByRole("dialog", { name: "Serienschutz für deine Tage-Serie" })).toBeTruthy();
+  expect(screen.getByText("Deine Serie: 4 Tage")).toBeTruthy();
   expect(screen.getByText("Verpasst du einen Tag, rettet ein Serienschutz deine Serie automatisch – du musst nichts tun.")).toBeTruthy();
   expect(screen.getByText("Du bekommst einen für jede 7 Tage am Stück, höchstens 2 auf Vorrat.")).toBeTruthy();
   expect(screen.getByText("Du hast gerade 1.")).toBeTruthy();
 });
 
-test("Klick auf den Blitz-Schild öffnet das Blatt mit „Serienschutz für deine Blitz-Serie“", () => {
-  render(<HomeView data={{ ...base, shields: 2 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  fireEvent.click(screen.getByRole("button", { name: "2 Serienschutz für Blitz-Serie" }));
+test("Klick auf die Serie öffnet das Blatt mit „Serienschutz für deine Blitz-Serie“", () => {
+  render(<HomeView data={{ ...base, combo: 5, shields: 2 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  fireEvent.click(screen.getByRole("button", { name: "5 Karten in Folge richtig, 2 Serienschutz" }));
   expect(screen.getByRole("dialog", { name: "Serienschutz für deine Blitz-Serie" })).toBeTruthy();
+  expect(screen.getByText("Deine Serie: ×5 in Folge")).toBeTruthy();
   expect(screen.getByText("Machst du nach mindestens 3 richtigen Karten in Folge einen Fehler, kannst du ihn einsetzen – dann bleibt deine Serie und du sammelst weiter mehr Blitze.")).toBeTruthy();
   expect(screen.getByText("Einen bekommst du einmal am Tag für ein kurzes Video auf dieser Seite, höchstens 2 auf Vorrat.")).toBeTruthy();
   expect(screen.getByText("Du hast gerade 2.")).toBeTruthy();
 });
 
-test("Serienschutz für die Blitz-Serie steht mit Zahl neben dem Blitz-Guthaben", () => {
-  const { unmount } = render(<HomeView data={{ ...base, shields: 2, balance: 5 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onShop={vi.fn()} />);
-  const schild = screen.getByLabelText("2 Serienschutz für Blitz-Serie");
-  expect(schild.textContent).toBe("2");
-  expect(schild.compareDocumentPosition(screen.getByRole("button", { name: /Blitze, Shop öffnen/ })) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+test("Serienschutz für die Blitz-Serie steht als Abzeichen an der Serie, nur wenn vorhanden", () => {
+  const { unmount } = render(<HomeView data={{ ...base, combo: 7, shields: 2 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  const serie = screen.getByRole("button", { name: "7 Karten in Folge richtig, 2 Serienschutz" });
+  expect(serie.querySelector(".home__schutz-badge")?.textContent).toBe("2");
   unmount();
-  render(<HomeView data={{ ...base, shields: 0 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onShop={vi.fn()} />);
-  expect(screen.queryByLabelText(/Serienschutz für Blitz-Serie/)).toBeNull();
+  render(<HomeView data={{ ...base, combo: 7, shields: 0 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  const ohne = screen.getByRole("button", { name: "7 Karten in Folge richtig, 0 Serienschutz" });
+  expect(ohne.querySelector(".home__schutz-badge")).toBeNull();
 });
 
-test("the run of correct cards in a row is shown next to the flame, also between sessions", () => {
+test("die Serie steht immer in der Kopfzeile, bei 0 gedimmt als ×0", () => {
   const { unmount } = render(<HomeView data={{ ...base, combo: 7 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  expect(screen.getByLabelText("7 Karten in Folge richtig")).toBeTruthy();
+  expect(screen.getByRole("button", { name: "7 Karten in Folge richtig, 0 Serienschutz" }).textContent).toBe("×7");
   unmount();
   render(<HomeView data={{ ...base, combo: 0 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  expect(screen.queryByLabelText(/Karten in Folge richtig/)).toBeNull();
+  const serie = screen.getByRole("button", { name: "0 Karten in Folge richtig, 0 Serienschutz" });
+  expect(serie.textContent).toBe("×0");
+  expect(serie.className).toContain("combo-home--leer");
 });
 
-test("Serienschutz per Video wird nur angeboten, wenn heute noch möglich", () => {
+test("Serienschutz per Video wird nur als schlichte Zeile angeboten, wenn heute noch möglich und kein Schutz da ist", () => {
   const onVideo = vi.fn();
   const { unmount } = render(<HomeView data={{ ...base, canVideo: true }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onVideo={onVideo} />);
-  expect(screen.getByText("Serienschutz holen")).toBeTruthy();
-  expect(screen.getByText("Kurzes Video ansehen – rettet deine Blitz-Serie nach einem Fehler.")).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Ansehen" }));
+  expect(screen.getByText("Serienschutz holen – kurzes Video")).toBeTruthy();
+  const button = screen.getByRole("button", { name: "Ansehen" });
+  expect(button.closest(".panel")).toBeNull();
+  fireEvent.click(button);
   expect(onVideo).toHaveBeenCalledTimes(1);
   unmount();
 
+  const mitSchutz = render(<HomeView data={{ ...base, canVideo: true, shields: 1 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onVideo={vi.fn()} />);
+  expect(screen.queryByText("Serienschutz holen – kurzes Video")).toBeNull();
+  expect(screen.queryByRole("button", { name: "Ansehen" })).toBeNull();
+  mitSchutz.unmount();
+
   render(<HomeView data={base} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onVideo={vi.fn()} />);
-  expect(screen.queryByText("Serienschutz holen")).toBeNull();
+  expect(screen.queryByText("Serienschutz holen – kurzes Video")).toBeNull();
   expect(screen.queryByRole("button", { name: "Ansehen" })).toBeNull();
 });
 
-test("the home screen leads to the progress page", () => {
+test("the home screen leads to progress & collection from inside the training card", () => {
   const onProgress = vi.fn();
   render(<HomeView data={base} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onProgress={onProgress} />);
-  fireEvent.click(screen.getByRole("button", { name: "Fortschritt ansehen" }));
+  const button = screen.getByRole("button", { name: "Fortschritt & Sammlung" });
+  expect(button.closest(".panel--hero")).toBeTruthy();
+  fireEvent.click(button);
   expect(onProgress).toHaveBeenCalled();
 });
 
@@ -222,7 +251,7 @@ test("completed basics are hidden", () => {
 test("die Serie heißt „×7“ ohne Blitz; der Blitz zeigt das Guthaben und öffnet den Shop", () => {
   const onShop = vi.fn();
   render(<HomeView data={{ ...base, combo: 7, balance: 1240 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onShop={onShop} />);
-  const serie = screen.getByLabelText("7 Karten in Folge richtig");
+  const serie = screen.getByRole("button", { name: "7 Karten in Folge richtig, 0 Serienschutz" });
   expect(serie.textContent).toBe("×7");
   expect(serie.querySelector("svg")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "1.240 Blitze, Shop öffnen" }));

@@ -35,3 +35,8 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Wochen-Truhe: `core/chest.ts`, `components/Truhe.tsx` auf Heute.
 - Sammelalbum: `core/album.ts`, `screens/Album.tsx` (View "album", Knopf im Shop).
 - Freunde herausfordern: `core/challenge.ts` (Link `#/challenge/<id>?t=&s=`, nur Karten-ID und Zahlen), `screens/Challenge.tsx`, Knopf „Freund herausfordern“ nach gelöster Falle in Train.tsx.
+
+## Aufgeräumt (2026-12-20, Entwurf `docs/superpowers/specs/2026-12-20-aufraeumen-design.md`)
+- Heute: Kopf nur Flamme (Tage-Schutz als Abzeichen), Serie ×N (Blitz-Schutz als Abzeichen), Blitze. Tagesziel in der Trainingskarte, „Heute noch“ kompakt (Tagesaufgaben), Truhe nur bei bereit, Video nur ohne Schutz.
+- Progress heißt „Fortschritt & Sammlung“: Woche, Truhe, Eingang Sammelalbum (`theme/sammlung.css`).
+- Train.tsx aufgeteilt in `screens/train/` (Hooks useWalk/useRescue/useBlitzFlug/useWackeln, Unterkomponenten).

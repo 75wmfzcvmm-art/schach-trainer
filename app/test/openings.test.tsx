@@ -157,3 +157,18 @@ test("people who trained before the tutorial existed count as version 1", async 
   await saveSettings({ ...DEFAULT_SETTINGS, entries: [SLUG] });
   expect(await shouldOnboard()).toBe(TOUR_VERSION > 1);
 });
+
+test("zeigt Grundlagen wiederholen, wenn alle Lektionen fertig sind", async () => {
+  await resetDb();
+  await putMeta("lessonsDone", ["zentrum", "entwicklung", "koenig", "tempo", "dame"]);
+  render(<OpeningsScreen />);
+  await waitFor(() => expect(screen.getByText("Grundlagen wiederholen")).toBeTruthy());
+  expect(screen.getByRole("button", { name: "Wiederholen" })).toBeTruthy();
+});
+
+test("zeigt Grundlagen wiederholen nicht, wenn noch Lektionen offen sind", async () => {
+  await resetDb();
+  await putMeta("lessonsDone", ["zentrum", "entwicklung", "koenig", "tempo"]);
+  render(<OpeningsScreen />);
+  await waitFor(() => expect(screen.queryByText("Grundlagen wiederholen")).toBeNull());
+});
