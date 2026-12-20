@@ -86,6 +86,38 @@
       "ziel": "Deck den Bauern e4 mit dem Springer auf f6 oder dem Läufer auf f5, so behältst du ihn. Auch e5 ist gut: Du gibst den Bauern zurück, bekommst aber eine gute Mitte.",
       "gegner": "Weiß will den Bauern e4 zurückholen und dabei deinen schwachen Punkt f7 angreifen.",
       "falle": "Deck den Bauern e4 nicht mit dem f-Bauern. Das öffnet die Diagonale zu deinem König, und der weiße Läufer kommt mit Tempo nach c4."
+    },
+    {
+      "id": "tausch-d5",
+      "name": "Weiß schlägt deinen Bauern auf d5",
+      "match": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5"
+        ]
+      ],
+      "worum": "Weiß nimmt deinen Bauern d5. Du schlägst mit der Dame zurück, sie steht dann früh in der Mitte.",
+      "ziel": "Nimm mit der Dame auf d5. Greift Weiß sie an, bring sie auf ein sicheres Feld und entwickle danach deine Figuren.",
+      "gegner": "Weiß will deine Dame mit seinen Figuren jagen und dabei Zeit für die eigene Entwicklung gewinnen.",
+      "falle": "Bleib mit der Dame nicht auf d5 stehen, wenn ein weißer Springer nach c3 kommt: Er greift sie an."
+    },
+    {
+      "id": "springer-c3-dame",
+      "name": "Weiß greift deine Dame mit dem Springer an",
+      "match": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3"
+        ]
+      ],
+      "worum": "Der Springer auf c3 greift deine Dame auf d5 an. Sie muss ziehen.",
+      "ziel": "Zieh die Dame nach a5. Bring dann den Springer nach f6 und deinen Läufer c8 nach f5 oder g4.",
+      "gegner": "Weiß will mit dem d-Bauern und dem Springer nach f3 die Mitte besetzen und deine Dame weiter jagen.",
+      "falle": "Stell die Dame nicht nach e6: Dort steht sie deinem e-Bauern und dem Läufer c8 im Weg."
     }
   ],
   "landkarte": [
@@ -98,7 +130,7 @@
         {
           "zug": "e4d5",
           "san": "2.exd5",
-          "variante": "dame-a5-springer-f3"
+          "variante": "tausch-d5"
         },
         {
           "zug": "e4e5",
@@ -123,7 +155,7 @@
         {
           "zug": "b1c3",
           "san": "3.Sc3",
-          "variante": "dame-a5-springer-f3"
+          "variante": "springer-c3-dame"
         },
         {
           "zug": "g1f3",

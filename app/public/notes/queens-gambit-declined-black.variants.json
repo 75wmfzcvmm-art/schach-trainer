@@ -75,15 +75,6 @@
           "b1c3",
           "g8f6",
           "c4d5"
-        ],
-        [
-          "d2d4",
-          "d7d5",
-          "c2c4",
-          "e7e6",
-          "b1c3",
-          "g8f6",
-          "g1f3"
         ]
       ],
       "worum": "Weiß tauscht auf d5, du schlägst mit dem e-Bauern zurück. Jetzt hat dein heller Läufer auf c8 freie Bahn.",
@@ -137,6 +128,39 @@
       "ziel": "Gib mit dem Läufer auf b4 Schach, zieh ihn nach e7 zurück und rochiere. Danach deckst du d5 mit dem c-Bauern.",
       "gegner": "Weiß will mit dem Läufer auf g2 Druck auf d5 und b7 machen.",
       "falle": "Hier gibt es keine echte Falle. Halte d5 gut gedeckt, denn der Läufer auf g2 zielt genau dorthin."
+    },
+    {
+      "id": "springer-zuerst",
+      "name": "Weiß bringt seine Springer ins Spiel",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "b1c3"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "g1f3"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "g8f6",
+          "g1f3"
+        ]
+      ],
+      "worum": "Weiß entwickelt seine Springer und erhöht den Druck auf deinen Bauern d5.",
+      "ziel": "Bring deinen Springer nach f6 und deck d5. Danach folgen dein Läufer nach e7 und die kurze Rochade.",
+      "gegner": "Weiß will mit dem Läufer nach g5 deinen Springer f6 fesseln.",
+      "falle": "Steht der weiße Läufer auf g5, zieh deinen Springer f6 nicht weg: Sonst schlägt der Läufer deine Dame auf d8."
     }
   ],
   "landkarte": [
@@ -151,12 +175,12 @@
         {
           "zug": "b1c3",
           "san": "3.Sc3",
-          "variante": "laeufer-g5"
+          "variante": "springer-zuerst"
         },
         {
           "zug": "g1f3",
           "san": "3.Sf3",
-          "variante": "laeufer-g5"
+          "variante": "springer-zuerst"
         },
         {
           "zug": "c4d5",
@@ -188,7 +212,7 @@
         {
           "zug": "g1f3",
           "san": "4.Sf3",
-          "variante": "abtausch-d5"
+          "variante": "springer-zuerst"
         },
         {
           "zug": "c1f4",

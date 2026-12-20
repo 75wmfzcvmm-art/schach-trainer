@@ -138,6 +138,40 @@
       "ziel": "Stell den Läufer nach c4 und deck e4 mit dem d-Bauern. Danach kannst du mit dem f-Bauern die Mitte angreifen.",
       "gegner": "Schwarz will mit dem Bauern c6 deinen Figuren das Feld d5 wegnehmen und später selbst mit d5 die Mitte öffnen.",
       "falle": "Hier gibt es keine schnelle Falle. Zieh den d-Bauern erst nach dem Läufer, sonst sperrt er deinem Läufer den Weg nach c4."
+    },
+    {
+      "id": "springer-f6",
+      "name": "Schwarz greift deinen Bauern e4 mit dem Springer an",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "g8f6"
+        ]
+      ],
+      "worum": "Schwarz bringt den Springer nach f6 und greift e4 an. Dein Springer auf c3 deckt den Bauern schon.",
+      "ziel": "Stell den Bauern nach g3 und den Läufer nach g2. Von dort zielt er auf die Mitte und schützt nach der Rochade deinen König.",
+      "gegner": "Schwarz will mit dem Läufer nach c5 auf f2 zielen oder mit dem Bauern d5 die Mitte öffnen.",
+      "falle": "Lass e4 nicht ungedeckt: Zieht dein Springer c3 weg, schlägt der schwarze Springer den Bauern."
+    },
+    {
+      "id": "laeufer-c5-dame-g4",
+      "name": "Schwarz stellt den Läufer nach c5, deine Dame zielt auf g7",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "b8c6",
+          "f1c4",
+          "f8c5"
+        ]
+      ],
+      "worum": "Beide Läufer stehen auf c4 und c5. Der schwarze Läufer deckt g7 nicht mehr, darum kann deine Dame nach g4 gehen.",
+      "ziel": "Zieh die Dame nach g4 und greif g7 an. Deckt Schwarz ihn nicht, schlägst du g7 und greifst den Turm h8 an.",
+      "gegner": "Schwarz will mit Läufer und Dame auf f2 zielen, deinen schwachen Punkt neben dem König.",
+      "falle": "Deckt Schwarz g7 mit der Dame auf f6, pass auf f2 auf: Dort greifen Läufer und Dame zusammen an."
     }
   ],
   "landkarte": [
@@ -156,7 +190,7 @@
         {
           "zug": "g8f6",
           "san": "2…Sf6",
-          "variante": "laeufer-g2-schwarz-c5"
+          "variante": "springer-f6"
         },
         {
           "zug": "b8c6",
@@ -213,7 +247,7 @@
         {
           "zug": "f8c5",
           "san": "3…Lc5",
-          "variante": "dame-g4-springer-f6"
+          "variante": "laeufer-c5-dame-g4"
         }
       ]
     },

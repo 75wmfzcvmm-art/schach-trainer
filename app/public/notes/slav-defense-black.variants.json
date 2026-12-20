@@ -114,6 +114,40 @@
       "ziel": "Halte den Bauern auf c4 fest und entwickle deinen Läufer nach b7. Weiß muss viel Zeit investieren, um ihn zurückzuholen.",
       "gegner": "Weiß will deinen b-Bauern mit dem a-Bauern angreifen und so den Bauern c4 zurückgewinnen.",
       "falle": "Greift Weiß deinen b-Bauern mit dem a-Bauern an, deck ihn nicht mit dem a-Bauern. Nach dem Tausch auf b5 gerät sonst dein Turm auf a8 in Gefahr."
+    },
+    {
+      "id": "springer-c3",
+      "name": "Weiß bringt den Springer nach c3",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c7c6",
+          "b1c3"
+        ]
+      ],
+      "worum": "Weiß entwickelt den Springer nach c3 und erhöht damit den Druck auf deinen Bauern d5.",
+      "ziel": "Bring deinen Springer nach f6. Er deckt d5 ein weiteres Mal und hält den weißen Bauern von e4 fern.",
+      "gegner": "Weiß will mit dem e-Bauern oder dem Springer nach f3 weiter aufbauen und dann gegen d5 spielen.",
+      "falle": "Nimm nicht ohne Plan auf c4: Kannst du den Bauern nicht halten, holt Weiß ihn mit dem Läufer zurück und hat die Mitte."
+    },
+    {
+      "id": "springer-f3",
+      "name": "Weiß bringt den Springer nach f3",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c7c6",
+          "g1f3"
+        ]
+      ],
+      "worum": "Weiß entwickelt den Springer nach f3 und deckt so den Bauern d4.",
+      "ziel": "Bring deinen Springer nach f6 und deck d5 noch einmal. Danach kann dein Läufer c8 nach f5 oder g4.",
+      "gegner": "Weiß will mit dem Läufer nach g5 oder f4 deine Figuren unter Druck setzen.",
+      "falle": "Zieh den e-Bauern nicht nach e6, bevor dein Läufer c8 draußen ist. Sonst sperrst du ihn hinter deinen Bauern ein."
     }
   ],
   "landkarte": [
@@ -138,12 +172,12 @@
         {
           "zug": "b1c3",
           "san": "3.Sc3",
-          "variante": "halb-slawisch-e3"
+          "variante": "springer-c3"
         },
         {
           "zug": "g1f3",
           "san": "3.Sf3",
-          "variante": "bauer-c4-halten"
+          "variante": "springer-f3"
         }
       ]
     },

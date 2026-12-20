@@ -125,6 +125,24 @@
       "gegner": "Schwarz will mit dem Läufer auf f2 Schach geben und dich so durcheinanderbringen.",
       "falle": "Schlag nicht mit dem Läufer auf f7, der König nimmt ihn einfach. Und rochiere nicht vorher: Nur der sofortige Damenzug nach d5 gewinnt eine Figur.",
       "verwechslung": "Nach dem Schach auf f2 ziehst du den König nach f1. Er kann nicht mehr rochieren, aber du hast eine Figur mehr."
+    },
+    {
+      "id": "tausch-d4",
+      "name": "Schwarz schlägt auf d4, dein Springer nimmt zurück",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "d2d4",
+          "e5d4"
+        ]
+      ],
+      "worum": "Schwarz nimmt deinen d-Bauern. Du schlägst mit dem Springer zurück, und er steht stark in der Mitte.",
+      "ziel": "Nimm mit dem Springer auf d4, entwickle danach Läufer und Springer schnell und rochiere kurz.",
+      "gegner": "Schwarz will deinen Springer d4 mit dem Läufer angreifen, ihn tauschen oder mit dem Springer f6 deinen Bauern e4 angreifen.",
+      "falle": "Schlag nicht mit der Dame auf d4 zurück: Der Springer c6 schlägt sie sofort."
     }
   ],
   "landkarte": [
@@ -140,7 +158,7 @@
         {
           "zug": "e5d4",
           "san": "3…exd4",
-          "variante": "laeufer-c5"
+          "variante": "tausch-d4"
         },
         {
           "zug": "d7d6",
