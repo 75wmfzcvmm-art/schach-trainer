@@ -75,7 +75,7 @@
 .vguide__line { margin: 0 0 8px; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .vguide__fork ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .vguide__fork button { display: flex; gap: 10px; align-items: baseline; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-3); color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.vguide__fork button b { color: var(--brass); }
+.vguide__fork button b { flex: none; min-width: 3.6em; white-space: nowrap; color: var(--brass-text); }
 .vguide__card { border-bottom: 1px solid var(--line); }
 .vguide__card summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
 .vguide__card dl { display: grid; gap: 10px; margin: 0 0 12px; }
