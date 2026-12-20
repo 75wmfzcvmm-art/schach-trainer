@@ -33,3 +33,5 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - „Morgen wartet“: `core/tomorrow.ts`, Karte in SessionDone.
 - Wochenrückblick: `core/weekReview.ts`, `components/Wochenrueckblick.tsx` oben in Progress.
 - Wochen-Truhe: `core/chest.ts`, `components/Truhe.tsx` auf Heute.
+- Sammelalbum: `core/album.ts`, `screens/Album.tsx` (View "album", Knopf im Shop).
+- Freunde herausfordern: `core/challenge.ts` (Link `#/challenge/<id>?t=&s=`, nur Karten-ID und Zahlen), `screens/Challenge.tsx`, Knopf „Freund herausfordern“ nach gelöster Falle in Train.tsx.

@@ -1,7 +1,7 @@
 /** Training einer Sitzung (Design §9.2, Spielgefühl §9.9). */
 import { safeGameUrl } from "../../core/links";
 import { Chess } from "chess.js";
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, HelpCircle, Lightbulb, Play, RotateCcw, Shield, SkipForward, X } from "lucide-preact";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Eye, HelpCircle, Lightbulb, Play, RotateCcw, Share2, Shield, SkipForward, X } from "lucide-preact";
 import type { ComponentType } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { playSound } from "../../core/audio";
@@ -11,6 +11,7 @@ import { ATTEMPTS, MIN_RESCUE_COMBO, REPLAY_MS, REPLAY_TOTAL_MS, REPLY_DELAY_MS 
 import { TASK_LABEL, taskSentence } from "../../core/labels";
 import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
 import { mistakeSummary } from "../../core/mistakes";
+import { challengeLink, type ChallengeResult } from "../../core/challenge";
 import { SessionQueue } from "../../core/scheduler";
 import { ADAPT, hintFromStart, hintSquares as adaptiveHintSquares, type Tempo } from "../../core/adapt";
 import type { SessionPlan } from "../../core/sessionPlan";
@@ -35,7 +36,7 @@ import { germanName } from "../../core/names";
 import { noteSentence, type MoveNote } from "../../data/notes";
 import { nextReviewText, STAGE_LABEL, type Stage } from "../../core/stage";
 import type { Idea } from "../../core/ideas";
-import { Sheet } from "../components/Feedback";
+import { Sheet, toast } from "../components/Feedback";
 import { VideoPause } from "../components/VideoPause";
 import { BlitzPlus, BlitzZahl, SerieRahmen, zahl } from "../components/Blitz";
 import { BlitzFlug, type BlitzPunkt } from "../components/BlitzFlug";
@@ -56,6 +57,25 @@ export interface Attempt {
   guided: boolean;
 }
 export const NO_HELP: Attempt = { mistakes: 0, hinted: false, helped: false, revealed: false, guided: false };
+
+/** Ergebnis der Karte für eine Herausforderung: Versuche = Fehler + 1, Sekunden seit Kartenstart (beide 0–999). */
+export function challengeResult(mistakes: number, elapsedMs: number): ChallengeResult {
+  const clamp = (n: number) => Math.max(0, Math.min(999, Math.round(n)));
+  return { tries: clamp(mistakes + 1), seconds: clamp(elapsedMs / 1000) };
+}
+
+/** Link teilen (Handy) oder in die Zwischenablage kopieren (Rechner); Abbrechen und Fehler bleiben still. */
+export async function shareChallenge(cardId: string, result: ChallengeResult): Promise<void> {
+  const url = challengeLink(cardId, result);
+  try {
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      await navigator.share({ title: "Zugzy-Herausforderung", text: "Schaffst du diese Falle?", url });
+      return;
+    }
+    await navigator.clipboard.writeText(url);
+    toast("Link kopiert");
+  } catch { /* Teilen ist freiwillig: Abbruch oder verweigerte Freigabe nicht melden */ }
+}
 
 export interface TrainDeps {
   /** Aktiviert Erklärungen zu Schachbegriffen für Anfänger. */
@@ -951,6 +971,12 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
               ? <><Button variant="primary" size="lg" block onClick={practice}>Selbst nachspielen</Button><Button size="lg" onClick={next}>Weiter</Button></>
               : <Button variant="success" size="lg" block onClick={next}>Weiter</Button>}
             {canExplain && <Button size="lg" icon={<HelpCircle />} aria-label={ideaNew ? "Warum dieser Zug? Neu: Idee der Variante" : "Warum dieser Zug?"} class={ideaNew ? "btn--neu" : undefined} onClick={openWhy}>Warum?</Button>}
+            {phase === "solved" && (card.type === "trap_punish" || card.type === "trap_avoid") && (
+              <Button size="sm" class="train__challenge" icon={<Share2 />}
+                onClick={() => void shareChallenge(card.id, challengeResult(session.mistakes, Date.now() - cardStart))}>
+                Freund herausfordern
+              </Button>
+            )}
           </div>
         )}
       </div>

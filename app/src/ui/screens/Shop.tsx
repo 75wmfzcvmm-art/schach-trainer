@@ -1,5 +1,5 @@
 /** Shop (Entwurf entwurf/figuren/shop.html): Skins für einzelne eigene Figuren kaufen, an- und ablegen. */
-import { ChevronLeft } from "lucide-preact";
+import { ChevronLeft, Image } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { loadBlitze, schaetzung } from "../../core/blitze";
 import { dayKey } from "../../core/progress";
@@ -89,6 +89,7 @@ export function ShopView({ balance, total, skins, estimate, onBuy, onWear, onTak
           <BlitzZahl n={balance} label="Blitze Guthaben" class="shop__guthaben" />
           <span class="shop__gesamt blitz num" role="img" aria-label={`${zahl(total)} Blitze insgesamt gesammelt`}><BlitzIcon />{zahl(total)} insgesamt gesammelt</span>
         </div>
+        <button type="button" class="icon-btn" aria-label="Sammelalbum öffnen" onClick={() => navigate("album")}><Image /></button>
       </header>
       <p class="faint shop__text">{BLITZ_TEXT}</p>
       <div class="shop__brett" role="group" aria-label="Deine Figuren">

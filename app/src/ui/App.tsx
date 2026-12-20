@@ -8,6 +8,7 @@ import { ToastHost } from "./components/Feedback";
 import { TabBar } from "./components/TabBar";
 import { currentView, navigate } from "./router";
 import { AnalyseScreen } from "./screens/Analyse";
+import { ChallengeScreen } from "./screens/Challenge";
 import { HomeScreen } from "./screens/Home";
 import { JourneyScreen } from "./screens/Journey";
 import { BasicsScreen } from "./screens/Basics";
@@ -19,6 +20,7 @@ import { RankingScreen } from "./screens/Ranking";
 import { SessionDone } from "./screens/SessionDone";
 import { ProgressScreen } from "./screens/Progress";
 import { SettingsScreen } from "./screens/Settings";
+import { AlbumScreen } from "./screens/Album";
 import { ShopScreen } from "./screens/Shop";
 import { Train, type TrainDeps } from "./screens/Train";
 import { ErrorBoundary } from "./ErrorBoundary";
@@ -76,7 +78,9 @@ function Shell() {
                 : view === "ranking" && leaderboardEnabled() ? <RankingScreen />
                 : view === "settings" ? <SettingsScreen />
                   : view === "basics" ? <BasicsScreen />
+                  : view === "album" ? <AlbumScreen />
                   : view === "shop" ? <ShopScreen />
+                  : view === "challenge" ? <ChallengeScreen />
                 : view === "progress" ? <ProgressScreen />
                 : view === "journey" ? <JourneyScreen />
                   : <HomeScreen />}

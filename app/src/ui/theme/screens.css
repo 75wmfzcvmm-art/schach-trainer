@@ -677,3 +677,40 @@ a.btn { text-decoration: none; }
   .truhe__bild--wackeln, .truhe-ebene__truhe, .truhe__deckel, .truhe-buehne--offen .truhe__deckel, .truhe-belohnung, .truhe-licht { animation: none; }
   .truhe__deckel { transition: none; }
 }
+
+/* ---------- Sammelalbum ---------- */
+.album { gap: 12px; }
+.album__kopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.album__gesamt { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--text-2); flex-basis: 100%; }
+.album__bar { height: 10px; border-radius: 999px; background: var(--surface-3); overflow: hidden; flex: 1; min-width: 0; margin-top: 8px; }
+.album__bar > div { height: 100%; background: var(--brass); transform-origin: left center; transition: transform var(--t-mid) var(--ease-out); }
+.album__seite { margin-top: 16px; }
+.album__seite--voll { border: 3px solid var(--brass); border-radius: var(--r-lg); padding: 12px; background: color-mix(in srgb, var(--brass) 10%, var(--surface-1)); }
+.album__abzeichen { display: inline-flex; align-items: center; gap: 6px; font-weight: 900; color: var(--brass-ink); background: var(--brass); border-radius: var(--r-pill); padding: 4px 10px; font-size: 13px; }
+.album__kopf-seite { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.album__kopf-seite h2 { font-weight: 900; font-size: 17px; color: var(--text); margin: 0; }
+.album__kopf-seite .stand { font-size: 14px; color: var(--text-2); font-weight: 800; }
+.album__raster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.album__slot { aspect-ratio: 1; border-radius: var(--r-md); border: 2px dashed var(--line-strong); background: var(--surface-2); display: grid; place-items: center; position: relative; color: var(--text-3); font-size: 28px; line-height: 1; }
+.album__slot--filled { border-style: solid; border-color: var(--line-strong); background: var(--surface-1); animation: album-plop var(--t-mid) var(--ease-bounce) both; color: var(--text); }
+.album__slot .art { width: 55%; height: 55%; background-size: contain; background-repeat: no-repeat; background-position: center; display: block; }
+.album__slot svg.star { width: 30px; height: 30px; color: var(--brass); }
+.album__slot--name { font-weight: 800; font-size: 10px; text-align: center; line-height: 1.15; padding-top: 5px; color: var(--text-2); display: block; }
+@keyframes album-plop {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .album__slot--filled { animation: none; }
+}
+
+/* ---------- Herausforderung ---------- */
+.challenge__karte { margin: 0; font-weight: 800; color: var(--text-2); line-height: 1.4; }
+.challenge__text { margin: 0; color: var(--text-2); font-weight: 700; line-height: 1.45; }
+.challenge__ergebnis {
+  margin: 0; padding: 14px 16px; border-radius: var(--r-md);
+  background: var(--surface-2); border: 1px solid var(--line); box-shadow: var(--shadow-1);
+  font-weight: 750; line-height: 1.45;
+}
+/* Kleiner Knopf „Freund herausfordern“ nach dem Lösen: eigene Zeile unter „Weiter“ und „Warum?“ */
+.action-row .train__challenge { grid-column: 1 / -1; justify-self: start; }
