@@ -8,7 +8,7 @@ import { canEarnShieldByVideo, earnShieldByVideo, loadCombo, loadShields, saveCo
 import { creditCard, loadBlitze } from "../core/blitze";
 import { reportCard } from "../core/quests";
 import { loadSkins } from "../core/skins";
-import { checkIn, reportCombo } from "../core/leaderboard";
+import { checkIn, flushCheckIns, reportCombo } from "../core/leaderboard";
 import { dayKey, dailyProgress } from "../core/progress";
 import { loadTempo } from "../core/tempo";
 import { planSession, safeCards, type SessionPlan } from "../core/sessionPlan";
@@ -150,6 +150,7 @@ export async function trainDeps(): Promise<TrainDeps> {
       trainCards.value = null;
       navigate("done");
       pushProgress();
+      void flushCheckIns().catch(() => undefined);   // Rangliste: gesammelte Blitze nach jeder Runde
     },
     onExit() {
       noteSession(false);

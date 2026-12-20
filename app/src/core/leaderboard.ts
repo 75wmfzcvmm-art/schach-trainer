@@ -1,9 +1,12 @@
 /** Öffentliche Rangliste nach Serie (Supabase, siehe supabase/leaderboard.sql). Ohne Zugangsdaten: aus. */
 import { getMeta, putMeta } from "../data/db";
+import { loadBlitze } from "./blitze";
 
 export interface Player { id: string; secret: string; name: string }
-/** combo = Rekord „Karten in Folge richtig“, streak = Tage in Folge. */
-export interface Row { id?: string; rank: number; name: string; combo: number; streak: number; me: boolean }
+/** combo = Rekord „Karten in Folge richtig“, streak = Tage in Folge, blitze = insgesamt gesammelte Blitze. */
+export interface Row { id?: string; rank: number; name: string; combo: number; streak: number; blitze?: number; me: boolean }
+/** Wonach die Rangliste sortiert: meiste Karten in Folge oder insgesamt gesammelte Blitze. */
+export type Sort = "combo" | "blitze";
 
 export interface Config { url?: string; key?: string }
 let config: Config = { url: import.meta.env.VITE_SUPABASE_URL, key: import.meta.env.VITE_SUPABASE_ANON_KEY };
@@ -77,7 +80,7 @@ async function rpcOnce<T>(fn: string, body: Record<string, unknown>): Promise<T>
   }
   const text = await res.text();
   const data = text ? JSON.parse(text) : null;
-  if (!res.ok) throw new LeaderboardError(String(data?.message ?? "error").match(/name_taken|name_invalid|not_allowed|day_out_of_range|age_required|too_many/)?.[0] ?? "error");
+  if (!res.ok) throw new LeaderboardError(String(data?.message ?? "error").match(/name_taken|name_invalid|not_allowed|day_out_of_range|age_required|too_many|blitze_out_of_range/)?.[0] ?? "error");
   return data as T;
 }
 
@@ -102,6 +105,7 @@ export async function registerName(name: string): Promise<Player> {
   const me: Player = { id: r.id, secret: r.secret, name };
   await putMeta("player", me);
   await putMeta("lbAge16", true);
+  await putMeta("lbBlitzeSent", 0);
   await flushCheckIns();
   return me;
 }
@@ -119,6 +123,7 @@ export async function removeMe(): Promise<void> {
   await rpc("lb_remove", { p_id: me.id, p_secret: me.secret });
   await putMeta("player", null);
   await putMeta("lbAge16", false);
+  await putMeta("lbBlitzeSent", 0);
 }
 
 /** „Heute trainiert“ merken und senden; ohne Netz oder ohne Namen wird später nachgemeldet. */
@@ -147,6 +152,7 @@ export async function flushCheckIns(): Promise<void> {
       await putMeta("lbComboPending", false);
     } catch { /* später nochmal */ }
   }
+  await flushBlitze(me);
   let pending = (await getMeta<string[]>("lbPending")) ?? [];
   for (const day of [...pending]) {
     try {
@@ -160,7 +166,17 @@ export async function flushCheckIns(): Promise<void> {
   }
 }
 
-export async function topList(limit: number): Promise<Row[]> {
+/** Insgesamt gesammelte Blitze melden, sobald sie über dem zuletzt gemeldeten Stand liegen; ohne Netz später. */
+async function flushBlitze(me: Player): Promise<void> {
+  try {
+    const total = (await loadBlitze()).gesamt;
+    if (total <= ((await getMeta<number>("lbBlitzeSent")) ?? 0)) return;
+    await rpc("lb_report_blitze", { p_id: me.id, p_secret: me.secret, p_total: total });
+    await putMeta("lbBlitzeSent", total);
+  } catch { /* später nochmal */ }
+}
+
+export async function topList(limit: number, sort: Sort = "combo"): Promise<Row[]> {
   const me = await getPlayer();
-  return rpc<Row[]>("lb_top", { p_limit: limit, p_id: me?.id ?? null, p_secret: me?.secret ?? null });
+  return rpc<Row[]>("lb_top", { p_limit: limit, p_id: me?.id ?? null, p_secret: me?.secret ?? null, p_sort: sort });
 }

@@ -1,6 +1,6 @@
-import { Zap } from "lucide-preact";
 import { useId, useState } from "preact/hooks";
-import { errorText, MIN_AGE, registerName, renameMe, validName, type Row } from "../../core/leaderboard";
+import { errorText, MIN_AGE, registerName, renameMe, validName, type Row, type Sort } from "../../core/leaderboard";
+import { BlitzIcon, zahl } from "./Blitz";
 import { registerAccountName } from "../../core/account";
 import { Button } from "./Button";
 import { LEADERBOARD_NOTE } from "../notices";
@@ -57,15 +57,24 @@ export function AgeCheck({ checked, onChange }: { checked: boolean; onChange: (v
   </>;
 }
 
+/** Wert einer Zeile: Blitze insgesamt oder meiste Karten in Folge (wie „Serie ×N“ auf Heute). */
+function RowValue({ row, sort }: { row: Row; sort: Sort }) {
+  if (sort === "blitze") {
+    const n = row.blitze ?? 0;
+    return <span class="lb-value blitz num" role="img" aria-label={`${zahl(n)} Blitze gesammelt`}><BlitzIcon />{zahl(n)}</span>;
+  }
+  return <span class="lb-value num" role="img" aria-label={`${row.combo} Karten in Folge`}>×{row.combo}</span>;
+}
+
 /** Ranglisten-Zeilen; die eigene Zeile ist hervorgehoben. */
-export function LeaderboardList({ rows, onReport }: { rows: Row[]; onReport?: (r: Row) => void }) {
+export function LeaderboardList({ rows, sort = "combo", onReport }: { rows: Row[]; sort?: Sort; onReport?: (r: Row) => void }) {
   return (
-    <ol class="lb-list" aria-label="Rangliste">
+    <ol class="lb-list" aria-label={sort === "blitze" ? "Rangliste: Blitze gesammelt" : "Rangliste: Karten in Folge"}>
       {rows.map(r => (
         <li key={`${r.rank}-${r.name}`} class={`lb-row ${r.me ? "lb-row--me" : ""}`} aria-current={r.me ? "true" : undefined}>
           <span class="lb-rank num">{MEDAL[r.rank - 1] ?? `${r.rank}.`}</span>
           <span class="lb-name">{r.name}</span>
-          <span class="lb-streak num" role="img" aria-label={`${r.combo} Karten in Folge`}><Zap aria-hidden="true" />{r.combo}</span>
+          <RowValue row={r} sort={sort} />
           {!r.me && r.id && onReport && <button class="btn btn--ghost btn--sm" aria-label={`Name melden: ${r.name}`} onClick={() => onReport(r)}>Melden</button>}
         </li>
       ))}

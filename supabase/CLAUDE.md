@@ -1,11 +1,11 @@
 # Bereich: Server (Supabase)
-Stand: 2026-12-12. Anleitung: `docs/supabase-einrichten.md`.
+Stand: 2026-12-20. Anleitung: `docs/supabase-einrichten.md`.
 
 | Datei | Inhalt |
 |---|---|
 | `leaderboard.sql` | Rangliste: Tabellen, `lb_*`-Funktionen |
 | `account.sql` | E-Mail-Konto, `acct_*` (in der App ausgeschaltet) |
-| `sicherheit.sql` | Danach ausführen: Alter ab 16, Begrenzung der Anmeldungen, Sichtbarkeit. Läuft auch ohne `account.sql` |
+| `sicherheit.sql` | Danach ausführen: Alter ab 16, Begrenzung der Anmeldungen, Sichtbarkeit, Blitze-Liste (`total_blitze`, `lb_report_blitze`, `lb_top(…, p_sort)`). Läuft auch ohne `account.sql` |
 
 ## Regeln
 - Funktionen `security definer` mit `search_path`; RLS an; Tabellen für `anon`/`authenticated` gesperrt.

@@ -40,3 +40,7 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Heute: Kopf nur Flamme (Tage-Schutz als Abzeichen), Serie ×N (Blitz-Schutz als Abzeichen), Blitze. Tagesziel in der Trainingskarte, „Heute noch“ kompakt (Tagesaufgaben), Truhe nur bei bereit, Video nur ohne Schutz.
 - Progress heißt „Fortschritt & Sammlung“: Woche, Truhe, Eingang Sammelalbum (`theme/sammlung.css`).
 - Train.tsx aufgeteilt in `screens/train/` (Hooks useWalk/useRescue/useBlitzFlug/useWackeln, Unterkomponenten).
+
+## Rangliste (2026-12-20)
+- Zwei Listen mit Umschalter „Blitze | Karten in Folge“ (`screens/Ranking.tsx`, `LeaderboardList sort=…`); zuerst Blitze insgesamt, Karten in Folge als „×N“ wie auf Heute.
+- Gesammelte Blitze meldet `flushCheckIns` (nach jeder Runde und beim Öffnen der Rangliste). Braucht `lb_report_blitze` und `lb_top(…, p_sort)` vom Server-Chat; vorher nicht pushen.

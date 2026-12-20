@@ -1,7 +1,7 @@
 /**
  * Blitze: Gutschrift für gelöste Karten (Entwurf `entwurf/figuren/blitze.js`, Tobias 13.12.2026).
  * Der Nutzer sieht nur die Gutschrift; Folge und Vorsprung stehen nirgends in der App.
- * Alles bleibt auf dem Gerät (Sicherung ja, Server nein).
+ * Alles bleibt auf dem Gerät (Sicherung ja); nur die Summe „gesamt“ geht an die Rangliste, wenn man mitmacht.
  */
 import { getMeta, putMeta } from "../data/db";
 import { dayKey } from "./progress";

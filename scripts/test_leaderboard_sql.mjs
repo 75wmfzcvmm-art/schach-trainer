@@ -80,8 +80,30 @@ await fromIp("2.2.2.2");
 for (let i = 0; i < 5; i++) await reg(`Flut${i}`);
 await fails("select public.lb_register($1, true)", ["Flut5"], "too_many");
 await fromIp("3.3.3.3");
-await reg("Andere");
+const c = await reg("Andere");
 await fails("select * from public.lb_secret", [], "permission denied");
 await fails("select * from public.lb_signups", [], "permission denied");
 await fails("select public.lb_rate_check()", [], "permission denied");
+
+// Zweite Liste: insgesamt gesammelte Blitze; nur steigend, Fantasiewerte abgelehnt
+const blitze = async (p, n) => (await asAnon("select public.lb_report_blitze($1, $2, $3) as t", [p.id, p.secret, n]))[0].t;
+assert.equal(await blitze(b, 500), 500);
+assert.equal(await blitze(b, 200), 500, "Summe sinkt nicht");
+assert.equal(await blitze(c, 900), 900);
+await fails("select public.lb_report_blitze($1, $2, -1)", [b.id, b.secret], "blitze_out_of_range");
+await fails("select public.lb_report_blitze($1, $2, 1000000000)", [b.id, b.secret], "blitze_out_of_range");
+await fails("select public.lb_report_blitze($1, $2, null)", [b.id, b.secret], "blitze_out_of_range");
+await fails("select public.lb_report_blitze($1, $2, 50)", [b.id, "falsch"], "not_allowed");
+const order = async (...args) => (await asAnon(`select name, blitze from public.lb_top(${args.map((_, i) => `$${i + 1}`).join(", ")})`, args)).map(r => [r.name, r.blitze]);
+assert.deepEqual((await order(2, null, null, "blitze")), [["Andere", 900], ["Mama", 500]]);
+assert.deepEqual((await order(1, null, null, "combo"))[0], ["Mama", 500], "nach Karten in Folge wie bisher");
+assert.deepEqual((await order(1, null, null))[0], ["Mama", 500], "ohne Sortierung wie bisher");
+assert.deepEqual((await order(1, null, null, "quatsch"))[0], ["Mama", 500], "unbekannte Sortierung = Karten in Folge");
+// Alte App: lb_top mit drei benannten Werten muss eindeutig bleiben (nur eine Fassung)
+assert.equal((await db.query("select count(*)::int as n from pg_proc where proname = 'lb_top'")).rows[0].n, 1);
+assert.equal((await asAnon("select count(*)::int as n from public.lb_top(p_limit => 10, p_id => null, p_secret => null)"))[0].n, 8);
+// Unsichtbare Spieler bleiben auch in der Blitze-Liste verborgen
+await db.query("update public.lb_players set hidden = true where id = $1", [c.id]);
+assert.deepEqual((await order(1, null, null, "blitze")), [["Mama", 500]]);
+assert.deepEqual((await order(2, c.id, c.secret, "blitze")), [["Andere", 900], ["Mama", 500]], "eigene Zeile mit Geheimkennung");
 console.log("SQL-Test: alles bestanden");

@@ -7,7 +7,7 @@ Stand: 2026-12-12. Tests: `app/test/<name>.test.ts`.
 | Kartendaten | `types.ts`, `pack.ts`, `ids.ts`; `../data/db.ts` (IndexedDB: `schach-cards`, `-state`, `-meta`), `../data/packs.ts` |
 | Analyse eigener Partien | `chesscom.ts`, `review.ts`, `classify.ts` (eigene 6 Stufen), `accuracy.ts`, `mistakes.ts`, `threat.ts`, `why.ts`, `book.ts` |
 | Engine | `engine.ts` (Stockfish-Worker), `evaluate.ts`, `uci.ts`, `strength.ts` |
-| Rangliste und Konto | `leaderboard.ts` (Alter ab 16, `MIN_AGE`), `account.ts`, `sync.ts`, `config.ts` |
+| Rangliste und Konto | `leaderboard.ts` (Alter ab 16, `MIN_AGE`; zwei Listen per `topList(limit, sort)`: "blitze" = insgesamt gesammelt über `lb_report_blitze`, "combo" = meiste Karten in Folge), `account.ts`, `sync.ts`, `config.ts` |
 | Sicherung | `backup.ts`, `migrate.ts`, `wipe.ts` |
 | Blitze und Shop | `blitze.ts` (Gutschrift wie `entwurf/figuren/blitze.js`, Meta `blitze`), `skins.ts` (Preise, Kaufen, Anlegen, Meta `skins`); beide in der Sicherung, nie an den Server |
 | Ton und Sprache | `voice.ts`, `audio.ts`, `accent.ts`, `names.ts` (deutsche Namen) |

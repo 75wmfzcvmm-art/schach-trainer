@@ -7,7 +7,7 @@ import {
 
 /** Nachbildung der Supabase-Funktionen (gleiche Fehlermeldungen wie supabase/leaderboard.sql). */
 function fakeServer() {
-  const players = new Map<string, { secret: string; name: string; days: Set<string>; combo?: number }>();
+  const players = new Map<string, { secret: string; name: string; days: Set<string>; combo?: number; blitze?: number }>();
   let online = true;
   const calls: string[] = [];
   const fetcher = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
@@ -29,9 +29,12 @@ function fakeServer() {
     if (fn === "lb_rename") { if (taken(b.p_name)) return err("name_taken"); players.get(b.p_id)!.name = b.p_name; return ok(null); }
     if (fn === "lb_remove") { players.delete(b.p_id); return ok(null); }
     if (fn === "lb_report_combo") { const p = players.get(b.p_id)!; p.combo = Math.max(p.combo ?? 0, b.p_combo); return ok(p.combo); }
+    if (fn === "lb_report_blitze") { const p = players.get(b.p_id)!; p.blitze = Math.max(p.blitze ?? 0, b.p_total); return ok(p.blitze); }
     if (fn === "lb_check_in") { players.get(b.p_id)!.days.add(b.p_day); return ok(players.get(b.p_id)!.days.size); }
     if (fn === "lb_top") {
-      return ok([...players.entries()].map(([id, p], i) => ({ rank: i + 1, name: p.name, combo: p.combo ?? 0, streak: p.days.size, me: id === b.p_id })));
+      const key = (p: { combo?: number; blitze?: number }) => (b.p_sort === "blitze" ? p.blitze : p.combo) ?? 0;
+      return ok([...players.entries()].sort(([, x], [, y]) => key(y) - key(x))
+        .map(([id, p], i) => ({ rank: i + 1, name: p.name, combo: p.combo ?? 0, blitze: p.blitze ?? 0, streak: p.days.size, me: id === b.p_id })));
     }
     return err("unknown");
   });
@@ -92,7 +95,7 @@ test("days before choosing a name are not lost", async () => {
 test("top list marks my own row; rename and remove", async () => {
   await registerName("Tobias");
   const rows = await topList(5);
-  expect(rows).toEqual([{ rank: 1, name: "Tobias", combo: 0, streak: 0, me: true }]);
+  expect(rows).toEqual([{ rank: 1, name: "Tobias", combo: 0, blitze: 0, streak: 0, me: true }]);
   await renameMe("Tobi");
   expect((await getPlayer())?.name).toBe("Tobi");
   await removeMe();
@@ -121,4 +124,28 @@ test("training is reported once per day, not after every card", async () => {
   await checkIn("2026-12-08");
   await checkIn("2026-12-08");
   expect(server.calls.filter(c => c === "lb_check_in").length).toBe(n);
+});
+
+test("collected Blitze are reported only when they grew, offline ones later, and both lists sort on their own", async () => {
+  const { creditCard } = await import("../src/core/blitze");
+  await registerName("Tobias");
+  await creditCard(3);
+  await flushCheckIns();
+  const first = server.players.get("id-1")!.blitze ?? 0;
+  expect(first).toBeGreaterThan(0);
+  const sent = server.calls.filter(c => c === "lb_report_blitze").length;
+  await flushCheckIns();   // nichts Neues gesammelt: kein weiterer Aufruf
+  expect(server.calls.filter(c => c === "lb_report_blitze").length).toBe(sent);
+  server.setOnline(false);
+  await creditCard(5);
+  await flushCheckIns();
+  expect(server.players.get("id-1")!.blitze).toBe(first);
+  server.setOnline(true);
+  await flushCheckIns();
+  expect(server.players.get("id-1")!.blitze).toBeGreaterThan(first);
+
+  server.players.set("id-9", { secret: "x", name: "Rekordhalter", days: new Set(), combo: 99, blitze: 1 });
+  expect((await topList(10, "blitze"))[0].name).toBe("Tobias");
+  expect((await topList(10, "combo"))[0].name).toBe("Rekordhalter");
+  expect(server.fetcher.mock.calls.some(([, init]) => JSON.parse(String(init?.body)).p_sort === "combo")).toBe(true);
 });

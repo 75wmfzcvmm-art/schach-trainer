@@ -26,8 +26,9 @@ function serve() {
     if (fn === "lb_check_in") { days.get(b.p_id)!.add(b.p_day); return ok(days.get(b.p_id)!.size); }
     if (fn === "lb_remove") { names.delete(b.p_id); return ok(null); }
     if (fn === "lb_top") {
-      return ok([{ rank: 1, name: "Gegnerin", combo: 42, streak: 9, me: false },
-        ...[...names.entries()].map(([id, n]) => ({ rank: 2, name: n, combo: 12, streak: days.get(id)!.size, me: id === b.p_id }))]);
+      const blitze = b.p_sort === "blitze";   // nach Blitzen: Tobias vorn, nach Karten in Folge: Gegnerin
+      return ok([{ rank: blitze ? 2 : 1, name: "Gegnerin", combo: 42, blitze: 900, streak: 9, me: false },
+        ...[...names.entries()].map(([id, n]) => ({ rank: blitze ? 1 : 2, name: n, combo: 12, blitze: 1500, streak: days.get(id)!.size, me: id === b.p_id }))]);
     }
     return ok(null);
   }));
@@ -77,8 +78,16 @@ test("first you pick a name, then you see the ranking with your own row", async 
   fireEvent.click(join);
   expect(await screen.findByText("Gegnerin")).toBeTruthy();
   expect(screen.getByText("Tobias").closest(".lb-row")!.className).toContain("lb-row--me");
-  expect(screen.getByText("Gegnerin").closest(".lb-row")!.textContent).toContain("42");
-  expect(screen.getAllByText(/Karten in Folge/).length).toBeGreaterThan(0);
+  // Zuerst die Blitze insgesamt
+  expect(screen.getByRole("button", { name: "Blitze" }).getAttribute("aria-pressed")).toBe("true");
+  expect(screen.getByRole("img", { name: "900 Blitze gesammelt" })).toBeTruthy();
+  expect(screen.getByText(/Dein Platz/).textContent).toContain("1");
+  // Umschalten: meiste Karten in Folge
+  fireEvent.click(screen.getByRole("button", { name: "Karten in Folge" }));
+  expect(await screen.findByRole("img", { name: "42 Karten in Folge" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Karten in Folge" }).getAttribute("aria-pressed")).toBe("true");
+  expect(screen.getByText(/Dein Platz/).textContent).toContain("2");
+  expect(screen.getByText("Meiste Karten in Folge richtig")).toBeTruthy();
 });
 
 test("the ranking screen shows the whole list and your own place right away", async () => {

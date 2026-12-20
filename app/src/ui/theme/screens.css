@@ -315,8 +315,9 @@
 .lb-row--me { background: var(--brass-soft); font-weight: 900; }
 .lb-rank { text-align: center; font-weight: 900; }
 .lb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lb-streak { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; color: var(--brass-text); }
-.lb-streak svg { width: 16px; height: 16px; }
+.lb-value { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; color: var(--brass-text); }
+.lb-value svg { width: 16px; height: 16px; }
+.ranking__sort { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ranking__me { margin: 0; padding: 0 4px; font-weight: 800; color: var(--text-2); }
 .ranking__me strong { color: var(--brass-text); font-weight: 900; }
 
