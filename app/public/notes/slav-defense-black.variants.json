@@ -1,0 +1,219 @@
+{
+  "slug": "slav-defense-black",
+  "variants": [
+    {
+      "id": "ruhig-e-bauer",
+      "name": "Weiß deckt c4 ruhig mit dem e-Bauern",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c7c6",
+          "e2e3"
+        ]
+      ],
+      "worum": "Weiß zieht den e-Bauern ein Feld vor. Damit sperrt er seinen eigenen Läufer auf c1 ein, dein heller Läufer ist dagegen noch frei.",
+      "ziel": "Entwickle den Springer nach f6 und bring den Läufer nach f5, bevor du den e-Bauern ziehst.",
+      "gegner": "Weiß will sicher aufbauen und Druck auf d5 machen.",
+      "falle": "Zieh den e-Bauern nicht vor dem Läufer. Sonst steht der Läufer auf c8 hinter deinen Bauern eingesperrt, genau wie der weiße."
+    },
+    {
+      "id": "abtausch-d5",
+      "name": "Weiß tauscht sofort auf d5",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c7c6",
+          "c4d5"
+        ]
+      ],
+      "worum": "Weiß tauscht auf d5, du schlägst mit dem c-Bauern zurück, und die Bauern stehen auf beiden Seiten gleich.",
+      "ziel": "Entwickle beide Springer und bring den Läufer nach f5, bevor du den e-Bauern ziehst. Dann stehst du genauso gut wie Weiß.",
+      "gegner": "Weiß will ruhig und sicher spielen und hofft auf kleine Vorteile, weil er den ersten Zug hatte.",
+      "falle": "Steht der weiße Läufer ungedeckt auf g5 und ist dein Bauer d5 weg (…Se4, Sxe4, dxe4), gibt Da5+ Schach und greift den Läufer zugleich an.",
+      "verwechslung": "Schlag nach dem Tausch mit dem c-Bauern zurück, nicht mit der Dame. Die Dame würde sonst von den weißen Figuren gejagt."
+    },
+    {
+      "id": "halb-slawisch-g5",
+      "name": "Du deckst d5 auch mit dem e-Bauern, Weiß stellt den Läufer nach g5",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c7c6",
+          "b1c3",
+          "g8f6",
+          "g1f3",
+          "e7e6",
+          "c1g5"
+        ]
+      ],
+      "worum": "Du deckst d5 mit dem c- und dem e-Bauern. Weiß stellt den Läufer nach g5, und du greifst ihn mit dem h-Bauern an.",
+      "ziel": "Tauscht Weiß auf f6, schlägst du mit der Dame zurück und hast zwei Läufer. Weicht er aus, kannst du auf c4 schlagen und den Bauern halten.",
+      "gegner": "Weiß will eine große Mitte bauen und dafür auch einen Bauern opfern.",
+      "falle": "Hast du auf c4 geschlagen, deck den Bauern sofort mit dem b-Bauern. Sonst holt ihn der weiße Läufer einfach zurück."
+    },
+    {
+      "id": "halb-slawisch-e3",
+      "name": "Weiß spielt den e-Bauern, du schlägst später auf c4",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c7c6",
+          "b1c3",
+          "g8f6",
+          "e2e3"
+        ]
+      ],
+      "worum": "Weiß zieht den e-Bauern ein Feld vor und öffnet seinem Läufer f1 den Weg. Du deckst d5 mit dem e-Bauern und entwickelst den Springer nach d7.",
+      "ziel": "Warte, bis der weiße Läufer gezogen hat, und schlag dann auf c4. Er muss ein zweites Mal ziehen, und dein b-Bauer vertreibt ihn gleich wieder.",
+      "gegner": "Weiß will mit dem Bauern auf e4 die Mitte öffnen.",
+      "falle": "Stell den Springer nicht nach b6, wenn der weiße Läufer auf c4 steht. Er stünde deinem b-Bauern im Weg, der den Läufer vertreiben soll."
+    },
+    {
+      "id": "bauer-c4-halten",
+      "name": "Du schlägst auf c4 und hältst den Bauern fest",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c7c6",
+          "b1c3",
+          "g8f6",
+          "g1f3",
+          "e7e6",
+          "c1f4"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c7c6",
+          "g1f3",
+          "g8f6",
+          "c1g5"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c7c6",
+          "g1f3",
+          "g8f6",
+          "c1f4"
+        ]
+      ],
+      "worum": "Weiß entwickelt seinen Läufer früh. Du schlägst auf c4 und deckst den Bauern mit dem b-Bauern.",
+      "ziel": "Halte den Bauern auf c4 fest und entwickle deinen Läufer nach b7. Weiß muss viel Zeit investieren, um ihn zurückzuholen.",
+      "gegner": "Weiß will deinen b-Bauern mit dem a-Bauern angreifen und so den Bauern c4 zurückgewinnen.",
+      "falle": "Greift Weiß deinen b-Bauern mit dem a-Bauern an, deck ihn nicht mit dem a-Bauern. Nach dem Tausch auf b5 gerät sonst dein Turm auf a8 in Gefahr."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6"
+      ],
+      "zweige": [
+        {
+          "zug": "e2e3",
+          "san": "3.e3",
+          "variante": "ruhig-e-bauer"
+        },
+        {
+          "zug": "c4d5",
+          "san": "3.cxd5",
+          "variante": "abtausch-d5"
+        },
+        {
+          "zug": "b1c3",
+          "san": "3.Sc3",
+          "variante": "halb-slawisch-e3"
+        },
+        {
+          "zug": "g1f3",
+          "san": "3.Sf3",
+          "variante": "bauer-c4-halten"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "b1c3",
+        "g8f6"
+      ],
+      "zweige": [
+        {
+          "zug": "g1f3",
+          "san": "4.Sf3",
+          "variante": "halb-slawisch-g5"
+        },
+        {
+          "zug": "e2e3",
+          "san": "4.e3",
+          "variante": "halb-slawisch-e3"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "b1c3",
+        "g8f6",
+        "g1f3",
+        "e7e6"
+      ],
+      "zweige": [
+        {
+          "zug": "c1g5",
+          "san": "5.Lg5",
+          "variante": "halb-slawisch-g5"
+        },
+        {
+          "zug": "c1f4",
+          "san": "5.Lf4",
+          "variante": "bauer-c4-halten"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6"
+      ],
+      "zweige": [
+        {
+          "zug": "c1g5",
+          "san": "4.Lg5",
+          "variante": "bauer-c4-halten"
+        },
+        {
+          "zug": "c1f4",
+          "san": "4.Lf4",
+          "variante": "bauer-c4-halten"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "slug": "caro-kann-defense-advance-variation-white",
+  "variants": [
+    {
+      "id": "vorstoss-allgemein",
+      "name": "Du schiebst den e-Bauern nach e5",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "d2d4",
+          "d7d5",
+          "e4e5"
+        ]
+      ],
+      "worum": "Du schiebst deinen e-Bauern an dem schwarzen Bauern vorbei nach e5. Er nimmt den schwarzen Figuren Platz weg.",
+      "ziel": "Halte die Bauern auf d4 und e5 fest zusammen. Stütze d4 mit dem c-Bauern und entwickle deine Figuren hinter ihnen.",
+      "gegner": "Schwarz will deine Bauern von der Seite angreifen, meist mit dem c-Bauern, manchmal mit dem f-Bauern.",
+      "falle": "Schlägt Schwarz mit dem f-Bauern auf e5, gib mit der Dame auf h5 Schach. Sie greift den König und den Bauern auf e5 gleichzeitig an."
+    },
+    {
+      "id": "laeufer-f5",
+      "name": "Schwarz holt seinen Läufer vor den Bauern heraus",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "d2d4",
+          "d7d5",
+          "e4e5",
+          "c8f5"
+        ]
+      ],
+      "worum": "Schwarz bringt seinen Läufer nach f5, bevor er den e-Bauern zieht. So bleibt der Läufer nicht hinter den eigenen Bauern eingesperrt.",
+      "ziel": "Entwickle ruhig Springer und Läufer. Greift Schwarz mit dem c-Bauern an, deck d4 mit dem Läufer auf e3 und schlag nicht auf c5, sonst gibst du deine Mitte her.",
+      "gegner": "Schwarz will mit dem c-Bauern deinen Bauern d4 angreifen und deine Mitte aufbrechen.",
+      "falle": "Stehen die schwarze Dame auf a5 und der Läufer auf c5, greift dein b-Bauer auf b4 beide an. Schlägt dann der Springer auf b4, nimm mit dem c-Bauern zurück, nicht mit dem Läufer.",
+      "verwechslung": "Zieht Schwarz zuerst den e-Bauern, bleibt sein Läufer auf c8 eingesperrt. Das ist eine andere Variante mit ruhigerem Spiel."
+    },
+    {
+      "id": "e-bauer-sofort",
+      "name": "Schwarz zieht sofort den e-Bauern",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "d2d4",
+          "d7d5",
+          "e4e5",
+          "e7e6"
+        ]
+      ],
+      "worum": "Schwarz zieht den e-Bauern ein Feld vor. Sein heller Läufer auf c8 steht danach hinter den eigenen Bauern eingesperrt.",
+      "ziel": "Deck d4 mit dem c-Bauern und stell den Läufer nach d3, dort steht er aktiv und zielt auf den schwarzen Königsflügel.",
+      "gegner": "Schwarz greift d4 mit dem c-Bauern und dem Springer an. Er will deine Bauern auf d4 und e5 von vorne aufbrechen.",
+      "falle": "Stell den Springer b1 nicht nach c3: Dort steht er dem c-Bauern im Weg. Ohne den Bauern auf c3 fehlt deinem Bauern d4 die Stütze.",
+      "verwechslung": "Diese Stellung sieht aus wie die Französische Verteidigung. Der Unterschied: Schwarz hat hier einen Zug mit dem c-Bauern mehr gebraucht."
+    },
+    {
+      "id": "c-bauer-sofort",
+      "name": "Schwarz greift d4 sofort mit dem c-Bauern an",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "d2d4",
+          "d7d5",
+          "e4e5",
+          "c6c5"
+        ]
+      ],
+      "worum": "Schwarz zieht den c-Bauern ein zweites Mal und greift damit sofort deinen Bauern d4 an.",
+      "ziel": "Schlag auf c5 und stell den Läufer nach b5, dort fesselt er den Springer c6: Der Springer darf nicht weg, weil dahinter der König steht.",
+      "gegner": "Schwarz will den Bauern auf c5 zurückholen und deinen Bauern e5 mit dem Springer angreifen.",
+      "falle": "Nach dem Läufertausch auf c6 zielt der schwarze Läufer auf g2 und deinen Turm h1. Zieh dann den Springer nicht nach c3: Mit d4 gewinnt Schwarz ihn und öffnet die Diagonale."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5"
+      ],
+      "zweige": [
+        {
+          "zug": "c8f5",
+          "san": "3…Lf5",
+          "variante": "laeufer-f5"
+        },
+        {
+          "zug": "e7e6",
+          "san": "3…e6",
+          "variante": "e-bauer-sofort"
+        },
+        {
+          "zug": "c6c5",
+          "san": "3…c5",
+          "variante": "c-bauer-sofort"
+        }
+      ]
+    }
+  ]
+}

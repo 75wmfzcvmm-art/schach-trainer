@@ -1,0 +1,244 @@
+{
+  "slug": "vienna-game-white",
+  "variants": [
+    {
+      "id": "laeufer-c5",
+      "name": "Schwarz stellt den Läufer sofort nach c5",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "f8c5"
+        ]
+      ],
+      "worum": "Schwarz bringt den Läufer früh nach c5 und zielt damit auf deinen Punkt f2.",
+      "ziel": "Bring den Springer nach f3, dann greift er den Bauern e5 an. Danach stellst du den Läufer nach c4 und zielst selbst auf f7.",
+      "gegner": "Schwarz will schnell entwickeln und mit dem Läufer Druck auf f2 machen.",
+      "falle": "Zieht Schwarz die Dame früh nach f6, spring mit dem Springer nach d5: Er greift die Dame an und bedroht zugleich den Bauern c7."
+    },
+    {
+      "id": "laeufer-g2-schwarz-c5",
+      "name": "Dein Läufer geht nach g2, Schwarz zielt auf f2",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "g8f6",
+          "g2g3",
+          "f8c5"
+        ]
+      ],
+      "worum": "Du ziehst den g-Bauern ein Feld vor und stellst den Läufer nach g2. Von dort deckt er e4 und schaut über die lange Diagonale.",
+      "ziel": "Bring den Springer nach e2 und rochiere kurz. So bleibt der Weg für deinen f-Bauern frei.",
+      "gegner": "Schwarz zielt mit dem Läufer auf c5 auf deinen Punkt f2 und rochiert schnell.",
+      "falle": "Springt der schwarze Springer nach g4, ist er ungedeckt, und deine Dame schlägt ihn einfach. Prüf das, bevor du etwas anderes ziehst."
+    },
+    {
+      "id": "laeufer-g2-schwarz-d5",
+      "name": "Dein Läufer geht nach g2, Schwarz öffnet sofort die Mitte",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "g8f6",
+          "g2g3",
+          "d7d5"
+        ]
+      ],
+      "worum": "Schwarz antwortet auf deinen Läuferaufbau sofort mit dem Bauern d5 und öffnet die Mitte.",
+      "ziel": "Schlag auf d5 und stell den Läufer nach g2. Nach dem Springertausch schlägst du mit dem b-Bauern zurück, dann kontrolliert er das Feld d4.",
+      "gegner": "Schwarz will mit freiem Spiel in der Mitte schnell seine Figuren entwickeln.",
+      "falle": "Schlag den Bauern d5 sofort. Ziehst du erst den d-Bauern, fesselt der schwarze Läufer von b4 aus deinen Springer: Er darf nicht ziehen, weil sonst dein König im Schach stünde.",
+      "verwechslung": "Zieht Schwarz statt des Bauern den Läufer nach c5, bleibt die Mitte geschlossen und du rochierst in Ruhe."
+    },
+    {
+      "id": "springer-c6-ruhig",
+      "name": "Schwarz entwickelt ruhig, du bereitest den f-Bauern vor",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "b8c6",
+          "f1c4",
+          "g8f6"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "b8c6",
+          "f1c4",
+          "f8b4"
+        ]
+      ],
+      "worum": "Schwarz entwickelt den Springer nach f6 oder den Läufer nach b4. Beide Seiten bauen erst einmal ruhig auf.",
+      "ziel": "Deck e4 mit dem d-Bauern und schieb dann den f-Bauern nach f4, so greifst du den Bauern e5 an.",
+      "gegner": "Schwarz will schnell rochieren und die Mitte öffnen, bevor dein f-Bauer kommt.",
+      "falle": "Stell den Springer g1 nicht nach f3, dort steht er dem f-Bauern im Weg, der nach f4 will. Ziel lieber auf e2.",
+      "verwechslung": "Steht der schwarze Läufer auf b4, deckst du deinen Springer auf c3 mit dem anderen Springer von e2 aus."
+    },
+    {
+      "id": "dame-g4-springer-f6",
+      "name": "Deine Dame greift g7 an, Schwarz übersieht es",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "d1g4",
+          "g8f6"
+        ]
+      ],
+      "worum": "Schwarz stellt den Läufer nach c5, und deine Dame springt nach g4 und greift den ungedeckten Bauern g7 an.",
+      "ziel": "Greift der Springer auf f6 deine Dame an, schlägt sie auf g7. Jetzt greift sie den Turm auf h8 an, und du hast einen Bauern mehr.",
+      "gegner": "Schwarz will deine Dame mit dem Springer vertreiben und so schneller entwickeln.",
+      "falle": "Zieh nichts anderes, solange deine Dame auf g4 angegriffen ist. Der Springer würde sie sonst einfach schlagen.",
+      "verwechslung": "Deckt Schwarz g7 mit der Dame auf f6, ist das eine ganz andere, scharfe Variante."
+    },
+    {
+      "id": "dame-g4-schach-f2",
+      "name": "Schwarz deckt g7 mit der Dame und schlägt auf f2",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "d1g4",
+          "d8f6"
+        ]
+      ],
+      "worum": "Schwarz deckt g7 mit der Dame. Dein Springer greift sie von d5 aus an, und Schwarz schlägt mit Schach auf f2.",
+      "ziel": "Dein König weicht nach d1 aus. Spielt Schwarz jetzt ungenau, schlägt deine Dame auf g7 und greift den Turm auf h8 an.",
+      "gegner": "Schwarz will deinen König in der Mitte angreifen, weil er nicht mehr rochieren kann.",
+      "falle": "Achte auf deine Dame auf g4: Sobald Schwarz den Bauern d6 zieht, greift sein Läufer von c8 aus deine Dame an. Schlag deshalb sofort auf g7.",
+      "verwechslung": "Nicht verwechseln mit dem Springerzug nach f6: Dort ist g7 ungedeckt und du schlägst sofort."
+    },
+    {
+      "id": "bauer-d6",
+      "name": "Schwarz deckt e5 mit dem Bauern und baut ruhig auf",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "d7d6"
+        ]
+      ],
+      "worum": "Schwarz deckt e5 mit dem Bauern d6 und spielt sehr ruhig.",
+      "ziel": "Stell den Läufer nach c4 und deck e4 mit dem d-Bauern. Danach kannst du mit dem f-Bauern die Mitte angreifen.",
+      "gegner": "Schwarz will mit dem Bauern c6 deinen Figuren das Feld d5 wegnehmen und später selbst mit d5 die Mitte öffnen.",
+      "falle": "Hier gibt es keine schnelle Falle. Zieh den d-Bauern erst nach dem Läufer, sonst sperrt er deinem Läufer den Weg nach c4."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "b1c3"
+      ],
+      "zweige": [
+        {
+          "zug": "f8c5",
+          "san": "2…Lc5",
+          "variante": "laeufer-c5"
+        },
+        {
+          "zug": "g8f6",
+          "san": "2…Sf6",
+          "variante": "laeufer-g2-schwarz-c5"
+        },
+        {
+          "zug": "b8c6",
+          "san": "2…Sc6",
+          "variante": "springer-c6-ruhig"
+        },
+        {
+          "zug": "d7d6",
+          "san": "2…d6",
+          "variante": "bauer-d6"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "g2g3"
+      ],
+      "zweige": [
+        {
+          "zug": "f8c5",
+          "san": "3…Lc5",
+          "variante": "laeufer-g2-schwarz-c5"
+        },
+        {
+          "zug": "d7d5",
+          "san": "3…d5",
+          "variante": "laeufer-g2-schwarz-d5"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "b8c6",
+        "f1c4"
+      ],
+      "zweige": [
+        {
+          "zug": "g8f6",
+          "san": "3…Sf6",
+          "variante": "springer-c6-ruhig"
+        },
+        {
+          "zug": "f8b4",
+          "san": "3…Lb4",
+          "variante": "springer-c6-ruhig"
+        },
+        {
+          "zug": "f8c5",
+          "san": "3…Lc5",
+          "variante": "dame-g4-springer-f6"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "d1g4"
+      ],
+      "zweige": [
+        {
+          "zug": "g8f6",
+          "san": "4…Sf6",
+          "variante": "dame-g4-springer-f6"
+        },
+        {
+          "zug": "d8f6",
+          "san": "4…Df6",
+          "variante": "dame-g4-schach-f2"
+        }
+      ]
+    }
+  ]
+}

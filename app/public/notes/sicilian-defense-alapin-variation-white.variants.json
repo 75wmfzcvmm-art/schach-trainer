@@ -1,0 +1,122 @@
+{
+  "slug": "sicilian-defense-alapin-variation-white",
+  "variants": [
+    {
+      "id": "springer-c6",
+      "name": "Schwarz bringt den Springer nach c6",
+      "match": [
+        [
+          "e2e4",
+          "c7c5",
+          "c2c3",
+          "b8c6"
+        ]
+      ],
+      "worum": "Du bereitest mit dem c-Bauern den Zug d4 vor. Schwarz entwickelt den Springer nach c6 und tauscht meist auf d4.",
+      "ziel": "Schlag nach dem Tausch mit dem c-Bauern zurück. Dann stehen deine Bauern auf d4 und e4 nebeneinander in der Mitte.",
+      "gegner": "Schwarz will deine Mitte mit seinen Figuren angreifen, vor allem den Bauern d4.",
+      "falle": "Spielt Schwarz nach dem Tausch nicht sofort in der Mitte, schieb den d-Bauern vor und vertreib den Springer. Springt er nach e5, jagt ihn dein f-Bauer weiter, und oft gewinnst du eine Figur."
+    },
+    {
+      "id": "tausch-e-bauer",
+      "name": "Schwarz tauscht auf d4 und zieht den e-Bauern",
+      "match": [
+        [
+          "e2e4",
+          "c7c5",
+          "c2c3",
+          "b8c6",
+          "d2d4",
+          "c5d4",
+          "c3d4",
+          "e7e6"
+        ]
+      ],
+      "worum": "Schwarz tauscht auf d4 und zieht den e-Bauern ein Feld vor. Damit kontrolliert er das Feld d5.",
+      "ziel": "Deck d4 mit dem Springer auf f3. Gibt der schwarze Läufer auf b4 Schach, stellst du den anderen Springer nach c3 dazwischen.",
+      "gegner": "Schwarz will mit dem Läufer auf b4 deinen Springer c3 fesseln und dann den Bauern e4 angreifen.",
+      "falle": "Steht dein Springer auf c3 gefesselt, deck den Bauern e4 mit dem Läufer auf d3, sonst schlägt der schwarze Springer auf e4.",
+      "verwechslung": "Hier gewinnt der Vorstoß d4–d5 keine Figur: Der Bauer e6 kann auf d5 tauschen. Gut ist der Zug trotzdem, denn er nimmt Schwarz Platz."
+    },
+    {
+      "id": "tausch-d-bauer",
+      "name": "Schwarz tauscht auf d4 und öffnet mit dem d-Bauern die Mitte",
+      "match": [
+        [
+          "e2e4",
+          "c7c5",
+          "c2c3",
+          "b8c6",
+          "d2d4",
+          "c5d4",
+          "c3d4",
+          "d7d5"
+        ]
+      ],
+      "worum": "Schwarz tauscht auf d4 und greift dann mit dem d-Bauern deinen Bauern e4 an. Nach dem Tausch steht seine Dame früh auf d5.",
+      "ziel": "Greif die schwarze Dame mit deinen Figuren an, besonders mit dem Springer von c3 aus. So gewinnst du Zeit für deine Entwicklung.",
+      "gegner": "Schwarz will deinen Bauern d4 mit Dame, Springer und Läufer gleichzeitig angreifen.",
+      "falle": "Schlägt die schwarze Dame auf d4, nimm nicht sofort mit deiner Dame. Schlag zuerst mit dem Läufer auf c6 mit Schach, danach gewinnst du die schwarze Dame."
+    },
+    {
+      "id": "sofort-d-bauer",
+      "name": "Schwarz greift sofort mit dem d-Bauern an",
+      "match": [
+        [
+          "e2e4",
+          "c7c5",
+          "c2c3",
+          "d7d5"
+        ]
+      ],
+      "worum": "Schwarz greift deinen Bauern e4 sofort mit dem d-Bauern an. Nach dem Tausch steht seine Dame früh auf d5.",
+      "ziel": "Besetze mit dem d-Bauern die Mitte und entwickle schnell. So kannst du die schwarze Dame später mit Tempo angreifen.",
+      "gegner": "Schwarz will mit Dame und Springer Druck auf deinen Bauern d4 machen.",
+      "falle": "Hier gibt es keine echte Falle. Deck d4 rechtzeitig mit dem Springer auf f3, denn Dame und Springer greifen ihn an."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "c7c5",
+        "c2c3"
+      ],
+      "zweige": [
+        {
+          "zug": "b8c6",
+          "san": "2…Sc6",
+          "variante": "springer-c6"
+        },
+        {
+          "zug": "d7d5",
+          "san": "2…d5",
+          "variante": "sofort-d-bauer"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "c7c5",
+        "c2c3",
+        "b8c6",
+        "d2d4",
+        "c5d4",
+        "c3d4"
+      ],
+      "zweige": [
+        {
+          "zug": "e7e6",
+          "san": "4…e6",
+          "variante": "tausch-e-bauer"
+        },
+        {
+          "zug": "d7d5",
+          "san": "4…d5",
+          "variante": "tausch-d-bauer"
+        }
+      ]
+    }
+  ]
+}

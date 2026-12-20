@@ -1,0 +1,211 @@
+{
+  "slug": "scotch-game-white",
+  "variants": [
+    {
+      "id": "laeufer-c5",
+      "name": "Schwarz greift deinen Springer mit dem Läufer an",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "d2d4",
+          "e5d4",
+          "f3d4",
+          "f8c5"
+        ]
+      ],
+      "worum": "Schwarz stellt den Läufer nach c5 und greift damit deinen Springer auf d4 an.",
+      "ziel": "Deck den Springer mit dem Läufer auf e3. Nach dem Tausch steht deine Dame stark in der Mitte und greift den Bauern g7 an.",
+      "gegner": "Schwarz will Figuren tauschen, damit dein Vorsprung in der Mitte kleiner wird.",
+      "falle": "Tauscht Schwarz nach 5.Le3 nicht auf d4, sondern spielt z. B. 5…Sf6, schlag mit dem Springer auf c6: Nach dem Zurückschlagen holt dein Läufer den Läufer c5.",
+      "verwechslung": "Nicht verwechseln mit dem Springerzug nach f6: Dort greift Schwarz deinen Bauern e4 an, nicht deinen Springer."
+    },
+    {
+      "id": "springertausch-d4",
+      "name": "Schwarz tauscht sofort die Springer",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "d2d4",
+          "e5d4",
+          "f3d4",
+          "c6d4"
+        ]
+      ],
+      "worum": "Schwarz tauscht die Springer auf d4, deine Dame schlägt zurück und steht früh mitten auf dem Brett.",
+      "ziel": "Entwickle Springer und Läufer, rochiere lang und öffne dann mit dem Bauern e5 die Mitte.",
+      "gegner": "Schwarz will deine Dame mit seinen Figuren angreifen und so Zeit gewinnen.",
+      "falle": "Schieb den Bauern erst nach e5, wenn nach der langen Rochade dein Turm die Dame deckt. Vorher schlägt Schwarz den Bauern, und seine Dame greift deine Dame an."
+    },
+    {
+      "id": "springer-f6-b-bauer",
+      "name": "Schwarz greift e4 an und schlägt mit dem b-Bauern zurück",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "d2d4",
+          "e5d4",
+          "f3d4",
+          "g8f6",
+          "d4c6",
+          "b7c6"
+        ]
+      ],
+      "worum": "Du tauschst auf c6, Schwarz schlägt mit dem b-Bauern zurück. Die Damen bleiben auf dem Brett.",
+      "ziel": "Schieb den Bauern nach e5 und vertreib den Springer. Danach jagst du ihn mit dem c-Bauern weiter, darum bleibt dein Springer erst noch auf b1.",
+      "gegner": "Schwarz greift deinen Bauern e5 mit der Dame an und will ihn erobern.",
+      "falle": "Deck e5 mit der Dame auf e2. Ein Läufer auf e2 deckt e5 nicht: Die schwarze Dame schlägt auf e5, und dein Läufer darf nicht mehr ziehen, weil dahinter dein König steht.",
+      "verwechslung": "Schlägt Schwarz mit dem d-Bauern zurück, werden die Damen getauscht. Dann spielst du ruhig weiter, statt den Bauern nach e5 zu schieben."
+    },
+    {
+      "id": "springer-f6-damentausch",
+      "name": "Schwarz schlägt mit dem d-Bauern zurück, die Damen gehen vom Brett",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "d2d4",
+          "e5d4",
+          "f3d4",
+          "g8f6",
+          "d4c6",
+          "d7c6"
+        ]
+      ],
+      "worum": "Schwarz schlägt mit dem d-Bauern zurück. Du tauschst die Damen, und es geht früh ins Endspiel.",
+      "ziel": "Deck e4 mit dem f-Bauern und stell den Läufer nach c4. Weil Schwarz zwei Bauern auf der c-Linie hat, stehen deine Bauern gesünder.",
+      "gegner": "Schwarz will seine zwei Läufer schnell aktiv machen. Dass sein König nicht mehr rochieren kann, stört ihn ohne Damen kaum.",
+      "falle": "Schieb den Bauern nicht sofort nach e5, denn dann tauscht Schwarz selbst die Damen, greift mit dem Springer e5 an, und dein Bauer geht verloren.",
+      "verwechslung": "Schlägt Schwarz mit dem b-Bauern zurück, bleiben die Damen auf dem Brett. Dort ist der Vorstoß nach e5 richtig."
+    },
+    {
+      "id": "bauer-d6",
+      "name": "Schwarz deckt e5 mit dem Bauern, statt zu schlagen",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "d2d4",
+          "d7d6"
+        ]
+      ],
+      "worum": "Schwarz schlägt nicht auf d4, sondern deckt den Bauern e5 mit dem Bauern d6.",
+      "ziel": "Stell den Läufer nach b5 und tausch ihn gegen den Springer c6, dann schlägst du auf e5, tauschst die Damen und holst dir den Bauern e5.",
+      "gegner": "Schwarz will deinen Läufer mit dem a-Bauern vertreiben und solide stehen.",
+      "falle": "Tausch zuerst die Damen, bevor dein Springer auf e5 schlägt. Schlägt er zu früh, tauscht Schwarz die Damen mit Schach und dein Vorteil wird viel kleiner.",
+      "verwechslung": "Greift Schwarz deinen Läufer mit dem a-Bauern an, zieh ihn nicht zurück, sondern schlag auf c6, sonst jagt ihn auch noch der b-Bauer."
+    },
+    {
+      "id": "gegenangriff-e4",
+      "name": "Schwarz schlägt nicht und greift deinen Bauern e4 an",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "d2d4",
+          "g8f6"
+        ]
+      ],
+      "worum": "Schwarz lässt d4 stehen und greift mit dem Springer deinen Bauern e4 an.",
+      "ziel": "Schlag auf e5 und stell den Läufer nach c4, dann greift deine Dame auf d5 den Springer auf e4 und den Bauern f7 gleichzeitig an.",
+      "gegner": "Schwarz will mit dem Läufer auf f2 Schach geben und dich so durcheinanderbringen.",
+      "falle": "Schlag nicht mit dem Läufer auf f7, der König nimmt ihn einfach. Und rochiere nicht vorher: Nur der sofortige Damenzug nach d5 gewinnt eine Figur.",
+      "verwechslung": "Nach dem Schach auf f2 ziehst du den König nach f1. Er kann nicht mehr rochieren, aber du hast eine Figur mehr."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "d2d4"
+      ],
+      "zweige": [
+        {
+          "zug": "e5d4",
+          "san": "3…exd4",
+          "variante": "laeufer-c5"
+        },
+        {
+          "zug": "d7d6",
+          "san": "3…d6",
+          "variante": "bauer-d6"
+        },
+        {
+          "zug": "g8f6",
+          "san": "3…Sf6",
+          "variante": "gegenangriff-e4"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "d2d4",
+        "e5d4",
+        "f3d4"
+      ],
+      "zweige": [
+        {
+          "zug": "f8c5",
+          "san": "4…Lc5",
+          "variante": "laeufer-c5"
+        },
+        {
+          "zug": "c6d4",
+          "san": "4…Sxd4",
+          "variante": "springertausch-d4"
+        },
+        {
+          "zug": "g8f6",
+          "san": "4…Sf6",
+          "variante": "springer-f6-b-bauer"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "g8f6",
+        "d4c6"
+      ],
+      "zweige": [
+        {
+          "zug": "b7c6",
+          "san": "5…bxc6",
+          "variante": "springer-f6-b-bauer"
+        },
+        {
+          "zug": "d7c6",
+          "san": "5…dxc6",
+          "variante": "springer-f6-damentausch"
+        }
+      ]
+    }
+  ]
+}

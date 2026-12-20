@@ -1,0 +1,162 @@
+{
+  "slug": "french-defense-advance-variation-white",
+  "variants": [
+    {
+      "id": "c-bauer-c4",
+      "name": "Schwarz schließt die Mitte mit dem Bauern auf c4",
+      "match": [
+        [
+          "e2e4",
+          "e7e6",
+          "d2d4",
+          "d7d5",
+          "e4e5",
+          "c7c5",
+          "c2c3",
+          "c5c4"
+        ]
+      ],
+      "worum": "Schwarz schiebt den c-Bauern weiter nach c4 und schließt damit die Mitte. Er greift deinen Bauern d4 nicht mehr an.",
+      "ziel": "Entwickle in Ruhe und rochiere. Danach greifst du mit dem a- und dem b-Bauern die schwarzen Bauern auf b5 und c4 an.",
+      "gegner": "Schwarz will am Damenflügel mit seinen Bauern Platz gewinnen.",
+      "falle": "Hier gibt es keine echte Falle. Lass den f-Bauern erst stehen und entwickle zuerst den Springer nach f3, das ist hier deutlich besser."
+    },
+    {
+      "id": "dame-b6",
+      "name": "Schwarz greift d4 und b2 mit der Dame an",
+      "match": [
+        [
+          "e2e4",
+          "e7e6",
+          "d2d4",
+          "d7d5",
+          "e4e5",
+          "c7c5",
+          "c2c3",
+          "b8c6",
+          "g1f3",
+          "d8b6"
+        ]
+      ],
+      "worum": "Schwarz stellt Springer und Dame so, dass sie zusammen mit dem c-Bauern auf d4 drücken. Die Dame schaut außerdem auf deinen Bauern b2.",
+      "ziel": "Zieh den a-Bauern ein Feld vor. Damit bereitest du den b-Bauern nach b4 vor und gewinnst Platz am Damenflügel.",
+      "gegner": "Schwarz will deinen Bauern d4 erobern oder dich zwingen, ihn aufzugeben.",
+      "falle": "Deck d4 nicht mit dem Läufer auf e3: Dann ist dein Bauer b2 ungedeckt. Die schwarze Dame schlägt ihn und greift danach deinen Turm auf a1 an.",
+      "verwechslung": "Zieht Schwarz vor der Dame noch den Läufer nach d7, ist es die ruhigere Variante: Dort rochierst du einfach."
+    },
+    {
+      "id": "laeufer-d7",
+      "name": "Schwarz bringt erst den Läufer nach d7",
+      "match": [
+        [
+          "e2e4",
+          "e7e6",
+          "d2d4",
+          "d7d5",
+          "e4e5",
+          "c7c5",
+          "c2c3",
+          "b8c6",
+          "g1f3",
+          "c8d7"
+        ],
+        [
+          "e2e4",
+          "e7e6",
+          "d2d4",
+          "d7d5",
+          "e4e5",
+          "c7c5",
+          "c2c3",
+          "d8b6"
+        ]
+      ],
+      "worum": "Schwarz entwickelt den Läufer nach d7 und stellt die Dame nach b6. Er macht in Ruhe Druck auf deinen Bauern d4.",
+      "ziel": "Stell den Läufer nach e2 und rochiere kurz. Dein Springer auf f3 und der Bauer auf c3 halten den Bauern d4.",
+      "gegner": "Schwarz will mit immer mehr Figuren auf d4 drücken, bis der Bauer fällt.",
+      "falle": "Steht der schwarze Springer auf c6, stell deinen Läufer nicht nach b5: Der Springer schlägt dann auf e5, und dabei greift der schwarze Läufer auf d7 deinen Läufer an."
+    },
+    {
+      "id": "tausch-d4-schach",
+      "name": "Schwarz tauscht auf d4 und gibt Schach",
+      "match": [
+        [
+          "e2e4",
+          "e7e6",
+          "d2d4",
+          "d7d5",
+          "e4e5",
+          "c7c5",
+          "c2c3",
+          "b8c6",
+          "g1f3",
+          "c5d4"
+        ]
+      ],
+      "worum": "Schwarz tauscht die Bauern auf d4 und gibt danach mit dem Läufer auf b4 Schach.",
+      "ziel": "Schlag mit dem c-Bauern zurück, damit deine Bauern auf d4 und e5 verbunden bleiben. Das Schach wehrst du mit dem Springer auf c3 ab.",
+      "gegner": "Schwarz will einen Springer nach f5 bringen und so noch mehr Druck auf d4 machen.",
+      "falle": "Schlag auf d4 nicht mit dem Springer zurück. Dann ist dein Bauer e5 nicht mehr gedeckt, und der schwarze Springer holt ihn."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "c7c5",
+        "c2c3"
+      ],
+      "zweige": [
+        {
+          "zug": "c5c4",
+          "san": "4…c4",
+          "variante": "c-bauer-c4"
+        },
+        {
+          "zug": "b8c6",
+          "san": "4…Sc6",
+          "variante": "dame-b6"
+        },
+        {
+          "zug": "d8b6",
+          "san": "4…Db6",
+          "variante": "laeufer-d7"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "c7c5",
+        "c2c3",
+        "b8c6",
+        "g1f3"
+      ],
+      "zweige": [
+        {
+          "zug": "d8b6",
+          "san": "5…Db6",
+          "variante": "dame-b6"
+        },
+        {
+          "zug": "c8d7",
+          "san": "5…Ld7",
+          "variante": "laeufer-d7"
+        },
+        {
+          "zug": "c5d4",
+          "san": "5…cxd4",
+          "variante": "tausch-d4-schach"
+        }
+      ]
+    }
+  ]
+}

@@ -115,7 +115,8 @@ def reasons(board: chess.Board, uci: str, future: list[str], prev: str | None = 
     if moved.piece_type in (chess.BISHOP, chess.ROOK, chess.QUEEN):
         for sq, p in after.piece_map().items():
             if (p.color != me and p.piece_type not in (chess.KING, chess.PAWN) and after.is_pinned(p.color, sq)
-                    and not board.is_pinned(p.color, sq) and move.to_square in after.pin(p.color, sq)):
+                    and not board.is_pinned(p.color, sq) and move.to_square in after.pin(p.color, sq)
+                    and chess.Move(sq, move.to_square) not in after.legal_moves):  # schlägt einfach zurück
                 add(f"fesselt {_ACC[p.piece_type]} {chess.square_name(sq)} an den König")
                 break
     # Bauernzug bereitet einen späteren eigenen Zug der Linie vor (deckt dessen Zielfeld; kein Schlagen)
@@ -196,6 +197,8 @@ def _blocked(board: chess.Board, alt: chess.Move, planned: list[chess.Move]) -> 
         q = board.piece_at(m.from_square)
         if not q or q.color != board.turn or m.from_square == alt.from_square or q.piece_type not in (chess.PAWN, chess.BISHOP):
             continue
+        if q.piece_type == chess.PAWN and chess.square_file(m.from_square) != chess.square_file(m.to_square):
+            continue  # ein Bauer schlägt dort später – ein Stein auf dem Feld versperrt ihn nicht
         way = _path(m) if q.piece_type == chess.PAWN else chess.SquareSet(chess.between(m.from_square, m.to_square))
         if alt.to_square in way:
             return (f"Nicht {san_de(board, alt)} – {_NOM[piece.piece_type]} stünde dann {_dat(board, m.from_square)} "

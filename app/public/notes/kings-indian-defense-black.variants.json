@@ -1,0 +1,318 @@
+{
+  "slug": "kings-indian-defense-black",
+  "variants": [
+    {
+      "id": "klassisch-e5",
+      "name": "Du greifst d4 mit dem e-Bauern an, Weiß schließt die Mitte",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "f8g7",
+          "e2e4",
+          "d7d6",
+          "g1f3",
+          "e8g8",
+          "f1e2",
+          "e7e5"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "f8g7",
+          "e2e4",
+          "d7d6",
+          "g1f3",
+          "e8g8",
+          "c1e3"
+        ]
+      ],
+      "worum": "Weiß baut eine große Bauernmitte. Du greifst d4 mit dem e-Bauern an, und Weiß schiebt seinen Bauern meist nach d5 und schließt die Mitte.",
+      "ziel": "Ist die Mitte zu, spielst du am Königsflügel: Zieh den Springer von f6 weg und schieb den f-Bauern nach f5.",
+      "gegner": "Weiß will am Damenflügel angreifen, vor allem mit dem b- und dem c-Bauern.",
+      "falle": "Hier gibt es keine echte Falle. Wird dein Springer auf c6 vom Bauern d5 angegriffen, zieh ihn nach e7, von dort hilft er beim Angriff mit dem f-Bauern."
+    },
+    {
+      "id": "damentausch-e5",
+      "name": "Weiß tauscht auf e5 und dann die Damen",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "f8g7",
+          "e2e4",
+          "d7d6",
+          "g1f3",
+          "e8g8",
+          "f1e2",
+          "e7e5",
+          "d4e5"
+        ]
+      ],
+      "worum": "Weiß tauscht die Bauern auf e5 und danach die Damen. Die Stellung wird ruhig und ist ausgeglichen.",
+      "ziel": "Schlag mit dem Turm auf d8 zurück. Danach entwickelst du ruhig weiter, du hast keinen Nachteil.",
+      "gegner": "Weiß will ein ruhiges Spiel ohne Damen, in dem kein Angriff auf seinen König möglich ist.",
+      "falle": "Hier gibt es keine echte Falle. Pass auf das Feld d5 auf: Springt ein weißer Springer dorthin, greift er deinen Bauern c7 an."
+    },
+    {
+      "id": "vier-bauern",
+      "name": "Weiß stellt vier Bauern in die Mitte",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "f8g7",
+          "e2e4",
+          "d7d6",
+          "f2f4"
+        ]
+      ],
+      "worum": "Weiß schiebt auch noch den f-Bauern vor und hat vier Bauern in der Mitte. Das sieht stark aus, lässt aber Lücken.",
+      "ziel": "Rochiere und greif die weiße Mitte sofort mit dem c-Bauern an. Jeder Tausch macht die weißen Bauern schwächer.",
+      "gegner": "Weiß will mit seinen Bauern nach vorne laufen und dich in die Ecke drängen.",
+      "falle": "Warte nicht mit dem c-Bauern. Ziehst du stattdessen den e-Bauern nur ein Feld, schiebt Weiß e5 und gewinnt viel Raum. Deine Figuren stehen dann eng.",
+      "verwechslung": "Stell den Springer b8 nicht nach c6, solange der c-Bauer noch nicht gezogen hat. Er stünde ihm sonst im Weg."
+    },
+    {
+      "id": "frueher-e5",
+      "name": "Weiß greift deinen Springer mit dem e-Bauern an",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "f8g7",
+          "e2e4",
+          "d7d6",
+          "g1f3",
+          "e8g8",
+          "e4e5"
+        ]
+      ],
+      "worum": "Weiß schiebt den e-Bauern nach e5 und greift deinen Springer an. Nach dem Tausch der Bauern werden die Damen getauscht.",
+      "ziel": "Schlag auf e5, tausch die Damen und greif danach mit dem Springer von g4 aus den Bauern e5 an.",
+      "gegner": "Weiß will mit dem Bauern auf e5 deine Figuren vertreiben.",
+      "falle": "Tausch zuerst die Damen, bevor dein Springer zieht. Ziehst du ihn zu früh, schiebt Weiß den Bauern weiter und du kommst in Schwierigkeiten."
+    },
+    {
+      "id": "laeufer-g5",
+      "name": "Weiß stellt früh den Läufer nach g5",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "f8g7",
+          "c1g5"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "f8g7",
+          "e2e4",
+          "d7d6",
+          "c1g5"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "f8g7",
+          "e2e4",
+          "d7d6",
+          "g1f3",
+          "e8g8",
+          "c1g5"
+        ]
+      ],
+      "worum": "Weiß stellt den Läufer nach g5 und macht Druck auf deinen Springer f6. Oft folgt die weiße Dame nach d2.",
+      "ziel": "Rochiere und greif d4 mit dem c-Bauern an. So bekommst du schnell Gegenspiel in der Mitte.",
+      "gegner": "Weiß will mit Läufer und Dame deinen Läufer auf g7 abtauschen und dann deinen König angreifen.",
+      "falle": "Greif d4 hier mit dem c-Bauern an, nicht mit dem e-Bauern. Sonst tauscht Weiß Bauern und Damen, und sein Springer springt nach d5 und greift deinen Bauern c7 an.",
+      "verwechslung": "Steht der weiße Springer schon auf f3, vertreibst du den Läufer mit dem h- und dem g-Bauern und greifst ihn dann mit dem Springer von h5 aus an."
+    },
+    {
+      "id": "ruhiger-aufbau",
+      "name": "Weiß baut ruhig und bescheiden auf",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "f8g7",
+          "e2e3"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "f8g7",
+          "e2e4",
+          "d7d6",
+          "f1d3"
+        ]
+      ],
+      "worum": "Weiß spielt ruhig, entwickelt seine Figuren und rochiert. Es gibt noch keinen direkten Angriff.",
+      "ziel": "Rochiere, entwickle alle Figuren und greif die Mitte dann mit dem e-Bauern an.",
+      "gegner": "Weiß will sicher stehen und erst später aktiv werden.",
+      "falle": "Hier gibt es keine echte Falle. Wichtig ist nur, dass du zuerst entwickelst und erst dann die Mitte angreifst."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7"
+      ],
+      "zweige": [
+        {
+          "zug": "e2e4",
+          "san": "4.e4",
+          "variante": "klassisch-e5"
+        },
+        {
+          "zug": "c1g5",
+          "san": "4.Lg5",
+          "variante": "laeufer-g5"
+        },
+        {
+          "zug": "e2e3",
+          "san": "4.e3",
+          "variante": "ruhiger-aufbau"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6"
+      ],
+      "zweige": [
+        {
+          "zug": "g1f3",
+          "san": "5.Sf3",
+          "variante": "klassisch-e5"
+        },
+        {
+          "zug": "f2f4",
+          "san": "5.f4",
+          "variante": "vier-bauern"
+        },
+        {
+          "zug": "c1g5",
+          "san": "5.Lg5",
+          "variante": "laeufer-g5"
+        },
+        {
+          "zug": "f1d3",
+          "san": "5.Ld3",
+          "variante": "ruhiger-aufbau"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6",
+        "g1f3",
+        "e8g8"
+      ],
+      "zweige": [
+        {
+          "zug": "f1e2",
+          "san": "6.Le2",
+          "variante": "klassisch-e5"
+        },
+        {
+          "zug": "c1e3",
+          "san": "6.Le3",
+          "variante": "klassisch-e5"
+        },
+        {
+          "zug": "e4e5",
+          "san": "6.e5",
+          "variante": "frueher-e5"
+        },
+        {
+          "zug": "c1g5",
+          "san": "6.Lg5",
+          "variante": "laeufer-g5"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6",
+        "g1f3",
+        "e8g8",
+        "f1e2",
+        "e7e5"
+      ],
+      "zweige": [
+        {
+          "zug": "d4d5",
+          "san": "7.d5",
+          "variante": "klassisch-e5"
+        },
+        {
+          "zug": "e1g1",
+          "san": "7.O-O",
+          "variante": "klassisch-e5"
+        },
+        {
+          "zug": "d4e5",
+          "san": "7.dxe5",
+          "variante": "damentausch-e5"
+        }
+      ]
+    }
+  ]
+}

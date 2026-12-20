@@ -1,0 +1,249 @@
+{
+  "slug": "sicilian-defense-black",
+  "variants": [
+    {
+      "id": "offen-a-bauer",
+      "name": "Weiß öffnet die Mitte, du ziehst den a-Bauern",
+      "match": [
+        [
+          "e2e4",
+          "c7c5",
+          "g1f3",
+          "d7d6",
+          "d2d4",
+          "c5d4",
+          "f3d4",
+          "g8f6",
+          "b1c3",
+          "a7a6"
+        ]
+      ],
+      "worum": "Weiß öffnet mit dem d-Bauern die Mitte, du tauschst auf d4, dann ziehst du den a-Bauern ein Feld vor und nimmst den weißen Figuren das Feld b5.",
+      "ziel": "Je nach weißem Läuferzug ziehst du den e-Bauern ein oder zwei Felder vor. Danach entwickelst du den Läufer und rochierst.",
+      "gegner": "Weiß will mit seinem Vorsprung in der Entwicklung schnell angreifen, oft gegen deinen Königsflügel.",
+      "falle": "Achte auf das Feld d5: Ein weißer Springer dort ist sehr stark. Zieh den b-Bauern deshalb erst vor, wenn d5 gut gedeckt ist."
+    },
+    {
+      "id": "offen-andere",
+      "name": "Weiß öffnet die Mitte ohne den Springer nach c3",
+      "match": [
+        [
+          "e2e4",
+          "c7c5",
+          "g1f3",
+          "d7d6",
+          "d2d4",
+          "c5d4",
+          "f3d4",
+          "g8f6",
+          "f1d3"
+        ],
+        [
+          "e2e4",
+          "c7c5",
+          "g1f3",
+          "d7d6",
+          "d2d4",
+          "c5d4",
+          "d1d4"
+        ]
+      ],
+      "worum": "Weiß öffnet die Mitte, deckt e4 aber mit dem Läufer oder schlägt mit der Dame auf d4 zurück.",
+      "ziel": "Bring den Springer nach c6, er greift dabei den Springer oder die Dame auf d4 an. So gewinnst du Zeit für deine Entwicklung.",
+      "gegner": "Weiß will ruhig entwickeln. Mit der Dame auf d4 macht er früh Druck in der Mitte.",
+      "falle": "Fesselt der weiße Läufer auf b5 deinen Springer c6, deck ihn mit deinem Läufer auf d7: Sonst darf der Springer nicht ziehen, weil dahinter dein König steht."
+    },
+    {
+      "id": "laeufer-c4",
+      "name": "Weiß stellt den Läufer nach c4",
+      "match": [
+        [
+          "e2e4",
+          "c7c5",
+          "g1f3",
+          "d7d6",
+          "f1c4"
+        ],
+        [
+          "e2e4",
+          "c7c5",
+          "f1c4"
+        ]
+      ],
+      "worum": "Weiß stellt den Läufer nach c4 und zielt auf deinen Punkt f7.",
+      "ziel": "Zieh den e-Bauern ein Feld vor, dann prallt der Läufer daran ab. Mit dem a-Bauern und später dem b-Bauern kannst du ihn vertreiben.",
+      "gegner": "Weiß will mit dem Läufer und einem Springer auf g5 Druck auf f7 machen.",
+      "falle": "Springt der weiße Springer nach g5, greifen er und der Läufer c4 zusammen f7 an. Zieh zuerst den e-Bauern nach e6, erst danach vertreibst du den Springer mit dem h-Bauern."
+    },
+    {
+      "id": "schach-b5",
+      "name": "Weiß gibt mit dem Läufer auf b5 Schach",
+      "match": [
+        [
+          "e2e4",
+          "c7c5",
+          "g1f3",
+          "d7d6",
+          "f1b5"
+        ]
+      ],
+      "worum": "Weiß gibt mit dem Läufer auf b5 Schach. Du stellst deinen Läufer dazwischen, und die Läufer werden getauscht.",
+      "ziel": "Schlag mit der Dame zurück und entwickle den Springer nach c6, danach spielst du in Ruhe weiter.",
+      "gegner": "Weiß will ruhig und sicher spielen und rochiert schnell.",
+      "falle": "Hier gibt es keine echte Falle. Durch den Läufertausch hast du keine Probleme, achte nur darauf, rasch zu entwickeln."
+    },
+    {
+      "id": "springer-c3",
+      "name": "Weiß spielt den Springer nach c3 und hält die Mitte zu",
+      "match": [
+        [
+          "e2e4",
+          "c7c5",
+          "b1c3"
+        ]
+      ],
+      "worum": "Weiß zieht den Springer nach c3 statt des d-Bauern. Die Mitte bleibt erst einmal geschlossen.",
+      "ziel": "Entwickle den Springer nach c6 und kontrollier mit den Bauern das Feld d4. Oft hilft dabei der e-Bauer auf e5.",
+      "gegner": "Weiß will langsam aufbauen und später am Königsflügel angreifen, manchmal mit dem f-Bauern.",
+      "falle": "Steht der weiße Läufer auf c4, zieh den e-Bauern nach e6. Er nimmt dem Läufer das Feld d5 und sperrt ihm den Weg nach f7, und dein Läufer f8 hat freie Bahn."
+    },
+    {
+      "id": "frueher-d4",
+      "name": "Weiß spielt sofort den d-Bauern, oft als Bauernopfer",
+      "match": [
+        [
+          "e2e4",
+          "c7c5",
+          "d2d4"
+        ]
+      ],
+      "worum": "Weiß zieht sofort den d-Bauern vor. Nach deinem Tausch bietet er oft mit dem c-Bauern einen Bauern an, das nennt man ein Gambit.",
+      "ziel": "Nimm den Bauern und entwickle schnell. Schlägt Weiß mit der Dame zurück, greif sie mit dem Springer auf c6 an.",
+      "gegner": "Weiß will für den Bauern schnelle Entwicklung und offene Linien gegen deinen König.",
+      "falle": "Schlag den Bauern auf d4 sofort. Stellst du stattdessen den Springer nach c6, schiebt Weiß den Bauern nach d5 und vertreibt ihn."
+    },
+    {
+      "id": "ruhig-c3",
+      "name": "Weiß baut mit dem c-Bauern ruhig auf",
+      "match": [
+        [
+          "e2e4",
+          "c7c5",
+          "g1f3",
+          "d7d6",
+          "c2c3"
+        ]
+      ],
+      "worum": "Weiß zieht den c-Bauern ein Feld vor und will später mit dem d-Bauern eine Mitte bauen.",
+      "ziel": "Greif mit dem Springer auf f6 den Bauern e4 an. Danach stellst du den Läufer nach g7 und rochierst.",
+      "gegner": "Weiß will ruhig und sicher stehen und später die Mitte besetzen.",
+      "falle": "Greif mit dem Springer auf f6 sofort den Bauern e4 an. Stellst du den anderen Springer nach c6, baut Weiß mit dem d-Bauern ungestört eine große Mitte."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "c7c5"
+      ],
+      "zweige": [
+        {
+          "zug": "g1f3",
+          "san": "2.Sf3",
+          "variante": "offen-a-bauer"
+        },
+        {
+          "zug": "b1c3",
+          "san": "2.Sc3",
+          "variante": "springer-c3"
+        },
+        {
+          "zug": "d2d4",
+          "san": "2.d4",
+          "variante": "frueher-d4"
+        },
+        {
+          "zug": "f1c4",
+          "san": "2.Lc4",
+          "variante": "laeufer-c4"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "c7c5",
+        "g1f3",
+        "d7d6"
+      ],
+      "zweige": [
+        {
+          "zug": "d2d4",
+          "san": "3.d4",
+          "variante": "offen-a-bauer"
+        },
+        {
+          "zug": "f1c4",
+          "san": "3.Lc4",
+          "variante": "laeufer-c4"
+        },
+        {
+          "zug": "f1b5",
+          "san": "3.Lb5+",
+          "variante": "schach-b5"
+        },
+        {
+          "zug": "c2c3",
+          "san": "3.c3",
+          "variante": "ruhig-c3"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "c7c5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "c5d4"
+      ],
+      "zweige": [
+        {
+          "zug": "f3d4",
+          "san": "4.Sxd4",
+          "variante": "offen-a-bauer"
+        },
+        {
+          "zug": "d1d4",
+          "san": "4.Dxd4",
+          "variante": "offen-andere"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "c7c5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "c5d4",
+        "f3d4",
+        "g8f6"
+      ],
+      "zweige": [
+        {
+          "zug": "b1c3",
+          "san": "5.Sc3",
+          "variante": "offen-a-bauer"
+        },
+        {
+          "zug": "f1d3",
+          "san": "5.Ld3",
+          "variante": "offen-andere"
+        }
+      ]
+    }
+  ]
+}

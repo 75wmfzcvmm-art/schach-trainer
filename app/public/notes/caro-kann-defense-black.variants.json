@@ -1,0 +1,176 @@
+{
+  "slug": "caro-kann-defense-black",
+  "variants": [
+    {
+      "id": "klassisch-laeufer-f5",
+      "name": "Du schlägst auf e4 und holst den Läufer nach f5",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "d2d4",
+          "d7d5",
+          "b1c3"
+        ]
+      ],
+      "worum": "Weiß deckt e4 mit dem Springer. Du schlägst auf e4 und bringst deinen Läufer nach f5, bevor du den e-Bauern ziehst.",
+      "ziel": "Entwickle den Läufer aktiv und zieh ihn nach g6 zurück, wenn ein Springer ihn angreift. Danach folgen Springer und e-Bauer.",
+      "gegner": "Weiß will deinen Läufer mit Springer und Bauern jagen und so Zeit für seine Entwicklung gewinnen.",
+      "falle": "Zieh den h-Bauern nicht, solange dein Springer noch nicht auf d7 steht und Weiß auf f3 einen Springer hat: Er springt nach e5, greift deinen Läufer auf g6 an, und du verlierst Material."
+    },
+    {
+      "id": "vorstoss-e5",
+      "name": "Weiß schiebt den e-Bauern nach e5",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "d2d4",
+          "d7d5",
+          "e4e5"
+        ]
+      ],
+      "worum": "Weiß schiebt seinen e-Bauern an deinem Bauern vorbei nach e5 und nimmt dir Platz am Königsflügel.",
+      "ziel": "Bring den Läufer nach f5, bevor du den e-Bauern ziehst. Danach greifst du d4 mit dem c-Bauern an, das ist dein wichtigster Gegenschlag.",
+      "gegner": "Weiß will mit seinen Bauern auf d4 und e5 Platz gewinnen und dich dahinter einengen.",
+      "falle": "Zieh den e-Bauern erst nach dem Läufer, sonst ist der Läufer eingesperrt. Jagt Weiß den Läufer mit Bauern, bring ihn rechtzeitig nach g6 in Sicherheit."
+    },
+    {
+      "id": "panow-c-bauer",
+      "name": "Weiß tauscht auf d5 und greift mit dem c-Bauern an",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "d2d4",
+          "d7d5",
+          "e4d5"
+        ]
+      ],
+      "worum": "Weiß tauscht auf d5 und greift deinen neuen Bauern auf d5 gleich mit dem c-Bauern an.",
+      "ziel": "Deck d5 mit dem Springer auf f6. Oft bleibt Weiß danach ein einzelner Bauer auf d4 ohne Nachbarn, den du später angreifen kannst.",
+      "gegner": "Weiß will mit dem c-Bauern auf d5 drücken und schnell seine Figuren ins Spiel bringen.",
+      "falle": "Hier gibt es keine echte Falle. Deck d5 einfach rechtzeitig mit dem Springer, dann steht dein Bauer sicher.",
+      "verwechslung": "Tauscht Weiß auf d5, ohne den c-Bauern zu ziehen, ist das der ruhige Abtausch: Dort hast du mehr Zeit."
+    },
+    {
+      "id": "abtausch-ruhig",
+      "name": "Weiß tauscht früh auf d5 und spielt ruhig",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "g1f3",
+          "d7d5",
+          "e4d5"
+        ]
+      ],
+      "worum": "Weiß tauscht auf d5, du schlägst mit dem c-Bauern zurück und hast einen festen Bauern in der Mitte.",
+      "ziel": "Entwickle die Springer nach c6 und f6 und den Läufer nach g4. Erst danach ziehst du den e-Bauern.",
+      "gegner": "Weiß will mit dem Läufer auf b5 deinen Springer fesseln: Er darf dann nicht ziehen, weil dahinter dein König steht.",
+      "falle": "Zieh den e-Bauern nicht vor dem Läufer, sonst sperrt er deinem Läufer den Weg nach g4."
+    },
+    {
+      "id": "zwei-springer",
+      "name": "Weiß bringt beide Springer, du fesselst mit dem Läufer",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "g1f3",
+          "d7d5",
+          "b1c3"
+        ]
+      ],
+      "worum": "Weiß entwickelt beide Springer, bevor er den d-Bauern zieht. Du stellst deinen Läufer nach g4 und greifst den Springer auf f3 an.",
+      "ziel": "Wird dein Läufer mit dem h-Bauern angegriffen, tausch ihn gegen den Springer. Danach deckst du d5 mit dem e-Bauern.",
+      "gegner": "Weiß will nach dem Tausch mit der Dame auf f3 Druck auf d5 und f7 machen.",
+      "falle": "Schlägt Weiß auf d5, nimm zuerst mit dem c-Bauern zurück. Tauschst du stattdessen sofort auf f3, steht Weiß klar besser."
+    },
+    {
+      "id": "laeufer-c4",
+      "name": "Weiß stellt den Läufer früh nach c4",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "f1c4"
+        ]
+      ],
+      "worum": "Weiß zieht den Läufer früh nach c4. Mit dem Bauern d5 greifst du ihn sofort an.",
+      "ziel": "Schlag nach dem Tausch mit dem c-Bauern zurück, dann greift dein Bauer d5 den Läufer gleich wieder an. Danach entwickelst du ruhig.",
+      "gegner": "Weiß gibt mit dem Läufer auf b5 Schach und will ruhig weiterentwickeln.",
+      "falle": "Hier gibt es keine Falle. Das Schach auf b5 wehrst du mit dem Springer auf c6 ab, so entwickelst du gleich eine Figur."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "c7c6"
+      ],
+      "zweige": [
+        {
+          "zug": "d2d4",
+          "san": "2.d4",
+          "variante": "klassisch-laeufer-f5"
+        },
+        {
+          "zug": "g1f3",
+          "san": "2.Sf3",
+          "variante": "abtausch-ruhig"
+        },
+        {
+          "zug": "f1c4",
+          "san": "2.Lc4",
+          "variante": "laeufer-c4"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5"
+      ],
+      "zweige": [
+        {
+          "zug": "b1c3",
+          "san": "3.Sc3",
+          "variante": "klassisch-laeufer-f5"
+        },
+        {
+          "zug": "e4e5",
+          "san": "3.e5",
+          "variante": "vorstoss-e5"
+        },
+        {
+          "zug": "e4d5",
+          "san": "3.exd5",
+          "variante": "panow-c-bauer"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "c7c6",
+        "g1f3",
+        "d7d5"
+      ],
+      "zweige": [
+        {
+          "zug": "e4d5",
+          "san": "3.exd5",
+          "variante": "abtausch-ruhig"
+        },
+        {
+          "zug": "b1c3",
+          "san": "3.Sc3",
+          "variante": "zwei-springer"
+        }
+      ]
+    }
+  ]
+}

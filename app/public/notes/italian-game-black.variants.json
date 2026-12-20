@@ -1,0 +1,357 @@
+{
+  "slug": "italian-game-black",
+  "variants": [
+    {
+      "id": "ruhiger-aufbau",
+      "name": "Weiß baut ruhig mit dem d-Bauern auf",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "d2d3"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "c2c3",
+          "g8f6",
+          "d2d3"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "b1c3",
+          "g8f6",
+          "d2d3"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "e1g1",
+          "g8f6",
+          "b1c3"
+        ]
+      ],
+      "worum": "Weiß deckt e4 mit dem d-Bauern und spielt langsam. Beide Seiten entwickeln in Ruhe und rochieren.",
+      "ziel": "Deck e5 mit dem Bauern d6, rochiere kurz und bring alle Figuren ins Spiel. Der Bauer auf h6 hält den weißen Läufer von g5 fern.",
+      "gegner": "Weiß will langsam aufbauen und später mit dem d-Bauern oder am Königsflügel aktiv werden.",
+      "falle": "Spring nicht früh mit dem Springer nach g4. Weiß öffnet dann mit dem d-Bauern die Mitte, und dein Springer steht weit weg vom Geschehen."
+    },
+    {
+      "id": "laeufer-g5-gejagt",
+      "name": "Du jagst den weißen Läufer mit den Bauern",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "b1c3",
+          "g8f6",
+          "d2d3",
+          "d7d6",
+          "c1g5"
+        ]
+      ],
+      "worum": "Weiß stellt den Läufer nach g5 und greift deinen Springer an. Du vertreibst ihn mit dem h- und dem g-Bauern.",
+      "ziel": "Bring danach deinen Läufer nach g4 und greif den Springer f3 an. Zieht Weiß den h-Bauern, gehst du mit dem Läufer nach h5 zurück.",
+      "gegner": "Weiß hofft, dass deine Bauern auf g5 und h6 deinen König schwächen, und will das später ausnutzen.",
+      "falle": "Zieh nach dem Vertreiben des Läufers nicht den Springer nach g4. Weiß greift dann mit dem h-Bauern deinen g-Bauern an, und du verlierst einen Bauern."
+    },
+    {
+      "id": "springer-g5",
+      "name": "Weiß greift f7 mit dem Springer an",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "b1c3",
+          "g8f6",
+          "f3g5"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "e1g1",
+          "g8f6",
+          "f3g5"
+        ]
+      ],
+      "worum": "Weiß springt mit dem Springer nach g5 und zielt zusammen mit dem Läufer auf deinen Punkt f7.",
+      "ziel": "Rochiere kurz. Dann deckt dein Turm den Punkt f7, und der Angriff ist abgewehrt.",
+      "gegner": "Weiß hofft auf einen schnellen Angriff auf f7, bevor dein König in Sicherheit ist.",
+      "falle": "Schlägt der Springer auf f7, nimm mit dem Turm zurück und nach dem Läuferschlag mit dem König. Dann hast du zwei Figuren für Turm und Bauer, das ist gut für dich."
+    },
+    {
+      "id": "mitte-c3-d4",
+      "name": "Weiß baut mit c- und d-Bauer die Mitte auf",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "c2c3",
+          "g8f6",
+          "d2d4",
+          "e5d4",
+          "c3d4"
+        ]
+      ],
+      "worum": "Weiß greift mit dem c- und dem d-Bauern deinen Läufer an und will eine große Mitte bauen.",
+      "ziel": "Gib mit dem Läufer auf b4 Schach und schlag, wenn möglich, den Bauern e4: Deck deinen Springer dort sofort mit dem Bauern d5.",
+      "gegner": "Weiß will mit seinen Bauern in der Mitte Platz gewinnen und deine Figuren zurückdrängen.",
+      "falle": "Zieh den Läufer nicht nach b6 zurück, sondern gib auf b4 Schach. Sonst jagt Weiß deinen Springer mit dem d-Bauern weg und gewinnt viel Platz."
+    },
+    {
+      "id": "vorstoss-e5",
+      "name": "Weiß greift deinen Springer mit dem e-Bauern an",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "c2c3",
+          "g8f6",
+          "d2d4",
+          "e5d4",
+          "e4e5"
+        ]
+      ],
+      "worum": "Weiß schlägt nicht auf d4 zurück, sondern greift deinen Springer f6 mit dem e-Bauern an.",
+      "ziel": "Zieh zuerst den Bauern nach d5, er greift den Läufer auf c4 an. Erst danach springt dein Springer nach e4, dort steht er stark.",
+      "gegner": "Weiß will deinen Springer vertreiben und dann den Bauern auf d4 zurückholen.",
+      "falle": "Spring nicht sofort nach e4, denn dann greift der weiße Läufer von d5 aus deinen Springer an, und Weiß steht klar besser."
+    },
+    {
+      "id": "rochade-bauernopfer",
+      "name": "Weiß rochiert schnell und opfert einen Bauern",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "e1g1",
+          "g8f6",
+          "c2c3"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "e1g1",
+          "g8f6",
+          "d2d4"
+        ]
+      ],
+      "worum": "Weiß rochiert schnell und öffnet dann die Mitte, auch wenn er dafür einen Bauern hergibt.",
+      "ziel": "Nimm den angebotenen Bauern. Wird dein Läufer auf c5 angegriffen, antworte mit Schlagen oder einem Gegenangriff auf den weißen Läufer, nicht mit einem Rückzug.",
+      "gegner": "Weiß will mit offenen Linien schnell an deinen König heran, bevor du rochiert hast.",
+      "falle": "Zieht Weiß den c-Bauern, nimm den Bauern e4 mit dem Springer. Ziehst du stattdessen den d-Bauern vor, schlägt Weiß ihn und du verlierst einen Bauern.",
+      "verwechslung": "Zieht Weiß sofort den d-Bauern vor, schlag mit dem Läufer und nach dem Tausch mit dem Springer zurück, nicht mit dem e-Bauern."
+    },
+    {
+      "id": "evans-gambit",
+      "name": "Weiß opfert den b-Bauern für schnelle Entwicklung",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "b2b4"
+        ]
+      ],
+      "worum": "Weiß bietet den b-Bauern an. So ein Bauernopfer für schnellere Entwicklung heißt Gambit. Er will mit dem c- und d-Bauern Zeit für die Mitte gewinnen.",
+      "ziel": "Nimm den Bauern mit dem Läufer und zieh ihn nach a5 zurück. Deck e5 mit dem Bauern d6 und entwickle zügig.",
+      "gegner": "Weiß will mit dem Läufer auf c4 und der Dame auf b3 deinen schwachen Punkt f7 angreifen.",
+      "falle": "Steht die weiße Dame auf b3, deck sofort f7 mit deiner Dame. Sonst schlägt der Läufer dort mit Schach."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5"
+      ],
+      "zweige": [
+        {
+          "zug": "d2d3",
+          "san": "4.d3",
+          "variante": "ruhiger-aufbau"
+        },
+        {
+          "zug": "c2c3",
+          "san": "4.c3",
+          "variante": "mitte-c3-d4"
+        },
+        {
+          "zug": "b1c3",
+          "san": "4.Sc3",
+          "variante": "ruhiger-aufbau"
+        },
+        {
+          "zug": "e1g1",
+          "san": "4.O-O",
+          "variante": "rochade-bauernopfer"
+        },
+        {
+          "zug": "b2b4",
+          "san": "4.b4",
+          "variante": "evans-gambit"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6"
+      ],
+      "zweige": [
+        {
+          "zug": "d2d3",
+          "san": "5.d3",
+          "variante": "ruhiger-aufbau"
+        },
+        {
+          "zug": "d2d4",
+          "san": "5.d4",
+          "variante": "mitte-c3-d4"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d4",
+        "e5d4"
+      ],
+      "zweige": [
+        {
+          "zug": "c3d4",
+          "san": "6.cxd4",
+          "variante": "mitte-c3-d4"
+        },
+        {
+          "zug": "e4e5",
+          "san": "6.e5",
+          "variante": "vorstoss-e5"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "e1g1",
+        "g8f6"
+      ],
+      "zweige": [
+        {
+          "zug": "f3g5",
+          "san": "5.Sg5",
+          "variante": "springer-g5"
+        },
+        {
+          "zug": "b1c3",
+          "san": "5.Sc3",
+          "variante": "ruhiger-aufbau"
+        },
+        {
+          "zug": "c2c3",
+          "san": "5.c3",
+          "variante": "rochade-bauernopfer"
+        },
+        {
+          "zug": "d2d4",
+          "san": "5.d4",
+          "variante": "rochade-bauernopfer"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "b1c3",
+        "g8f6"
+      ],
+      "zweige": [
+        {
+          "zug": "d2d3",
+          "san": "5.d3",
+          "variante": "ruhiger-aufbau"
+        },
+        {
+          "zug": "f3g5",
+          "san": "5.Sg5",
+          "variante": "springer-g5"
+        }
+      ]
+    }
+  ]
+}

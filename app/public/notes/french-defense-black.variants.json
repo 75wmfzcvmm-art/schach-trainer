@@ -1,0 +1,286 @@
+{
+  "slug": "french-defense-black",
+  "variants": [
+    {
+      "id": "vorstoss",
+      "name": "Weiß schiebt den e-Bauern nach e5",
+      "match": [
+        [
+          "e2e4",
+          "e7e6",
+          "d2d4",
+          "d7d5",
+          "e4e5"
+        ]
+      ],
+      "worum": "Weiß schiebt den e-Bauern nach e5. Der Bauer d4 deckt ihn, deshalb greifst du d4 mit dem c-Bauern von vorne an. Fällt d4, wird e5 schwach.",
+      "ziel": "Mach mit dem c-Bauern, dem Springer auf c6 und der Dame auf b6 Druck auf d4, denn dieser Bauer stützt alles, was Weiß in der Mitte hat.",
+      "gegner": "Weiß will d4 halten und mit dem Bauern auf e5 deinen Königsflügel einengen.",
+      "falle": "Stellt Weiß den Läufer nach b5, während dein Läufer schon auf d7 steht, schlag mit dem Springer auf e5: Dabei greift dein Läufer den weißen Läufer an, und du gewinnst einen Bauern.",
+      "verwechslung": "Schlägt Weiß auf c5, ist der Bauer d4 schon weg. Dann greifst du mit dem Springer den Bauern e5 an und holst dir den Bauern c5 später zurück."
+    },
+    {
+      "id": "vorstoss-laeufer-b5",
+      "name": "Weiß tauscht seinen Läufer gegen deinen Springer c6",
+      "match": [
+        [
+          "e2e4",
+          "e7e6",
+          "d2d4",
+          "d7d5",
+          "e4e5",
+          "c7c5",
+          "g1f3",
+          "b8c6",
+          "f1b5"
+        ],
+        [
+          "e2e4",
+          "e7e6",
+          "d2d4",
+          "d7d5",
+          "e4e5",
+          "c7c5",
+          "c2c3",
+          "b8c6",
+          "f1b5"
+        ]
+      ],
+      "worum": "Weiß stellt den Läufer nach b5 und tauscht ihn gegen deinen Springer auf c6, so fehlt dir ein Angreifer gegen d4.",
+      "ziel": "Schlag nach dem Tausch zurück und mach mit Dame und c-Bauer weiter Druck auf d4.",
+      "gegner": "Weiß will den Druck auf d4 verringern und dafür seinen Läufer hergeben.",
+      "falle": "Hier gibt es keine echte Falle. Schlag nach dem Schach auf c6 mit dem b-Bauern zurück, nicht mit der Dame, die sonst schlechter steht."
+    },
+    {
+      "id": "fesselung-b4",
+      "name": "Du fesselst den weißen Springer mit dem Läufer",
+      "match": [
+        [
+          "e2e4",
+          "e7e6",
+          "d2d4",
+          "d7d5",
+          "b1c3"
+        ],
+        [
+          "e2e4",
+          "e7e6",
+          "b1c3",
+          "d7d5",
+          "d2d4"
+        ]
+      ],
+      "worum": "Weiß deckt e4 mit dem Springer. Dein Läufer auf b4 fesselt ihn: Der Springer darf nicht ziehen, weil dahinter der König steht.",
+      "ziel": "Halte die Fesselung, so deckt der Springer e4 nicht richtig. Schiebt Weiß den e-Bauern nach e5, greif d4 mit dem c-Bauern an.",
+      "gegner": "Weiß will die Fesselung lösen, zum Beispiel mit dem Läufer auf d2, oder die Mitte mit dem Bauern auf e5 schließen.",
+      "falle": "Deckt Weiß den Springer mit dem Läufer auf d2, schlag auf e4 und nimm nach dem Zurückschlagen mit der Dame auf d4: Der Bauer ist ungedeckt, aber Weiß hat Vorsprung in der Entwicklung.",
+      "verwechslung": "Zieh den c-Bauern hier nicht vor dem Läufer. Sonst steht er deinem Läufer auf dem Weg nach b4 im Weg."
+    },
+    {
+      "id": "abtausch",
+      "name": "Weiß tauscht die Bauern auf d5",
+      "match": [
+        [
+          "e2e4",
+          "e7e6",
+          "d2d4",
+          "d7d5",
+          "e4d5"
+        ]
+      ],
+      "worum": "Weiß tauscht auf d5, du schlägst mit dem e-Bauern zurück. Die Stellung ist offen und fast gleich.",
+      "ziel": "Entwickle die Springer und stell den Läufer nach d6, dann rochierst du und hast ein bequemes Spiel.",
+      "gegner": "Weiß will ruhig und sicher entwickeln oder mit dem c-Bauern deinen Bauern d5 angreifen.",
+      "falle": "Hier gibt es keine echte Falle. Greif nicht zu früh mit dem c-Bauern an, entwickle erst Springer und Läufer."
+    },
+    {
+      "id": "abtausch-mit-schach",
+      "name": "Weiß tauscht auf d5 und gibt mit dem Läufer Schach",
+      "match": [
+        [
+          "e2e4",
+          "e7e6",
+          "g1f3",
+          "d7d5",
+          "e4d5"
+        ],
+        [
+          "e2e4",
+          "e7e6",
+          "f1c4"
+        ]
+      ],
+      "worum": "Weiß tauscht früh auf d5 und gibt dann mit dem Läufer auf b5 Schach.",
+      "ziel": "Wehr das Schach mit dem c-Bauern ab, er greift dabei den Läufer an. Danach entwickelst du ruhig deinen Springer nach f6.",
+      "gegner": "Weiß will mit seinem Läufer stören, hat aber keinen echten Plan in der Mitte.",
+      "falle": "Hier gibt es keine echte Falle. Der weiße Läufer muss zurückziehen, und du gewinnst dadurch Zeit für deine Entwicklung."
+    },
+    {
+      "id": "springer-statt-d4",
+      "name": "Weiß spielt mit dem Springer und schiebt e5",
+      "match": [
+        [
+          "e2e4",
+          "e7e6",
+          "g1f3",
+          "d7d5",
+          "b1c3"
+        ],
+        [
+          "e2e4",
+          "e7e6",
+          "b1c3",
+          "d7d5",
+          "e4e5"
+        ]
+      ],
+      "worum": "Weiß zieht früh einen Springer und schiebt den e-Bauern nach e5, ohne vorher den d-Bauern zu ziehen.",
+      "ziel": "Antworte mit dem c-Bauern nach c5, so kontrollierst du d4 und machst Druck, bevor Weiß seine Mitte aufbauen kann.",
+      "gegner": "Weiß will mit dem Bauern auf e5 Platz gewinnen und deinen Springer vertreiben.",
+      "falle": "Wird dein Springer auf f6 vom Bauern angegriffen, zieh ihn nach d7. Von dort hilft er, den Bauern auf e5 anzugreifen.",
+      "verwechslung": "Zieh den Springer b8 nicht nach c6, bevor der c-Bauer gezogen hat. Er stünde ihm sonst im Weg."
+    },
+    {
+      "id": "frueher-e5",
+      "name": "Weiß schiebt den e-Bauern sofort nach e5",
+      "match": [
+        [
+          "e2e4",
+          "e7e6",
+          "e4e5"
+        ]
+      ],
+      "worum": "Weiß schiebt den e-Bauern schon im zweiten Zug nach e5, und du greifst ihn sofort mit dem Bauern d6 an.",
+      "ziel": "Schlag auf e5 und tausch die Damen. Danach greifst du den weißen Bauern auf e5 mit dem Springer an.",
+      "gegner": "Weiß will mit dem Bauern auf e5 Platz gewinnen, aber er hat noch kaum Figuren entwickelt.",
+      "falle": "Schlag auf e5, statt den Bauern nach d5 zu ziehen. Nach dem Damentausch kann der weiße König nicht mehr rochieren."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "e7e6"
+      ],
+      "zweige": [
+        {
+          "zug": "d2d4",
+          "san": "2.d4",
+          "variante": "vorstoss"
+        },
+        {
+          "zug": "g1f3",
+          "san": "2.Sf3",
+          "variante": "springer-statt-d4"
+        },
+        {
+          "zug": "b1c3",
+          "san": "2.Sc3",
+          "variante": "springer-statt-d4"
+        },
+        {
+          "zug": "f1c4",
+          "san": "2.Lc4",
+          "variante": "abtausch-mit-schach"
+        },
+        {
+          "zug": "e4e5",
+          "san": "2.e5",
+          "variante": "frueher-e5"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5"
+      ],
+      "zweige": [
+        {
+          "zug": "e4e5",
+          "san": "3.e5",
+          "variante": "vorstoss"
+        },
+        {
+          "zug": "b1c3",
+          "san": "3.Sc3",
+          "variante": "fesselung-b4"
+        },
+        {
+          "zug": "e4d5",
+          "san": "3.exd5",
+          "variante": "abtausch"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "c7c5"
+      ],
+      "zweige": [
+        {
+          "zug": "g1f3",
+          "san": "4.Sf3",
+          "variante": "vorstoss"
+        },
+        {
+          "zug": "c2c3",
+          "san": "4.c3",
+          "variante": "vorstoss"
+        },
+        {
+          "zug": "d4c5",
+          "san": "4.dxc5",
+          "variante": "vorstoss"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e6",
+        "g1f3",
+        "d7d5"
+      ],
+      "zweige": [
+        {
+          "zug": "b1c3",
+          "san": "3.Sc3",
+          "variante": "springer-statt-d4"
+        },
+        {
+          "zug": "e4d5",
+          "san": "3.exd5",
+          "variante": "abtausch-mit-schach"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e6",
+        "b1c3",
+        "d7d5"
+      ],
+      "zweige": [
+        {
+          "zug": "e4e5",
+          "san": "3.e5",
+          "variante": "springer-statt-d4"
+        },
+        {
+          "zug": "d2d4",
+          "san": "3.d4",
+          "variante": "fesselung-b4"
+        }
+      ]
+    }
+  ]
+}

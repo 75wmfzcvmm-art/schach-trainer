@@ -1,0 +1,41 @@
+{
+  "slug": "london-system-white",
+  "variants": [
+    {
+      "id": "grundaufbau",
+      "name": "Dein Läufer geht vor dem e-Bauern nach f4",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c1f4"
+        ]
+      ],
+      "worum": "Du bringst den Läufer sofort nach f4, noch bevor der e-Bauer zieht. Sonst stünde der Bauer dem Läufer im Weg.",
+      "ziel": "Stell deine Bauern auf e3 und c3 und den Springer auf f3: So steht d4 fest, und du rochierst in Ruhe kurz.",
+      "gegner": "Schwarz will deinen Bauern d4 mit dem c-Bauern angreifen oder mit seinen Figuren Druck auf b2 und c2 machen.",
+      "falle": "Springt der schwarze Springer nach b4, achte auf c2. Fehlt dort die Deckung, gäbe er Schach und griffe deinen Turm auf a1 an. Mit a3 vertreibst du ihn."
+    },
+    {
+      "id": "laeufer-d6",
+      "name": "Schwarz will deinen Läufer mit seinem Läufer abtauschen",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c1f4",
+          "g8f6",
+          "e2e3",
+          "e7e6",
+          "g1f3",
+          "f8d6"
+        ]
+      ],
+      "worum": "Schwarz stellt den Läufer nach d6, genau gegenüber von deinem Läufer auf f4.",
+      "ziel": "Zieh deinen Läufer nach g3 zurück. Tauscht Schwarz dort, schlägst du mit dem h-Bauern zurück, und vor deinem Turm auf h1 steht kein eigener Bauer mehr.",
+      "gegner": "Schwarz will deinen starken Läufer loswerden und danach mit dem c-Bauern gegen d4 spielen.",
+      "falle": "Hier gibt es keine echte Falle. Wichtig ist, dass d4 gedeckt bleibt: Greift Schwarz ihn mit dem c-Bauern an, stützt du ihn mit deinem c-Bauern."
+    }
+  ],
+  "landkarte": []
+}

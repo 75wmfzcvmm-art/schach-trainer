@@ -232,3 +232,17 @@ def test_blocking_a_check():
 def test_a_captured_piece_loses_no_square():
     fen = "r1bqk2r/pppp1ppp/2n2n2/4p3/2B1P3/2bP1N2/PPP2PPP/R1BQK2R w KQkq - 0 6"
     assert not any(r.startswith("nimmt dem Läufer c3") for r in reasons(chess.Board(fen), "b2c3", []))
+
+
+def test_no_pin_when_the_pinned_piece_simply_takes_back():
+    # 6.Lxc6: Der Läufer d7 kann auf c6 zurückschlagen – das ist keine Fesselung, die man nennen sollte.
+    b = chess.Board("r2qkbnr/pp1bpppp/2n5/1BPpP3/8/8/PPP2PPP/RNBQK1NR w KQkq - 0 6")
+    assert not any("fesselt" in r for r in reasons(b, "b5c6", []))
+
+
+def test_a_pawn_capture_later_is_not_blocked_by_a_piece_on_its_target():
+    # Ein späteres Zurückschlagen exf6 wird nicht von einem eigenen Springer auf f6 „versperrt“.
+    from generator.notes import _blocked
+    b = after("d2d4", "d7d5", "c2c4")
+    planned = [chess.Move.from_uci("e7e6"), chess.Move.from_uci("e7f6")]
+    assert _blocked(b, chess.Move.from_uci("g8f6"), planned) is None

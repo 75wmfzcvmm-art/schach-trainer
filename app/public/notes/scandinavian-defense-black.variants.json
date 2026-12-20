@@ -1,0 +1,158 @@
+{
+  "slug": "scandinavian-defense-black",
+  "variants": [
+    {
+      "id": "dame-a5-springer-f3",
+      "name": "Deine Dame geht nach a5, Weiß entwickelt ruhig",
+      "match": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5a5",
+          "g1f3"
+        ]
+      ],
+      "worum": "Nach dem Tausch greift der weiße Springer deine Dame an. Sie zieht nach a5, und Weiß entwickelt ruhig weiter.",
+      "ziel": "Entwickle den Springer nach f6, deck d5 mit dem c-Bauern und bring den Läufer nach g4, erst danach ziehst du den e-Bauern.",
+      "gegner": "Weiß will deine Dame mit seinen Figuren weiter jagen und so Zeit gewinnen.",
+      "falle": "Stell den Springer b8 nicht früh nach c6. Er stünde dem c-Bauern im Weg, und den brauchst du, damit kein weißer Springer nach d5 kommt.",
+      "verwechslung": "Zieht Weiß stattdessen den d-Bauern nach d4, steht die Dame auf a5 anders unter Druck: Dort musst du auf einen Springer auf e4 achten."
+    },
+    {
+      "id": "dame-a5-bauer-d4",
+      "name": "Deine Dame geht nach a5, Weiß besetzt die Mitte",
+      "match": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "b1c3",
+          "d5a5",
+          "d2d4"
+        ]
+      ],
+      "worum": "Weiß stellt den Bauern nach d4 und will deine Dame auf a5 mit Läufer und Springer belästigen.",
+      "ziel": "Entwickle den Springer nach f6 und deck d5 mit dem c-Bauern. Springt ein weißer Springer nach e4, weicht deine Dame nach b6 aus und greift b2 an.",
+      "gegner": "Weiß will mit dem Springer auf e4 deinen Springer abtauschen und deine Bauern schwächen.",
+      "falle": "Stell den Läufer nicht zu früh nach f5, denn die weiße Dame greift ihn dann von f3 aus an, und gleichzeitig deinen Bauern b7."
+    },
+    {
+      "id": "springer-f3-lange-rochade",
+      "name": "Weiß spielt den Springer nach f3, du rochierst lang",
+      "match": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "g1f3"
+        ]
+      ],
+      "worum": "Weiß greift deine Dame nicht sofort an. Du stellst den Läufer nach g4, entwickelst den Springer nach c6 und rochierst lang.",
+      "ziel": "Mit der langen Rochade steht dein Turm sofort auf der d-Linie. Zusammen mit der Dame machst du Druck auf die weiße Mitte.",
+      "gegner": "Weiß will rochieren und dann deine Figuren mit seinen Bauern zurückdrängen.",
+      "falle": "Spring nicht mit dem Springer nach d4. Weiß schlägt ihn, und dabei greift sein Läufer auf e2 deinen Läufer auf g4 an."
+    },
+    {
+      "id": "vorstoss-e5",
+      "name": "Weiß schiebt den e-Bauern vorbei nach e5",
+      "match": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4e5"
+        ]
+      ],
+      "worum": "Weiß schlägt nicht auf d5, sondern schiebt den e-Bauern nach e5 und hält die Mitte geschlossen.",
+      "ziel": "Greif d4 mit dem c-Bauern an und bring den Läufer nach f5, bevor du den e-Bauern ziehst.",
+      "gegner": "Weiß will mit den Bauern auf d4 und e5 Platz gewinnen.",
+      "falle": "Schieb den c-Bauern nicht weiter nach c4. Weiß greift ihn dann mit dem b-Bauern an, und dein Bauer steht weit vorne ohne Hilfe."
+    },
+    {
+      "id": "springer-g5-gambit",
+      "name": "Weiß lässt den Bauern e4 fallen und springt nach g5",
+      "match": [
+        [
+          "e2e4",
+          "d7d5",
+          "g1f3"
+        ]
+      ],
+      "worum": "Weiß deckt e4 nicht. Du schlägst den Bauern, und der weiße Springer springt nach g5, um ihn zurückzuholen.",
+      "ziel": "Deck den Bauern e4 mit dem Springer auf f6 oder dem Läufer auf f5, so behältst du ihn. Auch e5 ist gut: Du gibst den Bauern zurück, bekommst aber eine gute Mitte.",
+      "gegner": "Weiß will den Bauern e4 zurückholen und dabei deinen schwachen Punkt f7 angreifen.",
+      "falle": "Deck den Bauern e4 nicht mit dem f-Bauern. Das öffnet die Diagonale zu deinem König, und der weiße Läufer kommt mit Tempo nach c4."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "d7d5"
+      ],
+      "zweige": [
+        {
+          "zug": "e4d5",
+          "san": "2.exd5",
+          "variante": "dame-a5-springer-f3"
+        },
+        {
+          "zug": "e4e5",
+          "san": "2.e5",
+          "variante": "vorstoss-e5"
+        },
+        {
+          "zug": "g1f3",
+          "san": "2.Sf3",
+          "variante": "springer-g5-gambit"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "d7d5",
+        "e4d5",
+        "d8d5"
+      ],
+      "zweige": [
+        {
+          "zug": "b1c3",
+          "san": "3.Sc3",
+          "variante": "dame-a5-springer-f3"
+        },
+        {
+          "zug": "g1f3",
+          "san": "3.Sf3",
+          "variante": "springer-f3-lange-rochade"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "d7d5",
+        "e4d5",
+        "d8d5",
+        "b1c3",
+        "d5a5"
+      ],
+      "zweige": [
+        {
+          "zug": "g1f3",
+          "san": "4.Sf3",
+          "variante": "dame-a5-springer-f3"
+        },
+        {
+          "zug": "d2d4",
+          "san": "4.d4",
+          "variante": "dame-a5-bauer-d4"
+        }
+      ]
+    }
+  ]
+}

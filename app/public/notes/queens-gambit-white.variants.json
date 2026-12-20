@@ -1,0 +1,240 @@
+{
+  "slug": "queens-gambit-white",
+  "variants": [
+    {
+      "id": "angenommen",
+      "name": "Schwarz nimmt den Bauern auf c4",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "d5c4"
+        ]
+      ],
+      "worum": "Schwarz schlägt deinen c-Bauern. Er kann ihn aber kaum halten, und du bekommst dafür eine freie Mitte.",
+      "ziel": "Deck d4 mit dem Springer und dem e-Bauern und schlag dann mit dem Läufer auf c4 zurück. So entwickelst du gleich eine Figur.",
+      "gegner": "Schwarz will mit seinen Figuren schnell aufholen und deinen Bauern d4 angreifen.",
+      "falle": "Hier gibt es keine echte Falle. Hol dir den Bauern ohne Eile mit dem Läufer zurück, nachdem der e-Bauer gezogen hat."
+    },
+    {
+      "id": "angenommen-springer-c6",
+      "name": "Schwarz nimmt den Bauern und greift d4 mit dem Springer an",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "d5c4",
+          "g1f3",
+          "b8c6"
+        ]
+      ],
+      "worum": "Schwarz nimmt den Bauern und stellt den Springer nach c6. Er drückt damit auf deinen Bauern d4.",
+      "ziel": "Schieb den Bauern nach d5 und vertreib den Springer. Danach baust du mit dem e-Bauern eine große Mitte.",
+      "gegner": "Schwarz will den Bauern c4 behalten und seinen Springer aktiv aufstellen.",
+      "falle": "Springt der schwarze Springer nach b4, gib mit der Dame auf a4 Schach. Sie greift den König und den Springer gleichzeitig an, und du gewinnst eine Figur."
+    },
+    {
+      "id": "angenommen-b-bauer",
+      "name": "Schwarz will den Bauern mit dem b-Bauern festhalten",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "d5c4",
+          "g1f3",
+          "b7b5"
+        ]
+      ],
+      "worum": "Schwarz deckt den Bauern c4 mit dem b-Bauern und will den Mehrbauern behalten.",
+      "ziel": "Greif den b-Bauern mit dem a-Bauern an und deck d4 mit dem e-Bauern. Danach greifst du die schwarzen Bauern mit deinen Figuren an.",
+      "gegner": "Schwarz will seine Bauern auf b5 und c4 mit dem c-Bauern zusammenhalten.",
+      "falle": "Zieht Schwarz den b-Bauern weiter nach b4, besetz mit dem e-Bauern die Mitte. Der Bauer auf b4 deckt den Bauern c4 nicht mehr."
+    },
+    {
+      "id": "abgelehnt-e6",
+      "name": "Schwarz deckt d5 mit dem e-Bauern",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6"
+        ]
+      ],
+      "worum": "Schwarz nimmt den Bauern nicht und deckt d5 mit dem e-Bauern. Dafür steht sein heller Läufer hinter den Bauern.",
+      "ziel": "Entwickle die Springer und stell den Läufer nach g5, erst danach ziehst du den e-Bauern.",
+      "gegner": "Schwarz will solide stehen und später mit dem Läufer auf b4 oder dem c-Bauern Druck machen.",
+      "falle": "Zieh den e-Bauern nicht zu früh. Er sperrt sonst deinen Läufer auf c1 ein, der nach g5 will."
+    },
+    {
+      "id": "abtausch-d5",
+      "name": "Du tauschst die Bauern auf d5",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "g8f6",
+          "c4d5"
+        ]
+      ],
+      "worum": "Du tauschst auf d5: Schlägt Schwarz mit dem e-Bauern zurück, spielst du ruhig. Schlägt der Springer zurück, baust du eine große Mitte.",
+      "ziel": "Schlägt der Bauer zurück, stellst du den Läufer nach g5; schlägt der Springer zurück, vertreibst du ihn mit dem e-Bauern.",
+      "gegner": "Schwarz will mit dem Läufer auf b4 deinen Springer fesseln: Er darf dann nicht ziehen, weil dahinter dein König steht.",
+      "falle": "Hier gibt es keine echte Falle. Tauscht Schwarz die Springer auf c3, schlag mit dem b-Bauern zurück, dann deckt er d4."
+    },
+    {
+      "id": "gegenstoss-c5",
+      "name": "Schwarz greift sofort mit dem c-Bauern an",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "c7c5"
+        ]
+      ],
+      "worum": "Schwarz greift deinen Bauern d4 sofort mit dem c-Bauern an. Nach dem Tausch hat er oft einen einzelnen Bauern auf d5.",
+      "ziel": "Tausch auf d5 und stell den Läufer nach g2. Von dort drückt er auf den Bauern d5, der keine Nachbarn mehr hat.",
+      "gegner": "Schwarz will mit seinen freien Figuren schnell aktiv werden.",
+      "falle": "Tausch sofort auf d5: Stellst du stattdessen den Läufer nach f4, schlägt Schwarz auf d4 und greift danach mit dem e-Bauern deinen Läufer an."
+    },
+    {
+      "id": "slawisch-c6",
+      "name": "Schwarz deckt d5 mit dem c-Bauern",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c7c6"
+        ]
+      ],
+      "worum": "Schwarz deckt d5 mit dem c-Bauern. So bleibt der Weg für seinen hellen Läufer offen.",
+      "ziel": "Entwickle die Springer nach f3 und c3 und mach Druck auf d5: Kommt der schwarze Läufer nach g4, greif ihn mit dem Springer von e5 aus an.",
+      "gegner": "Schwarz will seinen hellen Läufer früh nach f5 oder g4 bringen, bevor er den e-Bauern zieht.",
+      "falle": "Ist der schwarze Läufer früh weg vom Damenflügel, ist der Bauer b7 nicht mehr gedeckt. Mit der Dame auf b3 greifst du ihn an."
+    },
+    {
+      "id": "springer-f6",
+      "name": "Schwarz deckt d5 mit dem Springer",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "g8f6"
+        ]
+      ],
+      "worum": "Schwarz deckt d5 nur mit dem Springer. Nach deinem Tausch muss er mit der Dame oder dem Springer zurückschlagen.",
+      "ziel": "Tausch auf d5. Schlägt die Dame zurück, greif sie mit dem Springer auf c3 an und gewinn so Zeit. Schlägt der Springer zurück, vertreibst du ihn mit dem e-Bauern.",
+      "gegner": "Schwarz will mit der Dame auf a5 deinen Springer fesseln. Du deckst ihn mit dem Läufer von d2 aus.",
+      "falle": "Schlägt Schwarz mit dem Springer zurück, vertreib ihn mit dem e-Bauern. Springt er nach b4, gib mit der Dame auf a4 Schach: Sie greift König und Springer an."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "d2d4",
+        "d7d5",
+        "c2c4"
+      ],
+      "zweige": [
+        {
+          "zug": "d5c4",
+          "san": "2…dxc4",
+          "variante": "angenommen"
+        },
+        {
+          "zug": "e7e6",
+          "san": "2…e6",
+          "variante": "abgelehnt-e6"
+        },
+        {
+          "zug": "c7c6",
+          "san": "2…c6",
+          "variante": "slawisch-c6"
+        },
+        {
+          "zug": "g8f6",
+          "san": "2…Sf6",
+          "variante": "springer-f6"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3"
+      ],
+      "zweige": [
+        {
+          "zug": "g8f6",
+          "san": "3…Sf6",
+          "variante": "angenommen"
+        },
+        {
+          "zug": "e7e6",
+          "san": "3…e6",
+          "variante": "angenommen"
+        },
+        {
+          "zug": "b8c6",
+          "san": "3…Sc6",
+          "variante": "angenommen-springer-c6"
+        },
+        {
+          "zug": "b7b5",
+          "san": "3…b5",
+          "variante": "angenommen-b-bauer"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3"
+      ],
+      "zweige": [
+        {
+          "zug": "g8f6",
+          "san": "3…Sf6",
+          "variante": "abgelehnt-e6"
+        },
+        {
+          "zug": "c7c6",
+          "san": "3…c6",
+          "variante": "abgelehnt-e6"
+        },
+        {
+          "zug": "f8b4",
+          "san": "3…Lb4",
+          "variante": "abgelehnt-e6"
+        },
+        {
+          "zug": "b8c6",
+          "san": "3…Sc6",
+          "variante": "abgelehnt-e6"
+        },
+        {
+          "zug": "c7c5",
+          "san": "3…c5",
+          "variante": "gegenstoss-c5"
+        }
+      ]
+    }
+  ]
+}

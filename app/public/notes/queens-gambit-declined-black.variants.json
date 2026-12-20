@@ -1,0 +1,257 @@
+{
+  "slug": "queens-gambit-declined-black",
+  "variants": [
+    {
+      "id": "laeufer-g5",
+      "name": "Weiß fesselt deinen Springer mit dem Läufer",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "g8f6",
+          "c1g5"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "g1f3",
+          "g8f6",
+          "c1g5"
+        ]
+      ],
+      "worum": "Weiß stellt den Läufer nach g5 und fesselt deinen Springer f6: Zieht der Springer weg, schlägt der Läufer deine Dame auf d8, und du bekommst nur den Läufer dafür.",
+      "ziel": "Stell deinen Läufer nach e7, dann ist die Fesselung harmlos. Danach rochierst du und entwickelst in Ruhe.",
+      "gegner": "Weiß will Druck auf d5 machen. Manchmal tauscht er auf f6, damit dein Bauer d5 einen Verteidiger verliert.",
+      "falle": "Vertreib den Läufer nicht sofort mit dem h-Bauern: Nach Lxf6 fehlt d5 ein Verteidiger, und Weiß gewinnt den Bauern. Stell zuerst deinen Läufer nach e7.",
+      "verwechslung": "Tauscht Weiß auf f6, schlag mit dem Läufer zurück. Dann hast du zwei Läufer gegen Läufer und Springer."
+    },
+    {
+      "id": "laeufer-b7",
+      "name": "Du stellst deinen hellen Läufer nach b7",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "g8f6",
+          "c1g5",
+          "f8e7",
+          "g1f3",
+          "h7h6",
+          "g5h4",
+          "e8g8",
+          "e2e3",
+          "b7b6"
+        ]
+      ],
+      "worum": "Du vertreibst den Läufer mit dem h-Bauern, rochierst und ziehst den b-Bauern ein Feld vor. Dein heller Läufer kommt nach b7.",
+      "ziel": "Von b7 aus deckt dein Läufer d5 und schaut über die lange Diagonale. Später befreist du dich mit dem c-Bauern.",
+      "gegner": "Weiß will auf d5 tauschen und deine Bauern am Damenflügel angreifen.",
+      "falle": "Jag den Läufer auf h4 nicht auch noch mit dem g-Bauern. Das schwächt deinen König mehr, als es dir bringt."
+    },
+    {
+      "id": "abtausch-d5",
+      "name": "Weiß tauscht früh auf d5",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "c4d5"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "g8f6",
+          "c4d5"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "g8f6",
+          "g1f3"
+        ]
+      ],
+      "worum": "Weiß tauscht auf d5, du schlägst mit dem e-Bauern zurück. Jetzt hat dein heller Läufer auf c8 freie Bahn.",
+      "ziel": "Deck d5 mit dem c-Bauern und stell den Läufer nach e7, später kann dein heller Läufer nach f5 oder g4.",
+      "gegner": "Weiß will mit seinen Bauern am Damenflügel vorrücken und dort Schwächen in deiner Stellung schaffen.",
+      "falle": "Stell den Springer b8 nicht nach c6, dort stünde er dem c-Bauern im Weg, den du brauchst, um d5 zu decken."
+    },
+    {
+      "id": "ruhige-systeme",
+      "name": "Weiß stellt den Läufer nach f4 oder zieht den a-Bauern",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "g8f6",
+          "c1f4"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "g8f6",
+          "a2a3"
+        ]
+      ],
+      "worum": "Weiß stellt den Läufer nach f4 oder zieht den a-Bauern ein Feld vor. Es gibt keinen frühen Angriff.",
+      "ziel": "Stell den Läufer nach e7, rochiere und entwickle den Springer b8, danach kannst du mit dem c-Bauern die Mitte angreifen.",
+      "gegner": "Weiß will sicher aufbauen. Mit dem a-Bauern verhindert er, dass dein Läufer nach b4 geht.",
+      "falle": "Hier gibt es keine echte Falle. Rochiere früh, dann steht dein König sicher, bevor die Mitte aufgeht."
+    },
+    {
+      "id": "laeufer-g2",
+      "name": "Weiß stellt den Läufer nach g2",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "g1f3",
+          "g8f6",
+          "g2g3"
+        ]
+      ],
+      "worum": "Weiß zieht den g-Bauern ein Feld vor und stellt den Läufer nach g2. Von dort zielt er über die lange Diagonale auf deinen Damenflügel.",
+      "ziel": "Gib mit dem Läufer auf b4 Schach, zieh ihn nach e7 zurück und rochiere. Danach deckst du d5 mit dem c-Bauern.",
+      "gegner": "Weiß will mit dem Läufer auf g2 Druck auf d5 und b7 machen.",
+      "falle": "Hier gibt es keine echte Falle. Halte d5 gut gedeckt, denn der Läufer auf g2 zielt genau dorthin."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6"
+      ],
+      "zweige": [
+        {
+          "zug": "b1c3",
+          "san": "3.Sc3",
+          "variante": "laeufer-g5"
+        },
+        {
+          "zug": "g1f3",
+          "san": "3.Sf3",
+          "variante": "laeufer-g5"
+        },
+        {
+          "zug": "c4d5",
+          "san": "3.cxd5",
+          "variante": "abtausch-d5"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6"
+      ],
+      "zweige": [
+        {
+          "zug": "c1g5",
+          "san": "4.Lg5",
+          "variante": "laeufer-g5"
+        },
+        {
+          "zug": "c4d5",
+          "san": "4.cxd5",
+          "variante": "abtausch-d5"
+        },
+        {
+          "zug": "g1f3",
+          "san": "4.Sf3",
+          "variante": "abtausch-d5"
+        },
+        {
+          "zug": "c1f4",
+          "san": "4.Lf4",
+          "variante": "ruhige-systeme"
+        },
+        {
+          "zug": "a2a3",
+          "san": "4.a3",
+          "variante": "ruhige-systeme"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "g1f3",
+        "g8f6"
+      ],
+      "zweige": [
+        {
+          "zug": "c1g5",
+          "san": "4.Lg5",
+          "variante": "laeufer-g5"
+        },
+        {
+          "zug": "g2g3",
+          "san": "4.g3",
+          "variante": "laeufer-g2"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7"
+      ],
+      "zweige": [
+        {
+          "zug": "g5f6",
+          "san": "5.Lxf6",
+          "variante": "laeufer-g5"
+        },
+        {
+          "zug": "g1f3",
+          "san": "5.Sf3",
+          "variante": "laeufer-b7"
+        },
+        {
+          "zug": "e2e3",
+          "san": "5.e3",
+          "variante": "laeufer-g5"
+        }
+      ]
+    }
+  ]
+}

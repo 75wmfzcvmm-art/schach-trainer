@@ -1,0 +1,207 @@
+{
+  "slug": "italian-game-white",
+  "variants": [
+    {
+      "id": "laeufer-c5",
+      "name": "Schwarz stellt seinen Läufer auch nach c5",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5"
+        ]
+      ],
+      "worum": "Beide Läufer zielen auf den schwachen Punkt neben dem König: deiner auf f7, der schwarze auf f2.",
+      "ziel": "Bereite mit dem c-Bauern den Zug d4 vor. Dann stehen zwei Bauern in der Mitte, und der schwarze Läufer muss weichen.",
+      "gegner": "Schwarz will in Ruhe entwickeln, rochieren und deinen Bauern e4 oder den Punkt f2 unter Druck setzen.",
+      "falle": "Zieh den Springer f3 nicht nach h4. Dort ist er ungedeckt, und Schwarz gewinnt ihn oft mit der Dame oder mit dem Schach auf f2."
+    },
+    {
+      "id": "ruhig-c3-d3",
+      "name": "Du baust ruhig mit dem c- und dem d-Bauern auf",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "c2c3",
+          "g8f6",
+          "d2d3"
+        ]
+      ],
+      "worum": "Du deckst e4 mit dem d-Bauern und spielst langsam. Beide Seiten rochieren, die Mitte bleibt lange zu.",
+      "ziel": "Rochiere kurz, stell den Turm nach e1 und spiel später d4, wenn alles gedeckt ist.",
+      "gegner": "Schwarz will mit dem Bauern d5 die Mitte öffnen oder in Ruhe genauso aufbauen wie du.",
+      "falle": "Greift Schwarz mit d5 an, schlag mit dem e-Bauern auf d5. Ziehst du nur den Läufer weg, verlierst du den Bauern e4."
+    },
+    {
+      "id": "mitte-d4",
+      "name": "Du öffnest mit dem d-Bauern die Mitte",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "c2c3",
+          "d7d6",
+          "d2d4"
+        ]
+      ],
+      "worum": "Du spielst d4 und greifst den Bauern e5 und den Läufer c5 an. Nach dem Tausch hast du zwei Bauern in der Mitte.",
+      "ziel": "Schlag mit dem c-Bauern auf d4 zurück. Gibt der Läufer auf b4 Schach, stell den Springer nach c3 und rochiere bald.",
+      "gegner": "Schwarz will deinen Springer c3 mit dem Läufer festhalten und dein Zentrum mit Figuren angreifen.",
+      "falle": "Nach dem Schach auf b4 und Sc3 rochiere zuerst. Ziehst du sofort den d-Bauern nach d5, tauscht Schwarz auf c3, und dein Vorteil ist kleiner."
+    },
+    {
+      "id": "springer-f6",
+      "name": "Schwarz greift deinen Bauern e4 mit dem Springer an",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "g8f6"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "g8f6",
+          "d2d3"
+        ]
+      ],
+      "worum": "Schwarz bringt den Springer nach f6 und greift den Bauern e4 an. Du deckst ihn ruhig mit dem d-Bauern.",
+      "ziel": "Rochiere kurz und bring die Figuren heraus. Spielt Schwarz d5, nimm mit dem e-Bauern und stell den Turm nach e1.",
+      "gegner": "Schwarz will mit dem Bauern d5 die Mitte öffnen, damit seine Figuren schnell aktiv werden.",
+      "falle": "Nimm nach d5 nicht mit dem Läufer auf d5. Dann schlägt Schwarz mit dem Springer oder der Dame zurück und steht besser."
+    },
+    {
+      "id": "springer-d4-falle",
+      "name": "Schwarz stellt seinen Springer auf d4 – eine Falle",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "c6d4"
+        ]
+      ],
+      "worum": "Schwarz zieht den Springer nach d4 und lässt den Bauern e5 ungedeckt. Das ist eine bekannte Falle.",
+      "ziel": "Schlag den Springer auf d4. Nach dem Zurückschlagen rochierst du und greifst den Bauern auf d4 an.",
+      "gegner": "Schwarz hofft, dass du den Bauern e5 nimmst. Dann greift die Dame von g5 deinen Springer und den Bauern g2 zugleich an.",
+      "falle": "Nimm nicht auf e5! Nach der Dame auf g5 verlierst du Material, und schlägst du dann noch auf f7, droht dir sogar Matt."
+    },
+    {
+      "id": "bauer-h6",
+      "name": "Schwarz hält deinen Springer mit dem h-Bauern von g5 fern",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "h7h6"
+        ]
+      ],
+      "worum": "Schwarz zieht den h-Bauern und verhindert so deinen Springerzug nach g5. Dafür verliert er Zeit.",
+      "ziel": "Nutz die Zeit: Öffne sofort mit dem d-Bauern die Mitte und rochiere. Deine Figuren sind dann schneller als die schwarzen.",
+      "gegner": "Schwarz will in Ruhe aufholen und den König in Sicherheit bringen.",
+      "falle": "Schlägt Schwarz mit dem Bauern auf c3, opfere den Läufer auf f7. Nach dem Schach deiner Dame auf d5 holst du den Läufer c5 zurück."
+    },
+    {
+      "id": "bauer-d6",
+      "name": "Schwarz deckt e5 mit dem d-Bauern",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "d7d6"
+        ]
+      ],
+      "worum": "Schwarz deckt e5 mit dem Bauern d6. Das steht fest, aber der Läufer f8 hat danach weniger Platz.",
+      "ziel": "Spiel sofort d4 und besetze die Mitte. Mit dem c-Bauern kannst du nach einem Tausch auf d4 zurückschlagen.",
+      "gegner": "Schwarz will deinen Springer f3 mit dem Läufer auf g4 festhalten und so den Druck auf d4 verringern.",
+      "falle": "Schlag nicht zu früh auf f7. Nach dem Schlagen mit dem König steht Schwarz gut, und dir fehlt der Läufer."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4"
+      ],
+      "zweige": [
+        {
+          "zug": "f8c5",
+          "san": "3…Lc5",
+          "variante": "laeufer-c5"
+        },
+        {
+          "zug": "g8f6",
+          "san": "3…Sf6",
+          "variante": "springer-f6"
+        },
+        {
+          "zug": "c6d4",
+          "san": "3…Sd4",
+          "variante": "springer-d4-falle"
+        },
+        {
+          "zug": "h7h6",
+          "san": "3…h6",
+          "variante": "bauer-h6"
+        },
+        {
+          "zug": "d7d6",
+          "san": "3…d6",
+          "variante": "bauer-d6"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3"
+      ],
+      "zweige": [
+        {
+          "zug": "g8f6",
+          "san": "4…Sf6",
+          "variante": "ruhig-c3-d3"
+        },
+        {
+          "zug": "d7d6",
+          "san": "4…d6",
+          "variante": "mitte-d4"
+        }
+      ]
+    }
+  ]
+}
