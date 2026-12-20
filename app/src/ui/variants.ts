@@ -50,3 +50,31 @@ export function variantOf(v: Variants, moves: string[]): Variant | undefined {
   for (const x of v.variants) for (const m of x.match) if (m.length > len && startsWith(moves, m)) { best = x; len = m.length; }
   return best;
 }
+
+/** Eine Variante an einem Ort der Reise, mit der Zugfolge, die das Brett zeigt. */
+export interface PlaceVariant { variant: Variant; line: string[] }
+interface CardMoves { id: string; history: string[]; setupMove: string | null; solution: string[] }
+
+/**
+ * Welche Varianten man an jedem Ort lernt: aus den Karten der Etappe (`order` bis `at`)
+ * und ihren Zügen. Jede Variante je Ort nur einmal; was an diesem Ort neu ist, kommt zuerst.
+ */
+export function placeVariants(v: Variants, cards: CardMoves[], order: string[], places: { at: number }[]): PlaceVariant[][] {
+  const byId = new Map(cards.map(c => [c.id, c]));
+  const earlier = new Set<string>();
+  return places.map((p, i) => {
+    const out = new Map<string, PlaceVariant>();
+    for (const id of order.slice(i ? places[i - 1].at : 0, p.at)) {
+      const c = byId.get(id);
+      if (!c) continue;
+      const moves = [...c.history, ...(c.setupMove ? [c.setupMove] : []), ...c.solution];
+      let best: PlaceVariant | undefined;
+      for (const x of v.variants) for (const m of x.match) if (startsWith(moves, m) && m.length > (best?.line.length ?? -1)) best = { variant: x, line: m };
+      if (best && !out.has(best.variant.id)) out.set(best.variant.id, best);
+    }
+    const all = [...out.values()];
+    const sorted = [...all.filter(x => !earlier.has(x.variant.id)), ...all.filter(x => earlier.has(x.variant.id))];
+    for (const x of all) earlier.add(x.variant.id);
+    return sorted;
+  });
+}

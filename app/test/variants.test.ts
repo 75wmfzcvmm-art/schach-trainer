@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "vitest";
 import { setFetcher } from "../src/data/packs";
-import { loadVariants, parseVariants, variantOf } from "../src/ui/variants";
+import { loadVariants, parseVariants, placeVariants, variantOf } from "../src/ui/variants";
 import fixture from "./fixtures/variants-italian.json";
 
 afterEach(() => setFetcher((u, i) => fetch(u, i)));
@@ -34,4 +34,20 @@ test("fehlende Datei: keine Steckbriefe, kein Fehler", async () => {
   expect(await loadVariants("gibt-es-nicht")).toBeNull();
   setFetcher(async () => Response.json(fixture));
   expect((await loadVariants("italian-game-white"))?.variants).toHaveLength(2);
+});
+
+test("Orte zeigen die Varianten ihrer Karten, neue zuerst", () => {
+  const v = parseVariants(fixture)!;
+  const card = (id: string, history: string[], setupMove: string | null = null) => ({ id, history, setupMove, solution: ["d2d3"] });
+  const cards = [
+    card("a", ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5"]),
+    card("b", ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"], "g8f6"),
+    card("c", ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5", "c2c3"]),
+    card("d", ["d2d4"]),
+  ];
+  const pv = placeVariants(v, cards, ["a", "b", "c", "d"], [{ at: 1 }, { at: 4 }]);
+  expect(pv[0].map(x => x.variant.id)).toEqual(["giuoco-piano"]);
+  // Zweispringer ist am zweiten Ort neu und steht vorn; Aufbauzug zählt mit
+  expect(pv[1].map(x => x.variant.id)).toEqual(["zwei-springer", "giuoco-piano"]);
+  expect(pv[1][0].line).toEqual(["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "g8f6"]);
 });

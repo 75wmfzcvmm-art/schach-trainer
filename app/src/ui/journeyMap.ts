@@ -24,7 +24,7 @@ function art(j: JourneyData, p: JourneyPlaceArt, cls: string): string {
 /** Eine Zeichnung allein (für das Blatt zum Ort). */
 export function placeArt(j: JourneyData, i: number, coloured: boolean): string {
   const p = j.places[i];
-  return `<svg class="jsheet__art" viewBox="-60 -8 320 176" aria-hidden="true"><rect x="-60" y="140" width="320" height="30" fill="var(--${p.inland ? "land" : "sea-2"})"/>${art(j, { ...p, art: [0, 0, 200] }, coloured ? "" : "sketch")}</svg>`;
+  return `<svg class="jsheet__art" viewBox="-60 -8 320 176" aria-hidden="true"><rect x="-460" y="140" width="1120" height="30" fill="var(--${p.inland ? "land" : "sea-2"})"/>${art(j, { ...p, art: [0, 0, 200] }, coloured ? "" : "sketch")}</svg>`;
 }
 
 function peaks(j: JourneyData): string {

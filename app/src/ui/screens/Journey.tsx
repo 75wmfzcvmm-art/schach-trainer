@@ -1,14 +1,15 @@
-import { BookOpen, ChevronLeft, Map as MapIcon, Play } from "lucide-preact";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { ChevronLeft, Map as MapIcon, Play } from "lucide-preact";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { journeyProgress, loadJourneyMemory, rememberJourney, type JourneyProgress, type PlaceStatus } from "../../core/journey";
 import { loadSettings } from "../../core/settings";
 import { getCards, getStates } from "../../data/db";
+import type { Card, Side } from "../../core/types";
 import { Button } from "../components/Button";
 import { EmptyState, Sheet, Skeleton } from "../components/Feedback";
 import { cardsText } from "../components/JourneyCard";
 import { JourneyMap } from "../components/JourneyMap";
-import { VariantGuide } from "../components/VariantGuide";
-import { loadVariants, type Variants } from "../variants";
+import { PlaceVariants } from "../components/PlaceVariants";
+import { loadVariants, placeVariants, type PlaceVariant, type Variants } from "../variants";
 import { legPart, placeArt, type JourneyData } from "../journeyMap";
 import { loadJourney } from "../journeys";
 import { journeyParam, navigate } from "../router";
@@ -23,7 +24,7 @@ const STAGE: Partial<Record<PlaceStatus, string>> = { learned: "Erreicht", solid
 const reachedState = (s: PlaceStatus) => s === "learned" || s === "solid" || s === "mastered";
 const welcome = (p: JourneyData["places"][number]) => `Willkommen ${p.greet ?? `in ${p.name}`}!`;
 
-interface Loaded { journey: JourneyData; progress: JourneyProgress; arrivedAt: number }
+interface Loaded { journey: JourneyData; progress: JourneyProgress; arrivedAt: number; cards: Card[] }
 
 async function load(slug: string): Promise<Loaded | null> {
   const [journey, cards, states, settings, memory] = await Promise.all([loadJourney(slug), getCards(), getStates(), loadSettings(), loadJourneyMemory()]);
@@ -33,7 +34,7 @@ async function load(slug: string): Promise<Loaded | null> {
   // Neu erreichte Orte nur einmal feiern; danach gilt „erreicht bleibt erreicht“
   const arrivedAt = progress.reached > memo.shown ? progress.reached - 1 : -1;
   await rememberJourney(slug, { reached: progress.reached, shown: progress.reached });
-  return { journey, progress, arrivedAt };
+  return { journey, progress, arrivedAt, cards };
 }
 
 function subtitle(p: JourneyProgress, i: number): string {
@@ -47,10 +48,10 @@ export function JourneyScreen() {
   const [arrived, setArrived] = useState(-1);
   const [sheet, setSheet] = useState<number | null>(null);
   const [variants, setVariants] = useState<Variants | null>(null);
-  const [guide, setGuide] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   useEffect(() => { void loadVariants(slug).then(setVariants); }, [slug]);
   useEffect(() => { load(slug).then(d => { setData(d); setArrived(d?.arrivedAt ?? -1); }, () => setData(null)); }, [slug]);
+  const atPlace = useMemo(() => data && variants ? placeVariants(variants, data.cards, data.progress.order, data.progress.places) : null, [data, variants]);
 
   if (data === undefined) return <main class="screen stack"><Skeleton h={40} w="60%" /><Skeleton h={420} r={26} /></main>;
   if (!data) return <main class="screen stack"><EmptyState icon={<MapIcon />} title="Diese Reise gibt es nicht" text="Wähle eine Eröffnung auf „Heute“." action={<Button variant="primary" onClick={() => navigate("home")}>Zurück zu Heute</Button>} /></main>;
@@ -69,7 +70,6 @@ export function JourneyScreen() {
     <header class="journey__top">
       <button type="button" class="journey__back" aria-label="Zurück zu Heute" onClick={() => navigate("home")}><ChevronLeft aria-hidden="true" /></button>
       <div><h1 class="journey__title">{journey.title} {journey.side}</h1><p class="journey__sub">{journey.from}: {p.reached} von {n} Orten</p></div>
-      {variants && <button type="button" class="journey__guide" onClick={() => setGuide(true)}><BookOpen aria-hidden="true" />Varianten</button>}
     </header>
     <div class="journey__scroll" ref={scroller}>
       <div class="journey__map">
@@ -103,12 +103,14 @@ export function JourneyScreen() {
         <Button variant="primary" size="lg" block icon={<Play />} onClick={() => void startTraining()}>Training starten</Button>
       </>}
     </section>
-    {guide && variants && <Sheet open onClose={() => setGuide(false)} title="Varianten"><VariantGuide data={variants} /></Sheet>}
-    {sheet !== null && <PlaceSheet journey={journey} progress={p} index={sheet} onClose={() => setSheet(null)} />}
+    {sheet !== null && <PlaceSheet journey={journey} progress={p} index={sheet} variants={atPlace?.[sheet] ?? []}
+      orientation={slug.endsWith("-black") ? "black" : "white"} onClose={() => setSheet(null)} />}
   </main>;
 }
 
-function PlaceSheet({ journey, progress: p, index, onClose }: { journey: JourneyData; progress: JourneyProgress; index: number; onClose: () => void }) {
+function PlaceSheet({ journey, progress: p, index, variants, orientation, onClose }: {
+  journey: JourneyData; progress: JourneyProgress; index: number; variants: PlaceVariant[]; orientation: Side; onClose: () => void;
+}) {
   const place = journey.places[index], info = p.places[index], done = reachedState(info.status);
   const text: Record<PlaceStatus, string> = {
     learned: "Erreicht: Alle Karten dieser Etappe kennst du.", solid: "Sitzt: Du kannst die Karten dieser Etappe sicher.",
@@ -117,11 +119,11 @@ function PlaceSheet({ journey, progress: p, index, onClose }: { journey: Journey
     locked: `Öffnet sich ab Spielstärke ${info.unlockAt}, oder wenn du alles andere gelernt hast.`,
   };
   return <Sheet open onClose={onClose} title={place.name}>
-    <div class="jsheet jmap" data-journey={journey.theme ?? ""}>
-      <div dangerouslySetInnerHTML={{ __html: placeArt(journey, index, done) }} />
+    <div class={`jsheet jmap${variants.length ? " jsheet--compact" : ""}`} data-journey={journey.theme ?? ""}>
+      <div class="jsheet__frame" dangerouslySetInnerHTML={{ __html: placeArt(journey, index, done) }} />
       <p class="jsheet__state">{text[info.status]}</p>
       <h3>{done ? "Hier hast du gelernt" : "Auf dem Weg lernst du"}</h3>
-      <ul>{info.learn.map(l => <li key={l}>{l}</li>)}</ul>
+      {variants.length ? <PlaceVariants items={variants} orientation={orientation} /> : <ul>{info.learn.map(l => <li key={l}>{l}</li>)}</ul>}
       {done && <p>{place.fact}</p>}
     </div>
   </Sheet>;
