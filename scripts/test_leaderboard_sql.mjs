@@ -141,6 +141,8 @@ const past = async (p, tier, points, grp = 1) => db.query(
   [shift(-7), p.id, tier, grp, points]);
 const bronze = [];
 for (let i = 0; i < 8; i++) { const p = await mk(`Bronze${i}`, 1); bronze.push(p); await past(p, 1, 80 - i * 10); }
+const versteckt = await mk("BronzeX", 1); await past(versteckt, 1, 100);   // ausgeblendet: zählt nicht mit
+await db.query("update public.lb_players set hidden = true where id = $1", [versteckt.id]);
 const diamant = [];
 for (let i = 0; i < 4; i++) { const p = await mk(`Diamant${i}`, 4); diamant.push(p); await past(p, 4, 40 - i * 10); }
 const holz = [];
@@ -153,6 +155,7 @@ const tiers = async list => (await db.query("select league_tier from public.lb_p
 assert.deepEqual(await tiers(bronze), [2, 2, 1, 1, 1, 1, 0, 0], "8 Spieler: je 2 auf und ab");
 assert.deepEqual(await tiers(diamant), [4, 4, 4, 3], "Diamant: kein Aufstieg");
 assert.deepEqual(await tiers(holz), [1, 0, 0, 0], "Holz: kein Abstieg");
+assert.deepEqual(await tiers([versteckt]), [1], "Ausgeblendete bleiben in ihrer Stufe");
 await status(bronze[7]); await status(holz[0]);           // zweiter Aufruf ändert nichts
 assert.deepEqual(await tiers(bronze), [2, 2, 1, 1, 1, 1, 0, 0]);
 assert.equal((await db.query("select count(*)::int as n from public.league_weeks")).rows[0].n, 1);
@@ -168,6 +171,15 @@ assert.deepEqual((await db.query("select grp, count(*)::int as n from public.lea
 const g1 = await stand(many[0]);
 assert.equal(g1.length, 20);
 assert.deepEqual(g1.filter(r => r.zone === "up").length, 5); assert.deepEqual(g1.filter(r => r.zone === "down").length, 5);
+// Mitten in der Woche ausgeblendet: für die Gruppe unsichtbar, die Plätze rücken nach
+await db.query("update public.lb_players set hidden = true where id = $1", [many[19].id]);
+const g2 = await stand(many[0]);
+assert.equal(g2.length, 19);
+assert.ok(!g2.some(r => r.name === "Viele19"));
+assert.deepEqual(g2.slice(0, 2).map(r => [r.rank, r.name]), [[1, "Viele18"], [2, "Viele17"]]);
+assert.equal(g2.filter(r => r.zone === "up").length, 4, "Zone aus 19 Spielern");
+await db.query("update public.lb_players set age_confirmed_at = null where id = $1", [many[18].id]);
+assert.ok(!(await stand(many[0])).some(r => r.name === "Viele18"), "nicht bestätigte ebenso");
 // Alte Wochen werden gelöscht; Austragen löscht auch die Liga-Zeilen
 await db.query("insert into public.league_members (week, player_id, tier, grp) values ($1, $2, 0, 1)", [shift(-35), holz[1].id]);
 await status(holz[1]);

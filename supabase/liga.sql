@@ -43,7 +43,10 @@ create or replace view public.league_ranked with (security_invoker = true) as
   select m.*,
          (row_number() over (partition by m.week, m.tier, m.grp order by m.points desc, m.joined_at asc, m.player_id))::int as rk,
          (count(*) over (partition by m.week, m.tier, m.grp))::int as size
-  from public.league_members m;
+  from public.league_members m
+  join public.lb_players p on p.id = m.player_id
+  -- Ausgeblendete und nicht bestätigte Spieler zählen nicht: unsichtbar, ohne Platz und ohne Einfluss auf Auf- und Abstieg.
+  where not p.hidden and p.age_confirmed_at is not null;
 revoke all on public.league_ranked from anon, authenticated;
 
 -- Wochenwechsel für alle abgeschlossenen Wochen, genau einmal je Woche. Nur intern aufrufbar.
@@ -64,13 +67,14 @@ begin
     where m.week < league_week() and not exists (select 1 from league_weeks w where w.week = m.week)
     order by m.week
   loop
+    update league_members set result = 0 where week = v_week;   -- wer nicht gewertet wird (z. B. ausgeblendet), bleibt
     update league_members m set result = case
         when r.rk <= league_zone(r.size) and r.tier < 4 then 1
         when r.rk > r.size - league_zone(r.size) and r.tier > 0 then -1
         else 0 end
       from league_ranked r
       where r.week = v_week and m.week = v_week and m.player_id = r.player_id;
-    update lb_players p set league_tier = greatest(0, least(4, m.tier + m.result))
+    update lb_players p set league_tier = greatest(0, least(4, m.tier + coalesce(m.result, 0)))
       from league_members m where m.week = v_week and m.player_id = p.id;
     insert into league_weeks (week) values (v_week) on conflict do nothing;
   end loop;
