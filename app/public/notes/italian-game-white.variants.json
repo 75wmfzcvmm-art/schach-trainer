@@ -122,7 +122,7 @@
       "worum": "Schwarz zieht den h-Bauern und verhindert so deinen Springerzug nach g5. Dafür verliert er Zeit.",
       "ziel": "Nutz die Zeit: Öffne sofort mit dem d-Bauern die Mitte und rochiere. Deine Figuren sind dann schneller als die schwarzen.",
       "gegner": "Schwarz will in Ruhe aufholen und den König in Sicherheit bringen.",
-      "falle": "Schlägt Schwarz mit dem Bauern auf c3, opfere den Läufer auf f7. Nach dem Schach deiner Dame auf d5 holst du den Läufer c5 zurück."
+      "falle": "Stellt Schwarz nach 4.d4 exd4 5.0-0 den Läufer nach c5 und schlägt nach 6.c3 auf c3, opfere den Läufer auf f7. Nach dem Schach deiner Dame auf d5 holst du dir den Läufer c5."
     },
     {
       "id": "bauer-d6",
