@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/preact";
+import { render, screen } from "@testing-library/preact";
+import { act } from "preact/test-utils";
 import { beforeEach, expect, test, vi } from "vitest";
 import { resetDb } from "../src/data/db";
 import { extras, visibleView } from "../src/ui/features";
@@ -8,6 +9,8 @@ import { SettingsScreen } from "../src/ui/screens/Settings";
 import { ProgressView, type ProgressData } from "../src/ui/screens/Progress";
 import { TrainActions } from "../src/ui/screens/train/TrainActions";
 import { trainDeps } from "../src/ui/training";
+import { useRescue } from "../src/ui/screens/train/useRescue";
+import type { TrainDeps } from "../src/ui/screens/train/types";
 import { CardSession } from "../src/core/session";
 import type { Card } from "../src/core/types";
 import example from "../../schema/fixtures/example-pack.json";
@@ -55,10 +58,44 @@ test("Fortschritt ohne Sammlung", () => {
   expect(screen.queryByText(/Sammelalbum|Truhe|Blitze/)).toBeNull();
 });
 
-test("Training ohne Blitze und Skins, Serienschutz bleibt", async () => {
+test("Training ohne Blitze, Skins und Serienschutz", async () => {
   const deps = await trainDeps();
-  expect([deps.initialBalance, deps.credit, deps.skinsWorn]).toEqual([undefined, undefined, undefined]);
-  expect(deps.shields).toBeDefined();
+  expect([deps.initialBalance, deps.credit, deps.skinsWorn, deps.shields]).toEqual([undefined, undefined, undefined, undefined]);
+});
+
+test("Serienschutz ist ohne Spielkram weg: kein Schild, kein Video, kein Blatt", () => {
+  const onVideo = vi.fn();
+  const { container } = render(<HomeView data={{ ...home, streak: 4, freezes: 2, combo: 5, shields: 2, canVideo: true }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onVideo={onVideo} />);
+  expect(screen.queryByText(/Serienschutz/)).toBeNull();
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.queryByRole("button", { name: /Ansehen|Video/ })).toBeNull();
+  expect(container.querySelector(".home__schutz-badge, .streak__schutz, .video-zeile")).toBeNull();
+  expect(screen.queryByRole("button", { name: /Karten in Folge|Tage in Folge/ })).toBeNull();
+  expect(screen.getByRole("img", { name: "4 Tage in Folge" }).textContent).toContain("Tage in Folge");
+  expect(screen.getByRole("img", { name: "×5 Karten in Folge richtig" }).textContent).toContain("×5");
+});
+
+test("Serienschutz-Abzeichen: Gesamtes Fortschritts-Kalender ohne Legende, Zelle „ausgelassen“", () => {
+  const data = {
+    streak: 3, solvedDays: 1, mastered: 0, total: 1, forecast: [], today: new Date(2026, 11, 10), entries: [],
+    grid: [[{ day: "2026-12-09", state: "frozen" }]],
+    review: { tage: [], trainingTage: 0, geloest: 0, neuGemeistert: 0, blitze: 0, staerksteEroeffnung: null, trainingTageVorwoche: 0, blitzeVorwoche: 0 },
+    chest: { days: 0, need: 5, ready: false, opened: false }, album: { filled: 0, total: 0 },
+  } as unknown as ProgressData;
+  render(<ProgressView data={data} onBack={vi.fn()} onReload={vi.fn()} />);
+  expect(screen.queryByText("Serienschutz")).toBeNull();
+  expect(screen.getByRole("img", { name: /ausgelassen/ })).toBeTruthy();
+  expect(screen.queryByRole("img", { name: /Serienschutz/ })).toBeNull();
+});
+
+test("Ohne Spielkram reißt die Serie ohne Rettungs-Banner", () => {
+  const deps = { shields: undefined, onCombo: vi.fn() } as unknown as TrainDeps;
+  const out: { r?: ReturnType<typeof useRescue> } = {};
+  function Probe() { out.r = useRescue(deps, vi.fn(), { current: 0 }, { current: 0 }); return null; }
+  render(<Probe />);
+  act(() => out.r!.breakSeries(7));
+  expect(out.r!.rescue).toBeNull();
+  expect(out.r!.canShieldVideo).toBe(false);
 });
 
 test("gelöste Falle ohne „Freund herausfordern“", () => {
@@ -71,13 +108,10 @@ test("gelöste Falle ohne „Freund herausfordern“", () => {
   expect(screen.getByRole("button", { name: "Weiter" })).toBeTruthy();
 });
 
-test("Serienschutz-Blatt der Serie ohne Blitz-Wörter", () => {
+test("Kein Erklärblatt zur Serie ohne Spielkram", () => {
   render(<HomeView data={{ ...home, combo: 5, shields: 2 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  fireEvent.click(screen.getByRole("button", { name: "5 Karten in Folge richtig, 2 Serienschutz" }));
-  const dialog = screen.getByRole("dialog", { name: "Serienschutz für deine Serie" });
-  expect(dialog.textContent).not.toMatch(/Blitz/);
-  expect(screen.getByText("Deine Serie: ×5 in Folge")).toBeTruthy();
-  expect(screen.getByText(/dann bleibt deine Serie\.$/)).toBeTruthy();
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(screen.queryByText(/Blitz/)).toBeNull();
 });
 
 test("Settings: Sicherung ohne Rangliste-Hinweis", async () => {
@@ -87,14 +121,14 @@ test("Settings: Sicherung ohne Rangliste-Hinweis", async () => {
 
 test("Tage-Serie immer sichtbar, auch am ersten Tag und bei 0, mit sichtbarem Text", () => {
   render(<HomeView data={{ ...home, streak: 0, firstDay: true }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  const flamme = screen.getByRole("button", { name: /Tage in Folge/ });
+  const flamme = screen.getByRole("img", { name: /Tage in Folge/ });
   expect(flamme.textContent).toContain("Tage in Folge");
   expect(screen.getByText("Tage in Folge")).toBeTruthy();
 });
 
 test("Tage-Serie bei einem Tag: „Tag in Folge“", () => {
   render(<HomeView data={{ ...home, streak: 1 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  const flamme = screen.getByRole("button", { name: /Tag in Folge/ });
+  const flamme = screen.getByRole("img", { name: /Tag in Folge/ });
   expect(flamme.textContent).toContain("Tag in Folge");
   expect(screen.getByText("Tag in Folge")).toBeTruthy();
 });
@@ -103,11 +137,11 @@ test("Multiplikator sitzt genau einmal neben „Training starten“, auch bei ×
   for (const data of [{ ...home, combo: 0 }, { ...home, combo: 6, shields: 1, firstDay: true }]) {
     const { unmount } = render(<HomeView data={data} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
     const start = screen.getByRole("button", { name: /Training starten/ });
-    const serien = screen.getAllByRole("button", { name: /Karten in Folge richtig/ });
+    const serien = screen.getAllByRole("img", { name: /Karten in Folge richtig/ });
     expect(serien).toHaveLength(1);
     expect(start.contains(serien[0])).toBe(false);
     expect(start.parentElement!.contains(serien[0])).toBe(true);
-    expect(start.parentElement!.querySelectorAll("button")).toHaveLength(2);
+    expect(start.parentElement!.querySelectorAll("button")).toHaveLength(1);
     unmount();
   }
 });
@@ -115,14 +149,14 @@ test("Multiplikator sitzt genau einmal neben „Training starten“, auch bei ×
 test("Multiplikator neben „Noch N neue Karten lernen“", () => {
   render(<HomeView data={{ ...home, due: 0, fresh: 0, unseen: 30, combo: 3 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
   const weiter = screen.getByRole("button", { name: /neue Karten lernen/ });
-  const serien = screen.getAllByRole("button", { name: /Karten in Folge richtig/ });
+  const serien = screen.getAllByRole("img", { name: /Karten in Folge richtig/ });
   expect(serien).toHaveLength(1);
   expect(weiter.parentElement!.contains(serien[0])).toBe(true);
 });
 
 test("Multiplikator in der Karte, wenn alles erledigt ist", () => {
   render(<HomeView data={{ ...home, due: 0, fresh: 0, unseen: 0, combo: 2 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  expect(screen.getAllByRole("button", { name: /Karten in Folge richtig/ })).toHaveLength(1);
+  expect(screen.getAllByRole("img", { name: /Karten in Folge richtig/ })).toHaveLength(1);
 });
 
 test("Mit „Spielkram“ bleibt der Multiplikator im Kopf", () => {

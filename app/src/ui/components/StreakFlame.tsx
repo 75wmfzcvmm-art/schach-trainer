@@ -13,9 +13,10 @@ export function FlameIcon() {
   );
 }
 
-export function StreakFlame({ days, badge }: { days: number; badge?: number }) {
+/** `decorative`: der Umschlag trägt den Namen (z. B. Startseite), die Flamme selbst bleibt unbeschriftet. */
+export function StreakFlame({ days, badge, decorative }: { days: number; badge?: number; decorative?: boolean }) {
   return (
-    <span class={`streak ${days ? "" : "streak--off"}`} role="img" aria-label={`Serie: ${days} Tage`}>
+    <span class={`streak ${days ? "" : "streak--off"}`} role={decorative ? undefined : "img"} aria-label={decorative ? undefined : `Serie: ${days} Tage`} aria-hidden={decorative || undefined}>
       <span class="streak__flamme">
         <FlameIcon />
         {badge !== undefined && badge > 0 && <span class="streak__schutz num" aria-hidden="true">{badge}</span>}

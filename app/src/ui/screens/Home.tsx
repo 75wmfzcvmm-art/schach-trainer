@@ -93,13 +93,12 @@ export function backupDue(lastBackup: string | undefined, firstDay: string | und
 /** Geschätzte Zeit je Karte: die meisten sitzen beim ersten Versuch, manche brauchen Wiederholungen. */
 export const greeting = (h: number) => (h >= 4 && h < 11 ? "Guten Morgen" : h >= 11 && h < 18 ? "Hallo" : "Guten Abend");
 
-/** Multiplikator (Karten in Folge) als Knopf in der Trainingskarte; öffnet das Serienschutz-Blatt. */
-function SerieKarte({ combo, shields, onOpen }: { combo: number; shields: number; onOpen: () => void }) {
+/** Multiplikator (Karten in Folge) neben dem Trainingsknopf – reine Anzeige ohne Spielkram. */
+function SerieKarte({ combo }: { combo: number }) {
   return (
-    <button type="button" class={`combo-home combo-home--karte ${combo === 0 ? "combo-home--leer" : ""}`} aria-label={`${combo} Karten in Folge richtig, ${shields} Serienschutz`} title="Karten in Folge richtig – ein Fehler setzt sie zurück" onClick={onOpen}>
+    <span class={`combo-home combo-home--karte ${combo === 0 ? "combo-home--leer" : ""}`} role="img" aria-label={`×${combo} Karten in Folge richtig`} title="Karten in Folge richtig – ein Fehler setzt sie zurück">
       <span class="num" aria-hidden="true">×{combo}</span>
-      {shields > 0 && <span class="home__schutz-badge num" aria-hidden="true">{shields}</span>}
-    </button>
+    </span>
   );
 }
 
@@ -116,7 +115,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
   const more = moreCount(data.newPerDay);
   const serieWort = data.streak === 1 ? "Tag in Folge" : "Tage in Folge";
   // Ohne Spielkram steht der Multiplikator neben dem Trainingsknopf (genau einmal), mit Spielkram bleibt er im Kopf
-  const serie = !extras.on ? <SerieKarte combo={combo} shields={shields} onOpen={() => setSchutzSheet("blitz")} /> : null;
+  const serie = !extras.on ? <SerieKarte combo={combo} /> : null;
   const goCls = serie ? "train-row__go" : undefined;
   const zeile = (knopf: ComponentChildren) => serie ? <div class="train-row">{knopf}{serie}</div> : knopf;
   const hero = data.active.length === 0 ? (
@@ -159,10 +158,15 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
           <h1 class="title-xl">Heute</h1>
         </div>
         {(!neu || !extras.on) && <div class="row home__badges">
-          <button type="button" class="home__flamme" aria-label={extras.on ? `${data.streak} Tage Serie, ${freezes} Serienschutz` : `${data.streak} ${serieWort}, ${freezes} Serienschutz`} title="Serienschutz für deine Tage-Serie: rettet deine Serie, wenn du einen Tag verpasst" onClick={() => setSchutzSheet("tag")}>
-            <StreakFlame days={data.streak} badge={freezes} />
-            {!extras.on && <>{" "}<span class="home__serie-text">{serieWort}</span></>}
-          </button>
+          {extras.on ? (
+            <button type="button" class="home__flamme" aria-label={`${data.streak} Tage Serie, ${freezes} Serienschutz`} title="Serienschutz für deine Tage-Serie: rettet deine Serie, wenn du einen Tag verpasst" onClick={() => setSchutzSheet("tag")}>
+              <StreakFlame days={data.streak} badge={freezes} />
+            </button>
+          ) : (
+            <span class="home__flamme" role="img" aria-label={`${data.streak} ${serieWort}`}>
+              <StreakFlame days={data.streak} decorative />{" "}<span class="home__serie-text" aria-hidden="true">{serieWort}</span>
+            </span>
+          )}
           {extras.on && !neu && <button type="button" class={`combo-home ${combo === 0 ? "combo-home--leer" : ""}`} aria-label={`${combo} Karten in Folge richtig, ${shields} Serienschutz`} title="Karten in Folge richtig – ein Fehler setzt sie zurück" onClick={() => setSchutzSheet("blitz")}>
             <span class="num" aria-hidden="true">×{combo}</span>
             {shields > 0 && <span class="home__schutz-badge num" aria-hidden="true">{shields}</span>}
@@ -182,7 +186,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
       {hero}
       {extras.on && data.quests && !neu && <Tagesaufgaben quests={data.quests} onClaim={onClaim} />}
       {extras.on && data.chest && data.chest.ready && !data.chest.opened && <Truhe status={data.chest} onReload={onReload} />}
-      {data.canVideo && !neu && shields === 0 && onVideo && (
+      {extras.on && data.canVideo && !neu && shields === 0 && onVideo && (
         <div class="video-zeile">
           <Shield class="video-zeile__schild" aria-hidden="true" />
           <span class="grow">Serienschutz holen – kurzes Video</span>
@@ -219,7 +223,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         </section>
       )}
       {selectedStation && <StationSheet entry={selectedStation.entry} station={selectedStation.entry.path!.stations[selectedStation.index]} onClose={() => setSelectedStation(null)} />}
-      {schutzSheet === "tag" && (
+      {extras.on && schutzSheet === "tag" && (
         <Sheet open onClose={() => setSchutzSheet(null)} title="Serienschutz für deine Tage-Serie">
           <div class="path-sheet">
             <p>Deine Serie: {data.streak} Tage</p>
@@ -229,7 +233,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
           </div>
         </Sheet>
       )}
-      {schutzSheet === "blitz" && (
+      {extras.on && schutzSheet === "blitz" && (
         <Sheet open onClose={() => setSchutzSheet(null)} title={extras.on ? "Serienschutz für deine Blitz-Serie" : "Serienschutz für deine Serie"}>
           <div class="path-sheet">
             <p>Deine Serie: ×{combo} in Folge</p>
@@ -246,12 +250,12 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
 async function loadHome(): Promise<HomeData> {
   // Karten und Lernstände nur einmal lesen (bei vielen Paketen spürbar auf dem iPhone)
   // Verpasste Tage zuerst mit Serienschutz auffüllen, damit die Serie richtig angezeigt wird
-  const saved = await useFreezes(new Date());
+  const saved = extras.on ? await useFreezes(new Date()) : 0;
   if (saved) toast(saved === 1 ? "Dein Serienschutz hat deine Serie gerettet." : `${saved} Serienschutz haben deine Serie gerettet.`);
   const [cards, states, settings, extra, streak, lastBackup, progress, daily, freezes, shields, combo, lessonsDone, tempo, canVideo, quests] = await Promise.all([
     getCards(), getStates(), loadSettings(), extraToday(), currentStreak(), getMeta<string>("lastBackup"), getMeta<Progress>("progress"),
-    dailyProgress(new Date()), freezeCount(), loadShields(), loadCombo(), loadLessonsDone(),
-    loadTempo(), canEarnShieldByVideo(new Date()), loadQuests(new Date()).catch(() => null),
+    dailyProgress(new Date()), extras.on ? freezeCount() : Promise.resolve(0), extras.on ? loadShields() : Promise.resolve(0), loadCombo(), loadLessonsDone(),
+    loadTempo(), extras.on ? canEarnShieldByVideo(new Date()) : Promise.resolve(false), loadQuests(new Date()).catch(() => null),
   ]);
   const chest = await chestStatus(new Date(), progress ?? { days: [] });
   const journeys = await loadJourneyMemory();

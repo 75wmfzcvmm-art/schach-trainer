@@ -38,6 +38,8 @@ export interface ProgressData {
 
 const WEEKDAY = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const CELL_TEXT: Record<Cell["state"], string> = { played: "trainiert", frozen: "Serienschutz", missed: "nicht trainiert", future: "kommt noch" };
+/** Ohne Spielkram gibt es keinen Serienschutz: gerettete Tage gelten als ausgelassen. */
+const cellText = (state: Cell["state"]) => (state === "frozen" && !extras.on ? "ausgelassen" : CELL_TEXT[state]);
 const STAGE_ORDER: [Stage, string][] = [["mastered", "gemeistert"], ["solid", "sitzen"], ["learning", "lernen"], ["new", "neu"]];
 
 function dayLabel(i: number, today: Date): string {
@@ -99,11 +101,11 @@ export function ProgressView({ data, onBack, onReload }: { data: ProgressData; o
         <h2 class="eyebrow">Letzte 4 Wochen</h2>
         <div class="cal">
           {["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(d => <span class="faint cal__head">{d}</span>)}
-          {data.grid.flat().map(c => <span class={`cal__cell cal__cell--${c.state}`} role="img" aria-label={`${shortDate(c.day)}: ${CELL_TEXT[c.state]}`} />)}
+          {data.grid.flat().map(c => <span class={`cal__cell cal__cell--${c.state}`} role="img" aria-label={`${shortDate(c.day)}: ${cellText(c.state)}`} />)}
         </div>
         <div class="row cal__legend faint">
           <span><i class="cal__cell cal__cell--played" /> trainiert</span>
-          <span><i class="cal__cell cal__cell--frozen" /> Serienschutz</span>
+          {extras.on && <span><i class="cal__cell cal__cell--frozen" /> Serienschutz</span>}
           <span><i class="cal__cell cal__cell--missed" /> ausgelassen</span>
         </div>
       </section>
