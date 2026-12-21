@@ -1,5 +1,6 @@
 import { ChevronLeft, Dumbbell, Swords } from "lucide-preact";
 import { safeGameUrl } from "../../core/links";
+import { germanName } from "../../core/names";
 import { useEffect, useState } from "preact/hooks";
 import { logView } from "../../core/practiceLog";
 import { mistakeRows, mistakeStats, mistakeSummary, type MistakeRow } from "../../core/mistakes";
@@ -37,9 +38,9 @@ export function MyMistakesView({ rows, onBack, onTrain }: ViewProps) {
         <div class="panel mistake-list">
           {rows.map(({ card, stage, lastGameUrl }) => (
             <div class="mistake-row row" key={card.id}>
-              <MiniBoard moves={card.history} orientation={card.side} label={`Stellung ${card.variation || card.openingName}`} size={72} />
+              <MiniBoard moves={card.history} orientation={card.side} label={`Stellung ${germanName(card.variation || card.openingName)}`} size={72} />
               <div class="grow stack stack--sm">
-                <strong>{card.variation || card.openingName}</strong>
+                <strong>{germanName(card.variation || card.openingName)}</strong>
                 <span class="faint">{mistakeSummary(card)}</span>
                 <span class="row">
                   <span class={`chip ${STAGE_CHIP[stage]}`}>{STAGE_LABEL[stage]}</span>

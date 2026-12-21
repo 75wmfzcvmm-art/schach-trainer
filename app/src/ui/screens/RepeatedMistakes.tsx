@@ -2,6 +2,7 @@ import { ChevronLeft, Search, Square } from "lucide-preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { GameSummary } from "../../core/chesscom";
 import { findRepeatedMistakes, mistakeSummary, summaryText } from "../../core/mistakes";
+import { germanName } from "../../core/names";
 import type { Card } from "../../core/types";
 import { Button } from "../components/Button";
 import { Coach } from "../components/Coach";
@@ -59,7 +60,7 @@ export function RepeatedMistakes({ games, onBack }: { games: GameSummary[]; onBa
       {cards.length > 0 && (
         <div class="panel stack--sm stack">
           {cards.map(c => (
-            <div class="found-card"><strong>{c.variation}</strong><span class="faint">{mistakeSummary(c)}</span></div>
+            <div class="found-card"><strong>{germanName(c.variation)}</strong><span class="faint">{mistakeSummary(c)}</span></div>
           ))}
           <p class="faint">Die Karten sind gespeichert und kommen unter „Meine Fehler“ ins Training.</p>
         </div>
