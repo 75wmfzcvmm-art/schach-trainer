@@ -6,6 +6,7 @@ import type { Card } from "./types";
 import { RARE, selectable, stationNames, stationRanks, stationUnlock } from "./path";
 import { motifInRange } from "./strength";
 import { DUE_LIMIT, newCardsPerDay, trickShare, type Tempo } from "./adapt";
+import { byLength } from "./sessionPlan";
 
 export { matchesSelection } from "./path";
 
@@ -49,7 +50,7 @@ export function buildSession(now: Date, cards: Card[], states: Map<string, CardS
   for (const c of pool) if (c.baseId && sameDay(states.get(c.id)?.last_review, now)) busy.add(group(c));
   for (const c of due) if (c.baseId) busy.add(group(c));
 
-  // Je Eröffnung die aktuelle Station des Wegs zuerst (stabile Sortierung: innerhalb einer Station Paketreihenfolge)
+  // Je Eröffnung die aktuelle Station des Wegs zuerst, innerhalb einer Station die kürzesten Karten
   const ranks = stationRanks(cards, s);
   const names = stationNames(cards, s);
   const rank = (c: Card) => ranks.get(c.id) ?? Number.MAX_SAFE_INTEGER;
@@ -63,7 +64,7 @@ export function buildSession(now: Date, cards: Card[], states: Map<string, CardS
   const ordered = [...fresh].filter(canIntroduce).sort((a, b) => {
     if (a.type === "motif" && b.type === "motif" && a.rating !== undefined && b.rating !== undefined)
       return Math.abs(a.rating - (s.strength + 50)) - Math.abs(b.rating - (s.strength + 50));
-    return rank(a) - rank(b);
+    return rank(a) - rank(b) || byLength(a, b);
   });
   const bases = interleave(ordered.filter(c => !c.baseId));
   const works = interleave(ordered.filter(c => c.baseId && c.works));

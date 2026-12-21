@@ -280,3 +280,14 @@ describe("path order", () => {
     expect(buildSession(NOW, [...a, ...b], new Map(), s).map(c => c.entry)).toEqual(["italian-game-white", "slav-defense-black"]);
   });
 });
+
+test("neue Karten: innerhalb einer Station kommen die kürzesten zuerst (Vorspiel + Aufbauzug + Lösung)", () => {
+  const plies = (k: number) => Array.from({ length: k }, () => "e2e4");
+  const long = card({ history: plies(11), setupMove: "e2e4", solution: plies(5) });
+  const line = card({ type: "line", solution: plies(15) });
+  const short = card({ history: plies(5), setupMove: "e2e4", solution: plies(3) });
+  const sameLength = card({ history: plies(3), solution: plies(12) });
+  const picked = buildSession(NOW, [long, line, sameLength, short], new Map(), S);
+  // Bei gleicher Gesamtlänge weniger Vorspiel zuerst (Linie ab Zug 1 vor Falle)
+  expect(picked.map(c => c.id)).toEqual([short.id, line.id, sameLength.id, long.id]);
+});

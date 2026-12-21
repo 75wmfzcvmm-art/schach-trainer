@@ -18,3 +18,14 @@ test("the shortest new card opens, but no puzzle and no trick card", () => {
   expect(plan.closing).toBeUndefined();
 });
 test("wrong due card is unsafe; if no new cards order remains", () => { const cards = [card("a"), card("b"), card("c"), card("d")]; expect(planSession(cards, new Map(cards.map(c => [c.id, state(8, "wrong")])), now)).toEqual({ cards, encore: true }); });
+test("the replay counts: a short solution after a long history is not the easy start", () => {
+  const deep = card("a", { history: Array.from({ length: 11 }, () => "e2e4"), solution: ["e2e4", "e7e5", "g1f3"] });
+  const early = card("b", { history: ["e2e4"], solution: ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"] });
+  const cards = [deep, early, card("c", { works: false }), card("d", { type: "motif" })];
+  expect(planSession(cards, new Map(), now).openingId).toBe("b");
+});
+test("same length: the line from move one opens, not the trap after a replay", () => {
+  const trap = card("a", { history: ["e2e4", "e7e5", "g1f3"], solution: ["e2e4"] });
+  const line = card("b", { type: "line", solution: ["e2e4", "e7e5", "g1f3", "b8c6"] });
+  expect(planSession([trap, line, card("c", { works: false }), card("d", { type: "motif" })], new Map(), now).openingId).toBe("b");
+});

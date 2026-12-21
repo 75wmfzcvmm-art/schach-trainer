@@ -5,6 +5,12 @@ import type { Card } from "./types";
 export const PLAN_MIN_CARDS = 4;
 export interface SessionPlan { cards: Card[]; openingId?: string; closing?: Card; encore: boolean }
 
+/** Kürzere Karten zuerst: alle Halbzüge (Vorspiel, Aufbauzug, Lösung), bei Gleichstand weniger Vorspiel (Linie ab Zug 1 zuerst). */
+export function byLength(a: Card, b: Card): number {
+  const plies = (c: Card) => c.history.length + (c.setupMove ? 1 : 0) + c.solution.length;
+  return plies(a) - plies(b) || b.solution.length - a.solution.length;
+}
+
 /** Sicher: heute fällig, zuletzt nicht falsch; die stabilste Karte zuerst. */
 export function safeCards(cards: Card[], states: Map<string, CardState>, now: Date): Card[] {
   return cards.map((card, index) => ({ card, index, state: states.get(card.id) }))
@@ -23,7 +29,7 @@ export function planSession(cards: Card[], states: Map<string, CardState>, now: 
   }
   const fresh = cards.map((card, index) => ({ card, index }))
     .filter(({ card }) => !states.has(card.id))
-    .sort((a, b) => a.card.solution.length - b.card.solution.length || a.index - b.index);
+    .sort((a, b) => byLength(a.card, b.card) || a.index - b.index);
   // Ein Puzzle oder eine Trick-Karte wäre kein leichter Einstieg.
   const preferred = (fresh.find(({ card }) => card.type !== "motif" && card.works) ?? fresh[0])?.card;
   if (!preferred) return { cards, encore: true };
