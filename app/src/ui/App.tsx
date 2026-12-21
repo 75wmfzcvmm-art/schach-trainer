@@ -30,7 +30,8 @@ import { applyUpdate, needRefresh } from "./update";
 import { lastSummary, lastWay, trainCards, trainDeps } from "./training";
 
 const loadLastWay = async () => lastWay.value;
-import { visibleView } from "./features";
+import { sammlung, visibleView } from "./features";
+import { ErfolgFeier } from "./components/ErfolgFeier";
 
 function TrainScreen() {
   const [deps, setDeps] = useState<TrainDeps | null>(null);
@@ -88,6 +89,7 @@ function Shell() {
                 : view === "journey" ? <JourneyScreen />
                   : <HomeScreen />}
       {tabbed && <TabBar current={view} onSelect={navigate} />}
+      {sammlung.on && <ErfolgFeier />}
       <ToastHost />
     </div>
   );

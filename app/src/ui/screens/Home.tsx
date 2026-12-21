@@ -1,6 +1,8 @@
 import { BookOpen, Check, Download, Play, Shield, Sparkles, ChartNoAxesColumn, Settings } from "lucide-preact";
 import type { ComponentChildren } from "preact";
 import { extras, sammlung } from "../features";
+import { pruefeErfolge } from "../../core/erfolge";
+import { zeigeErfolge } from "../components/ErfolgFeier";
 import { useEffect, useState } from "preact/hooks";
 import { useRefreshOnReturn } from "../refreshOnReturn";
 import { canEarnShieldByVideo, earnShieldByVideo, loadCombo, loadShields } from "../../core/combo";
@@ -290,6 +292,7 @@ export function HomeScreen() {
   const [video, setVideo] = useState(false);
   useEffect(() => {
     loadHome().then(setData);
+    if (sammlung.on) void pruefeErfolge().then(zeigeErfolge).catch(() => undefined);   // z. B. nach Grundlagen oder neuer Eröffnung
     refreshPacks().then(updated => {
       if (!updated.length) return;
       toast("Neue Karten geladen.");

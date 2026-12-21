@@ -1,3 +1,6 @@
+import { ERFOLGE } from "../../core/erfolge";
+import { zeigeErfolge } from "../components/ErfolgFeier";
+import { ErfolgWappen } from "../components/Wappen";
 import { Download, Play, RotateCcw } from "lucide-preact";
 import { BADGES, Badge, type BadgeKind } from "../components/Badge";
 import { Button } from "../components/Button";
@@ -13,6 +16,9 @@ export function Kit() {
   return (
     <main class="screen stack">
       <h1 class="title-xl">Bausteine</h1>
+      <div class="row" style={{ flexWrap: "wrap", gap: "8px" }}>
+        {ERFOLGE.map(d => <button type="button" class="erfolg" aria-label={`Feier zeigen: ${d.name}`} onClick={() => zeigeErfolge([d])}><ErfolgWappen familie={d.familie} stufe={d.stufe} size={56} /></button>)}
+      </div>
       <div class="row kit-characters" style={{ flexWrap: "wrap", gap: "10px" }}>
         {Object.keys(PERSONA_OF).map(slug => <OpeningCharacter slug={slug} color={slug.endsWith("black") ? "black" : "white"} size={84} />)}
       </div>

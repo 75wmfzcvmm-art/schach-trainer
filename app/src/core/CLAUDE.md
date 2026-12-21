@@ -9,6 +9,7 @@ Stand: 2026-12-12. Tests: `app/test/<name>.test.ts`.
 | Engine | `engine.ts` (Stockfish-Worker), `evaluate.ts`, `uci.ts`, `strength.ts` |
 | Rangliste und Konto | `leaderboard.ts` (Alter ab 16, `MIN_AGE`; zwei Listen per `topList(limit, sort)`: "blitze" = insgesamt gesammelt über `lb_report_blitze`, "combo" = meiste Karten in Folge), `league.ts` (Wochenliga: Wochenpunkte = Blitze Mo–So Berlin, gemeldet in `flushCheckIns`), `account.ts`, `sync.ts`, `config.ts` |
 | Sicherung | `backup.ts`, `migrate.ts`, `wipe.ts` |
+| Errungenschaften | `erfolge.ts` (8 Familien, bis 3 Stufen; aus vorhandenen Daten berechnet, Meta `erfolge` = Tag des Erreichens, `besteSerie`; erster Lauf trägt still ein) |
 | Blitze und Shop | `blitze.ts` (Gutschrift wie `entwurf/figuren/blitze.js`, Meta `blitze`), `skins.ts` (Preise, Kaufen, Anlegen, Meta `skins`); beide in der Sicherung; an den Server gehen nur die Summen (gesamt und je Woche) |
 | Ton und Sprache | `voice.ts`, `audio.ts`, `accent.ts`, `names.ts` (deutsche Namen) |
 | Eingabe, Links, Hilfe | `moveInput.ts` (Zug per Tastatur), `links.ts` (nur chess.com/lichess), `problem.ts` (Fehler melden) |

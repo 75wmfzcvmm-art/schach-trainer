@@ -29,6 +29,8 @@ import type { Card } from "../core/types";
 import { getCards, getMeta, getState, getStates, putMeta, putState } from "../data/db";
 import { toast } from "./components/Feedback";
 import { sammlung } from "./features";
+import { merkeSerie, pruefeErfolge } from "../core/erfolge";
+import { zeigeErfolge } from "./components/ErfolgFeier";
 import { navigate } from "./router";
 import type { SessionSummary } from "./screens/SessionDone";
 import { NO_HELP, type TrainDeps } from "./screens/Train";
@@ -179,6 +181,7 @@ export async function trainDeps(): Promise<TrainDeps> {
       wayStart = undefined;
       trainCards.value = null;
       navigate("done");
+      if (sammlung.on) void pruefeErfolge().then(zeigeErfolge).catch(() => undefined);   // Feier über „Sitzung geschafft“
       pushProgress();
       void flushCheckIns().catch(() => undefined);   // Rangliste: gesammelte Blitze nach jeder Runde
     },
@@ -201,6 +204,7 @@ export async function trainDeps(): Promise<TrainDeps> {
     // Skins für die eigenen Figuren: die Seite steht auf der Karte, deshalb hier nur die Auswahl
     skinsWorn: sammlung.on ? skins?.worn : undefined,
     onCombo: combo => {
+      void merkeSerie(combo).catch(() => undefined);
       comboNow = combo;
       void saveCombo(combo).catch(() => undefined);
       if (combo > 0) void reportCombo(combo).catch(() => undefined);

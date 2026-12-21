@@ -6,11 +6,16 @@ import { getCards, getStates } from "../../data/db";
 import { loadSkins } from "../../core/skins";
 import { skinSvg, type SkinId } from "../skins/art";
 import { navigate } from "../router";
-import { FallenSiegel, SeitenSiegel } from "../components/Wappen";
+import { ErfolgWappen, FallenSiegel, SeitenSiegel } from "../components/Wappen";
+import { erfolgeListe, pruefeErfolge, type ErfolgEintrag } from "../../core/erfolge";
+import { zeigeErfolge } from "../components/ErfolgFeier";
+import { zahl } from "../components/Blitz";
 
 export function AlbumScreen() {
   const [pages, setPages] = useState<ReturnType<typeof albumPages> | null>(null);
+  const [erfolge, setErfolge] = useState<ErfolgEintrag[]>([]);
   useEffect(() => {
+    void pruefeErfolge().then(neu => { zeigeErfolge(neu); return erfolgeListe(); }).then(setErfolge).catch(() => undefined);
     void Promise.all([getCards(), getStates(), loadSkins()]).then(([cards, states, skins]) =>
       setPages(albumPages(cards, states, skins.owned)));
   }, []);
@@ -32,6 +37,27 @@ export function AlbumScreen() {
       <div class="album__bar" role="progressbar" aria-label={`Album: ${filled} von ${total}`} aria-valuenow={filled} aria-valuemax={total}>
         <div style={{ transform: `scaleX(${total > 0 ? Math.min(1, filled / total) : 0})` }} />
       </div>
+      {erfolge.length > 0 && (
+        <section class="album__seite">
+          <div class="album__kopf-seite">
+            <h2>Errungenschaften</h2>
+            <span class="stand">{erfolge.filter(e => e.am !== undefined).length} / {erfolge.length}</span>
+          </div>
+          <div class="erfolge__raster">
+            {erfolge.map(({ def, am, wert }) => {
+              const da = am !== undefined;
+              const inhalt = <>
+                <ErfolgWappen familie={def.familie} stufe={def.stufe} gesperrt={!da} />
+                <span class="erfolg__name" aria-hidden="true">{def.name}</span>
+                <span class="erfolg__stand num" aria-hidden="true">{da ? def.text : `${zahl(Math.min(wert, def.ziel))} / ${zahl(def.ziel)}`}</span>
+              </>;
+              return da
+                ? <button key={def.id} type="button" class="erfolg" onClick={() => zeigeErfolge([def])} aria-label={`${def.name}, erreicht – ${def.text}. Feier nochmal zeigen`}>{inhalt}</button>
+                : <div key={def.id} class="erfolg erfolg--gesperrt" role="img" aria-label={`Noch nicht erreicht: ${def.name} – ${def.text}, ${Math.min(wert, def.ziel)} von ${def.ziel}`}>{inhalt}</div>;
+            })}
+          </div>
+        </section>
+      )}
       {pages.map((page, pi) => {
         const voll = page.filled === page.total && page.total > 0;
         const isSkinPage = page.title === "Skins";
