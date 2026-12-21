@@ -722,7 +722,7 @@ describe("Train", () => {
     move("g1f3"); await waitFor(() => expect(movable()).toBe(true));
     move("f1c4");
     fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));
-    expect(await screen.findByText("Italienische Partie: Blackburne-Kostić Gambit")).toBeTruthy();
+    expect(await screen.findByText("Italienische Partie: Blackburne-Kostić-Gambit")).toBeTruthy();
     await waitFor(() => expect(movable()).toBe(true));
     move("f3d4"); await waitFor(() => expect(movable()).toBe(true)); move("e1g1");
     fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));
