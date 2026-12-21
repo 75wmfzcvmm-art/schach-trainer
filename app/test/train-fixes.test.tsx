@@ -93,13 +93,14 @@ describe("Fehler aus dem Rundgang", () => {
     await waitFor(() => expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/Zweite Karte/));
   });
 
-  test("lösender Zug: nur der Erfolgston; nach gezeigter Lösung kein Erfolgston", async () => {
+  test("lösender Zug: nur der Erfolgston (bei Falle „trap“); nach gezeigter Lösung kein Erfolgston", async () => {
     sounds.length = 0;
     render(<Train cards={[trap]} deps={deps()} />);
     await solve();
     await screen.findByRole("button", { name: "Weiter" });
     expect(sounds.slice(-2)).not.toContain("move");
-    expect(sounds.at(-1)).toBe("correct");
+    // Falle gelöst: der Fallenschlag ersetzt den Erfolgston (falle.test.tsx).
+    expect(sounds.at(-1)).toBe("trap");
   });
 
   test("nach gezeigter Lösung und Nachspielen kein Erfolgston", async () => {

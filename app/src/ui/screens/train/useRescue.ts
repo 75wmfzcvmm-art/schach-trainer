@@ -67,8 +67,7 @@ export function useRescue(
     setCombo(0);
     deps.onCombo?.(0);
     if (rescueTimer.current) { clearTimeout(rescueTimer.current); rescueTimer.current = null; }
-    // Ohne Serienschutz (deps.shields fehlt) kein Rettungs-Banner
-    setRescue(deps.shields && lost >= MIN_RESCUE_COMBO ? { lost } : null);
+    setRescue(lost >= MIN_RESCUE_COMBO ? { lost } : null);
   }
 
   useEffect(() => () => {

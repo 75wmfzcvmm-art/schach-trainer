@@ -22,3 +22,4 @@ Stand: 2026-12-12. Tests: `app/test/<name>.test.ts`.
 Die 30-Tage-Simulation für Lerntempo und fällige Karten steht in `app/test/adapt-simulation.test.ts`.
 - Karten: optional `explainParts` {why, threat?, caution?, gain?} und `mixup` (Paketformat 4, Prüfung in `pack.ts`). Die Blase zeigt nur `why` (sonst `explain`), alle Teile mit Überschriften stehen im Blatt „Warum?“.
 - Neue Nutzer (kein Lernstand): `buildSession` nimmt eine kurze freigegebene Falle in die erste Runde, `planSession` setzt sie an Stelle zwei.
+- Ton `trap` (Fallenschlag, `core/audio.ts`): Holzschlag stärker und tiefer, danach die Erfolgstöne; ersetzt bei gelöster Falle `correct`.

@@ -93,12 +93,13 @@ export function backupDue(lastBackup: string | undefined, firstDay: string | und
 /** Geschätzte Zeit je Karte: die meisten sitzen beim ersten Versuch, manche brauchen Wiederholungen. */
 export const greeting = (h: number) => (h >= 4 && h < 11 ? "Guten Morgen" : h >= 11 && h < 18 ? "Hallo" : "Guten Abend");
 
-/** Multiplikator (Karten in Folge) neben dem Trainingsknopf – reine Anzeige ohne Spielkram. */
-function SerieKarte({ combo }: { combo: number }) {
+/** Multiplikator (Karten in Folge) als Knopf neben dem Trainingsknopf; öffnet das Serienschutz-Blatt. */
+function SerieKarte({ combo, shields, onOpen }: { combo: number; shields: number; onOpen: () => void }) {
   return (
-    <span class={`combo-home combo-home--karte ${combo === 0 ? "combo-home--leer" : ""}`} role="img" aria-label={`×${combo} Karten in Folge richtig`} title="Karten in Folge richtig – ein Fehler setzt sie zurück">
+    <button type="button" class={`combo-home combo-home--karte ${combo === 0 ? "combo-home--leer" : ""}`} aria-label={`${combo} Karten in Folge richtig, ${shields} Serienschutz`} title="Karten in Folge richtig – ein Fehler setzt sie zurück" onClick={onOpen}>
       <span class="num" aria-hidden="true">×{combo}</span>
-    </span>
+      {shields > 0 && <span class="home__schutz-badge num" aria-hidden="true">{shields}</span>}
+    </button>
   );
 }
 
@@ -115,7 +116,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
   const more = moreCount(data.newPerDay);
   const serieWort = data.streak === 1 ? "Tag in Folge" : "Tage in Folge";
   // Ohne Spielkram steht der Multiplikator neben dem Trainingsknopf (genau einmal), mit Spielkram bleibt er im Kopf
-  const serie = !extras.on ? <SerieKarte combo={combo} /> : null;
+  const serie = !extras.on ? <SerieKarte combo={combo} shields={shields} onOpen={() => setSchutzSheet("blitz")} /> : null;
   const goCls = serie ? "train-row__go" : undefined;
   const zeile = (knopf: ComponentChildren) => serie ? <div class="train-row">{knopf}{serie}</div> : knopf;
   const hero = data.active.length === 0 ? (
@@ -186,7 +187,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
       {hero}
       {extras.on && data.quests && !neu && <Tagesaufgaben quests={data.quests} onClaim={onClaim} />}
       {extras.on && data.chest && data.chest.ready && !data.chest.opened && <Truhe status={data.chest} onReload={onReload} />}
-      {extras.on && data.canVideo && !neu && shields === 0 && onVideo && (
+      {data.canVideo && !neu && shields === 0 && onVideo && (
         <div class="video-zeile">
           <Shield class="video-zeile__schild" aria-hidden="true" />
           <span class="grow">Serienschutz holen – kurzes Video</span>
@@ -233,7 +234,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
           </div>
         </Sheet>
       )}
-      {extras.on && schutzSheet === "blitz" && (
+      {schutzSheet === "blitz" && (
         <Sheet open onClose={() => setSchutzSheet(null)} title={extras.on ? "Serienschutz für deine Blitz-Serie" : "Serienschutz für deine Serie"}>
           <div class="path-sheet">
             <p>Deine Serie: ×{combo} in Folge</p>
@@ -254,8 +255,8 @@ async function loadHome(): Promise<HomeData> {
   if (saved) toast(saved === 1 ? "Dein Serienschutz hat deine Serie gerettet." : `${saved} Serienschutz haben deine Serie gerettet.`);
   const [cards, states, settings, extra, streak, lastBackup, progress, daily, freezes, shields, combo, lessonsDone, tempo, canVideo, quests] = await Promise.all([
     getCards(), getStates(), loadSettings(), extraToday(), currentStreak(), getMeta<string>("lastBackup"), getMeta<Progress>("progress"),
-    dailyProgress(new Date()), extras.on ? freezeCount() : Promise.resolve(0), extras.on ? loadShields() : Promise.resolve(0), loadCombo(), loadLessonsDone(),
-    loadTempo(), extras.on ? canEarnShieldByVideo(new Date()) : Promise.resolve(false), loadQuests(new Date()).catch(() => null),
+    dailyProgress(new Date()), extras.on ? freezeCount() : Promise.resolve(0), loadShields(), loadCombo(), loadLessonsDone(),
+    loadTempo(), canEarnShieldByVideo(new Date()), loadQuests(new Date()).catch(() => null),
   ]);
   const chest = await chestStatus(new Date(), progress ?? { days: [] });
   const journeys = await loadJourneyMemory();

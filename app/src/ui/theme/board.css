@@ -359,6 +359,40 @@ cg-board piece.skin.dragging > .skin-art { transform: translateY(-55%) scale(1.7
   100% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); }
 }
 
+/* Falle schnappt zu: Brett dunkelt ab, Lichtkreis auf dem Fangfeld. Nur transform und opacity, ohne Klicksperre. */
+.falle-moment__dunkel {
+  position: absolute; inset: 0; z-index: 6; pointer-events: none; border-radius: 4px;
+  background: color-mix(in srgb, var(--board-frame) 55%, transparent);
+  animation: falle-dunkel 900ms var(--ease-out) both;
+}
+.falle-moment {
+  position: absolute; z-index: 7; width: 12.5%; aspect-ratio: 1; border-radius: 50%;
+  border: 3px solid var(--brass); pointer-events: none;
+  box-shadow: 0 0 18px var(--brass), inset 0 0 12px color-mix(in srgb, var(--brass) 60%, transparent);
+  transform: translate(-50%, -50%) scale(.6);
+  animation: falle-licht 900ms var(--ease-out) both;
+}
+@keyframes falle-dunkel {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes falle-licht {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+  30% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+}
+@keyframes falle-licht-ruhig {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .falle-moment { animation: falle-licht-ruhig 900ms linear both; transform: translate(-50%, -50%); }
+  .falle-moment__dunkel { animation: falle-dunkel 900ms linear both; }
+}
+
 .done .done__title--pop { animation: done-titel-pop 450ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
 @keyframes done-titel-pop {
   0% { opacity: 0; transform: scale(0.6); }

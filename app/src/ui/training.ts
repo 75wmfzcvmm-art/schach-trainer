@@ -93,7 +93,7 @@ export async function trainDeps(): Promise<TrainDeps> {
   const initialCombo = await loadCombo();
   let comboNow = initialCombo;
   const [blitze, skins] = await Promise.all([loadBlitze().catch(() => null), loadSkins().catch(() => null)]);
-  const [shieldCount, shieldVideo] = extras.on ? await Promise.all([loadShields(), canEarnShieldByVideo(sessionStarted)]) : [0, false];
+  const [shieldCount, shieldVideo] = await Promise.all([loadShields(), canEarnShieldByVideo(sessionStarted)]);
   // Zug-Erklärungen der gewählten Eröffnungen aus dem Gerät (ohne Abruf – die kommen mit den Paketen)
   const notes = new Map<string, MoveNote>();
   for (const n of await Promise.all(settings.entries.map(slug => loadNotes(slug).catch(() => null)))) {
@@ -161,12 +161,12 @@ export async function trainDeps(): Promise<TrainDeps> {
     evaluate: settings.evalBar ? evaluatePosition : undefined,
     note: (fen, uci) => notes.get(noteKey(fen, uci)),
     initialCombo,
-    shields: extras.on ? {
+    shields: {
       count: shieldCount,
       canVideo: shieldVideo,
       use: useShield,
       earnByVideo: () => earnShieldByVideo(new Date()),
-    } : undefined,
+    },
     initialBalance: extras.on ? blitze?.guthaben : undefined,
     credit: extras.on ? serie => creditCard(serie, new Date()) : undefined,
     // Skins für die eigenen Figuren: die Seite steht auf der Karte, deshalb hier nur die Auswahl

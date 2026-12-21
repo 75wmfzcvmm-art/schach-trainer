@@ -31,6 +31,7 @@ import { VideoPause } from "../components/VideoPause";
 import { BlitzPlus, SerieRahmen, zahl } from "../components/Blitz";
 import { BlitzFlug } from "../components/BlitzFlug";
 import { RichtigRing, SerieFeier } from "../components/Effekte";
+import { FalleMoment } from "../components/FalleMoment";
 import { cell } from "../components/boardModel";
 import { after, brettMitte, freeDests, marksFromText, replaySteps, sleep } from "./train/helpers";
 import { TrainActions } from "./train/TrainActions";
@@ -38,6 +39,7 @@ import { TrainHeader } from "./train/TrainHeader";
 import { TrainTop } from "./train/TrainTop";
 import { RescueBanner } from "./train/RescueBanner";
 import { WhySheet } from "./train/WhySheet";
+import { FALLE_GLEIT_MS, istFalleMoment, trapSquare } from "./train/falle";
 import { useWalk } from "./train/useWalk";
 import { useBlitzFlug } from "./train/useBlitzFlug";
 import { useRescue } from "./train/useRescue";
@@ -81,6 +83,9 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [feier, setFeier] = useState<{ serie: number; key: number; x: number; y: number } | null>(null);
   const ringKey = useRef(0);
   const [ring, setRing] = useState<{ square: string; key: number } | null>(null);
+  /** Falle schnappt zu: Fangfeld; gleitMs nur für den lösenden Zug. */
+  const [falle, setFalle] = useState<{ square: string; key: number } | null>(null);
+  const [gleitMs, setGleitMs] = useState<number | undefined>(undefined);
   const [done, setDone] = useState(0);
   const [cardStart, setCardStart] = useState(Date.now());
   const [now, setNow] = useState(Date.now());
@@ -156,6 +161,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     resetWalk();
     setIdeaNew(false);
     setWhy(null);
+    setFalle(null);
+    setGleitMs(undefined);
     const c = queue.current.next(deps.exists);
     if (!c) {
       const t = token.current;
@@ -301,6 +308,10 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (!session || !card) return;
     const shownMove = res.applied ?? expected;
     ownTo.current = shownMove.slice(2, 4);
+    if (res.done && istFalleMoment(card.type, session.isPractice, session.revealed)) {
+      setFalle({ square: trapSquare(taskFen, session.solution()), key: ++ringKey.current });
+      setGleitMs(FALLE_GLEIT_MS);
+    }
     const intended = after(before, shownMove);
     show(intended.fen, shownMove);
     setBadge({ square: shownMove.slice(2, 4), kind: res.kind === "playable" ? "playable" : "correct" });
@@ -371,7 +382,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       blitz.credit(serie, ownTo.current, card.side);
     }
     // Mit gezeigter Lösung oder nachgespielt zählt die Karte als falsch – dann kein Erfolgston.
-    if (!practice && !session.revealed) { playSound("correct"); haptic("success"); }
+    if (!practice && !session.revealed) { playSound(istFalleMoment(card.type, practice, session.revealed) ? "trap" : "correct"); haptic("success"); }
     // Kein automatischer Wechsel: „Weiter“ führt zur nächsten Karte, vorher kann man die Züge durchblättern.
     if (!card.works && card.pattern) {
       setCoach({ mood: "happy", text: `Richtig! Hier funktioniert ${toGermanSan(card.pattern)} nicht.` });
@@ -619,13 +630,14 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       <TrainHeader card={card} showTask={phase !== "solved" && phase !== "shown"} />
       <div class="train__board">
         <div class="train__brett" ref={brettRef}>
-          <Board fen={view.fen} orientation={card.side} animationMs={deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
+          <Board fen={view.fen} orientation={card.side} animationMs={gleitMs ?? deps.animationMs} lastMove={view.lastMove} badge={view.badge} arrows={view.arrows}
             check={new Chess(view.fen).inCheck()}
             movable={canMove ? { color: turn, dests: session.dests() } : reviewing ? freeDests(view.fen) : null}
             onMove={(f, t) => void onMove(f, t)} hint={hintSquares} skins={skins}
             focus={step && walk!.shown >= step.arrows.length ? step.focus : marksFocus} />
           <SerieRahmen serie={combo} />
           {ring && ringPos && <RichtigRing key={ring.key} col={ringPos.col} row={ringPos.row} />}
+          {falle && <FalleMoment key={falle.key} {...cell(falle.square, card.side)} onDone={() => setFalle(null)} />}
           {gain?.square && <BlitzPlus key={gain.key} n={gain.n} {...cell(gain.square, card.side)} />}
         </div>
         {rating && evaluation && evaluation !== "error" && (

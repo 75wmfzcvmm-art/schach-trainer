@@ -1,5 +1,5 @@
 /** Kurze, selbst erzeugte Töne per Web Audio (keine Audiodateien). */
-export type SoundKind = "move" | "capture" | "correct" | "wrong" | "done";
+export type SoundKind = "move" | "capture" | "correct" | "wrong" | "done" | "trap";
 
 type Ctx = Pick<AudioContext, "currentTime" | "destination" | "createOscillator" | "createGain" | "resume" | "state"
   | "sampleRate" | "createBuffer" | "createBufferSource" | "createBiquadFilter">;
@@ -12,7 +12,7 @@ export const setSoundEnabled = (on: boolean) => { enabled = on; };
 export const setAudioFactory = (f: () => Ctx) => { factory = f; ctx = null; noise = null; };
 
 // [Frequenz Hz, Dauer s, Startversatz s, Wellenform]
-const NOTES: Record<Exclude<SoundKind, "move" | "capture">, [number, number, number, OscillatorType][]> = {
+const NOTES: Record<Exclude<SoundKind, "move" | "capture" | "trap">, [number, number, number, OscillatorType][]> = {
   correct: [[660, 0.12, 0, "sine"], [880, 0.16, 0.09, "sine"]],
   wrong: [[220, 0.18, 0, "sawtooth"], [180, 0.2, 0.08, "sawtooth"]],
   done: [[523, 0.14, 0, "sine"], [659, 0.14, 0.11, "sine"], [784, 0.14, 0.22, "sine"], [1046, 0.3, 0.33, "sine"]],
@@ -95,20 +95,33 @@ export function playSound(kind: SoundKind): void {
       return;
     }
     const t0 = ctx.currentTime;
-    for (const [freq, dur, offset, type] of NOTES[kind]) {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, t0 + offset);
-      gain.gain.setValueAtTime(0.0001, t0 + offset);
-      gain.gain.linearRampToValueAtTime(kind === "wrong" ? 0.05 : 0.12, t0 + offset + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + offset + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t0 + offset);
-      osc.stop(t0 + offset + dur + 0.02);
+    if (kind === "trap") {
+      // Falle schnappt zu: tiefer, kräftiger Schlag, danach die Erfolgstöne.
+      knock(ctx, t0, 1.4, 0.7);
+      playNotes(ctx, t0 + TRAP_KNOCK_S, NOTES.done);
+      return;
     }
+    playNotes(ctx, t0, NOTES[kind], kind === "wrong");
   } catch {
     /* Ton ist Beiwerk – nie die App stören */
+  }
+}
+
+/** Versatz der Erfolgstöne nach dem Fallenschlag. */
+const TRAP_KNOCK_S = 0.22;
+
+function playNotes(ctx: Ctx, t0: number, notes: [number, number, number, OscillatorType][], leise = false) {
+  for (const [freq, dur, offset, type] of notes) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0 + offset);
+    gain.gain.setValueAtTime(0.0001, t0 + offset);
+    gain.gain.linearRampToValueAtTime(leise ? 0.05 : 0.12, t0 + offset + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + offset + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0 + offset);
+    osc.stop(t0 + offset + dur + 0.02);
   }
 }
