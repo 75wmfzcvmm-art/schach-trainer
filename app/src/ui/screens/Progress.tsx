@@ -16,6 +16,7 @@ import { OpeningCharacter } from "../components/OpeningCharacter";
 import { Wochenrueckblick } from "../components/Wochenrueckblick";
 import { Truhe } from "../components/Truhe";
 import { navigate } from "../router";
+import { extras } from "../features";
 import { entryStats } from "../useCatalog";
 import "../theme/sammlung.css";
 
@@ -55,23 +56,25 @@ export function ProgressView({ data, onBack, onReload }: { data: ProgressData; o
     <div class="stack progress-page">
       <header class="row">
         <button class="icon-btn" aria-label="Zurück" onClick={onBack}><ChevronLeft /></button>
-        <h1 class="title-lg">Fortschritt & Sammlung</h1>
+        <h1 class="title-lg">{extras.on ? "Fortschritt & Sammlung" : "Fortschritt"}</h1>
       </header>
 
-      <Wochenrueckblick review={data.review} />
+      {extras.on && <Wochenrueckblick review={data.review} />}
 
-      <Truhe status={data.chest} onReload={onReload} />
+      {extras.on && <Truhe status={data.chest} onReload={onReload} />}
 
-      <button type="button" class="sammlung-karte" onClick={() => navigate("album")}>
-        <div class="sammlung-karte__text">
-          <div class="sammlung-karte__titel">Sammelalbum</div>
-          <div class="sammlung-karte__stand">{data.album.filled} von {data.album.total} gesammelt</div>
-        </div>
-        <div class="sammlung-karte__balken" role="progressbar" aria-label={`Album: ${data.album.filled} von ${data.album.total}`} aria-valuenow={data.album.filled} aria-valuemax={data.album.total}>
-          <div style={{ transform: `scaleX(${data.album.total > 0 ? Math.min(1, data.album.filled / data.album.total) : 0})` }} />
-        </div>
-        <ChevronRight class="sammlung-karte__pfeil" aria-hidden="true" />
-      </button>
+      {extras.on && (
+        <button type="button" class="sammlung-karte" onClick={() => navigate("album")}>
+          <div class="sammlung-karte__text">
+            <div class="sammlung-karte__titel">Sammelalbum</div>
+            <div class="sammlung-karte__stand">{data.album.filled} von {data.album.total} gesammelt</div>
+          </div>
+          <div class="sammlung-karte__balken" role="progressbar" aria-label={`Album: ${data.album.filled} von ${data.album.total}`} aria-valuenow={data.album.filled} aria-valuemax={data.album.total}>
+            <div style={{ transform: `scaleX(${data.album.total > 0 ? Math.min(1, data.album.filled / data.album.total) : 0})` }} />
+          </div>
+          <ChevronRight class="sammlung-karte__pfeil" aria-hidden="true" />
+        </button>
+      )}
 
       <div class="progress-tiles">
         <div class="panel progress-tile" role="img" aria-label={`${data.solvedDays} Tage trainiert`}><span class="num progress-tile__num">{data.solvedDays}</span><span class="faint">Tage trainiert</span></div>

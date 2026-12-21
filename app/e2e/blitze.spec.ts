@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { onboardWithItalian, servePacks, skipReplay, solveCurrent } from "./helpers";
 
+test.skip(true, "Blitze sind ausgeblendet (ui/features.ts)");
+
 test.beforeEach(async ({ page }) => { await servePacks(page); });
 
 test("Blitze: Geschenk angekündigt, im Training verdient, geöffnet, im Shop ausgegeben", async ({ page }) => {

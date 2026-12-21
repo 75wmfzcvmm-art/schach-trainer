@@ -28,6 +28,7 @@ import { UpdateBanner } from "./components/UpdateBanner";
 import { startup } from "./startup";
 import { applyUpdate, needRefresh } from "./update";
 import { lastSummary, trainCards, trainDeps } from "./training";
+import { visibleView } from "./features";
 
 function TrainScreen() {
   const [deps, setDeps] = useState<TrainDeps | null>(null);
@@ -38,7 +39,7 @@ function TrainScreen() {
 }
 
 function Shell() {
-  const view = currentView.value;
+  const view = visibleView(currentView.value);
   const [onboard, setOnboard] = useState<boolean | null>(null);
   const [intro, setIntro] = useState(false);
   useEffect(() => {

@@ -26,6 +26,7 @@ import { Chess } from "chess.js";
 import type { Card } from "../core/types";
 import { getCards, getMeta, getState, getStates, putMeta, putState } from "../data/db";
 import { toast } from "./components/Feedback";
+import { extras } from "./features";
 import { navigate } from "./router";
 import type { SessionSummary } from "./screens/SessionDone";
 import { NO_HELP, type TrainDeps } from "./screens/Train";
@@ -126,7 +127,7 @@ export async function trainDeps(): Promise<TrainDeps> {
       void logCard({ at: now.toISOString(), id: card.id, type: card.type, trick: !card.works, isNew: !before, gapDays, mistakes: attempt.mistakes, hinted: attempt.hinted, revealed: attempt.revealed, ms, guided: attempt.guided }).catch(() => undefined);
       if (result !== "wrong") {
         await recordSolved(new Date());
-        void checkIn(dayKey(new Date())).catch(() => undefined);   // Rangliste: nie das Training aufhalten
+        if (extras.on) void checkIn(dayKey(new Date())).catch(() => undefined);   // Rangliste: nie das Training aufhalten
         // Tagesaufgaben: Fehler hier nie das Training aufhalten.
         await reportCard(now, { clean: attempt.mistakes === 0 && !attempt.revealed, combo: comboNow, fresh: !before }).catch(() => undefined);
       }
@@ -150,7 +151,7 @@ export async function trainDeps(): Promise<TrainDeps> {
       trainCards.value = null;
       navigate("done");
       pushProgress();
-      void flushCheckIns().catch(() => undefined);   // Rangliste: gesammelte Blitze nach jeder Runde
+      if (extras.on) void flushCheckIns().catch(() => undefined);   // Rangliste: gesammelte Blitze nach jeder Runde
     },
     onExit() {
       noteSession(false);
@@ -166,14 +167,14 @@ export async function trainDeps(): Promise<TrainDeps> {
       use: useShield,
       earnByVideo: () => earnShieldByVideo(new Date()),
     },
-    initialBalance: blitze?.guthaben,
-    credit: serie => creditCard(serie, new Date()),
+    initialBalance: extras.on ? blitze?.guthaben : undefined,
+    credit: extras.on ? serie => creditCard(serie, new Date()) : undefined,
     // Skins für die eigenen Figuren: die Seite steht auf der Karte, deshalb hier nur die Auswahl
-    skinsWorn: skins?.worn,
+    skinsWorn: extras.on ? skins?.worn : undefined,
     onCombo: combo => {
       comboNow = combo;
       void saveCombo(combo).catch(() => undefined);
-      if (combo > 0) void reportCombo(combo).catch(() => undefined);
+      if (extras.on && combo > 0) void reportCombo(combo).catch(() => undefined);
     },
     ...moveTimings(settings.moveSpeed),
   };

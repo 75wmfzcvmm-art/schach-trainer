@@ -18,6 +18,10 @@ test("the shortest new card opens, but no puzzle and no trick card", () => {
   expect(plan.closing).toBeUndefined();
 });
 test("wrong due card is unsafe; if no new cards order remains", () => { const cards = [card("a"), card("b"), card("c"), card("d")]; expect(planSession(cards, new Map(cards.map(c => [c.id, state(8, "wrong")])), now)).toEqual({ cards, encore: true }); });
+test("ganz neuer Nutzer: nach der Startkarte kommt die erste Falle (works)", () => {
+  const cards = [card("line", { type: "line" }), card("x", { type: "key_move" }), card("y", { type: "trap_avoid" }), card("trap", { type: "trap_punish" })];
+  expect(planSession(cards, new Map(), now).cards.slice(0, 2).map(c => c.id)).toEqual(["line", "trap"]);
+});
 test("the replay counts: a short solution after a long history is not the easy start", () => {
   const deep = card("a", { history: Array.from({ length: 11 }, () => "e2e4"), solution: ["e2e4", "e7e5", "g1f3"] });
   const early = card("b", { history: ["e2e4"], solution: ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"] });

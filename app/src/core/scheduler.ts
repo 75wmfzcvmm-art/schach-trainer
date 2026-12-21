@@ -90,6 +90,12 @@ export function buildSession(now: Date, cards: Card[], states: Map<string, CardS
     if (!c) break;
     picked.push(c);
   }
+  // Ganz neuer Nutzer: die erste Runde enthält eine kurze Falle (die letzte neue Karte weicht ihr).
+  if (states.size === 0 && picked.length && !picked.some(c => c.type === "trap_punish")) {
+    // Nur aus freigegebenen Karten (ordered), nicht aus fresh: gesperrte Stationen bleiben zu.
+    const trap = [...ordered].filter(c => c.type === "trap_punish" && c.works && c.solution.length <= 5).sort(byLength)[0];
+    if (trap) picked[picked.length - 1] = trap;
+  }
   return [...due, ...picked];
 }
 

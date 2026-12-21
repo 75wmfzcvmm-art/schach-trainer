@@ -50,3 +50,8 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Einstieg: In „Was spielst du?“ wählt ein Tipp aus/ab (`OpeningsGrid quickSelect`), Einzelheiten hinter dem Info-Knopf; „Weiter“ erst, wenn die Karten geladen sind. `useCatalog` lädt nacheinander (`pending`).
 - Heute am ersten Tag (noch nie trainiert, `firstDay`): keine Zähler, kein Tagesziel, keine Tagesaufgaben, kein Serienschutz-Video, kein „Fortschritt & Sammlung“.
 - Tippflächen mindestens 44 px (Schalter über `::after`).
+
+## Reduziert (2026-12-21, Entwurf `docs/superpowers/specs/2026-12-21-reduzieren-effekte-design.md`)
+- `features.ts`: `extras.on = false` blendet Rangliste, Shop, Skins, Geschenk, Album, Blitze, Tagesaufgaben, Truhe, Wochenrückblick und Herausforderung aus. Nichts gelöscht; Tests laufen mit `true` (`test/setup.ts`), `test/reduziert.test.tsx` mit `false`.
+- Menü: Heute, Eröffnungen, Meine Partien; Einstellungen als Zahnrad auf Heute. Die Abschnitte oben zu Blitzen, Truhe, Rangliste gelten nur bei `extras.on`.
+- Heute (bei `extras.on = false`): Flamme mit „Tage in Folge“ immer im Kopf, ×N (Blitz-Serienschutz) rechts neben „Training starten“ (Tobias 2026-12-21).

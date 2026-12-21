@@ -8,6 +8,7 @@ import { ProgressRing } from "../components/ProgressRing";
 import { StreakFlame } from "../components/StreakFlame";
 import { GeschenkKarte } from "../components/Geschenk";
 import { navigate } from "../router";
+import { extras } from "../features";
 import { getCards, getStates } from "../../data/db";
 import { loadSettings } from "../../core/settings";
 import { tomorrowPreview } from "../../core/tomorrow";
@@ -131,7 +132,7 @@ export function SessionDone({ summary, onClose, loadTomorrow }: { summary: Sessi
           </div>
         </div>
       )}
-      <GeschenkKarte announce={false} onShop={() => navigate("shop")} />
+      {extras.on && <GeschenkKarte announce={false} onShop={() => navigate("shop")} />}
       <Button variant="primary" size="lg" block onClick={onClose}>Fertig</Button>
     </main>
   );

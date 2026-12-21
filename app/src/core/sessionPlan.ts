@@ -33,5 +33,10 @@ export function planSession(cards: Card[], states: Map<string, CardState>, now: 
   // Ein Puzzle oder eine Trick-Karte wäre kein leichter Einstieg.
   const preferred = (fresh.find(({ card }) => card.type !== "motif" && card.works) ?? fresh[0])?.card;
   if (!preferred) return { cards, encore: true };
-  return { cards: [preferred, ...cards.filter(card => card !== preferred)], openingId: preferred.id, encore: true };
+  const rest = cards.filter(card => card !== preferred);
+  // Ganz neuer Nutzer: nach der Startkarte kommt an Stelle zwei die erste Falle, die gewonnen werden kann.
+  const trap = states.size === 0 && preferred.type !== "trap_punish"
+    ? rest.find(card => card.type === "trap_punish" && card.works && card.solution.length <= 5) : undefined;
+  const after = trap ? [trap, ...rest.filter(card => card !== trap)] : rest;
+  return { cards: [preferred, ...after], openingId: preferred.id, encore: true };
 }

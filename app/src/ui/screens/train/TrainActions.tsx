@@ -5,6 +5,7 @@ import type { CardSession } from "../../../core/session";
 import type { Card } from "../../../core/types";
 import type { WalkStep } from "../../explainWalk";
 import { Button } from "../../components/Button";
+import { extras } from "../../features";
 import { challengeResult, shareChallenge, type Phase } from "./types";
 
 /** Aktionsleiste unter dem Brett: Überspringen, Nochmal, Zug zeigen, Weiter und Warum?. */
@@ -62,7 +63,7 @@ export function TrainActions({ phase, card, session, tempo, review, walk, step, 
             ? <><Button variant="primary" size="lg" block onClick={onPractice}>Selbst nachspielen</Button><Button size="lg" onClick={onNext}>Weiter</Button></>
             : <Button variant="success" size="lg" block onClick={onNext}>Weiter</Button>}
           {canExplain && <Button size="lg" icon={<HelpCircle />} aria-label={ideaNew ? "Warum dieser Zug? Neu: Idee der Variante" : "Warum dieser Zug?"} class={ideaNew ? "btn--neu" : undefined} onClick={onOpenWhy}>Warum?</Button>}
-          {phase === "solved" && (card.type === "trap_punish" || card.type === "trap_avoid") && (
+          {extras.on && phase === "solved" && (card.type === "trap_punish" || card.type === "trap_avoid") && (
             <Button size="sm" class="train__challenge" icon={<Share2 />}
               onClick={() => void shareChallenge(card.id, challengeResult(session.mistakes, Date.now() - cardStart))}>
               Freund herausfordern

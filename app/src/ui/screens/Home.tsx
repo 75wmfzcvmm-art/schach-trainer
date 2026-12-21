@@ -1,4 +1,6 @@
-import { BookOpen, Check, Download, Play, Shield, Sparkles, ChartNoAxesColumn } from "lucide-preact";
+import { BookOpen, Check, Download, Play, Shield, Sparkles, ChartNoAxesColumn, Settings } from "lucide-preact";
+import type { ComponentChildren } from "preact";
+import { extras } from "../features";
 import { useEffect, useState } from "preact/hooks";
 import { useRefreshOnReturn } from "../refreshOnReturn";
 import { canEarnShieldByVideo, earnShieldByVideo, loadCombo, loadShields } from "../../core/combo";
@@ -91,6 +93,16 @@ export function backupDue(lastBackup: string | undefined, firstDay: string | und
 /** Geschätzte Zeit je Karte: die meisten sitzen beim ersten Versuch, manche brauchen Wiederholungen. */
 export const greeting = (h: number) => (h >= 4 && h < 11 ? "Guten Morgen" : h >= 11 && h < 18 ? "Hallo" : "Guten Abend");
 
+/** Multiplikator (Karten in Folge) als Knopf in der Trainingskarte; öffnet das Serienschutz-Blatt. */
+function SerieKarte({ combo, shields, onOpen }: { combo: number; shields: number; onOpen: () => void }) {
+  return (
+    <button type="button" class={`combo-home combo-home--karte ${combo === 0 ? "combo-home--leer" : ""}`} aria-label={`${combo} Karten in Folge richtig, ${shields} Serienschutz`} title="Karten in Folge richtig – ein Fehler setzt sie zurück" onClick={onOpen}>
+      <span class="num" aria-hidden="true">×{combo}</span>
+      {shields > 0 && <span class="home__schutz-badge num" aria-hidden="true">{shields}</span>}
+    </button>
+  );
+}
+
 export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgress, onBasics, onShop, onVideo, onClaim, onReload }: {
   data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void; onMore?: () => void; onProgress?: () => void; onBasics?: () => void; onShop?: () => void; onVideo?: () => void; onClaim?: (index: number) => void | Promise<void>; onReload?: () => void;
 }) {
@@ -102,10 +114,15 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
   const neu = !!data.firstDay;
   const total = data.due + data.fresh;
   const more = moreCount(data.newPerDay);
+  const serieWort = data.streak === 1 ? "Tag in Folge" : "Tage in Folge";
+  // Ohne Spielkram steht der Multiplikator neben dem Trainingsknopf (genau einmal), mit Spielkram bleibt er im Kopf
+  const serie = !extras.on ? <SerieKarte combo={combo} shields={shields} onOpen={() => setSchutzSheet("blitz")} /> : null;
+  const goCls = serie ? "train-row__go" : undefined;
+  const zeile = (knopf: ComponentChildren) => serie ? <div class="train-row">{knopf}{serie}</div> : knopf;
   const hero = data.active.length === 0 ? (
     <div class="panel panel--hero">
       <EmptyState icon={<BookOpen />} title="Noch keine Eröffnung gewählt" text="Wähle, was du spielst – die Karten kommen automatisch."
-        action={<Button variant="primary" size="lg" onClick={onOpenings}>Eröffnung wählen</Button>} />
+        action={zeile(<Button variant="primary" size="lg" class={goCls} onClick={onOpenings}>Eröffnung wählen</Button>)} />
     </div>
   ) : (
     <section class="panel panel--hero stack">
@@ -115,21 +132,21 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
             <span class="home__num num">{estimateMinutes(total)}</span><span class="muted">Min.</span>
           </div>
           <p class="muted home__hint">{`${data.due} ${data.due === 1 ? "Wiederholung" : "Wiederholungen"} · ${data.fresh} neu`}</p>
-          <Button variant="primary" size="lg" block icon={<Play />} onClick={onStart}>Training starten</Button>
+          {zeile(<Button variant="primary" size="lg" block={!serie} class={goCls} icon={<Play />} onClick={onStart}>Training starten</Button>)}
         </>
       ) : data.unseen > 0 ? (
         <>
           <Coach mood="happy" text="Stark! Für heute ist alles geschafft. Lust auf neue Karten?" />
-          <Button variant="primary" size="lg" block icon={<Sparkles />} onClick={onMore}>{`Noch ${Math.min(more, data.unseen)} neue Karten lernen`}</Button>
+          {zeile(<Button variant="primary" size="lg" block={!serie} class={goCls} icon={<Sparkles />} onClick={onMore}>{`Noch ${Math.min(more, data.unseen)} neue Karten lernen`}</Button>)}
         </>
       ) : (
         <>
           <Coach mood="happy" text="Alles erledigt für heute! Morgen geht’s weiter." />
-          <Button variant="secondary" block icon={<Sparkles />} onClick={onOpenings}>Mehr Eröffnungen wählen</Button>
+          {zeile(<Button variant="secondary" block={!serie} class={goCls} icon={<Sparkles />} onClick={onOpenings}>Mehr Eröffnungen wählen</Button>)}
         </>
       )}
       {onProgress && !neu && (
-        <Button variant="ghost" size="sm" icon={<ChartNoAxesColumn />} onClick={onProgress} class="home__progress">Fortschritt & Sammlung</Button>
+        <Button variant="ghost" size="sm" icon={<ChartNoAxesColumn />} onClick={onProgress} class="home__progress">{extras.on ? "Fortschritt & Sammlung" : "Fortschritt"}</Button>
       )}
       {data.daily && !neu && <DailyGoal {...data.daily} />}
     </section>
@@ -141,26 +158,30 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
           <span class="eyebrow">{greeting(data.hour)}</span>
           <h1 class="title-xl">Heute</h1>
         </div>
-        {!neu && <div class="row home__badges">
-          <button type="button" class="home__flamme" aria-label={`${data.streak} Tage Serie, ${freezes} Serienschutz`} title="Serienschutz für deine Tage-Serie: rettet deine Serie, wenn du einen Tag verpasst" onClick={() => setSchutzSheet("tag")}>
+        {(!neu || !extras.on) && <div class="row home__badges">
+          <button type="button" class="home__flamme" aria-label={extras.on ? `${data.streak} Tage Serie, ${freezes} Serienschutz` : `${data.streak} ${serieWort}, ${freezes} Serienschutz`} title="Serienschutz für deine Tage-Serie: rettet deine Serie, wenn du einen Tag verpasst" onClick={() => setSchutzSheet("tag")}>
             <StreakFlame days={data.streak} badge={freezes} />
+            {!extras.on && <>{" "}<span class="home__serie-text">{serieWort}</span></>}
           </button>
-          <button type="button" class={`combo-home ${combo === 0 ? "combo-home--leer" : ""}`} aria-label={`${combo} Karten in Folge richtig, ${shields} Serienschutz`} title="Karten in Folge richtig – ein Fehler setzt sie zurück" onClick={() => setSchutzSheet("blitz")}>
+          {extras.on && !neu && <button type="button" class={`combo-home ${combo === 0 ? "combo-home--leer" : ""}`} aria-label={`${combo} Karten in Folge richtig, ${shields} Serienschutz`} title="Karten in Folge richtig – ein Fehler setzt sie zurück" onClick={() => setSchutzSheet("blitz")}>
             <span class="num" aria-hidden="true">×{combo}</span>
             {shields > 0 && <span class="home__schutz-badge num" aria-hidden="true">{shields}</span>}
-          </button>
-          {data.balance !== undefined && onShop && (
+          </button>}
+          {extras.on && !neu && data.balance !== undefined && onShop && (
             <button type="button" class="blitz-btn blitz num" aria-label={`${zahl(data.balance)} Blitze, Shop öffnen`} onClick={onShop}>
               <BlitzIcon />{zahl(data.balance)}
             </button>
           )}
+          {!extras.on && (
+            <button type="button" class="icon-btn" aria-label="Einstellungen" onClick={() => navigate("settings")}><Settings /></button>
+          )}
         </div>}
       </header>
       <StorageNotice />
-      {data.active.length > 0 && onShop && <GeschenkKarte onShop={onShop} nur="faellig" />}
+      {extras.on && data.active.length > 0 && onShop && <GeschenkKarte onShop={onShop} nur="faellig" />}
       {hero}
-      {data.quests && !neu && <Tagesaufgaben quests={data.quests} onClaim={onClaim} />}
-      {data.chest && data.chest.ready && !data.chest.opened && <Truhe status={data.chest} onReload={onReload} />}
+      {extras.on && data.quests && !neu && <Tagesaufgaben quests={data.quests} onClaim={onClaim} />}
+      {extras.on && data.chest && data.chest.ready && !data.chest.opened && <Truhe status={data.chest} onReload={onReload} />}
       {data.canVideo && !neu && shields === 0 && onVideo && (
         <div class="video-zeile">
           <Shield class="video-zeile__schild" aria-hidden="true" />
@@ -168,7 +189,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
           <Button variant="secondary" size="sm" onClick={onVideo}>Ansehen</Button>
         </div>
       )}
-      {data.active.length > 0 && onShop && <GeschenkKarte onShop={onShop} nur="angekuendigt" />}
+      {extras.on && data.active.length > 0 && onShop && <GeschenkKarte onShop={onShop} nur="angekuendigt" />}
 
       {data.active.length > 0 && data.lessons && data.lessons.done < data.lessons.total && (
         <section class="panel row row--between">
@@ -209,10 +230,10 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         </Sheet>
       )}
       {schutzSheet === "blitz" && (
-        <Sheet open onClose={() => setSchutzSheet(null)} title="Serienschutz für deine Blitz-Serie">
+        <Sheet open onClose={() => setSchutzSheet(null)} title={extras.on ? "Serienschutz für deine Blitz-Serie" : "Serienschutz für deine Serie"}>
           <div class="path-sheet">
             <p>Deine Serie: ×{combo} in Folge</p>
-            <p>Machst du nach mindestens 3 richtigen Karten in Folge einen Fehler, kannst du ihn einsetzen – dann bleibt deine Serie und du sammelst weiter mehr Blitze.</p>
+            {extras.on ? <p>Machst du nach mindestens 3 richtigen Karten in Folge einen Fehler, kannst du ihn einsetzen – dann bleibt deine Serie und du sammelst weiter mehr Blitze.</p> : <p>Machst du nach mindestens 3 richtigen Karten in Folge einen Fehler, kannst du ihn einsetzen – dann bleibt deine Serie.</p>}
             <p>Einen bekommst du einmal am Tag für ein kurzes Video auf dieser Seite, höchstens {MAX_SHIELDS} auf Vorrat.</p>
             <p>Du hast gerade {shields}.</p>
           </div>
