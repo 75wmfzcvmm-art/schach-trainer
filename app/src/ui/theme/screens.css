@@ -372,7 +372,8 @@
 }
 .combo-home--karte.combo-home--leer { opacity: 1; background: var(--surface-2); color: var(--text-2); }
 .home__flamme:focus-visible, .combo-home:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: var(--r-xs); }
-.streak__flamme { position: relative; display: inline-flex; }
+.streak__flamme { position: relative; display: inline-flex; transform: scale(var(--wuchs, 1)); transition: transform 400ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .streak__flamme { transition: none; } }
 .home__schutz-badge, .streak__schutz {
   position: absolute; min-width: 16px; height: 16px; padding: 0 4px;
   display: inline-grid; place-items: center; border-radius: var(--r-pill);

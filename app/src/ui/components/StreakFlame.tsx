@@ -13,11 +13,14 @@ export function FlameIcon() {
   );
 }
 
+/** Die Flamme wächst mit der Serie: +1 % je Tag, höchstens +30 % (ab 30 Tagen). */
+export const flammenGroesse = (days: number) => 1 + Math.min(days, 30) / 100;
+
 /** `decorative`: der Umschlag trägt den Namen (z. B. Startseite), die Flamme selbst bleibt unbeschriftet. */
 export function StreakFlame({ days, badge, decorative }: { days: number; badge?: number; decorative?: boolean }) {
   return (
     <span class={`streak ${days ? "" : "streak--off"}`} role={decorative ? undefined : "img"} aria-label={decorative ? undefined : `Serie: ${days} Tage`} aria-hidden={decorative || undefined}>
-      <span class="streak__flamme">
+      <span class="streak__flamme" style={{ "--wuchs": String(flammenGroesse(days)) } as Record<string, string>}>
         <FlameIcon />
         {badge !== undefined && badge > 0 && <span class="streak__schutz num" aria-hidden="true">{badge}</span>}
       </span>

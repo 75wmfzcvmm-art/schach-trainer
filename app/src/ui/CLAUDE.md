@@ -25,6 +25,8 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Gambis kurze Erklärung nach dem Lösen und bei „Jetzt du“ markiert genannte Züge (Pfeile) und Felder (Ring) auf dem Brett (`explainMarks` in Train.tsx); beim Durchblättern weg.
 - Spieleffekte: Blitzflug vom Zielfeld zum Zähler mit Hochzählen und Funken (`BlitzFlug.tsx`), Serien-Feier ab ×5 mit Konfetti, Brett wackelt bei Fehlern, goldener Ring beim richtigen Zug, Konfetti-Regen am Trainingsende (`Effekte.tsx`, `SessionDone.tsx`). Alles ohne Klicksperre, bei weniger Bewegung nur Aufleuchten.
 - Falle schnappt zu (Task 5): nach gelöster Falle (`trap_punish`, nicht geübt, Lösung nicht gezeigt) dunkelt das Brett 900 ms ab, Lichtkreis auf dem Fangfeld (`components/FalleMoment.tsx`, Feld aus `screens/train/falle.ts` `trapSquare`), lösender Zug 450 ms, Ton `trap`. Nur transform/opacity, pointer-events none; Zeitgeber endet mit dem Kartenwechsel; bei weniger Bewegung nur Aufleuchten.
+- Weg am Rundenende (Task 6): `training.ts` merkt Stand vor und nach der Runde (`lastWay`, erste Reise unter den Karten), `SessionDone` zeichnet den Weg per `JourneyMap from=…` in 900 ms (sofort bei „weniger Bewegung“). Konfetti-Regen nur bei `extras.on`.
+- Welle und Flamme (Task 7): `RichtigRing` hat zusätzlich `span.richtig-welle` über das Brett; die Flamme wächst mit `flammenGroesse` (+1 % je Tag, max. +30 %, als `--wuchs`). Figuren gleiten 140 ms mit `--ease-out`.
 - Skins: Ein Skin bleibt bei seiner Figur; wird sie geschlagen, ist er weg statt auf eine Nachbarfigur zu springen. Neu verteilt wird erst, wenn Figuren dazukommen (neue Karte, Zurückblättern) – `assignSkins(men, skins, prev, prevMen)`.
 
 ## Bindung (2026-12-19)

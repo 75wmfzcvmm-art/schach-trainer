@@ -124,13 +124,13 @@ export function SerieFeier({ serie, originX, originY }: { serie: number; originX
   );
 }
 
-/** Goldener Ring, der vom Zielfeld aus pulsiert (innerhalb .train__brett). */
+/** Goldener Ring, der vom Zielfeld aus pulsiert, dazu eine leise Welle über das ganze Brett (innerhalb .train__brett). */
 export function RichtigRing({ col, row }: { col: number; row: number }) {
+  const style = { left: `${(col + 0.5) * 12.5}%`, top: `${(row + 0.5) * 12.5}%` };
   return (
-    <span
-      class="richtig-ring"
-      aria-hidden="true"
-      style={{ left: `${(col + 0.5) * 12.5}%`, top: `${(row + 0.5) * 12.5}%` }}
-    />
+    <>
+      <span class="richtig-ring" aria-hidden="true" style={style} />
+      <span class="richtig-welle" aria-hidden="true" style={style} />
+    </>
   );
 }

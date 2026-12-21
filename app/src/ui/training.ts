@@ -1,6 +1,8 @@
 import { stageOf } from "../core/stage";
 /** Verbindet Training mit Speicher, Engine und Fortschritt. */
 import { signal } from "@preact/signals";
+import { journeyProgress, loadJourneyMemory, type JourneyProgress } from "../core/journey";
+import { hasJourney, loadJourney } from "./journeys";
 import { EVAL } from "../core/config";
 import { engine } from "../core/engine";
 import { makeEvaluator } from "../core/evaluate";
@@ -34,6 +36,29 @@ import { pushProgress } from "../core/sync";
 
 export const trainCards = signal<Card[] | null>(null);
 export const lastSummary = signal<SessionSummary | null>(null);
+/** Reise der letzten Runde: Stand vor und nach der Runde (null ohne Reise). */
+export interface WayResult { slug: string; from: JourneyProgress; to: JourneyProgress }
+export const lastWay = signal<WayResult | null>(null);
+/** Stand der Reise, als die Runde gestartet ist; gilt nur für genau diese Kartenliste. */
+let wayStart: { cards: Card[]; slug: string; placeCount: number; from: JourneyProgress } | undefined;
+
+/** Erste Reise unter den Karten, mit ihrem Stand jetzt. */
+async function wayNow(cards: Card[]): Promise<{ slug: string; placeCount: number; progress: JourneyProgress } | null> {
+  const slug = cards.map(c => c.entry).find(hasJourney);
+  if (!slug) return null;
+  const journey = await loadJourney(slug);
+  if (!journey) return null;
+  const [all, states, settings, memory] = await Promise.all([getCards(), getStates(), loadSettings(), loadJourneyMemory()]);
+  const progress = journeyProgress(all, states, settings, slug, journey.places.length, memory[slug]?.reached ?? 0);
+  return { slug, placeCount: journey.places.length, progress };
+}
+
+async function wayAfter(start: typeof wayStart): Promise<WayResult | null> {
+  if (!start) return null;
+  const [all, states, settings, memory] = await Promise.all([getCards(), getStates(), loadSettings(), loadJourneyMemory()]);
+  const to = journeyProgress(all, states, settings, start.slug, start.placeCount, memory[start.slug]?.reached ?? 0);
+  return { slug: start.slug, from: start.from, to };
+}
 /** Gilt nur für genau dieses Karten-Array – „Meine Fehler“ startet mit eigenen Karten und ohne Plan. */
 let activePlan: { cards: Card[]; plan: SessionPlan } | undefined;
 
@@ -72,6 +97,8 @@ export async function startTraining(): Promise<void> {
   if (!cards.length) { toast("Gerade steht nichts an – komm später wieder oder wähle mehr Eröffnungen."); return; }
   const plan = planSession(cards, await getStates(), new Date());
   activePlan = { cards: plan.cards, plan };
+  const way = await wayNow(plan.cards).catch(() => null);
+  wayStart = way ? { cards: plan.cards, slug: way.slug, placeCount: way.placeCount, from: way.progress } : undefined;
   trainCards.value = plan.cards;
   navigate("train");
 }
@@ -148,6 +175,8 @@ export async function trainDeps(): Promise<TrainDeps> {
     async onFinish(s) {
       noteSession(true);
       lastSummary.value = { ...s, streakBefore, streakAfter: await currentStreak() };
+      lastWay.value = await wayAfter(wayStart?.cards === trainCards.value ? wayStart : undefined).catch(() => null);
+      wayStart = undefined;
       trainCards.value = null;
       navigate("done");
       pushProgress();

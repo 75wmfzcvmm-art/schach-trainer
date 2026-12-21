@@ -12,6 +12,17 @@ import { extras } from "../features";
 import { getCards, getStates } from "../../data/db";
 import { loadSettings } from "../../core/settings";
 import { tomorrowPreview } from "../../core/tomorrow";
+import type { JourneyProgress } from "../../core/journey";
+import { JourneyMap } from "../components/JourneyMap";
+import { loadJourney } from "../journeys";
+import type { JourneyData } from "../journeyMap";
+import type { WayResult } from "../training";
+
+/** Ausschnitt der Reise um das nächste Ziel (wie auf „Heute“). */
+const wayView = (j: JourneyData, p: JourneyProgress) => {
+  const cut = 206, next = j.places[Math.min(p.reached, j.places.length - 1)];
+  return `0 ${Math.min(Math.max(0, next.art[1] - 14), j.height - cut)} 390 ${cut}`;
+};
 
 export interface SessionSummary {
   total: number; correct: number; ms: number; newlyMastered: number; streakBefore: number; streakAfter: number;
@@ -29,8 +40,25 @@ const ruhig = () => typeof matchMedia === "function" && matchMedia("(prefers-red
 
 interface Zaehlwerte { prozent: number; richtig: number; gesamt: number; zeit: number; gemeistert: number }
 
-export function SessionDone({ summary, onClose, loadTomorrow }: { summary: SessionSummary; onClose: () => void; loadTomorrow?: () => Promise<{ due: number; fresh: number; opening?: string }> }) {
+export function SessionDone({ summary, onClose, loadTomorrow, loadWay }: { summary: SessionSummary; onClose: () => void; loadTomorrow?: () => Promise<{ due: number; fresh: number; opening?: string }>; loadWay?: () => Promise<WayResult | null> }) {
   const [days, setDays] = useState(summary.streakBefore);
+  // Reise der Runde: der Weg zeichnet sich vom Stand davor bis zum Stand jetzt.
+  const [way, setWay] = useState<{ journey: JourneyData; from: JourneyProgress; to: JourneyProgress } | null>(null);
+  useEffect(() => {
+    if (!loadWay) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const w = await loadWay();
+        if (!w) return;
+        const journey = await loadJourney(w.slug);
+        if (journey && !cancelled) setWay({ journey, from: w.from, to: w.to });
+      } catch {
+        // Ohne Reise bleibt der Abschluss wie er ist
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [loadWay]);
   const [cheer] = useState(() => say("session_done"));
   useEffect(() => {
     if (summary.streakAfter === summary.streakBefore) return;
@@ -97,7 +125,7 @@ export function SessionDone({ summary, onClose, loadTomorrow }: { summary: Sessi
   }, [summaryKey]);
   return (
     <main class="screen screen--full done">
-      <Konfetti count={40} originX={0} originY={0} regen />
+      {extras.on && <Konfetti count={40} originX={0} originY={0} regen />}
       <div class="done__trophy" style={at(DONE_TIMELINE.trophy)}><Trophy aria-hidden="true" /></div>
       <h1 class="title-xl done__title done__title--pop" style={at(DONE_TIMELINE.title)}>Sitzung geschafft!</h1>
       <div class="done__coach" style={at(DONE_TIMELINE.coach)}><Coach mood="cheer" text={cheer} /></div>
@@ -110,6 +138,9 @@ export function SessionDone({ summary, onClose, loadTomorrow }: { summary: Sessi
         <div class="done__stat" style={at(DONE_TIMELINE.stats[1])}><span class="done__big num">{fmtTime(werte.zeit)}</span><span class="faint">Zeit</span></div>
         <div class="done__stat" style={at(DONE_TIMELINE.stats[2])}><span class="done__big num">{werte.gemeistert}</span><span class="faint">neu gemeistert</span></div>
       </div>
+      {way && <div class="jmap done__way" data-journey={way.journey.theme ?? ""}>
+        <JourneyMap journey={way.journey} progress={way.to} from={way.from} view={wayView(way.journey, way.to)} id="done-way" />
+      </div>}
       <div class={`done__streak ${days !== summary.streakBefore ? "done__streak--up" : ""}`} style={at(DONE_TIMELINE.streak)}><StreakFlame days={days} /><span class="muted">Tage in Folge</span></div>
       {tomorrow && (
         <div class={`tomorrow-card ${tomorrowShow ? "tomorrow-card--show" : ""}`} aria-label="Morgen wartet">

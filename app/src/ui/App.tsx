@@ -27,7 +27,9 @@ import { ErrorBoundary } from "./ErrorBoundary";
 import { UpdateBanner } from "./components/UpdateBanner";
 import { startup } from "./startup";
 import { applyUpdate, needRefresh } from "./update";
-import { lastSummary, trainCards, trainDeps } from "./training";
+import { lastSummary, lastWay, trainCards, trainDeps } from "./training";
+
+const loadLastWay = async () => lastWay.value;
 import { visibleView } from "./features";
 
 function TrainScreen() {
@@ -73,7 +75,7 @@ function Shell() {
     <div class="app">
       {view === "kit" && import.meta.env.DEV ? <Kit />
         : view === "train" ? <TrainScreen />
-          : view === "done" && lastSummary.value ? <SessionDone summary={lastSummary.value} onClose={() => navigate("home")} />
+          : view === "done" && lastSummary.value ? <SessionDone summary={lastSummary.value} onClose={() => navigate("home")} loadWay={loadLastWay} />
             : view === "openings" ? <OpeningsScreen />
               : view === "analyse" ? <AnalyseScreen />
                 : view === "ranking" && leaderboardEnabled() ? <RankingScreen />

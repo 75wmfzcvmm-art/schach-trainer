@@ -3,7 +3,9 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import example from "../../schema/fixtures/example-pack.json";
 import type { BoardProps } from "../src/ui/components/Board";
 import type { Card } from "../src/core/types";
-import { Konfetti } from "../src/ui/components/Effekte";
+import { readFileSync } from "node:fs";
+import { Konfetti, RichtigRing } from "../src/ui/components/Effekte";
+import { flammenGroesse, StreakFlame } from "../src/ui/components/StreakFlame";
 import { Train } from "../src/ui/screens/Train";
 
 function setReducedMotion(on: boolean) {
@@ -63,5 +65,30 @@ describe("Serien-Feier", () => {
     await screen.findByRole("button", { name: "Weiter" });
     // Gambi sagt bei Serien manchmal selbst „Was für eine Serie!“ – geprüft wird nur die Feier.
     expect(container.querySelector(".serie-feier")).toBeNull();
+  });
+});
+
+describe("Welle, Flamme, Figuren (Task 7)", () => {
+  test("RichtigRing zeichnet zusätzlich eine brettweite Welle", () => {
+    const { container } = render(<RichtigRing col={3} row={4} />);
+    expect(container.querySelector(".richtig-ring")).not.toBeNull();
+    expect(container.querySelector(".richtig-welle")).not.toBeNull();
+  });
+
+  test("flammenGroesse wächst bis 30 Tage und dann nicht weiter", () => {
+    expect(flammenGroesse(0)).toBe(1);
+    expect(flammenGroesse(10)).toBeCloseTo(1.1);
+    expect(flammenGroesse(90)).toBeCloseTo(1.3);
+  });
+
+  test("die Flamme trägt ihre Größe als --wuchs", () => {
+    const { container } = render(<StreakFlame days={10} />);
+    expect((container.querySelector(".streak__flamme") as HTMLElement).style.getPropertyValue("--wuchs")).toBe("1.1");
+  });
+
+  test("Figuren gleiten standardmäßig 140 ms mit ease-out", () => {
+    const css = readFileSync(`${process.cwd()}/src/ui/theme/board.css`, "utf8");
+    expect(css).toMatch(/transition:\s*transform var\(--piece-ms, 140ms\) var\(--ease-out\)/);
+    expect(css).not.toMatch(/--piece-ms, 80ms/);
   });
 });

@@ -21,9 +21,11 @@ function animate(ms: number, step: (t: number) => void, alive: () => boolean): P
  * Karte mit Route, Zeichnungen und Reisendem. `arrivedAt`: dieser Ort wurde gerade erreicht –
  * Reisender fährt hin und die Zeichnung färbt sich ein (ohne Bewegung bei „Bewegung reduzieren“).
  */
-export function JourneyMap({ journey, progress, view, id, arrivedAt = -1, onPosition }: {
+export function JourneyMap({ journey, progress, view, id, arrivedAt = -1, onPosition, from: before }: {
   journey: JourneyData; progress: JourneyProgress; view: string; id: string; arrivedAt?: number;
   onPosition?: (y: number) => void;
+  /** Stand vor der Runde: der Weg zeichnet sich von dort bis `progress` (900 ms, bei „weniger Bewegung“ sofort). */
+  from?: JourneyProgress;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const shownReached = arrivedAt >= 0 ? arrivedAt : progress.reached;
@@ -47,6 +49,13 @@ export function JourneyMap({ journey, progress, view, id, arrivedAt = -1, onPosi
       return pt;
     };
     const target = routeDistance(stops, progress);
+    if (before && arrivedAt < 0 && !calm()) {
+      const start = routeDistance(stops, before);
+      onPosition?.(place(start, before.reached).y);
+      void animate(900, t => place(start + (target - start) * t, before.reached), () => alive)
+        .then(() => { if (alive) place(target, progress.reached); });
+      return () => { alive = false; };
+    }
     if (arrivedAt < 0 || calm()) {
       onPosition?.(place(target, progress.reached).y);
       return () => { alive = false; };

@@ -18,9 +18,7 @@ cg-board {
 }
 cg-board square, cg-board piece { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; box-sizing: border-box; }
 cg-board square { z-index: 1; pointer-events: none; }
-cg-board piece { z-index: 2; background-size: cover; background-repeat: no-repeat; transition: transform var(--piece-ms, 80ms) linear; }
-/* Gleichmäßig bis kurz vors Zielfeld, dann sitzt die Figur: kein Bild, in dem sie knapp daneben steht */
-@supports (transition-timing-function: linear(0, 1)) { cg-board piece { transition-timing-function: linear(0, 0.88 100%, 1 100%); } }
+cg-board piece { z-index: 2; background-size: cover; background-repeat: no-repeat; transition: transform var(--piece-ms, 140ms) var(--ease-out); }
 cg-board piece.dragging, cg-board piece.ghost, cg-board piece.dropped { transition: none; }
 @media (prefers-reduced-motion: reduce) { cg-board piece { transition: none; } }
 cg-board.view-only { touch-action: auto; }
@@ -358,6 +356,17 @@ cg-board piece.skin.dragging > .skin-art { transform: translateY(-55%) scale(1.7
   0% { opacity: 0.9; transform: translate(-50%, -50%) scale(.3); }
   100% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); }
 }
+/* Welle vom Zielfeld über das Brett: nur transform und opacity, ohne Klicksperre. */
+.richtig-welle {
+  position: absolute; z-index: 6; width: 100%; aspect-ratio: 1; border-radius: 50%;
+  border: 2px solid var(--brass); pointer-events: none;
+  transform: translate(-50%, -50%) scale(.1); opacity: 0;
+  animation: richtig-welle 650ms var(--ease-out) forwards;
+}
+@keyframes richtig-welle {
+  0% { opacity: 0.6; transform: translate(-50%, -50%) scale(.1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.4); }
+}
 
 /* Falle schnappt zu: Brett dunkelt ab, Lichtkreis auf dem Fangfeld. Nur transform und opacity, ohne Klicksperre. */
 .falle-moment__dunkel {
@@ -421,5 +430,6 @@ cg-board piece.skin.dragging > .skin-art { transform: translateY(-55%) scale(1.7
   .serie-feier__kranz { transform: none; }
   .train__brett--falsch { animation: none; }
   .richtig-ring { animation: richtig-ring-ruhig 500ms linear both; transform: translate(-50%, -50%); }
+  .richtig-welle { display: none; }
   .done .done__title--pop { animation: done-titel-ruhig 150ms linear both; animation-delay: 0s; }
 }
