@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/preact";
 import { beforeEach, expect, test, vi } from "vitest";
+import { leaderboardEnabled } from "../src/core/leaderboard";
 import { resetDb } from "../src/data/db";
 import { extras, visibleView } from "../src/ui/features";
 import { TabBar } from "../src/ui/components/TabBar";
@@ -22,18 +23,18 @@ const home: HomeData = {
 };
 
 test("ausgeblendete Ansichten führen nach Heute", () => {
-  for (const v of ["ranking", "shop", "album", "challenge"] as const) expect(visibleView(v)).toBe("home");
+  for (const v of ["shop", "album", "challenge"] as const) expect(visibleView(v)).toBe("home");
   expect(visibleView("journey")).toBe("journey");
 });
 
-test("Menü hat drei Punkte", () => {
+test("Menü mit Rangliste, ohne Einstellungen", () => {
   render(<TabBar current="home" onSelect={() => {}} />);
-  expect(screen.getAllByRole("button").map(b => b.textContent)).toEqual(["Heute", "Eröffnungen", "Meine Partien"]);
+  expect(screen.getAllByRole("button").map(b => b.textContent)).toEqual(leaderboardEnabled() ? ["Heute", "Eröffnungen", "Meine Partien", "Rangliste"] : ["Heute", "Eröffnungen", "Meine Partien"]);
 });
 
 test("Heute ohne Spielkram, mit Zahnrad", () => {
   render(<HomeView data={home} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onShop={vi.fn()} onProgress={vi.fn()} />);
-  expect(screen.queryByRole("button", { name: /Blitze/ })).toBeNull();
+  expect(screen.getByRole("button", { name: "50 Blitze, Rangliste öffnen" })).toBeTruthy();
   expect(screen.queryByText(/Heute noch|Truhe|Geschenk|Sammlung/)).toBeNull();
   expect(screen.getByRole("button", { name: "Einstellungen" })).toBeTruthy();
   expect(screen.getByRole("button", { name: "Fortschritt" })).toBeTruthy();
@@ -55,9 +56,10 @@ test("Fortschritt ohne Sammlung", () => {
   expect(screen.queryByText(/Sammelalbum|Truhe|Blitze/)).toBeNull();
 });
 
-test("Training ohne Blitze und Skins, Karten-Serienschutz bleibt", async () => {
+test("Training mit Blitzen, ohne Skins, Karten-Serienschutz bleibt", async () => {
   const deps = await trainDeps();
-  expect([deps.initialBalance, deps.credit, deps.skinsWorn]).toEqual([undefined, undefined, undefined]);
+  expect(deps.credit).toBeDefined();
+  expect(deps.skinsWorn).toBeUndefined();
   expect(deps.shields).toBeDefined();
 });
 
@@ -67,7 +69,7 @@ test("Tage-Schutz ist weg, Karten-Schutz bleibt", () => {
   expect(screen.queryByRole("button", { name: /Tage in Folge/ })).toBeNull();
   expect(screen.getByRole("img", { name: "4 Tage in Folge" }).textContent).toContain("Tage in Folge");
   fireEvent.click(screen.getByRole("button", { name: "5 Karten in Folge richtig, 2 Serienschutz" }));
-  expect(screen.getByRole("dialog", { name: "Serienschutz für deine Serie" }).textContent).not.toMatch(/Blitz/);
+  expect(screen.getByRole("dialog", { name: "Serienschutz für deine Blitz-Serie" })).toBeTruthy();
 });
 
 test("Serienschutz-Abzeichen: Gesamtes Fortschritts-Kalender ohne Legende, Zelle „ausgelassen“", () => {
@@ -93,9 +95,9 @@ test("gelöste Falle ohne „Freund herausfordern“", () => {
   expect(screen.getByRole("button", { name: "Weiter" })).toBeTruthy();
 });
 
-test("Settings: Sicherung ohne Rangliste-Hinweis", async () => {
+test("Settings: Sicherung mit Rangliste-Hinweis", async () => {
   render(<SettingsScreen />);
-  expect(await screen.findByText("Falls du in der Rangliste warst, enthält die Sicherung auch den Schlüssel zu deinem Namen. Gib die Datei nicht weiter.")).toBeTruthy();
+  expect(await screen.findByText("Die Sicherung enthält auch den Schlüssel zu deinem Ranglisten-Namen. Gib die Datei nicht weiter.")).toBeTruthy();
 });
 
 test("Tage-Serie immer sichtbar, auch am ersten Tag und bei 0, mit sichtbarem Text", () => {

@@ -55,7 +55,7 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Tippflächen mindestens 44 px (Schalter über `::after`).
 
 ## Reduziert (2026-12-21, Entwurf `docs/superpowers/specs/2026-12-21-reduzieren-effekte-design.md`)
-- `features.ts`: `extras.on = false` blendet Rangliste, Shop, Skins, Geschenk, Album, Blitze, Tagesaufgaben, Truhe, Wochenrückblick und Herausforderung aus. Nichts gelöscht; Tests laufen mit `true` (`test/setup.ts`), `test/reduziert.test.tsx` mit `false`.
-- Menü: Heute, Eröffnungen, Meine Partien; Einstellungen als Zahnrad auf Heute. Die Abschnitte oben zu Blitzen, Truhe, Rangliste gelten nur bei `extras.on`.
+- `features.ts`: `extras.on = false` blendet Shop, Skins, Geschenk, Album, Tagesaufgaben, Truhe, Wochenrückblick und Herausforderung aus. Nichts gelöscht; Tests laufen mit `true` (`test/setup.ts`), `test/reduziert.test.tsx` mit `false`.
+- Blitze und Rangliste sind immer an (Tobias 2026-12-21); der Blitz-Knopf öffnet dann die Rangliste. Menü: Heute, Eröffnungen, Meine Partien, Rangliste; Einstellungen als Zahnrad auf Heute. Die Abschnitte oben zu Truhe und Shop gelten nur bei `extras.on`.
 - Heute (bei `extras.on = false`): Flamme mit „Tage in Folge“ immer im Kopf, ×N (Karten in Folge) rechts neben „Training starten“ (Tobias 2026-12-21).
 - Bei `extras.on = false` ist nur der Serienschutz der **Tage**-Serie aus (Flamme reine Anzeige, kein automatisches Retten). Der Serienschutz der **Karten**-Serie (×N, Schild, Video) bleibt (Tobias 2026-12-21).

@@ -14,7 +14,7 @@ const TABS: { view: View; label: string; Icon: typeof House }[] = [
 /** Der Reiter „Rangliste“ erscheint nur, wenn die Rangliste eingerichtet ist (VITE_SUPABASE_*). */
 export function TabBar({ current, onSelect }: { current: View; onSelect: (v: View) => void }) {
   const tabs = TABS
-    .filter(t => extras.on || (t.view !== "ranking" && t.view !== "settings"))
+    .filter(t => extras.on || t.view !== "settings")
     .map(t => (!extras.on && t.view === "analyse" ? { ...t, label: "Meine Partien" } : t))
     .filter(t => t.view !== "ranking" || leaderboardEnabled());
   return (

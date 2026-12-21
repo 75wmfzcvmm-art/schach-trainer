@@ -5,7 +5,6 @@ import { canVibrate, setVibrationEnabled } from "../../core/haptics";
 import { setVoiceEnabled } from "../../core/voice";
 import { MOVE_SPEEDS } from "../../core/speed";
 import { LIMITS } from "../../core/config";
-import { extras } from "../features";
 import { TYPE_LABEL } from "../../core/labels";
 import { loadSettings, saveSettings, type Settings } from "../../core/settings";
 import { clearPracticeLog } from "../../core/practiceLog";
@@ -90,7 +89,7 @@ export function SettingsScreen() {
         <div class="panel settings-group">
           <Stepper label="Tagesziel" value={s.dailyGoal} min={LIMITS.dailyGoal[0]} max={LIMITS.dailyGoal[1]} step={5} format={v => `${v} Karten`} onChange={v => update({ dailyGoal: v })} />
           <Stepper label="Neue Karten pro Tag" hint="Weniger, wenn viele Wiederholungen anstehen." value={s.newPerDay} min={LIMITS.newPerDay[0]} max={LIMITS.newPerDay[1]} onChange={v => update({ newPerDay: v })} />
-          <Switch label="Training an mich anpassen" hint={extras.on ? "Zugzy passt Tempo, Hilfen und Blitze an dein Training an." : "Zugzy passt Tempo und Hilfen an dein Training an."} checked={s.adaptive}
+          <Switch label="Training an mich anpassen" hint="Zugzy passt Tempo, Hilfen und Blitze an dein Training an." checked={s.adaptive}
             onChange={v => update({ adaptive: v })} />
           <Stepper label="Trickaufgaben" hint="Stellungen, die bekannt aussehen – aber der gewohnte Zug klappt hier nicht. So viel Prozent deiner Karten." value={s.failRatio} min={LIMITS.failRatio[0]} max={LIMITS.failRatio[1]} step={0.05} format={pct} onChange={v => update({ failRatio: v })} />
           <Switch label="Zeitmodus" hint="Zu langsam gelöst zählt als „schwer“." checked={s.timeMode} onChange={v => update({ timeMode: v })} />
@@ -135,7 +134,7 @@ export function SettingsScreen() {
             </div>
           </div>
           <Button icon={<Download />} block onClick={() => downloadBackup().catch(e => toast((e as Error).message))}>Sicherung herunterladen</Button>
-          <p class="faint">{extras.on ? "Die Sicherung enthält auch den Schlüssel zu deinem Ranglisten-Namen. Gib die Datei nicht weiter." : "Falls du in der Rangliste warst, enthält die Sicherung auch den Schlüssel zu deinem Namen. Gib die Datei nicht weiter."}</p>
+          <p class="faint">Die Sicherung enthält auch den Schlüssel zu deinem Ranglisten-Namen. Gib die Datei nicht weiter.</p>
           <label class="btn btn--secondary btn--block file-btn">
             <Upload aria-hidden="true" /> Sicherung laden
             <input type="file" accept="application/json,.json" aria-label="Sicherung laden" onChange={onFile} />

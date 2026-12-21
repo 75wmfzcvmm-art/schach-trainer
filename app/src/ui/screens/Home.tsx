@@ -172,8 +172,8 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
             <span class="num" aria-hidden="true">×{combo}</span>
             {shields > 0 && <span class="home__schutz-badge num" aria-hidden="true">{shields}</span>}
           </button>}
-          {extras.on && !neu && data.balance !== undefined && onShop && (
-            <button type="button" class="blitz-btn blitz num" aria-label={`${zahl(data.balance)} Blitze, Shop öffnen`} onClick={onShop}>
+          {!neu && data.balance !== undefined && (!extras.on || onShop) && (
+            <button type="button" class="blitz-btn blitz num" aria-label={`${zahl(data.balance)} Blitze, ${extras.on ? "Shop" : "Rangliste"} öffnen`} onClick={extras.on ? onShop : () => navigate("ranking")}>
               <BlitzIcon />{zahl(data.balance)}
             </button>
           )}
@@ -235,10 +235,10 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         </Sheet>
       )}
       {schutzSheet === "blitz" && (
-        <Sheet open onClose={() => setSchutzSheet(null)} title={extras.on ? "Serienschutz für deine Blitz-Serie" : "Serienschutz für deine Serie"}>
+        <Sheet open onClose={() => setSchutzSheet(null)} title="Serienschutz für deine Blitz-Serie">
           <div class="path-sheet">
             <p>Deine Serie: ×{combo} in Folge</p>
-            {extras.on ? <p>Machst du nach mindestens 3 richtigen Karten in Folge einen Fehler, kannst du ihn einsetzen – dann bleibt deine Serie und du sammelst weiter mehr Blitze.</p> : <p>Machst du nach mindestens 3 richtigen Karten in Folge einen Fehler, kannst du ihn einsetzen – dann bleibt deine Serie.</p>}
+            <p>Machst du nach mindestens 3 richtigen Karten in Folge einen Fehler, kannst du ihn einsetzen – dann bleibt deine Serie und du sammelst weiter mehr Blitze.</p>
             <p>Einen bekommst du einmal am Tag für ein kurzes Video auf dieser Seite, höchstens {MAX_SHIELDS} auf Vorrat.</p>
             <p>Du hast gerade {shields}.</p>
           </div>

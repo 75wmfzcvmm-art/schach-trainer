@@ -780,3 +780,9 @@ a.btn { text-decoration: none; }
 }
 /* Kleiner Knopf „Freund herausfordern“ nach dem Lösen: eigene Zeile unter „Weiter“ und „Warum?“ */
 .action-row .train__challenge { grid-column: 1 / -1; justify-self: start; }
+
+/* Kopf auf schmalen Geräten: Begrüßung nie umbrechen, lieber die Abzeichen in die nächste Zeile */
+.home > header { flex-wrap: wrap; row-gap: 8px; }
+.home > header .eyebrow { white-space: nowrap; }
+.home > header .home__badges { margin-left: auto; gap: 6px; }
+.home > header .home__serie-text { font-size: 12px; white-space: nowrap; }
