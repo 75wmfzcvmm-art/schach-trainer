@@ -1,11 +1,12 @@
 /** Sammelalbum: eigene Seite mit Fortschritt, Fallen-Seiten je Eröffnung und Skins-Seite. */
-import { Star, ChevronLeft } from "lucide-preact";
+import { ChevronLeft } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { albumPages } from "../../core/album";
 import { getCards, getStates } from "../../data/db";
 import { loadSkins } from "../../core/skins";
 import { skinSvg, type SkinId } from "../skins/art";
 import { navigate } from "../router";
+import { FallenSiegel, SeitenSiegel } from "../components/Wappen";
 
 export function AlbumScreen() {
   const [pages, setPages] = useState<ReturnType<typeof albumPages> | null>(null);
@@ -39,7 +40,7 @@ export function AlbumScreen() {
             <div class="album__kopf-seite">
               <h2>{page.title}</h2>
               <span class="stand">{page.filled} / {page.total}</span>
-              {voll && <span class="album__abzeichen"><Star aria-hidden="true" /> Komplett!</span>}
+              {voll && <span class="album__abzeichen"><SeitenSiegel /> Komplett!</span>}
             </div>
             <div class="album__raster">
               {page.slots.map((slot, si) => {
@@ -57,7 +58,7 @@ export function AlbumScreen() {
                           <span class="art" dangerouslySetInnerHTML={{ __html: skinSvg(slot.id as SkinId, "white") }} />
                         ) : (
                           <>
-                            <Star class="star" aria-hidden="true" />
+                            <FallenSiegel class="siegel" />
                             <span class="album__slot--name">{slot.label}</span>
                           </>
                         )}

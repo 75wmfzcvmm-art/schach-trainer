@@ -28,7 +28,7 @@ import { Chess } from "chess.js";
 import type { Card } from "../core/types";
 import { getCards, getMeta, getState, getStates, putMeta, putState } from "../data/db";
 import { toast } from "./components/Feedback";
-import { extras } from "./features";
+import { sammlung } from "./features";
 import { navigate } from "./router";
 import type { SessionSummary } from "./screens/SessionDone";
 import { NO_HELP, type TrainDeps } from "./screens/Train";
@@ -199,7 +199,7 @@ export async function trainDeps(): Promise<TrainDeps> {
     initialBalance: blitze?.guthaben,
     credit: serie => creditCard(serie, new Date()),
     // Skins für die eigenen Figuren: die Seite steht auf der Karte, deshalb hier nur die Auswahl
-    skinsWorn: extras.on ? skins?.worn : undefined,
+    skinsWorn: sammlung.on ? skins?.worn : undefined,
     onCombo: combo => {
       comboNow = combo;
       void saveCombo(combo).catch(() => undefined);

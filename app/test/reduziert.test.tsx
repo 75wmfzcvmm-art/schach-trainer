@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/preact";
-import { beforeEach, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { leaderboardEnabled } from "../src/core/leaderboard";
 import { resetDb } from "../src/data/db";
-import { extras, visibleView } from "../src/ui/features";
+import { extras, sammlung, visibleView } from "../src/ui/features";
 import { TabBar } from "../src/ui/components/TabBar";
 import { HomeView, type HomeData } from "../src/ui/screens/Home";
 import { SettingsScreen } from "../src/ui/screens/Settings";
@@ -13,7 +13,8 @@ import { CardSession } from "../src/core/session";
 import type { Card } from "../src/core/types";
 import example from "../../schema/fixtures/example-pack.json";
 
-beforeEach(async () => { await resetDb(); extras.on = false; });
+beforeEach(async () => { await resetDb(); extras.on = false; sammlung.on = false; });
+afterEach(() => { sammlung.on = true; });
 
 const home: HomeData = {
   streak: 4, due: 8, fresh: 10, unseen: 0, newPerDay: 10, backupDue: false, hour: 9,
@@ -147,4 +148,15 @@ test("Mit „Spielkram“ bleibt der Multiplikator im Kopf", () => {
   expect(serien).toHaveLength(1);
   expect(screen.getByRole("button", { name: /Training starten/ }).parentElement!.contains(serien[0])).toBe(false);
   extras.on = false;
+});
+
+test("Shop, Skins und Album sind mit „Sammlung“ wieder erreichbar", async () => {
+  sammlung.on = true;
+  for (const v of ["shop", "album"] as const) expect(visibleView(v)).toBe(v);
+  expect(visibleView("challenge")).toBe("home");
+  const deps = await trainDeps();
+  expect(deps.skinsWorn).toBeDefined();
+  render(<HomeView data={home} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onShop={vi.fn()} onProgress={vi.fn()} />);
+  expect(screen.getByRole("button", { name: "50 Blitze, Shop öffnen" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Fortschritt & Sammlung" })).toBeTruthy();
 });

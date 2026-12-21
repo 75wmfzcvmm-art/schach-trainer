@@ -16,7 +16,7 @@ import { OpeningCharacter } from "../components/OpeningCharacter";
 import { Wochenrueckblick } from "../components/Wochenrueckblick";
 import { Truhe } from "../components/Truhe";
 import { navigate } from "../router";
-import { extras } from "../features";
+import { extras, sammlung } from "../features";
 import { entryStats } from "../useCatalog";
 import "../theme/sammlung.css";
 
@@ -58,14 +58,14 @@ export function ProgressView({ data, onBack, onReload }: { data: ProgressData; o
     <div class="stack progress-page">
       <header class="row">
         <button class="icon-btn" aria-label="Zurück" onClick={onBack}><ChevronLeft /></button>
-        <h1 class="title-lg">{extras.on ? "Fortschritt & Sammlung" : "Fortschritt"}</h1>
+        <h1 class="title-lg">{sammlung.on ? "Fortschritt & Sammlung" : "Fortschritt"}</h1>
       </header>
 
       {extras.on && <Wochenrueckblick review={data.review} />}
 
       {extras.on && <Truhe status={data.chest} onReload={onReload} />}
 
-      {extras.on && (
+      {sammlung.on && (
         <button type="button" class="sammlung-karte" onClick={() => navigate("album")}>
           <div class="sammlung-karte__text">
             <div class="sammlung-karte__titel">Sammelalbum</div>

@@ -1,10 +1,11 @@
-import { ArrowDown, ArrowUp, RotateCw, Shield } from "lucide-preact";
+import { ArrowDown, ArrowUp, RotateCw } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { errorText } from "../../core/leaderboard";
 import { LEAGUE_TIERS, leagueStandings, leagueStatus, type LeagueRow, type LeagueStatus } from "../../core/league";
 import { BlitzIcon, zahl } from "./Blitz";
 import { Button } from "./Button";
 import { Skeleton } from "./Feedback";
+import { LigaWappen } from "./Wappen";
 
 const DAY_MS = 864e5;
 const tierName = (tier: number) => LEAGUE_TIERS[Math.max(0, Math.min(LEAGUE_TIERS.length - 1, tier))];
@@ -74,7 +75,7 @@ export function LeagueView() {
   return (
     <>
       <section class={`panel league-head league-head--t${status.tier}`}>
-        <Shield class="league-head__icon" aria-hidden="true" />
+        <LigaWappen tier={status.tier} size={56} class="league-head__icon" />
         <div class="league-head__text">
           <strong class="league-head__tier">Liga {tierName(status.tier)}</strong>
           <span class="faint">{timeLeft(status.week_end)}</span>

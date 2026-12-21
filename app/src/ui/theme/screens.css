@@ -328,7 +328,7 @@
 .lb-value svg { width: 16px; height: 16px; }
 .ranking__sort { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .league-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
-.league-head__icon { flex: none; width: 36px; height: 36px; color: var(--brass-text); }
+.league-head__icon { flex: none; width: 56px; height: auto; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
 .league-head__text { display: grid; gap: 2px; }
 .league-head__tier { font-size: 20px; font-weight: 900; }
 .league-last { margin: 0; padding: 0 4px; font-weight: 800; color: var(--text-2); }
@@ -760,7 +760,7 @@ a.btn { text-decoration: none; }
 .album__slot { aspect-ratio: 1; border-radius: var(--r-md); border: 2px dashed var(--line-strong); background: var(--surface-2); display: grid; place-items: center; position: relative; color: var(--text-3); font-size: 28px; line-height: 1; }
 .album__slot--filled { border-style: solid; border-color: var(--line-strong); background: var(--surface-1); animation: album-plop var(--t-mid) var(--ease-bounce) both; color: var(--text); }
 .album__slot .art { width: 55%; height: 55%; background-size: contain; background-repeat: no-repeat; background-position: center; display: block; }
-.album__slot svg.star { width: 30px; height: 30px; color: var(--brass); }
+.album__slot svg.siegel { width: 46px; height: 46px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
 .album__slot--name { font-weight: 800; font-size: 10px; text-align: center; line-height: 1.15; padding-top: 5px; color: var(--text-2); display: block; }
 @keyframes album-plop {
   from { opacity: 0; transform: scale(0.8); }
@@ -786,3 +786,13 @@ a.btn { text-decoration: none; }
 .home > header .eyebrow { white-space: nowrap; }
 .home > header .home__badges { margin-left: auto; gap: 6px; }
 .home > header .home__serie-text { font-size: 12px; white-space: nowrap; }
+
+/* Wappen kommen an wie ein Material: kurz klein, dann mit leichtem Nachfedern auf Größe; bei „weniger Bewegung“ nur Einblenden */
+@keyframes wappen-ein { from { opacity: 0; transform: scale(.82); } 60% { opacity: 1; transform: scale(1.05); } to { opacity: 1; transform: scale(1); } }
+.league-head__icon { animation: wappen-ein 420ms var(--ease-out) both; transform-origin: 50% 60%; }
+.album__slot--filled svg.siegel { animation: wappen-ein 420ms var(--ease-out) both; }
+.album__slot--filled:active svg.siegel, .sammlung-karte:active { transition: transform 100ms ease-out; }
+.album__slot--filled:active svg.siegel { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) {
+  @keyframes wappen-ein { from { opacity: 0; } to { opacity: 1; } }
+}

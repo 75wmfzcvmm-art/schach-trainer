@@ -1,6 +1,6 @@
 import { BookOpen, Check, Download, Play, Shield, Sparkles, ChartNoAxesColumn, Settings } from "lucide-preact";
 import type { ComponentChildren } from "preact";
-import { extras } from "../features";
+import { extras, sammlung } from "../features";
 import { useEffect, useState } from "preact/hooks";
 import { useRefreshOnReturn } from "../refreshOnReturn";
 import { canEarnShieldByVideo, earnShieldByVideo, loadCombo, loadShields } from "../../core/combo";
@@ -146,7 +146,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         </>
       )}
       {onProgress && !neu && (
-        <Button variant="ghost" size="sm" icon={<ChartNoAxesColumn />} onClick={onProgress} class="home__progress">{extras.on ? "Fortschritt & Sammlung" : "Fortschritt"}</Button>
+        <Button variant="ghost" size="sm" icon={<ChartNoAxesColumn />} onClick={onProgress} class="home__progress">{sammlung.on ? "Fortschritt & Sammlung" : "Fortschritt"}</Button>
       )}
       {data.daily && !neu && <DailyGoal {...data.daily} />}
     </section>
@@ -172,8 +172,8 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
             <span class="num" aria-hidden="true">×{combo}</span>
             {shields > 0 && <span class="home__schutz-badge num" aria-hidden="true">{shields}</span>}
           </button>}
-          {!neu && data.balance !== undefined && (!extras.on || onShop) && (
-            <button type="button" class="blitz-btn blitz num" aria-label={`${zahl(data.balance)} Blitze, ${extras.on ? "Shop" : "Rangliste"} öffnen`} onClick={extras.on ? onShop : () => navigate("ranking")}>
+          {!neu && data.balance !== undefined && (!sammlung.on || onShop) && (
+            <button type="button" class="blitz-btn blitz num" aria-label={`${zahl(data.balance)} Blitze, ${sammlung.on ? "Shop" : "Rangliste"} öffnen`} onClick={sammlung.on ? onShop : () => navigate("ranking")}>
               <BlitzIcon />{zahl(data.balance)}
             </button>
           )}
