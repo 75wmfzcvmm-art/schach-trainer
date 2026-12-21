@@ -1,5 +1,5 @@
 import type { Stage } from "../../core/stage";
-import { Check, CloudDownload, Search } from "lucide-preact";
+import { Check, CloudDownload, Info, Search } from "lucide-preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { SIDE_LABEL, TYPE_LABEL } from "../../core/labels";
 import { loadSettings, saveSettings } from "../../core/settings";
@@ -30,13 +30,13 @@ export function KingGlyph({ side }: { side: Side }) {
   return <span class={`king-glyph king-glyph--${side}`} aria-hidden="true">{side === "white" ? "♔" : "♚"}</span>;
 }
 
-function Tile({ e, active, busy, stats, onOpen }: { e: PackIndexEntry; active: boolean; busy: boolean; stats?: EntryStats; onOpen: () => void }) {
+function Tile({ e, active, busy, stats, pressed, onTap }: { e: PackIndexEntry; active: boolean; busy: boolean; stats?: EntryStats; pressed?: boolean; onTap: () => void }) {
   const available = !!e.hash;
   const total = Object.values(e.counts).reduce((a, b) => a + (b ?? 0), 0);
   const meta = busy ? "lädt …" : !available ? "bald verfügbar" : active ? "aktiv" : `${total} Karten`;
   return (
     // Name kommt aus dem sichtbaren Text plus unsichtbarem Zusatz, damit Sprachsteuerung „Italienische Partie“ findet (WCAG 2.5.3).
-    <button class={`tile ${active ? "tile--active" : ""}`} onClick={onOpen} disabled={!available}>
+    <button class={`tile ${active ? "tile--active" : ""}`} onClick={onTap} disabled={!available} aria-pressed={pressed}>
       <div class="tile__board">
         <div class="tile__mini" aria-hidden="true"><MiniBoard moves={e.moves} orientation={e.color} label={`Stellung ${germanName(e.name)}`} /></div>
         <span class="tile__logo"><OpeningCharacter slug={e.slug} color={e.color} name={germanName(e.name)} size={38} /></span>
@@ -150,8 +150,9 @@ function Details({ e, active, busy, stats, onToggle, onClose }: { e: PackIndexEn
   );
 }
 
-export function OpeningsGrid({ catalog, query }: { catalog: ReturnType<typeof useCatalog>; query: string }) {
-  const { index, error, active, busy, stats, toggle, retry } = catalog;
+/** `quickSelect` (Einstieg): ein Tipp wählt aus oder ab; die Einzelheiten liegen hinter dem Info-Knopf. */
+export function OpeningsGrid({ catalog, query, quickSelect }: { catalog: ReturnType<typeof useCatalog>; query: string; quickSelect?: boolean }) {
+  const { index, error, active, pending, stats, toggle, retry } = catalog;
   const [open, setOpen] = useState<string | null>(null);
   const entries = useMemo(() => (index?.entries ?? []).filter(e => `${e.name} ${germanName(e.name)}`.toLowerCase().includes(query.trim().toLowerCase())), [index, query]);
   if (error) return <EmptyState icon={<CloudDownload />} title="Katalog nicht erreichbar" text={error} action={<Button onClick={retry}>Nochmal versuchen</Button>} />;
@@ -166,15 +167,24 @@ export function OpeningsGrid({ catalog, query }: { catalog: ReturnType<typeof us
           <section class="stack stack--sm">
             <h2 class="eyebrow">{side === "white" ? "Mit Weiß" : "Mit Schwarz"}</h2>
             <div class="tile-grid">
-              {list.map(e => <Tile key={e.slug} e={e} active={active.includes(e.slug)} busy={busy === e.slug} stats={stats[e.slug]} onOpen={() => setOpen(e.slug)} />)}
+              {list.map(e => {
+                const tile = <Tile key={e.slug} e={e} active={active.includes(e.slug)} busy={pending.includes(e.slug)} stats={stats[e.slug]}
+                  pressed={quickSelect ? active.includes(e.slug) : undefined} onTap={() => quickSelect ? void toggle(e.slug) : setOpen(e.slug)} />;
+                return !quickSelect || !e.hash ? tile : (
+                  <div class="tile-cell" key={e.slug}>
+                    {tile}
+                    <button type="button" class="tile-cell__info" aria-label={`Infos zu ${germanName(e.name)}`} onClick={() => setOpen(e.slug)}><Info aria-hidden="true" /></button>
+                  </div>
+                );
+              })}
             </div>
           </section>
         );
       })}
       {!entries.length && <EmptyState icon={<Search />} title="Nichts gefunden" text="Versuche einen anderen Namen." />}
       {openEntry && (
-        <Details e={openEntry} active={active.includes(openEntry.slug)} busy={busy === openEntry.slug} stats={stats[openEntry.slug]}
-          onToggle={() => void toggle(openEntry.slug)} onClose={() => setOpen(null)} />
+        <Details e={openEntry} active={active.includes(openEntry.slug)} busy={pending.includes(openEntry.slug)} stats={stats[openEntry.slug]}
+          onToggle={() => { void toggle(openEntry.slug); if (quickSelect) setOpen(null); }} onClose={() => setOpen(null)} />
       )}
     </div>
   );

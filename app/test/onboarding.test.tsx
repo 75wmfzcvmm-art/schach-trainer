@@ -9,7 +9,7 @@ const mockCatalog = vi.hoisted(() => ({
     { slug: "italian-game-white", name: "Italian Game", color: "white", counts: {}, generated: "", hash: "h", moves: [] },
     { slug: "scandinavian-defense-black", name: "Scandinavian Defense", color: "black", counts: {}, generated: "", hash: "h", moves: [] },
   ] },
-  active: [] as string[], busy: null as string | null, stats: {} as Record<string, never>, error: null as string | null,
+  active: [] as string[], pending: [] as string[], stats: {} as Record<string, never>, error: null as string | null,
   toggle: vi.fn(async (slug: string) => { mockCatalog.active = [...mockCatalog.active, slug]; }),
 }));
 vi.mock("../src/ui/useCatalog", () => ({ useCatalog: () => mockCatalog }));
@@ -48,4 +48,14 @@ test("a missing rating shows a short fallback", async () => {
   fireEvent.input(screen.getByLabelText("chess.com-Name"), { target: { value: "unknown" } });
   fireEvent.click(screen.getByRole("button", { name: "Einschätzen" }));
   expect(await screen.findByText("Konnte keine Wertung finden – wähl einfach selbst.")).toBeTruthy();
+});
+
+test("in the opening step one tap selects, details sit behind the info button", async () => {
+  await toExperience();
+  fireEvent.click(screen.getByRole("button", { name: "Ich kenne schon ein paar" }));
+  fireEvent.click(await screen.findByRole("button", { name: /Italienische Partie.*Weiß/ }));
+  expect(mockCatalog.toggle).toHaveBeenCalledWith("italian-game-white");
+  expect(screen.queryByRole("dialog")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Infos zu Italienische Partie" }));
+  expect(await screen.findByRole("dialog")).toBeTruthy();
 });

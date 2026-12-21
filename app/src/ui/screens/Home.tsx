@@ -55,6 +55,8 @@ export interface HomeData {
   /** Karten in Folge richtig, über Sitzungen hinweg */
   combo?: number;
   lessons?: { done: number; total: number };
+  /** noch nie trainiert: Zähler, Serienschutz und Tagesaufgaben kommen erst danach */
+  firstDay?: boolean;
   /** Blitz-Guthaben (fehlt: keine Anzeige) */
   balance?: number;
   /** Tagesaufgaben (fehlt: keine Anzeige) */
@@ -97,6 +99,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
   const freezes = data.freezes ?? 0;
   const shields = data.shields ?? 0;
   const combo = data.combo ?? 0;
+  const neu = !!data.firstDay;
   const total = data.due + data.fresh;
   const more = moreCount(data.newPerDay);
   const hero = data.active.length === 0 ? (
@@ -125,10 +128,10 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
           <Button variant="secondary" block icon={<Sparkles />} onClick={onOpenings}>Mehr Eröffnungen wählen</Button>
         </>
       )}
-      {onProgress && (
+      {onProgress && !neu && (
         <Button variant="ghost" size="sm" icon={<ChartNoAxesColumn />} onClick={onProgress} class="home__progress">Fortschritt & Sammlung</Button>
       )}
-      {data.daily && <DailyGoal {...data.daily} />}
+      {data.daily && !neu && <DailyGoal {...data.daily} />}
     </section>
   );
   return (
@@ -138,7 +141,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
           <span class="eyebrow">{greeting(data.hour)}</span>
           <h1 class="title-xl">Heute</h1>
         </div>
-        <div class="row home__badges">
+        {!neu && <div class="row home__badges">
           <button type="button" class="home__flamme" aria-label={`${data.streak} Tage Serie, ${freezes} Serienschutz`} title="Serienschutz für deine Tage-Serie: rettet deine Serie, wenn du einen Tag verpasst" onClick={() => setSchutzSheet("tag")}>
             <StreakFlame days={data.streak} badge={freezes} />
           </button>
@@ -151,14 +154,14 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
               <BlitzIcon />{zahl(data.balance)}
             </button>
           )}
-        </div>
+        </div>}
       </header>
       <StorageNotice />
       {data.active.length > 0 && onShop && <GeschenkKarte onShop={onShop} nur="faellig" />}
       {hero}
-      {data.quests && <Tagesaufgaben quests={data.quests} onClaim={onClaim} />}
+      {data.quests && !neu && <Tagesaufgaben quests={data.quests} onClaim={onClaim} />}
       {data.chest && data.chest.ready && !data.chest.opened && <Truhe status={data.chest} onReload={onReload} />}
-      {data.canVideo && shields === 0 && onVideo && (
+      {data.canVideo && !neu && shields === 0 && onVideo && (
         <div class="video-zeile">
           <Shield class="video-zeile__schild" aria-hidden="true" />
           <span class="grow">Serienschutz holen – kurzes Video</span>
@@ -239,7 +242,7 @@ async function loadHome(): Promise<HomeData> {
   const due = session.filter(c => states.has(c.id)).length;
   const doneIds = new Set(lessonsDone);
   return {
-    streak, daily, freezes, shields, combo, canVideo, balance: blitze?.guthaben, due, fresh: session.length - due, hour: new Date().getHours(), unseen, newPerDay: settings.newPerDay,
+    streak, daily, freezes, shields, combo, canVideo, firstDay: !progress?.days.length && states.size === 0, balance: blitze?.guthaben, due, fresh: session.length - due, hour: new Date().getHours(), unseen, newPerDay: settings.newPerDay,
     quests: quests ?? undefined,
     chest,
     backupDue: backupDue(lastBackup, progress?.days[0], new Date()),

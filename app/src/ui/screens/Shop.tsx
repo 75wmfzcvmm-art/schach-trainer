@@ -87,10 +87,10 @@ export function ShopView({ balance, total, skins, estimate, onBuy, onWear, onTak
         <h1 class="title-xl grow">Shop</h1>
         <div class="shop__konto">
           <BlitzZahl n={balance} label="Blitze Guthaben" class="shop__guthaben" />
-          <span class="shop__gesamt blitz num" role="img" aria-label={`${zahl(total)} Blitze insgesamt gesammelt`}><BlitzIcon />{zahl(total)} insgesamt gesammelt</span>
         </div>
         <button type="button" class="icon-btn" aria-label="Sammelalbum öffnen" onClick={() => navigate("album")}><Image /></button>
       </header>
+      <span class="shop__gesamt blitz num" role="img" aria-label={`${zahl(total)} Blitze insgesamt gesammelt`}><BlitzIcon />{zahl(total)} insgesamt gesammelt</span>
       <p class="faint shop__text">{BLITZ_TEXT}</p>
       <div class="shop__brett" role="group" aria-label="Deine Figuren">
         {files.map((f, i) => cell(`${f}2`, i % 2 === 0))}

@@ -92,10 +92,10 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
           <h1 class="title-lg">Was spielst du?</h1>
           <p class="muted">Tippe eine oder mehrere Eröffnungen an. Du kannst das später jederzeit ändern.</p>
           {experience === "beginner" && <p class="muted">Für Anfänger empfohlen: Italienische Partie (Weiß) und Skandinavische Verteidigung (Schwarz) – schon ausgewählt.</p>}
-          <OpeningsGrid catalog={catalog} query="" />
+          <OpeningsGrid catalog={catalog} query="" quickSelect />
           <div class="sticky-cta">
-            <Button variant="primary" size="lg" block disabled={!catalog.active.length} onClick={() => setStep(3)}>
-              {catalog.active.length ? `Weiter mit ${catalog.active.length} Eröffnung${catalog.active.length > 1 ? "en" : ""}` : "Wähle mindestens eine"}
+            <Button variant="primary" size="lg" block disabled={!catalog.active.length || catalog.pending.length > 0} onClick={() => setStep(3)}>
+              {catalog.pending.length ? "Karten werden geladen …" : catalog.active.length ? `Weiter mit ${catalog.active.length} Eröffnung${catalog.active.length > 1 ? "en" : ""}` : "Wähle mindestens eine"}
             </Button>
           </div>
         </div>

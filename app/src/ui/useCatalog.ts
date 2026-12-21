@@ -1,7 +1,7 @@
 import { stageOf, type Stage } from "../core/stage";
 import type { Card } from "../core/types";
 import type { CardState } from "../core/state";
-import { useCallback, useEffect, useState } from "preact/hooks";
+import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 import { isMastered } from "../core/progress";
 import { loadSettings } from "../core/settings";
 import type { PackIndex } from "../core/types";
@@ -33,11 +33,17 @@ export function useCatalog() {
   const [index, setIndex] = useState<PackIndex | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [active, setActive] = useState<string[]>([]);
-  const [busy, setBusy] = useState<string | null>(null);
+  // Eröffnungen, deren Karten gerade geladen werden
+  const [pending, setPending] = useState<string[]>([]);
+  const loading = useRef(new Set<string>());
+  // Nacheinander laden: zwei gleichzeitige Aktivierungen würden sich beim Speichern der Auswahl überschreiben
+  const queue = useRef<Promise<unknown>>(Promise.resolve());
   const [stats, setStats] = useState<Record<string, EntryStats>>({});
 
   const reload = useCallback(async () => {
-    setActive((await loadSettings()).entries);
+    const saved = (await loadSettings()).entries;
+    // Noch ladende Eröffnungen bleiben sichtbar ausgewählt
+    setActive([...saved, ...[...loading.current].filter(x => !saved.includes(x))]);
     setStats(await entryStats());
   }, []);
 
@@ -52,23 +58,32 @@ export function useCatalog() {
   }, [reload, retry]);
 
   const toggle = useCallback(async (slug: string) => {
+    if (loading.current.has(slug)) return;
+    const inOrder = (job: () => Promise<unknown>) => {
+      const next = queue.current.then(job);
+      queue.current = next.catch(() => undefined);
+      return next;
+    };
     if (active.includes(slug)) {
       setActive(a => a.filter(x => x !== slug));
-      await deactivateEntry(slug);
+      await inOrder(() => deactivateEntry(slug));
       return;
     }
     setActive(a => [...a, slug]);
-    setBusy(slug);
+    loading.current.add(slug);
+    setPending([...loading.current]);
     try {
-      await activateEntry(slug);
+      await inOrder(() => activateEntry(slug));
+      loading.current.delete(slug);
       await reload();
     } catch (e) {
+      loading.current.delete(slug);
       setActive(a => a.filter(x => x !== slug));
       toast((e as Error).message);
     } finally {
-      setBusy(null);
+      setPending([...loading.current]);
     }
   }, [active, reload]);
 
-  return { index, error, active, busy, stats, toggle, reload, retry };
+  return { index, error, active, pending, stats, toggle, reload, retry };
 }

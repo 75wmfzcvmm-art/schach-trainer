@@ -45,3 +45,8 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Drei Reiter „Blitze | In Folge | Liga“ (`screens/Ranking.tsx`, `LeaderboardList sort=…`); zuerst Blitze insgesamt, Karten in Folge als „×N“ wie auf Heute.
 - Wochenliga: `components/League.tsx` (Stufe, „Noch N Tage“, Ergebnis der Vorwoche, eigene Gruppe; Aufstieg grün, Abstieg rot getönt mit Pfeil). Daten aus `core/league.ts` (Server-Chat, `supabase/liga.sql`).
 - Gesammelte Blitze meldet `flushCheckIns` (nach jeder Runde und beim Öffnen der Rangliste). Braucht `lb_report_blitze` und `lb_top(…, p_sort)` vom Server-Chat; vorher nicht pushen.
+
+## Bedienbarkeit (2026-12-21)
+- Einstieg: In „Was spielst du?“ wählt ein Tipp aus/ab (`OpeningsGrid quickSelect`), Einzelheiten hinter dem Info-Knopf; „Weiter“ erst, wenn die Karten geladen sind. `useCatalog` lädt nacheinander (`pending`).
+- Heute am ersten Tag (noch nie trainiert, `firstDay`): keine Zähler, kein Tagesziel, keine Tagesaufgaben, kein Serienschutz-Video, kein „Fortschritt & Sammlung“.
+- Tippflächen mindestens 44 px (Schalter über `::after`).
