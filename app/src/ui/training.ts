@@ -1,8 +1,9 @@
 import { stageOf } from "../core/stage";
 /** Verbindet Training mit Speicher, Engine und Fortschritt. */
 import { signal } from "@preact/signals";
-import { journeyProgress, loadJourneyMemory, type JourneyProgress } from "../core/journey";
-import { hasJourney, loadJourney } from "./journeys";
+import type { JourneyProgress } from "../core/journey";
+import { hasJourney } from "./journeys";
+import { refreshWorlds, trainWorlds, worldLine, worldProgress, worldsOf } from "./welten";
 import { EVAL } from "../core/config";
 import { engine } from "../core/engine";
 import { makeEvaluator } from "../core/evaluate";
@@ -38,28 +39,18 @@ import { pushProgress } from "../core/sync";
 
 export const trainCards = signal<Card[] | null>(null);
 export const lastSummary = signal<SessionSummary | null>(null);
-/** Reise der letzten Runde: Stand vor und nach der Runde (null ohne Reise). */
+/** Reise der letzten Runde: Stand vor und nach der Runde, je Welt (leer ohne Reise). */
 export interface WayResult { slug: string; from: JourneyProgress; to: JourneyProgress }
-export const lastWay = signal<WayResult | null>(null);
-/** Stand der Reise, als die Runde gestartet ist; gilt nur für genau diese Kartenliste. */
-let wayStart: { cards: Card[]; slug: string; placeCount: number; from: JourneyProgress } | undefined;
+export const lastWays = signal<WayResult[]>([]);
+/** Höchstens so viele Welten zeigt das Rundenende. */
+export const MAX_WAYS = 3;
+/** Stand der Welten, als die Runde gestartet ist; gilt nur für genau diese Kartenliste. */
+let wayStart: { cards: Card[]; from: { slug: string; progress: JourneyProgress }[] } | undefined;
 
-/** Erste Reise unter den Karten, mit ihrem Stand jetzt. */
-async function wayNow(cards: Card[]): Promise<{ slug: string; placeCount: number; progress: JourneyProgress } | null> {
-  const slug = cards.map(c => c.entry).find(hasJourney);
-  if (!slug) return null;
-  const journey = await loadJourney(slug);
-  if (!journey) return null;
-  const [all, states, settings, memory] = await Promise.all([getCards(), getStates(), loadSettings(), loadJourneyMemory()]);
-  const progress = journeyProgress(all, states, settings, slug, journey.places.length, memory[slug]?.reached ?? 0);
-  return { slug, placeCount: journey.places.length, progress };
-}
-
-async function wayAfter(start: typeof wayStart): Promise<WayResult | null> {
-  if (!start) return null;
-  const [all, states, settings, memory] = await Promise.all([getCards(), getStates(), loadSettings(), loadJourneyMemory()]);
-  const to = journeyProgress(all, states, settings, start.slug, start.placeCount, memory[start.slug]?.reached ?? 0);
-  return { slug: start.slug, from: start.from, to };
+async function waysAfter(start: typeof wayStart): Promise<WayResult[]> {
+  if (!start?.from.length) return [];
+  const now = new Map((await worldProgress(start.from.map(w => w.slug))).map(w => [w.slug, w.progress]));
+  return start.from.flatMap(w => { const to = now.get(w.slug); return to ? [{ slug: w.slug, from: w.progress, to }] : []; });
 }
 /** Gilt nur für genau dieses Karten-Array – „Meine Fehler“ startet mit eigenen Karten und ohne Plan. */
 let activePlan: { cards: Card[]; plan: SessionPlan } | undefined;
@@ -76,11 +67,13 @@ export async function extraToday(): Promise<number> {
   return extra?.day === today() ? extra.count : 0;
 }
 
-export async function sessionCards(): Promise<Card[]> {
+/** Karten der nächsten Runde; mit `entry` nur aus dieser Eröffnung (Welt). */
+export async function sessionCards(entry?: string): Promise<Card[]> {
   const now = new Date();
-  const [cards, states, settings, extraMeta, tempo] = await Promise.all([getCards(), getStates(), loadSettings(), getMeta<ExtraNew>("extraNew"), loadTempo(now)]);
+  const [allCards, states, settings, extraMeta, tempo] = await Promise.all([getCards(), getStates(), loadSettings(), getMeta<ExtraNew>("extraNew"), loadTempo(now)]);
   const extra = extraMeta?.day === today() ? extraMeta.count : 0;
   const before = extraMeta?.day === today() ? extraMeta.before : undefined;
+  const cards = entry ? allCards.filter(c => c.entry === entry) : allCards;
   return buildSession(now, cards, states, settings, extra, tempo, before);
 }
 
@@ -94,13 +87,17 @@ export async function learnMore(): Promise<void> {
   await startTraining();
 }
 
-export async function startTraining(): Promise<void> {
-  const cards = await sessionCards();
-  if (!cards.length) { toast("Gerade steht nichts an – komm später wieder oder wähle mehr Eröffnungen."); return; }
+/** Startet eine Runde; mit `entry` nur in dieser Welt (Reiseansicht). */
+export async function startTraining(entry?: string): Promise<void> {
+  const cards = await sessionCards(entry);
+  if (!cards.length) { toast(entry ? "In dieser Welt steht gerade nichts an – komm später wieder." : "Gerade steht nichts an – komm später wieder oder wähle mehr Eröffnungen."); return; }
   const plan = planSession(cards, await getStates(), new Date());
   activePlan = { cards: plan.cards, plan };
-  const way = await wayNow(plan.cards).catch(() => null);
-  wayStart = way ? { cards: plan.cards, slug: way.slug, placeCount: way.placeCount, from: way.progress } : undefined;
+  const worlds = await worldProgress(worldsOf(plan.cards).slice(0, MAX_WAYS)).catch(() => []);
+  wayStart = { cards: plan.cards, from: worlds.map(w => ({ slug: w.slug, progress: w.progress })) };
+  trainWorlds.value = Object.fromEntries(worlds.map(w => [w.slug, worldLine(w.slug, w.journey, w.progress)]));
+  // Welten über MAX_WAYS hinaus bekommen ihre Zeile im Training trotzdem
+  void refreshWorlds(worldsOf(plan.cards).slice(MAX_WAYS)).catch(() => undefined);
   trainCards.value = plan.cards;
   navigate("train");
 }
@@ -151,6 +148,7 @@ export async function trainDeps(): Promise<TrainDeps> {
       const now = new Date();
       const next = grade(before, result, ms, settings, now, attempt.hinted);
       await putState(card.id, next);
+      if (!before && hasJourney(card.entry)) void refreshWorlds([card.entry]).catch(() => undefined);   // Welt-Zeile im Training rückt vor
       if (result !== "wrong") solved++;
       const gapDays = before?.last_review ? daysBetween(new Date(before.last_review), now) : 0;
       void logCard({ at: now.toISOString(), id: card.id, type: card.type, trick: !card.works, isNew: !before, gapDays, mistakes: attempt.mistakes, hinted: attempt.hinted, revealed: attempt.revealed, ms, guided: attempt.guided }).catch(() => undefined);
@@ -175,10 +173,12 @@ export async function trainDeps(): Promise<TrainDeps> {
       return explainWhy({ fen, move: uci, before, after, alternatives });
     },
     async onFinish(s) {
+      // Stand der Welten sofort sichern, bevor etwas wartet (eine neue Runde setzt wayStart neu)
+      const start = wayStart?.cards === trainCards.value ? wayStart : undefined;
+      wayStart = undefined;
       noteSession(true);
       lastSummary.value = { ...s, streakBefore, streakAfter: await currentStreak() };
-      lastWay.value = await wayAfter(wayStart?.cards === trainCards.value ? wayStart : undefined).catch(() => null);
-      wayStart = undefined;
+      lastWays.value = await waysAfter(start).catch(() => []);
       trainCards.value = null;
       navigate("done");
       if (sammlung.on) void pruefeErfolge().then(zeigeErfolge).catch(() => undefined);   // Feier über „Sitzung geschafft“

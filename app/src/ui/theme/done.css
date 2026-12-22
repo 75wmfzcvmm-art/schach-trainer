@@ -47,3 +47,11 @@
   }
   .done__streak--up .streak { animation: done-fade var(--t-fast) ease; animation-delay: 0s; }
 }
+
+/* ---------- Welten am Rundenende: eine Karte je Reise der Runde ---------- */
+.done__welt { display: grid; gap: 8px; width: 100%; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 20px; padding: 12px; margin: 12px 0; overflow: hidden; }
+.done__welt-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.done__welt-titel { font-weight: 700; margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.done__welt-neu { color: var(--brass-text); font-weight: 700; margin: 0; }
+.done__welt-next { color: var(--text-2); margin: 0; }
+.done__welt .jmap { max-width: 100%; }

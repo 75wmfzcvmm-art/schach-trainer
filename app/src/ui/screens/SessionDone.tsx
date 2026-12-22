@@ -7,7 +7,7 @@ import { Konfetti } from "../components/Effekte";
 import { ProgressRing } from "../components/ProgressRing";
 import { StreakFlame } from "../components/StreakFlame";
 import { GeschenkKarte } from "../components/Geschenk";
-import { navigate } from "../router";
+import { navigate, openJourney } from "../router";
 import { extras } from "../features";
 import { getCards, getStates } from "../../data/db";
 import { loadSettings } from "../../core/settings";
@@ -17,6 +17,11 @@ import { JourneyMap } from "../components/JourneyMap";
 import { loadJourney } from "../journeys";
 import type { JourneyData } from "../journeyMap";
 import type { WayResult } from "../training";
+import { arrival, worldLine } from "../welten";
+import { cardsText } from "../components/JourneyCard";
+
+/** Eine Welt der Runde mit geladener Reise. */
+interface Welt { slug: string; journey: JourneyData; from: JourneyProgress; to: JourneyProgress }
 
 /** Ausschnitt der Reise um das nächste Ziel (wie auf „Heute“). */
 const wayView = (j: JourneyData, p: JourneyProgress) => {
@@ -40,25 +45,27 @@ const ruhig = () => typeof matchMedia === "function" && matchMedia("(prefers-red
 
 interface Zaehlwerte { prozent: number; richtig: number; gesamt: number; zeit: number; gemeistert: number }
 
-export function SessionDone({ summary, onClose, loadTomorrow, loadWay }: { summary: SessionSummary; onClose: () => void; loadTomorrow?: () => Promise<{ due: number; fresh: number; opening?: string }>; loadWay?: () => Promise<WayResult | null> }) {
+export function SessionDone({ summary, onClose, loadTomorrow, loadWays }: { summary: SessionSummary; onClose: () => void; loadTomorrow?: () => Promise<{ due: number; fresh: number; opening?: string }>; loadWays?: () => Promise<WayResult[]> }) {
   const [days, setDays] = useState(summary.streakBefore);
-  // Reise der Runde: der Weg zeichnet sich vom Stand davor bis zum Stand jetzt.
-  const [way, setWay] = useState<{ journey: JourneyData; from: JourneyProgress; to: JourneyProgress } | null>(null);
+  // Reisen der Runde: je Welt zeichnet sich der Weg vom Stand davor bis zum Stand jetzt.
+  const [ways, setWays] = useState<Welt[]>([]);
   useEffect(() => {
-    if (!loadWay) return;
+    if (!loadWays) return;
     let cancelled = false;
     (async () => {
       try {
-        const w = await loadWay();
-        if (!w) return;
-        const journey = await loadJourney(w.slug);
-        if (journey && !cancelled) setWay({ journey, from: w.from, to: w.to });
+        const ws = await loadWays();
+        const geladen = await Promise.all(ws.map(async w => {
+          const journey = await loadJourney(w.slug).catch(() => null);
+          return journey ? { slug: w.slug, journey, from: w.from, to: w.to } : null;
+        }));
+        if (!cancelled) setWays(geladen.filter((w): w is Welt => w !== null));
       } catch {
-        // Ohne Reise bleibt der Abschluss wie er ist
+        // Ohne Reisen bleibt der Abschluss wie er ist
       }
     })();
     return () => { cancelled = true; };
-  }, [loadWay]);
+  }, [loadWays]);
   const [cheer] = useState(() => say("session_done"));
   useEffect(() => {
     if (summary.streakAfter === summary.streakBefore) return;
@@ -138,9 +145,25 @@ export function SessionDone({ summary, onClose, loadTomorrow, loadWay }: { summa
         <div class="done__stat" style={at(DONE_TIMELINE.stats[1])}><span class="done__big num">{fmtTime(werte.zeit)}</span><span class="faint">Zeit</span></div>
         <div class="done__stat" style={at(DONE_TIMELINE.stats[2])}><span class="done__big num">{werte.gemeistert}</span><span class="faint">neu gemeistert</span></div>
       </div>
-      {way && <div class="jmap done__way" data-journey={way.journey.theme ?? ""}>
-        <JourneyMap journey={way.journey} progress={way.to} from={way.from} view={wayView(way.journey, way.to)} id="done-way" />
-      </div>}
+      {ways.map((w, i) => {
+        const line = worldLine(w.slug, w.journey, w.to);
+        const neu = arrival(w.journey, w.from, w.to);
+        return (
+          <section class="done__welt" aria-label={line.title} key={w.slug}>
+            <div class="done__welt-kopf">
+              <p class="done__welt-titel">{line.title}</p>
+              <span class="num">{line.reached} von {line.places} Orten</span>
+            </div>
+            <div class="jmap done__way" data-journey={w.journey.theme ?? ""}>
+              <JourneyMap journey={w.journey} progress={w.to} from={w.from} view={wayView(w.journey, w.to)} id={`done-way-${i}`} />
+            </div>
+            {neu ? <p class="done__welt-neu">Neuer Ort: {neu}!</p>
+              : line.next ? <p class="done__welt-next">Noch {cardsText(line.toNext)} bis {line.next}</p>
+              : <p class="done__welt-next">Reise geschafft</p>}
+            <Button variant="secondary" size="sm" onClick={() => openJourney(w.slug)}>Karte ansehen</Button>
+          </section>
+        );
+      })}
       <div class={`done__streak ${days !== summary.streakBefore ? "done__streak--up" : ""}`} style={at(DONE_TIMELINE.streak)}><StreakFlame days={days} /><span class="muted">Tage in Folge</span></div>
       {tomorrow && (
         <div class={`tomorrow-card ${tomorrowShow ? "tomorrow-card--show" : ""}`} aria-label="Morgen wartet">

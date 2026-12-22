@@ -100,7 +100,7 @@ export function JourneyScreen() {
       </> : <>
         <div class="journey__row"><p class="journey__headline">Nächstes Ziel: {next.name}</p><p class="journey__count">noch {cardsText(p.toNext)}</p></div>
         <span class="jbar" aria-hidden="true"><i style={{ transform: `scaleX(${legPart(p)})` }} /></span>
-        <Button variant="primary" size="lg" block icon={<Play />} onClick={() => void startTraining()}>Training starten</Button>
+        <Button variant="primary" size="lg" block icon={<Play />} onClick={() => void startTraining(slug)}>Training starten</Button>
       </>}
     </section>
     {sheet !== null && <PlaceSheet journey={journey} progress={p} index={sheet} variants={atPlace?.[sheet] ?? []}

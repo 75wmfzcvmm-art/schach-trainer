@@ -14,6 +14,7 @@
 .jcard__text { display: block; padding: 12px 16px 16px; }
 .jcard__name { display: flex; justify-content: space-between; gap: 8px; font-size: 17px; font-weight: 850; }
 .jcard__count { white-space: nowrap; color: var(--text-2); font-size: 14px; font-weight: 700; align-self: center; }
+.jcard__world { display: block; color: var(--brass-text); font-size: 13px; font-weight: 750; margin-top: 1px; }
 .jcard__next { display: block; color: var(--text-2); margin-top: 2px; }
 .jcard__next--new { color: var(--brass-text); font-weight: 800; }
 .jbar { display: block; height: 8px; margin-top: 10px; overflow: hidden; border-radius: 99px; background: var(--surface-3); }
@@ -85,3 +86,17 @@
 .pvar__more { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--coral-text); font: inherit; font-weight: 700; cursor: pointer; }
 .pvar__more svg { width: 18px; height: 18px; }
 @media (prefers-reduced-motion: no-preference) { .pvar__chip { transition: background-color 140ms ease-out, border-color 140ms ease-out; } }
+
+/* Welt im Training: Ziel neben der Aufgabe, Balken als Linie ohne eigene Höhe (der Kopf darf nicht wachsen) */
+.train__eyebrow-row { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.train__eyebrow-row .eyebrow { flex: none; }
+.welt-zeile { display: inline-flex; align-items: center; gap: 4px; flex: 1 1 0; min-width: 0; font-size: 12.5px; line-height: 1.2; font-weight: 750; color: var(--brass-text); white-space: nowrap; animation: welt-ein 320ms var(--ease-out); }
+.welt-zeile svg { flex: none; width: 13px; height: 13px; }
+.welt-zeile__rest { min-width: 0; overflow: hidden; text-overflow: ellipsis; animation: welt-ein 260ms var(--ease-out); }
+.train__headtext { position: relative; }
+.welt-zeile__bar { position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.welt-zeile__bar i { display: block; width: 100%; height: 100%; background: var(--brass); transform-origin: left; transition: transform 400ms var(--ease-out); }
+@keyframes welt-ein { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .welt-zeile, .welt-zeile__rest, .welt-zeile__bar i { animation: none; transition: none; }
+}

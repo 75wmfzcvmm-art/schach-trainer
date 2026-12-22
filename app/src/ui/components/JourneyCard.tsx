@@ -27,6 +27,7 @@ export function JourneyCard({ slug, name, progressFor, memo, onOpen }: {
     </span>
     <span class="jcard__text">
       <span class="jcard__name"><span>{title}</span><span class="jcard__count num">{p.reached} von {n} Orten</span></span>
+      <span class="jcard__world">{journey.from}</span>
       <span class={`jcard__next${fresh ? " jcard__next--new" : ""}`}>{line}</span>
       <span class="jbar" aria-hidden="true"><i style={{ transform: `scaleX(${legPart(p)})` }} /></span>
     </span>
