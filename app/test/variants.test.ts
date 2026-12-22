@@ -51,3 +51,33 @@ test("Orte zeigen die Varianten ihrer Karten, neue zuerst", () => {
   expect(pv[1].map(x => x.variant.id)).toEqual(["zwei-springer", "giuoco-piano"]);
   expect(pv[1][0].line).toEqual(["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "g8f6"]);
 });
+
+test("Mittelspiel-Pläne: kaputte fallen weg, zur Karte gehören die ihrer Variante", async () => {
+  const { plansFor } = await import("../src/ui/variants");
+  const { planWalk } = await import("../src/ui/explainWalk");
+  const ok = { id: "a", titel: "A", merksatz: "M.", text: "T.", zuege: ["e2e4"], pfeile: [], ringe: ["e5"], varianten: [] };
+  const v = parseVariants({ ...fixture, mittelspiel: [
+    ok,
+    { ...ok, id: "nur-c5", varianten: [fixture.variants[0].id] },
+    { ...ok, id: "kaputt", ringe: ["z9"] },
+    { id: "ohne-text", titel: "x", merksatz: "y", zuege: [] },
+  ] })!;
+  expect(v.mittelspiel.map(p => p.id)).toEqual(["a", "nur-c5"]);
+  const first = fixture.variants[0];
+  expect(plansFor(v, first.match[0]).map(p => p.id)).toEqual(["a", "nur-c5"]);
+  expect(plansFor(v, ["d2d4"]).map(p => p.id)).toEqual(["a", "nur-c5"]);
+  const steps = planWalk(plansFor(v, first.match[0]));
+  expect(steps[0]).toMatchObject({ title: "A", text: "M. T.", focus: ["e5"], plan: true });
+  expect(steps[0].fen.startsWith("rnbqkbnr/pppppppp/8/8/4P3/")).toBe(true);
+  expect(parseVariants(fixture)!.mittelspiel).toEqual([]);
+});
+
+test("die echte Datei für Italienisch (Weiß) liefert Pläne mit Pfeilen", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { planWalk } = await import("../src/ui/explainWalk");
+  const v = parseVariants(JSON.parse(readFileSync(`${process.cwd()}/public/notes/italian-game-white.variants.json`, "utf8")))!;
+  expect(v.mittelspiel.length).toBeGreaterThanOrEqual(4);
+  const steps = planWalk(v.mittelspiel);
+  expect(steps).toHaveLength(v.mittelspiel.length);
+  expect(steps.every(s => s.arrows.length > 0)).toBe(true);
+});

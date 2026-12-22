@@ -1,4 +1,4 @@
-import { Eye, HelpCircle, Lightbulb, RotateCcw, Share2, SkipForward } from "lucide-preact";
+import { Compass, Eye, HelpCircle, Lightbulb, RotateCcw, Share2, SkipForward } from "lucide-preact";
 import { ADAPT, type Tempo } from "../../../core/adapt";
 import { ATTEMPTS } from "../../../core/config";
 import type { CardSession } from "../../../core/session";
@@ -9,7 +9,7 @@ import { extras } from "../../features";
 import { challengeResult, shareChallenge, type Phase } from "./types";
 
 /** Aktionsleiste unter dem Brett: Überspringen, Nochmal, Zug zeigen, Weiter und Warum?. */
-export function TrainActions({ phase, card, session, tempo, review, walk, step, canExplain, ideaNew, cardStart, onSkip, onSkipSolution, onReplayAgain, onRetry, onShowMove, onShowSolution, onGoWalk, onEndWalk, onPractice, onNext, onOpenWhy }: {
+export function TrainActions({ phase, card, session, tempo, review, walk, step, canExplain, ideaNew, cardStart, onSkip, onSkipSolution, onReplayAgain, onRetry, onShowMove, onShowSolution, onGoWalk, onEndWalk, onPractice, onNext, onOpenWhy, hasPlans = false, onPlans, onReadAll }: {
   phase: Phase;
   card: Card;
   session: CardSession;
@@ -31,6 +31,11 @@ export function TrainActions({ phase, card, session, tempo, review, walk, step, 
   onPractice: () => void;
   onNext: () => void;
   onOpenWhy: () => void;
+  /** Es gibt Mittelspiel-Pläne zur Variante der Karte. */
+  hasPlans?: boolean;
+  onPlans?: () => void;
+  /** Das ganze Blatt „Warum dieser Zug?“ öffnen. */
+  onReadAll?: () => void;
 }) {
   return (
     <div class="train__actions">
@@ -52,10 +57,14 @@ export function TrainActions({ phase, card, session, tempo, review, walk, step, 
       {step && (
         <div class="action-row">
           {walk!.i < walk!.steps.length - 1
-            ? <Button variant="primary" size="lg" block onClick={() => onGoWalk(walk!.i + 1)}>Nächster Schritt ({walk!.i + 2}/{walk!.steps.length})</Button>
+            ? <Button variant="primary" size="lg" block onClick={() => onGoWalk(walk!.i + 1)}>{step.plan ? "Nächster Plan" : "Nächster Schritt"} ({walk!.i + 2}/{walk!.steps.length})</Button>
             : <Button variant="primary" size="lg" block onClick={onEndWalk}>Fertig</Button>}
           {walk!.i < walk!.steps.length - 1 && <Button size="lg" onClick={onEndWalk}>Beenden</Button>}
+          {walk!.i === walk!.steps.length - 1 && !step.plan && hasPlans && onPlans && <Button size="lg" icon={<Compass />} onClick={onPlans}>Mittelspiel</Button>}
         </div>
+      )}
+      {step && !step.plan && onReadAll && (
+        <Button variant="ghost" block onClick={onReadAll}>Alles lesen</Button>
       )}
       {!step && (phase === "shown" || phase === "solved") && (
         <div class="action-row">

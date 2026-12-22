@@ -21,6 +21,7 @@ function cardProblem(c: unknown): string | null {
   if (c.explain !== undefined && typeof c.explain !== "string") return "Erklärung";
   if (c.explainParts != null && !validParts(c.explainParts)) return "Erklärteile";
   if (c.mixup != null && typeof c.mixup !== "string") return "Verwechslung";
+  if (c.tip != null && typeof c.tip !== "string") return "Merksatz";
   if (c.themes !== undefined && (!Array.isArray(c.themes) || !c.themes.every(t => typeof t === "string"))) return "Themen";
   if (c.rating !== undefined && (c.type !== "motif" || typeof c.rating !== "number" || !Number.isFinite(c.rating))) return "Wertung";
   return null;

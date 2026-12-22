@@ -9,6 +9,8 @@ import accent from "../src/data/phrases-accent.json";
 const sounds: string[] = [];
 vi.mock("../src/core/audio", async orig => ({ ...(await orig<object>()), playSound: (s: string) => { sounds.push(s); } }));
 const { Train } = await import("../src/ui/screens/Train");
+const { setFetcher } = await import("../src/data/packs");
+const { forgetMittelspiel } = await import("../src/ui/screens/train/useMittelspiel");
 const { describeThreat } = await import("../src/core/threat");
 
 const trap = example.cards[0] as Card;
@@ -34,6 +36,7 @@ describe("Erklärung mit Überschriften", () => {
     await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Kurz: Sxd4!"));
     expect(screen.getByRole("status").textContent).not.toContain("LANG");
     fireEvent.click(await screen.findByRole("button", { name: /^Warum dieser Zug\?/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Alles lesen" }));
     for (const t of ["Warum", "Was droht", "Vorsicht", "Was du davon hast"]) expect(screen.getByRole("heading", { name: t })).toBeTruthy();
     expect(screen.getByText("Danach droht Lxf7+.")).toBeTruthy();
     expect(screen.queryByText("Nicht verwechseln mit Sxe5.")).toBeNull();
@@ -48,7 +51,6 @@ describe("Erklärung am Brett", () => {
     render(<Train cards={[c]} deps={deps({ explainMs: 1, walkStepMs: 1 })} />);
     await solve();
     fireEvent.click(await screen.findByRole("button", { name: /^Warum dieser Zug\?/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Am Brett zeigen" }));
     await waitFor(() => expect(board.arrows).toEqual([{ from: "f3", to: "d4", color: "green" }]));
     expect(screen.getByRole("status").textContent).toContain("nimmt den Bauern zurück");
     fireEvent.click(screen.getByRole("button", { name: /Nächster Schritt/ }));
@@ -118,5 +120,46 @@ describe("Fehler aus dem Rundgang", () => {
   test("die einfache Gegnerantwort wiederholt Gambis „Der Gegner hat eine Antwort“ nicht", () => {
     const t = describeThreat("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1", [{ moves: ["e7e5"], cp: 0 } as never]);
     expect(t.text).not.toMatch(/Der Gegner/);
+  });
+});
+
+describe("Merksatz und Mittelspiel", () => {
+  const plans = {
+    slug: trap.entry, landkarte: [],
+    variants: [{ id: "v", name: "V", match: [trap.history], worum: "w", ziel: "z", gegner: "g", falle: "f" }],
+    mittelspiel: [
+      { id: "d4", titel: "Bauernhebel d4", merksatz: "Öffne die Mitte erst, wenn dein König sicher ist.", text: "Mit d4 greifst du e5 an.", zuege: ["e2e4", "e7e5"], pfeile: ["d2d4"], ringe: ["e5"], varianten: ["v"] },
+      { id: "kaputt", titel: "x", merksatz: "y", text: "z", zuege: ["e2e5"] },
+    ],
+  };
+
+  test("Gambi sagt den Merksatz, Pfeile kommen aus dem kurzen Teil; am Ende geht es ins Mittelspiel", async () => {
+    setFetcher(async () => new Response(JSON.stringify(plans)));
+    forgetMittelspiel();
+    const c = { ...trap, tip: "Nimm, was dir angeboten wird.", explainParts: { why: "4.Sxd4! nimmt zurück." } } as Card;
+    render(<Train cards={[c]} deps={deps({ explainMs: 1, walkStepMs: 1 })} />);
+    await solve();
+    await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Nimm, was dir angeboten wird."));
+    fireEvent.click(await screen.findByRole("button", { name: /^Warum dieser Zug\?/ }));
+    await waitFor(() => expect(board.arrows).toEqual([{ from: "f3", to: "d4", color: "green" }]));
+    fireEvent.click(await screen.findByRole("button", { name: "Mittelspiel" }));
+    await waitFor(() => expect(board.arrows).toEqual([{ from: "d2", to: "d4", color: "green" }]));
+    expect(board.fen).toMatch(/^rnbqkbnr\/pppp1ppp\/8\/4p3\/4P3\//);
+    expect(screen.getByRole("status").textContent).toContain("Bauernhebel d4");
+    expect(screen.queryByRole("button", { name: "Mittelspiel" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Fertig" }));
+    expect(screen.getByRole("button", { name: "Weiter" })).toBeTruthy();
+  });
+
+  test("das Blatt zeigt den Merksatz und den Knopf zum Mittelspiel", async () => {
+    setFetcher(async () => new Response(JSON.stringify(plans)));
+    forgetMittelspiel();
+    const c = { ...trap, tip: "Nimm, was dir angeboten wird.", explainParts: { why: "Ohne Zug im Text." } } as Card;
+    render(<Train cards={[c]} deps={deps({ explainMs: 1 })} />);
+    await solve();
+    fireEvent.click(await screen.findByRole("button", { name: /^Warum dieser Zug\?/ }));
+    expect(screen.getByText("Nimm, was dir angeboten wird.")).toBeTruthy();
+    fireEvent.click(await screen.findByRole("button", { name: "Mittelspiel" }));
+    await waitFor(() => expect(board.arrows).toEqual([{ from: "d2", to: "d4", color: "green" }]));
   });
 });

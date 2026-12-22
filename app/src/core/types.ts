@@ -33,6 +33,8 @@ export interface Card {
   explainParts?: { why: string; threat?: string | null; caution?: string | null; gain?: string | null } | null;
   /** Womit man diese Karte leicht verwechselt – hinter dem Knopf „Nicht verwechseln“. */
   mixup?: string | null;
+  /** Merksatz wie von einem Trainer – Gambi sagt ihn nach dem Lösen (sonst `explainParts.why`). */
+  tip?: string | null;
   source: string;
   gameUrl?: string | null;
   mistake?: { occurrences: MistakeOccurrence[] };

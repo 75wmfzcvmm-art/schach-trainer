@@ -53,6 +53,12 @@ describe("validatePack", () => {
     expect(() => validatePack({ ...example, cards: [{ ...example.cards[0], mixup: 3 }] })).toThrow(/Karte/);
   });
 
+  test("liest den Merksatz, ein falscher Typ macht die Karte ungültig", () => {
+    const p = validatePack({ ...example, cards: [{ ...example.cards[0], tip: "Erst die Mitte." }] });
+    expect(p.cards[0].tip).toBe("Erst die Mitte.");
+    expect(() => validatePack({ ...example, cards: [{ ...example.cards[0], tip: 3 }] })).toThrow(/Merksatz/);
+  });
+
   test("rejects version 1 with German message", () => {
     expect(() => validatePack({ ...example, version: 1 })).toThrow(/Version/);
   });

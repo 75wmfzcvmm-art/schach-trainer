@@ -218,3 +218,12 @@ def test_handwritten_parts_become_explain_parts_and_mixup():
     a = new["cards"][0]
     assert a["explainParts"] == {"why": "Kurz.", "gain": "Mehr Platz."}
     assert a["explain"] == "Kurz. Mehr Platz." and a["mixup"] == "Nicht verwechseln."
+
+
+def test_handwritten_tip_becomes_card_tip_but_stays_out_of_explain():
+    cards = [line("a", "e2e4 e7e5 g1f3 b8c6 f1c4")]
+    pack = {"version": 4, "cards": [card_to_json(c) for c in cards]}
+    own = {"a": {"move": "e2e4", "tip": "Erst die Mitte, dann der Rest.", "parts": {"why": "Kurz."}}}
+    new, _ = explain_pack(pack, FakeEngine({}), own, depth=1)
+    a = new["cards"][0]
+    assert a["tip"] == "Erst die Mitte, dann der Rest." and a["explain"] == "Kurz."

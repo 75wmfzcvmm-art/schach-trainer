@@ -578,11 +578,13 @@ def tempting_move(explain: str | None) -> str | None:
 
 
 def _handwritten(card: dict, mine: dict) -> dict:
-    """Handtext: entweder nur „text“ oder Teile (why, threat, caution, gain) und optional „mixup“."""
+    """Handtext: entweder nur „text“ oder Teile (why, threat, caution, gain), optional „mixup“ und „tip“ (Merksatz)."""
     parts = {k: mine["parts"][k] for k in PART_ORDER if mine.get("parts", {}).get(k)}
     if not parts:
         return {**card, "explain": mine["text"]}
     extra = {"mixup": mine["mixup"]} if mine.get("mixup") else {}
+    if mine.get("tip"):
+        extra["tip"] = mine["tip"]
     return {**card, "explain": " ".join(parts.values()), "explainParts": parts, **extra}
 
 
@@ -594,7 +596,7 @@ def explain_pack(pack: dict, engine, handwritten: dict[str, dict] | None = None,
     out, weak = [], []
     for raw, card in zip(pack["cards"], cards):
         mine = own.get(card.id)
-        base = {k: v for k, v in raw.items() if k not in ("explainParts", "mixup")}
+        base = {k: v for k, v in raw.items() if k not in ("explainParts", "mixup", "tip")}
         if mine and mine["move"] == card.solution[0]:
             out.append(_handwritten(base, mine))
             continue

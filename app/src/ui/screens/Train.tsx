@@ -39,6 +39,7 @@ import { TrainHeader } from "./train/TrainHeader";
 import { TrainTop } from "./train/TrainTop";
 import { RescueBanner } from "./train/RescueBanner";
 import { WhySheet } from "./train/WhySheet";
+import { useMittelspiel } from "./train/useMittelspiel";
 import { FALLE_GLEIT_MS, istFalleMoment, trapSquare } from "./train/falle";
 import { useWalk } from "./train/useWalk";
 import { useBlitzFlug } from "./train/useBlitzFlug";
@@ -111,6 +112,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const show = (f: string, mv?: string) => { setFen(f); setLastMove(mv ? [mv.slice(0, 2), mv.slice(2, 4)] : undefined); };
 
   const { walk, explainMarks, setExplainMarks, walkOpen, endWalk, goWalk, resetWalk } = useWalk(deps.walkStepMs, setCoach);
+  const planSteps = useMittelspiel(card);
   const blitz = useBlitzFlug(deps.initialBalance, deps.credit, token);
   const { gain, balance, shown, hop, setShown, setHop } = blitz;
   const { rescue, shieldCount, canShieldVideo, shieldVideo, setShieldVideo, clearRescue, breakSeries, useRescueShield, rescueByVideo } =
@@ -417,13 +419,15 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       if (grading.current === pending) grading.current = null;
     }
     // Nach dem Lob erklärt Gambi, was hier die Falle bzw. die Idee war.
+    // Gambi sagt den Merksatz; Pfeile und Ringe kommen aus dem kurzen Teil, der den Zug nennt.
     const shortExplain = card.explainParts?.why ?? card.explain;
-    if (shortExplain && t === token.current) {
+    const spoken = card.tip || shortExplain;
+    if (spoken && t === token.current) {
       await sleep(deps.explainMs ?? 1600);
       if (t !== token.current) return;
-      if (!walkOpen.current) setExplainMarks(marksFromText(shortExplain, session.fen(), taskFen));
+      if (!walkOpen.current && shortExplain) setExplainMarks(marksFromText(shortExplain, session.fen(), taskFen));
       const intro = say(card.type === "trap_punish" || card.type === "trap_avoid" ? "explain_trap" : "explain");
-      setCoach({ mood: "happy", text: `${intro} ${shortExplain}` });
+      setCoach({ mood: "happy", text: `${intro} ${spoken}` });
     }
   }
 
@@ -573,6 +577,9 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const cardIdea = deps.idea?.(card);
   const canExplain = Boolean(deps.why || cardIdea || card.explainParts);
   const walkSteps = card.explainParts && taskFen ? buildWalk(taskFen, card.solution, card.explainParts) : [];
+  const canWalk = walkSteps.some(s => s.arrows.length);
+  /** „Warum?“: gleich am Brett erklären; das Blatt nur ohne Pfeile oder wenn die Variantenidee neu ist. */
+  const startWhy = () => { if (canWalk && !ideaNew) goWalk(0, walkSteps); else openWhy(); };
   const step = walk ? walk.steps[walk.i] : null;
   const line = cardLine(card);
   const cur = nav ?? line.moves.length;
@@ -695,7 +702,10 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         onEndWalk={endWalk}
         onPractice={practice}
         onNext={next}
-        onOpenWhy={openWhy}
+        onOpenWhy={startWhy}
+        hasPlans={planSteps.length > 0}
+        onPlans={() => goWalk(0, planSteps)}
+        onReadAll={() => { endWalk(); openWhy(); }}
       />
       <WhySheet
         open={why !== null}
@@ -706,6 +716,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         cardIdea={cardIdea}
         walkSteps={walkSteps}
         onWalk={goWalk}
+        planSteps={planSteps}
       />
       {shieldVideo && <VideoPause onDone={() => void rescueByVideo()} onClose={() => setShieldVideo(false)} />}
     </main>

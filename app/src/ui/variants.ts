@@ -7,7 +7,14 @@ export interface Variant {
 }
 export interface Branch { zug: string; san: string; variante: string }
 export interface Fork { nach: string[]; zweige: Branch[] }
-export interface Variants { slug: string; variants: Variant[]; landkarte: Fork[] }
+/** Ein Plan fürs Mittelspiel: Beispielstellung (Züge ab Grundstellung), Pfeile und Ringe darauf. */
+export interface Plan {
+  id: string; titel: string; merksatz: string; text: string;
+  zuege: string[]; pfeile: string[]; ringe: string[];
+  /** IDs der Varianten, zu denen der Plan passt; leer = alle. */
+  varianten: string[];
+}
+export interface Variants { slug: string; variants: Variant[]; landkarte: Fork[]; mittelspiel: Plan[] }
 
 const TEXTS = ["id", "name", "worum", "ziel", "gegner", "falle"] as const;
 const isText = (x: unknown): x is string => typeof x === "string" && x.trim() !== "";
@@ -28,6 +35,16 @@ function fork(x: unknown, ids: Set<string>): Fork | null {
   return zweige.length >= 2 ? { nach: x.nach, zweige } : null;
 }
 
+const isSquares = (x: unknown): x is string[] => Array.isArray(x) && x.every(q => typeof q === "string" && /^[a-h][1-8]$/.test(q));
+const isMoves = (x: unknown): x is string[] => Array.isArray(x) && (x.length === 0 || isLine(x));
+
+function plan(x: unknown): Plan | null {
+  if (!isObj(x) || !["id", "titel", "merksatz", "text"].every(k => isText(x[k])) || !isMoves(x.zuege)) return null;
+  const pfeile = x.pfeile ?? [], ringe = x.ringe ?? [], varianten = x.varianten ?? [];
+  if (!isMoves(pfeile) || !isSquares(ringe) || !Array.isArray(varianten) || !varianten.every(isText)) return null;
+  return { id: x.id as string, titel: x.titel as string, merksatz: x.merksatz as string, text: x.text as string, zuege: x.zuege, pfeile, ringe, varianten };
+}
+
 /** Prüft die Datei; kaputte Einträge fallen weg. null, wenn keine Variante übrig bleibt. */
 export function parseVariants(x: unknown): Variants | null {
   if (!isObj(x) || !Array.isArray(x.variants)) return null;
@@ -35,7 +52,8 @@ export function parseVariants(x: unknown): Variants | null {
   if (variants.length === 0) return null;
   const ids = new Set(variants.map(v => v.id));
   const landkarte = (Array.isArray(x.landkarte) ? x.landkarte : []).map(f => fork(f, ids)).filter((f): f is Fork => f !== null);
-  return { slug: isText(x.slug) ? x.slug : "", variants, landkarte };
+  const mittelspiel = (Array.isArray(x.mittelspiel) ? x.mittelspiel : []).map(plan).filter((p): p is Plan => p !== null);
+  return { slug: isText(x.slug) ? x.slug : "", variants, landkarte, mittelspiel };
 }
 
 /** Fehlt die Datei oder ist sie kaputt, gibt es einfach keine Steckbriefe. */
@@ -49,6 +67,14 @@ export function variantOf(v: Variants, moves: string[]): Variant | undefined {
   let best: Variant | undefined, len = -1;
   for (const x of v.variants) for (const m of x.match) if (m.length > len && startsWith(moves, m)) { best = x; len = m.length; }
   return best;
+}
+
+export const MAX_PLANS = 4;
+/** Mittelspiel-Pläne zu den Zügen einer Karte: die ihrer Variante (und die für alle), sonst alle; höchstens vier. */
+export function plansFor(v: Variants, moves: string[]): Plan[] {
+  const id = variantOf(v, moves)?.id;
+  const fit = id ? v.mittelspiel.filter(p => p.varianten.length === 0 || p.varianten.includes(id)) : [];
+  return (fit.length ? fit : v.mittelspiel).slice(0, MAX_PLANS);
 }
 
 /** Eine Variante an einem Ort der Reise, mit der Zugfolge, die das Brett zeigt. */

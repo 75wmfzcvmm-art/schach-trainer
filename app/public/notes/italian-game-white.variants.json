@@ -203,5 +203,357 @@
         }
       ]
     }
+  ],
+  "mittelspiel": [
+    {
+      "id": "hebel-d4",
+      "titel": "Der Hebel d4",
+      "merksatz": "d4 kommt, wenn der Bauer e5 nur schwach gedeckt ist.",
+      "text": "Hier deckt ihn nur der Springer c6. Mit d4 greifst du ihn zum zweiten Mal an.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d3",
+        "e8g8",
+        "e1g1",
+        "a7a6"
+      ],
+      "pfeile": [
+        "d3d4"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "laeufer-c5",
+        "ruhig-c3-d3",
+        "springer-f6"
+      ]
+    },
+    {
+      "id": "springerweg",
+      "titel": "Der Springer reist nach g3",
+      "merksatz": "Ein Springer auf g3 schaut auf f5 – nah am schwarzen König.",
+      "text": "Sein Weg führt über d2 und f1. Von g3 springt er später nach f5.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d3",
+        "d7d6",
+        "e1g1",
+        "e8g8",
+        "f1e1",
+        "a7a6",
+        "c4b3",
+        "c5a7",
+        "h2h3",
+        "h7h6",
+        "b1d2",
+        "f8e8",
+        "d2f1",
+        "c8e6"
+      ],
+      "pfeile": [
+        "f1g3"
+      ],
+      "ringe": [
+        "f5"
+      ],
+      "varianten": [
+        "laeufer-c5",
+        "ruhig-c3-d3",
+        "springer-f6"
+      ]
+    },
+    {
+      "id": "laeufer-b3",
+      "titel": "Der Läufer bleibt auf seiner Linie",
+      "merksatz": "Droht b5, stell den Läufer vorher nach b3.",
+      "text": "Dort zielt er weiter auf f7, und Schwarz gewinnt mit b5 keine Zeit.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d3",
+        "d7d6",
+        "e1g1",
+        "e8g8",
+        "f1e1",
+        "a7a6"
+      ],
+      "pfeile": [
+        "c4b3"
+      ],
+      "ringe": [
+        "f7"
+      ],
+      "varianten": [
+        "laeufer-c5",
+        "ruhig-c3-d3",
+        "springer-f6"
+      ]
+    },
+    {
+      "id": "zentrum-vor",
+      "titel": "Zwei Bauern in der Mitte",
+      "merksatz": "Zwei Bauern in der Mitte wollen nach vorn – mit dem Turm dahinter.",
+      "text": "Turm e1 und Läufer g5 holen erst alle Figuren dazu, dann kommt e5 oder d5.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "d7d6",
+        "d2d4",
+        "e5d4",
+        "c3d4",
+        "c5b4",
+        "b1c3",
+        "g8f6",
+        "e1g1",
+        "e8g8"
+      ],
+      "pfeile": [
+        "f1e1",
+        "c1g5"
+      ],
+      "ringe": [
+        "f6"
+      ],
+      "varianten": [
+        "laeufer-c5",
+        "mitte-d4"
+      ]
+    },
+    {
+      "id": "vorsprung",
+      "titel": "Du bist schneller",
+      "merksatz": "Bist du weiter entwickelt, öffne die Mitte, bevor Schwarz rochiert.",
+      "text": "Hier sofort: e5 jagt den Springer f6, und der König e8 steht noch in der Mitte.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "h7h6",
+        "d2d4",
+        "e5d4",
+        "e1g1",
+        "d7d6",
+        "f3d4",
+        "c6d4",
+        "d1d4",
+        "g8f6"
+      ],
+      "pfeile": [
+        "e4e5"
+      ],
+      "ringe": [
+        "e8"
+      ],
+      "varianten": [
+        "bauer-h6"
+      ]
+    },
+    {
+      "id": "ziel-d4",
+      "titel": "Der Bauer d4 ist ein Ziel",
+      "merksatz": "Ein Bauer weit vorn ist ein Ziel: greif ihn mit c3 an.",
+      "text": "Schlägt Schwarz auf c3, nimmt dein Springer b1 zurück und steht gut in der Mitte.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "c6d4",
+        "f3d4",
+        "e5d4",
+        "e1g1",
+        "g8f6",
+        "d2d3",
+        "d7d6"
+      ],
+      "pfeile": [
+        "c2c3"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "springer-d4-falle"
+      ]
+    },
+    {
+      "id": "raum-d6",
+      "titel": "Mehr Platz für dich",
+      "merksatz": "Mehr Platz in der Mitte? Rochiere und schieb dann den f-Bauern vor.",
+      "text": "Mit f4 und später e5 oder f5 drückst du Schwarz an die Wand.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "d7d6",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "c6d4",
+        "d1d4",
+        "g8f6",
+        "b1c3",
+        "f8e7"
+      ],
+      "pfeile": [
+        "e1g1",
+        "f2f4"
+      ],
+      "ringe": [],
+      "varianten": [
+        "bauer-d6"
+      ]
+    },
+    {
+      "id": "fesselung-loesen",
+      "titel": "Den Springer befreien",
+      "merksatz": "Ein gefesselter Springer ist schwach – befrei ihn mit der Rochade.",
+      "text": "Nach 0-0 darf der Springer c3 wieder ziehen, zum Beispiel nach d5.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "d7d6",
+        "d2d4",
+        "e5d4",
+        "c3d4",
+        "c5b4",
+        "b1c3",
+        "g8f6"
+      ],
+      "pfeile": [
+        "e1g1"
+      ],
+      "ringe": [
+        "c3"
+      ],
+      "varianten": [
+        "mitte-d4"
+      ]
+    },
+    {
+      "id": "ziel-f7",
+      "titel": "Alles zielt auf f7",
+      "merksatz": "Steht der schwarze König noch in der Mitte, zielt alles auf f7.",
+      "text": "Der Läufer c4 wartet nur darauf: Vertrödelt Schwarz Zeit, kommt Lxf7+.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "h7h6",
+        "d2d4",
+        "e5d4",
+        "e1g1",
+        "f8c5",
+        "c2c3",
+        "d4c3"
+      ],
+      "pfeile": [
+        "c4f7"
+      ],
+      "ringe": [
+        "f7"
+      ],
+      "varianten": [
+        "bauer-h6"
+      ]
+    },
+    {
+      "id": "f-bauer",
+      "titel": "Platz am Königsflügel",
+      "merksatz": "Hält Schwarz die Mitte mit d4 fest, such dir Platz am Königsflügel.",
+      "text": "Mit f4 und später e5 jagst du den Springer f6 und drängst Schwarz zurück.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "c6d4",
+        "f3d4",
+        "e5d4",
+        "e1g1",
+        "g8f6",
+        "d2d3",
+        "d7d6"
+      ],
+      "pfeile": [
+        "f2f4"
+      ],
+      "ringe": [
+        "f6"
+      ],
+      "varianten": [
+        "springer-d4-falle"
+      ]
+    },
+    {
+      "id": "laeufer-f4",
+      "titel": "Erst alle Figuren raus",
+      "merksatz": "Erst alle Figuren ins Spiel, dann angreifen.",
+      "text": "Der Läufer f4 drückt auf den Bauern d6. Danach bringst du den König in Sicherheit.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "d7d6",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "c6d4",
+        "d1d4",
+        "g8f6",
+        "b1c3",
+        "f8e7"
+      ],
+      "pfeile": [
+        "c1f4"
+      ],
+      "ringe": [
+        "d6"
+      ],
+      "varianten": [
+        "bauer-d6"
+      ]
+    }
   ]
 }

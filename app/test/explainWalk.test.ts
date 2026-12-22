@@ -15,3 +15,11 @@ test("baut je Teil einen Schritt mit Pfeilen in der passenden Stellung", () => {
   expect(steps[1].focus).toEqual(["g5"]);
   expect(steps[2].arrows).toEqual([]);
 });
+
+test("Linien-Karte: die Zugnummer im Text wählt die Stellung, nicht die erste, in der der Zug legal wäre", () => {
+  const line = "e2e4 e7e5 g1f3 b8c6 f1c4 h7h6 d2d4 d7d6 d4e5 d6e5 d1d8 c6d8 f3e5".split(" ");
+  const steps = buildWalk(new Chess().fen(), line, { why: "7.Sxe5 schlägt den Bauern e5, obwohl 6…Sxd8 den Bauern f7 deckt." });
+  expect(steps[0].arrows[0]).toEqual({ from: "f3", to: "e5", color: "green" });
+  expect(steps[0].fen.split(" ")[5]).toBe("7");
+  expect(steps[0].fen.startsWith("r1bnkbnr/")).toBe(true);
+});

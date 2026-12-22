@@ -37,3 +37,16 @@ test("every published explanation file matches its check value and covers every 
     }
   }
 }, 30000);
+
+test("Italienisch (Weiß): jede Karte hat einen Merksatz, und der kurze Teil nennt den Lösungszug für den Pfeil", async () => {
+  const { Chess } = await import("chess.js");
+  const { movesInText } = await import("../src/core/explainMoves");
+  const pack = validatePack(JSON.parse(readFileSync(resolve(process.cwd(), "public/packs/italian-game-white.json"), "utf8")));
+  expect(pack.cards.filter(c => !c.tip).map(c => c.id)).toEqual([]);
+  const wrong = pack.cards.filter(c => c.type !== "line").filter(c => {
+    const g = new Chess(c.fen);
+    if (c.setupMove) g.move({ from: c.setupMove.slice(0, 2), to: c.setupMove.slice(2, 4) });
+    return movesInText(g.fen(), c.explainParts!.why)[0] !== c.solution[0];
+  });
+  expect(wrong.map(c => `${c.id}: ${c.explainParts!.why}`)).toEqual([]);
+});

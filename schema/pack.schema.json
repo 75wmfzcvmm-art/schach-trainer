@@ -217,6 +217,10 @@
         "mixup": {
           "type": "string"
         },
+        "tip": {
+          "type": "string",
+          "maxLength": 90
+        },
         "themes": {
           "type": "array",
           "items": { "type": "string" }
