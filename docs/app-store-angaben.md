@@ -50,7 +50,7 @@ Grundsatz: Kein Tracking (keine Werbung, keine Analyse-Dienste) → „Data Used
 |---|---|---|---|
 | Ohne Rangliste und ohne Konto | **Data Not Collected** | – | – |
 | Eigene Rangliste (heutiger Stand) | Identifiers → **User ID** (Ranglisten-Name) | ja | App Functionality |
-| | User Content → **Gameplay Content** (Trainingstage, Rekord) | ja | App Functionality |
+| | User Content → **Gameplay Content** (Trainingstage, Rekord, gesammelte Blitze, Wochenliga: Stufe, Gruppe, Wochenpunkte; Spielerprofil: Tage trainiert, längste Tage-Serie, gemeisterte Karten und Fallen, erreichte Errungenschaften – für alle sichtbar) | ja | App Functionality |
 | Mit Konto (wenn eingeschaltet) | Contact Info → **Email Address** | ja | App Functionality |
 | | User Content → **Other User Content** (gesicherter Lernstand) | ja | App Functionality |
 | Game Center statt eigener Rangliste | in der Regel nichts zusätzlich (Apple-Dienst) | – | – |

@@ -5,6 +5,7 @@ import { LEAGUE_TIERS, leagueStandings, leagueStatus, type LeagueRow, type Leagu
 import { BlitzIcon, zahl } from "./Blitz";
 import { Button } from "./Button";
 import { Skeleton } from "./Feedback";
+import { RowMain } from "./Leaderboard";
 import { LigaWappen } from "./Wappen";
 
 const DAY_MS = 864e5;
@@ -29,17 +30,19 @@ export function lastWeekText(s: Pick<LeagueStatus, "tier" | "last_result">): str
 
 const ZONE_LABEL = { up: "Aufstiegsplatz", down: "Abstiegsplatz" } as const;
 
-function LeagueList({ rows }: { rows: LeagueRow[] }) {
+function LeagueList({ rows, onOpen }: { rows: LeagueRow[]; onOpen?: (r: LeagueRow) => void }) {
   return (
     <ol class="lb-list" aria-label="Deine Liga-Gruppe">
       {rows.map(r => (
         <li key={`${r.rank}-${r.name}`} class={`lb-row league-row ${r.zone ? `league-row--${r.zone}` : ""} ${r.me ? "lb-row--me" : ""}`} aria-current={r.me ? "true" : undefined}>
-          <span class="lb-rank num">{r.rank}.</span>
-          <span class="lb-name">
-            {r.name}
-            {r.zone && <span class="league-zone" role="img" aria-label={ZONE_LABEL[r.zone]}>{r.zone === "up" ? <ArrowUp aria-hidden="true" /> : <ArrowDown aria-hidden="true" />}</span>}
-          </span>
-          <span class="lb-value blitz num" role="img" aria-label={`${zahl(r.points)} Blitze diese Woche`}><BlitzIcon />{zahl(r.points)}</span>
+          <RowMain id={r.id} onOpen={onOpen && (() => onOpen(r))}>
+            <span class="lb-rank num">{r.rank}.</span>
+            <span class="lb-name">
+              {r.name}
+              {r.zone && <span class="league-zone" role="img" aria-label={ZONE_LABEL[r.zone]}>{r.zone === "up" ? <ArrowUp aria-hidden="true" /> : <ArrowDown aria-hidden="true" />}</span>}
+            </span>
+            <span class="lb-value blitz num" role="img" aria-label={`${zahl(r.points)} Blitze diese Woche`}><BlitzIcon />{zahl(r.points)}</span>
+          </RowMain>
         </li>
       ))}
     </ol>
@@ -47,7 +50,7 @@ function LeagueList({ rows }: { rows: LeagueRow[] }) {
 }
 
 /** Wochenliga: eigene Stufe, Ergebnis der Vorwoche und die eigene Gruppe mit Auf- und Abstiegsplätzen. */
-export function LeagueView() {
+export function LeagueView({ onOpen }: { onOpen?: (r: LeagueRow) => void } = {}) {
   const [status, setStatus] = useState<LeagueStatus | null | undefined>(undefined);
   const [rows, setRows] = useState<LeagueRow[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -89,7 +92,7 @@ export function LeagueView() {
         </section>
       ) : (
         <section class="panel lb-card">
-          <LeagueList rows={rows} />
+          <LeagueList rows={rows} onOpen={onOpen} />
           <p class="faint league-note">
             {status.tier < LEAGUE_TIERS.length - 1 ? "Pfeil hoch: steigt am Montag auf." : "Diamant ist die höchste Liga."}
             {status.tier > 0 ? " Pfeil runter: steigt ab." : ""}

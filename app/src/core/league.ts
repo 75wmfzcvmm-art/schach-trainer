@@ -7,7 +7,8 @@ import { getPlayer, leaderboardEnabled, rpc, type Player } from "./leaderboard";
 export const LEAGUE_TIERS = ["Holz", "Bronze", "Silber", "Gold", "Diamant"] as const;
 export type LeagueZone = "up" | "down" | null;
 
-export interface LeagueRow { rank: number; name: string; points: number; me: boolean; zone: LeagueZone }
+/** id = Spieler-Kennung für das Profil (fehlt bei einem Server ohne die Fassung vom 21.12.2026). */
+export interface LeagueRow { id?: string; rank: number; name: string; points: number; me: boolean; zone: LeagueZone }
 export interface LeagueStatus {
   tier: number;
   /** Montag der laufenden Woche, YYYY-MM-DD */

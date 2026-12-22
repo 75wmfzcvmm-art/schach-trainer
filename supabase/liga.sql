@@ -121,9 +121,11 @@ begin
 end $$;
 
 -- Die eigene Gruppe der laufenden Woche; leer, wenn man noch nicht dabei ist.
--- zone: 'up' = Aufstiegsplatz, 'down' = Abstiegsplatz, null = bleibt.
-create or replace function public.league_standings(p_id uuid, p_secret text)
-returns table (rank int, name text, points int, me boolean, zone text)
+-- zone: 'up' = Aufstiegsplatz, 'down' = Abstiegsplatz, null = bleibt. id = Spieler-Kennung (für das Profil, 21.12.2026).
+-- Rückgabe geändert → alte Fassung erst entfernen (create or replace kann den Rückgabetyp nicht ändern).
+drop function if exists public.league_standings(uuid, text);
+create function public.league_standings(p_id uuid, p_secret text)
+returns table (rank int, name text, points int, me boolean, zone text, id uuid)
 language plpgsql volatile security definer set search_path = public, extensions as $$
 begin
   perform lb_auth(p_id, p_secret);
@@ -131,7 +133,8 @@ begin
   return query
     select r.rk, p.name, r.points, r.player_id = p_id,
            case when r.rk <= league_zone(r.size) and r.tier < 4 then 'up'
-                when r.rk > r.size - league_zone(r.size) and r.tier > 0 then 'down' end
+                when r.rk > r.size - league_zone(r.size) and r.tier > 0 then 'down' end,
+           r.player_id
     from league_ranked r
     join league_members mine on mine.week = r.week and mine.tier = r.tier and mine.grp = r.grp and mine.player_id = p_id
     join lb_players p on p.id = r.player_id

@@ -1,24 +1,36 @@
+import { useState } from "preact/hooks";
 import { ERFOLGE } from "../../core/erfolge";
 import { zeigeErfolge } from "../components/ErfolgFeier";
 import { ErfolgWappen } from "../components/Wappen";
+import { ProfilInhalt } from "../components/Profil";
 import { Download, Play, RotateCcw } from "lucide-preact";
 import { BADGES, Badge, type BadgeKind } from "../components/Badge";
 import { Button } from "../components/Button";
 import { Coach } from "../components/Coach";
-import { EmptyState, Skeleton } from "../components/Feedback";
+import { EmptyState, Sheet, Skeleton } from "../components/Feedback";
 import { Gambi, MOODS } from "../components/Gambi";
 import { OpeningCharacter, PERSONA_OF } from "../components/OpeningCharacter";
 import { ProgressRing } from "../components/ProgressRing";
 import { StreakFlame } from "../components/StreakFlame";
 
 /** Nur im Entwicklungs-Build: alle Bausteine auf einen Blick (#/kit). */
+const KIT_PROFIL = { name: "Lena-K", blitze: 12480, combo: 37, tier: 3, streak: 12, days: 64, longest: 21, mastered: 182, traps: 14,
+  achievements: ["tage-3", "tage-7", "serie-10", "fallen-1", "blitze-500", "treue-10"], me: false };
+
 export function Kit() {
+  const [profilOffen, setProfilOffen] = useState(false);
   return (
     <main class="screen stack">
       <h1 class="title-xl">Bausteine</h1>
       <div class="row" style={{ flexWrap: "wrap", gap: "8px" }}>
         {ERFOLGE.map(d => <button type="button" class="erfolg" aria-label={`Feier zeigen: ${d.name}`} onClick={() => zeigeErfolge([d])}><ErfolgWappen familie={d.familie} stufe={d.stufe} size={56} /></button>)}
       </div>
+      <Button onClick={() => setProfilOffen(true)}>Profilblatt zeigen</Button>
+      <Sheet open={profilOffen} onClose={() => setProfilOffen(false)} title="Lena-K"><ProfilInhalt profil={KIT_PROFIL} /></Sheet>
+      <section class="panel kit-profil" aria-label="Profil (Beispiel)">
+        <ProfilInhalt profil={{ name: "Lena-K", blitze: 12480, combo: 37, tier: 3, streak: 12, days: 64, longest: 21, mastered: 182, traps: 14,
+          achievements: ["tage-3", "tage-7", "serie-10", "serie-25", "fallen-1", "fallen-10", "gemeistert-25", "gemeistert-100", "blitze-500", "blitze-2500", "blitze-10000", "treue-10", "treue-50", "eroeffnungen-2"], me: false }} />
+      </section>
       <div class="row kit-characters" style={{ flexWrap: "wrap", gap: "10px" }}>
         {Object.keys(PERSONA_OF).map(slug => <OpeningCharacter slug={slug} color={slug.endsWith("black") ? "black" : "white"} size={84} />)}
       </div>

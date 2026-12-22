@@ -1,4 +1,4 @@
-// Prüft supabase/leaderboard.sql + sicherheit.sql + liga.sql mit PGlite (Postgres als WebAssembly) – ohne Supabase-Konto.
+// Prüft supabase/leaderboard.sql + sicherheit.sql + liga.sql + profil.sql mit PGlite (Postgres als WebAssembly) – ohne Supabase-Konto.
 // Aufruf: node scripts/test_leaderboard_sql.mjs <Pfad zu node_modules mit @electric-sql/pglite>
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -22,6 +22,8 @@ await load("sicherheit.sql");
 await load("sicherheit.sql"); // mehrfach ausführen darf nicht schaden
 await load("liga.sql");
 await load("liga.sql");
+await load("profil.sql");
+await load("profil.sql");
 // Adresse des Aufrufers, wie Cloudflare sie mitschickt
 const fromIp = ip => db.query("select set_config('request.headers', $1, false)", [JSON.stringify({ "cf-connecting-ip": ip })]);
 await fromIp("1.1.1.1");
@@ -186,4 +188,42 @@ await status(holz[1]);
 assert.equal((await db.query("select count(*)::int as n from public.league_members where week < $1", [shift(-28)])).rows[0].n, 0);
 await asAnon("select public.lb_remove($1, $2)", [bronze[1].id, bronze[1].secret]);
 assert.equal((await db.query("select count(*)::int as n from public.league_members where player_id = $1", [bronze[1].id])).rows[0].n, 0);
+
+// Liga-Zeilen tragen die Spieler-Kennung (für das Profil)
+assert.ok((await stand(many[0])).every(r => typeof r.id === "string" && r.id.length === 36));
+assert.equal((await stand(many[0])).find(r => r.me).id, many[0].id);
+
+// Spielerprofile: melden mit Geheimkennung, lesen ohne eigenen Namen
+await fromIp("4.4.4.4");
+const pa = await reg("ProfilA");
+const prof = async (target, id = null, secret = null) => (await asAnon("select public.lb_profile($1, $2, $3) as p", [target, id, secret]))[0].p;
+let pr = await prof(pa.id);
+assert.equal(pr.name, "ProfilA");
+assert.equal(pr.days, null, "ohne Meldung keine Profilwerte");
+assert.equal(pr.me, false);
+const report = (p, d, l, m, t, ach) => asAnon("select public.lb_report_profile($1, $2, $3, $4, $5, $6, $7)", [p.id, p.secret, d, l, m, t, ach]);
+await report(pa, 12, 5, 40, 3, ["tage-3", "serie-10", "tage-3"]);
+await asAnon("select public.lb_report_blitze($1, $2, 700)", [pa.id, pa.secret]);
+await asAnon("select public.lb_report_combo($1, $2, 14)", [pa.id, pa.secret]);
+pr = await prof(pa.id);
+assert.deepEqual([pr.days, pr.longest, pr.mastered, pr.traps, pr.blitze, pr.combo, pr.tier], [12, 5, 40, 3, 700, 14, 0]);
+assert.deepEqual(pr.achievements, ["serie-10", "tage-3"], "doppelte entfernt");
+assert.equal((await prof(pa.id, pa.id, pa.secret)).me, true);
+await report(pa, 13, 5, 38, 3, []);                       // Werte werden ersetzt (Karten können verlernt werden)
+assert.equal((await prof(pa.id)).mastered, 38);
+await fails("select public.lb_report_profile($1, 'falsch', 1, 1, 1, 0, '{}')", [pa.id], "not_allowed");
+for (const bad of [[-1, 0, 0, 0, []], [1, 0, 5, 6, []], [1, 0, 0, 0, ["<script>"]], [1, 0, 0, 0, ["tage-3x"]],
+  [1, 0, 0, 0, Array.from({ length: 65 }, (_, i) => `tage-${i}`)], [null, 0, 0, 0, []], [1, 0, 0, 0, null]]) {
+  await assert.rejects(report(pa, ...bad), e => String(e.message).includes("profile_out_of_range"), `abgelehnt: ${JSON.stringify(bad)}`);
+}
+assert.equal(await prof("00000000-0000-0000-0000-000000000000"), null, "unbekannt → null");
+await fails("select * from public.lb_profiles", [], "permission denied");
+// Ausgeblendet: nur noch für sich selbst sichtbar
+await db.query("update public.lb_players set hidden = true where id = $1", [pa.id]);
+assert.equal(await prof(pa.id), null);
+assert.equal(await prof(pa.id, pa.id, "falsch"), null);
+assert.equal((await prof(pa.id, pa.id, pa.secret)).name, "ProfilA");
+// Austragen löscht das Profil
+await asAnon("select public.lb_remove($1, $2)", [pa.id, pa.secret]);
+assert.equal((await db.query("select count(*)::int as n from public.lb_profiles where player_id = $1", [pa.id])).rows[0].n, 0);
 console.log("SQL-Test: alles bestanden");

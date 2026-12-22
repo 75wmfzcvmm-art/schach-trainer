@@ -39,6 +39,8 @@ const MESSAGES: Record<string, string> = {
   offline: "Keine Verbindung – versuch es gleich nochmal.",
   age_required: "Bitte bestätige, dass du mindestens 16 Jahre alt bist.",
   too_many: "Gerade melden sich sehr viele an – versuch es in einer Stunde nochmal.",
+  profile_out_of_range: "Das Profil konnte nicht gespeichert werden.",
+  profile_missing: "Dieses Profil gibt es nicht mehr.",
 };
 export const errorText = (e: unknown) => MESSAGES[(e as Error)?.message] ?? "Das hat nicht geklappt – versuch es gleich nochmal.";
 
@@ -81,7 +83,7 @@ async function rpcOnce<T>(fn: string, body: Record<string, unknown>): Promise<T>
   }
   const text = await res.text();
   const data = text ? JSON.parse(text) : null;
-  if (!res.ok) throw new LeaderboardError(String(data?.message ?? "error").match(/name_taken|name_invalid|not_allowed|day_out_of_range|age_required|too_many|blitze_out_of_range|week_over|points_out_of_range/)?.[0] ?? "error");
+  if (!res.ok) throw new LeaderboardError(String(data?.message ?? "error").match(/name_taken|name_invalid|not_allowed|day_out_of_range|age_required|too_many|blitze_out_of_range|week_over|points_out_of_range|profile_out_of_range/)?.[0] ?? "error");
   return data as T;
 }
 
@@ -107,6 +109,7 @@ export async function registerName(name: string): Promise<Player> {
   await putMeta("player", me);
   await putMeta("lbAge16", true);
   await putMeta("lbBlitzeSent", 0);
+  await putMeta("lbProfilSent", null);
   await flushCheckIns();
   return me;
 }
@@ -125,6 +128,7 @@ export async function removeMe(): Promise<void> {
   await putMeta("player", null);
   await putMeta("lbAge16", false);
   await putMeta("lbBlitzeSent", 0);
+  await putMeta("lbProfilSent", null);
 }
 
 /** „Heute trainiert“ merken und senden; ohne Netz oder ohne Namen wird später nachgemeldet. */
@@ -155,6 +159,7 @@ export async function flushCheckIns(): Promise<void> {
   }
   await flushBlitze(me);
   await (await import("./league")).flushLeague(me);
+  await (await import("./profil")).flushProfil(me);
   let pending = (await getMeta<string[]>("lbPending")) ?? [];
   for (const day of [...pending]) {
     try {

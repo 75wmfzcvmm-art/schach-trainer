@@ -47,6 +47,7 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 ## Rangliste (2026-12-20)
 - Drei Reiter „Blitze | In Folge | Liga“ (`screens/Ranking.tsx`, `LeaderboardList sort=…`); zuerst Blitze insgesamt, Karten in Folge als „×N“ wie auf Heute.
 - Wochenliga: `components/League.tsx` (Stufe, „Noch N Tage“, Ergebnis der Vorwoche, eigene Gruppe; Aufstieg grün, Abstieg rot getönt mit Pfeil). Daten aus `core/league.ts` (Server-Chat, `supabase/liga.sql`).
+- Spielerprofile (2026-12-21): Zeilen in Blitze, In Folge und Liga sind Knöpfe (`RowMain` in `Leaderboard.tsx`, mind. 44 px; „Melden“ daneben, nicht darin) → `components/Profil.tsx` (`ProfilBlatt` lädt, `ProfilInhalt` zeigt: Liga-Wappen, 6 Kacheln, Raster aller Errungenschaften, nicht erreichte gesperrt; Beispiel in `#/kit`). Ohne eigenen Namen zeigt die Rangliste unter der Namenswahl Blitze und In Folge (ohne Liga), Profile lassen sich öffnen.
 - Gesammelte Blitze meldet `flushCheckIns` (nach jeder Runde und beim Öffnen der Rangliste). Braucht `lb_report_blitze` und `lb_top(…, p_sort)` vom Server-Chat; vorher nicht pushen.
 
 ## Bedienbarkeit (2026-12-21)

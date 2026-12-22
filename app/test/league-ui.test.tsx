@@ -83,3 +83,12 @@ test("the Rangliste has a Liga tab next to the two lists", async () => {
   expect(await screen.findByText("Liga Silber")).toBeTruthy();
   expect(screen.getByText("Wochenliga")).toBeTruthy();
 });
+
+test("tapping a league row opens that player's profile; rows without id stay plain", async () => {
+  const onOpen = vi.fn();
+  standings = [{ id: "p-7", rank: 1, name: "Lena-K", points: 820, me: false, zone: "up" }, { rank: 2, name: "Alt", points: 1, me: false, zone: null }];
+  render(<LeagueView onOpen={onOpen} />);
+  fireEvent.click(await screen.findByRole("button", { name: /Lena-K/ }));
+  expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ id: "p-7", name: "Lena-K" }));
+  expect(screen.queryByRole("button", { name: /Alt/ })).toBeNull();
+});

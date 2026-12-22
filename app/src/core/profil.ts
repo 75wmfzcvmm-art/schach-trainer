@@ -1,0 +1,58 @@
+/** Spielerprofile der Rangliste (Supabase, siehe supabase/profil.sql).
+ *  An den Server gehen nur wenige Summen aus erfolge.ts und die Kennungen der erreichten Errungenschaften. */
+import { getMeta, putMeta } from "../data/db";
+import { erfolgeListe, ladeStand } from "./erfolge";
+import { getPlayer, leaderboardEnabled, rpc, type Player } from "./leaderboard";
+
+/** Was die App meldet (Blitze, beste Serie und Liga-Stufe kennt der Server schon). */
+export interface ProfilMeldung { days: number; longest: number; mastered: number; traps: number; achievements: string[] }
+
+/** Ein Profil, wie der Server es zeigt. Die Profilwerte sind null, solange der Spieler keine neue App-Version hatte. */
+export interface Profil {
+  name: string;
+  blitze: number;
+  combo: number;
+  tier: number;
+  /** aktuelle Tage-Serie laut Server */
+  streak: number;
+  days: number | null;
+  longest: number | null;
+  mastered: number | null;
+  traps: number | null;
+  achievements: string[] | null;
+  me: boolean;
+}
+
+export const PROFIL_SENT = "lbProfilSent";
+
+export async function eigeneMeldung(): Promise<ProfilMeldung> {
+  const [stand, liste] = await Promise.all([ladeStand(), erfolgeListe()]);
+  return {
+    days: stand.tageTrainiert,
+    longest: stand.tageAmStueck,
+    mastered: stand.gemeistert,
+    traps: Math.min(stand.fallen, stand.gemeistert),
+    achievements: liste.filter(e => e.am !== undefined).map(e => e.def.id).sort(),
+  };
+}
+
+/** Meldet das Profil, wenn sich seit dem letzten Mal etwas geändert hat; Fehler still (später nochmal). */
+export async function flushProfil(me: Player): Promise<void> {
+  try {
+    const m = await eigeneMeldung();
+    const key = JSON.stringify(m);
+    if ((await getMeta<string>(PROFIL_SENT)) === key) return;
+    await rpc("lb_report_profile", {
+      p_id: me.id, p_secret: me.secret, p_days: m.days, p_longest: m.longest,
+      p_mastered: m.mastered, p_traps: m.traps, p_achievements: m.achievements,
+    });
+    await putMeta(PROFIL_SENT, key);
+  } catch { /* offline oder Server ohne profil.sql: beim nächsten Mal */ }
+}
+
+/** Profil eines Spielers aus der Rangliste; geht auch ohne eigenen Namen. null = nicht (mehr) sichtbar. */
+export async function ladeProfil(id: string): Promise<Profil | null> {
+  if (!leaderboardEnabled()) return null;
+  const me = await getPlayer();
+  return rpc<Profil | null>("lb_profile", { p_player: id, p_id: me?.id ?? null, p_secret: me?.secret ?? null });
+}

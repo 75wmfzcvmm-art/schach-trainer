@@ -1,3 +1,4 @@
+import type { ComponentChildren } from "preact";
 import { useId, useState } from "preact/hooks";
 import { errorText, MIN_AGE, registerName, renameMe, validName, type Row, type Sort } from "../../core/leaderboard";
 import { BlitzIcon, zahl } from "./Blitz";
@@ -66,15 +67,24 @@ function RowValue({ row, sort }: { row: Row; sort: Sort }) {
   return <span class="lb-value num" role="img" aria-label={`${row.combo} Karten in Folge`}>×{row.combo}</span>;
 }
 
-/** Ranglisten-Zeilen; die eigene Zeile ist hervorgehoben. */
-export function LeaderboardList({ rows, sort = "combo", onReport }: { rows: Row[]; sort?: Sort; onReport?: (r: Row) => void }) {
+/** Platz, Name und Wert; mit `onOpen` ein Knopf, der das Profil öffnet (mindestens 44 px hoch). */
+export function RowMain({ id, onOpen, children }: { id?: string; onOpen?: () => void; children: ComponentChildren }) {
+  return id && onOpen
+    ? <button type="button" class="lb-row__main lb-row__main--btn" onClick={onOpen}>{children}</button>
+    : <span class="lb-row__main">{children}</span>;
+}
+
+/** Ranglisten-Zeilen; die eigene Zeile ist hervorgehoben. Antippen öffnet das Profil (`onOpen`). */
+export function LeaderboardList({ rows, sort = "combo", onReport, onOpen }: { rows: Row[]; sort?: Sort; onReport?: (r: Row) => void; onOpen?: (r: Row) => void }) {
   return (
     <ol class="lb-list" aria-label={sort === "blitze" ? "Rangliste: Blitze gesammelt" : "Rangliste: Karten in Folge"}>
       {rows.map(r => (
         <li key={`${r.rank}-${r.name}`} class={`lb-row ${r.me ? "lb-row--me" : ""}`} aria-current={r.me ? "true" : undefined}>
-          <span class="lb-rank num">{MEDAL[r.rank - 1] ?? `${r.rank}.`}</span>
-          <span class="lb-name">{r.name}</span>
-          <RowValue row={r} sort={sort} />
+          <RowMain id={r.id} onOpen={onOpen && (() => onOpen(r))}>
+            <span class="lb-rank num">{MEDAL[r.rank - 1] ?? `${r.rank}.`}</span>
+            <span class="lb-name">{r.name}</span>
+            <RowValue row={r} sort={sort} />
+          </RowMain>
           {!r.me && r.id && onReport && <button class="btn btn--ghost btn--sm" aria-label={`Name melden: ${r.name}`} onClick={() => onReport(r)}>Melden</button>}
         </li>
       ))}

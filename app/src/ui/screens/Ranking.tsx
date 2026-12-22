@@ -5,6 +5,7 @@ import { Button } from "../components/Button";
 import { Skeleton } from "../components/Feedback";
 import { LeaderboardList, NamePicker } from "../components/Leaderboard";
 import { LeagueView } from "../components/League";
+import { ProfilBlatt } from "../components/Profil";
 import { getValidSession, reportPlayer, accountsEnabled } from "../../core/account";
 import { logView } from "../../core/practiceLog";
 
@@ -29,6 +30,9 @@ export function RankingScreen() {
   const [reporting, setReporting] = useState<Row | null>(null);
   const [needsAge, setNeedsAge] = useState(false);
   const [sort, setSort] = useState<View>("blitze");
+  /** Geöffnetes Profil (Tipp auf einen Namen). */
+  const [profil, setProfil] = useState<{ id: string; name: string } | null>(null);
+  const open = (r: { id?: string; name: string }) => { if (r.id) setProfil({ id: r.id, name: r.name }); };
   /** Nur die Antwort zur zuletzt gewählten Liste zählt (schnelles Umschalten). */
   const wanted = useRef<View>("blitze");
   const fetchRows = (by: View) => {
@@ -41,7 +45,12 @@ export function RankingScreen() {
     const me = await getPlayer();
     setSignedIn(!!(await getValidSession()));
     setPlayer(me ?? null);
-    if (!me) return;
+    if (!me) {   // ohne Namen: Listen zum Anschauen (ohne Liga), Profile lassen sich trotzdem öffnen
+      const by2 = by === "liga" ? "blitze" : by;
+      if (by2 !== sort) setSort(by2);
+      fetchRows(by2);
+      return;
+    }
     if (!(await ageConfirmed())) { setNeedsAge(true); return; }
     setNeedsAge(false);
     await flushCheckIns().catch(() => undefined);
@@ -67,23 +76,29 @@ export function RankingScreen() {
         <p class="faint">Die Rangliste ist gerade nicht verfügbar.</p>
       ) : player === undefined ? (
         <Skeleton h={240} r={18} />
-      ) : !player ? (
+      ) : !player ? (<>
         <section class="panel stack lb-card">
           <p class="lb-intro"><Trophy aria-hidden="true" /> Wer sammelt die meisten Blitze, wer löst die meisten Karten in Folge? Wähle einen Namen und mach mit.</p>
           <NamePicker action="register" onDone={() => void load()} />
         </section>
-      ) : needsAge ? (
+        <div class="ranking__sort ranking__sort--2" role="group" aria-label="Rangliste nach">
+          {VIEWS.filter(x => x.id !== "liga").map(x => <Button key={x.id} size="sm" variant={x.id === sort ? "primary" : "secondary"} aria-pressed={x.id === sort} onClick={() => choose(x.id)}>{x.label}</Button>)}
+        </div>
+        {error ? <p class="faint">{error}</p> : !rows ? <Skeleton h={240} r={18} /> : (
+          <section class="panel lb-card"><LeaderboardList rows={rows} sort={sort as Sort} onOpen={open} /></section>
+        )}
+      </>) : needsAge ? (
         <section class="panel stack lb-card">
           <p>Die Rangliste ist ab jetzt erst ab {MIN_AGE} Jahren. Bitte bestätige kurz dein Alter, sonst nehmen wir deinen Namen heraus.</p>
           {error && <p class="lb-error" role="alert">{error}</p>}
           <Button variant="primary" block onClick={() => void confirmAge().then(() => load(), e => setError(errorText(e)))}>Ich bin mindestens {MIN_AGE}</Button>
-          <Button variant="ghost" block onClick={() => void removeMe().then(() => { setNeedsAge(false); setPlayer(null); }, e => setError(errorText(e)))}>Ich bin jünger – Namen löschen</Button>
+          <Button variant="ghost" block onClick={() => void removeMe().then(() => { setNeedsAge(false); void load(); }, e => setError(errorText(e)))}>Ich bin jünger – Namen löschen</Button>
         </section>
       ) : (<>
         <div class="ranking__sort" role="group" aria-label="Rangliste nach">
           {VIEWS.map(x => <Button key={x.id} size="sm" variant={x.id === sort ? "primary" : "secondary"} aria-pressed={x.id === sort} onClick={() => choose(x.id)}>{x.label}</Button>)}
         </div>
-        {sort === "liga" ? <LeagueView /> : error ? (
+        {sort === "liga" ? <LeagueView onOpen={open} /> : error ? (
         <section class="panel stack lb-card">
           <p class="faint">{error}</p>
           <Button size="sm" icon={<RotateCw />} onClick={() => void load()}>Nochmal versuchen</Button>
@@ -94,7 +109,7 @@ export function RankingScreen() {
         <>
           {mine && <p class="ranking__me">Dein Platz: <strong class="num">{mine.rank}</strong></p>}
           <section class="panel lb-card">
-            <LeaderboardList rows={rows} sort={sort as Sort} onReport={!accountsEnabled() ? undefined : r => {
+            <LeaderboardList rows={rows} sort={sort as Sort} onOpen={open} onReport={!accountsEnabled() ? undefined : r => {
               if (!signedIn) { setError("Zum Melden anmelden"); return; }
               setReporting(r);
             }} />
@@ -109,6 +124,7 @@ export function RankingScreen() {
         </>
         )}
       </>)}
+      {profil && <ProfilBlatt id={profil.id} name={profil.name} onClose={() => setProfil(null)} />}
     </main>
   );
 }

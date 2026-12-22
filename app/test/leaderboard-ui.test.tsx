@@ -76,7 +76,8 @@ test("first you pick a name, then you see the ranking with your own row", async 
   expect(await screen.findByText(/3 bis 20 Zeichen/)).toBeTruthy();
   fireEvent.input(input, { target: { value: "Tobias" } });
   fireEvent.click(join);
-  expect(await screen.findByText("Gegnerin")).toBeTruthy();
+  expect(await screen.findByText(/Dein Platz/)).toBeTruthy();
+  expect(screen.getByText("Gegnerin")).toBeTruthy();
   expect(screen.getByText("Tobias").closest(".lb-row")!.className).toContain("lb-row--me");
   // Zuerst die Blitze insgesamt
   expect(screen.getByRole("button", { name: "Blitze" }).getAttribute("aria-pressed")).toBe("true");
@@ -159,4 +160,51 @@ test("a younger player can remove the old entry instead", async () => {
   expect(await screen.findByLabelText("Dein Name für die Rangliste")).toBeTruthy();
   expect(await getPlayer()).toBeNull();
   expect(names.has("old")).toBe(false);
+});
+
+test("without a name you still see the lists and can open a profile with statistics and achievements", async () => {
+  setLeaderboardFetcher(vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+    const fn = String(url).split("/rpc/")[1];
+    const b = JSON.parse(String(init?.body ?? "{}"));
+    const ok = (v: unknown) => new Response(JSON.stringify(v), { status: 200 });
+    if (fn === "lb_top") return ok([{ id: "g-1", rank: 1, name: "Gegnerin", combo: 42, blitze: 900, streak: 9, me: false }]);
+    if (fn === "lb_profile") {
+      expect(b).toMatchObject({ p_player: "g-1", p_id: null, p_secret: null });
+      return ok({ name: "Gegnerin", blitze: 900, combo: 42, tier: 2, streak: 9, days: 31, longest: 12, mastered: 140, traps: 11,
+        achievements: ["tage-3", "tage-7", "fallen-1", "fallen-10", "unbekannt-1"], me: false });
+    }
+    return ok(null);
+  }));
+  render(<RankingScreen />);
+  expect(await screen.findByLabelText("Dein Name für die Rangliste")).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Liga" })).toBeNull();   // Liga nur mit Namen
+  const row = await screen.findByRole("button", { name: /Gegnerin/ });
+  fireEvent.click(row);
+  const sheet = await screen.findByRole("dialog", { name: "Gegnerin" });
+  expect(await screen.findByText("Liga Silber")).toBeTruthy();
+  expect(sheet.textContent).toContain("Tage trainiert");
+  expect(sheet.textContent).toContain("140");
+  expect(screen.getByRole("img", { name: /^Drei am Stück, erreicht/ })).toBeTruthy();
+  expect(screen.getByRole("img", { name: /^Noch nicht erreicht: Ein Monat am Stück/ })).toBeTruthy();
+  expect(sheet.textContent).toContain("4 / ");   // unbekannte Kennung zählt nicht
+});
+
+test("a profile that is gone shows a clear message", async () => {
+  setLeaderboardFetcher(vi.fn(async (url: RequestInfo | URL) => {
+    const fn = String(url).split("/rpc/")[1];
+    if (fn === "lb_top") return new Response(JSON.stringify([{ id: "g-1", rank: 1, name: "Weg", combo: 1, blitze: 1, streak: 0, me: false }]), { status: 200 });
+    return new Response("null", { status: 200 });
+  }));
+  render(<RankingScreen />);
+  fireEvent.click(await screen.findByRole("button", { name: /Weg/ }));
+  expect(await screen.findByText("Dieses Profil gibt es nicht mehr.")).toBeTruthy();
+});
+
+test("someone younger who deletes the name then sees the lists without a name", async () => {
+  await putMeta("player", { id: "id-1", secret: "s", name: "Alt" });
+  names.set("id-1", "Alt"); days.set("id-1", new Set());
+  render(<RankingScreen />);
+  fireEvent.click(await screen.findByRole("button", { name: "Ich bin jünger – Namen löschen" }));
+  expect(await screen.findByText("Gegnerin")).toBeTruthy();
+  expect(screen.getByLabelText("Dein Name für die Rangliste")).toBeTruthy();
 });
