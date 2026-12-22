@@ -2,7 +2,7 @@ import { useState } from "preact/hooks";
 import { ERFOLGE } from "../../core/erfolge";
 import { zeigeErfolge } from "../components/ErfolgFeier";
 import { ErfolgWappen } from "../components/Wappen";
-import { ProfilInhalt } from "../components/Profil";
+import { ProfilHinweis, ProfilInhalt } from "../components/Profil";
 import { Download, Play, RotateCcw } from "lucide-preact";
 import { BADGES, Badge, type BadgeKind } from "../components/Badge";
 import { Button } from "../components/Button";
@@ -25,6 +25,7 @@ export function Kit() {
       <div class="row" style={{ flexWrap: "wrap", gap: "8px" }}>
         {ERFOLGE.map(d => <button type="button" class="erfolg" aria-label={`Feier zeigen: ${d.name}`} onClick={() => zeigeErfolge([d])}><ErfolgWappen familie={d.familie} stufe={d.stufe} size={56} /></button>)}
       </div>
+      <ProfilHinweis onOk={() => undefined} onDelete={() => undefined} />
       <Button onClick={() => setProfilOffen(true)}>Profilblatt zeigen</Button>
       <Sheet open={profilOffen} onClose={() => setProfilOffen(false)} title="Lena-K"><ProfilInhalt profil={KIT_PROFIL} /></Sheet>
       <section class="panel kit-profil" aria-label="Profil (Beispiel)">

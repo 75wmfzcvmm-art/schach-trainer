@@ -31,8 +31,8 @@ Stimmt Tobias zu, dass diese Daten an den Server gehen? → bitte bestätigen, b
 
 ## Offen
 
-- Wer schon in der Rangliste ist, meldet die Profilzahlen ab der nächsten Runde, ohne den neuen Hinweis gesehen zu
-  haben (der erscheint nur beim Anmelden). Tobias entscheidet: Website-Text genügt, oder einmaliger Hinweis in der App.
+- Erledigt (Tobias 22.12.2026: „Hinweis einbauen“): Wer schon in der Rangliste ist, sieht in der Rangliste einmal
+  „Neu: dein Profil“. Die Profilzahlen gehen erst nach „Verstanden“ an den Server; alternativ Namen löschen.
 
 - Prüfen lassen, ob die Sichtbarkeit für Nicht-Teilnehmer so in Ordnung ist (bisher war die Liste auch ohne
   Namen über die Schnittstelle abrufbar; jetzt zeigt die App sie auch ohne Namen an).

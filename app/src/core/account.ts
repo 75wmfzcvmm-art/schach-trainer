@@ -75,5 +75,5 @@ export const accountMe = (access: string) => accountRpc<{ id: string; secret: st
 export async function registerAccountName(name: string): Promise<Player> {
   const s = await getValidSession(); if (!s) throw new Error("not_signed_in");
   const r = await accountRpc<{ id: string; secret: string }>("acct_register", { p_name: name, p_age16: true }, s.access);
-  const player = { ...r, name }; await putMeta("player", player); await putMeta("lbAge16", true); return player;
+  const player = { ...r, name }; await putMeta("player", player); await putMeta("lbAge16", true); await putMeta("lbProfilHinweis", true); return player;
 }

@@ -5,7 +5,8 @@ import { Button } from "../components/Button";
 import { Skeleton } from "../components/Feedback";
 import { LeaderboardList, NamePicker } from "../components/Leaderboard";
 import { LeagueView } from "../components/League";
-import { ProfilBlatt } from "../components/Profil";
+import { ProfilBlatt, ProfilHinweis } from "../components/Profil";
+import { bestaetigeProfilHinweis, profilHinweisGesehen } from "../../core/profil";
 import { getValidSession, reportPlayer, accountsEnabled } from "../../core/account";
 import { logView } from "../../core/practiceLog";
 
@@ -29,6 +30,8 @@ export function RankingScreen() {
   const [signedIn, setSignedIn] = useState(false);
   const [reporting, setReporting] = useState<Row | null>(null);
   const [needsAge, setNeedsAge] = useState(false);
+  /** Schon dabei, aber den Hinweis zum Profil noch nicht gesehen (Einträge von vor dem 22.12.2026). */
+  const [needsHinweis, setNeedsHinweis] = useState(false);
   const [sort, setSort] = useState<View>("blitze");
   /** Geöffnetes Profil (Tipp auf einen Namen). */
   const [profil, setProfil] = useState<{ id: string; name: string } | null>(null);
@@ -53,6 +56,7 @@ export function RankingScreen() {
     }
     if (!(await ageConfirmed())) { setNeedsAge(true); return; }
     setNeedsAge(false);
+    setNeedsHinweis(!(await profilHinweisGesehen()));
     await flushCheckIns().catch(() => undefined);
     fetchRows(by);
   };
@@ -95,6 +99,10 @@ export function RankingScreen() {
           <Button variant="ghost" block onClick={() => void removeMe().then(() => { setNeedsAge(false); void load(); }, e => setError(errorText(e)))}>Ich bin jünger – Namen löschen</Button>
         </section>
       ) : (<>
+        {needsHinweis && (
+          <ProfilHinweis onOk={() => void bestaetigeProfilHinweis().then(() => setNeedsHinweis(false))}
+            onDelete={() => { if (!confirm("Deinen Eintrag aus der Rangliste löschen?")) return; void removeMe().then(() => { setNeedsHinweis(false); void load(); }, e => setError(errorText(e))); }} />
+        )}
         <div class="ranking__sort" role="group" aria-label="Rangliste nach">
           {VIEWS.map(x => <Button key={x.id} size="sm" variant={x.id === sort ? "primary" : "secondary"} aria-pressed={x.id === sort} onClick={() => choose(x.id)}>{x.label}</Button>)}
         </div>

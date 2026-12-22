@@ -24,6 +24,19 @@ export interface Profil {
 }
 
 export const PROFIL_SENT = "lbProfilSent";
+/** true = der Spieler kennt den Hinweis, dass sein Profil für alle sichtbar ist. Vorher wird nichts gemeldet.
+ *  Neue Anmeldungen setzen es gleich (der Hinweis steht bei der Namenswahl); wer schon vorher drin war,
+ *  bestätigt einmal in der Rangliste. */
+export const PROFIL_HINWEIS = "lbProfilHinweis";
+
+export const profilHinweisGesehen = async () => (await getMeta<boolean>(PROFIL_HINWEIS)) === true;
+
+/** Hinweis bestätigt: merken und gleich melden. */
+export async function bestaetigeProfilHinweis(): Promise<void> {
+  await putMeta(PROFIL_HINWEIS, true);
+  const me = await getPlayer();
+  if (me && leaderboardEnabled()) await flushProfil(me);
+}
 
 export async function eigeneMeldung(): Promise<ProfilMeldung> {
   const [stand, liste] = await Promise.all([ladeStand(), erfolgeListe()]);
@@ -39,6 +52,7 @@ export async function eigeneMeldung(): Promise<ProfilMeldung> {
 /** Meldet das Profil, wenn sich seit dem letzten Mal etwas geändert hat; Fehler still (später nochmal). */
 export async function flushProfil(me: Player): Promise<void> {
   try {
+    if (!(await profilHinweisGesehen())) return;
     const m = await eigeneMeldung();
     const key = JSON.stringify(m);
     if ((await getMeta<string>(PROFIL_SENT)) === key) return;

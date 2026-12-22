@@ -199,3 +199,18 @@ test("after removing the name, a new name sends the profile again", async () => 
   await registerName("Tobi2");
   expect([...server.players.values()][0].profil).toBeTruthy();
 });
+
+test("someone who joined before profiles sends nothing until they confirmed the notice", async () => {
+  const { putMeta } = await import("../src/data/db");
+  const { bestaetigeProfilHinweis, profilHinweisGesehen } = await import("../src/core/profil");
+  await registerName("Tobias");
+  await putMeta("lbProfilHinweis", null);   // wie ein Eintrag von vor dem 22.12.2026
+  await putMeta("lbProfilSent", null);
+  server.players.get("id-1")!.profil = undefined;
+  await putMeta("progress", { days: ["2026-12-01"], frozen: [] });
+  await flushCheckIns();
+  expect(server.players.get("id-1")!.profil).toBeUndefined();
+  expect(await profilHinweisGesehen()).toBe(false);
+  await bestaetigeProfilHinweis();
+  expect((server.players.get("id-1")!.profil as { days: number }).days).toBe(1);
+});

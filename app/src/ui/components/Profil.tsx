@@ -7,6 +7,7 @@ import { ladeProfil, type Profil } from "../../core/profil";
 import { BlitzIcon, zahl } from "./Blitz";
 import { Button } from "./Button";
 import { Sheet, Skeleton } from "./Feedback";
+import { PrivacyLink } from "./PrivacyLink";
 import { ErfolgWappen, LigaWappen } from "./Wappen";
 
 const tierName = (tier: number) => LEAGUE_TIERS[Math.max(0, Math.min(LEAGUE_TIERS.length - 1, tier))];
@@ -42,7 +43,7 @@ export function ProfilInhalt({ profil }: { profil: Profil }) {
           </div>
         ))}
       </dl>
-      {p.days === null && <p class="faint">Mehr Zahlen gibt es, sobald {p.me ? "du" : p.name} die neue App-Version {p.me ? "hast" : "hat"}.</p>}
+      {p.days === null && <p class="faint">{p.me ? "Deine weiteren Zahlen erscheinen, sobald du den Hinweis zum Profil bestätigt hast." : `${p.name} zeigt noch keine weiteren Zahlen.`}</p>}
       <section class="stack stack--sm">
         <div class="album__kopf-seite">
           <h3 class="title-md">Errungenschaften</h3>
@@ -62,6 +63,19 @@ export function ProfilInhalt({ profil }: { profil: Profil }) {
         </div>
       </section>
     </div>
+  );
+}
+
+/** Einmaliger Hinweis für Spieler, die schon vor den Profilen in der Rangliste waren. Erst nach „Verstanden“ wird gemeldet. */
+export function ProfilHinweis({ onOk, onDelete }: { onOk: () => void; onDelete: () => void }) {
+  return (
+    <section class="panel stack stack--sm lb-card profil-hinweis" aria-labelledby="profil-hinweis-titel">
+      <strong id="profil-hinweis-titel">Neu: dein Profil</strong>
+      <p>Wer in der Rangliste auf deinen Namen tippt, sieht dein Profil: Tage trainiert, längste Tage-Serie, gemeisterte Karten und Fallen, deine Errungenschaften, dazu Blitze, Rekord in Folge und Liga.</p>
+      <p class="faint">Diese Zahlen schicken wir erst, wenn du „Verstanden“ tippst. Willst du das nicht, lösch deinen Namen aus der Rangliste. <PrivacyLink /></p>
+      <Button variant="primary" block onClick={onOk}>Verstanden</Button>
+      <Button variant="ghost" block onClick={onDelete}>Aus der Rangliste löschen</Button>
+    </section>
   );
 }
 

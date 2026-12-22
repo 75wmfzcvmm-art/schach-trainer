@@ -110,6 +110,7 @@ export async function registerName(name: string): Promise<Player> {
   await putMeta("lbAge16", true);
   await putMeta("lbBlitzeSent", 0);
   await putMeta("lbProfilSent", null);
+  await putMeta("lbProfilHinweis", true);   // der Hinweis zum Profil steht bei der Namenswahl
   await flushCheckIns();
   return me;
 }

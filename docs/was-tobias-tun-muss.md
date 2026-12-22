@@ -23,8 +23,7 @@ Wer in der Rangliste auf einen Namen tippt, sieht dessen Profil (Zahlen und Erru
   erwartet jeweils „Success“): 1. `supabase/sicherheit.sql` (falls oben noch nicht erledigt),
   2. `supabase/liga.sql` (die Liga-Liste liefert jetzt die Spieler-Kennung mit), 3. `supabase/profil.sql`.
 - [ ] **Entscheiden:** Einverstanden, dass diese Profilzahlen an den Server gehen und für alle sichtbar sind?
-  Und reicht für Leute, die schon in der Rangliste sind, der Text auf der Website – oder soll die App ihnen
-  einmal einen Hinweis zeigen? (Den neuen Hinweis in der App sieht sonst nur, wer sich neu anmeldet.)
+  (Wer schon in der Rangliste ist, bekommt einmal einen Hinweis; seine Zahlen gehen erst nach „Verstanden“ raus.)
 - [ ] **Erst danach die App hochladen** (GitHub Desktop: committen, „Push origin“).
 - [ ] **Datenschutzerklärung der Website ergänzen:** Entwurf in
   [datenschutz-profil-entwurf.md](datenschutz-profil-entwurf.md) (keine Rechtsberatung) – im Repository

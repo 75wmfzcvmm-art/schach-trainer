@@ -208,3 +208,29 @@ test("someone younger who deletes the name then sees the lists without a name", 
   expect(await screen.findByText("Gegnerin")).toBeTruthy();
   expect(screen.getByLabelText("Dein Name für die Rangliste")).toBeTruthy();
 });
+
+test("an old entry sees the profile notice once; Verstanden sends the profile and hides it", async () => {
+  await putMeta("player", { id: "id-1", secret: "s", name: "Alt" });
+  await putMeta("lbAge16", true);
+  names.set("id-1", "Alt"); days.set("id-1", new Set());
+  const calls: string[] = [];
+  const base = vi.fn(async (url: RequestInfo | URL) => {
+    const fn = String(url).split("/rpc/")[1]; calls.push(fn);
+    return new Response(fn === "lb_top" ? JSON.stringify([{ id: "id-1", rank: 1, name: "Alt", combo: 1, blitze: 1, streak: 0, me: true }]) : "null", { status: 200 });
+  });
+  setLeaderboardFetcher(base);
+  render(<RankingScreen />);
+  expect(await screen.findByText("Neu: dein Profil")).toBeTruthy();
+  expect(calls).not.toContain("lb_report_profile");
+  fireEvent.click(screen.getByRole("button", { name: "Verstanden" }));
+  await waitFor(() => expect(screen.queryByText("Neu: dein Profil")).toBeNull());
+  expect(calls).toContain("lb_report_profile");
+  expect(await getMeta("lbProfilHinweis")).toBe(true);
+});
+
+test("someone who just picked a name does not get the profile notice", async () => {
+  await registerName("Neu1");
+  render(<RankingScreen />);
+  expect(await screen.findByText(/Dein Platz/)).toBeTruthy();
+  expect(screen.queryByText("Neu: dein Profil")).toBeNull();
+});
