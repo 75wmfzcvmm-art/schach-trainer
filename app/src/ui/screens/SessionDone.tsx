@@ -174,9 +174,7 @@ export function SessionDone({ summary, onClose, loadTomorrow, loadWays }: { summ
             ) : (
               <>
                 <span class="tomorrow-card__head">
-                  Morgen: {tomorrow.due} {tomorrow.due === 1 ? "Wiederholung" : "Wiederholungen"} ·
-                  {tomorrow.fresh} neue {tomorrow.fresh === 1 ? "Karte" : "Karten"}
-                  {tomorrow.opening ? ` (${tomorrow.opening})` : ""}
+                  {`Morgen: ${tomorrow.due} ${tomorrow.due === 1 ? "Wiederholung" : "Wiederholungen"} · ${tomorrow.fresh} ${tomorrow.fresh === 1 ? "neue Karte" : "neue Karten"}${tomorrow.opening ? ` (${tomorrow.opening})` : ""}`}
                 </span>
                 {summary.streakAfter > 0 && (
                   <span class="tomorrow-card__sub">Komm morgen wieder, sonst reißt deine Serie.</span>

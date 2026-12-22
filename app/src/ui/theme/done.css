@@ -55,3 +55,6 @@
 .done__welt-neu { color: var(--brass-text); font-weight: 700; margin: 0; }
 .done__welt-next { color: var(--text-2); margin: 0; }
 .done__welt .jmap { max-width: 100%; }
+
+/* „Morgen wartet“: Überschrift und Hinweis in eigenen Zeilen, linksbündig */
+.tomorrow-card__text { display: grid; gap: 2px; text-align: left; }
