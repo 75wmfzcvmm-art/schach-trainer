@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { onboardWithItalian, servePacks } from "./helpers";
 
-/** Tobias (2026-12-22): Kopf auf „Heute“ in einer Zeile, mit genug Platz dazwischen. */
+/** Tobias (2026-12-22): Kopf auf „Heute“ in einer Zeile, mit genug Platz dazwischen.
+ *  Die Schrift wird etwas breiter gemacht: Linux (GitHub) und andere Geräte zeichnen sie nicht auf den Pixel gleich. */
 for (const [breite, tage, blitze, luft] of [[390, "17", "671", 12], [375, "99", "12.450", 12], [375, "128", "2.671", 12], [375, "365", "12.450", 8], [320, "128", "2.671", 8]] as const) {
   test(`the header on Heute stays on one line (${breite} px, ${tage} days, ${blitze} blitze)`, async ({ page }) => {
     await page.setViewportSize({ width: breite, height: 800 });
@@ -19,6 +20,8 @@ for (const [breite, tage, blitze, luft] of [[390, "17", "671", 12], [375, "99", 
       knopf.className = "blitz-btn blitz num";
       knopf.innerHTML = `<svg class="blitz-icon" viewBox="0 0 24 24"></svg>${b}`;
       badges.insertBefore(knopf, badges.lastElementChild);
+      (kopf as HTMLElement).style.letterSpacing = "0.25px";
+      (kopf.querySelector("h1") as HTMLElement).style.letterSpacing = "0";
       const x = (e: Element) => e.getBoundingClientRect();
       const titel = document.createRange(); titel.selectNodeContents(kopf.querySelector("h1")!);
       const teile = [titel.getBoundingClientRect(), x(badges.querySelector(".home__flamme")!), x(knopf), x(badges.querySelector(".icon-btn svg")!)];

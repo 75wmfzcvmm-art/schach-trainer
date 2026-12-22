@@ -822,6 +822,8 @@ a.btn { text-decoration: none; }
 .home > header .home__badges { margin-left: auto; gap: 14px; flex: none; }
 .home > header .icon-btn { margin: 0 -10px 0 -6px; }
 .home > header .blitz-btn { padding: 0 10px; }
+/* Bis 389 px etwas enger, damit auch große Zahlen mit Luft in die Zeile passen */
+@media (max-width: 389px) { .home > header .home__badges { gap: 12px; } .home > header .blitz-btn { padding: 0 8px; } }
 /* Sehr schmale Geräte: das Wort weglassen, Flamme und Zahl reichen */
 @media (max-width: 359px) { .home > header .title-xl { font-size: 24px; } .home > header .home__badges { gap: 10px; } .home > header .home__serie-text { display: none; } }
 

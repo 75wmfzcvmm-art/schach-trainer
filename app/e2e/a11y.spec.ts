@@ -6,7 +6,9 @@ import { onboardWithItalian, servePacks } from "./helpers";
 const SCREENS = ["", "openings", "analyse", "progress", "settings", "shop", "kit", "journey/italian-game-white"];
 
 async function violations(page: Page) {
-  await page.waitForTimeout(600);   // Seitenwechsel-Animation abwarten (sonst misst axe halb durchsichtige Elemente)
+  // Ohne Animationen messen: sonst erwischt axe z. B. eine Sprechblase, die gerade erst einblendet (Kontrast 1,06 statt 12)
+  await page.addStyleTag({ content: "*, *::before, *::after { animation: none !important; transition: none !important; }" });
+  await page.waitForTimeout(600);
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   return r.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(" ")).slice(0, 3).join(" | ")}`);
 }
