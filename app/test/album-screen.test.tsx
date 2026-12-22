@@ -24,6 +24,20 @@ describe("AlbumScreen", () => {
     await waitFor(() => expect(screen.getAllByText("?")).toHaveLength(16));
   });
 
+  test("Fallennamen stehen auf Deutsch, auch wenn die Karte den englischen Namen trägt", async () => {
+    await putMeta("skins", { owned: [], worn: {} });
+    await putCards([
+      {
+        id: "c1", type: "trap_punish", entry: "e1", openingName: "Italian Game", variation: "Italian Game: Anti-Fried Liver Defense",
+        fen: "", side: "white", history: [], setupMove: null, solution: [], playable: [], baseId: null,
+        works: true, source: "s",
+      },
+    ]);
+    render(<AlbumScreen />);
+    await waitFor(() => expect(screen.getByRole("img", { name: /Nicht gesammelt: Italienische Partie: / })).toBeTruthy());
+    expect(document.body.innerHTML).not.toMatch(/Italian Game|Fried Liver/);
+  });
+
   test("hat Zurück-Knopf zur Fortschrittsseite", async () => {
     await putMeta("skins", { owned: [], worn: {} });
     render(<AlbumScreen />);

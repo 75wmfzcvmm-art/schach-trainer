@@ -68,7 +68,7 @@ test("Tage-Schutz ist weg, Karten-Schutz bleibt", () => {
   const { container } = render(<HomeView data={{ ...home, streak: 4, freezes: 2, combo: 5, shields: 2 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
   expect(container.querySelector(".streak__schutz")).toBeNull();
   expect(screen.queryByRole("button", { name: /Tage in Folge/ })).toBeNull();
-  expect(screen.getByRole("img", { name: "4 Tage in Folge" }).textContent).toContain("Tage in Folge");
+  expect(screen.getByRole("img", { name: "4 Tage in Folge" }).textContent).toContain("4 Tage");
   fireEvent.click(screen.getByRole("button", { name: "5 Karten in Folge richtig, 2 Serienschutz" }));
   expect(screen.getByRole("dialog", { name: "Serienschutz für deine Blitz-Serie" })).toBeTruthy();
 });
@@ -104,15 +104,20 @@ test("Settings: Sicherung mit Rangliste-Hinweis", async () => {
 test("Tage-Serie immer sichtbar, auch am ersten Tag und bei 0, mit sichtbarem Text", () => {
   render(<HomeView data={{ ...home, streak: 0, firstDay: true }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
   const flamme = screen.getByRole("img", { name: /Tage in Folge/ });
-  expect(flamme.textContent).toContain("Tage in Folge");
-  expect(screen.getByText("Tage in Folge")).toBeTruthy();
+  expect(flamme.textContent).toContain("Tage");
+  expect(screen.getByText("Tage")).toBeTruthy();
 });
 
 test("Tage-Serie bei einem Tag: „Tag in Folge“", () => {
   render(<HomeView data={{ ...home, streak: 1 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
   const flamme = screen.getByRole("img", { name: /Tag in Folge/ });
-  expect(flamme.textContent).toContain("Tag in Folge");
-  expect(screen.getByText("Tag in Folge")).toBeTruthy();
+  expect(flamme.textContent).toContain("Tag");
+  expect(screen.getByText("Tag")).toBeTruthy();
+});
+
+test("Tage-Serie ab 100 Tagen: nur die Zahl, vorgelesen wird weiter alles", () => {
+  render(<HomeView data={{ ...home, streak: 100 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.getByRole("img", { name: "100 Tage in Folge" }).textContent!.trim()).toBe("100");
 });
 
 test("Multiplikator sitzt genau einmal neben „Training starten“, auch bei ×0 und am ersten Tag", () => {

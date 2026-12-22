@@ -788,12 +788,14 @@ a.btn { text-decoration: none; }
 .album__kopf-seite { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
 .album__kopf-seite h2 { font-weight: 900; font-size: 17px; color: var(--text); margin: 0; }
 .album__kopf-seite .stand { font-size: 14px; color: var(--text-2); font-weight: 800; }
-.album__raster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.album__slot { aspect-ratio: 1; border-radius: var(--r-md); border: 2px dashed var(--line-strong); background: var(--surface-2); display: grid; place-items: center; position: relative; color: var(--text-3); font-size: 24px; line-height: 1; }
+/* minmax(0, …) und min-width: 0: sonst drückt ein langer Name die Spalten aus dem Bild (iPhone, 2026-12-22) */
+.album__raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.album__slot { min-width: 0; min-height: 0; overflow: hidden; aspect-ratio: 1; border-radius: var(--r-md); border: 2px dashed var(--line-strong); background: var(--surface-2); display: grid; place-items: center; position: relative; color: var(--text-3); font-size: 24px; line-height: 1; }
 .album__slot--filled { border-style: solid; border-color: var(--line-strong); background: var(--surface-1); animation: album-plop var(--t-mid) var(--ease-bounce) both; color: var(--text); }
 .album__slot .art { width: 55%; height: 55%; background-size: contain; background-repeat: no-repeat; background-position: center; display: block; }
-.album__slot svg.siegel { width: 46px; height: 46px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
-.album__slot--name { font-weight: 800; font-size: 10px; text-align: center; line-height: 1.15; padding-top: 5px; color: var(--text-2); display: block; }
+.album__slot--falle { align-content: center; gap: 3px; padding: 0 2px; }
+.album__slot svg.siegel { width: 34px; height: 34px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+.album__slot--name { font-weight: 800; font-size: 10px; text-align: center; line-height: 1.15; max-width: 100%; color: var(--text-2); overflow-wrap: anywhere; hyphens: auto; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 @keyframes album-plop {
   from { opacity: 0; transform: scale(0.8); }
   to { opacity: 1; transform: scale(1); }
@@ -813,10 +815,14 @@ a.btn { text-decoration: none; }
 /* Kleiner Knopf „Freund herausfordern“ nach dem Lösen: eigene Zeile unter „Weiter“ und „Warum?“ */
 .action-row .train__challenge { grid-column: 1 / -1; justify-self: start; }
 
-/* Kopf auf schmalen Geräten: Begrüßung nie umbrechen, lieber die Abzeichen in die nächste Zeile */
-.home > header { flex-wrap: wrap; row-gap: 8px; }
-.home > header .home__badges { margin-left: auto; gap: 6px; }
-.home > header .home__serie-text { font-size: 12px; white-space: nowrap; }
+/* Kopf auf „Heute“: immer eine Zeile, gleicher Abstand zwischen Flamme, Blitzen und Zahnrad.
+   Das Zahnrad rückt um seinen leeren Rand nach außen, sein Symbol schließt so mit der Karte darunter ab. */
+.home > header { flex-wrap: nowrap; gap: 12px; }
+.home > header .home__badges { margin-left: auto; gap: 14px; flex: none; }
+.home > header .icon-btn { margin: 0 -10px 0 -6px; }
+.home > header .blitz-btn { padding: 0 10px; }
+/* Sehr schmale Geräte: das Wort weglassen, Flamme und Zahl reichen */
+@media (max-width: 359px) { .home > header .title-xl { font-size: 24px; } .home > header .home__badges { gap: 10px; } .home > header .home__serie-text { display: none; } }
 
 /* Wappen kommen an wie ein Material: kurz klein, dann mit leichtem Nachfedern auf Größe; bei „weniger Bewegung“ nur Einblenden */
 @keyframes wappen-ein { from { opacity: 0; transform: scale(.82); } 60% { opacity: 1; transform: scale(1.05); } to { opacity: 1; transform: scale(1); } }
@@ -888,7 +894,7 @@ a.btn { text-decoration: none; }
 
 /* ---------- Errungenschaften im Sammelalbum ---------- */
 .erfolge__raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
-.erfolg { display: grid; justify-items: center; gap: 4px; text-align: center; border: 0; background: none; padding: 4px 2px; color: inherit; font: inherit; }
+.erfolg { display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; border: 0; background: none; padding: 4px 2px; color: inherit; font: inherit; }
 .erfolg svg { width: 76px; height: 76px; }
 .erfolg:active svg { transform: scale(0.94); transition: transform 100ms ease-out; }
 .erfolg__name { font-size: 12px; font-weight: 800; line-height: 1.2; color: var(--text); }

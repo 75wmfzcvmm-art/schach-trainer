@@ -2,6 +2,7 @@
 import { ChevronLeft } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { albumPages } from "../../core/album";
+import { germanName } from "../../core/names";
 import { getCards, getStates } from "../../data/db";
 import { loadSkins } from "../../core/skins";
 import { skinSvg, type SkinId } from "../skins/art";
@@ -10,6 +11,9 @@ import { ErfolgWappen, FallenSiegel, SeitenSiegel } from "../components/Wappen";
 import { erfolgeListe, pruefeErfolge, type ErfolgEintrag } from "../../core/erfolge";
 import { zeigeErfolge } from "../components/ErfolgFeier";
 import { zahl } from "../components/Blitz";
+
+/** Name im Feld: nur die Variante, die Eröffnung steht schon über der Seite. */
+const kurzName = (label: string) => { const n = germanName(label); return n.slice(n.indexOf(":") + 1).trim(); };
 
 export function AlbumScreen() {
   const [pages, setPages] = useState<ReturnType<typeof albumPages> | null>(null);
@@ -74,9 +78,10 @@ export function AlbumScreen() {
                 return (
                   <div
                     key={si}
-                    class={`album__slot ${slot.filled ? "album__slot--filled" : "album__slot--leer"}`}
+                    class={`album__slot ${slot.filled ? "album__slot--filled" : "album__slot--leer"}${slot.filled && !isSkinPage ? " album__slot--falle" : ""}`}
+                    role="img"
                     style={{ animationDelay: slot.filled ? `${delay}ms` : undefined }}
-                    aria-label={slot.filled ? `Gesammelt: ${slot.label}` : `Nicht gesammelt: ${slot.label}`}
+                    aria-label={`${slot.filled ? "Gesammelt" : "Nicht gesammelt"}: ${germanName(slot.label)}`}
                   >
                     {slot.filled ? (
                       <>
@@ -85,7 +90,7 @@ export function AlbumScreen() {
                         ) : (
                           <>
                             <FallenSiegel class="siegel" />
-                            <span class="album__slot--name">{slot.label}</span>
+                            <span class="album__slot--name">{kurzName(slot.label)}</span>
                           </>
                         )}
                       </>

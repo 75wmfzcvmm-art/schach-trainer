@@ -162,7 +162,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
             </button>
           ) : (
             <span class="home__flamme" role="img" aria-label={`${data.streak} ${serieWort}`}>
-              <StreakFlame days={data.streak} decorative />{" "}<span class="home__serie-text" aria-hidden="true">{serieWort}</span>
+              <StreakFlame days={data.streak} decorative />{/* ab 100 reicht die Zahl, sonst wird der Kopf auf schmalen Handys zu voll */}{data.streak < 100 && <>{" "}<span class="home__serie-text" aria-hidden="true">{data.streak === 1 ? "Tag" : "Tage"}</span></>}
             </span>
           )}
           {extras.on && !neu && <button type="button" class={`combo-home ${combo === 0 ? "combo-home--leer" : ""}`} aria-label={`${combo} Karten in Folge richtig, ${shields} Serienschutz`} title="Karten in Folge richtig. Ein Fehler setzt sie zurück." onClick={() => setSchutzSheet("blitz")}>

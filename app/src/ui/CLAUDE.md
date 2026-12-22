@@ -61,7 +61,7 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Blitze und Rangliste (Blitze, In Folge, Liga) sind immer an (Tobias 2026-12-21). Menü: Heute, Eröffnungen, Meine Partien, Rangliste; Einstellungen als Zahnrad auf Heute. Die Abschnitte oben zu Truhe, Geschenk und Tagesaufgaben gelten nur bei `extras.on`.
 - Wappen (`components/Wappen.tsx`, reines SVG): `LigaWappen tier=0–4` (Holz, Bronze, Silber, Gold, Diamant) in der Liga-Kopfzeile, `FallenSiegel` für gemeisterte Fallen und `SeitenSiegel` für komplette Albumseiten im Sammelalbum.
 - Errungenschaften: `ErfolgWappen familie stufe gesperrt` (Medaille, Rand Bronze/Silber/Gold, Gold mit Lorbeer, Farbe je Familie). Seite „Errungenschaften“ oben im Sammelalbum (erreichte antippbar → Feier nochmal). Feier `components/ErfolgFeier.tsx` liegt in App.tsx über allem (`zeigeErfolge`), geprüft nach jeder Runde, auf Heute und im Album; Medaille schlägt mit Nachfedern ein, Ring, Strahlen, Glanz, Konfetti, Ton `done` und Vibration im selben Moment (260 ms). Bei „weniger Bewegung“ nur Einblenden. Alle Medaillen zum Ausprobieren in `#/kit`.
-- Heute (bei `extras.on = false`): Flamme mit „Tage in Folge“ immer im Kopf, ×N (Karten in Folge) rechts neben „Training starten“ (Tobias 2026-12-21).
+- Heute (bei `extras.on = false`): Flamme mit „17 Tage“ immer im Kopf (vorgelesen „17 Tage in Folge“, ab 100 nur die Zahl), ×N (Karten in Folge) rechts neben „Training starten“ (Tobias 2026-12-21).
 - Bei `extras.on = false` ist nur der Serienschutz der **Tage**-Serie aus (Flamme reine Anzeige, kein automatisches Retten). Der Serienschutz der **Karten**-Serie (×N, Schild, Video) bleibt (Tobias 2026-12-21).
 
 ## Aussehen (2026-12-22, Tobias: „nicht wie eine gevibecodete App“)
@@ -72,3 +72,5 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Texte: kurze Sätze statt Gedankenstrich, Komma oder „und“ statt „·“, Lob nur von Gambi.
 - Feste Reihen: Schriftstärke 700/800/900; Größen 10, 12, 13, 14, 15, 17, 20, 24, 30, 44; Ecken nur `--r-*`.
 - Rundenende: Gambi groß mit Blase (kein Pokal), dann Titel, Satz, Werte.
+- Kopf auf Heute: immer eine Zeile mit mindestens 12 px Abstand (Tobias 2026-12-22), geprüft in `e2e/home-kopf.spec.ts` (320–390 px, große Zahlen).
+- Raster mit Texten darin: `minmax(0, 1fr)` und `min-width: 0`, sonst drückt ein langes Wort die Spalten aus dem Bild (Sammelalbum auf dem iPhone, `e2e/album.spec.ts`). Kartennamen in der Oberfläche immer durch `germanName`.
