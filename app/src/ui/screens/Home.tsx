@@ -1,16 +1,16 @@
-import { BookOpen, Check, Download, GraduationCap, Play, Plus, Shield, ChartNoAxesColumn, Settings } from "lucide-preact";
+import { BookOpen, Check, Download, GraduationCap, Play, Plus, ChartNoAxesColumn, Settings } from "lucide-preact";
 import type { ComponentChildren } from "preact";
 import { extras, sammlung } from "../features";
 import { pruefeErfolge } from "../../core/erfolge";
 import { zeigeErfolge } from "../components/ErfolgFeier";
 import { useEffect, useState } from "preact/hooks";
 import { useRefreshOnReturn } from "../refreshOnReturn";
-import { canEarnShieldByVideo, earnShieldByVideo, loadCombo, loadShields } from "../../core/combo";
+import { loadCombo, loadShields } from "../../core/combo";
 import { loadBlitze } from "../../core/blitze";
 import { claimQuest, loadQuests, type QuestDay } from "../../core/quests";
 import { BlitzIcon, zahl } from "../components/Blitz";
 import { GeschenkKarte } from "../components/Geschenk";
-import { BACKUP_REMINDER_DAYS, MAX_FREEZES, MAX_SHIELDS, estimateMinutes } from "../../core/config";
+import { BACKUP_REMINDER_DAYS, MAX_FREEZES, estimateMinutes } from "../../core/config";
 import { currentStreak, dailyProgress, freezeCount, useFreezes, type Progress } from "../../core/progress";
 import { chestStatus, type ChestStatus } from "../../core/chest";
 import type { Side } from "../../core/types";
@@ -31,7 +31,6 @@ import { StorageNotice } from "../components/StorageNotice";
 import { StreakFlame } from "../components/StreakFlame";
 import { Tagesaufgaben } from "../components/Tagesaufgaben";
 import { Truhe } from "../components/Truhe";
-import { VideoPause } from "../components/VideoPause";
 import { heuteDran } from "../components/heuteDran";
 import { navigate, openJourney } from "../router";
 import { extraToday, learnMore, moreCount, startTraining } from "../training";
@@ -56,7 +55,6 @@ export interface HomeData {
   /** Serienschutz für die Blitz-Serie auf Vorrat */
   shields?: number;
   /** Ein Video kann heute noch einen Serienschutz für die Blitz-Serie verdienen */
-  canVideo?: boolean;
   /** Karten in Folge richtig, über Sitzungen hinweg */
   combo?: number;
   lessons?: { done: number; total: number };
@@ -103,8 +101,8 @@ function SerieKarte({ combo, shields, onOpen }: { combo: number; shields: number
   );
 }
 
-export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgress, onBasics, onShop, onVideo, onClaim, onReload }: {
-  data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void; onMore?: () => void; onProgress?: () => void; onBasics?: () => void; onShop?: () => void; onVideo?: () => void; onClaim?: (index: number) => void | Promise<void>; onReload?: () => void;
+export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgress, onBasics, onShop, onClaim, onReload }: {
+  data: HomeData; onStart: () => void; onBackup: () => void; onOpenings: () => void; onMore?: () => void; onProgress?: () => void; onBasics?: () => void; onShop?: () => void; onClaim?: (index: number) => void | Promise<void>; onReload?: () => void;
 }) {
   const [selectedStation, setSelectedStation] = useState<{ entry: ActiveEntry; index: number } | null>(null);
   const [schutzSheet, setSchutzSheet] = useState<"tag" | "blitz" | null>(null);
@@ -184,13 +182,6 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
       {hero}
       {extras.on && data.quests && !neu && <Tagesaufgaben quests={data.quests} onClaim={onClaim} />}
       {extras.on && data.chest && data.chest.ready && !data.chest.opened && <Truhe status={data.chest} onReload={onReload} />}
-      {data.canVideo && !neu && shields === 0 && onVideo && (
-        <div class="home-zeile">
-          <Shield aria-hidden="true" />
-          <span class="grow">Serienschutz für ein kurzes Video</span>
-          <Button variant="secondary" size="sm" onClick={onVideo}>Ansehen</Button>
-        </div>
-      )}
       {extras.on && data.active.length > 0 && onShop && <GeschenkKarte onShop={onShop} nur="angekuendigt" />}
 
       {data.active.length > 0 && data.lessons && data.lessons.done < data.lessons.total && (
@@ -237,8 +228,8 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
           <div class="path-sheet">
             <p>Deine Serie: ×{combo} in Folge</p>
             <p>Machst du nach mindestens 3 richtigen Karten in Folge einen Fehler, kannst du ihn einsetzen. Dann bleibt deine Serie und du sammelst weiter mehr Blitze.</p>
-            <p>Einen bekommst du einmal am Tag für ein kurzes Video auf dieser Seite, höchstens {MAX_SHIELDS} auf Vorrat.</p>
-            <p>Du hast gerade {shields}.</p>
+            <p>Den Knopf dafür siehst du im Training, sobald deine Serie reißt. Ohne Vorrat geht es einmal am Tag mit einem kurzen Video.</p>
+            {shields > 0 && <p>Du hast gerade {shields} auf Vorrat.</p>}
           </div>
         </Sheet>
       )}
@@ -251,10 +242,10 @@ async function loadHome(): Promise<HomeData> {
   // Verpasste Tage zuerst mit Serienschutz auffüllen, damit die Serie richtig angezeigt wird
   const saved = extras.on ? await useFreezes(new Date()) : 0;
   if (saved) toast(saved === 1 ? "Dein Serienschutz hat deine Serie gerettet." : `${saved} Serienschutz haben deine Serie gerettet.`);
-  const [cards, states, settings, extra, streak, lastBackup, progress, daily, freezes, shields, combo, lessonsDone, tempo, canVideo, quests] = await Promise.all([
+  const [cards, states, settings, extra, streak, lastBackup, progress, daily, freezes, shields, combo, lessonsDone, tempo, quests] = await Promise.all([
     getCards(), getStates(), loadSettings(), extraToday(), currentStreak(), getMeta<string>("lastBackup"), getMeta<Progress>("progress"),
     dailyProgress(new Date()), extras.on ? freezeCount() : Promise.resolve(0), loadShields(), loadCombo(), loadLessonsDone(),
-    loadTempo(), canEarnShieldByVideo(new Date()), loadQuests(new Date()).catch(() => null),
+    loadTempo(), loadQuests(new Date()).catch(() => null),
   ]);
   const chest = await chestStatus(new Date(), progress ?? { days: [] });
   const journeys = await loadJourneyMemory();
@@ -266,7 +257,7 @@ async function loadHome(): Promise<HomeData> {
   const due = session.filter(c => states.has(c.id)).length;
   const doneIds = new Set(lessonsDone);
   return {
-    streak, daily, freezes, shields, combo, canVideo, firstDay: !progress?.days.length && states.size === 0, balance: blitze?.guthaben, due, fresh: session.length - due, unseen, newPerDay: settings.newPerDay,
+    streak, daily, freezes, shields, combo, firstDay: !progress?.days.length && states.size === 0, balance: blitze?.guthaben, due, fresh: session.length - due, unseen, newPerDay: settings.newPerDay,
     quests: quests ?? undefined,
     chest,
     backupDue: backupDue(lastBackup, progress?.days[0], new Date()),
@@ -285,7 +276,6 @@ async function loadHome(): Promise<HomeData> {
 
 export function HomeScreen() {
   const [data, setData] = useState<HomeData | null>(null);
-  const [video, setVideo] = useState(false);
   useEffect(() => {
     loadHome().then(setData);
     if (sammlung.on) void pruefeErfolge().then(zeigeErfolge).catch(() => undefined);   // z. B. nach Grundlagen oder neuer Eröffnung
@@ -296,13 +286,6 @@ export function HomeScreen() {
     }, () => { /* offline: später erneut */ });
   }, []);
   useRefreshOnReturn(() => void loadHome().then(setData));
-  const earnedByVideo = () => {
-    void earnShieldByVideo().then(() => {
-      setVideo(false);
-      toast("Serienschutz erhalten!");
-      void loadHome().then(setData);
-    });
-  };
   const claim = async (index: number) => {
     const n = await claimQuest(new Date(), index).catch(() => 0);
     if (n > 0) toast(`+${n} Blitze`);
@@ -312,9 +295,8 @@ export function HomeScreen() {
   return <>
     <HomeView data={data} onStart={() => void startTraining()} onOpenings={() => navigate("openings")}
       onMore={() => void learnMore()} onProgress={() => navigate("progress")}
-      onBasics={() => navigate("basics")} onShop={() => navigate("shop")} onVideo={() => setVideo(true)}
+      onBasics={() => navigate("basics")} onShop={() => navigate("shop")}
       onClaim={claim} onReload={() => void loadHome().then(setData)}
       onBackup={() => downloadBackup().then(() => loadHome().then(setData), e => toast((e as Error).message))} />
-    {video && <VideoPause onDone={earnedByVideo} onClose={() => setVideo(false)} />}
   </>;
 }

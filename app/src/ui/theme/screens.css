@@ -69,6 +69,7 @@
 }
 
 /* ---------- Heute ---------- */
+.home__what, .home__time { text-align: center; text-wrap: balance; }
 .home__what { font-size: 20px; font-weight: 800; line-height: 1.25; }
 .home__time { margin-top: 2px; color: var(--text-2); }
 /* Nebensachen auf „Heute“: schlichte Zeilen, keine eigenen Karten */
@@ -131,7 +132,7 @@
 .path-goal.path-badge--bronze, .path-goal.path-badge--silver, .path-goal.path-badge--gold { color: var(--surface-1); }
 .path-now { margin: 9px 4px 0; color: var(--text-2); font-size: 14px; }
 .path-fallback { border: 0; }
-.path-sheet { padding: 0 20px 24px; color: var(--text-2); }
+.path-sheet { padding: 0 0 24px; color: var(--text-2); }
 .path-sheet p { margin: 0 0 10px; }
 .path-sheet p:first-child { color: var(--text); font-weight: 800; }
 
@@ -491,7 +492,7 @@
 .basics-row__done svg { width: 20px; height: 20px; }
 .basics-flow > .board-wrap { width: 100%; }
 .basics-flow p { margin: 0; line-height: 1.5; }
-.home__progress { align-self: flex-start; margin-left: -12px; }
+.home__progress { align-self: center; }
 .forecast { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; }
 .forecast__col { display: grid; justify-items: center; gap: 6px; }
 .forecast__n { font-size: 13px; }

@@ -182,8 +182,8 @@ test("Klick auf die Serie öffnet das Blatt mit „Serienschutz für deine Blitz
   expect(screen.getByRole("dialog", { name: "Serienschutz für deine Blitz-Serie" })).toBeTruthy();
   expect(screen.getByText("Deine Serie: ×5 in Folge")).toBeTruthy();
   expect(screen.getByText("Machst du nach mindestens 3 richtigen Karten in Folge einen Fehler, kannst du ihn einsetzen. Dann bleibt deine Serie und du sammelst weiter mehr Blitze.")).toBeTruthy();
-  expect(screen.getByText("Einen bekommst du einmal am Tag für ein kurzes Video auf dieser Seite, höchstens 2 auf Vorrat.")).toBeTruthy();
-  expect(screen.getByText("Du hast gerade 2.")).toBeTruthy();
+  expect(screen.getByText("Den Knopf dafür siehst du im Training, sobald deine Serie reißt. Ohne Vorrat geht es einmal am Tag mit einem kurzen Video.")).toBeTruthy();
+  expect(screen.getByText("Du hast gerade 2 auf Vorrat.")).toBeTruthy();
 });
 
 test("Serienschutz für die Blitz-Serie steht als Abzeichen an der Serie, nur wenn vorhanden", () => {
@@ -206,23 +206,9 @@ test("die Serie steht immer in der Kopfzeile, bei 0 gedimmt als ×0", () => {
   expect(serie.className).toContain("combo-home--leer");
 });
 
-test("Serienschutz per Video wird nur als schlichte Zeile angeboten, wenn heute noch möglich und kein Schutz da ist", () => {
-  const onVideo = vi.fn();
-  const { unmount } = render(<HomeView data={{ ...base, canVideo: true }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onVideo={onVideo} />);
-  expect(screen.getByText("Serienschutz für ein kurzes Video")).toBeTruthy();
-  const button = screen.getByRole("button", { name: "Ansehen" });
-  expect(button.closest(".panel")).toBeNull();
-  fireEvent.click(button);
-  expect(onVideo).toHaveBeenCalledTimes(1);
-  unmount();
-
-  const mitSchutz = render(<HomeView data={{ ...base, canVideo: true, shields: 1 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onVideo={vi.fn()} />);
-  expect(screen.queryByText("Serienschutz für ein kurzes Video")).toBeNull();
-  expect(screen.queryByRole("button", { name: "Ansehen" })).toBeNull();
-  mitSchutz.unmount();
-
-  render(<HomeView data={base} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onVideo={vi.fn()} />);
-  expect(screen.queryByText("Serienschutz für ein kurzes Video")).toBeNull();
+test("Heute bietet keinen Serienschutz an – den gibt es erst im Training, wenn die Serie reißt", () => {
+  render(<HomeView data={{ ...base, combo: 0, shields: 0 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.queryByText(/Serienschutz/)).toBeNull();
   expect(screen.queryByRole("button", { name: "Ansehen" })).toBeNull();
 });
 

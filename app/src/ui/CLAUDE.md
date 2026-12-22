@@ -31,7 +31,7 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Skins: Ein Skin bleibt bei seiner Figur; wird sie geschlagen, ist er weg statt auf eine Nachbarfigur zu springen. Neu verteilt wird erst, wenn Figuren dazukommen (neue Karte, Zurückblättern) – `assignSkins(men, skins, prev, prevMen)`.
 
 ## Bindung (2026-12-19)
-- Blitz-Serienschutz: `core/combo.ts` (comboShield, MAX_SHIELDS 2, MIN_RESCUE_COMBO 3), Banner `train__rescue` in Train.tsx, Video-Platzhalter `components/VideoPause.tsx` (später Belohnungswerbung), Karte „Serienschutz holen“ auf Heute.
+- Blitz-Serienschutz: `core/combo.ts` (comboShield, MAX_SHIELDS 2, MIN_RESCUE_COMBO 3), Banner `train__rescue` in Train.tsx, Video-Platzhalter `components/VideoPause.tsx` (später Belohnungswerbung); angeboten nur im Training, wenn die Serie reißt (`RescueBanner`), nicht auf Heute (Tobias 2026-12-22).
 - Schilde oben auf Heute antippbar → Erklärblatt (Tage- und Blitz-Serie).
 - Tagesaufgaben: `core/quests.ts`, `components/Tagesaufgaben.tsx`; Fortschritt aus training.ts.
 - „Morgen wartet“: `core/tomorrow.ts`, Karte in SessionDone.
@@ -41,7 +41,7 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Freunde herausfordern: `core/challenge.ts` (Link `#/challenge/<id>?t=&s=`, nur Karten-ID und Zahlen), `screens/Challenge.tsx`, Knopf „Freund herausfordern“ nach gelöster Falle in Train.tsx.
 
 ## Aufgeräumt (2026-12-20, Entwurf `docs/superpowers/specs/2026-12-20-aufraeumen-design.md`)
-- Heute: Kopf nur Flamme (Tage-Schutz als Abzeichen), Serie ×N (Blitz-Schutz als Abzeichen), Blitze. Tagesziel in der Trainingskarte, „Heute noch“ kompakt (Tagesaufgaben), Truhe nur bei bereit, Video nur ohne Schutz.
+- Heute: Kopf nur Flamme (Tage-Schutz als Abzeichen), Serie ×N (Blitz-Schutz als Abzeichen), Blitze. Tagesziel in der Trainingskarte, „Heute noch“ kompakt (Tagesaufgaben), Truhe nur bei bereit.
 - Progress heißt „Fortschritt & Sammlung“: Woche, Truhe, Eingang Sammelalbum (`theme/sammlung.css`).
 - Train.tsx aufgeteilt in `screens/train/` (Hooks useWalk/useRescue/useBlitzFlug/useWackeln, Unterkomponenten).
 
@@ -74,3 +74,4 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Rundenende: Gambi groß mit Blase (kein Pokal), dann Titel, Satz, Werte.
 - Kopf auf Heute: immer eine Zeile mit mindestens 12 px Abstand (Tobias 2026-12-22), geprüft in `e2e/home-kopf.spec.ts` (320–390 px, große Zahlen).
 - Raster mit Texten darin: `minmax(0, 1fr)` und `min-width: 0`, sonst drückt ein langes Wort die Spalten aus dem Bild (Sammelalbum auf dem iPhone, `e2e/album.spec.ts`). Kartennamen in der Oberfläche immer durch `germanName`.
+- Trainingskarte auf Heute: Überschrift, Dauer und „Fortschritt & Sammlung“ stehen mittig (Tobias 2026-12-22).
