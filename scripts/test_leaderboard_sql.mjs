@@ -216,6 +216,11 @@ for (const bad of [[-1, 0, 0, 0, []], [1, 0, 5, 6, []], [1, 0, 0, 0, ["<script>"
   [1, 0, 0, 0, Array.from({ length: 65 }, (_, i) => `tage-${i}`)], [null, 0, 0, 0, []], [1, 0, 0, 0, null]]) {
   await assert.rejects(report(pa, ...bad), e => String(e.message).includes("profile_out_of_range"), `abgelehnt: ${JSON.stringify(bad)}`);
 }
+// Verschachtelte Liste: 64 × 2 Einträge dürfen die Grenze nicht umgehen
+const nested = Array.from({ length: 64 }, (_, i) => [`tage-${i}`, `serie-${i}`]);
+await assert.rejects(report(pa, 1, 0, 0, 0, nested), e => String(e.message).includes("profile_out_of_range"), "verschachtelte Liste abgelehnt");
+await assert.rejects(db.query("update public.lb_profiles set achievements = $1 where player_id = $2",
+  [Array.from({ length: 65 }, (_, i) => `tage-${i}`), pa.id]), /lb_profiles_achievements_max/, "Grenze auch in der Tabelle");
 assert.equal(await prof("00000000-0000-0000-0000-000000000000"), null, "unbekannt → null");
 await fails("select * from public.lb_profiles", [], "permission denied");
 // Ausgeblendet: nur noch für sich selbst sichtbar

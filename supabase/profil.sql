@@ -18,6 +18,10 @@ create table if not exists public.lb_profiles (
   achievements text[] not null default '{}',
   updated_at timestamptz not null default now()
 );
+-- Höchstens 64 Errungenschaften, nur eine Ebene (auch für schon bestehende Tabellen nachgetragen).
+alter table public.lb_profiles drop constraint if exists lb_profiles_achievements_max;
+alter table public.lb_profiles add constraint lb_profiles_achievements_max
+  check (cardinality(achievements) <= 64 and coalesce(array_ndims(achievements), 1) = 1);
 alter table public.lb_profiles enable row level security;
 revoke all on public.lb_profiles from anon, authenticated;
 
@@ -30,11 +34,14 @@ create or replace function public.lb_report_profile(
 language plpgsql volatile security definer set search_path = public, extensions as $$
 begin
   perform lb_auth(p_id, p_secret);
+  -- Zuerst Größe und Form der Liste: cardinality zählt alle Einträge, auch bei verschachtelten Listen.
+  if p_achievements is null or cardinality(p_achievements) > 64 or coalesce(array_ndims(p_achievements), 1) <> 1 then
+    raise exception 'profile_out_of_range';
+  end if;
   if p_days is null or p_days < 0 or p_days > 20000
      or p_longest is null or p_longest < 0 or p_longest > 20000
      or p_mastered is null or p_mastered < 0 or p_mastered > 100000
      or p_traps is null or p_traps < 0 or p_traps > p_mastered
-     or p_achievements is null or coalesce(array_length(p_achievements, 1), 0) > 64
      or exists (select 1 from unnest(p_achievements) a
                 where a is null or a !~ '^(tage|serie|fallen|gemeistert|blitze|treue|eroeffnungen|grundlagen)-[0-9]{1,6}$') then
     raise exception 'profile_out_of_range';
