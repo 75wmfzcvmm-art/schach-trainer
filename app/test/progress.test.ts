@@ -49,7 +49,24 @@ test("the daily goal counts correct cards of today only", async () => {
 
 test("the daily goal follows the setting", async () => {
   await saveSettings({ ...DEFAULT_SETTINGS, dailyGoal: 20 });
+  await putMeta("progress", { days: ["2026-12-04"] });
   expect((await dailyProgress(at("2026-12-05"))).goal).toBe(20);
+});
+
+test("on the first day the goal is capped at the new cards one day offers", async () => {
+  await saveSettings({ ...DEFAULT_SETTINGS, dailyGoal: 20, newPerDay: 5 });
+  expect((await dailyProgress(at("2026-12-05"))).goal).toBe(5);
+  await recordSolved(at("2026-12-05"));
+  expect((await dailyProgress(at("2026-12-05"))).goal).toBe(5);
+  // Ab dem zweiten Übungstag gilt wieder das eingestellte Ziel
+  expect((await dailyProgress(at("2026-12-06"))).goal).toBe(20);
+});
+
+test("the first-day cap never raises the goal and ignores zero new cards", async () => {
+  await saveSettings({ ...DEFAULT_SETTINGS, dailyGoal: 10, newPerDay: 30 });
+  expect((await dailyProgress(at("2026-12-05"))).goal).toBe(10);
+  await saveSettings({ ...DEFAULT_SETTINGS, dailyGoal: 10, newPerDay: 0 });
+  expect((await dailyProgress(at("2026-12-05"))).goal).toBe(10);
 });
 
 test("every 7 days in a row earn one streak freeze, at most MAX_FREEZES", async () => {

@@ -69,8 +69,11 @@ export function mergeProgress(a: Progress, b: Partial<Progress> = {}): Progress 
 export async function dailyProgress(now = new Date()): Promise<{ solved: number; goal: number }> {
   const p = await getMeta<Progress>("progress");
   const key = dayKey(now);
-  const { dailyGoal } = await loadSettings();
-  return { solved: p?.today?.day === key ? p.today.solved : 0, goal: dailyGoal };
+  const { dailyGoal, newPerDay } = await loadSettings();
+  // Am ersten Übungstag gibt es nur neue Karten: mehr als die ist nicht erreichbar.
+  const firstDay = !p?.days.some(day => day < key);
+  const goal = firstDay && newPerDay > 0 ? Math.min(dailyGoal, newPerDay) : dailyGoal;
+  return { solved: p?.today?.day === key ? p.today.solved : 0, goal };
 }
 
 export async function freezeCount(): Promise<number> {

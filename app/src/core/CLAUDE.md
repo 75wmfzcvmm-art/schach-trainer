@@ -15,6 +15,7 @@ Stand: 2026-12-12. Tests: `app/test/<name>.test.ts`.
 | Eingabe, Links, Hilfe | `moveInput.ts` (Zug per Tastatur), `links.ts` (nur chess.com/lichess), `problem.ts` (Fehler melden) |
 
 ## Regeln
+- Tagesziel: am ersten Übungstag höchstens `newPerDay` (`dailyProgress` in `progress.ts`).
 - Neue Karten: erst Station (`path.ts`), darin kürzeste zuerst (`byLength` in `sessionPlan.ts`).
 - `ids.ts` muss zu `generator/ids.py` passen; Format-Änderungen auch in `generator/model.py` und `schema/`.
 - Speicher-Schlüssel und Datenbanknamen nicht umbenennen (vorhandener Lernstand).
