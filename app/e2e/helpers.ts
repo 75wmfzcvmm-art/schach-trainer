@@ -45,7 +45,7 @@ export async function onboardWithItalian(page: Page) {
   await page.getByRole("button", { name: "Ich kenne schon ein paar" }).click();
   await page.getByRole("button", { name: /Italienische Partie.*Weiß/ }).click();
   await page.getByRole("button", { name: /Weiter mit 1 Eröffnung/ }).click();
-  await page.getByRole("button", { name: "10 Min. · normal" }).click();
+  await page.getByRole("button", { name: "10 Minuten, normal" }).click();
   await page.getByRole("button", { name: "Los geht’s" }).click();
   // Erst wenn die Startseite steht, ist der Einstieg gespeichert (sonst landet ein schnelles Neuladen wieder im Einstieg)
   await page.getByRole("heading", { name: "Heute" }).waitFor();
@@ -73,7 +73,7 @@ export async function seedOldDatabases(page: Page, data: typeof oldBackup) {
 export async function solveCurrent(page: Page) {
   await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
   await page.waitForTimeout(300);
-  const kind = await page.locator(".train__head .eyebrow").innerText();
+  const kind = await page.locator(".train__head .train__kind").innerText();
   const moves = /linie|eröffnung/i.test(kind) ? ["e2e4", "g1f3", "f1c4"] : ["f3d4", "e1g1"];
   for (const m of moves) await play(page, m);
   await page.locator(".coach--happy, .coach--cheer").first().waitFor();

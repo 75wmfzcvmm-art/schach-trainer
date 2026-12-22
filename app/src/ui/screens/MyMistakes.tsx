@@ -25,7 +25,7 @@ export function MyMistakesView({ rows, onBack, onTrain }: ViewProps) {
     <div class="stack">
       <header class="row">
         <button class="icon-btn" aria-label="Zurück" onClick={onBack}><ChevronLeft /></button>
-        <div><h1 class="title-lg">Meine Fehler</h1>{rows.length > 0 && <span class="faint">{open} offen · {mastered} gemeistert</span>}</div>
+        <div><h1 class="title-lg">Meine Fehler</h1>{rows.length > 0 && <span class="faint">{open} offen, {mastered} gemeistert</span>}</div>
       </header>
       {rows.length === 0 && (
         <EmptyState icon={<Swords />} title="Noch keine eigenen Fehler"

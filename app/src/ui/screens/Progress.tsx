@@ -52,6 +52,8 @@ function dayLabel(i: number, today: Date): string {
 const shortDate = (key: string) => { const [, m, d] = key.split("-"); return `${Number(d)}.${Number(m)}.`; };
 
 /** Fortschrittsseite: Summen, Vorschau der nächsten 7 Tage, 4-Wochen-Kalender, Eröffnungen nach Lernstufe. */
+const tage = (n: number) => (n === 1 ? "Tag" : "Tage");
+
 export function ProgressView({ data, onBack, onReload }: { data: ProgressData; onBack: () => void; onReload: () => void }) {
   const peak = Math.max(1, ...data.forecast);
   return (
@@ -78,14 +80,14 @@ export function ProgressView({ data, onBack, onReload }: { data: ProgressData; o
         </button>
       )}
 
-      <div class="progress-tiles">
-        <div class="panel progress-tile" role="img" aria-label={`${data.solvedDays} Tage trainiert`}><span class="num progress-tile__num">{data.solvedDays}</span><span class="faint">Tage trainiert</span></div>
-        <div class="panel progress-tile" role="img" aria-label={`${data.streak} Tage in Folge`}><span class="num progress-tile__num">{data.streak}</span><span class="faint">in Folge</span></div>
-        <div class="panel progress-tile" role="img" aria-label={`${data.mastered} von ${data.total} Karten gemeistert`}><span class="num progress-tile__num">{data.mastered}</span><span class="faint">gemeistert</span></div>
+      <div class="werte">
+        <div class="werte__wert" role="img" aria-label={`${data.solvedDays} ${tage(data.solvedDays)} trainiert`}><span class="num werte__zahl">{data.solvedDays}</span><span class="faint">{tage(data.solvedDays)} trainiert</span></div>
+        <div class="werte__wert" role="img" aria-label={`${data.streak} ${tage(data.streak)} in Folge`}><span class="num werte__zahl">{data.streak}</span><span class="faint">{tage(data.streak)} in Folge</span></div>
+        <div class="werte__wert" role="img" aria-label={`${data.mastered} von ${data.total} Karten gemeistert`}><span class="num werte__zahl">{data.mastered}</span><span class="faint">Karten gemeistert</span></div>
       </div>
 
       <section class="panel stack stack--sm">
-        <h2 class="eyebrow">Die nächsten 7 Tage</h2>
+        <h2 class="section-title">Die nächsten 7 Tage</h2>
         <div class="forecast">
           {data.forecast.map((n, i) => (
             <div class="forecast__col" role="img" aria-label={`${dayLabel(i, data.today)}: ${n} Karten`}>
@@ -98,7 +100,7 @@ export function ProgressView({ data, onBack, onReload }: { data: ProgressData; o
       </section>
 
       <section class="panel stack stack--sm">
-        <h2 class="eyebrow">Letzte 4 Wochen</h2>
+        <h2 class="section-title">Letzte 4 Wochen</h2>
         <div class="cal">
           {["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(d => <span class="faint cal__head">{d}</span>)}
           {data.grid.flat().map(c => <span class={`cal__cell cal__cell--${c.state}`} role="img" aria-label={`${shortDate(c.day)}: ${cellText(c.state)}`} />)}
@@ -112,14 +114,14 @@ export function ProgressView({ data, onBack, onReload }: { data: ProgressData; o
 
       {data.entries.length > 0 && (
         <section class="panel stack">
-          <h2 class="eyebrow">Deine Eröffnungen</h2>
+          <h2 class="section-title">Deine Eröffnungen</h2>
           <details class="stage-help">
             <summary>Was bedeuten die Stufen?</summary>
             <ul class="stage-help__list">
               <li><span class="stage-bar__seg stage-bar__seg--new stage-help__dot" aria-hidden="true" /><span><strong>{STAGE_LABEL.new}:</strong> Noch nie geübt.</span></li>
               <li><span class="stage-bar__seg stage-bar__seg--learning stage-help__dot" aria-hidden="true" /><span><strong>{STAGE_LABEL.learning}:</strong> Kommt bald wieder, oft schon morgen.</span></li>
               <li><span class="stage-bar__seg stage-bar__seg--solid stage-help__dot" aria-hidden="true" /><span><strong>{STAGE_LABEL.solid}:</strong> Du merkst sie dir mindestens eine Woche.</span></li>
-              <li><span class="stage-bar__seg stage-bar__seg--mastered stage-help__dot" aria-hidden="true" /><span><strong>{STAGE_LABEL.mastered}:</strong> Sitzt sicher – kommt erst in 3 Wochen oder später wieder.</span></li>
+              <li><span class="stage-bar__seg stage-bar__seg--mastered stage-help__dot" aria-hidden="true" /><span><strong>{STAGE_LABEL.mastered}:</strong> Sitzt sicher. Kommt erst in 3 Wochen oder später wieder.</span></li>
             </ul>
             <p class="faint">Karten kommen in wachsenden Abständen wieder. Nur der erste Versuch am Tag zählt.</p>
           </details>
@@ -131,7 +133,7 @@ export function ProgressView({ data, onBack, onReload }: { data: ProgressData; o
                 <div class="stage-bar" role="img" aria-label={STAGE_ORDER.map(([k, w]) => `${e.stages[k]} ${w}`).join(", ")}>
                   {STAGE_ORDER.map(([k]) => e.stages[k] > 0 && <span class={`stage-bar__seg stage-bar__seg--${k}`} style={{ flexGrow: e.stages[k] / total }} />)}
                 </div>
-                <span class="faint">{STAGE_ORDER.filter(([k]) => e.stages[k] > 0).map(([k, w]) => `${e.stages[k]} ${w}`).join(" · ")}</span>
+                <span class="faint">{STAGE_ORDER.filter(([k]) => e.stages[k] > 0).map(([k, w]) => `${e.stages[k]} ${w}`).join(", ")}</span>
               </div>
             );
           })}

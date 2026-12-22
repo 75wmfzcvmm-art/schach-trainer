@@ -204,7 +204,7 @@ test("someone younger who deletes the name then sees the lists without a name", 
   await putMeta("player", { id: "id-1", secret: "s", name: "Alt" });
   names.set("id-1", "Alt"); days.set("id-1", new Set());
   render(<RankingScreen />);
-  fireEvent.click(await screen.findByRole("button", { name: "Ich bin jünger – Namen löschen" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Ich bin jünger, Namen löschen" }));
   expect(await screen.findByText("Gegnerin")).toBeTruthy();
   expect(screen.getByLabelText("Dein Name für die Rangliste")).toBeTruthy();
 });

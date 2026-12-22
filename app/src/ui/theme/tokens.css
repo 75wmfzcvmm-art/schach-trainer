@@ -1,8 +1,8 @@
-/* Gestaltung „Nachtblau & Messing“ (Design §9.9). Alle Farben nur hier. */
+/* Gestaltung „Nachtblau & Messing“ (Design §9.9): dunkel Nachtblau, hell Morgenblau. Alle Farben nur hier.
+   Regel: Was man drücken kann, hat unten eine Kante (--edge) wie ein Holzstein. Alles andere liegt flach (nur Rand). */
 :root {
   color-scheme: dark;
   --bg: #0a1322;
-  --bg-glow: radial-gradient(120% 60% at 50% -10%, #1b2d4d 0%, rgba(10, 19, 34, 0) 60%);
   --surface-1: #101c31;
   --surface-2: #16253f;
   --surface-3: #1e314f;
@@ -60,7 +60,9 @@
   --r-md: 18px;
   --r-lg: 26px;
   --r-pill: 999px;
-  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.35); /* nur für Kleines, das auf anderem liegt */
+  --edge-color: #060c17;
+  --edge: 0 3px 0 var(--edge-color);
   --shadow-2: 0 18px 48px rgba(0, 0, 0, 0.45);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -79,12 +81,11 @@
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --bg: #f3efe6;
-    --bg-glow: radial-gradient(120% 60% at 50% -10%, #ffffff 0%, rgba(243, 239, 230, 0) 60%);
-    --surface-1: #fffdf8;
+    --bg: #e6ecf5;
+    --surface-1: #f7f9fd;
     --surface-2: #ffffff;
-    --surface-3: #eee7d8;
-    --surface-4: #e2d8c4;
+    --surface-3: #dce4f0;
+    --surface-4: #c6d1e3;
     --line: rgba(20, 32, 54, 0.09);
     --line-strong: rgba(20, 32, 54, 0.18);
     --text: #142036;
@@ -104,15 +105,16 @@
     --sky: #2f86e0;
     --sky-deep: #1f5fa6;
     --sky-soft: rgba(47, 134, 224, 0.12);
-    --secondary: #e6dcc8;
+    --secondary: #d3ddec;
     --mint-text: #0b6e49;
     --coral-text: #a93730;
     --sky-text: #1f5fa6;
     --brass-text: #8a5d08;
-    --secondary-deep: #c9bba0;
+    --secondary-deep: #a5b4cb;
     --board-frame: #4a2f19;
-    --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 8px 24px rgba(40, 30, 10, 0.08);
-    --shadow-2: 0 18px 48px rgba(40, 30, 10, 0.18);
+    --shadow-1: 0 1px 3px rgba(20, 32, 54, 0.2);
+    --edge-color: #b4c2d7;
+    --shadow-2: 0 18px 48px rgba(20, 32, 54, 0.2);
   }
 }
 

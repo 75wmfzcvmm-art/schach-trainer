@@ -18,6 +18,6 @@ test("per opening, the cards are counted by stage", async () => {
 
 test("the opening tile lists the stages that have cards", async () => {
   const { stageSummary } = await import("../src/ui/screens/Openings");
-  expect(stageSummary({ new: 50, learning: 30, solid: 12, mastered: 4 })).toBe("12 sitzen · 30 lernen · 50 neu");
+  expect(stageSummary({ new: 50, learning: 30, solid: 12, mastered: 4 })).toBe("12 sitzen, 30 lernen, 50 neu");
   expect(stageSummary({ new: 0, learning: 3, solid: 0, mastered: 9 })).toBe("3 lernen");
 });

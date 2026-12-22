@@ -1,19 +1,17 @@
 /* ---------- Abschluss-Choreografie („Sitzung geschafft“) ----------
    Seltener großer Moment, eine Welle statt vieler Einzelbewegungen.
    Verzögerungen kommen als --d aus SessionDone.tsx (DONE_TIMELINE), die Abstände werden kürzer.
-   Zeitachse (Start + Dauer): Pokal 0 + 420 (Sprung) · Titel 110 + 360 · Gambi 190 + 360 (Hüpfer 700)
+   Zeitachse (Start + Dauer): Gambi mit Blase 0 + 420 (Sprung, Hüpfer 700) · Titel 110 + 360
    · Satz 230 + 300 · Werte 290/360/410 + 380 · Serie 450 + 300 · Serie springt 560 + 320 → alles steht bei ~890 ms.
    Nur transform/opacity; nichts startet kleiner als scale(0.85). Der Knopf „Fertig“ bewegt sich nicht
    und ist sofort bedienbar. */
 
-/* Hauptdarsteller: der Pokal springt auf (einziger Sprung neben der Serie) */
-.done__trophy { animation: badge-pop var(--t-slow) var(--ease-bounce) both; animation-delay: var(--d, 0ms); }
+/* Hauptdarsteller: Gambi springt auf (einziger Sprung neben der Serie) */
+.done__coach { animation: badge-pop var(--t-slow) var(--ease-bounce) both; animation-delay: var(--d, 0ms); }
 
 /* Titel: zweitgrößte Bewegung */
 .done__title { --rise: 12px; animation: done-rise 360ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
 
-/* Gambi + Sprechblase kommen zusammen; Gambis Hüpfer startet erst, wenn er sichtbar wird */
-.done__coach { --rise: 8px; animation: done-rise 360ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
 .done__coach .gambi--cheer .gambi__body { animation-delay: var(--d, 0ms); }
 
 /* Begleitsatz: nur einblenden */
@@ -41,7 +39,7 @@
 
 /* Weniger Bewegung: alles gleichzeitig, nur einblenden */
 @media (prefers-reduced-motion: reduce) {
-  .done__trophy, .done__title, .done__coach, .done__text, .done__stat, .done__streak {
+  .done__title, .done__coach, .done__text, .done__stat, .done__streak {
     animation: done-fade var(--t-fast) ease both;
     animation-delay: 0s;
   }
@@ -49,7 +47,7 @@
 }
 
 /* ---------- Welten am Rundenende: eine Karte je Reise der Runde ---------- */
-.done__welt { display: grid; gap: 8px; width: 100%; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 20px; padding: 12px; margin: 12px 0; overflow: hidden; }
+.done__welt { display: grid; gap: 8px; width: 100%; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: var(--r-md); padding: 12px; margin: 12px 0; overflow: hidden; }
 .done__welt-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .done__welt-titel { font-weight: 700; margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .done__welt-neu { color: var(--brass-text); font-weight: 700; margin: 0; }

@@ -84,7 +84,7 @@ export function ShopView({ balance, total, skins, estimate, onBuy, onWear, onTak
     <main class="screen shop">
       <header class="shop__kopf">
         <button type="button" class="icon-btn" aria-label="Zurück zu Heute" onClick={() => navigate("home")}><ChevronLeft /></button>
-        <h1 class="title-xl grow">Shop</h1>
+        <h1 class="title-lg grow">Shop</h1>
         <div class="shop__konto">
           <BlitzZahl n={balance} label="Blitze Guthaben" class="shop__guthaben" />
         </div>

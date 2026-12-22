@@ -10,9 +10,9 @@
   width: max-content; max-width: calc(100% - 32px);
   display: flex; align-items: center; gap: 10px; padding: 10px 18px 10px 12px;
   border-radius: var(--r-pill); pointer-events: none; user-select: none;
-  background: radial-gradient(circle at 30% 20%, #ffe29a, var(--brass) 65%);
+  background: var(--brass);
   color: var(--brass-ink); font-weight: 800; font-size: 17px; letter-spacing: 0.01em;
-  box-shadow: 0 10px 30px rgba(242, 181, 68, 0.38), var(--shadow-1);
+  box-shadow: 0 4px 0 var(--brass-deep);
   transform-origin: 50% 0;
   animation: celebrate-banner 1600ms both;
 }

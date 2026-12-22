@@ -19,7 +19,7 @@ function LegacyRanking() {
   useEffect(() => { if (leaderboardEnabled()) void getPlayer().then(p => setPlayer(p ?? null)); }, []);
   if (!leaderboardEnabled() || !player) return null;
   return <section class="stack stack--sm">
-    <h2 class="eyebrow">Rangliste</h2>
+    <h2 class="section-title">Rangliste</h2>
     <div class="panel stack">
       <div class="row row--between"><span class="faint">Dein Name</span><strong>{player.name}</strong></div>
       {renaming
@@ -50,7 +50,7 @@ function AccountSection() {
       else pushProgress();
     } catch (e) { setError(errorText(e)); }
   };
-  return <section class="stack stack--sm"><h2 class="eyebrow">Konto</h2><div class="panel stack">
+  return <section class="stack stack--sm"><h2 class="section-title">Konto</h2><div class="panel stack">
     {!session ? <>
       <p class="faint">Mit Konto: Rangliste und Sicherung deines Lernstands.</p>
       <label class="row"><input type="checkbox" checked={age} onChange={e => setAge((e.target as HTMLInputElement).checked)} /> Ich bin mindestens 16 Jahre alt</label>

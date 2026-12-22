@@ -12,10 +12,10 @@ export function ExplainParts({ parts, mixup, onWalk }: { parts: NonNullable<Card
     <section class="stack stack--sm explain-parts">
       {onWalk && <Button variant="primary" block icon={<Play />} onClick={onWalk}>Am Brett zeigen</Button>}
       {PART_TITLE.filter(([k]) => parts[k]).map(([k, title]) => (
-        <div key={k}><h3 class="eyebrow">{title}</h3><p>{parts[k]}</p></div>
+        <div key={k}><h3 class="section-title">{title}</h3><p>{parts[k]}</p></div>
       ))}
       {mixup && (showMixup
-        ? <div><h3 class="eyebrow">Nicht verwechseln</h3><p>{mixup}</p></div>
+        ? <div><h3 class="section-title">Nicht verwechseln</h3><p>{mixup}</p></div>
         : <Button variant="ghost" onClick={() => setShowMixup(true)}>Nicht verwechseln</Button>)}
     </section>
   );

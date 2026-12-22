@@ -44,7 +44,7 @@ test("neuer Ort wird genannt, wenn die Runde einen Ort gebracht hat", async () =
   expect(to.reached).toBeGreaterThan(from.reached);
   render(<SessionDone summary={summary} onClose={() => {}} loadWays={async () => [{ slug, from, to }]} />);
   const name = journey.places[to.reached - 1].name;
-  await waitFor(() => expect(screen.getByText(`Neuer Ort: ${name}!`)).toBeTruthy());
+  await waitFor(() => expect(screen.getByText(`Neuer Ort: ${name}`)).toBeTruthy());
 });
 
 test("ohne neuen Ort nennt die Zeile die Karten bis zum nächsten Ort", async () => {

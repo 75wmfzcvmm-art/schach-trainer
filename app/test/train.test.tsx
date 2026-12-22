@@ -529,7 +529,7 @@ describe("Train", () => {
     move("f3d4");
     await waitFor(() => expect(movable()).toBe(true));
     move("e1g1");
-    expect((await screen.findByTestId("next-review")).textContent).toBe("Sitzt · kommt in 6 Tagen wieder");
+    expect((await screen.findByTestId("next-review")).textContent).toBe("Sitzt, kommt in 6 Tagen wieder");
   });
 
   test("a card that comes back after a mistake does not add to the run again", async () => {

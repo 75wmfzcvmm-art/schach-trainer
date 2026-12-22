@@ -1,4 +1,4 @@
-import { ArrowRight, Share, SquarePlus } from "lucide-preact";
+import { Share, SquarePlus } from "lucide-preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { experienceFromRating } from "../../core/plan";
 import { fetchRapidRating } from "../../core/chesscom";
@@ -51,7 +51,7 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
     setBusy(true); setRatingMessage("");
     try {
       const result = await rating(username);
-      if (result === null) setRatingMessage("Konnte keine Wertung finden – wähl einfach selbst.");
+      if (result === null) setRatingMessage("Keine Wertung gefunden. Wähl einfach selbst.");
       else {
         const value = experienceFromRating(result);
         setExperience(value);
@@ -59,7 +59,7 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
         setRatingMessage(`Deine Schnellschach-Wertung: ${result}`);
         await saveSettings({ ...(await loadSettings()), experience: value, strength: clampStrength(result), chesscomUser: username.trim() });
       }
-    } catch { setRatingMessage("Konnte keine Wertung finden – wähl einfach selbst."); }
+    } catch { setRatingMessage("Keine Wertung gefunden. Wähl einfach selbst."); }
     finally { setBusy(false); }
   };
   return (
@@ -68,9 +68,9 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
       {step === 0 && (
         <div class="stack onboarding__hero">
           <h1 class="title-xl">Eröffnungen, die sitzen.</h1>
-          <p class="muted">Der Computer spielt eine echte Partie bis zur entscheidenden Stelle vor – du findest die Kombination. Was du kannst, kommt seltener, was hakt, öfter.</p>
+          <p class="muted">Zugzy spielt dir eine echte Partie bis zur entscheidenden Stelle vor. Du findest den Zug. Was du kannst, kommt seltener dran, was hakt, öfter.</p>
           <Coach mood="happy" text={hello} />
-          <Button variant="primary" size="lg" block icon={<ArrowRight />} onClick={() => setStep(1)}>Weiter</Button>
+          <Button variant="primary" size="lg" block onClick={() => setStep(1)}>Weiter</Button>
         </div>
       )}
       {step === 1 && (
@@ -91,7 +91,7 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
         <div class="stack">
           <h1 class="title-lg">Was spielst du?</h1>
           <p class="muted">Tippe eine oder mehrere Eröffnungen an. Du kannst das später jederzeit ändern.</p>
-          {experience === "beginner" && <p class="muted">Für Anfänger empfohlen: Italienische Partie (Weiß) und Skandinavische Verteidigung (Schwarz) – schon ausgewählt.</p>}
+          {experience === "beginner" && <p class="muted">Für Anfänger empfohlen: Italienische Partie (Weiß) und Skandinavische Verteidigung (Schwarz). Beide sind schon ausgewählt.</p>}
           <OpeningsGrid catalog={catalog} query="" quickSelect />
           <div class="sticky-cta">
             <Button variant="primary" size="lg" block disabled={!catalog.active.length || catalog.pending.length > 0} onClick={() => setStep(3)}>
@@ -116,7 +116,7 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
             <ol class="howto">
               <li><Share aria-hidden="true" /> Unten in Safari auf „Teilen“ tippen</li>
               <li><SquarePlus aria-hidden="true" /> „Zum Home-Bildschirm“ wählen</li>
-              <li>App ab jetzt immer über das neue Symbol öffnen – nur dort bleibt dein Fortschritt.</li>
+              <li>App ab jetzt immer über das neue Symbol öffnen. Nur dort bleibt dein Fortschritt.</li>
             </ol>
           ) : (
             <ol class="howto">

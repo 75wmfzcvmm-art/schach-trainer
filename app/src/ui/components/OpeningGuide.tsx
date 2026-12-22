@@ -49,7 +49,7 @@ export function OpeningGuide({ slug, color, name, timing = TIMING }: { slug: str
       <div class="guide__head">
         <OpeningCharacter slug={slug} color={color} name={name} size={58} />
         <div class="guide__who">
-          <span class="eyebrow">So funktioniert sie</span>
+          <span class="section-title">So funktioniert sie</span>
           <strong>{personaName(slug)} erklärt</strong>
         </div>
       </div>

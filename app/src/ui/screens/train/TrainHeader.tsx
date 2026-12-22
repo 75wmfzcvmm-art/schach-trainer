@@ -31,8 +31,8 @@ export function TrainHeader({ card, showTask }: { card: Card; showTask: boolean 
       <header class="train__head">
         <OpeningCharacter slug={card.entry} color={card.side} name={germanName(card.openingName)} size={40} />
         <div class="train__headtext">
-        <div class="train__eyebrow-row">
-          <span class={`eyebrow${w && card.works ? " sr-only" : ""}`}>{TASK_LABEL[card.type]}{!card.works ? " · geht das hier?" : ""}</span>
+        <div class="train__kopfzeile">
+          <span class={`train__kind${w && card.works ? " sr-only" : ""}`}>{TASK_LABEL[card.type]}{!card.works ? ": Geht das hier?" : ""}</span>
           {w && <WeltChip key={card.entry} w={w} />}
         </div>
         <h1 class="title-md">{germanName(card.variation || card.openingName)}</h1>

@@ -9,9 +9,9 @@ interface WochenrueckblickProps {
 
 function vergleichssatz(review: WeekReview): string {
   const diff = review.trainingTage - review.trainingTageVorwoche;
-  if (diff > 0) return `${diff} Tag${diff === 1 ? "" : "e"} mehr als letzte Woche – stark!`;
+  if (diff > 0) return `${diff} Tag${diff === 1 ? "" : "e"} mehr als letzte Woche.`;
   if (diff === 0) return "Gleich viel wie letzte Woche.";
-  return "Letzte Woche warst du fleißiger – hol's dir zurück!";
+  return "Letzte Woche hast du mehr trainiert.";
 }
 
 /** Eine Zahl, die beim Erscheinen in 600 ms hochzählt (bei reduced-motion sofort). */

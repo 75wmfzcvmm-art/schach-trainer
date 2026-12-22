@@ -41,7 +41,7 @@ export function ErfolgFeier() {
             <span class="erfolg-feier__glanz" />
           </span>
         </div>
-        <span class="eyebrow erfolg-feier__eyebrow">Neue Errungenschaft · {STUFE[d.stufe]}</span>
+        <span class="erfolg-feier__anlass">Neue Errungenschaft in {STUFE[d.stufe]}</span>
         <h2 id="erfolg-name" class="title-xl erfolg-feier__name">{d.name}</h2>
         <p id="erfolg-text" class="muted erfolg-feier__text">{d.text}</p>
         <div class="erfolg-feier__knopf">

@@ -6,34 +6,35 @@
 @keyframes jglow { to { opacity: .22; } }
 
 /* Karte auf „Heute“ */
-.jcard { display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 26px; background: var(--surface-1); color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: transform 150ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
-.jcard:active { transform: scale(.98); }
+.jcard { display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface-1); color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: transform 150ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.jcard { box-shadow: var(--edge); transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease); }
+.jcard:active { transform: translateY(3px); box-shadow: 0 0 0 var(--edge-color); }
 .jcard:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
 .jcard > .jmap { display: block; aspect-ratio: 390 / 206; overflow: hidden; background: var(--sea); }
 .jcard--loading { aspect-ratio: 390 / 290; background: var(--surface-2); }
 .jcard__text { display: block; padding: 12px 16px 16px; }
-.jcard__name { display: flex; justify-content: space-between; gap: 8px; font-size: 17px; font-weight: 850; }
+.jcard__name { display: flex; justify-content: space-between; gap: 8px; font-size: 17px; font-weight: 800; }
 .jcard__count { white-space: nowrap; color: var(--text-2); font-size: 14px; font-weight: 700; align-self: center; }
-.jcard__world { display: block; color: var(--brass-text); font-size: 13px; font-weight: 750; margin-top: 1px; }
+.jcard__world { display: block; color: var(--brass-text); font-size: 13px; font-weight: 700; margin-top: 1px; }
 .jcard__next { display: block; color: var(--text-2); margin-top: 2px; }
 .jcard__next--new { color: var(--brass-text); font-weight: 800; }
-.jbar { display: block; height: 8px; margin-top: 10px; overflow: hidden; border-radius: 99px; background: var(--surface-3); }
-.jbar i { display: block; height: 100%; border-radius: 99px; background: var(--brass); transform-origin: 0 0; transition: transform 500ms var(--ease-out); }
+.jbar { display: block; height: 8px; margin-top: 10px; overflow: hidden; border-radius: var(--r-pill); background: var(--surface-3); }
+.jbar i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--brass); transform-origin: 0 0; transition: transform 500ms var(--ease-out); }
 
 /* Reiseansicht */
 .journey { position: relative; height: 100dvh; display: flex; flex-direction: column; background: var(--land); color: var(--text); }
 .journey__top { display: flex; align-items: center; gap: 4px; padding: calc(var(--safe-top) + 10px) 16px 10px 8px; background: var(--surface-1); border-bottom: 1px solid var(--line); z-index: 2; }
-.journey__back { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: 14px; background: none; color: inherit; cursor: pointer; }
+.journey__back { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: var(--r-sm); background: none; color: inherit; cursor: pointer; }
 .journey__back svg { width: 26px; height: 26px; }
-.journey__title { margin: 0; font-size: 19px; font-weight: 900; line-height: 1.2; }
+.journey__title { margin: 0; font-size: 20px; font-weight: 900; line-height: 1.2; }
 .journey__sub { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.3; }
 .journey__scroll { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
 .journey__map { position: relative; padding-bottom: 24px; }
-.jplace { position: absolute; padding: 0; border: 0; border-radius: 24px; background: none; color: var(--text); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.jplace { position: absolute; padding: 0; border: 0; border-radius: var(--r-lg); background: none; color: var(--text); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .jplace:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
-.jchip { position: absolute; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 5px 13px 5px 6px; border-radius: 16px; background: var(--surface-1); text-align: left; white-space: nowrap; box-shadow: 0 2px 0 var(--line-strong); transition: transform 150ms var(--ease-out); }
+.jchip { position: absolute; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 5px 13px 5px 6px; border-radius: var(--r-md); background: var(--surface-1); text-align: left; white-space: nowrap; box-shadow: 0 2px 0 var(--edge-color); transition: transform 150ms var(--ease-out); }
 .jplace:active .jchip { transform: scale(.96); }
-.jchip b { display: block; font-size: 15px; font-weight: 850; line-height: 1.2; }
+.jchip b { display: block; font-size: 15px; font-weight: 800; line-height: 1.2; }
 .jchip small { display: block; color: var(--text-2); font-size: 13px; line-height: 1.25; font-weight: 700; }
 .jmark { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border: 2px solid var(--line-strong); border-radius: 50%; color: var(--text-2); }
 .jmark svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -44,9 +45,9 @@
 .jplace--next .jchip { box-shadow: 0 0 0 3px var(--brass); }
 .jplace--stamped .jmark { animation: jstamp 320ms var(--ease-out) 1.3s both; }
 @keyframes jstamp { from { opacity: 0; transform: scale(1.9) rotate(-18deg); } to { opacity: 1; transform: none; } }
-.journey__next { position: relative; z-index: 3; margin-top: -26px; display: grid; gap: 4px; padding: 16px 16px calc(var(--safe-bottom) + 20px); border-radius: 26px 26px 0 0; background: var(--surface-1); box-shadow: var(--shadow-2), 0 -1px 0 var(--line-strong); }
+.journey__next { position: relative; z-index: 3; margin-top: -26px; display: grid; gap: 4px; padding: 16px 16px calc(var(--safe-bottom) + 20px); border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--surface-1); box-shadow: var(--shadow-2), 0 -1px 0 var(--line-strong); }
 .journey__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.journey__headline { margin: 0; font-size: 19px; font-weight: 900; line-height: 1.25; }
+.journey__headline { margin: 0; font-size: 20px; font-weight: 900; line-height: 1.25; }
 .journey__count { margin: 0; color: var(--text-2); font-size: 15px; white-space: nowrap; }
 .journey__note { margin: 2px 0 12px; color: var(--text-2); }
 .journey__next .jbar { margin: 6px 0 14px; }
@@ -56,13 +57,13 @@
 
 /* Blatt zum Ort */
 .jsheet { display: grid; gap: 10px; }
-.jsheet__frame { overflow: hidden; border-radius: 18px; background: var(--sea); }
+.jsheet__frame { overflow: hidden; border-radius: var(--r-md); background: var(--sea); }
 .jsheet__art { display: block; width: 100%; overflow: visible; }
 /* Mit Varianten ist das Ortsbild nur ein flaches Band, damit das Brett gleich zu sehen ist */
 .jsheet--compact .jsheet__art { height: 104px; }
 .jsheet p, .jsheet li { margin: 0; color: var(--text-2); }
 .jsheet .jsheet__state { color: var(--text); font-weight: 800; }
-.jsheet h3 { margin: 8px 0 0; font-size: 15px; font-weight: 850; }
+.jsheet h3 { margin: 8px 0 0; font-size: 15px; font-weight: 800; }
 .jsheet ul { margin: 0; padding-left: 20px; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -73,28 +74,28 @@
 /* Varianten am Ort: Knöpfe zum Umschalten, Brett mit Zügen, ein Satz zum Plan, Falle hinter Knopf */
 .pvar { display: grid; gap: 10px; }
 .pvar__chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.pvar__chip { min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface-2); color: inherit; font: inherit; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: pointer; }
+.pvar__chip { min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface-2); color: inherit; font: inherit; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: pointer; }
 .pvar__chip[aria-pressed="true"] { border-color: var(--brass); background: var(--brass-soft); color: var(--text); box-shadow: inset 0 0 0 1px var(--brass); }
 .pvar__board { justify-self: center; width: min(100%, 280px); }
 .pvar__nav { display: flex; align-items: center; gap: 6px; }
 .pvar__nav .icon-btn:disabled { opacity: 0.35; }
 .pvar__move { min-width: 6.5em; text-align: center; font-weight: 800; white-space: nowrap; }
 .pvar__nav .btn { margin-left: auto; }
-.jsheet .pvar__name { margin: 4px 0 0; font-size: 1.05rem; font-weight: 850; line-height: 1.3; color: var(--text); }
+.jsheet .pvar__name { margin: 4px 0 0; font-size: 17px; font-weight: 800; line-height: 1.3; color: var(--text); }
 .jsheet .pvar__plan { color: var(--text); line-height: 1.45; }
-.jsheet .pvar__trap { padding: 10px 12px; border-radius: 12px; background: var(--coral-soft); color: var(--text); line-height: 1.45; }
+.jsheet .pvar__trap { padding: 10px 12px; border-radius: var(--r-sm); background: var(--coral-soft); color: var(--text); line-height: 1.45; }
 .pvar__more { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--coral-text); font: inherit; font-weight: 700; cursor: pointer; }
 .pvar__more svg { width: 18px; height: 18px; }
 @media (prefers-reduced-motion: no-preference) { .pvar__chip { transition: background-color 140ms ease-out, border-color 140ms ease-out; } }
 
 /* Welt im Training: Ziel neben der Aufgabe, Balken als Linie ohne eigene Höhe (der Kopf darf nicht wachsen) */
-.train__eyebrow-row { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.train__eyebrow-row .eyebrow { flex: none; }
-.welt-zeile { display: inline-flex; align-items: center; gap: 4px; flex: 1 1 0; min-width: 0; font-size: 12.5px; line-height: 1.2; font-weight: 750; color: var(--brass-text); white-space: nowrap; animation: welt-ein 320ms var(--ease-out); }
+.train__kopfzeile { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.train__kind { flex: none; font-size: 13px; font-weight: 800; color: var(--text-2); }
+.welt-zeile { display: inline-flex; align-items: center; gap: 4px; flex: 1 1 0; min-width: 0; font-size: 13px; line-height: 1.2; font-weight: 700; color: var(--brass-text); white-space: nowrap; animation: welt-ein 320ms var(--ease-out); }
 .welt-zeile svg { flex: none; width: 13px; height: 13px; }
 .welt-zeile__rest { min-width: 0; overflow: hidden; text-overflow: ellipsis; animation: welt-ein 260ms var(--ease-out); }
 .train__headtext { position: relative; }
-.welt-zeile__bar { position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.welt-zeile__bar { position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; border-radius: var(--r-pill); background: var(--surface-2); overflow: hidden; }
 .welt-zeile__bar i { display: block; width: 100%; height: 100%; background: var(--brass); transform-origin: left; transition: transform 400ms var(--ease-out); }
 @keyframes welt-ein { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) {

@@ -22,6 +22,7 @@ import { EvalBar } from "../components/EvalBar";
 import { EvalGraph } from "../components/EvalGraph";
 import { MoveList } from "../components/MoveList";
 import { KingGlyph } from "./Openings";
+import { extras } from "../features";
 import { MyMistakes } from "./MyMistakes";
 import { RepeatedMistakes } from "./RepeatedMistakes";
 import { CHESSCOM_NOTE } from "../notices";
@@ -112,7 +113,7 @@ export function GameView({ game, deps, onBack }: { game: GameSummary; deps: Game
     const prevWhite = ply > 1 ? review.moves[ply - 2].whiteWin : review.startWhiteWin;
     const winBefore = move.color === "white" ? prevWhite : 1 - prevWhite;
     const j = judgeRetry(Math.max(0, winBefore - winAfter), uci === move.best);
-    setRetry({ fen: retry.fen, feedback: { ok: j.accepted, text: j.accepted ? `${j.label}! Das ist eine gute Lösung.` : `${j.label} – versuch es noch einmal.` } });
+    setRetry({ fen: retry.fen, feedback: { ok: j.accepted, text: j.accepted ? `${j.label}! Das ist eine gute Lösung.` : `${j.label}. Versuch es noch einmal.` } });
   }
 
   async function saveAsCard() {
@@ -121,7 +122,7 @@ export function GameView({ game, deps, onBack }: { game: GameSummary; deps: Game
     const card = await mistakeCard({ history, fen: move.fenBefore, side: move.color, played: [{ uci: move.uci, san: move.san, gameUrl: game.url }] },
       deps.analyse, (await deps.book()).names);
     await deps.saveCard(card);
-    toast("Gespeichert – die Stellung kommt unter „Meine Fehler“ ins Training.");
+    toast("Gespeichert. Die Stellung kommt unter „Meine Fehler“ ins Training.");
   }
 
   if (error) return <div class="stack"><Button variant="ghost" icon={<ChevronLeft />} onClick={onBack}>Zurück</Button><EmptyState icon={<Swords />} title="Analyse nicht möglich" text={error} /></div>;
@@ -183,7 +184,7 @@ export function GameView({ game, deps, onBack }: { game: GameSummary; deps: Game
         <button class="icon-btn" aria-label="Zug zurück" onClick={() => go(ply - 1)}><ChevronLeft /></button>
         <button class="icon-btn" aria-label="Zug vor" onClick={() => go(ply + 1)}><ChevronRight /></button>
         <button class="icon-btn" aria-label="Zum Ende" onClick={() => go(review.moves.length)}><ChevronsRight /></button>
-        <Button size="sm" icon={<SkipForward />} onClick={() => { const n = nextMistakeIndex(review.moves, ply, me); n > 0 ? go(n) : toast("Keine weiteren Fehler – stark!"); }}>Nächster Fehler</Button>
+        <Button size="sm" icon={<SkipForward />} onClick={() => { const n = nextMistakeIndex(review.moves, ply, me); n > 0 ? go(n) : toast("Keine weiteren Fehler."); }}>Nächster Fehler</Button>
       </div>
       {canPractice && (
         <div class="action-grid">
@@ -210,6 +211,9 @@ function dests(fen: string): Map<string, string[]> {
 }
 
 /** Reiter „Analyse“: Name, Partieliste, wiederholte Fehler. */
+/** Gleicher Name wie der Reiter im Menü. */
+const TITEL = () => (extras.on ? "Analyse" : "Meine Partien");
+
 export function AnalyseScreen() {
   useEffect(() => { void logView("analyse").catch(() => undefined); }, []);
   const [user, setUser] = useState<string | null>(null);
@@ -250,9 +254,9 @@ export function AnalyseScreen() {
 
   if (!user) return (
     <main class="screen stack">
-      <h1 class="title-xl">Analyse</h1>
+      <h1 class="title-xl">{TITEL()}</h1>
       <div class="panel panel--hero stack">
-        <Coach mood="neutral" text="Zeig mir deine chess.com-Partien – ich finde, wo du immer wieder Punkte verlierst." />
+        <Coach mood="neutral" text="Zeig mir deine chess.com-Partien. Ich suche Fehler, die du öfter machst." />
         <div class="field">
           <label for="cc-user">Dein chess.com-Name</label>
           <input id="cc-user" class="input" autocapitalize="off" autocomplete="off" spellcheck={false} value={name} aria-describedby="cc-user-note"
@@ -271,7 +275,7 @@ export function AnalyseScreen() {
   return (
     <main class="screen stack">
       <header class="row row--between">
-        <div><span class="eyebrow">chess.com · {user}</span><h1 class="title-xl">Analyse</h1></div>
+        <div><h1 class="title-xl">{TITEL()}</h1><p class="muted">{user} auf chess.com</p></div>
         <button class="icon-btn" aria-label="Partien neu laden" onClick={() => void load(user)} disabled={loading}><RefreshCw class={loading ? "spin" : ""} /></button>
       </header>
       {games && games.length > 0 && (
@@ -289,7 +293,7 @@ export function AnalyseScreen() {
               <KingGlyph side={g.myColor} />
               <div class="grow">
                 <strong>gegen {g.opponent}</strong>
-                <span class="faint">{fmtDate(g.date)} · {TIME[g.timeClass] ?? g.timeClass}</span>
+                <span class="faint">{fmtDate(g.date)}, {TIME[g.timeClass] ?? g.timeClass}</span>
               </div>
               <span class={`chip ${RESULT[g.result].chip}`}>{RESULT[g.result].label}</span>
             </button>

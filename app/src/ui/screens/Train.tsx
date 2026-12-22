@@ -281,7 +281,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (session.isPractice) {
       // Nochmal falsch: Lösung erneut vorspielen, dann wieder selbst nachspielen.
       const t = token.current;
-      setCoach({ mood: "warn", text: "Nicht ganz – ich zeig’s dir nochmal." });
+      setCoach({ mood: "warn", text: "Nicht ganz. Ich zeig’s dir nochmal." });
       setPhase("busy");
       await sleep(700);
       if (t !== token.current) return;
@@ -413,7 +413,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       grading.current = pending;
       const g = await pending;
       if (g.mastered) stats.current.mastered++;
-      if (g.due && g.stage && t === token.current) setReview(`${STAGE_LABEL[g.stage]} · kommt ${nextReviewText(g.due, new Date())} wieder`);
+      if (g.due && g.stage && t === token.current) setReview(`${STAGE_LABEL[g.stage]}, kommt ${nextReviewText(g.due, new Date())} wieder`);
       // Nur gewertete Lösungen zählen fürs Tagesziel (siehe recordSolved); die Prüfung hält nichts auf.
       if (result !== "wrong") void celebrateDailyGoal(t);
       if (grading.current === pending) grading.current = null;
@@ -447,7 +447,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setFen(retryFrom.current.fen);
     setLastMove(retryFrom.current.last);
     setPhase("play");
-    setCoach({ mood: "neutral", text: `Versuch ${session.stepMistakes + 1} von ${ATTEMPTS} – schau genau hin.` });
+    setCoach({ mood: "neutral", text: `Versuch ${session.stepMistakes + 1} von ${ATTEMPTS}. Schau genau hin.` });
   }
 
   /** Nach drei Fehlversuchen: richtigen Zug samt Gegenantwort zeigen, dann wieder selbst weiter. */
@@ -513,7 +513,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       try { for (const m of session.solution()) f = after(f, m).fen; } catch { /* unvollständige Lösung: bisherige Stellung */ }
       setExplainMarks(marksFromText(kurz, f, taskFen));
     }
-    setCoach({ mood: "neutral", text: `${kurz ? `${kurz} ` : ""}Jetzt du – spiel es selbst nach.` });
+    setCoach({ mood: "neutral", text: `${kurz ? `${kurz} ` : ""}Jetzt du: Spiel es selbst nach.` });
   }
 
   /** Lösung nicht abwarten: gleich die Endstellung zeigen. */

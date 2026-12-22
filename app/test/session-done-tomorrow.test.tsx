@@ -25,7 +25,7 @@ test("zeigt bei 0 und 0 den freien-Morgen-Text ohne Serie-Satz", async () => {
   const { container } = render(<SessionDone summary={summary} onClose={() => {}} loadTomorrow={loadTomorrow} />);
   await act(async () => {});
   expect(container.querySelector(".tomorrow-card")).not.toBeNull();
-  expect(screen.getByText("Morgen ist frei – oder lern ein paar neue Karten.")).not.toBeNull();
+  expect(screen.getByText("Morgen steht nichts an. Du kannst neue Karten lernen.")).not.toBeNull();
   expect(screen.queryByText("Komm morgen wieder, sonst reißt deine Serie.")).toBeNull();
 });
 

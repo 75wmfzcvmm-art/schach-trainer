@@ -1,4 +1,4 @@
-import { BookOpen, Check, Download, Play, Shield, Sparkles, ChartNoAxesColumn, Settings } from "lucide-preact";
+import { BookOpen, Check, Download, GraduationCap, Play, Plus, Shield, ChartNoAxesColumn, Settings } from "lucide-preact";
 import type { ComponentChildren } from "preact";
 import { extras, sammlung } from "../features";
 import { pruefeErfolge } from "../../core/erfolge";
@@ -32,6 +32,7 @@ import { StreakFlame } from "../components/StreakFlame";
 import { Tagesaufgaben } from "../components/Tagesaufgaben";
 import { Truhe } from "../components/Truhe";
 import { VideoPause } from "../components/VideoPause";
+import { heuteDran } from "../components/heuteDran";
 import { navigate, openJourney } from "../router";
 import { extraToday, learnMore, moreCount, startTraining } from "../training";
 import { buildSession, unseenCount } from "../../core/scheduler";
@@ -45,7 +46,7 @@ export interface ActiveEntry {
   journey?: (places: number) => JourneyProgress; journeyMemo?: JourneyMemo;
 }
 export interface HomeData {
-  streak: number; due: number; fresh: number; backupDue: boolean; hour: number; active: ActiveEntry[];
+  streak: number; due: number; fresh: number; backupDue: boolean; active: ActiveEntry[];
   /** noch nie geübte Karten der gewählten Eröffnungen (auch über das Tageslimit hinaus) */
   unseen: number; newPerDay: number;
   /** richtige Karten heute und das Tagesziel */
@@ -92,13 +93,10 @@ export function backupDue(lastBackup: string | undefined, firstDay: string | und
   return now.getTime() - since >= BACKUP_REMINDER_DAYS * DAY;
 }
 
-/** Geschätzte Zeit je Karte: die meisten sitzen beim ersten Versuch, manche brauchen Wiederholungen. */
-export const greeting = (h: number) => (h >= 4 && h < 11 ? "Guten Morgen" : h >= 11 && h < 18 ? "Hallo" : "Guten Abend");
-
 /** Multiplikator (Karten in Folge) als Knopf neben dem Trainingsknopf; öffnet das Serienschutz-Blatt. */
 function SerieKarte({ combo, shields, onOpen }: { combo: number; shields: number; onOpen: () => void }) {
   return (
-    <button type="button" class={`combo-home combo-home--karte ${combo === 0 ? "combo-home--leer" : ""}`} aria-label={`${combo} Karten in Folge richtig, ${shields} Serienschutz`} title="Karten in Folge richtig – ein Fehler setzt sie zurück" onClick={onOpen}>
+    <button type="button" class={`combo-home combo-home--karte ${combo === 0 ? "combo-home--leer" : ""}`} aria-label={`${combo} Karten in Folge richtig, ${shields} Serienschutz`} title="Karten in Folge richtig. Ein Fehler setzt sie zurück." onClick={onOpen}>
       <span class="num" aria-hidden="true">×{combo}</span>
       {shields > 0 && <span class="home__schutz-badge num" aria-hidden="true">{shields}</span>}
     </button>
@@ -123,28 +121,28 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
   const zeile = (knopf: ComponentChildren) => serie ? <div class="train-row">{knopf}{serie}</div> : knopf;
   const hero = data.active.length === 0 ? (
     <div class="panel panel--hero">
-      <EmptyState icon={<BookOpen />} title="Noch keine Eröffnung gewählt" text="Wähle, was du spielst – die Karten kommen automatisch."
+      <EmptyState icon={<BookOpen />} title="Noch keine Eröffnung gewählt" text="Wähle, was du spielst. Die Karten kommen automatisch."
         action={zeile(<Button variant="primary" size="lg" class={goCls} onClick={onOpenings}>Eröffnung wählen</Button>)} />
     </div>
   ) : (
     <section class="panel panel--hero stack">
       {total > 0 ? (
         <>
-          <div class="home__time" role="img" aria-label={`etwa ${estimateMinutes(total)} Minuten`}>
-            <span class="home__num num">{estimateMinutes(total)}</span><span class="muted">Min.</span>
+          <div>
+            <h2 class="home__what">{heuteDran(data.due, data.fresh)}</h2>
+            <p class="home__time">etwa {estimateMinutes(total)} {estimateMinutes(total) === 1 ? "Minute" : "Minuten"}</p>
           </div>
-          <p class="muted home__hint">{`${data.due} ${data.due === 1 ? "Wiederholung" : "Wiederholungen"} · ${data.fresh} neu`}</p>
           {zeile(<Button variant="primary" size="lg" block={!serie} class={goCls} icon={<Play />} onClick={onStart}>Training starten</Button>)}
         </>
       ) : data.unseen > 0 ? (
         <>
           <Coach mood="happy" text="Stark! Für heute ist alles geschafft. Lust auf neue Karten?" />
-          {zeile(<Button variant="primary" size="lg" block={!serie} class={goCls} icon={<Sparkles />} onClick={onMore}>{`Noch ${Math.min(more, data.unseen)} neue Karten lernen`}</Button>)}
+          {zeile(<Button variant="primary" size="lg" block={!serie} class={goCls} icon={<Plus />} onClick={onMore}>{`Noch ${Math.min(more, data.unseen)} neue Karten lernen`}</Button>)}
         </>
       ) : (
         <>
           <Coach mood="happy" text="Alles erledigt für heute! Morgen geht’s weiter." />
-          {zeile(<Button variant="secondary" block={!serie} class={goCls} icon={<Sparkles />} onClick={onOpenings}>Mehr Eröffnungen wählen</Button>)}
+          {zeile(<Button variant="secondary" block={!serie} class={goCls} icon={<Plus />} onClick={onOpenings}>Mehr Eröffnungen wählen</Button>)}
         </>
       )}
       {onProgress && !neu && (
@@ -156,10 +154,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
   return (
     <main class="screen stack home">
       <header class="row row--between">
-        <div>
-          <span class="eyebrow">{greeting(data.hour)}</span>
-          <h1 class="title-xl">Heute</h1>
-        </div>
+        <h1 class="title-xl">Heute</h1>
         {(!neu || !extras.on) && <div class="row home__badges">
           {extras.on ? (
             <button type="button" class="home__flamme" aria-label={`${data.streak} Tage Serie, ${freezes} Serienschutz`} title="Serienschutz für deine Tage-Serie: rettet deine Serie, wenn du einen Tag verpasst" onClick={() => setSchutzSheet("tag")}>
@@ -170,7 +165,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
               <StreakFlame days={data.streak} decorative />{" "}<span class="home__serie-text" aria-hidden="true">{serieWort}</span>
             </span>
           )}
-          {extras.on && !neu && <button type="button" class={`combo-home ${combo === 0 ? "combo-home--leer" : ""}`} aria-label={`${combo} Karten in Folge richtig, ${shields} Serienschutz`} title="Karten in Folge richtig – ein Fehler setzt sie zurück" onClick={() => setSchutzSheet("blitz")}>
+          {extras.on && !neu && <button type="button" class={`combo-home ${combo === 0 ? "combo-home--leer" : ""}`} aria-label={`${combo} Karten in Folge richtig, ${shields} Serienschutz`} title="Karten in Folge richtig. Ein Fehler setzt sie zurück." onClick={() => setSchutzSheet("blitz")}>
             <span class="num" aria-hidden="true">×{combo}</span>
             {shields > 0 && <span class="home__schutz-badge num" aria-hidden="true">{shields}</span>}
           </button>}
@@ -190,17 +185,18 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
       {extras.on && data.quests && !neu && <Tagesaufgaben quests={data.quests} onClaim={onClaim} />}
       {extras.on && data.chest && data.chest.ready && !data.chest.opened && <Truhe status={data.chest} onReload={onReload} />}
       {data.canVideo && !neu && shields === 0 && onVideo && (
-        <div class="video-zeile">
-          <Shield class="video-zeile__schild" aria-hidden="true" />
-          <span class="grow">Serienschutz holen – kurzes Video</span>
+        <div class="home-zeile">
+          <Shield aria-hidden="true" />
+          <span class="grow">Serienschutz für ein kurzes Video</span>
           <Button variant="secondary" size="sm" onClick={onVideo}>Ansehen</Button>
         </div>
       )}
       {extras.on && data.active.length > 0 && onShop && <GeschenkKarte onShop={onShop} nur="angekuendigt" />}
 
       {data.active.length > 0 && data.lessons && data.lessons.done < data.lessons.total && (
-        <section class="panel row row--between">
-          <span>Grundlagen · {data.lessons.done} von {data.lessons.total}</span>
+        <section class="home-zeile">
+          <GraduationCap aria-hidden="true" />
+          <span class="grow">Grundlagen: {data.lessons.done} von {data.lessons.total}</span>
           <Button variant="secondary" size="sm" onClick={onBasics}>Weiter lernen</Button>
         </section>
       )}
@@ -215,11 +211,11 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
 
       {data.active.length > 0 && (
         <section class="stack stack--sm">
-          <h2 class="eyebrow">Dein Weg</h2>
+          <h2 class="section-title">Dein Weg</h2>
           <div class="path-list">
             {data.active.map(e => e.journey ? <JourneyCard key={e.slug} slug={e.slug} name={e.name} progressFor={e.journey} memo={e.journeyMemo} onOpen={() => openJourney(e.slug)} /> : <PathStrip key={e.slug} entry={e} onStation={index => {
               const station = e.path?.stations[index];
-              if (station?.locked) toast(`Wird frei ab Spielstärke ${station.unlockAt}. Deine Stärke steigt, wenn du Puzzles löst – oder stell sie in den Einstellungen höher.`);
+              if (station?.locked) toast(`Wird frei ab Spielstärke ${station.unlockAt}. Deine Stärke steigt, wenn du Puzzles löst. Du kannst sie auch in den Einstellungen höher stellen.`);
               else setSelectedStation({ entry: e, index });
             }} />)}
           </div>
@@ -230,7 +226,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         <Sheet open onClose={() => setSchutzSheet(null)} title="Serienschutz für deine Tage-Serie">
           <div class="path-sheet">
             <p>Deine Serie: {data.streak} Tage</p>
-            <p>Verpasst du einen Tag, rettet ein Serienschutz deine Serie automatisch – du musst nichts tun.</p>
+            <p>Verpasst du einen Tag, rettet ein Serienschutz deine Serie automatisch. Du musst nichts tun.</p>
             <p>Du bekommst einen für jede 7 Tage am Stück, höchstens {MAX_FREEZES} auf Vorrat.</p>
             <p>Du hast gerade {freezes}.</p>
           </div>
@@ -240,7 +236,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         <Sheet open onClose={() => setSchutzSheet(null)} title="Serienschutz für deine Blitz-Serie">
           <div class="path-sheet">
             <p>Deine Serie: ×{combo} in Folge</p>
-            <p>Machst du nach mindestens 3 richtigen Karten in Folge einen Fehler, kannst du ihn einsetzen – dann bleibt deine Serie und du sammelst weiter mehr Blitze.</p>
+            <p>Machst du nach mindestens 3 richtigen Karten in Folge einen Fehler, kannst du ihn einsetzen. Dann bleibt deine Serie und du sammelst weiter mehr Blitze.</p>
             <p>Einen bekommst du einmal am Tag für ein kurzes Video auf dieser Seite, höchstens {MAX_SHIELDS} auf Vorrat.</p>
             <p>Du hast gerade {shields}.</p>
           </div>
@@ -270,7 +266,7 @@ async function loadHome(): Promise<HomeData> {
   const due = session.filter(c => states.has(c.id)).length;
   const doneIds = new Set(lessonsDone);
   return {
-    streak, daily, freezes, shields, combo, canVideo, firstDay: !progress?.days.length && states.size === 0, balance: blitze?.guthaben, due, fresh: session.length - due, hour: new Date().getHours(), unseen, newPerDay: settings.newPerDay,
+    streak, daily, freezes, shields, combo, canVideo, firstDay: !progress?.days.length && states.size === 0, balance: blitze?.guthaben, due, fresh: session.length - due, unseen, newPerDay: settings.newPerDay,
     quests: quests ?? undefined,
     chest,
     backupDue: backupDue(lastBackup, progress?.days[0], new Date()),

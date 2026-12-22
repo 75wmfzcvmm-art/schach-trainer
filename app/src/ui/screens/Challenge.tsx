@@ -29,7 +29,7 @@ export function ChallengeView({ challenge, card, onOpenings, onAccept }: Challen
   }
   const kopf = (
     <header class="stack stack--sm">
-      <span class="eyebrow">Herausforderung</span>
+      <span class="section-title">Herausforderung</span>
       <h1 class="title-xl">Du wurdest herausgefordert!</h1>
     </header>
   );

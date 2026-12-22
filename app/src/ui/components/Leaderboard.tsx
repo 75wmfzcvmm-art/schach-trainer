@@ -7,8 +7,6 @@ import { Button } from "./Button";
 import { LEADERBOARD_NOTE } from "../notices";
 import { PrivacyLink } from "./PrivacyLink";
 
-const MEDAL = ["🥇", "🥈", "🥉"];
-
 /** Namenswahl (Anmelden oder Umbenennen). */
 export function NamePicker({ initial = "", action, onDone }: { initial?: string; action: "register" | "rename" | "account"; onDone: (name: string) => void }) {
   const [name, setName] = useState(initial);
@@ -81,7 +79,7 @@ export function LeaderboardList({ rows, sort = "combo", onReport, onOpen }: { ro
       {rows.map(r => (
         <li key={`${r.rank}-${r.name}`} class={`lb-row ${r.me ? "lb-row--me" : ""}`} aria-current={r.me ? "true" : undefined}>
           <RowMain id={r.id} onOpen={onOpen && (() => onOpen(r))}>
-            <span class="lb-rank num">{MEDAL[r.rank - 1] ?? `${r.rank}.`}</span>
+            <span class="lb-rank num">{r.rank <= 3 ? <span class={`lb-platz lb-platz--${r.rank}`}>{r.rank}</span> : r.rank}</span>
             <span class="lb-name">{r.name}</span>
             <RowValue row={r} sort={sort} />
           </RowMain>

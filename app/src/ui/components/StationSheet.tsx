@@ -5,7 +5,7 @@ import { germanName } from "../../core/names";
 import type { ActiveEntry } from "../screens/Home";
 import { Sheet } from "./Feedback";
 
-const LABEL: Record<StationView["stage"], string> = { open: "Offen – kommt gerade dran oder später", learned: "Gelernt – alle Karten einmal gesehen", solid: "Sitzt", mastered: "Gemeistert" };
+const LABEL: Record<StationView["stage"], string> = { open: "Offen: kommt gerade dran oder später", learned: "Gelernt: alle Karten einmal gesehen", solid: "Sitzt", mastered: "Gemeistert" };
 export function StationSheet({ entry, station, onClose }: { entry: ActiveEntry; station: StationView; onClose: () => void }) {
   const [idea, setIdea] = useState<{ plan: string; variation?: string }>();
   useEffect(() => {

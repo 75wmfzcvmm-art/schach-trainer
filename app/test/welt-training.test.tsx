@@ -19,7 +19,7 @@ test("beim Betreten der Welt steht ihr Name, danach das nächste Ziel", () => {
   act(() => { vi.advanceTimersByTime(WELT_NAME_MS); });
   expect(chip().textContent).toBe("noch 3 Karten bis Cefalù");
   // Die Aufgabe bleibt für Vorleser und Tests da, sichtbar steht die Welt
-  expect(container.querySelector(".eyebrow.sr-only")).toBeTruthy();
+  expect(container.querySelector(".train__kind.sr-only")).toBeTruthy();
 });
 
 test("am Ziel steht „Reise geschafft“", () => {

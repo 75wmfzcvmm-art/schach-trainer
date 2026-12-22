@@ -9,9 +9,9 @@ beforeEach(async () => { await resetDb(); });
 test("10 minutes saves the matching daily plan", async () => {
   const onChosen = vi.fn();
   render(<MinutesChoice onChosen={onChosen} />);
-  fireEvent.click(screen.getByRole("button", { name: "10 Min. · normal" }));
+  fireEvent.click(screen.getByRole("button", { name: "10 Minuten, normal" }));
   await waitFor(() => expect(onChosen).toHaveBeenCalled());
   expect((await loadSettings()).dailyGoal).toBe(20);
   expect((await loadSettings()).newPerDay).toBe(5);
-  expect(screen.getByText("Am besten jeden Tag – so bleibt es hängen.")).toBeTruthy();
+  expect(screen.getByText("Am besten jeden Tag, dann bleibt es hängen.")).toBeTruthy();
 });

@@ -41,7 +41,7 @@ test("shows the week card title, counts and comparison sentence", () => {
   expect(screen.getByText("25")).toBeTruthy();
   expect(screen.getByText("3")).toBeTruthy();
   expect(screen.getByText("450")).toBeTruthy();
-  expect(screen.getByText("2 Tage mehr als letzte Woche – stark!")).toBeTruthy();
+  expect(screen.getByText("2 Tage mehr als letzte Woche.")).toBeTruthy();
   expect(screen.getByText(/Stärkste Eröffnung:/)).toBeTruthy();
   expect(screen.getByText("Italienische Partie")).toBeTruthy();
 });
@@ -60,7 +60,7 @@ test("shows equal comparison", () => {
 
 test("shows less than last week", () => {
   render(<Wochenrueckblick review={{ ...review, trainingTage: 1, trainingTageVorwoche: 3 }} />);
-  expect(screen.getByText("Letzte Woche warst du fleißiger – hol's dir zurück!")).toBeTruthy();
+  expect(screen.getByText("Letzte Woche hast du mehr trainiert.")).toBeTruthy();
 });
 
 test("omits strongest opening when none", () => {

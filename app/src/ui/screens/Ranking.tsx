@@ -15,10 +15,10 @@ const LIMIT = 100;
 
 /** Die Listen der Rangliste: zwei für alle, dazu die eigene Wochenliga. */
 type View = Sort | "liga";
-const VIEWS: { id: View; label: string; eyebrow: string }[] = [
-  { id: "blitze", label: "Blitze", eyebrow: "Insgesamt gesammelte Blitze" },
-  { id: "combo", label: "In Folge", eyebrow: "Meiste Karten in Folge richtig" },
-  { id: "liga", label: "Liga", eyebrow: "Wochenliga" },
+const VIEWS: { id: View; label: string; text: string }[] = [
+  { id: "blitze", label: "Blitze", text: "Insgesamt gesammelte Blitze" },
+  { id: "combo", label: "In Folge", text: "Meiste Karten in Folge richtig" },
+  { id: "liga", label: "Liga", text: "Wochenliga" },
 ];
 
 /** Reiter „Rangliste“: erst Name wählen, dann die ganze Liste mit dem eigenen Platz. */
@@ -73,8 +73,8 @@ export function RankingScreen() {
   return (
     <main class="screen stack ranking">
       <header>
-        <span class="eyebrow">{VIEWS.find(x => x.id === sort)!.eyebrow}</span>
         <h1 class="title-xl">Rangliste</h1>
+        <p class="muted">{VIEWS.find(x => x.id === sort)!.text}</p>
       </header>
       {!leaderboardEnabled() ? (
         <p class="faint">Die Rangliste ist gerade nicht verfügbar.</p>
@@ -96,7 +96,7 @@ export function RankingScreen() {
           <p>Die Rangliste ist ab jetzt erst ab {MIN_AGE} Jahren. Bitte bestätige kurz dein Alter, sonst nehmen wir deinen Namen heraus.</p>
           {error && <p class="lb-error" role="alert">{error}</p>}
           <Button variant="primary" block onClick={() => void confirmAge().then(() => load(), e => setError(errorText(e)))}>Ich bin mindestens {MIN_AGE}</Button>
-          <Button variant="ghost" block onClick={() => void removeMe().then(() => { setNeedsAge(false); void load(); }, e => setError(errorText(e)))}>Ich bin jünger – Namen löschen</Button>
+          <Button variant="ghost" block onClick={() => void removeMe().then(() => { setNeedsAge(false); void load(); }, e => setError(errorText(e)))}>Ich bin jünger, Namen löschen</Button>
         </section>
       ) : (<>
         {needsHinweis && (

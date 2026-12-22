@@ -25,9 +25,8 @@ test("the three values enter staggered, not evenly, 40–80 ms apart", () => {
 test("the order is trophy → title → Gambi → values", () => {
   const { container } = render(<SessionDone summary={summary} onClose={() => {}} />);
   const at = (sel: string) => ms(container.querySelector(sel)!);
-  expect(at(".done__trophy")).toBe(0);
-  expect(at(".done__title")).toBeGreaterThan(at(".done__trophy"));
-  expect(at(".done__coach")).toBeGreaterThan(at(".done__title"));
+  expect(at(".done__coach")).toBe(0);
+  expect(at(".done__title")).toBeGreaterThan(at(".done__coach"));
   expect(ms(container.querySelector(".done__stat")!)).toBeGreaterThan(at(".done__coach"));
 });
 

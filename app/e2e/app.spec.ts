@@ -46,7 +46,7 @@ test("migration from old idb keeps progress and selection", async ({ page }) => 
   await page.getByRole("button", { name: "Weiter" }).click();
   await page.getByRole("button", { name: "Ich kenne schon ein paar" }).click();
   await page.getByRole("button", { name: /Weiter mit \d+ Eröffnung/ }).click();
-  await page.getByRole("button", { name: "10 Min. · normal" }).click();
+  await page.getByRole("button", { name: "10 Minuten, normal" }).click();
   await page.getByRole("button", { name: "Los geht’s" }).click();
   await expect(page.getByRole("heading", { name: "Heute" })).toBeVisible();
   await expect(page.getByText("Dein Weg")).toBeVisible();
@@ -70,13 +70,13 @@ test("wrong again while practising shows the solution again", async ({ page }) =
   await page.getByRole("button", { name: /Training starten/ }).click();
   await skipReplay(page);
   await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
-  const line = /linie|eröffnung/i.test(await page.locator(".train__head .eyebrow").innerText());
+  const line = /linie|eröffnung/i.test(await page.locator(".train__head .train__kind").innerText());
   const wrong = line ? "d2d4" : "d2d3";
   await play(page, wrong);
   await page.getByRole("button", { name: "Lösung zeigen" }).click();
   await page.getByRole("button", { name: "Selbst nachspielen" }).click();
   await play(page, wrong);
-  await expect(page.getByText("Nicht ganz – ich zeig’s dir nochmal.")).toBeVisible();
+  await expect(page.getByText("Nicht ganz. Ich zeig’s dir nochmal.")).toBeVisible();
   await page.getByRole("button", { name: "Selbst nachspielen" }).click();
   for (const m of line ? ["e2e4", "g1f3", "f1c4"] : ["f3d4", "e1g1"]) await play(page, m);
   await expect(page.getByText(/Die Karte kommt gleich nochmal|Wir üben das gleich noch einmal/)).toBeVisible();
@@ -116,7 +116,7 @@ test("dragging a piece lifts it and highlights the target square", async ({ page
   await page.getByRole("button", { name: /Training starten/ }).click();
   await skipReplay(page);
   await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
-  const line = /linie|eröffnung/i.test(await page.locator(".train__head .eyebrow").innerText());
+  const line = /linie|eröffnung/i.test(await page.locator(".train__head .train__kind").innerText());
   const [from, to] = line ? ["e2", "e4"] : ["f3", "d4"];
   await page.locator('.board-wrap[data-movable="white"]').waitFor();
   const box = (await page.locator(".board-wrap .board").boundingBox())!;
@@ -153,10 +153,10 @@ test("a wrong move can be retried on the real board", async ({ page }) => {
   await page.getByRole("button", { name: /Training starten/ }).click();
   await skipReplay(page);
   await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
-  const line = /linie|eröffnung/i.test(await page.locator(".train__head .eyebrow").innerText());
+  const line = /linie|eröffnung/i.test(await page.locator(".train__head .train__kind").innerText());
   await play(page, line ? "d2d4" : "d2d3");
   await page.getByRole("button", { name: "Nochmal (2/3)" }).click();
-  await expect(page.getByText("Versuch 2 von 3 – schau genau hin.")).toBeVisible();
+  await expect(page.getByText("Versuch 2 von 3. Schau genau hin.")).toBeVisible();
   for (const m of line ? ["e2e4", "g1f3", "f1c4"] : ["f3d4", "e1g1"]) await play(page, m);
   await page.locator(".coach--happy, .coach--cheer").first().waitFor();
 });
@@ -166,7 +166,7 @@ test("after three wrong tries the app shows the move, then you go on", async ({ 
   await page.getByRole("button", { name: /Training starten/ }).click();
   await skipReplay(page);
   await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
-  const line = /linie|eröffnung/i.test(await page.locator(".train__head .eyebrow").innerText());
+  const line = /linie|eröffnung/i.test(await page.locator(".train__head .train__kind").innerText());
   const wrong = line ? "d2d4" : "d2d3";
   await play(page, wrong);
   await page.getByRole("button", { name: "Nochmal (2/3)" }).click();
@@ -225,7 +225,7 @@ test("in a line Gambi explains your move with the opening's explanations", async
   await page.getByRole("button", { name: /Training starten/ }).click();
   await skipReplay(page);
   await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
-  if (!/linie|eröffnung/i.test(await page.locator(".train__head .eyebrow").innerText())) {
+  if (!/linie|eröffnung/i.test(await page.locator(".train__head .train__kind").innerText())) {
     await solveCurrent(page);
     await page.getByRole("button", { name: "Weiter" }).click();
   }
@@ -282,7 +282,7 @@ test("a beginner can move a piece in the first basics lesson task", async ({ pag
   await page.getByRole("button", { name: "Weiter" }).click();
   await page.getByRole("button", { name: "Ich fange gerade an" }).click();
   await page.getByRole("button", { name: /Weiter mit/ }).click();
-  await page.getByRole("button", { name: "10 Min. · normal" }).click();
+  await page.getByRole("button", { name: "10 Minuten, normal" }).click();
   await page.getByRole("button", { name: "Los geht’s" }).click();
   for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Weiter", exact: true }).click();
   await expect(page.getByText("Jetzt du")).toBeVisible();

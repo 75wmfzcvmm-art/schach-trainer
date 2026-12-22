@@ -9,7 +9,7 @@ test("tapping a piece and then its target square plays the move", async ({ page,
   await page.getByRole("button", { name: /Training starten/ }).click();
   await skipReplay(page);
   await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
-  const line = /linie|eröffnung/i.test(await page.locator(".train__head .eyebrow").innerText());
+  const line = /linie|eröffnung/i.test(await page.locator(".train__head .train__kind").innerText());
   const [from, to] = line ? ["e2", "e4"] : ["f3", "d4"];
   await page.locator('.board-wrap[data-movable="white"]').waitFor();
   const box = (await page.locator(".board-wrap .board").boundingBox())!;
@@ -31,7 +31,7 @@ test("a slightly wobbly tap still keeps the piece selected", async ({ page, brow
   await page.getByRole("button", { name: /Training starten/ }).click();
   await skipReplay(page);
   await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
-  const line = /linie|eröffnung/i.test(await page.locator(".train__head .eyebrow").innerText());
+  const line = /linie|eröffnung/i.test(await page.locator(".train__head .train__kind").innerText());
   const [from, to] = line ? ["e2", "e4"] : ["f3", "d4"];
   await page.locator('.board-wrap[data-movable="white"]').waitFor();
   const box = (await page.locator(".board-wrap .board").boundingBox())!;

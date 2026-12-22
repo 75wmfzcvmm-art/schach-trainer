@@ -53,7 +53,7 @@ function LessonFlow({ lesson, onDone, onNext }: { lesson: Lesson; onDone(id: str
   };
 
   return <section class="panel stack basics-flow">
-    <div class="row row--between"><span class="eyebrow">{lesson.title}</span><span class="faint">{task ? "Aufgabe" : `${slide + 1} von ${lesson.slides.length}`}</span></div>
+    <div class="row row--between"><span class="section-title">{lesson.title}</span><span class="faint">{task ? "Aufgabe" : `${slide + 1} von ${lesson.slides.length}`}</span></div>
     <Board fen={fen} orientation="white" movable={task && !solved ? { color: "white", dests: legalDests(fen) } : null}
       onMove={onMove} arrows={arrows} focus={task ? [] : activeSlide.squares} viewOnly={!task} />
     <div class="stack stack--sm">

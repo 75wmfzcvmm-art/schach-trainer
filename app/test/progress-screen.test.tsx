@@ -50,7 +50,7 @@ test("the progress page shows the album card with counts and opens the album", (
 test("the progress page explains the learning stages", () => {
   render(<ProgressView data={data} onBack={() => {}} onReload={() => {}} />);
   expect(screen.getByText("Was bedeuten die Stufen?")).toBeTruthy();
-  expect(screen.getByText("Sitzt sicher – kommt erst in 3 Wochen oder später wieder.")).toBeTruthy();
+  expect(screen.getByText("Sitzt sicher. Kommt erst in 3 Wochen oder später wieder.")).toBeTruthy();
 });
 
 test("the calendar marks trained, protected and missed days", () => {

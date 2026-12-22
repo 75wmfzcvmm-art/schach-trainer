@@ -122,7 +122,7 @@ test("learning plan selects and saves daily minutes and opens basics", async () 
 
 test("the 'geht nicht' share explains itself in one short line", async () => {
   render(<SettingsScreen />);
-  expect(await screen.findByText("Stellungen, die bekannt aussehen – aber der gewohnte Zug klappt hier nicht. So viel Prozent deiner Karten.")).toBeTruthy();
+  expect(await screen.findByText("Stellungen, die bekannt aussehen, in denen der gewohnte Zug aber nicht klappt. So viel Prozent deiner Karten.")).toBeTruthy();
 });
 
 test("data section offers deleting all data and chess.com field explains what is sent", async () => {

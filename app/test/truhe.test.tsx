@@ -10,7 +10,7 @@ import { Truhe } from "../src/ui/components/Truhe";
 beforeEach(async () => { await resetDb(); });
 
 const base: HomeData = {
-  streak: 0, due: 0, fresh: 0, unseen: 0, newPerDay: 10, backupDue: false, hour: 9, active: [],
+  streak: 0, due: 0, fresh: 0, unseen: 0, newPerDay: 10, backupDue: false, active: [],
 };
 
 const weekDays = (now: Date, count: number) => {

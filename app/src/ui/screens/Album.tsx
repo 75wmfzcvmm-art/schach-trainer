@@ -29,7 +29,7 @@ export function AlbumScreen() {
     <main class="screen album">
       <header class="album__kopf">
         <button type="button" class="icon-btn" aria-label="Zurück zu Fortschritt & Sammlung" onClick={() => navigate("progress")}><ChevronLeft /></button>
-        <h1 class="title-xl grow">Sammelalbum</h1>
+        <h1 class="title-lg grow">Sammelalbum</h1>
         <div class="album__gesamt" role="img" aria-label={`${filled} von ${total} gesammelt`}>
           {filled} von {total} gesammelt
         </div>

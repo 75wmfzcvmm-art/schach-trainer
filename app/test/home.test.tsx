@@ -5,15 +5,15 @@ import { backupDue, HomeView, type HomeData } from "../src/ui/screens/Home";
 import { ToastHost } from "../src/ui/components/Feedback";
 
 const base: HomeData = {
-  streak: 4, due: 8, fresh: 10, unseen: 0, newPerDay: 10, backupDue: false, hour: 9,
+  streak: 4, due: 8, fresh: 10, unseen: 0, newPerDay: 10, backupDue: false,
   active: [{ slug: "italian-game-white", name: "Italian Game", color: "white", mastered: 12, total: 40 }],
 };
 
 test("shows the estimated minutes first, the card counts below, and starts", () => {
   const onStart = vi.fn();
   render(<HomeView data={base} onStart={onStart} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  expect(screen.getByLabelText("etwa 14 Minuten")).toBeTruthy();      // 18 Karten, mit erwarteten Wiederholungen und Zugabe
-  expect(screen.getByText("8 Wiederholungen · 10 neu")).toBeTruthy();
+  expect(screen.getByText("etwa 14 Minuten")).toBeTruthy();      // 18 Karten, mit erwarteten Wiederholungen und Zugabe
+  expect(screen.getByText("8 Wiederholungen und 10 neue Karten")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: /Training starten/ }));
   expect(onStart).toHaveBeenCalled();
 });
@@ -111,10 +111,10 @@ test("locked stations show a lock, an accessible label and the strength hint", (
     { name: "Italian Game: Classical Variation", stage: "open" as const, solid: 0, mastered: 0, total: 3, locked: true, unlockAt: 1400 },
   ], current: null, badge: null } }] };
   render(<><HomeView data={data} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} /><ToastHost /></>);
-  const button = screen.getByRole("button", { name: "Italienische Partie: Klassische Variante, gesperrt – frei ab Spielstärke 1400" });
+  const button = screen.getByRole("button", { name: "Italienische Partie: Klassische Variante, gesperrt, frei ab Spielstärke 1400" });
   expect(button.querySelector("svg")).toBeTruthy();
   fireEvent.click(button);
-  expect(screen.getByRole("status").textContent).toBe("Wird frei ab Spielstärke 1400. Deine Stärke steigt, wenn du Puzzles löst – oder stell sie in den Einstellungen höher.");
+  expect(screen.getByRole("status").textContent).toBe("Wird frei ab Spielstärke 1400. Deine Stärke steigt, wenn du Puzzles löst. Du kannst sie auch in den Einstellungen höher stellen.");
 });
 
 import { dbAvailable } from "../src/data/db";
@@ -171,7 +171,7 @@ test("Klick auf die Flamme öffnet das Blatt mit „Serienschutz für deine Tage
   fireEvent.click(screen.getByRole("button", { name: "4 Tage Serie, 1 Serienschutz" }));
   expect(screen.getByRole("dialog", { name: "Serienschutz für deine Tage-Serie" })).toBeTruthy();
   expect(screen.getByText("Deine Serie: 4 Tage")).toBeTruthy();
-  expect(screen.getByText("Verpasst du einen Tag, rettet ein Serienschutz deine Serie automatisch – du musst nichts tun.")).toBeTruthy();
+  expect(screen.getByText("Verpasst du einen Tag, rettet ein Serienschutz deine Serie automatisch. Du musst nichts tun.")).toBeTruthy();
   expect(screen.getByText("Du bekommst einen für jede 7 Tage am Stück, höchstens 2 auf Vorrat.")).toBeTruthy();
   expect(screen.getByText("Du hast gerade 1.")).toBeTruthy();
 });
@@ -181,7 +181,7 @@ test("Klick auf die Serie öffnet das Blatt mit „Serienschutz für deine Blitz
   fireEvent.click(screen.getByRole("button", { name: "5 Karten in Folge richtig, 2 Serienschutz" }));
   expect(screen.getByRole("dialog", { name: "Serienschutz für deine Blitz-Serie" })).toBeTruthy();
   expect(screen.getByText("Deine Serie: ×5 in Folge")).toBeTruthy();
-  expect(screen.getByText("Machst du nach mindestens 3 richtigen Karten in Folge einen Fehler, kannst du ihn einsetzen – dann bleibt deine Serie und du sammelst weiter mehr Blitze.")).toBeTruthy();
+  expect(screen.getByText("Machst du nach mindestens 3 richtigen Karten in Folge einen Fehler, kannst du ihn einsetzen. Dann bleibt deine Serie und du sammelst weiter mehr Blitze.")).toBeTruthy();
   expect(screen.getByText("Einen bekommst du einmal am Tag für ein kurzes Video auf dieser Seite, höchstens 2 auf Vorrat.")).toBeTruthy();
   expect(screen.getByText("Du hast gerade 2.")).toBeTruthy();
 });
@@ -209,7 +209,7 @@ test("die Serie steht immer in der Kopfzeile, bei 0 gedimmt als ×0", () => {
 test("Serienschutz per Video wird nur als schlichte Zeile angeboten, wenn heute noch möglich und kein Schutz da ist", () => {
   const onVideo = vi.fn();
   const { unmount } = render(<HomeView data={{ ...base, canVideo: true }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onVideo={onVideo} />);
-  expect(screen.getByText("Serienschutz holen – kurzes Video")).toBeTruthy();
+  expect(screen.getByText("Serienschutz für ein kurzes Video")).toBeTruthy();
   const button = screen.getByRole("button", { name: "Ansehen" });
   expect(button.closest(".panel")).toBeNull();
   fireEvent.click(button);
@@ -217,12 +217,12 @@ test("Serienschutz per Video wird nur als schlichte Zeile angeboten, wenn heute 
   unmount();
 
   const mitSchutz = render(<HomeView data={{ ...base, canVideo: true, shields: 1 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onVideo={vi.fn()} />);
-  expect(screen.queryByText("Serienschutz holen – kurzes Video")).toBeNull();
+  expect(screen.queryByText("Serienschutz für ein kurzes Video")).toBeNull();
   expect(screen.queryByRole("button", { name: "Ansehen" })).toBeNull();
   mitSchutz.unmount();
 
   render(<HomeView data={base} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onVideo={vi.fn()} />);
-  expect(screen.queryByText("Serienschutz holen – kurzes Video")).toBeNull();
+  expect(screen.queryByText("Serienschutz für ein kurzes Video")).toBeNull();
   expect(screen.queryByRole("button", { name: "Ansehen" })).toBeNull();
 });
 
@@ -238,14 +238,14 @@ test("the home screen leads to progress & collection from inside the training ca
 test("unfinished basics are offered below training and open on click", () => {
   const onBasics = vi.fn();
   render(<HomeView data={{ ...base, lessons: { done: 2, total: 5 } }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} onBasics={onBasics} />);
-  expect(screen.getByText("Grundlagen · 2 von 5")).toBeTruthy();
+  expect(screen.getByText("Grundlagen: 2 von 5")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Weiter lernen" }));
   expect(onBasics).toHaveBeenCalled();
 });
 
 test("completed basics are hidden", () => {
   render(<HomeView data={{ ...base, lessons: { done: 5, total: 5 } }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  expect(screen.queryByText(/Grundlagen ·/)).toBeNull();
+  expect(screen.queryByText(/Grundlagen:/)).toBeNull();
 });
 
 test("die Serie heißt „×7“ ohne Blitz; der Blitz zeigt das Guthaben und öffnet den Shop", () => {

@@ -95,7 +95,7 @@ export function Truhe({ status, onReload }: TruheProps) {
               {reward.kind === "skin" ? (
                 <>
                   <span class="shop__art truhe-belohnung__skin" dangerouslySetInnerHTML={{ __html: skinSvg(reward.id as SkinId, "white") }} />
-                  <p class="eyebrow">Neuer Skin</p>
+                  <p class="section-title">Neuer Skin</p>
                   <h2 class="title-lg">{reward.name}</h2>
                   <p class="muted">Gehört jetzt dir. Lege ihn im Shop an.</p>
                 </>

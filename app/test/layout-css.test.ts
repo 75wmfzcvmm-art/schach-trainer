@@ -1,6 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "vitest";
-import { greeting } from "../src/ui/screens/Home";
 
 const css = readFileSync(`${process.cwd()}/src/ui/theme/screens.css`, "utf8");
 const zOf = (sel: string) => Number(new RegExp(`\\${sel}\\s*\\{[^}]*z-index:\\s*(\\d+)`).exec(css)?.[1] ?? 0);
@@ -31,21 +30,23 @@ test("the sticky button in onboarding lies above the pieces of the preview board
   expect(zOf(".sticky-cta")).toBeGreaterThan(3);
 });
 
-test("the greeting fits the time of day – no 'Guten Morgen' after midnight", () => {
-  expect(greeting(0)).toBe("Guten Abend");
-  expect(greeting(3)).toBe("Guten Abend");
-  expect(greeting(7)).toBe("Guten Morgen");
-  expect(greeting(14)).toBe("Hallo");
-  expect(greeting(20)).toBe("Guten Abend");
-});
-
 test("the document provides theme colors for light and dark mode", () => {
   const html = readFileSync(`${process.cwd()}/index.html`, "utf8");
   const metas = [...html.matchAll(/<meta\s+name="theme-color"[^>]*>/g)].map(([tag]) => tag);
   expect(metas).toHaveLength(2);
   expect(metas.some((tag) => tag.includes('media="(prefers-color-scheme: dark)"') && tag.includes('content="#0a1322"'))).toBe(true);
-  expect(metas.some((tag) => tag.includes('media="(prefers-color-scheme: light)"') && tag.includes('content="#f3efe6"'))).toBe(true);
+  expect(metas.some((tag) => tag.includes('media="(prefers-color-scheme: light)"') && tag.includes('content="#e6ecf5"'))).toBe(true);
   expect(html).toMatch(/name="viewport"[^>]*interactive-widget=resizes-content/);
+});
+
+test("no decorative tells: no tracked capitals, no emoji icons, no accent stripe on the left", () => {
+  expect(themeCss).not.toMatch(/text-transform:\s*uppercase/);
+  expect(themeCss).not.toMatch(/border-left:\s*[2-9]px solid/);
+  const files = readdirSync(`${process.cwd()}/src/ui`, { recursive: true, encoding: "utf8" }).filter(f => f.endsWith(".tsx"));
+  for (const f of files) {
+    const code = readFileSync(`${process.cwd()}/src/ui/${f}`, "utf8").replace(/\/\*[^]*?\*\/|\/\/[^\n]*/g, "");
+    expect(code, f).not.toMatch(/\p{Emoji_Presentation}/u);
+  }
 });
 
 test("hover styles are limited to fine pointer devices", () => {

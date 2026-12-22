@@ -65,7 +65,7 @@ export function SettingsScreen() {
       <AccountPanel />
 
       <section class="stack stack--sm">
-        <h2 class="eyebrow">Lernplan</h2>
+        <h2 class="section-title">Lernplan</h2>
         <div class="panel settings-group">
           <div class="setting setting--column">
             <span class="setting__label">Zeit pro Tag</span>
@@ -85,13 +85,13 @@ export function SettingsScreen() {
       </section>
 
       <section class="stack stack--sm">
-        <h2 class="eyebrow">Training</h2>
+        <h2 class="section-title">Training</h2>
         <div class="panel settings-group">
           <Stepper label="Tagesziel" value={s.dailyGoal} min={LIMITS.dailyGoal[0]} max={LIMITS.dailyGoal[1]} step={5} format={v => `${v} Karten`} onChange={v => update({ dailyGoal: v })} />
           <Stepper label="Neue Karten pro Tag" hint="Weniger, wenn viele Wiederholungen anstehen." value={s.newPerDay} min={LIMITS.newPerDay[0]} max={LIMITS.newPerDay[1]} onChange={v => update({ newPerDay: v })} />
           <Switch label="Training an mich anpassen" hint="Zugzy passt Tempo, Hilfen und Blitze an dein Training an." checked={s.adaptive}
             onChange={v => update({ adaptive: v })} />
-          <Stepper label="Trickaufgaben" hint="Stellungen, die bekannt aussehen – aber der gewohnte Zug klappt hier nicht. So viel Prozent deiner Karten." value={s.failRatio} min={LIMITS.failRatio[0]} max={LIMITS.failRatio[1]} step={0.05} format={pct} onChange={v => update({ failRatio: v })} />
+          <Stepper label="Trickaufgaben" hint="Stellungen, die bekannt aussehen, in denen der gewohnte Zug aber nicht klappt. So viel Prozent deiner Karten." value={s.failRatio} min={LIMITS.failRatio[0]} max={LIMITS.failRatio[1]} step={0.05} format={pct} onChange={v => update({ failRatio: v })} />
           <Switch label="Zeitmodus" hint="Zu langsam gelöst zählt als „schwer“." checked={s.timeMode} onChange={v => update({ timeMode: v })} />
           {s.timeMode && <Stepper label="Zeit pro Karte" value={s.timeLimitSec} min={LIMITS.timeLimitSec[0]} max={LIMITS.timeLimitSec[1]} step={5} format={v => `${v} s`} onChange={v => update({ timeLimitSec: v })} />}
           <Stepper label="Zugtempo" wide value={s.moveSpeed} min={1} max={MOVE_SPEEDS.length} format={v => MOVE_SPEEDS[v - 1].label} onChange={v => update({ moveSpeed: v })} />
@@ -103,14 +103,14 @@ export function SettingsScreen() {
       </section>
 
       <section class="stack stack--sm">
-        <h2 class="eyebrow">Kartentypen</h2>
+        <h2 class="section-title">Kartentypen</h2>
         <div class="panel settings-group">
           {TYPES.map(t => <Switch label={TYPE_LABEL[t]} checked={s.types.includes(t)} onChange={v => toggleType(t, v)} />)}
         </div>
       </section>
 
       <section class="stack stack--sm">
-        <h2 class="eyebrow">chess.com</h2>
+        <h2 class="section-title">chess.com</h2>
         <div class="panel settings-group">
           <div class="field setting setting--column">
             <label for="cc-name">chess.com-Name</label>
@@ -124,7 +124,7 @@ export function SettingsScreen() {
       </section>
 
       <section class="stack stack--sm">
-        <h2 class="eyebrow">Daten</h2>
+        <h2 class="section-title">Daten</h2>
         <div class="panel stack">
           <div class="row storage">
             <HardDrive aria-hidden="true" />
@@ -145,7 +145,7 @@ export function SettingsScreen() {
       </section>
 
       <section class="stack stack--sm">
-        <h2 class="eyebrow">Hilfe & Kontakt</h2>
+        <h2 class="section-title">Hilfe & Kontakt</h2>
         <div class="panel stack">
           <a class="btn btn--secondary btn--block" href={HELP_URL} target="_blank" rel="noopener"><LifeBuoy aria-hidden="true" /> Hilfe und Kontakt <ExternalLink aria-hidden="true" class="btn__ext" /></a>
           <a class="btn btn--secondary btn--block" href={PRIVACY_URL} target="_blank" rel="noopener"><ShieldCheck aria-hidden="true" /> Datenschutz <ExternalLink aria-hidden="true" class="btn__ext" /></a>
@@ -156,8 +156,8 @@ export function SettingsScreen() {
       </section>
 
       <section class="stack stack--sm faint about">
-        <p>Zugzy · Version {__APP_VERSION__}</p>
-        <p>Daten: Lichess-Eröffnungsliste und -Puzzles (CC0), Engine: Stockfish (GPL-3.0). chess.com ist eine Marke von Chess.com, LLC – Zugzy ist nicht mit chess.com verbunden. <a href={`${import.meta.env.BASE_URL}LICENSES.txt`}>Lizenzen</a></p>
+        <p>Zugzy, Version {__APP_VERSION__}</p>
+        <p>Daten: Lichess-Eröffnungsliste und -Puzzles (CC0), Engine: Stockfish (GPL-3.0). chess.com ist eine Marke von Chess.com, LLC. Zugzy ist nicht mit chess.com verbunden. <a href={`${import.meta.env.BASE_URL}LICENSES.txt`}>Lizenzen</a></p>
       </section>
     </main>
   );

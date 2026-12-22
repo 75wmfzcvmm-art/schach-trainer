@@ -7,7 +7,7 @@ export function StorageNotice() {
   return (
     <div class="storage-notice" role="alert">
       <TriangleAlert aria-hidden="true" />
-      <span>Speichern gerade nicht möglich – dein Fortschritt geht beim Schließen verloren. Privates Surfen aus? Speicher voll?</span>
+      <span>Speichern gerade nicht möglich. Dein Fortschritt geht beim Schließen verloren. Privates Surfen aus? Speicher voll?</span>
     </div>
   );
 }

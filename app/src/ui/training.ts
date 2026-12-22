@@ -90,7 +90,7 @@ export async function learnMore(): Promise<void> {
 /** Startet eine Runde; mit `entry` nur in dieser Welt (Reiseansicht). */
 export async function startTraining(entry?: string): Promise<void> {
   const cards = await sessionCards(entry);
-  if (!cards.length) { toast(entry ? "In dieser Welt steht gerade nichts an – komm später wieder." : "Gerade steht nichts an – komm später wieder oder wähle mehr Eröffnungen."); return; }
+  if (!cards.length) { toast(entry ? "In dieser Reise steht gerade nichts an. Komm später wieder." : "Gerade steht nichts an. Komm später wieder oder wähle mehr Eröffnungen."); return; }
   const plan = planSession(cards, await getStates(), new Date());
   activePlan = { cards: plan.cards, plan };
   const worlds = await worldProgress(worldsOf(plan.cards).slice(0, MAX_WAYS)).catch(() => []);

@@ -26,7 +26,7 @@ async function toExperience(rating: (name: string) => Promise<number | null> = a
 test("choosing beginner saves experience and selects the two recommendations", async () => {
   await toExperience();
   fireEvent.click(screen.getByRole("button", { name: "Ich fange gerade an" }));
-  expect(await screen.findByText("Für Anfänger empfohlen: Italienische Partie (Weiß) und Skandinavische Verteidigung (Schwarz) – schon ausgewählt.")).toBeTruthy();
+  expect(await screen.findByText("Für Anfänger empfohlen: Italienische Partie (Weiß) und Skandinavische Verteidigung (Schwarz). Beide sind schon ausgewählt.")).toBeTruthy();
   await waitFor(() => expect(mockCatalog.toggle).toHaveBeenCalledTimes(2));
   await waitFor(async () => expect((await loadSettings()).experience).toBe("beginner"));
 });
@@ -47,7 +47,7 @@ test("a missing rating shows a short fallback", async () => {
   fireEvent.click(screen.getByText("Mit chess.com-Namen einschätzen"));
   fireEvent.input(screen.getByLabelText("chess.com-Name"), { target: { value: "unknown" } });
   fireEvent.click(screen.getByRole("button", { name: "Einschätzen" }));
-  expect(await screen.findByText("Konnte keine Wertung finden – wähl einfach selbst.")).toBeTruthy();
+  expect(await screen.findByText("Keine Wertung gefunden. Wähl einfach selbst.")).toBeTruthy();
 });
 
 test("in the opening step one tap selects, details sit behind the info button", async () => {

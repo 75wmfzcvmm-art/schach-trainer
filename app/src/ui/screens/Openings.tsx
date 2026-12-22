@@ -1,5 +1,5 @@
 import type { Stage } from "../../core/stage";
-import { Check, CloudDownload, Info, Search } from "lucide-preact";
+import { Check, CloudDownload, Info, Search, GraduationCap } from "lucide-preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { SIDE_LABEL, TYPE_LABEL } from "../../core/labels";
 import { loadSettings, saveSettings } from "../../core/settings";
@@ -20,14 +20,14 @@ import { useCatalog, type EntryStats } from "../useCatalog";
 import { LESSONS, loadLessonsDone } from "../../core/lessons";
 import { navigate } from "../router";
 
-/** „12 sitzen · 30 lernen · 50 neu“ – nur Stufen mit Karten. */
+/** „12 sitzen, 30 lernen, 50 neu“ – nur Stufen mit Karten. */
 export function stageSummary(st: Record<Stage, number>): string {
   const parts: [number, string][] = [[st.solid, "sitzen"], [st.learning, "lernen"], [st.new, "neu"]];
-  return parts.filter(([n]) => n > 0).map(([n, w]) => `${n} ${w}`).join(" · ");
+  return parts.filter(([n]) => n > 0).map(([n, w]) => `${n} ${w}`).join(", ");
 }
 
 export function KingGlyph({ side }: { side: Side }) {
-  return <span class={`king-glyph king-glyph--${side}`} aria-hidden="true">{side === "white" ? "♔" : "♚"}</span>;
+  return <span class={`king-glyph king-glyph--${side}`} aria-hidden="true"><piece class={`king ${side}`} /></span>;
 }
 
 function Tile({ e, active, busy, stats, pressed, onTap }: { e: PackIndexEntry; active: boolean; busy: boolean; stats?: EntryStats; pressed?: boolean; onTap: () => void }) {
@@ -50,7 +50,6 @@ function Tile({ e, active, busy, stats, pressed, onTap }: { e: PackIndexEntry; a
       <div class="tile__body">
         <span class="tile__name">{germanName(e.name)}<span class="sr-only">, {SIDE_LABEL[e.color]}{active && stats ? `, ${stats.mastered} von ${stats.total} gemeistert` : ""},</span></span>
         <span class="tile__meta">
-          <KingGlyph side={e.color} />
           {active && !busy ? <span class="chip chip--mint">{meta}</span> : meta}
         </span>
       </div>
@@ -111,7 +110,7 @@ function Details({ e, active, busy, stats, onToggle, onClose }: { e: PackIndexEn
         <OpeningGuide slug={e.slug} color={e.color} name={germanName(e.name)} />
         {notes && notes.variations.length > 0 && (
           <section class="stack stack--sm">
-            <h2 class="eyebrow">Varianten ansehen</h2>
+            <h2 class="section-title">Varianten ansehen</h2>
             <VariationExplorer notes={notes} color={e.color} name={e.name} evaluate={evaluate} />
           </section>
         )}
@@ -120,7 +119,7 @@ function Details({ e, active, busy, stats, onToggle, onClose }: { e: PackIndexEn
             <Switch label="Alle Varianten" hint={picking ? "Nur die angehakten werden trainiert" : "Aus: nur bestimmte Varianten üben"} checked={!picking} onChange={setAll} />
             {picking && (
               <>
-                {!chosen?.length && <span class="faint">Hake an, was du üben willst – solange nichts angehakt ist, kommen alle.</span>}
+                {!chosen?.length && <span class="faint">Hake an, was du üben willst. Solange nichts angehakt ist, kommen alle.</span>}
                 <div class="variation-list">
                   {stats.variations.slice(0, 24).map(v => (
                     <label class="variation">
@@ -165,7 +164,7 @@ export function OpeningsGrid({ catalog, query, quickSelect }: { catalog: ReturnT
         if (!list.length) return null;
         return (
           <section class="stack stack--sm">
-            <h2 class="eyebrow">{side === "white" ? "Mit Weiß" : "Mit Schwarz"}</h2>
+            <h2 class="section-title">{side === "white" ? "Mit Weiß" : "Mit Schwarz"}</h2>
             <div class="tile-grid">
               {list.map(e => {
                 const tile = <Tile key={e.slug} e={e} active={active.includes(e.slug)} busy={pending.includes(e.slug)} stats={stats[e.slug]}
@@ -210,8 +209,9 @@ export function OpeningsScreen() {
       </label>
       <OpeningsGrid catalog={catalog} query={query} />
       {alleFertig && (
-        <section class="panel row row--between">
-          <span>Grundlagen wiederholen</span>
+        <section class="home-zeile">
+          <GraduationCap aria-hidden="true" />
+          <span class="grow">Grundlagen wiederholen</span>
           <Button variant="secondary" size="sm" onClick={() => navigate("basics")}>Wiederholen</Button>
         </section>
       )}

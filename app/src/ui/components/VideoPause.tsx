@@ -14,7 +14,7 @@ const UNTERTITEL = [
   "Gambi übt seinen Siegestanz …",
   "… und vergisst dabei die Rochade.",
   "Ein Springer springt. Gambi springt mit.",
-  "Fast geschafft – noch kurz durchhalten!",
+  "Gleich geschafft.",
   "Sehr gut! Du hast dir einen Serienschutz verdient.",
 ];
 
@@ -58,11 +58,14 @@ export function VideoPause({ onDone, onClose }: { onDone: () => void; onClose: (
       <div class="video-pause__buehne">
         <div class="video-pause__gambi">
           <Gambi mood="cheer" size={150} />
-          <span class="video-pause__brille" aria-hidden="true">😎</span>
+          <svg class="video-pause__brille" viewBox="0 0 62 22" aria-hidden="true">
+            <path d="M2 4h58l-3 3c0 8-5 13-12 13S34 15 33 9h-4C28 15 24 20 17 20S5 15 5 7z" fill="#0a1322" />
+            <path d="M11 8l5 7M39 8l5 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7" />
+          </svg>
         </div>
         <p class="video-pause__text" aria-live="polite">{untertitel}</p>
       </div>
-      <p class="video-pause__hinweis">Platzhalter – hier läuft später die Belohnungswerbung.</p>
+      <p class="video-pause__hinweis">Platzhalter: Hier läuft später die Belohnungswerbung.</p>
     </div>
   );
 }

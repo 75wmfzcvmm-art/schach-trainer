@@ -17,7 +17,7 @@ beforeEach(async () => { await resetDb(); extras.on = false; sammlung.on = false
 afterEach(() => { sammlung.on = true; });
 
 const home: HomeData = {
-  streak: 4, due: 8, fresh: 10, unseen: 0, newPerDay: 10, backupDue: false, hour: 9,
+  streak: 4, due: 8, fresh: 10, unseen: 0, newPerDay: 10, backupDue: false,
   active: [{ slug: "italian-game-white", name: "Italian Game", color: "white", mastered: 1, total: 4 }],
   balance: 50, chest: { days: 5, need: 5, ready: true, opened: false },
   quests: { day: "2026-12-19", quests: [{ kind: "cards", n: 8, reward: 10, progress: 2, claimed: false }] },

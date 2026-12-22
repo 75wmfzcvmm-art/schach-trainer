@@ -1,10 +1,9 @@
-import { Trophy } from "lucide-preact";
+import { Sunrise } from "lucide-preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { say } from "../../core/voice";
 import { Button } from "../components/Button";
 import { Coach } from "../components/Coach";
 import { Konfetti } from "../components/Effekte";
-import { ProgressRing } from "../components/ProgressRing";
 import { StreakFlame } from "../components/StreakFlame";
 import { GeschenkKarte } from "../components/Geschenk";
 import { navigate, openJourney } from "../router";
@@ -19,6 +18,7 @@ import type { JourneyData } from "../journeyMap";
 import type { WayResult } from "../training";
 import { arrival, worldLine } from "../welten";
 import { cardsText } from "../components/JourneyCard";
+import { heuteDran } from "../components/heuteDran";
 
 /** Eine Welt der Runde mit geladener Reise. */
 interface Welt { slug: string; journey: JourneyData; from: JourneyProgress; to: JourneyProgress }
@@ -34,10 +34,10 @@ export interface SessionSummary {
 }
 
 /**
- * Choreografie des Abschlusses (ms ab Einblenden): Pokal → Titel → Gambi → Werte gestaffelt → Serie springt.
+ * Choreografie des Abschlusses (ms ab Einblenden): Gambi → Titel → Satz → Werte gestaffelt → Serie springt.
  * Die Abstände werden kürzer (Welle statt Takt). Der Knopf „Fertig“ ist von Anfang an da und bedienbar.
  */
-export const DONE_TIMELINE = { trophy: 0, title: 110, coach: 190, text: 230, stats: [290, 360, 410], streak: 450, streakJump: 560 } as const;
+export const DONE_TIMELINE = { coach: 0, title: 110, text: 230, stats: [290, 360, 410], streak: 450, streakJump: 560 } as const;
 const at = (ms: number) => ({ "--d": `${ms}ms` });
 
 const fmtTime = (ms: number) => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
@@ -133,17 +133,16 @@ export function SessionDone({ summary, onClose, loadTomorrow, loadWays }: { summ
   return (
     <main class="screen screen--full done">
       {extras.on && <Konfetti count={40} originX={0} originY={0} regen />}
-      <div class="done__trophy" style={at(DONE_TIMELINE.trophy)}><Trophy aria-hidden="true" /></div>
+      <div class="done__coach" style={at(DONE_TIMELINE.coach)}><Coach mood="cheer" size={96} text={cheer} /></div>
       <h1 class="title-xl done__title done__title--pop" style={at(DONE_TIMELINE.title)}>Sitzung geschafft!</h1>
-      <div class="done__coach" style={at(DONE_TIMELINE.coach)}><Coach mood="cheer" text={cheer} /></div>
-      <p class="muted done__text" style={at(DONE_TIMELINE.text)}>{rate >= 0.8 ? "Starke Leistung – die Muster sitzen." : rate >= 0.5 ? "Gut gemacht. Was hakt, kommt bald wieder." : "Dranbleiben – genau dafür ist das Training da."}</p>
-      <div class="done__stats">
+      <p class="muted done__text" style={at(DONE_TIMELINE.text)}>{rate >= 0.8 ? "Fast alles richtig." : rate >= 0.5 ? "Was gehakt hat, kommt bald wieder." : "Schwere Runde. Die Karten kommen bald wieder."}</p>
+      <div class="werte">
         <div class="done__stat" style={at(DONE_TIMELINE.stats[0])}>
-          <ProgressRing value={werte.prozent / 100} size={64} stroke={7} label="Trefferquote" text={`${werte.prozent}%`} />
+          <span class="werte__zahl num">{werte.prozent} %</span>
           <span class="faint">{werte.richtig} von {werte.gesamt} richtig</span>
         </div>
-        <div class="done__stat" style={at(DONE_TIMELINE.stats[1])}><span class="done__big num">{fmtTime(werte.zeit)}</span><span class="faint">Zeit</span></div>
-        <div class="done__stat" style={at(DONE_TIMELINE.stats[2])}><span class="done__big num">{werte.gemeistert}</span><span class="faint">neu gemeistert</span></div>
+        <div class="done__stat" style={at(DONE_TIMELINE.stats[1])}><span class="werte__zahl num">{fmtTime(werte.zeit)}</span><span class="faint">Minuten</span></div>
+        <div class="done__stat" style={at(DONE_TIMELINE.stats[2])}><span class="werte__zahl num">{werte.gemeistert}</span><span class="faint">neu gemeistert</span></div>
       </div>
       {ways.map((w, i) => {
         const line = worldLine(w.slug, w.journey, w.to);
@@ -157,7 +156,7 @@ export function SessionDone({ summary, onClose, loadTomorrow, loadWays }: { summ
             <div class="jmap done__way" data-journey={w.journey.theme ?? ""}>
               <JourneyMap journey={w.journey} progress={w.to} from={w.from} view={wayView(w.journey, w.to)} id={`done-way-${i}`} />
             </div>
-            {neu ? <p class="done__welt-neu">Neuer Ort: {neu}!</p>
+            {neu ? <p class="done__welt-neu">Neuer Ort: {neu}</p>
               : line.next ? <p class="done__welt-next">Noch {cardsText(line.toNext)} bis {line.next}</p>
               : <p class="done__welt-next">Reise geschafft</p>}
             <Button variant="secondary" size="sm" onClick={() => openJourney(w.slug)}>Karte ansehen</Button>
@@ -167,14 +166,14 @@ export function SessionDone({ summary, onClose, loadTomorrow, loadWays }: { summ
       <div class={`done__streak ${days !== summary.streakBefore ? "done__streak--up" : ""}`} style={at(DONE_TIMELINE.streak)}><StreakFlame days={days} /><span class="muted">Tage in Folge</span></div>
       {tomorrow && (
         <div class={`tomorrow-card ${tomorrowShow ? "tomorrow-card--show" : ""}`} aria-label="Morgen wartet">
-          <span aria-hidden="true">🌅</span>
+          <Sunrise aria-hidden="true" />
           <div class="tomorrow-card__text">
             {tomorrow.due === 0 && tomorrow.fresh === 0 ? (
-              <span class="tomorrow-card__sub">Morgen ist frei – oder lern ein paar neue Karten.</span>
+              <span class="tomorrow-card__sub">Morgen steht nichts an. Du kannst neue Karten lernen.</span>
             ) : (
               <>
                 <span class="tomorrow-card__head">
-                  {`Morgen: ${tomorrow.due} ${tomorrow.due === 1 ? "Wiederholung" : "Wiederholungen"} · ${tomorrow.fresh} ${tomorrow.fresh === 1 ? "neue Karte" : "neue Karten"}${tomorrow.opening ? ` (${tomorrow.opening})` : ""}`}
+                  {`Morgen: ${heuteDran(tomorrow.due, tomorrow.fresh)}${tomorrow.opening ? ` (${tomorrow.opening})` : ""}`}
                 </span>
                 {summary.streakAfter > 0 && (
                   <span class="tomorrow-card__sub">Komm morgen wieder, sonst reißt deine Serie.</span>

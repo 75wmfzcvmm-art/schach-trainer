@@ -21,7 +21,7 @@ const c = card("cccccccccccc", "h3", ["https://www.chess.com/game/live/4"]);
 
 test("lists my mistakes with summary, stage and a link to the last game", () => {
   render(<MyMistakesView rows={[row(a, "learning"), row(b, "new"), row(c, "mastered")]} onBack={() => {}} onTrain={() => {}} />);
-  expect(screen.getByText("2 offen · 1 gemeistert")).toBeTruthy();
+  expect(screen.getByText("2 offen, 1 gemeistert")).toBeTruthy();
   expect(screen.getByText("Du hast hier 2× Sxe5 gespielt (2 Partien).")).toBeTruthy();
   expect(screen.getAllByText("Lernen").length).toBeGreaterThan(0);
   const links = screen.getAllByRole("link", { name: "Partie ansehen" }) as HTMLAnchorElement[];

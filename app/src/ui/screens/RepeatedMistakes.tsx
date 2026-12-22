@@ -40,7 +40,7 @@ export function RepeatedMistakes({ games, onBack }: { games: GameSummary[]; onBa
     ctrl.current?.abort();
     realDeps.cancel();
     setRunning(false);
-    setSummary(`Abgebrochen – ${cards.length} Karte${cards.length === 1 ? "" : "n"} gespeichert.`);
+    setSummary(`Abgebrochen. ${cards.length} Karte${cards.length === 1 ? "" : "n"} gespeichert.`);
   }
 
   return (

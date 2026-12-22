@@ -39,7 +39,7 @@ export function Kit() {
         {MOODS.map(m => <div class="stack stack--sm" style={{ alignItems: "center" }}><Gambi mood={m} size={96} /><span class="faint">{m}</span></div>)}
       </div>
       <div class="panel panel--hero stack">
-        <div class="row row--between"><span class="eyebrow">Serie</span><StreakFlame days={12} /></div>
+        <div class="row row--between"><span class="section-title">Serie</span><StreakFlame days={12} /></div>
         <Button variant="primary" size="lg" block icon={<Play />}>Training starten</Button>
       </div>
       <div class="row" style={{ flexWrap: "wrap" }}>
