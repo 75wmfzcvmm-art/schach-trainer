@@ -32,7 +32,7 @@
         ]
       ],
       "worum": "Schwarz bringt seinen Läufer nach f5, bevor er den e-Bauern zieht. So bleibt der Läufer nicht hinter den eigenen Bauern eingesperrt.",
-      "ziel": "Entwickle ruhig Springer und Läufer. Greift Schwarz mit dem c-Bauern an, deck d4 mit dem Läufer auf e3 und schlag nicht auf c5, sonst gibst du deine Mitte her.",
+      "ziel": "Entwickle ruhig Springer und Läufer. Greift Schwarz mit dem c-Bauern an, deck d4 mit dem Läufer auf e3. Steht er dort, darfst du auch auf c5 schlagen.",
       "gegner": "Schwarz will mit dem c-Bauern deinen Bauern d4 angreifen und deine Mitte aufbrechen.",
       "falle": "Stehen die schwarze Dame auf a5 und der Läufer auf c5, greift dein b-Bauer auf b4 beide an. Schlägt dann der Springer auf b4, nimm mit dem c-Bauern zurück, nicht mit dem Läufer.",
       "verwechslung": "Zieht Schwarz zuerst den e-Bauern, bleibt sein Läufer auf c8 eingesperrt. Das ist eine andere Variante mit ruhigerem Spiel."
@@ -100,6 +100,403 @@
           "san": "3…c5",
           "variante": "c-bauer-sofort"
         }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "laeufer-jagen",
+      "titel": "Den Läufer f5 jagen",
+      "merksatz": "Der Springer g6 versperrt dem Läufer f5 den Rückweg: Greif ihn mit g4 an.",
+      "text": "Weicht er nach e4 aus, greift ihn dein Springer d2 gleich wieder an.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "c8f5",
+        "g1f3",
+        "e7e6",
+        "f1e2",
+        "g8e7",
+        "e1g1",
+        "e7g6",
+        "c1e3",
+        "f8e7",
+        "b1d2",
+        "e8g8",
+        "f3e1",
+        "b8d7"
+      ],
+      "pfeile": [
+        "g2g4",
+        "f2f3"
+      ],
+      "ringe": [
+        "f5"
+      ],
+      "varianten": [
+        "laeufer-f5"
+      ]
+    },
+    {
+      "id": "kette-b3",
+      "titel": "Die Kette an der Spitze angreifen",
+      "merksatz": "Schiebt Schwarz c4, greif die Spitze der Bauernkette mit b3 an.",
+      "text": "Nach cxb3 öffnet axb3 deinem Turm a1 die a-Linie.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "c8f5",
+        "g1f3",
+        "e7e6",
+        "f1e2",
+        "c6c5",
+        "c1e3",
+        "c5c4",
+        "e1g1",
+        "b8c6"
+      ],
+      "pfeile": [
+        "b2b3"
+      ],
+      "ringe": [
+        "c4"
+      ],
+      "varianten": [
+        "laeufer-f5"
+      ]
+    },
+    {
+      "id": "c4-hebel",
+      "titel": "Die Mitte von der Seite aufbrechen",
+      "merksatz": "Ist dein c-Bauer frei, greif mit c4 den Bauern d5 an.",
+      "text": "Nimmt Schwarz auf c4, schlägt dein Läufer e2 zurück und steht aktiv.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "c8f5",
+        "g1f3",
+        "e7e6",
+        "f1e2",
+        "c6c5",
+        "c1e3",
+        "c5d4",
+        "f3d4",
+        "f5g6",
+        "e1g1",
+        "b8c6"
+      ],
+      "pfeile": [
+        "c2c4"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "laeufer-f5"
+      ]
+    },
+    {
+      "id": "damenfluegel-a4",
+      "titel": "Platz am Damenflügel",
+      "merksatz": "Steht der Läufer auf b6, jag ihn mit a4 und a5.",
+      "text": "Der Springer b3 deckt das Feld a5. So gewinnst du Platz und Zeit.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "c8f5",
+        "g1f3",
+        "e7e6",
+        "f1e2",
+        "f8b4",
+        "c2c3",
+        "b4a5",
+        "e1g1",
+        "g8e7",
+        "b1d2",
+        "e8g8",
+        "d2b3",
+        "a5b6"
+      ],
+      "pfeile": [
+        "a2a4"
+      ],
+      "ringe": [
+        "b6"
+      ],
+      "varianten": [
+        "laeufer-f5"
+      ]
+    },
+    {
+      "id": "turm-e1",
+      "titel": "Den Bauern e5 festhalten",
+      "merksatz": "Greift ein Springer von g6 deinen Bauern e5 an, deck ihn mit dem Turm e1.",
+      "text": "Der Turm steht dann hinter e5 und hält die Bauernkette fest.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "e7e6",
+        "g1f3",
+        "c6c5",
+        "c2c3",
+        "b8c6",
+        "f1d3",
+        "g8e7",
+        "e1g1",
+        "e7g6"
+      ],
+      "pfeile": [
+        "f1e1"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "e-bauer-sofort"
+      ]
+    },
+    {
+      "id": "springer-c3",
+      "titel": "Nach cxd4 kommt der Springer",
+      "merksatz": "Ist die c-Linie nach cxd4 offen, gehört der Springer nach c3.",
+      "text": "Von dort greift er den Bauern d5 an und hält das Feld e4.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "e7e6",
+        "g1f3",
+        "c6c5",
+        "c2c3",
+        "b8c6",
+        "f1d3",
+        "d8b6",
+        "e1g1",
+        "c5d4",
+        "c3d4",
+        "c8d7"
+      ],
+      "pfeile": [
+        "b1c3"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "e-bauer-sofort"
+      ]
+    },
+    {
+      "id": "dxc5-b4",
+      "titel": "Nimm auf c5, dann b4",
+      "merksatz": "Statt d4 immer weiter zu decken, nimm auf c5 und folge mit b4.",
+      "text": "So gewinnst du Platz am Damenflügel, und dein Bauer e5 bleibt stehen.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "e7e6",
+        "g1f3",
+        "c6c5",
+        "c2c3",
+        "b8c6",
+        "f1e2",
+        "d8b6",
+        "e1g1",
+        "c8d7"
+      ],
+      "pfeile": [
+        "d4c5"
+      ],
+      "ringe": [
+        "c5"
+      ],
+      "varianten": [
+        "e-bauer-sofort"
+      ]
+    },
+    {
+      "id": "springer-d4",
+      "titel": "Der Springer auf d4",
+      "merksatz": "Stell den Springer nach d4: Er greift den Läufer f5 und den Bauern c6 an.",
+      "text": "Danach hält b4 den Mehrbauern c5 fest.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "c6c5",
+        "d4c5",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5c6",
+        "b7c6",
+        "c2c3",
+        "c8f5",
+        "c1e3",
+        "e7e6",
+        "g1f3",
+        "g8e7",
+        "e1g1",
+        "e7g6"
+      ],
+      "pfeile": [
+        "f3d4"
+      ],
+      "ringe": [
+        "f5",
+        "c6"
+      ],
+      "varianten": [
+        "c-bauer-sofort"
+      ]
+    },
+    {
+      "id": "mehrbauer-b4",
+      "titel": "Den Mehrbauern halten",
+      "merksatz": "Halte den Mehrbauern c5 mit b4 fest.",
+      "text": "Der Läufer a4 fesselt weiter den Springer c6. Danach kommen Sc3 und Le3.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "c6c5",
+        "d4c5",
+        "b8c6",
+        "f1b5",
+        "c8f5",
+        "g1f3",
+        "e7e6",
+        "f3d4",
+        "g8e7",
+        "e1g1",
+        "a7a6",
+        "b5a4",
+        "d8c7"
+      ],
+      "pfeile": [
+        "b2b4"
+      ],
+      "ringe": [
+        "c5"
+      ],
+      "varianten": [
+        "c-bauer-sofort"
+      ]
+    },
+    {
+      "id": "springer-e5",
+      "titel": "Der Springer auf e5",
+      "merksatz": "Nach fxe5 steht dein Springer stark auf e5. Halte ihn mit dem Bauern d4.",
+      "text": "c3 stützt d4, dann kommt der zweite Springer über d2 ins Spiel.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "f7f6",
+        "g1f3",
+        "f6e5",
+        "f3e5",
+        "g8f6",
+        "f1d3",
+        "e7e6",
+        "e1g1",
+        "f8d6"
+      ],
+      "pfeile": [
+        "c2c3",
+        "b1d2"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "vorstoss-allgemein"
+      ]
+    },
+    {
+      "id": "damenschach-h5",
+      "titel": "Damenschach auf h5",
+      "merksatz": "Fehlt der f-Bauer, schau nach Damenschach auf h5.",
+      "text": "Schwarz bleibt nur g6 oder ein Königszug. Nach g6 zielt auch dein Läufer d3 auf g6.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "f7f6",
+        "g1f3",
+        "f6e5",
+        "f3e5",
+        "b8d7",
+        "f1d3",
+        "d7e5",
+        "d4e5",
+        "e7e6"
+      ],
+      "pfeile": [
+        "d1h5"
+      ],
+      "ringe": [
+        "e8"
+      ],
+      "varianten": [
+        "vorstoss-allgemein"
+      ]
+    },
+    {
+      "id": "c4-gegen-f6",
+      "titel": "Die Mitte mit c4 angreifen",
+      "merksatz": "Steht der König noch in der Mitte, greif d5 mit c4 an.",
+      "text": "Nimmt Schwarz auf c4, schlägt dein Läufer e2 zurück. Nach fxe5 nimmst du mit dem d-Bauern.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "f7f6",
+        "g1f3",
+        "c8g4",
+        "f1e2",
+        "e7e6",
+        "e1g1",
+        "b8d7"
+      ],
+      "pfeile": [
+        "c2c4"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "vorstoss-allgemein"
       ]
     }
   ]

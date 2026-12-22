@@ -75,6 +75,15 @@
           "b1c3",
           "g8f6",
           "c4d5"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "e2e3",
+          "g8f6",
+          "c4d5"
         ]
       ],
       "worum": "Weiß tauscht auf d5, du schlägst mit dem e-Bauern zurück. Jetzt hat dein heller Läufer auf c8 freie Bahn.",
@@ -101,6 +110,15 @@
           "c2c4",
           "e7e6",
           "b1c3",
+          "g8f6",
+          "a2a3"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "e2e3",
           "g8f6",
           "a2a3"
         ]
@@ -161,6 +179,32 @@
       "ziel": "Bring deinen Springer nach f6 und deck d5. Danach folgen dein Läufer nach e7 und die kurze Rochade.",
       "gegner": "Weiß will mit dem Läufer nach g5 deinen Springer f6 fesseln.",
       "falle": "Steht der weiße Läufer auf g5, zieh deinen Springer f6 nicht weg: Sonst schlägt der Läufer deine Dame auf d8."
+    },
+    {
+      "id": "c5-vorstoss",
+      "name": "Weiß schiebt den c-Bauern nach c5",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "c4c5"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "e2e3",
+          "g8f6",
+          "c4c5"
+        ]
+      ],
+      "worum": "Weiß tauscht nicht auf d5, sondern schiebt den c-Bauern nach c5. So nimmt er dir Platz am Damenflügel.",
+      "ziel": "Greif den Bauern c5 mit b6 an. Stützt Weiß ihn mit b4, greifst du mit a5 die Stütze an.",
+      "gegner": "Weiß will die Bauern auf b4 und c5 halten und deinen Damenflügel einengen.",
+      "falle": "Nimm nicht zu früh auf c5, solange Weiß mit dem b-Bauern zurückschlagen kann: Dann steht seine Kette wieder. Erst a5, dann tauschen."
     }
   ],
   "landkarte": [
@@ -186,6 +230,11 @@
           "zug": "c4d5",
           "san": "3.cxd5",
           "variante": "abtausch-d5"
+        },
+        {
+          "zug": "c4c5",
+          "san": "3.c5",
+          "variante": "c5-vorstoss"
         }
       ]
     },
@@ -275,6 +324,610 @@
           "san": "5.e3",
           "variante": "laeufer-g5"
         }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "lasker-tausch",
+      "titel": "Tauschen schafft Platz",
+      "merksatz": "Sf6 nach e4: Jetzt greift dein Läufer e7 den Läufer h4 an.",
+      "text": "Nach den Tauschen hast du mehr Raum für deine übrigen Figuren.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7",
+        "e2e3",
+        "e8g8",
+        "g1f3",
+        "h7h6",
+        "g5h4"
+      ],
+      "pfeile": [
+        "f6e4"
+      ],
+      "ringe": [
+        "e4",
+        "h4"
+      ],
+      "varianten": [
+        "laeufer-g5"
+      ]
+    },
+    {
+      "id": "laeuferpaar-c5",
+      "titel": "Zwei Läufer, offene Mitte",
+      "merksatz": "Nach Lxf6 hast du zwei Läufer: Öffne mit c5 die Mitte für sie.",
+      "text": "Dein Läufer f6 zielt schon auf d4, c5 greift d4 ein zweites Mal an.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7",
+        "e2e3",
+        "e8g8",
+        "g1f3",
+        "h7h6",
+        "g5f6",
+        "e7f6",
+        "d1c2"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "laeufer-g5"
+      ]
+    },
+    {
+      "id": "c6-e5",
+      "titel": "Erst c6, dann e5",
+      "merksatz": "Stütz d5 mit c6 und bereite e5 vor.",
+      "text": "Der Bauernzug e5 öffnet deinem Läufer c8 den Weg.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7",
+        "e2e3",
+        "e8g8",
+        "g1f3",
+        "h7h6",
+        "g5f6",
+        "e7f6",
+        "a1c1"
+      ],
+      "pfeile": [
+        "c7c6"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "laeufer-g5"
+      ]
+    },
+    {
+      "id": "b7-c5",
+      "titel": "Der Hebel c5",
+      "merksatz": "Stehen alle Figuren, kommt c5 gegen die Mitte.",
+      "text": "c5 greift d4 an. Nach einem Tausch in der Mitte bekommen deine Türme offene Linien.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7",
+        "g1f3",
+        "h7h6",
+        "g5h4",
+        "e8g8",
+        "e2e3",
+        "b7b6",
+        "f1d3",
+        "c8b7",
+        "e1g1",
+        "b8d7",
+        "d1e2"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "laeufer-b7"
+      ]
+    },
+    {
+      "id": "zwei-bauern",
+      "titel": "Zwei Bauern in der Mitte",
+      "merksatz": "Mit c5 stellst du zwei Bauern nebeneinander auf c5 und d5.",
+      "text": "c5 greift d4 an und nimmt Weiß Platz. Deck die beiden Bauern mit Figuren.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7",
+        "g1f3",
+        "h7h6",
+        "g5h4",
+        "e8g8",
+        "e2e3",
+        "b7b6",
+        "c4d5",
+        "f6d5",
+        "h4e7",
+        "d8e7",
+        "c3d5",
+        "e6d5",
+        "a1c1",
+        "c8e6",
+        "d1a4"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "c5",
+        "d5"
+      ],
+      "varianten": [
+        "laeufer-b7"
+      ]
+    },
+    {
+      "id": "a5-bremse",
+      "titel": "Bremse am Damenflügel",
+      "merksatz": "Weiß will mit dem b-Bauern vorrücken: Halt ihn mit a5 auf.",
+      "text": "Der Bauer a5 greift das Feld b4 an, so kommt der weiße b-Bauer schwerer nach vorn.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c4d5",
+        "e6d5",
+        "c1g5",
+        "c7c6",
+        "e2e3",
+        "f8e7",
+        "f1d3",
+        "b8d7",
+        "d1c2",
+        "e8g8",
+        "g1f3",
+        "f8e8",
+        "e1g1"
+      ],
+      "pfeile": [
+        "a7a5"
+      ],
+      "ringe": [
+        "b4"
+      ],
+      "varianten": [
+        "abtausch-d5"
+      ]
+    },
+    {
+      "id": "springer-g6",
+      "titel": "Der Springer zum König",
+      "merksatz": "Über f8 kommt der Springer nach g6.",
+      "text": "Dort schützt er deinen König und schaut auf die Felder e5, f4 und h4.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c4d5",
+        "e6d5",
+        "c1g5",
+        "c7c6",
+        "e2e3",
+        "f8e7",
+        "f1d3",
+        "b8d7",
+        "d1c2",
+        "e8g8",
+        "g1f3",
+        "f8e8",
+        "e1g1",
+        "d7f8",
+        "a1b1"
+      ],
+      "pfeile": [
+        "f8g6"
+      ],
+      "ringe": [
+        "g6"
+      ],
+      "varianten": [
+        "abtausch-d5"
+      ]
+    },
+    {
+      "id": "ld6-entwickeln",
+      "titel": "Der Läufer ist schon draußen",
+      "merksatz": "Dein Läufer steht auf f5, vor deinen Bauern: genau richtig.",
+      "text": "Jetzt bringt Ld6 den zweiten Läufer raus, danach rochierst du kurz.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "c4d5",
+        "e6d5",
+        "b1c3",
+        "c7c6",
+        "g1f3",
+        "c8f5",
+        "e2e3",
+        "g8f6",
+        "f1e2"
+      ],
+      "pfeile": [
+        "f8d6"
+      ],
+      "ringe": [],
+      "varianten": [
+        "abtausch-d5"
+      ]
+    },
+    {
+      "id": "lf5-nach-tausch",
+      "titel": "Auch der helle Läufer raus",
+      "merksatz": "Nach dem Läufertausch auf d6: Stell den hellen Läufer nach f5.",
+      "text": "Von dort schaut er bis b1. Danach folgen Springer und Rochade.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "c4d5",
+        "e6d5",
+        "b1c3",
+        "c7c6",
+        "c1f4",
+        "f8d6",
+        "f4d6",
+        "d8d6",
+        "e2e3"
+      ],
+      "pfeile": [
+        "c8f5"
+      ],
+      "ringe": [
+        "f5"
+      ],
+      "varianten": [
+        "abtausch-d5"
+      ]
+    },
+    {
+      "id": "b5-lb7",
+      "titel": "Läufer auf die lange Diagonale",
+      "merksatz": "Nach b5 gehört dein Läufer nach b7.",
+      "text": "Dort schaut er über d5 und e4 bis zum Springer f3. Danach kommen Sbd7 und c5.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "e2e3",
+        "f8e7",
+        "g1f3",
+        "e8g8",
+        "f1d3",
+        "d5c4",
+        "d3c4",
+        "a7a6",
+        "e1g1",
+        "b7b5",
+        "c4d3"
+      ],
+      "pfeile": [
+        "c8b7"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "springer-zuerst"
+      ]
+    },
+    {
+      "id": "c5-fertig",
+      "titel": "Alles bereit für c5",
+      "merksatz": "Alle Figuren draußen? Dann c5 gegen den Bauern d4.",
+      "text": "Tauscht Weiß auf c5, bekommen deine Türme die offene c-Linie.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "g1f3",
+        "f8e7",
+        "c1f4",
+        "e8g8",
+        "e2e3",
+        "b8d7",
+        "f1d3",
+        "d5c4",
+        "d3c4",
+        "a7a6",
+        "e1g1",
+        "b7b5",
+        "c4d3",
+        "c8b7",
+        "d1e2"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "springer-zuerst"
+      ]
+    },
+    {
+      "id": "bf4-sc6",
+      "titel": "Läufer c5, Springer c6",
+      "merksatz": "Nach c5 und dem Tausch steht dein Läufer aktiv auf c5.",
+      "text": "Jetzt kommt Sc6: Er entwickelt sich und schaut auf d4 und e5.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1f4",
+        "f8e7",
+        "e2e3",
+        "e8g8",
+        "g1f3",
+        "c7c5",
+        "d4c5",
+        "e7c5",
+        "d1c2"
+      ],
+      "pfeile": [
+        "b8c6"
+      ],
+      "ringe": [
+        "d4",
+        "e5"
+      ],
+      "varianten": [
+        "ruhige-systeme"
+      ]
+    },
+    {
+      "id": "da5-fessel",
+      "titel": "Die Dame fesselt",
+      "merksatz": "Dame nach a5: Sie fesselt den Springer c3 an den König e1.",
+      "text": "Solange die Fessel steht, darf der Springer c3 nicht wegziehen.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1f4",
+        "f8e7",
+        "e2e3",
+        "e8g8",
+        "g1f3",
+        "c7c5",
+        "d4c5",
+        "e7c5",
+        "d1c2",
+        "b8c6",
+        "a2a3"
+      ],
+      "pfeile": [
+        "d8a5"
+      ],
+      "ringe": [
+        "c3"
+      ],
+      "varianten": [
+        "ruhige-systeme"
+      ]
+    },
+    {
+      "id": "dxc4-c5",
+      "titel": "Erst nehmen, dann c5",
+      "merksatz": "Der Läufer hat zweimal gezogen – jetzt greift c5 die Mitte an.",
+      "text": "Tauscht Weiß auf c5, nimmt dein Läufer e7 zurück und steht aktiv.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "g1f3",
+        "f8e7",
+        "e2e3",
+        "e8g8",
+        "f1d3",
+        "d5c4",
+        "d3c4"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "springer-zuerst",
+        "ruhige-systeme"
+      ]
+    },
+    {
+      "id": "sbd7-hebel",
+      "titel": "Erst Sbd7",
+      "merksatz": "Erst Sbd7: Der Springer deckt c5 und e5.",
+      "text": "So bereitest du einen Hebel mit c5 oder e5 vor, der deine Stellung befreit.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "g1f3",
+        "g8f6",
+        "g2g3",
+        "f8b4",
+        "c1d2",
+        "b4e7",
+        "f1g2",
+        "e8g8",
+        "e1g1",
+        "c7c6",
+        "d1c2"
+      ],
+      "pfeile": [
+        "b8d7"
+      ],
+      "ringe": [
+        "c5",
+        "e5"
+      ],
+      "varianten": [
+        "laeufer-g2"
+      ]
+    },
+    {
+      "id": "b6-lb7",
+      "titel": "Gegenläufer auf b7",
+      "merksatz": "b6 und Lb7: Dein Läufer kommt auf dieselbe Diagonale wie der Läufer g2.",
+      "text": "Später kommt c5: Dann steht der c-Bauer nicht mehr vor deinem Läufer.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "g1f3",
+        "g8f6",
+        "g2g3",
+        "f8b4",
+        "c1d2",
+        "b4e7",
+        "f1g2",
+        "e8g8",
+        "e1g1",
+        "c7c6",
+        "d1c2",
+        "b8d7",
+        "d2f4"
+      ],
+      "pfeile": [
+        "b7b6"
+      ],
+      "ringe": [
+        "b7"
+      ],
+      "varianten": [
+        "laeufer-g2"
+      ]
+    },
+    {
+      "id": "kette-gesprengt",
+      "titel": "Den Bauern einsammeln",
+      "merksatz": "Ist die Kette gesprengt, hol dir den Bauern c5 mit dem Läufer.",
+      "text": "Lxc5 gewinnt einen Bauern und entwickelt den Läufer. Danach rochierst du.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "e2e3",
+        "g8f6",
+        "c4c5",
+        "b7b6",
+        "b2b4",
+        "a7a5",
+        "b4b5",
+        "b6c5",
+        "d4c5"
+      ],
+      "pfeile": [
+        "f8c5"
+      ],
+      "ringe": [
+        "c5"
+      ],
+      "varianten": [
+        "c5-vorstoss"
+      ]
+    },
+    {
+      "id": "sa6-doppel",
+      "titel": "Doppelangriff mit dem Springer",
+      "merksatz": "Ein Springerzug, der zwei Ziele angreift, ist doppelt stark.",
+      "text": "Sa6 greift den Läufer b4 an, der keinen Schutz hat, und dazu den Bauern c5.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "c4c5",
+        "g8f6",
+        "b1c3",
+        "b7b6",
+        "b2b4",
+        "a7a5",
+        "c1a3",
+        "a5b4",
+        "a3b4"
+      ],
+      "pfeile": [
+        "b8a6"
+      ],
+      "ringe": [
+        "b4",
+        "c5"
+      ],
+      "varianten": [
+        "c5-vorstoss"
       ]
     }
   ]

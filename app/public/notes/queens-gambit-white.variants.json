@@ -236,5 +236,639 @@
         }
       ]
     }
+  ],
+  "mittelspiel": [
+    {
+      "id": "einzelbauer-d4",
+      "titel": "Aktive Figuren",
+      "merksatz": "Mit dem einzelnen Bauern d4 brauchst du aktive Figuren.",
+      "text": "Te1 holt den Turm ins Spiel, danach springt der Springer nach e5. Der Bauer d4 stützt ihn dort.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "c7c5",
+        "e1g1",
+        "c5d4",
+        "e3d4",
+        "f8e7",
+        "b1c3",
+        "e8g8"
+      ],
+      "pfeile": [
+        "f1e1",
+        "f3e5"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "angenommen"
+      ]
+    },
+    {
+      "id": "a4-bremst-b5",
+      "titel": "a4 bremst b5",
+      "merksatz": "Halte den b-Bauern auf: a4 macht den Vorstoß b5 schwer.",
+      "text": "Dann jagt Schwarz deinen Läufer c4 nicht so leicht mit dem b-Bauern.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "c7c5",
+        "e1g1",
+        "a7a6"
+      ],
+      "pfeile": [
+        "a2a4"
+      ],
+      "ringe": [
+        "b5"
+      ],
+      "varianten": [
+        "angenommen"
+      ]
+    },
+    {
+      "id": "db3-b7",
+      "titel": "Die Dame gegen b7",
+      "merksatz": "Hat der Läufer c8 den Damenflügel verlassen, greif mit Db3 b7 an.",
+      "text": "Mit dem Läufer c4 davor drückt sie zudem auf e6.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3",
+        "g8f6",
+        "e2e3",
+        "c8g4",
+        "f1c4",
+        "e7e6",
+        "h2h3",
+        "g4h5",
+        "b1c3",
+        "b8d7"
+      ],
+      "pfeile": [
+        "d1b3"
+      ],
+      "ringe": [
+        "b7"
+      ],
+      "varianten": [
+        "angenommen"
+      ]
+    },
+    {
+      "id": "keil-d5",
+      "titel": "Der Keil auf d5",
+      "merksatz": "Dein Bauer d5 nimmt Schwarz die Felder c6 und e6.",
+      "text": "Bring erst den König in Sicherheit. Dann folgen Sc3 und Te1, der Turm auf die offene e-Linie.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3",
+        "b8c6",
+        "d4d5",
+        "c6b8",
+        "e2e4",
+        "e7e6",
+        "f1c4",
+        "e6d5",
+        "e4d5",
+        "g8f6"
+      ],
+      "pfeile": [
+        "e1g1"
+      ],
+      "ringe": [
+        "c6",
+        "e6"
+      ],
+      "varianten": [
+        "angenommen-springer-c6"
+      ]
+    },
+    {
+      "id": "c4-zurueck",
+      "titel": "Den Bauern zurückholen",
+      "merksatz": "Ist die Mitte gedeckt, hol dir den Bauern c4 mit dem Läufer zurück.",
+      "text": "Mit d4 und e4 hast du die große Mitte, und der Läufer kommt dabei ins Spiel.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3",
+        "b8c6",
+        "e2e4",
+        "c8g4",
+        "c1e3",
+        "g8f6",
+        "b1c3",
+        "e7e6"
+      ],
+      "pfeile": [
+        "f1c4"
+      ],
+      "ringe": [
+        "c4"
+      ],
+      "varianten": [
+        "angenommen-springer-c6"
+      ]
+    },
+    {
+      "id": "b3-kette",
+      "titel": "Die Kette knacken",
+      "merksatz": "Hält ein Bauer b5 den Bauern c4, greif c4 mit b3 an.",
+      "text": "Nach dem Tausch steht b5 allein da und wird zum Ziel für deine Figuren.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3",
+        "b7b5",
+        "a2a4",
+        "c7c6",
+        "e2e3",
+        "e7e6",
+        "a4b5",
+        "c6b5"
+      ],
+      "pfeile": [
+        "b2b3"
+      ],
+      "ringe": [
+        "c4",
+        "b5"
+      ],
+      "varianten": [
+        "angenommen-b-bauer"
+      ]
+    },
+    {
+      "id": "e5-raum",
+      "titel": "Mitte vorschieben",
+      "merksatz": "Mit d4 und e4 bist du stark: e5 vertreibt den Springer f6.",
+      "text": "Der Bauer d4 stützt e5, und Schwarz hat weniger Platz für seine Figuren.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "d5c4",
+        "g1f3",
+        "b7b5",
+        "a2a4",
+        "b5b4",
+        "e2e4",
+        "e7e6",
+        "f1c4",
+        "g8f6"
+      ],
+      "pfeile": [
+        "e4e5"
+      ],
+      "ringe": [
+        "e5",
+        "f6"
+      ],
+      "varianten": [
+        "angenommen-b-bauer"
+      ]
+    },
+    {
+      "id": "c-linie",
+      "titel": "Turm auf die c-Linie",
+      "merksatz": "Schwarz will mit c5 Luft holen: Stell den Turm schon auf c1.",
+      "text": "Öffnet sich die c-Linie, steht dein Turm gleich richtig.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7",
+        "e2e3",
+        "e8g8",
+        "g1f3",
+        "b8d7"
+      ],
+      "pfeile": [
+        "a1c1"
+      ],
+      "ringe": [
+        "c7"
+      ],
+      "varianten": [
+        "abgelehnt-e6"
+      ]
+    },
+    {
+      "id": "mittelstoss-e4",
+      "titel": "Der Stoß e4",
+      "merksatz": "Sind deine Figuren draußen, ist e4 dein großer Mittelstoß.",
+      "text": "Der Läufer d3 und der Springer c3 stützen das Feld e4.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "c7c6",
+        "e2e3",
+        "g8f6",
+        "g1f3",
+        "b8d7",
+        "f1d3",
+        "d5c4",
+        "d3c4",
+        "b7b5",
+        "c4d3",
+        "c8b7",
+        "e1g1",
+        "a7a6"
+      ],
+      "pfeile": [
+        "e3e4"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "abgelehnt-e6"
+      ]
+    },
+    {
+      "id": "b-bauer-vor",
+      "titel": "Angriff mit dem b-Bauern",
+      "merksatz": "Mit dem Turm auf b1 bereitest du b4 und b5 vor.",
+      "text": "Trifft b5 später auf c6, bekommt Schwarz oft einen schwachen c-Bauern.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c4d5",
+        "e6d5",
+        "c1g5",
+        "c7c6",
+        "e2e3",
+        "f8e7",
+        "f1d3",
+        "e8g8",
+        "d1c2",
+        "b8d7",
+        "g1f3",
+        "f8e8",
+        "e1g1",
+        "d7f8"
+      ],
+      "pfeile": [
+        "a1b1"
+      ],
+      "ringe": [
+        "b5",
+        "c6"
+      ],
+      "varianten": [
+        "abtausch-d5"
+      ]
+    },
+    {
+      "id": "mitte-decken",
+      "titel": "Die große Mitte halten",
+      "merksatz": "Springer c6 und Dame d8 greifen d4 an: Le3 deckt ihn ein zweites Mal.",
+      "text": "Danach halten deine Bauern d4 und e4 die Mitte.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c4d5",
+        "f6d5",
+        "e2e4",
+        "d5c3",
+        "b2c3",
+        "f8e7",
+        "g1f3",
+        "e8g8",
+        "f1d3",
+        "c7c5",
+        "e1g1",
+        "c5d4",
+        "c3d4",
+        "b8c6"
+      ],
+      "pfeile": [
+        "c1e3"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "abtausch-d5"
+      ]
+    },
+    {
+      "id": "waechter-f6",
+      "titel": "Den Wächter angreifen",
+      "merksatz": "Der Bauer d5 steht allein: Greif seinen Verteidiger an.",
+      "text": "Lg5 greift den Springer f6 an, der d5 deckt.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "c7c5",
+        "c4d5",
+        "e6d5",
+        "g1f3",
+        "b8c6",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "f8e7",
+        "e1g1",
+        "e8g8"
+      ],
+      "pfeile": [
+        "c1g5"
+      ],
+      "ringe": [
+        "f6",
+        "d5"
+      ],
+      "varianten": [
+        "gegenstoss-c5"
+      ]
+    },
+    {
+      "id": "dxc5-einzelbauer",
+      "titel": "Tausch auf c5",
+      "merksatz": "Tausch auf c5: Dann bleibt Schwarz ein einzelner Bauer auf d5.",
+      "text": "Springer c3 und später ein Turm auf d1 greifen ihn an.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "c7c5",
+        "c4d5",
+        "e6d5",
+        "g1f3",
+        "b8c6",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "f8e7",
+        "e1g1",
+        "e8g8"
+      ],
+      "pfeile": [
+        "d4c5"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "gegenstoss-c5"
+      ]
+    },
+    {
+      "id": "slawisch-db3",
+      "titel": "Zwei Ziele für die Dame",
+      "merksatz": "Ist der Läufer c8 weg, ist b7 ein Ziel: Db3 greift ihn an.",
+      "text": "Zugleich schaut die Dame auf d5 – zwei Ziele auf einmal.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "b1c3",
+        "c8f5",
+        "c4d5",
+        "c6d5"
+      ],
+      "pfeile": [
+        "d1b3"
+      ],
+      "ringe": [
+        "b7",
+        "d5"
+      ],
+      "varianten": [
+        "slawisch-c6"
+      ]
+    },
+    {
+      "id": "sh4-laeufer",
+      "titel": "Jagd auf den Läufer f5",
+      "merksatz": "Steht der Läufer auf f5, greif ihn mit dem Springer von h4 an.",
+      "text": "Tauschst du ihn ab, hast du zwei Läufer gegen Läufer und Springer.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "e2e3",
+        "c8f5",
+        "b1c3",
+        "e7e6"
+      ],
+      "pfeile": [
+        "f3h4"
+      ],
+      "ringe": [
+        "f5"
+      ],
+      "varianten": [
+        "slawisch-c6"
+      ]
+    },
+    {
+      "id": "de2-e4",
+      "titel": "Dame e2, dann e4",
+      "merksatz": "Bereite mit Dame e2 und Turm d1 den Stoß e4 vor.",
+      "text": "e4 greift dann den Läufer f5 an und gibt dir die Mitte.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "b1c3",
+        "d5c4",
+        "a2a4",
+        "c8f5",
+        "e2e3",
+        "e7e6",
+        "f1c4",
+        "f8b4",
+        "e1g1",
+        "e8g8"
+      ],
+      "pfeile": [
+        "d1e2"
+      ],
+      "ringe": [
+        "e4",
+        "f5"
+      ],
+      "varianten": [
+        "slawisch-c6"
+      ]
+    },
+    {
+      "id": "e5-h7",
+      "titel": "e5 und der Punkt h7",
+      "merksatz": "Vertreib den Springer f6 mit e5: Dann zielt dein Läufer d3 auf h7.",
+      "text": "Ohne den Springer hat h7 einen Verteidiger weniger.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "g8f6",
+        "c4d5",
+        "f6d5",
+        "e2e4",
+        "d5f6",
+        "b1c3",
+        "e7e6",
+        "g1f3",
+        "f8b4",
+        "f1d3",
+        "e8g8"
+      ],
+      "pfeile": [
+        "e4e5"
+      ],
+      "ringe": [
+        "h7"
+      ],
+      "varianten": [
+        "springer-f6"
+      ]
+    },
+    {
+      "id": "sf3-e5",
+      "titel": "Bauer e5 ohne Schutz",
+      "merksatz": "Mit dem Bauern d5 hast du Platz: Sf3 greift den Bauern e5 an.",
+      "text": "Keine schwarze Figur deckt e5 im Moment.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "g8f6",
+        "c4d5",
+        "f6d5",
+        "e2e4",
+        "d5b6",
+        "b1c3",
+        "b8c6",
+        "c1e3",
+        "e7e5",
+        "d4d5",
+        "c6e7"
+      ],
+      "pfeile": [
+        "g1f3"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "springer-f6"
+      ]
+    },
+    {
+      "id": "erst-rochade",
+      "titel": "Erst der König",
+      "merksatz": "Du hast die große Mitte: Bring erst den König in Sicherheit.",
+      "text": "Danach kannst du mit e5 den Springer f6 vertreiben.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "g8f6",
+        "c4d5",
+        "d8d5",
+        "b1c3",
+        "d5d8",
+        "g1f3",
+        "e7e6",
+        "e2e4",
+        "f8e7",
+        "f1d3",
+        "e8g8"
+      ],
+      "pfeile": [
+        "e1g1"
+      ],
+      "ringe": [],
+      "varianten": [
+        "springer-f6"
+      ]
+    },
+    {
+      "id": "dame-b7",
+      "titel": "Die Dame gegen b7",
+      "merksatz": "Der Läufer g4 ist weit weg: Db3 greift den Bauern b7 an.",
+      "text": "Die schwarze Dame steht auf a5 und hilft dort nicht.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "g8f6",
+        "c4d5",
+        "d8d5",
+        "b1c3",
+        "d5a5",
+        "c1d2",
+        "c7c6",
+        "e2e4",
+        "c8g4",
+        "g1f3",
+        "e7e6"
+      ],
+      "pfeile": [
+        "d1b3"
+      ],
+      "ringe": [
+        "b7"
+      ],
+      "varianten": [
+        "springer-f6"
+      ]
+    }
   ]
 }

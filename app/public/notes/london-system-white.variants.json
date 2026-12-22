@@ -37,5 +37,164 @@
       "falle": "Hier gibt es keine echte Falle. Wichtig ist, dass d4 gedeckt bleibt: Greift Schwarz ihn mit dem c-Bauern an, stützt du ihn mit deinem c-Bauern."
     }
   ],
-  "landkarte": []
+  "landkarte": [],
+  "mittelspiel": [
+    {
+      "id": "se5-druck",
+      "titel": "Springer auf e5",
+      "merksatz": "Fesselt dein Läufer b5 den Springer c6, spring mit Se5 dazu.",
+      "text": "Se5 greift den Springer c6 an und zielt auf f7.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c1f4",
+        "b8c6",
+        "e2e3",
+        "g8f6",
+        "g1f3",
+        "c8f5",
+        "f1b5",
+        "e7e6"
+      ],
+      "pfeile": [
+        "f3e5"
+      ],
+      "ringe": [
+        "c6",
+        "f7"
+      ],
+      "varianten": [
+        "grundaufbau"
+      ]
+    },
+    {
+      "id": "ld3-tausch",
+      "titel": "Läufer nach d3",
+      "merksatz": "Gegen den Läufer f5 gehört dein Läufer nach d3.",
+      "text": "Tauscht Schwarz, schlägst du mit der Dame zurück und rochierst.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c1f4",
+        "b8c6",
+        "e2e3",
+        "c8f5",
+        "g1f3",
+        "a7a6",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "c4d5",
+        "e6d5"
+      ],
+      "pfeile": [
+        "f1d3"
+      ],
+      "ringe": [],
+      "varianten": [
+        "grundaufbau"
+      ]
+    },
+    {
+      "id": "h-linie",
+      "titel": "Turm h1 drückt auf h7",
+      "merksatz": "Nach hxg3 zielt dein Turm h1 direkt auf den Bauern h7.",
+      "text": "Se5 nimmt zusätzlich c6 und f7 ins Visier.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c1f4",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "g1f3",
+        "f8d6",
+        "f4g3",
+        "d6g3",
+        "h2g3",
+        "e8g8",
+        "f1d3",
+        "c7c5",
+        "c2c3",
+        "b8c6"
+      ],
+      "pfeile": [
+        "f3e5"
+      ],
+      "ringe": [
+        "h7",
+        "c6",
+        "f7"
+      ],
+      "varianten": [
+        "laeufer-d6"
+      ]
+    },
+    {
+      "id": "bd3-entwickeln",
+      "titel": "Läufer d3 deckt e4",
+      "merksatz": "Gegen c5 ziehst du c3 und stellst den Läufer nach d3.",
+      "text": "Von d3 deckt er e4 und macht den Weg zur Rochade frei.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c1f4",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "g1f3",
+        "f8d6",
+        "f4g3",
+        "c7c5",
+        "c2c3",
+        "b8c6",
+        "b1d2",
+        "e8g8"
+      ],
+      "pfeile": [
+        "f1d3"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "laeufer-d6"
+      ]
+    },
+    {
+      "id": "e4-durchbruch",
+      "titel": "e4 greift d5 an",
+      "merksatz": "Steht dein Läufer d3 und der Springer d2, greif d5 mit e4 an.",
+      "text": "Der Bauer auf e4 ist doppelt gedeckt und steht stark im Zentrum.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c1f4",
+        "g8f6",
+        "e2e3",
+        "c7c5",
+        "c2c3",
+        "b8c6",
+        "b1d2",
+        "e7e6",
+        "g1f3",
+        "f8d6",
+        "f4g3",
+        "e8g8",
+        "f1d3",
+        "b7b6"
+      ],
+      "pfeile": [
+        "e3e4"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "grundaufbau",
+        "laeufer-d6"
+      ]
+    }
+  ]
 }

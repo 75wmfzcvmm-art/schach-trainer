@@ -46,6 +46,39 @@
           "e1g1",
           "g8f6",
           "b1c3"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "e1g1",
+          "g8f6",
+          "d2d3"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "b1c3",
+          "g8f6",
+          "e1g1"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "b1c3",
+          "g8f6",
+          "h2h3"
         ]
       ],
       "worum": "Weiß deckt e4 mit dem d-Bauern und spielt langsam. Beide Seiten entwickeln in Ruhe und rochieren.",
@@ -179,6 +212,28 @@
           "e1g1",
           "g8f6",
           "d2d4"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "c2c3",
+          "g8f6",
+          "e1g1"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "e1g1",
+          "g8f6",
+          "f1e1"
         ]
       ],
       "worum": "Weiß rochiert schnell und öffnet dann die Mitte, auch wenn er dafür einen Bauern hergibt.",
@@ -205,6 +260,44 @@
       "ziel": "Nimm den Bauern mit dem Läufer und zieh ihn nach a5 zurück. Deck e5 mit dem Bauern d6 und entwickle zügig.",
       "gegner": "Weiß will mit dem Läufer auf c4 und der Dame auf b3 deinen schwachen Punkt f7 angreifen.",
       "falle": "Steht die weiße Dame auf b3, deck sofort f7 mit deiner Dame. Sonst schlägt der Läufer dort mit Schach."
+    },
+    {
+      "id": "d4-sofort",
+      "name": "Weiß stößt sofort mit dem d-Bauern vor",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "d2d4"
+        ]
+      ],
+      "worum": "Weiß spielt gleich d4 und greift deinen Läufer an, ohne vorher c3 zu ziehen. Dafür gibt er einen Bauern her.",
+      "ziel": "Nimm den Bauern d4. Schlägt ein weißer Springer auf e5 oder springt er nach g5, deck sofort deinen Punkt f7.",
+      "gegner": "Weiß will mit dem Läufer c4 und einem Springer f7 angreifen, bevor dein König in Sicherheit ist.",
+      "falle": "Nach 4…Sxd4 5.Sxe5 deck f7 mit 5…De7, nicht mit 5…Df6. Sonst schlägt der Läufer mit Schach auf f7, und du verlierst einen Bauern."
+    },
+    {
+      "id": "fruehes-sg5",
+      "name": "Weiß springt zu früh mit dem Springer nach g5",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "f3g5"
+        ]
+      ],
+      "worum": "Weiß spielt 4.Sg5 und zielt auf f7. Aber der Springer auf g5 ist von keiner weißen Figur gedeckt.",
+      "ziel": "Schlag den Springer mit der Dame. Zieht Weiß danach d4, nimm mit der Dame auf g2 und greif den Turm h1 an.",
+      "gegner": "Weiß hofft, dass du nur f7 deckst. Nach dem Schlagen will er mit d4 Linien öffnen und deine Dame jagen.",
+      "falle": "Deck f7 nicht mit 4…Sh6, sonst entgeht dir eine ganze Figur. Nimm einfach den Springer."
     }
   ],
   "landkarte": [
@@ -242,6 +335,16 @@
           "zug": "b2b4",
           "san": "4.b4",
           "variante": "evans-gambit"
+        },
+        {
+          "zug": "d2d4",
+          "san": "4.d4",
+          "variante": "d4-sofort"
+        },
+        {
+          "zug": "f3g5",
+          "san": "4.Sg5",
+          "variante": "fruehes-sg5"
         }
       ]
     },
@@ -266,6 +369,11 @@
           "zug": "d2d4",
           "san": "5.d4",
           "variante": "mitte-c3-d4"
+        },
+        {
+          "zug": "e1g1",
+          "san": "5.O-O",
+          "variante": "rochade-bauernopfer"
         }
       ]
     },
@@ -326,6 +434,16 @@
           "zug": "d2d4",
           "san": "5.d4",
           "variante": "rochade-bauernopfer"
+        },
+        {
+          "zug": "d2d3",
+          "san": "5.d3",
+          "variante": "ruhiger-aufbau"
+        },
+        {
+          "zug": "f1e1",
+          "san": "5.Te1",
+          "variante": "rochade-bauernopfer"
         }
       ]
     },
@@ -350,7 +468,855 @@
           "zug": "f3g5",
           "san": "5.Sg5",
           "variante": "springer-g5"
+        },
+        {
+          "zug": "e1g1",
+          "san": "5.O-O",
+          "variante": "ruhiger-aufbau"
+        },
+        {
+          "zug": "h2h3",
+          "san": "5.h3",
+          "variante": "ruhiger-aufbau"
         }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "le6-tausch",
+      "titel": "Läufertausch auf e6",
+      "merksatz": "Biete mit Le6 den Tausch gegen den Läufer b3 an.",
+      "text": "Nimmt Weiß, schlägst du mit dem f-Bauern zurück: Dann steht dein Turm f8 auf der halboffenen f-Linie.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d3",
+        "d7d6",
+        "e1g1",
+        "e8g8",
+        "f1e1",
+        "a7a6",
+        "c4b3",
+        "c5a7",
+        "h2h3",
+        "h7h6",
+        "b1d2"
+      ],
+      "pfeile": [
+        "c8e6"
+      ],
+      "ringe": [
+        "e6",
+        "b3"
+      ],
+      "varianten": [
+        "ruhiger-aufbau"
+      ]
+    },
+    {
+      "id": "sa5-laeufer",
+      "titel": "Sa5 fragt den Läufer",
+      "merksatz": "Greif den Läufer c4 mit Sa5 an und tausch ihn, wenn er bleibt.",
+      "text": "Geht er nach b3, nimm ihn trotzdem: Dann hast du das Läuferpaar.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d3",
+        "d7d6",
+        "e1g1",
+        "e8g8",
+        "h2h3",
+        "a7a6",
+        "f1e1",
+        "c5a7",
+        "b1d2"
+      ],
+      "pfeile": [
+        "c6a5"
+      ],
+      "ringe": [
+        "c4"
+      ],
+      "varianten": [
+        "ruhiger-aufbau"
+      ]
+    },
+    {
+      "id": "se7-g6",
+      "titel": "Springer nach g6",
+      "merksatz": "Bring den Springer über e7 nach g6.",
+      "text": "Von dort schaut er auf f4 und h4 und hilft am Königsflügel. Der Bauer c7 kann später nach c6 oder c5.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "d2d3",
+        "g8f6",
+        "e1g1",
+        "d7d6",
+        "c2c3",
+        "e8g8",
+        "h2h3",
+        "a7a6",
+        "f1e1",
+        "c5a7",
+        "c4b3",
+        "c6e7",
+        "b1d2"
+      ],
+      "pfeile": [
+        "e7g6"
+      ],
+      "ringe": [
+        "f4",
+        "h4"
+      ],
+      "varianten": [
+        "ruhiger-aufbau"
+      ]
+    },
+    {
+      "id": "se7-tausch",
+      "titel": "Den Springer d5 tauschen",
+      "merksatz": "Steht ein weißer Springer stark auf d5, biete mit Se7 den Tausch an.",
+      "text": "Du hast das Läuferpaar – je offener die Stellung, desto stärker wird es.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "b1c3",
+        "g8f6",
+        "d2d3",
+        "d7d6",
+        "c1g5",
+        "h7h6",
+        "g5f6",
+        "d8f6",
+        "c3d5",
+        "f6d8",
+        "c2c3"
+      ],
+      "pfeile": [
+        "c6e7"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "laeufer-g5-gejagt"
+      ]
+    },
+    {
+      "id": "sd7-fessel",
+      "titel": "Die Fessel auf c6 lösen",
+      "merksatz": "Fesselt Lb5 deinen Springer c6, stell Sd7 dazwischen.",
+      "text": "Dann ist die Fessel weg, und der Springer d7 deckt zusätzlich e5.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "b1c3",
+        "g8f6",
+        "d2d3",
+        "d7d6",
+        "c1g5",
+        "h7h6",
+        "g5h4",
+        "g7g5",
+        "h4g3",
+        "c8g4",
+        "h2h3",
+        "g4h5",
+        "c4b5"
+      ],
+      "pfeile": [
+        "f6d7"
+      ],
+      "ringe": [
+        "c6",
+        "e5"
+      ],
+      "varianten": [
+        "laeufer-g5-gejagt"
+      ]
+    },
+    {
+      "id": "lb4-fessel",
+      "titel": "Den Springer c3 fesseln",
+      "merksatz": "Steht die Dame hinter dem Springer c3, fessle ihn mit Lb4.",
+      "text": "Mit Lxc3 kannst du dann den Verteidiger von d5 und e4 tauschen.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "b1c3",
+        "g8f6",
+        "d2d3",
+        "d7d6",
+        "c1g5",
+        "h7h6",
+        "g5h4",
+        "e8g8",
+        "d1d2"
+      ],
+      "pfeile": [
+        "c5b4"
+      ],
+      "ringe": [
+        "c3"
+      ],
+      "varianten": [
+        "laeufer-g5-gejagt"
+      ]
+    },
+    {
+      "id": "d5-zeit",
+      "titel": "Die Zeit für d5 nutzen",
+      "merksatz": "Ist der Springer nach f3 zurück, nutze die Zeit für d5.",
+      "text": "Weiß hat mit Sg5 und Sf3 zwei Züge gebraucht; d5 greift den Läufer c4 und den Bauern e4 an.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "e1g1",
+        "g8f6",
+        "f3g5",
+        "e8g8",
+        "d2d3",
+        "h7h6",
+        "g5f3"
+      ],
+      "pfeile": [
+        "d7d5"
+      ],
+      "ringe": [
+        "c4",
+        "e4"
+      ],
+      "varianten": [
+        "springer-g5"
+      ]
+    },
+    {
+      "id": "te8-mitte",
+      "titel": "Turm nach e8",
+      "merksatz": "Bring den Turm nach e8: Dort deckt er den Bauern e5.",
+      "text": "So steht er schon richtig, wenn sich die e-Linie öffnet.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "b1c3",
+        "g8f6",
+        "f3g5",
+        "e8g8",
+        "d2d3",
+        "h7h6",
+        "g5f3"
+      ],
+      "pfeile": [
+        "f8e8"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "springer-g5"
+      ]
+    },
+    {
+      "id": "lg4-letzte",
+      "titel": "Die letzte Leichtfigur",
+      "merksatz": "Nach dem Tausch auf d5 bringt Lg4 deine letzte Leichtfigur raus.",
+      "text": "Der Läufer fesselt den Springer f3 an die Dame d1.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "e1g1",
+        "g8f6",
+        "f3g5",
+        "e8g8",
+        "d2d3",
+        "h7h6",
+        "g5f3",
+        "d7d5",
+        "e4d5",
+        "f6d5",
+        "f1e1"
+      ],
+      "pfeile": [
+        "c8g4"
+      ],
+      "ringe": [
+        "f3"
+      ],
+      "varianten": [
+        "springer-g5"
+      ]
+    },
+    {
+      "id": "qd5-zentrum",
+      "titel": "Die Dame in die Mitte",
+      "merksatz": "Mit Dd5 greifst du den Turm e4 an und deckst c4 und e6.",
+      "text": "Du hast einen Bauern mehr; die Dame steht stark in der Mitte.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d4",
+        "e5d4",
+        "c3d4",
+        "c5b4",
+        "b1c3",
+        "f6e4",
+        "e1g1",
+        "b4c3",
+        "b2c3",
+        "d7d5",
+        "c1a3",
+        "d5c4",
+        "f1e1",
+        "c8e6",
+        "e1e4"
+      ],
+      "pfeile": [
+        "d8d5"
+      ],
+      "ringe": [
+        "e4",
+        "c4"
+      ],
+      "varianten": [
+        "mitte-c3-d4"
+      ]
+    },
+    {
+      "id": "moller-rochade",
+      "titel": "Rochade gegen den Angriff",
+      "merksatz": "Der Springer g5 zielt auf f7 und h7: Rochiere sofort.",
+      "text": "Dann deckt der Turm f7, und dein Mehrbauer bleibt.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d4",
+        "e5d4",
+        "c3d4",
+        "c5b4",
+        "b1c3",
+        "f6e4",
+        "e1g1",
+        "b4c3",
+        "d4d5",
+        "c3f6",
+        "f1e1",
+        "c6e7",
+        "e1e4",
+        "d7d6",
+        "c1g5",
+        "f6g5",
+        "f3g5"
+      ],
+      "pfeile": [
+        "e8g8"
+      ],
+      "ringe": [
+        "f7",
+        "h7"
+      ],
+      "varianten": [
+        "mitte-c3-d4"
+      ]
+    },
+    {
+      "id": "sb6-isolani",
+      "titel": "Gegen den einzelnen Bauern",
+      "merksatz": "Greif den Läufer c4 mit Sb6 an.",
+      "text": "Danach kontrollierst du mit Le6 das Feld d5 vor dem einzelnen Bauern d4, dort ist Platz für einen Springer.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d4",
+        "e5d4",
+        "c3d4",
+        "c5b4",
+        "c1d2",
+        "b4d2",
+        "b1d2",
+        "d7d5",
+        "e4d5",
+        "f6d5",
+        "e1g1",
+        "e8g8",
+        "f1e1"
+      ],
+      "pfeile": [
+        "d5b6"
+      ],
+      "ringe": [
+        "c4",
+        "d5"
+      ],
+      "varianten": [
+        "mitte-c3-d4"
+      ]
+    },
+    {
+      "id": "lg4-d4",
+      "titel": "Druck auf d4",
+      "merksatz": "Fessle den Springer f3 mit Lg4: Er verteidigt den Bauern d4.",
+      "text": "d4 wird schon von Sc6 und Lb6 angegriffen.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d4",
+        "e5d4",
+        "e4e5",
+        "d7d5",
+        "c4b5",
+        "f6e4",
+        "c3d4",
+        "c5b6",
+        "e1g1",
+        "e8g8",
+        "b1c3"
+      ],
+      "pfeile": [
+        "c8g4"
+      ],
+      "ringe": [
+        "d4",
+        "f3"
+      ],
+      "varianten": [
+        "vorstoss-e5"
+      ]
+    },
+    {
+      "id": "sxc3-f6",
+      "titel": "Tauschen, dann f6",
+      "merksatz": "Tausch mit Sxc3 und greif danach mit f6 den Bauern e5 an.",
+      "text": "Fällt e5, bekommt dein Turm f8 Platz auf der f-Linie.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c2c3",
+        "g8f6",
+        "d2d4",
+        "e5d4",
+        "e4e5",
+        "d7d5",
+        "c4b5",
+        "f6e4",
+        "c3d4",
+        "c5b6",
+        "b1c3",
+        "e8g8",
+        "c1e3"
+      ],
+      "pfeile": [
+        "e4c3"
+      ],
+      "ringe": [
+        "c3",
+        "e5"
+      ],
+      "varianten": [
+        "vorstoss-e5"
+      ]
+    },
+    {
+      "id": "le6-mehrbauer",
+      "titel": "Tauschen mit Mehrbauer",
+      "merksatz": "Biete mit Le6 den Tausch des Läufers c4 an.",
+      "text": "Mit einem Bauern mehr helfen dir Tausche: Im Endspiel zählt der Mehrbauer noch mehr.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "e1g1",
+        "g8f6",
+        "d2d4",
+        "c5d4",
+        "f3d4",
+        "c6d4",
+        "f2f4",
+        "d7d6",
+        "f4e5",
+        "d6e5",
+        "c1g5",
+        "d8e7",
+        "b1c3"
+      ],
+      "pfeile": [
+        "c8e6"
+      ],
+      "ringe": [
+        "c4"
+      ],
+      "varianten": [
+        "rochade-bauernopfer"
+      ]
+    },
+    {
+      "id": "sxc5",
+      "titel": "Den Bauern c5 holen",
+      "merksatz": "Greift die Dame deinen Springer e4 an, nimm mit ihm den Bauern c5.",
+      "text": "So bringst du den Springer in Sicherheit und nimmst noch einen Bauern mit.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "e1g1",
+        "g8f6",
+        "c2c3",
+        "f6e4",
+        "d2d4",
+        "d7d5",
+        "d4c5",
+        "d5c4",
+        "d1e2"
+      ],
+      "pfeile": [
+        "e4c5"
+      ],
+      "ringe": [
+        "c5"
+      ],
+      "varianten": [
+        "rochade-bauernopfer"
+      ]
+    },
+    {
+      "id": "lg4-entwicklung",
+      "titel": "Weiter entwickeln",
+      "merksatz": "Du bist weit vorn in der Entwicklung: Lg4 fesselt den Springer f3.",
+      "text": "Dein Läufer c5 zielt auf f2, die Dame steht mitten im Brett.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "e1g1",
+        "g8f6",
+        "f1e1",
+        "e8g8",
+        "c2c3",
+        "f6e4",
+        "e1e4",
+        "d7d5",
+        "c4d5",
+        "d8d5",
+        "e4e1"
+      ],
+      "pfeile": [
+        "c8g4"
+      ],
+      "ringe": [
+        "f3",
+        "f2"
+      ],
+      "varianten": [
+        "rochade-bauernopfer"
+      ]
+    },
+    {
+      "id": "evans-de7",
+      "titel": "f7 decken",
+      "merksatz": "Zielen Db3 und Lc4 auf f7, stell die Dame nach e7.",
+      "text": "Dort deckt sie f7 und e5. Danach folgen Sf6 und die Rochade.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "b2b4",
+        "c5b4",
+        "c2c3",
+        "b4a5",
+        "d2d4",
+        "d7d6",
+        "e1g1",
+        "a5b6",
+        "d4e5",
+        "d6e5",
+        "d1b3"
+      ],
+      "pfeile": [
+        "d8e7"
+      ],
+      "ringe": [
+        "f7"
+      ],
+      "varianten": [
+        "evans-gambit"
+      ]
+    },
+    {
+      "id": "evans-d5",
+      "titel": "Das Läuferpaar spielen lassen",
+      "merksatz": "Mit d5 öffnest du die Mitte für deine zwei Läufer.",
+      "text": "Der Bauer greift dabei den Springer c4 an.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "b2b4",
+        "c5b4",
+        "c2c3",
+        "b4a5",
+        "d2d4",
+        "d7d6",
+        "d1b3",
+        "d8d7",
+        "d4e5",
+        "a5b6",
+        "b1d2",
+        "c6a5",
+        "b3c2",
+        "a5c4",
+        "d2c4"
+      ],
+      "pfeile": [
+        "d6d5"
+      ],
+      "ringe": [
+        "c4"
+      ],
+      "varianten": [
+        "evans-gambit"
+      ]
+    },
+    {
+      "id": "evans-endspiel",
+      "titel": "Ruhe nach dem Damentausch",
+      "merksatz": "Ohne Damen ist der weiße Angriff vorbei: Entwickle ruhig mit Se7.",
+      "text": "Danach rochierst du, oder f6 vertreibt den Springer e5.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "b2b4",
+        "c5b4",
+        "c2c3",
+        "b4a5",
+        "d2d4",
+        "d7d6",
+        "e1g1",
+        "a5b6",
+        "d4e5",
+        "d6e5",
+        "d1d8",
+        "c6d8",
+        "f3e5",
+        "c8e6",
+        "c4d3"
+      ],
+      "pfeile": [
+        "g8e7"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "evans-gambit"
+      ]
+    },
+    {
+      "id": "se6-sperre",
+      "titel": "Der Springer sperrt",
+      "merksatz": "Jagt c3 deinen Springer d4, geh nach e6.",
+      "text": "Dort sperrt er den Läufer c4 von f7 ab, und du behältst den Mehrbauern.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "d2d4",
+        "c5d4",
+        "f3d4",
+        "c6d4",
+        "e1g1",
+        "d7d6",
+        "c2c3"
+      ],
+      "pfeile": [
+        "d4e6"
+      ],
+      "ringe": [
+        "f7"
+      ],
+      "varianten": [
+        "d4-sofort"
+      ]
+    },
+    {
+      "id": "sf6-mehrbauer",
+      "titel": "Mit Mehrbauer entwickeln",
+      "merksatz": "Du hast einen Bauern mehr: Entwickle mit Sf6 und rochiere bald.",
+      "text": "Sf6 greift dabei den Bauern e4 an.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "d2d4",
+        "c5d4",
+        "f3d4",
+        "c6d4",
+        "f2f4",
+        "d7d6",
+        "e1g1"
+      ],
+      "pfeile": [
+        "g8f6"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "d4-sofort"
+      ]
+    },
+    {
+      "id": "figur-entwickeln",
+      "titel": "Mit Mehrfigur entwickeln",
+      "merksatz": "Eine Figur mehr: Bring jetzt Figuren raus, statt weitere Bauern zu jagen.",
+      "text": "Sf6 greift e4 an und bereitet die Rochade vor.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "f3g5",
+        "d8g5",
+        "d2d4",
+        "g5g2",
+        "h1f1",
+        "c6d4",
+        "b1c3"
+      ],
+      "pfeile": [
+        "g8f6"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "fruehes-sg5"
+      ]
+    },
+    {
+      "id": "tauschen-mehrfigur",
+      "titel": "Tauschen hilft",
+      "merksatz": "Mit einer Figur mehr ist jeder Tausch gut für dich.",
+      "text": "Lxc3 nimmt Weiß einen Angreifer; danach bleiben ihm noch weniger Figuren.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "f3g5",
+        "d8g5",
+        "e1g1",
+        "g5h4",
+        "d2d4",
+        "c5d4",
+        "b1c3"
+      ],
+      "pfeile": [
+        "d4c3"
+      ],
+      "ringe": [
+        "c3"
+      ],
+      "varianten": [
+        "fruehes-sg5"
       ]
     }
   ]

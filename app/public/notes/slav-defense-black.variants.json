@@ -108,6 +108,13 @@
           "g1f3",
           "g8f6",
           "c1f4"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c7c6",
+          "c1f4"
         ]
       ],
       "worum": "Weiß entwickelt seinen Läufer früh. Du schlägst auf c4 und deckst den Bauern mit dem b-Bauern.",
@@ -148,6 +155,23 @@
       "ziel": "Bring deinen Springer nach f6 und deck d5 noch einmal. Danach kann dein Läufer c8 nach f5 oder g4.",
       "gegner": "Weiß will mit dem Läufer nach g5 oder f4 deine Figuren unter Druck setzen.",
       "falle": "Zieh den e-Bauern nicht nach e6, bevor dein Läufer c8 draußen ist. Sonst sperrst du ihn hinter deinen Bauern ein."
+    },
+    {
+      "id": "c5-vorstoss",
+      "name": "Weiß schiebt den c-Bauern nach c5",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c7c6",
+          "c4c5"
+        ]
+      ],
+      "worum": "Weiß schiebt den c-Bauern nach c5. Er nimmt dir Platz am Damenflügel, greift aber deinen Bauern d5 nicht mehr an.",
+      "ziel": "Entwickle den Springer nach f6 und den Läufer nach f5. Dann greif die weißen Bauern an: mit e5 gegen d4 oder mit b6 gegen c5.",
+      "gegner": "Weiß will den Bauern c5 mit b4 stützen und am Damenflügel Platz gewinnen.",
+      "falle": "Kommt Weiß mit b4, greif den Bauern gleich mit a5 an. Sonst steht die weiße Bauernkette fest."
     }
   ],
   "landkarte": [
@@ -178,6 +202,16 @@
           "zug": "g1f3",
           "san": "3.Sf3",
           "variante": "springer-f3"
+        },
+        {
+          "zug": "c4c5",
+          "san": "3.c5",
+          "variante": "c5-vorstoss"
+        },
+        {
+          "zug": "c1f4",
+          "san": "3.Lf4",
+          "variante": "bauer-c4-halten"
         }
       ]
     },
@@ -247,6 +281,769 @@
           "san": "4.Lf4",
           "variante": "bauer-c4-halten"
         }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "tausch-d3",
+      "titel": "Läufer gegen Läufer",
+      "merksatz": "Steht der weiße Läufer auf d3, tausch deinen Läufer f5 gegen ihn.",
+      "text": "Dann fehlt Weiß ein Angreifer, und dein heller Läufer wird nie eingesperrt.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "e2e3",
+        "g8f6",
+        "g1f3",
+        "c8f5",
+        "b1c3",
+        "e7e6",
+        "f1d3"
+      ],
+      "pfeile": [
+        "f5d3"
+      ],
+      "ringe": [
+        "d3"
+      ],
+      "varianten": [
+        "ruhig-e-bauer",
+        "springer-f3"
+      ]
+    },
+    {
+      "id": "springer-h4",
+      "titel": "Weg vom Springer h4",
+      "merksatz": "Greift Sh4 deinen Läufer an, weich nach g6 aus.",
+      "text": "Schlägt der Springer dort, nimmst du mit dem h-Bauern: Dein Turm h8 bekommt eine halboffene Linie.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "e2e3",
+        "g8f6",
+        "g1f3",
+        "c8f5",
+        "b1c3",
+        "e7e6",
+        "f3h4"
+      ],
+      "pfeile": [
+        "f5g6"
+      ],
+      "ringe": [
+        "h4"
+      ],
+      "varianten": [
+        "ruhig-e-bauer",
+        "springer-f3"
+      ]
+    },
+    {
+      "id": "e5-vorbereiten",
+      "titel": "Alles bereit für e5",
+      "merksatz": "Läufer nach d6, dann rochieren: Später befreit e5 deine Stellung.",
+      "text": "Der Läufer d6 zielt schon jetzt auf das Feld e5.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "e2e3",
+        "g8f6",
+        "g1f3",
+        "c8f5",
+        "b1c3",
+        "e7e6",
+        "f1d3",
+        "f5d3",
+        "d1d3",
+        "b8d7",
+        "e1g1"
+      ],
+      "pfeile": [
+        "f8d6"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "ruhig-e-bauer",
+        "springer-f3"
+      ]
+    },
+    {
+      "id": "fluchtfeld-h7",
+      "titel": "Ein Fluchtfeld für den Läufer",
+      "merksatz": "Gegen den Aufbau mit g3: Mit h6 schaffst du deinem Läufer f5 das Feld h7.",
+      "text": "Kommt Sh4, weicht er dorthin aus und bleibt auf seiner Diagonale.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "g2g3",
+        "c8f5",
+        "f1g2",
+        "e7e6",
+        "e1g1",
+        "b8d7",
+        "b1c3"
+      ],
+      "pfeile": [
+        "h7h6"
+      ],
+      "ringe": [
+        "h7"
+      ],
+      "varianten": [
+        "springer-f3"
+      ]
+    },
+    {
+      "id": "lb4-gegen-db3",
+      "titel": "Gegenwehr mit Lb4",
+      "merksatz": "Kommt die weiße Dame nach b3, entwickle mit Lb4 und fessel den Springer c3.",
+      "text": "Er steht vor dem König e1. Danach rochierst du kurz.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "c4d5",
+        "c6d5",
+        "b1c3",
+        "g8f6",
+        "g1f3",
+        "b8c6",
+        "c1f4",
+        "c8f5",
+        "e2e3",
+        "e7e6",
+        "d1b3"
+      ],
+      "pfeile": [
+        "f8b4"
+      ],
+      "ringe": [
+        "c3"
+      ],
+      "varianten": [
+        "abtausch-d5"
+      ]
+    },
+    {
+      "id": "c-linie",
+      "titel": "Turm auf die c-Linie",
+      "merksatz": "Die c-Linie ist offen: Stell deinen Turm nach c8.",
+      "text": "Dort deckt er auch den Springer c6, den der Läufer b5 angreift.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "c4d5",
+        "c6d5",
+        "b1c3",
+        "g8f6",
+        "g1f3",
+        "b8c6",
+        "c1f4",
+        "c8f5",
+        "e2e3",
+        "e7e6",
+        "f1b5",
+        "f6d7",
+        "e1g1"
+      ],
+      "pfeile": [
+        "a8c8"
+      ],
+      "ringe": [
+        "c6"
+      ],
+      "varianten": [
+        "abtausch-d5"
+      ]
+    },
+    {
+      "id": "tausch-f4",
+      "titel": "Läufer gegen Läufer f4",
+      "merksatz": "Steht der weiße Läufer f4 gegen deinen auf d6, tausch ab.",
+      "text": "Weiß kann nur mit dem e-Bauern zurückschlagen. Dann stehen zwei weiße Bauern auf der f-Linie.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "c4d5",
+        "c6d5",
+        "b1c3",
+        "g8f6",
+        "g1f3",
+        "b8c6",
+        "c1f4",
+        "c8f5",
+        "e2e3",
+        "e7e6",
+        "f1e2",
+        "f8d6",
+        "e1g1"
+      ],
+      "pfeile": [
+        "d6f4"
+      ],
+      "ringe": [
+        "f4"
+      ],
+      "varianten": [
+        "abtausch-d5"
+      ]
+    },
+    {
+      "id": "moskau-lg7",
+      "titel": "Zwei Läufer, König in Sicherheit",
+      "merksatz": "Nach Lxf6 hast du beide Läufer: Bring den Läufer f8 nach g7 und rochiere.",
+      "text": "Später öffnen e5 oder c5 die Mitte für deine Läufer.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "b1c3",
+        "g8f6",
+        "g1f3",
+        "e7e6",
+        "c1g5",
+        "h7h6",
+        "g5f6",
+        "d8f6",
+        "e2e3",
+        "b8d7",
+        "f1d3",
+        "d5c4",
+        "d3c4",
+        "g7g6",
+        "e1g1"
+      ],
+      "pfeile": [
+        "f8g7"
+      ],
+      "ringe": [
+        "g7"
+      ],
+      "varianten": [
+        "halb-slawisch-g5"
+      ]
+    },
+    {
+      "id": "a6-mit-lb7",
+      "titel": "a6 – jetzt passt es",
+      "merksatz": "Steht dein Läufer schon auf b7, darf a6 den Bauern b5 stützen.",
+      "text": "Der Läufer deckt den Turm a8. So hältst du deinen Mehrbauern c4.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "b1c3",
+        "g8f6",
+        "g1f3",
+        "e7e6",
+        "c1g5",
+        "h7h6",
+        "g5h4",
+        "d5c4",
+        "e2e3",
+        "b7b5",
+        "f1e2",
+        "c8b7",
+        "e1g1",
+        "b8d7",
+        "a2a4"
+      ],
+      "pfeile": [
+        "a7a6"
+      ],
+      "ringe": [
+        "b5",
+        "c4"
+      ],
+      "varianten": [
+        "halb-slawisch-g5"
+      ]
+    },
+    {
+      "id": "sbd7-g5",
+      "titel": "Springer nach d7",
+      "merksatz": "Mit Sbd7 deckst du den Springer f6 und hältst das Feld e5 im Blick.",
+      "text": "Danach kommen Lg7 und die kurze Rochade.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "b1c3",
+        "g8f6",
+        "g1f3",
+        "e7e6",
+        "c1g5",
+        "h7h6",
+        "g5h4",
+        "d5c4",
+        "e2e4",
+        "g7g5",
+        "h4g3",
+        "b7b5",
+        "f1e2",
+        "c8b7",
+        "e1g1"
+      ],
+      "pfeile": [
+        "b8d7"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "halb-slawisch-g5"
+      ]
+    },
+    {
+      "id": "meran-c5",
+      "titel": "Befreiung mit c5",
+      "merksatz": "Gegen e4 im Meraner: Befrei dich mit c5 und greif d4 an.",
+      "text": "Ohne den Bauern c6 schaut dein Läufer b7 über die lange Diagonale auf e4.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "b1c3",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "g1f3",
+        "b8d7",
+        "f1d3",
+        "d5c4",
+        "d3c4",
+        "b7b5",
+        "c4d3",
+        "c8b7",
+        "e1g1",
+        "a7a6",
+        "e3e4"
+      ],
+      "pfeile": [
+        "c6c5"
+      ],
+      "ringe": [
+        "d4",
+        "e4"
+      ],
+      "varianten": [
+        "halb-slawisch-e3"
+      ]
+    },
+    {
+      "id": "meran-b4",
+      "titel": "b4 gegen e4",
+      "merksatz": "Rückt Weiß sofort mit e4 vor, jag den Springer c3 mit b4 weg.",
+      "text": "Ohne den Springer fehlt dem Bauern e4 eine wichtige Stütze.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "b1c3",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "g1f3",
+        "b8d7",
+        "f1d3",
+        "d5c4",
+        "d3c4",
+        "b7b5",
+        "c4d3",
+        "c8b7",
+        "e3e4"
+      ],
+      "pfeile": [
+        "b5b4"
+      ],
+      "ringe": [
+        "c3",
+        "e4"
+      ],
+      "varianten": [
+        "halb-slawisch-e3"
+      ]
+    },
+    {
+      "id": "meran-a6",
+      "titel": "a6 stützt b5",
+      "merksatz": "Mit a6 stützt du deinen Bauern b5 und bereitest c5 vor.",
+      "text": "Dann kann c5 kommen, ohne dass b5 wackelt.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "b1c3",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "g1f3",
+        "b8d7",
+        "f1d3",
+        "d5c4",
+        "d3c4",
+        "b7b5",
+        "c4d3",
+        "c8b7",
+        "e1g1"
+      ],
+      "pfeile": [
+        "a7a6"
+      ],
+      "ringe": [
+        "b5",
+        "c5"
+      ],
+      "varianten": [
+        "halb-slawisch-e3"
+      ]
+    },
+    {
+      "id": "e-linie",
+      "titel": "Turm auf die e-Linie",
+      "merksatz": "Nach exd5 hast du keinen e-Bauern mehr: Stell den Turm nach e8.",
+      "text": "Von dort drückt er auf den weißen Bauern e3.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "b1c3",
+        "g8f6",
+        "e2e3",
+        "e7e6",
+        "g1f3",
+        "b8d7",
+        "c4d5",
+        "e6d5",
+        "f1d3",
+        "f8d6",
+        "e1g1",
+        "e8g8",
+        "d1c2"
+      ],
+      "pfeile": [
+        "f8e8"
+      ],
+      "ringe": [
+        "e3"
+      ],
+      "varianten": [
+        "halb-slawisch-e3"
+      ]
+    },
+    {
+      "id": "c3-gabel",
+      "titel": "Der Mehrbauer stößt vor",
+      "merksatz": "Mit c3 greift dein Mehrbauer Springer d2 und Bauer b2 zugleich an.",
+      "text": "So wird aus dem Bauern auf c4 eine Waffe.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "d5c4",
+        "e2e3",
+        "b7b5",
+        "a2a4",
+        "b5b4",
+        "c3b1",
+        "c8a6",
+        "g1f3",
+        "e7e6",
+        "b1d2"
+      ],
+      "pfeile": [
+        "c4c3"
+      ],
+      "ringe": [
+        "d2",
+        "b2"
+      ],
+      "varianten": [
+        "springer-c3"
+      ]
+    },
+    {
+      "id": "la6-tausch",
+      "titel": "Läufertausch mit La6",
+      "merksatz": "Stell deinen Läufer nach a6 gegen den weißen Läufer c4.",
+      "text": "Nach dem Tausch zielt kein weißer Läufer mehr auf deinen Bauern e6.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "b1c3",
+        "g8f6",
+        "c1f4",
+        "d5c4",
+        "e2e3",
+        "b7b5",
+        "a2a4",
+        "b5b4",
+        "c3a2",
+        "e7e6",
+        "f1c4",
+        "f8e7",
+        "g1f3"
+      ],
+      "pfeile": [
+        "c8a6"
+      ],
+      "ringe": [
+        "c4"
+      ],
+      "varianten": [
+        "springer-c3"
+      ]
+    },
+    {
+      "id": "zwei-bauern",
+      "titel": "Zwei Bauern mehr",
+      "merksatz": "Zwei Bauern mehr? Dann tausch Figuren ab.",
+      "text": "Nach Sxc3 hat Weiß weniger Figuren für einen Angriff, und deine Mehrbauern zählen später.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "d5c4",
+        "e2e4",
+        "b7b5",
+        "a2a4",
+        "b5b4",
+        "c3a2",
+        "f6e4",
+        "g5e3",
+        "b4b3",
+        "a2c3"
+      ],
+      "pfeile": [
+        "e4c3"
+      ],
+      "ringe": [
+        "c3"
+      ],
+      "varianten": [
+        "springer-c3"
+      ]
+    },
+    {
+      "id": "lb4-fessel",
+      "titel": "Lb4 schützt b5",
+      "merksatz": "Fessel den Springer c3 mit Lb4: Dann kann er deinen Bauern b5 nicht schlagen.",
+      "text": "Er steht vor dem König e1 und darf nicht ziehen.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "c1f4",
+        "d5c4",
+        "e2e3",
+        "b7b5",
+        "a2a4",
+        "e7e6",
+        "a4b5",
+        "c6b5",
+        "b1c3"
+      ],
+      "pfeile": [
+        "f8b4"
+      ],
+      "ringe": [
+        "c3",
+        "b5"
+      ],
+      "varianten": [
+        "bauer-c4-halten"
+      ]
+    },
+    {
+      "id": "erst-lb7-dann-a6",
+      "titel": "Erst Lb7, dann a6",
+      "merksatz": "Gegen a4: Steht dein Läufer auf b7, stützt a6 den Bauern b5.",
+      "text": "Der Läufer deckt die Diagonale zum Turm a8.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "c1f4",
+        "d5c4",
+        "e2e3",
+        "b7b5",
+        "a2a4",
+        "c8b7",
+        "b1c3"
+      ],
+      "pfeile": [
+        "a7a6"
+      ],
+      "ringe": [
+        "b5"
+      ],
+      "varianten": [
+        "bauer-c4-halten"
+      ]
+    },
+    {
+      "id": "e6-nach-lb7",
+      "titel": "Erst Lb7, dann e6",
+      "merksatz": "Ist dein Läufer auf b7, darf der e-Bauer nach e6.",
+      "text": "Danach kommen Sbd7 und Le7, und du hältst den Bauern c4 weiter.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g1f3",
+        "g8f6",
+        "c1g5",
+        "d5c4",
+        "e2e3",
+        "b7b5",
+        "f1e2",
+        "c8b7",
+        "e1g1"
+      ],
+      "pfeile": [
+        "e7e6"
+      ],
+      "ringe": [
+        "c4"
+      ],
+      "varianten": [
+        "bauer-c4-halten"
+      ]
+    },
+    {
+      "id": "d4-tempo",
+      "titel": "Vorstoß mit Tempo",
+      "merksatz": "Greif mit d4 Springer c3 und Bauer e3 zugleich an.",
+      "text": "Dein Bauer gewinnt mit Tempo Platz in der Mitte.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "c4c5",
+        "g8f6",
+        "b1c3",
+        "e7e5",
+        "d4e5",
+        "f6g4",
+        "c1f4",
+        "f8c5",
+        "e2e3"
+      ],
+      "pfeile": [
+        "d5d4"
+      ],
+      "ringe": [
+        "c3",
+        "e3"
+      ],
+      "varianten": [
+        "c5-vorstoss"
+      ]
+    },
+    {
+      "id": "b6-hebel",
+      "titel": "Greif die Spitze an",
+      "merksatz": "Greif den Bauern c5 mit b6 an: Weit vorn ist er schwer zu halten.",
+      "text": "Nimmt Weiß auf b6, bekommt dein Turm eine halboffene Linie.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "c4c5",
+        "g8f6",
+        "g1f3",
+        "c8f5",
+        "c1f4",
+        "b8d7",
+        "e2e3",
+        "e7e6",
+        "f1e2"
+      ],
+      "pfeile": [
+        "b7b6"
+      ],
+      "ringe": [
+        "c5"
+      ],
+      "varianten": [
+        "c5-vorstoss"
+      ]
+    },
+    {
+      "id": "lg4-d4",
+      "titel": "Fessel den Wächter",
+      "merksatz": "Fessel mit Lg4 den Springer f3: Er ist der einzige Verteidiger von d4.",
+      "text": "Die e-Linie ist offen – dein Turm kann bald nach e8.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "c4c5",
+        "g8f6",
+        "b1c3",
+        "e7e5",
+        "e2e3",
+        "e5d4",
+        "e3d4",
+        "f8e7",
+        "g1f3",
+        "e8g8",
+        "f1d3"
+      ],
+      "pfeile": [
+        "c8g4"
+      ],
+      "ringe": [
+        "f3",
+        "d4"
+      ],
+      "varianten": [
+        "c5-vorstoss"
       ]
     }
   ]

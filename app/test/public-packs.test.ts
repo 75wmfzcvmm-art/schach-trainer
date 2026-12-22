@@ -38,15 +38,24 @@ test("every published explanation file matches its check value and covers every 
   }
 }, 30000);
 
-test("Italienisch (Weiß): jede Karte hat einen Merksatz, und der kurze Teil nennt den Lösungszug für den Pfeil", async () => {
+test("ausgebaute Eröffnungen: jede Karte hat einen Merksatz, der kurze Teil nennt den Lösungszug, und es gibt Mittelspiel-Pläne", async () => {
   const { Chess } = await import("chess.js");
   const { movesInText } = await import("../src/core/explainMoves");
-  const pack = validatePack(JSON.parse(readFileSync(resolve(process.cwd(), "public/packs/italian-game-white.json"), "utf8")));
-  expect(pack.cards.filter(c => !c.tip).map(c => c.id)).toEqual([]);
-  const wrong = pack.cards.filter(c => c.type !== "line").filter(c => {
-    const g = new Chess(c.fen);
-    if (c.setupMove) g.move({ from: c.setupMove.slice(0, 2), to: c.setupMove.slice(2, 4) });
-    return movesInText(g.fen(), c.explainParts!.why)[0] !== c.solution[0];
-  });
-  expect(wrong.map(c => `${c.id}: ${c.explainParts!.why}`)).toEqual([]);
+  const { parseVariants } = await import("../src/ui/variants");
+  const done: string[] = [];
+  for (const e of index.entries) {
+    const pack = validatePack(JSON.parse(readFileSync(resolve(process.cwd(), "public/packs", `${e.slug}.json`), "utf8")));
+    if (!pack.cards.some(c => c.tip)) continue;
+    done.push(e.slug);
+    expect(pack.cards.filter(c => !c.tip).map(c => `${e.slug}: ${c.id}`)).toEqual([]);
+    const wrong = pack.cards.filter(c => c.type !== "line").filter(c => {
+      const g = new Chess(c.fen);
+      if (c.setupMove) g.move({ from: c.setupMove.slice(0, 2), to: c.setupMove.slice(2, 4) });
+      return movesInText(g.fen(), c.explainParts!.why)[0] !== c.solution[0];
+    });
+    expect(wrong.map(c => `${e.slug} ${c.id}: ${c.explainParts!.why}`)).toEqual([]);
+    const v = parseVariants(JSON.parse(readFileSync(resolve(process.cwd(), "public/notes", `${e.slug}.variants.json`), "utf8")));
+    expect(v?.mittelspiel.length ?? 0, e.slug).toBeGreaterThanOrEqual(2);
+  }
+  expect(done).toContain("italian-game-white");
 });

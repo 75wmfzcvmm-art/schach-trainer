@@ -5,7 +5,8 @@
    "why": "4…fxe5 war ein Fehler: 5.Dh5+ ist ein Doppelangriff auf den König e8 und den Bauern e5.",
    "gain": "Nach 5…Kd7 spielst du 6.Sf3. Das greift den Bauern e5 an."
   },
-  "mixup": "Steht deine Dame auf h5 statt auf d1 und der schwarze König auf d7 statt auf e8, ist 6.Sf3 richtig. Spielst du das hier, dann kommt 5…e4! mit Doppelangriff auf den Läufer d3 und den Springer f3."
+  "mixup": "Steht deine Dame auf h5 statt auf d1 und der schwarze König auf d7 statt auf e8, ist 6.Sf3 richtig. Spielst du das hier, dann kommt 5…e4! mit Doppelangriff auf den Läufer d3 und den Springer f3.",
+  "tip": "Schlägt Schwarz mit dem f-Bauern auf e5, gib Schach auf h5: Die Dame greift auch e5 an."
  },
  "5224e05b1b74": {
   "move": "e3c5",
@@ -13,7 +14,8 @@
    "why": "7…Lxc5 war ein Fehler: 8.Lxc5 schlägt zurück und kontrolliert d4.",
    "gain": "Nach 8…Da5+ spielst du 9.b4. Das stellt sich dem Schach in den Weg."
   },
-  "mixup": "Steht dein Bauer auf c3 statt auf c2 und die schwarze Dame auf a5 statt auf d8, ist 9.b4 richtig. Spielst du das hier, dann kommt 8…Lxe3! und du verlierst einen Bauern."
+  "mixup": "Steht dein Bauer auf c3 statt auf c2 und die schwarze Dame auf a5 statt auf d8, ist 9.b4 richtig. Spielst du das hier, dann kommt 8…Lxe3! und du verlierst einen Bauern.",
+  "tip": "Tausch auf c5 und denk an Da5+: Dann blockt b4 das Schach mit Angriff."
  },
  "ef2bb297306d": {
   "move": "d1h5",
@@ -21,7 +23,8 @@
    "why": "5.Dh5+ ist ein Doppelangriff auf den König e8 und den Bauern e5.",
    "caution": "5.dxe5 sieht verlockend aus, aber dann ist dein Vorteil nach 5…g6 deutlich kleiner.",
    "gain": "Nach 5…Kd7 spielst du 6.Sf3. Das greift den Bauern e5 an."
-  }
+  },
+  "tip": "Schlägt Schwarz mit dem f-Bauern auf e5, gib Schach auf h5: Die Dame greift auch e5 an."
  },
  "d8145fca70ba": {
   "move": "f1b5",
@@ -29,7 +32,8 @@
    "why": "6.Lb5+ entwickelt den Läufer und macht den Weg für die kurze Rochade frei.",
    "threat": "Schwarz droht sonst 6…Lxc5 und gewinnt einen Bauern.",
    "caution": "6.Sc3 sieht verlockend aus, aber dann ist nach 6…Lxc5 dein Vorteil weg."
-  }
+  },
+  "tip": "Gib Schach, das einen Läufer entwickelt: Schwarz kann c5 dann nicht sofort nehmen."
  },
  "077d12d323c4": {
   "move": "f1b5",
@@ -37,7 +41,8 @@
    "why": "6.Lb5 fesselt den Springer c6 an den König und entwickelt den Läufer.",
    "caution": "6.Lf4 sieht verlockend aus, aber dann ist nach 6…e6 dein Vorteil weg.",
    "gain": "Nach 6…e6 spielst du 7.Sd4. Das erhöht den Druck auf c6."
-  }
+  },
+  "tip": "Fessle den Springer c6 an den König: Gefesselt darf er e5 nicht schlagen."
  },
  "a3039a52656e": {
   "move": "g1f3",
@@ -45,7 +50,8 @@
    "why": "6.Sf3 deckt den Bauern e5 und entwickelt den Springer.",
    "caution": "6.g4 sieht verlockend aus, aber dann hat nach 6…Ld7 Schwarz das bessere Spiel.",
    "gain": "Nach 6…e6 spielst du 7.Sd4. Das erhöht den Druck auf c6."
-  }
+  },
+  "tip": "Deck e5 mit dem Springer: Er kommt ins Spiel, und dein Bauer bleibt stehen."
  },
  "242642028807": {
   "move": "b1c3",
@@ -53,14 +59,16 @@
    "why": "6.Sc3 stellt sich dem Schach in den Weg und greift den Bauern d5 an.",
    "caution": "6.Ld2 sieht verlockend aus, aber dann kommt 6…Dxb5! mit Doppelangriff auf den Bauern b2 und den Bauern c5.",
    "gain": "Nach 6…e6 spielst du 7.Le3. Das deckt den Bauern c5."
-  }
+  },
+  "tip": "Block Da5+ mit Sc3: Der Springer deckt den Läufer b5 und greift d5 an."
  },
  "e136149789f2": {
   "move": "b5c6",
   "parts": {
-   "why": "6.Lxc6 tauscht auf c6 ab.",
+   "why": "6.Lxc6! Tausch, bevor der Springer frei wird: Sonst kommt Sxe5, und der Läufer d7 greift b5 an.",
    "caution": "6.Sc3 sieht verlockend aus, aber dann steht nach 6…d4 Schwarz klar besser."
-  }
+  },
+  "tip": "Steht der Läufer d7 hinter Sc6, tausch ab: Sonst droht Sxe5 mit Angriff auf b5."
  },
  "f51737160153": {
   "move": "c1e3",
@@ -68,7 +76,8 @@
    "why": "6.Le3 greift die Dame c5 an und entwickelt den Läufer.",
    "caution": "6.Sxd5 sieht verlockend aus, aber dann ist nach 6…e6 dein Vorteil weg.",
    "gain": "Nach 6…Dc7 spielst du 7.Sxd5. Das schlägt den Bauern d5."
-  }
+  },
+  "tip": "Greif die Dame mit einer Figur an, die dabei ins Spiel kommt."
  },
  "80ca1eb9afea": {
   "move": "d3g6",
@@ -76,7 +85,8 @@
    "why": "6.Lxg6+ schlägt den Bauern g6 und zielt auf h7 vor dem schwarzen Königsflügel.",
    "caution": "6.Dxe5 sieht verlockend aus, aber dann ist nach 6…Sf6 dein Vorteil weg.",
    "gain": "Unterm Strich gewinnst du zwei Bauern."
-  }
+  },
+  "tip": "Stellt sich der g-Bauer vor, opfere den Läufer auf g6: Nach hxg6 nimmt die Dame h8."
  },
  "3ba4ba1ca903": {
   "move": "g1f3",
@@ -84,7 +94,8 @@
    "why": "6.Sf3 greift den Bauern e5 an und deckt den Bauern d4.",
    "caution": "6.dxe5 sieht verlockend aus, aber dann ist dein Vorteil nach 6…e6 deutlich kleiner.",
    "gain": "Unterm Strich gewinnst du einen Bauern."
-  }
+  },
+  "tip": "Greif den Bauern e5 mit dem Springer an: Er kommt ins Spiel und deckt d4."
  },
  "8c5f7a2f79c7": {
   "move": "b1c3",
@@ -92,15 +103,17 @@
    "why": "7.Sc3 stellt sich dem Schach in den Weg und greift den Bauern d5 an.",
    "caution": "7.Ld2 sieht verlockend aus, aber dann kommt 7…Dxb5! mit Doppelangriff auf den Bauern b2 und den Bauern c5.",
    "gain": "Nach 7…e6 spielst du 8.Sd4. Das erhöht den Druck auf c6."
-  }
+  },
+  "tip": "Block Da5+ mit Sc3: Der Springer deckt den Läufer b5 und greift d5 an."
  },
  "01651f75f1ae": {
   "move": "b5c6",
   "parts": {
-   "why": "7.Lxc6+ tauscht auf c6 ab.",
+   "why": "7.Lxc6+! Gib den Läufer für den Springer: Danach deckt 8.Dd4 den Springer c3 und den Bauern c5.",
    "caution": "7.La4 sieht verlockend aus, aber dann ist nach 7…e6 dein Vorteil weg.",
    "gain": "Nach 7…bxc6 spielst du 8.Dd4. Das deckt den Springer c3 und den Bauern c5."
-  }
+  },
+  "tip": "Tausch auf c6 und stell die Dame nach d4: Sie hält den Mehrbauern c5."
  },
  "945564c12ab2": {
   "move": "e5e6",
@@ -108,7 +121,8 @@
    "why": "7.e6 greift den Bauern f7 an.",
    "caution": "7.Sc3 sieht verlockend aus, aber dann kommt 7…d4! und du verlierst eine Figur.",
    "gain": "Nach 7…fxe6 spielst du 8.Sf3. Das macht den Weg für die kurze Rochade frei."
-  }
+  },
+  "tip": "Opfere den Bauern auf e6: Nach fxe6 behindern sich zwei schwarze e-Bauern."
  },
  "a3ea55b458ad": {
   "move": "g1f3",
@@ -116,7 +130,8 @@
    "why": "7.Sf3 greift den Bauern e5 an und deckt den Bauern d4.",
    "caution": "7.Lf5+ sieht verlockend aus, aber dann ist dein Vorteil nach 7…Kc7 deutlich kleiner.",
    "gain": "Unterm Strich gewinnst du einen Bauern."
-  }
+  },
+  "tip": "Greif den Bauern e5 mit dem Springer an: Er kommt ins Spiel und deckt d4."
  },
  "5844ae340593": {
   "move": "e2b5",
@@ -124,14 +139,16 @@
    "why": "8.Lb5+ gibt Schach, danach schlägst du mit 9.Sxf5.",
    "caution": "8.Sc3 sieht verlockend aus, aber dann ist nach 8…Lxd4 dein Vorteil weg.",
    "gain": "Unterm Strich gewinnst du eine Figur."
-  }
+  },
+  "tip": "Erst Schach, dann Sxf5: Danach greift dein Läufer e3 auch den Läufer c5 an."
  },
  "47ea7ab6646a": {
   "move": "c2c3",
   "parts": {
    "why": "8.c3 stellt sich dem Schach in den Weg und bereitet Sd4 vor.",
    "caution": "8.Sc3 sieht verlockend aus, aber dann ist nach 8…Lxc5 dein Vorteil weg."
-  }
+  },
+  "tip": "Stell dem Damenschach den c-Bauern in den Weg: Danach greift b4 die Dame an."
  },
  "cedb58508784": {
   "move": "d1b1",
@@ -139,39 +156,44 @@
    "why": "8.Db1 greift die Dame b2 an und deckt den Bauern a2.",
    "threat": "Schwarz droht sonst 8…Dxc3+ und gewinnt eine Figur.",
    "caution": "8.Ld2 sieht verlockend aus, aber dann kommt 8…Lxc2! und du verlierst einen Bauern."
-  }
+  },
+  "tip": "Hat die Dame b2 genommen, stell deine Dame auf b1 dagegen: Sie deckt dabei a2."
  },
  "1d38c50b4bea": {
   "move": "f3d4",
   "parts": {
-   "why": "8.Sxd4 schlägt zurück.",
+   "why": "8.Sxd4! Schlag mit dem Springer zurück: Von d4 aus greift er den Läufer f5 an.",
    "threat": "Danach drohst du 9.cxd5 und gewinnst einen Bauern.",
    "caution": "8.Dxd4 sieht verlockend aus, aber dann ist nach 8…Lc5 dein Vorteil weg."
-  }
+  },
+  "tip": "Schlag mit dem Springer auf d4 zurück: Von dort greift er den Läufer f5 an."
  },
  "5ce082ca5a63": {
   "move": "d4f5",
   "parts": {
-   "why": "8.Sxf5 tauscht auf f5 ab.",
+   "why": "8.Sxf5! Nimm den aktiven Läufer: Nach 8…exf5 hat Schwarz Doppelbauern auf der f-Linie.",
    "caution": "8.Lf4 sieht verlockend aus, aber dann ist dein Vorteil nach 8…Lxc5 deutlich kleiner.",
    "gain": "Unterm Strich gewinnst du einen Bauern."
-  }
+  },
+  "tip": "Schlag den aktiven Läufer f5 mit dem Springer: Nach exf5 hat Schwarz Doppelbauern."
  },
  "eaf9fd85504b": {
   "move": "d4c6",
   "parts": {
-   "why": "8.Sxc6 tauscht auf c6 ab.",
+   "why": "8.Sxc6! Nach 8…bxc6 gibt 9.Lxc6+ Schach und greift zugleich den Turm a8 an.",
    "caution": "8.Sxf5 sieht verlockend aus, aber dann ist nach 8…exf5 dein Vorteil weg.",
    "gain": "Unterm Strich gewinnst du die Qualität, also einen Turm für eine kleinere Figur."
-  }
+  },
+  "tip": "Schlag auf c6: Nach bxc6 gibt Lxc6+ Schach und greift den Turm a8 an."
  },
  "734354ceddd6": {
   "move": "d4f5",
   "parts": {
-   "why": "8.Sxf5 tauscht auf f5 ab.",
+   "why": "8.Sxf5! Nimm den aktiven Läufer: Nach 8…exf5 deckt 9.b4 deinen Bauern c5.",
    "caution": "8.0-0 sieht verlockend aus, aber dann ist dein Vorteil nach 8…Lxc5 deutlich kleiner.",
    "gain": "Nach 8…exf5 spielst du 9.b4. Das deckt den Bauern c5."
-  }
+  },
+  "tip": "Tausch erst auf f5, dann deckst du den Bauern c5 mit dem b-Bauern."
  },
  "df6b796e6a05": {
   "move": "d1d4",
@@ -179,7 +201,8 @@
    "why": "8.Dd4 deckt den Springer c3 und den Bauern c5.",
    "caution": "8.Se2 sieht verlockend aus, aber dann ist dein Vorteil nach 8…e6 deutlich kleiner.",
    "gain": "Nach 8…e6 spielst du 9.b4. Das greift die Dame a5 an."
-  }
+  },
+  "tip": "Stell die Dame nach d4: Sie deckt den Springer c3 und den Bauern c5 zugleich."
  },
  "03e1dd1b4611": {
   "move": "g1f3",
@@ -187,7 +210,8 @@
    "why": "8.Sf3 entwickelt den Springer und macht den Weg für die kurze Rochade frei.",
    "caution": "8.f3 sieht verlockend aus, aber dann steht nach 8…e5 Schwarz klar besser.",
    "gain": "Nach 8…Sf6 spielst du 9.Le3. Das kontrolliert d4."
-  }
+  },
+  "tip": "Nach dem Bauernopfer zählt Zeit: Springer raus, dann rochieren."
  },
  "cb2d725514e9": {
   "move": "f3e5",
@@ -195,7 +219,8 @@
    "why": "8.Sxe5+ schlägt den Bauern e5 und gibt Schach.",
    "caution": "8.Dh3+ sieht verlockend aus, aber dann kommt 8…Kc7! und deine Dame h3 wird angegriffen.",
    "gain": "Unterm Strich gewinnst du zwei Bauern."
-  }
+  },
+  "tip": "Schlag am liebsten mit Schach: Dann muss sich Schwarz erst um den König kümmern."
  },
  "57006ee56d22": {
   "move": "d4c6",
@@ -203,7 +228,8 @@
    "why": "9.Sxc6 schlägt den Springer c6 und deckt den Bauern e5 zusätzlich.",
    "caution": "9.Sc3 sieht verlockend aus, aber dann ist dein Vorteil nach 9…Le7 deutlich kleiner.",
    "gain": "Unterm Strich gewinnst du einen Bauern."
-  }
+  },
+  "tip": "Schlag den Springer, der e5 angreift: Nach bxc6 greifst du d5 mit c4 an."
  },
  "11c70e27a4fe": {
   "move": "d4e6",
@@ -211,7 +237,8 @@
    "why": "9.Sxe6 schlägt den Bauern e6 und gibt dem Läufer e3 den Weg zum Läufer c5 frei.",
    "caution": "9.Lb5+ sieht verlockend aus, aber dann ist dein Vorteil nach 9…Sd7 deutlich kleiner.",
    "gain": "Unterm Strich gewinnst du einen Bauern."
-  }
+  },
+  "tip": "Schlag auf e6: Nach fxe6 nimmt dein Läufer e3 den Läufer c5 – ein Bauer mehr."
  },
  "cbad619009be": {
   "move": "e1g1",
@@ -219,7 +246,8 @@
    "why": "9.0-0 bringt den König mit der Rochade in Sicherheit.",
    "caution": "9.Sc3 sieht verlockend aus, aber dann kommt 9…d4! mit Doppelangriff auf den Springer c3 und den Läufer e3.",
    "gain": "Nach 9…d4 spielst du 10.Ld2. Das bringt den Läufer in Sicherheit."
-  }
+  },
+  "tip": "Vor Sc3 erst rochieren: Sonst gabelt d4 den Springer c3 und den Läufer e3."
  },
  "6096db4da2ab": {
   "move": "b2b4",
@@ -227,7 +255,8 @@
    "why": "9.b4 ist ein Doppelangriff auf die Dame a5 und den Läufer c5.",
    "caution": "9.Lxc5 sieht verlockend aus, aber dann hat nach 9…Dxc5 Schwarz das bessere Spiel.",
    "gain": "Nach 9…Lxb4 spielst du 10.cxb4. Das schlägt zurück."
-  }
+  },
+  "tip": "Stehen Dame a5 und Läufer c5, greift dein Bauer auf b4 beide zugleich an."
  },
  "abf20eaa7b2b": {
   "move": "b2b4",
@@ -235,7 +264,8 @@
    "why": "9.b4 stellt sich dem Schach in den Weg und greift die Dame a5 an.",
    "caution": "9.Sc3 sieht verlockend aus, aber dann ist nach 9…Dxc5 dein Vorteil weg.",
    "gain": "Nach 9…Sxb4 spielst du 10.Lxb4. Das schlägt zurück."
-  }
+  },
+  "tip": "Block das Damenschach mit b4: Der Bauer greift dabei die Dame an."
  },
  "f857842766c6": {
   "move": "c2c4",
@@ -243,7 +273,8 @@
    "why": "9.c4 erhöht den Druck auf d5.",
    "caution": "9.Lg5 sieht verlockend aus, aber dann hat nach 9…Le7 Schwarz das bessere Spiel.",
    "gain": "Nach 9…Le7 spielst du 10.cxd5. Das schlägt den Bauern d5."
-  }
+  },
+  "tip": "Greif mit c4 den Bauern d5 an: So brichst du die schwarze Mitte von der Seite auf."
  },
  "a84e89b508cb": {
   "move": "d1e1",
@@ -251,7 +282,8 @@
    "why": "9.De1 deckt den Springer c3.",
    "threat": "Schwarz droht sonst 9…Dxc3 und gewinnt eine Figur.",
    "caution": "9.Sa4 sieht verlockend aus, aber dann steht nach 9…Dxc2 Schwarz klar besser."
-  }
+  },
+  "tip": "Greift die Dame b2 deinen Springer c3 an, deck ihn mit der Dame von e1."
  },
  "9d64ddb717aa": {
   "move": "c4d5",
@@ -259,7 +291,8 @@
    "why": "9.cxd5 schlägt den Bauern d5 und öffnet dem Läufer e2 den Weg.",
    "threat": "Danach drohst du 10.Lb5+ und gewinnst einen Bauern.",
    "caution": "9.Sxf5 sieht verlockend aus, aber dann ist dein Vorteil nach 9…exf5 deutlich kleiner."
-  }
+  },
+  "tip": "Nimmt Schwarz auf e5, schlag auf d5: Dann zielt dein Läufer über b5 auf den König."
  },
  "5807b6726ad2": {
   "move": "e1g1",
@@ -267,7 +300,8 @@
    "why": "9.0-0 bringt den König mit der Rochade in Sicherheit.",
    "caution": "9.Dxd5 sieht verlockend aus, aber dann ist dein Vorteil nach 9…Se7 deutlich kleiner.",
    "gain": "Nach 9…Lxc5 spielst du 10.Dxd5. Das schlägt den Bauern d5."
-  }
+  },
+  "tip": "Steht alles sicher, rochiere: Der König kommt weg, der Turm ins Spiel."
  },
  "44c0d6e7167d": {
   "move": "b5a4",
@@ -275,7 +309,8 @@
    "why": "9.La4 deckt den Bauern c2 und bringt den Läufer in Sicherheit.",
    "threat": "Schwarz droht sonst 9…axb5 und gewinnt eine Figur.",
    "caution": "9.Sxf5 sieht verlockend aus, aber dann ist nach 9…Sxf5 dein Vorteil weg."
-  }
+  },
+  "tip": "Fragt a6 den Läufer, geh nach a4: Die Fessel bleibt, und c2 ist gedeckt."
  },
  "de7c3d5b3297": {
   "move": "b2b4",
@@ -283,7 +318,8 @@
    "why": "9.b4 deckt den Bauern c5.",
    "caution": "9.0-0 sieht verlockend aus, aber dann ist dein Vorteil nach 9…Lxc5 deutlich kleiner.",
    "gain": "Nach 9…Se7 spielst du 10.Sc3. Das erhöht den Druck auf d5."
-  }
+  },
+  "tip": "Halte den Mehrbauern c5 mit b4 fest: Ein Bauer als Wächter bindet keine Figur."
  },
  "b1a94c2c2534": {
   "move": "c2c3",
@@ -291,15 +327,17 @@
    "why": "9.c3 stellt sich dem Schach in den Weg und bereitet b4 vor.",
    "caution": "9.Sc3 sieht verlockend aus, aber dann ist nach 9…Lxc5 dein Vorteil weg.",
    "gain": "Nach 9…Se7 spielst du 10.b4. Das greift die Dame a5 an."
-  }
+  },
+  "tip": "Stell dem Damenschach den c-Bauern in den Weg: Danach greift b4 die Dame an."
  },
  "c1c7d627deec": {
   "move": "c3b4",
   "parts": {
-   "why": "10.cxb4 schlägt zurück.",
+   "why": "10.cxb4! Nimm den Springer sofort: Sonst springt er mit Schach nach c2 und greift den Turm a1 an.",
    "caution": "10.Lxc5 sieht verlockend aus, aber dann kommt 10…Sc2+! mit Doppelangriff auf den König e1 und den Turm a1.",
    "gain": "Nach 10…Lxb4+ spielst du 11.Sbd2. Das stellt sich dem Schach in den Weg."
-  }
+  },
+  "tip": "Schlägt ein Springer auf b4, nimm ihn sofort: Sonst springt er mit Schach nach c2."
  },
  "26e9ed78c033": {
   "move": "b1b7",
@@ -307,7 +345,8 @@
    "why": "10.Dxb7 schlägt den Bauern b7 und greift den Turm a8 an.",
    "caution": "10.Dxc2 sieht verlockend aus, aber dann steht nach 10…Lxc2 Schwarz klar besser.",
    "gain": "Unterm Strich gewinnst du die Dame."
-  }
+  },
+  "tip": "Nimm den Bauern b7 mit der Dame: Sie greift dabei den Turm a8 an."
  },
  "b5fc0c99e842": {
   "move": "d1d5",
@@ -315,7 +354,8 @@
    "why": "10.Dxd5 schlägt den Bauern d5 und greift den Läufer c5 an.",
    "caution": "10.Te1 sieht verlockend aus, aber dann ist nach 10…Lxf2+ dein Vorteil weg.",
    "gain": "Unterm Strich gewinnst du einen Bauern."
-  }
+  },
+  "tip": "Steht d5 ohne Schutz, nimm ihn mit der Dame: Sie greift dabei den Läufer c5 an."
  },
  "378538a6e860": {
   "move": "b2b4",
@@ -323,7 +363,8 @@
    "why": "10.b4 ist ein Doppelangriff auf die Dame a5 und den Läufer c5.",
    "threat": "Schwarz droht sonst 10…Lxe3 und gewinnt Material.",
    "caution": "10.Lxc5 sieht verlockend aus, aber dann ist nach 10…Dxc5 dein Vorteil weg."
-  }
+  },
+  "tip": "Stehen Dame a5 und Läufer c5, greift dein Bauer auf b4 beide zugleich an."
  },
  "b7132a5462a3": {
   "move": "b1d2",
@@ -331,7 +372,8 @@
    "why": "10.Sbd2 entwickelt den Springer und kontrolliert e4.",
    "caution": "10.Ld4 sieht verlockend aus, aber dann ist dein Vorteil nach 10…Dc7 deutlich kleiner.",
    "gain": "Nach 10…Se7 spielst du 11.0-0. Das bringt den König mit der Rochade in Sicherheit."
-  }
+  },
+  "tip": "Fesselt die Dame a5 den Bauern c3, stell den Springer nach d2 und lös die Fessel."
  },
  "476cce0a4092": {
   "move": "e3d2",
@@ -339,7 +381,8 @@
    "why": "11.Ld2 stellt sich dem Schach in den Weg und greift die Dame b4 an.",
    "threat": "Danach drohst du 12.Lxb4 und gewinnst Material.",
    "caution": "11.Dd2 sieht verlockend aus, aber dann ist dein Vorteil nach 11…Se7 deutlich kleiner."
-  }
+  },
+  "tip": "Block das Schach mit dem Läufer d2: Er greift dabei die schwarze Dame an."
  },
  "0f01ff87cd3c": {
   "move": "b1d2",
@@ -347,7 +390,8 @@
    "why": "11.Sbd2 stellt sich dem Schach in den Weg und entwickelt den Springer.",
    "caution": "11.Sfd2 sieht verlockend aus, aber dann kommt 11…Db2! mit Doppelangriff auf den Turm a1 und den Bauern e5.",
    "gain": "Nach 11…Dc3 spielst du 12.Lb5+. Das gibt Schach."
-  }
+  },
+  "tip": "Block das Schach mit dem Springer b1: So kommt eine neue Figur ins Spiel."
  },
  "18cd1beea1ec": {
   "move": "f1b5",
@@ -355,7 +399,8 @@
    "why": "6.Lb5 fesselt den Springer c6 an den König und entwickelt den Läufer.",
    "gain": "Nach 6…e6 spielst du 7.Sd4. Das erhöht den Druck auf c6."
   },
-  "mixup": "Steht die schwarze Dame auf a5 statt auf d8 und dein Läufer auf b5 statt auf f1, ist 7.Sc3 richtig. Spielst du das hier, dann ist dein Vorteil nach 6…e6 deutlich kleiner."
+  "mixup": "Steht die schwarze Dame auf a5 statt auf d8 und dein Läufer auf b5 statt auf f1, ist 7.Sc3 richtig. Spielst du das hier, dann ist dein Vorteil nach 6…e6 deutlich kleiner.",
+  "tip": "Fessle den Springer c6 an den König: Gefesselt darf er e5 nicht schlagen."
  },
  "6457f3ecea38": {
   "move": "g1f3",
@@ -363,7 +408,8 @@
    "why": "6.Sf3 deckt den Bauern e5 und entwickelt den Springer.",
    "gain": "Nach 6…e6 spielst du 7.Sd4. Das erhöht den Druck auf c6."
   },
-  "mixup": "Steht der schwarze Läufer auf d7 statt auf f5, ist 6.Lxc6 richtig. Spielst du das hier, dann ist dein Vorteil nach 6…bxc6 deutlich kleiner."
+  "mixup": "Steht der schwarze Läufer auf d7 statt auf f5, ist 6.Lxc6 richtig. Spielst du das hier, dann ist dein Vorteil nach 6…bxc6 deutlich kleiner.",
+  "tip": "Deck e5 mit dem Springer: Er kommt ins Spiel, und dein Bauer bleibt stehen."
  },
  "a049ba81dfb1": {
   "move": "b1c3",
@@ -371,7 +417,8 @@
    "why": "6.Sc3 stellt sich dem Schach in den Weg und greift den Bauern d5 an.",
    "gain": "Nach 6…e6 spielst du 7.Le3. Das deckt den Bauern c5."
   },
-  "mixup": "Steht der schwarze Läufer auf f5 statt auf c8 und die schwarze Dame auf d8 statt auf a5, ist 6.Sf3 richtig, nicht 6.Sc3."
+  "mixup": "Steht der schwarze Läufer auf f5 statt auf c8 und die schwarze Dame auf d8 statt auf a5, ist 6.Sf3 richtig, nicht 6.Sc3.",
+  "tip": "Block Da5+ mit Sc3: Der Springer deckt den Läufer b5 und greift d5 an."
  },
  "205add82c920": {
   "move": "d4c5",
@@ -379,7 +426,8 @@
    "why": "7.dxc5 schlägt den Bauern c5.",
    "gain": "Unterm Strich gewinnst du einen Bauern."
   },
-  "mixup": "Steht die schwarze Dame auf b6 statt auf d8 und der schwarze Springer auf b8 statt auf c6, ist 7.Sc3 richtig. Spielst du das hier, dann hat nach 7…Lg4 Schwarz das bessere Spiel."
+  "mixup": "Steht die schwarze Dame auf b6 statt auf d8 und der schwarze Springer auf b8 statt auf c6, ist 7.Sc3 richtig. Spielst du das hier, dann hat nach 7…Lg4 Schwarz das bessere Spiel.",
+  "tip": "Steht dein Läufer auf e3, nimm auf c5: Der Läufer deckt den Bauern dann mit."
  },
  "d1ed176a2b97": {
   "move": "e1g1",
@@ -387,21 +435,24 @@
    "why": "7.0-0 bringt den König mit der Rochade in Sicherheit.",
    "gain": "Nach 7…Sc6 spielst du 8.b3. Das erhöht den Druck auf c4."
   },
-  "mixup": "Steht der schwarze Bauer auf c5 statt auf c4 und die schwarze Dame auf b6 statt auf d8, ist 7.Sc3 richtig. Spielst du das hier, dann ist nach 7…Sc6 dein Vorteil weg."
+  "mixup": "Steht der schwarze Bauer auf c5 statt auf c4 und die schwarze Dame auf b6 statt auf d8, ist 7.Sc3 richtig. Spielst du das hier, dann ist nach 7…Sc6 dein Vorteil weg.",
+  "tip": "Schließt Schwarz mit c4 die Mitte, rochiere zuerst und greif die Kette mit b3 an."
  },
  "3f871e809f99": {
   "move": "c1e3",
   "parts": {
    "why": "7.Le3 deckt den Bauern d4 und entwickelt den Läufer.",
    "gain": "Nach 7…Sd7 spielst du 8.c4. Das greift den Bauern d5 an."
-  }
+  },
+  "tip": "Greift Schwarz d4 an, stell den Läufer nach e3: Er deckt d4 und kommt ins Spiel."
  },
  "123aab790b84": {
   "move": "b5c6",
   "parts": {
-   "why": "7.Lxc6 tauscht auf c6 ab.",
+   "why": "7.Lxc6! Tausch, bevor der Springer frei wird: Sonst kommt Sxe5, und der Läufer d7 greift b5 an.",
    "gain": "Nach 7…Lxc6 spielst du 8.Sf3. Das macht den Weg für die kurze Rochade frei."
-  }
+  },
+  "tip": "Steht der Läufer d7 hinter Sc6, tausch ab: Sonst droht Sxe5 mit Angriff auf b5."
  },
  "6833e7f8dd28": {
   "move": "e5e6",
@@ -409,7 +460,8 @@
    "why": "7.e6 greift den Bauern f7 an.",
    "gain": "Nach 7…fxe6 spielst du 8.Sf3. Das macht den Weg für die kurze Rochade frei."
   },
-  "mixup": "Steht der schwarze Bauer auf e6 statt auf f7 und fehlt dein Bauer auf e5, ist 8.Sf3 richtig. Spielst du das hier, dann ist dein Vorteil nach 7…e6 deutlich kleiner."
+  "mixup": "Steht der schwarze Bauer auf e6 statt auf f7 und fehlt dein Bauer auf e5, ist 8.Sf3 richtig. Spielst du das hier, dann ist dein Vorteil nach 7…e6 deutlich kleiner.",
+  "tip": "Opfere den Bauern auf e6: Nach fxe6 behindern sich zwei schwarze e-Bauern."
  },
  "2beeb3cdb9ab": {
   "move": "e1g1",
@@ -417,14 +469,16 @@
    "why": "8.0-0 bringt den König mit der Rochade in Sicherheit.",
    "gain": "Nach 8…Sc6 spielst du 9.c4. Das greift den Bauern d5 an."
   },
-  "mixup": "Steht der schwarze Läufer auf c5 statt auf g6 und der schwarze Läufer auf f5 statt auf f8, ist 8.Lb5+ richtig. Spielst du das hier, dann hat nach 8…Sd7 Schwarz das bessere Spiel."
+  "mixup": "Steht der schwarze Läufer auf c5 statt auf g6 und der schwarze Läufer auf f5 statt auf f8, ist 8.Lb5+ richtig. Spielst du das hier, dann hat nach 8…Sd7 Schwarz das bessere Spiel.",
+  "tip": "Erst rochieren, dann greift dein c-Bauer mit c4 den Bauern d5 an."
  },
  "deb6958155b0": {
   "move": "d1b1",
   "parts": {
    "why": "8.Db1 greift die Dame b2 an und deckt den Bauern a2.",
    "threat": "Schwarz droht sonst 8…Dxc3+ und gewinnt eine Figur."
-  }
+  },
+  "tip": "Hat die Dame b2 genommen, stell deine Dame auf b1 dagegen: Sie deckt dabei a2."
  },
  "4263026b1ed5": {
   "move": "g1f3",
@@ -432,49 +486,56 @@
    "why": "8.Sf3 entwickelt den Springer und macht den Weg für die kurze Rochade frei.",
    "gain": "Nach 8…Sf6 spielst du 9.0-0. Das bringt den König mit der Rochade in Sicherheit."
   },
-  "mixup": "Steht der schwarze Bauer auf f7 statt auf e6 und dein Bauer noch auf e5, ist 7.e6 richtig, nicht 7.Sf3."
+  "mixup": "Steht der schwarze Bauer auf f7 statt auf e6 und dein Bauer noch auf e5, ist 7.e6 richtig, nicht 7.Sf3.",
+  "tip": "Nach dem Bauernopfer zählt Zeit: Springer raus, dann rochieren."
  },
  "d0ca2ccb7e98": {
   "move": "f3d4",
   "parts": {
    "why": "9.Sd4 deckt den Bauern c2.",
    "gain": "Nach 9…Sgxe5 spielst du 10.Sxf5. Das tauscht auf f5 ab."
-  }
+  },
+  "tip": "Stell den Springer nach d4: Er deckt c2 und greift den Läufer f5 an."
  },
  "a59ff9a85198": {
   "move": "e3d2",
   "parts": {
    "why": "9.Ld2 stellt sich dem Schach in den Weg und greift die Dame c3 an.",
    "threat": "Danach drohst du 10.Lb5+ und gewinnst die Dame."
-  }
+  },
+  "tip": "Block das Schach mit dem Läufer d2: Er greift dabei die schwarze Dame an."
  },
  "75250b296a7d": {
   "move": "d1e1",
   "parts": {
    "why": "9.De1 deckt den Springer c3.",
    "threat": "Schwarz droht sonst 9…Dxc3 und gewinnt eine Figur."
-  }
+  },
+  "tip": "Greift die Dame b2 deinen Springer c3 an, deck ihn mit der Dame von e1."
  },
  "52f179ee6657": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 4…Sd7 spielst du 5.Ld3: Der Zug entwickelt den Läufer und macht den Weg für die kurze Rochade frei."
   },
-  "mixup": "Nach 4…c5 spielst du dagegen 5.c3."
+  "mixup": "Nach 4…c5 spielst du dagegen 5.c3.",
+  "tip": "Ist der Läufer c8 eingesperrt, stell deinen nach d3: Er zielt auf den Königsflügel."
  },
  "3a414a8a4566": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 4…f6 spielst du 5.Ld3: Der Zug entwickelt den Läufer und macht den Weg für die kurze Rochade frei."
   },
-  "mixup": "Nach 4…c5 spielst du dagegen 5.c3."
+  "mixup": "Nach 4…c5 spielst du dagegen 5.c3.",
+  "tip": "Ist der Läufer c8 eingesperrt, stell deinen nach d3: Er zielt auf den Königsflügel."
  },
  "3e2b31ae5a2f": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 4…Se7 spielst du 5.Ld3: Der Zug entwickelt den Läufer und macht den Weg für die kurze Rochade frei."
   },
-  "mixup": "Nach 4…c5 spielst du dagegen 5.c3."
+  "mixup": "Nach 4…c5 spielst du dagegen 5.c3.",
+  "tip": "Ist der Läufer c8 eingesperrt, stell deinen nach d3: Er zielt auf den Königsflügel."
  },
  "bfc2c60ae225": {
   "move": "e2e4",
@@ -482,21 +543,24 @@
    "why": "Gegen 4…Lf5 spielst du 5.Sf3: Der Zug entwickelt den Springer und deckt den Bauern e5 zusätzlich.",
    "gain": "Nach 5…e6 spielst du 6.Le3. Das deckt den Bauern c5."
   },
-  "mixup": "Nach 4…Sc6 spielst du dagegen 5.Lb5."
+  "mixup": "Nach 4…Sc6 spielst du dagegen 5.Lb5.",
+  "tip": "Deck e5 mit dem Springer: Er kommt ins Spiel, und dein Bauer bleibt stehen."
  },
  "4fbb135a070f": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 5…Sc6 spielst du 6.Ld3: Der Zug entwickelt den Läufer und macht den Weg für die kurze Rochade frei."
   },
-  "mixup": "Nach 5…cxd4 spielst du dagegen 6.cxd4."
+  "mixup": "Nach 5…cxd4 spielst du dagegen 6.cxd4.",
+  "tip": "Ist der Läufer c8 eingesperrt, stell deinen nach d3: Er zielt auf den Königsflügel."
  },
  "1f1f1509b7dd": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 5…cxd4 spielst du 6.cxd4: Der Zug besetzt das Zentrum und schlägt zurück, sonst fehlt dir ein Bauer."
   },
-  "mixup": "Nach 5…Sc6 spielst du dagegen 6.Ld3."
+  "mixup": "Nach 5…Sc6 spielst du dagegen 6.Ld3.",
+  "tip": "Nimm mit dem c-Bauern zurück: Dann stehen d4 und e5 wieder fest zusammen."
  },
  "9c69f5badf9a": {
   "move": "e2e4",
@@ -504,77 +568,88 @@
    "why": "Gegen 4…Lb4+ spielst du 5.c3: Der Zug stellt sich dem Schach in den Weg und greift den Läufer b4 an.",
    "gain": "Nach 5…La5 spielst du 6.Ld3. Das macht den Weg für die kurze Rochade frei."
   },
-  "mixup": "Nach 4…Sd7 spielst du dagegen 5.Ld3."
+  "mixup": "Nach 4…Sd7 spielst du dagegen 5.Ld3.",
+  "tip": "Block das Läuferschach mit c3: Der Bauer greift den Läufer dabei an."
  },
  "70d328a173ac": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 6…Se7 spielst du 7.Sbd2: Der Zug entwickelt den Springer und kontrolliert e4."
   },
-  "mixup": "Nach 6…c5 spielst du dagegen 7.c4."
+  "mixup": "Nach 6…c5 spielst du dagegen 7.c4.",
+  "tip": "Im Vorstoß gehört der Springer nach d2: So bleibt der c-Bauer frei für c3 oder c4."
  },
  "a36c4211b315": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 6…f6 spielst du 7.c4: Der Zug greift den Bauern d5 an."
   },
-  "mixup": "Nach 6…Se7 spielst du dagegen 7.Sbd2."
+  "mixup": "Nach 6…Se7 spielst du dagegen 7.Sbd2.",
+  "tip": "Greif mit c4 den Bauern d5 an: So brichst du die schwarze Mitte von der Seite auf."
  },
  "205b7ceadb79": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 6…Sd7 spielst du 7.Sbd2: Der Zug entwickelt den Springer und kontrolliert e4."
   },
-  "mixup": "Nach 6…Sg6 spielst du dagegen 7.Le3."
+  "mixup": "Nach 6…Sg6 spielst du dagegen 7.Le3.",
+  "tip": "Im Vorstoß gehört der Springer nach d2: So bleibt der c-Bauer frei für c3 oder c4."
  },
  "434f7d734be3": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 6…c5 spielst du 7.Le3: Der Zug deckt den Bauern d4 und entwickelt den Läufer."
   },
-  "mixup": "Nach 6…Sd7 spielst du dagegen 7.Sbd2."
+  "mixup": "Nach 6…Sd7 spielst du dagegen 7.Sbd2.",
+  "tip": "Greift Schwarz d4 an, stell den Läufer nach e3: Er deckt d4 und kommt ins Spiel."
  },
  "87339ccb1eab": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 6…Sd7 spielst du 7.Sbd2: Der Zug entwickelt den Springer und kontrolliert e4."
   },
-  "mixup": "Nach 6…c5 spielst du dagegen 7.Le3."
+  "mixup": "Nach 6…c5 spielst du dagegen 7.Le3.",
+  "tip": "Im Vorstoß gehört der Springer nach d2: So bleibt der c-Bauer frei für c3 oder c4."
  },
  "91642c72bbfa": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 6…Se7 spielst du 7.Sbd2: Der Zug entwickelt den Springer und kontrolliert e4."
   },
-  "mixup": "Nach 6…c5 spielst du dagegen 7.Le3."
+  "mixup": "Nach 6…c5 spielst du dagegen 7.Le3.",
+  "tip": "Im Vorstoß gehört der Springer nach d2: So bleibt der c-Bauer frei für c3 oder c4."
  },
  "813c25d85a3a": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 6…Da5+ spielst du 7.Sc3: Der Zug stellt sich dem Schach in den Weg und greift den Bauern d5 an."
   },
-  "mixup": "Nach 6…e6 spielst du dagegen 7.Sd4."
+  "mixup": "Nach 6…e6 spielst du dagegen 7.Sd4.",
+  "tip": "Block Da5+ mit Sc3: Der Springer deckt den Läufer b5 und greift d5 an."
  },
  "f43fd91ddfa1": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 6…Se7 spielst du 7.c3: Der Zug nimmt dem Springer c6 das Feld d4."
   },
-  "mixup": "Nach 6…a6 spielst du dagegen 7.Lxc6+."
+  "mixup": "Nach 6…a6 spielst du dagegen 7.Lxc6+.",
+  "tip": "Nimm dem Springer c6 mit c3 das Feld d4."
  },
  "c2d20584c9d9": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 6…Da5+ spielst du 7.Sc3: Der Zug stellt sich dem Schach in den Weg und erhöht den Druck auf d5."
   },
-  "mixup": "Nach 6…a6 spielst du dagegen 7.Lxc6+."
+  "mixup": "Nach 6…a6 spielst du dagegen 7.Lxc6+.",
+  "tip": "Block Da5+ mit Sc3: Der Springer deckt den Läufer b5 und greift d5 an."
  },
  "b4487aeddbde": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 7…Lc5 spielst du 8.Sxf5, das schlägt den Läufer f5 und gibt dem Läufer e3 den Weg zum Läufer c5 frei."
   },
-  "mixup": "Nach 7…Lg6 spielst du dagegen 8.0-0."
+  "mixup": "Nach 7…Lg6 spielst du dagegen 8.0-0.",
+  "tip": "Schlag mit dem Springer auf f5: Gleichzeitig greift dein Läufer e3 den Läufer c5 an."
  },
  "57dff298b295": {
   "move": "e2e4",
@@ -582,28 +657,32 @@
    "why": "Gegen 6…c4 spielst du 7.0-0: Der Zug bringt den König mit der Rochade in Sicherheit.",
    "gain": "Nach 7…Sc6 spielst du 8.b3. Das erhöht den Druck auf c4."
   },
-  "mixup": "Nach 6…cxd4 spielst du dagegen 7.Sxd4."
+  "mixup": "Nach 6…cxd4 spielst du dagegen 7.Sxd4.",
+  "tip": "Schließt Schwarz mit c4 die Mitte, rochiere zuerst und greif die Kette mit b3 an."
  },
  "e711f7d91f25": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 7…Se7 spielst du 8.Sc3: Der Zug erhöht den Druck auf d5 und entwickelt den Springer."
   },
-  "mixup": "Nach 7…cxd4 spielst du dagegen 8.Sxd4."
+  "mixup": "Nach 7…cxd4 spielst du dagegen 8.Sxd4.",
+  "tip": "Steht dein Bauer auf c4, bring den Springer nach c3: Beide drücken auf d5."
  },
  "4f561bd03cc2": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 7…Sd7 spielst du 8.Sbd2: Der Zug entwickelt den Springer und kontrolliert e4."
   },
-  "mixup": "Den Zug spielst du auch nach 7…Se7."
+  "mixup": "Den Zug spielst du auch nach 7…Se7.",
+  "tip": "Im Vorstoß gehört der Springer nach d2: So bleibt der c-Bauer frei für c3 oder c4."
  },
  "3010231e4ef3": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 7…Lxc5 spielst du 8.Sxc6: Der Zug schlägt den Springer c6 und deckt den Bauern e5 zusätzlich."
   },
-  "mixup": "Nach 7…Tc8 spielst du dagegen 8.Sxf5."
+  "mixup": "Nach 7…Tc8 spielst du dagegen 8.Sxf5.",
+  "tip": "Schlag auf c6: Nach bxc6 gibt Lxc6+ Schach und greift den Turm a8 an."
  },
  "89033d654f7e": {
   "move": "e2e4",
@@ -611,7 +690,8 @@
    "why": "Gegen 6…Ld7 spielst du 7.Lxc6: Der Zug tauscht auf c6 ab.",
    "gain": "Nach 7…Lxc6 spielst du 8.Sf3. Das macht den Weg für die kurze Rochade frei."
   },
-  "mixup": "Nach 6…Da5+ spielst du dagegen 7.Sc3."
+  "mixup": "Nach 6…Da5+ spielst du dagegen 7.Sc3.",
+  "tip": "Steht der Läufer d7 hinter Sc6, tausch ab: Sonst droht Sxe5 mit Angriff auf b5."
  },
  "8671204464e9": {
   "move": "e2e4",
@@ -619,21 +699,24 @@
    "why": "Gegen 5…Da5+ spielst du 6.Sc3: Der Zug stellt sich dem Schach in den Weg und greift den Bauern d5 an.",
    "gain": "Nach 6…a6 spielst du 7.Lxc6+. Das tauscht auf c6 ab."
   },
-  "mixup": "Nach 5…Lf5 spielst du dagegen 6.Sf3."
+  "mixup": "Nach 5…Lf5 spielst du dagegen 6.Sf3.",
+  "tip": "Block Da5+ mit Sc3: Der Springer deckt den Läufer b5 und greift d5 an."
  },
  "24ecadd8dc59": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 5…Ld7 spielst du 6.Lxc6: Der Zug tauscht auf c6 ab."
   },
-  "mixup": "Nach 5…Lf5 spielst du dagegen 6.Sf3."
+  "mixup": "Nach 5…Lf5 spielst du dagegen 6.Sf3.",
+  "tip": "Steht der Läufer d7 hinter Sc6, tausch ab: Sonst droht Sxe5 mit Angriff auf b5."
  },
  "f807c163eb57": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 7…Se7 spielst du 8.Lb2: Der Zug entwickelt den Läufer und deckt den Bauern e5 zusätzlich."
   },
-  "mixup": "Den Zug spielst du auch nach 7…Sc6."
+  "mixup": "Den Zug spielst du auch nach 7…Sc6.",
+  "tip": "Stell den Läufer nach b2: Von dort deckt er den Bauern e5."
  },
  "ce079d25df3f": {
   "move": "e2e4",
@@ -641,14 +724,16 @@
    "why": "Gegen 6…Le7 spielst du 7.Sf3: Der Zug entwickelt den Springer und deckt den Bauern e5 zusätzlich.",
    "gain": "Nach 7…Sc6 spielst du 8.b5. Das greift den Springer c6 an."
   },
-  "mixup": "Den Zug spielst du auch nach 6…Lb6."
+  "mixup": "Den Zug spielst du auch nach 6…Lb6.",
+  "tip": "Deck e5 mit dem Springer: Er kommt ins Spiel, und dein Bauer bleibt stehen."
  },
  "f723440e893b": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 8…Sc6 spielst du 9.c4: Der Zug greift den Bauern d5 an."
   },
-  "mixup": "Nach 8…Lc5 spielst du dagegen 9.Sxe6."
+  "mixup": "Nach 8…Lc5 spielst du dagegen 9.Sxe6.",
+  "tip": "Greif mit c4 den Bauern d5 an: So brichst du die schwarze Mitte von der Seite auf."
  },
  "3294ea6a0e58": {
   "move": "e2e4",
@@ -656,7 +741,8 @@
    "why": "Gegen 7…Sc6 spielst du 8.Sxf5: Der Zug tauscht auf f5 ab.",
    "gain": "Nach 8…exf5 spielst du 9.f4. Das deckt den Bauern e5."
   },
-  "mixup": "Nach 7…Lg6 spielst du dagegen 8.0-0."
+  "mixup": "Nach 7…Lg6 spielst du dagegen 8.0-0.",
+  "tip": "Schlag den aktiven Läufer f5 mit dem Springer: Nach exf5 hat Schwarz Doppelbauern."
  },
  "b5976d9f7202": {
   "move": "e2e4",
@@ -664,7 +750,8 @@
    "why": "Gegen 7…Se7 spielst du 8.Sd2: Der Zug entwickelt den Springer und kontrolliert e4.",
    "gain": "Nach 8…Sbc6 spielst du 9.S2f3. Das deckt den Springer d4 und den Bauern e5."
   },
-  "mixup": "Nach 7…Lg6 spielst du dagegen 8.0-0."
+  "mixup": "Nach 7…Lg6 spielst du dagegen 8.0-0.",
+  "tip": "Bring den zweiten Springer über d2 nach f3: Dort deckt er d4 und e5."
  },
  "277bacf7a7b8": {
   "move": "e2e4",
@@ -672,7 +759,8 @@
    "why": "Gegen 7…Sge7 spielst du 8.0-0: Der Zug bringt den König mit der Rochade in Sicherheit.",
    "gain": "Nach 8…Sg6 spielst du 9.Sd4. Das deckt den Bauern c2."
   },
-  "mixup": "Nach 7…Da5+ spielst du dagegen 8.c3."
+  "mixup": "Nach 7…Da5+ spielst du dagegen 8.c3.",
+  "tip": "Steht alles sicher, rochiere: Der König kommt weg, der Turm ins Spiel."
  },
  "1a3ac6153bcd": {
   "move": "e2e4",
@@ -680,7 +768,8 @@
    "why": "Gegen 7…Sc6 spielst du 8.0-0: Der Zug bringt den König mit der Rochade in Sicherheit.",
    "gain": "Nach 8…Dxb2 spielst du 9.De1. Das deckt den Springer c3."
   },
-  "mixup": "Nach 7…Dxb2 spielst du dagegen 8.Db1."
+  "mixup": "Nach 7…Dxb2 spielst du dagegen 8.Db1.",
+  "tip": "Gegen Db6 darfst du b2 hergeben: Schnelle Entwicklung ist hier mehr wert."
  },
  "8b199b56eeda": {
   "move": "e2e4",
@@ -688,7 +777,8 @@
    "why": "Gegen 7…cxd4 spielst du 8.Sxd4: Der Zug schlägt zurück, sonst fehlt dir ein Bauer.",
    "gain": "Nach 8…Sxe5 spielst du 9.cxd5. Das schlägt den Bauern d5."
   },
-  "mixup": "Nach 7…Se7 spielst du dagegen 8.Sc3."
+  "mixup": "Nach 7…Se7 spielst du dagegen 8.Sc3.",
+  "tip": "Schlag mit dem Springer auf d4 zurück: Von dort greift er den Läufer f5 an."
  },
  "70247ae88ede": {
   "move": "e2e4",
@@ -696,7 +786,8 @@
    "why": "Gegen 7…Se7 spielst du 8.0-0: Der Zug bringt den König mit der Rochade in Sicherheit.",
    "gain": "Nach 8…a6 spielst du 9.La4. Das deckt den Bauern c2."
   },
-  "mixup": "Nach 7…Tc8 spielst du dagegen 8.Sxf5."
+  "mixup": "Nach 7…Tc8 spielst du dagegen 8.Sxf5.",
+  "tip": "Steht alles sicher, rochiere: Der König kommt weg, der Turm ins Spiel."
  },
  "54f3faf55eb3": {
   "move": "e2e4",
@@ -704,7 +795,8 @@
    "why": "Gegen 7…Tc8 spielst du 8.Sxf5: Der Zug tauscht auf f5 ab.",
    "gain": "Nach 8…exf5 spielst du 9.b4. Das deckt den Bauern c5."
   },
-  "mixup": "Nach 7…Lxc5 spielst du dagegen 8.Sxc6."
+  "mixup": "Nach 7…Lxc5 spielst du dagegen 8.Sxc6.",
+  "tip": "Tausch erst auf f5, dann deckst du den Bauern c5 mit dem b-Bauern."
  },
  "d8b0ebc5f39b": {
   "move": "e2e4",
@@ -712,7 +804,8 @@
    "why": "Gegen 7…e6 spielst du 8.b4: Der Zug deckt den Bauern c5.",
    "gain": "Nach 8…a5 spielst du 9.Sf3. Das macht den Weg für die kurze Rochade frei."
   },
-  "mixup": "Nach 7…Lf5 spielst du dagegen 8.Le3."
+  "mixup": "Nach 7…Lf5 spielst du dagegen 8.Le3.",
+  "tip": "Halte den Mehrbauern c5 mit b4 fest: Ein Bauer als Wächter bindet keine Figur."
  },
  "72a2fdaba8c9": {
   "move": "e2e4",
@@ -720,7 +813,8 @@
    "why": "Gegen 7…Sc6 spielst du 8.Lb2: Der Zug deckt den Bauern e5 und entwickelt den Läufer.",
    "gain": "Nach 8…Sge7 spielst du 9.Ld3. Das macht den Weg für die kurze Rochade frei."
   },
-  "mixup": "Den Zug spielst du auch nach 7…Se7."
+  "mixup": "Den Zug spielst du auch nach 7…Se7.",
+  "tip": "Stell den Läufer nach b2: Von dort deckt er den Bauern e5."
  },
  "8a749d41041a": {
   "move": "e2e4",
@@ -728,7 +822,8 @@
    "why": "Gegen 8…Lc5 spielst du 9.Sxe6, das schlägt den Bauern e6 und gibt dem Läufer e3 den Weg zum Läufer c5 frei.",
    "gain": "Nach 9…fxe6 spielst du 10.Lxc5. Das schlägt den Läufer c5."
   },
-  "mixup": "Nach 8…Sc6 spielst du dagegen 9.c4."
+  "mixup": "Nach 8…Sc6 spielst du dagegen 9.c4.",
+  "tip": "Schlag auf e6: Nach fxe6 nimmt dein Läufer e3 den Läufer c5 – ein Bauer mehr."
  },
  "b3c3e01de81a": {
   "move": "e2e4",
@@ -736,7 +831,8 @@
    "why": "Gegen 7…Dxb2 spielst du 8.Db1: Der Zug greift die Dame b2 an und deckt den Bauern a2.",
    "gain": "Nach 8…Dxc3+ spielst du 9.Ld2. Das stellt sich dem Schach in den Weg."
   },
-  "mixup": "Nach 7…Sc6 spielst du dagegen 8.0-0."
+  "mixup": "Nach 7…Sc6 spielst du dagegen 8.0-0.",
+  "tip": "Hat die Dame b2 genommen, stell deine Dame auf b1 dagegen: Sie deckt dabei a2."
  },
  "1e447c6a560f": {
   "move": "e2e4",
@@ -744,21 +840,24 @@
    "why": "Gegen 6…Sg6 spielst du 7.Le3: Der Zug entwickelt den Läufer und deckt den Bauern d4 zusätzlich.",
    "gain": "Nach 7…Le7 spielst du 8.Sbd2. Das kontrolliert e4."
   },
-  "mixup": "Nach 6…Sd7 spielst du dagegen 7.Sbd2."
+  "mixup": "Nach 6…Sd7 spielst du dagegen 7.Sbd2.",
+  "tip": "Stell den Läufer schon vor c5 nach e3: Dann ist d4 gedeckt, bevor der Angriff kommt."
  },
  "949262b4993d": {
   "move": "e2e4",
   "parts": {
    "why": "10.a4 droht a5: Der Bauer würde den Läufer b6 angreifen."
   },
-  "mixup": "Steht der Läufer nach 9…Lc7 auf c7, trifft a5 ihn nicht, deshalb spielst du dort 10.Lg5."
+  "mixup": "Steht der Läufer nach 9…Lc7 auf c7, trifft a5 ihn nicht, deshalb spielst du dort 10.Lg5.",
+  "tip": "Jag den Läufer b6 mit dem a-Bauern: Nach a5 steht er angegriffen."
  },
  "b67c2807e252": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 9…Lc7 spielst du 10.Lg5: Der Zug fesselt den Springer e7 an die Dame d8 und entwickelt den Läufer."
   },
-  "mixup": "Nach 9…Lb6 spielst du dagegen 10.a4."
+  "mixup": "Nach 9…Lb6 spielst du dagegen 10.a4.",
+  "tip": "Steht ein Springer vor seiner Dame, fessle ihn: Lg5 bringt den Läufer dabei ins Spiel."
  },
  "0a8bf8660eaa": {
   "move": "e2e4",
@@ -766,21 +865,24 @@
    "why": "Gegen 7…Dc7 spielst du 8.Sxf5: Der Zug tauscht auf f5 ab.",
    "gain": "Nach 8…exf5 spielst du 9.0-0. Das bringt den König mit der Rochade in Sicherheit."
   },
-  "mixup": "Nach 7…Lxc5 spielst du dagegen 8.Sxc6."
+  "mixup": "Nach 7…Lxc5 spielst du dagegen 8.Sxc6.",
+  "tip": "Schlag den aktiven Läufer f5 mit dem Springer: Nach exf5 hat Schwarz Doppelbauern."
  },
  "80261a91a3d0": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 6…a6 spielst du 7.Lxc6+: Der Zug tauscht auf c6 ab."
   },
-  "mixup": "Nach 6…Da5+ spielst du dagegen 7.Sc3."
+  "mixup": "Nach 6…Da5+ spielst du dagegen 7.Sc3.",
+  "tip": "Fragt a6 den Läufer b5, tausch ihn gegen den Springer c6, statt Zeit zu verlieren."
  },
  "6527eeb1d79e": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 9…Da5 spielst du 10.b4: Der Zug greift die Dame a5 an und deckt den Bauern c5."
   },
-  "mixup": "Nach 9…Se7 spielst du dagegen 10.0-0."
+  "mixup": "Nach 9…Se7 spielst du dagegen 10.0-0.",
+  "tip": "Greif die Dame mit b4 an: Der Bauer deckt dabei auch c5."
  },
  "132b8f446557": {
   "move": "e2e4",
@@ -788,21 +890,24 @@
    "why": "Du hast einen Bauern mehr und sicherst mit 10.0-0 in Ruhe den König.",
    "gain": "Danach deckt b4 den Bauern c5."
   },
-  "mixup": "Nach 9…Da5 spielst du dagegen sofort 10.b4, weil der Zug auch die Dame angreift."
+  "mixup": "Nach 9…Da5 spielst du dagegen sofort 10.b4, weil der Zug auch die Dame angreift.",
+  "tip": "Bauer mehr? Bring zuerst den König in Sicherheit, dann verteidige den Bauern."
  },
  "63f31eb087c3": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 9…Sxb4 spielst du 10.cxb4: Der Zug schlägt zurück, sonst fehlt dir ein Bauer."
   },
-  "mixup": "Den Zug spielst du auch nach 9…Lxb4."
+  "mixup": "Den Zug spielst du auch nach 9…Lxb4.",
+  "tip": "Schlägt ein Springer auf b4, nimm ihn sofort: Sonst springt er mit Schach nach c2."
  },
  "d42e1bff66ba": {
   "move": "e2e4",
   "parts": {
    "why": "Gegen 9…Lxb4 spielst du 10.cxb4: Der Zug schlägt zurück, sonst fehlt dir ein Bauer."
   },
-  "mixup": "Den Zug spielst du auch nach 9…Sxb4."
+  "mixup": "Den Zug spielst du auch nach 9…Sxb4.",
+  "tip": "Nimm den Läufer b4: Zwei Bauern sind zu wenig für eine Figur."
  },
  "27565b0e32ef": {
   "move": "e2e4",
@@ -810,15 +915,17 @@
    "why": "Gegen 7…Lxc5 spielst du 8.Lxc5: Der Zug schlägt zurück und kontrolliert d4.",
    "gain": "Nach 8…Da5+ spielst du 9.b4. Das stellt sich dem Schach in den Weg."
   },
-  "mixup": "Nach 7…Da5+ spielst du dagegen 8.c3."
+  "mixup": "Nach 7…Da5+ spielst du dagegen 8.c3.",
+  "tip": "Tausch auf c5 und denk an Da5+: Dann blockt b4 das Schach mit Angriff."
  },
  "24afb58faa68": {
   "move": "d4c6",
   "parts": {
-   "why": "8.Sxc6 tauscht auf c6 ab.",
+   "why": "8.Sxc6! Nach 8…bxc6 gibt 9.Lxc6+ Schach und greift zugleich den Turm a8 an.",
    "caution": "8.Dh5 sieht verlockend aus, aber dann kommt 8…Lxd4! und du verlierst eine Figur.",
    "gain": "Unterm Strich gewinnst du die Qualität, also einen Turm für eine kleinere Figur."
-  }
+  },
+  "tip": "Schlag auf c6: Nach bxc6 gibt Lxc6+ Schach und greift den Turm a8 an."
  },
  "8205e2b074e7": {
   "move": "b2b4",
@@ -826,22 +933,25 @@
    "why": "10.b4 ist ein Doppelangriff auf die Dame a5 und den Läufer c5.",
    "threat": "Schwarz droht sonst 10…Lxe3 und gewinnt Material.",
    "caution": "10.Dh5 sieht verlockend aus, aber dann kommt 10…Lxe3! und du verlierst eine Figur."
-  }
+  },
+  "tip": "Stehen Dame a5 und Läufer c5, greift dein Bauer auf b4 beide zugleich an."
  },
  "af24470a53f5": {
   "move": "c3b4",
   "parts": {
-   "why": "10.cxb4 schlägt zurück.",
+   "why": "10.cxb4! Nimm den Springer sofort: Sonst springt er mit Schach nach c2 und greift den Turm a1 an.",
    "caution": "10.Lxc5 sieht verlockend aus, aber dann kommt 10…Sc2+! mit Doppelangriff auf den König e1 und den Turm a1.",
    "gain": "Nach 10…Lxb4+ spielst du 11.Sbd2. Das stellt sich dem Schach in den Weg."
-  }
+  },
+  "tip": "Schlägt ein Springer auf b4, nimm ihn sofort: Sonst springt er mit Schach nach c2."
  },
  "112b7928f763": {
   "move": "f1b5",
   "parts": {
    "why": "5.Lb5+ entwickelt den Läufer und gibt Schach.",
    "gain": "Nach 5…Ld7 spielst du 6.Ld3. Das bringt den Läufer in Sicherheit."
-  }
+  },
+  "tip": "Gib Schach, das einen Läufer entwickelt: Schwarz kann c5 dann nicht sofort nehmen."
  },
  "65fdef12b01c": {
   "move": "d1h5",
@@ -849,15 +959,17 @@
    "why": "5.Dh5+ ist ein Doppelangriff auf den König e8 und den Bauern e5.",
    "caution": "5.Lb5 sieht verlockend aus, aber dann kommt 5…cxb5! und du verlierst eine Figur.",
    "gain": "Nach 5…Kd7 spielst du 6.Sf3. Das greift den Bauern e5 an."
-  }
+  },
+  "tip": "Schlägt Schwarz mit dem f-Bauern auf e5, gib Schach auf h5: Die Dame greift auch e5 an."
  },
  "cae788d30272": {
   "move": "c3b4",
   "parts": {
-   "why": "10.cxb4 schlägt zurück.",
+   "why": "10.cxb4! Nimm den Springer sofort: Sonst springt er mit Schach nach c2 und greift den Turm a1 an.",
    "caution": "10.Lb5+ sieht verlockend aus, aber dann kommt 10…Dxb5! und du verlierst einen Bauern.",
    "gain": "Nach 10…Lxb4+ spielst du 11.Sbd2. Das stellt sich dem Schach in den Weg."
-  }
+  },
+  "tip": "Schlägt ein Springer auf b4, nimm ihn sofort: Sonst springt er mit Schach nach c2."
  },
  "35e8e3beb833": {
   "move": "f1b5",
@@ -865,7 +977,8 @@
    "why": "6.Lb5+ entwickelt den Läufer und macht den Weg für die kurze Rochade frei.",
    "threat": "Schwarz droht sonst 6…Lxc5 und gewinnt einen Bauern."
   },
-  "mixup": "Steht dein Bauer auf d4 statt auf c5 und der schwarze Bauer noch auf c6, ist 5.Le3 richtig, nicht 5.Lb5."
+  "mixup": "Steht dein Bauer auf d4 statt auf c5 und der schwarze Bauer noch auf c6, ist 5.Le3 richtig, nicht 5.Lb5.",
+  "tip": "Gib Schach, das einen Läufer entwickelt: Schwarz kann c5 dann nicht sofort nehmen."
  },
  "bd4d6951ab19": {
   "move": "e3c5",
@@ -873,7 +986,8 @@
    "why": "8.Lxc5 schlägt zurück und kontrolliert d4.",
    "caution": "8.Lb5 sieht verlockend aus, aber dann steht nach 8…Lxe3 Schwarz klar besser.",
    "gain": "Nach 8…Da5+ spielst du 9.b4. Das stellt sich dem Schach in den Weg."
-  }
+  },
+  "tip": "Tausch auf c5 und denk an Da5+: Dann blockt b4 das Schach mit Angriff."
  },
  "c606239339bd": {
   "move": "g1f3",
@@ -881,21 +995,24 @@
    "why": "7.Sf3 entwickelt den Springer und macht den Weg für die kurze Rochade frei.",
    "gain": "Nach 7…Da5+ spielst du 8.Sbd2. Das stellt sich dem Schach in den Weg."
   },
-  "mixup": "Steht dein Springer auf c3 statt auf b1 und die schwarze Dame auf a5 statt auf d8, ist 8.Dd4 richtig, nicht 8.Sf3."
+  "mixup": "Steht dein Springer auf c3 statt auf b1 und die schwarze Dame auf a5 statt auf d8, ist 8.Dd4 richtig, nicht 8.Sf3.",
+  "tip": "Bring den Springer nach f3: Er deckt e5 und macht die Rochade frei."
  },
  "7262775549fe": {
   "move": "g1f3",
   "parts": {
    "why": "8.Sf3 entwickelt den Springer und macht den Weg für die kurze Rochade frei.",
    "gain": "Nach 8…e6 spielst du 9.b4. Das deckt den Bauern c5."
-  }
+  },
+  "tip": "Bring den Springer nach f3: Er deckt e5 und macht die Rochade frei."
  },
  "d60ed181b359": {
   "move": "g1f3",
   "parts": {
    "why": "9.Sf3 entwickelt den Springer und macht den Weg für die kurze Rochade frei.",
    "gain": "Nach 9…Se7 spielst du 10.0-0. Das bringt den König mit der Rochade in Sicherheit."
-  }
+  },
+  "tip": "Bring den Springer nach f3: Er deckt e5 und macht die Rochade frei."
  },
  "b5cec1d29aa8": {
   "move": "g1f3",
@@ -903,7 +1020,8 @@
    "why": "7.Sf3 deckt den Bauern e5 und entwickelt den Springer.",
    "threat": "Schwarz droht sonst 7…Sxe5, und dann greift der Läufer d7 deinen Läufer b5 an."
   },
-  "mixup": "Steht dein Läufer auf c1 statt auf e3 und der schwarze Bauer auf e7 statt auf e6, ist 6.Lxc6 richtig, nicht 6.Sf3."
+  "mixup": "Steht dein Läufer auf c1 statt auf e3 und der schwarze Bauer auf e7 statt auf e6, ist 6.Lxc6 richtig, nicht 6.Sf3.",
+  "tip": "Deck e5 mit dem Springer, der dabei ins Spiel kommt: Tauscht Schwarz, nimmst du zurück."
  },
  "50f67cc97cf0": {
   "move": "b1c3",
@@ -911,21 +1029,24 @@
    "why": "4.Sc3 entwickelt den Springer und kontrolliert e4.",
    "gain": "Nach 4…Sc6 spielst du 5.dxc5. Das schlägt den Bauern c5."
   },
-  "mixup": "Steht der schwarze Bauer auf c6 statt auf c5 und der schwarze Bauer auf f6 statt auf f7, ist 4.Ld2 richtig. Spielst du das hier, dann hat nach 4…cxd4 Schwarz das bessere Spiel."
+  "mixup": "Steht der schwarze Bauer auf c6 statt auf c5 und der schwarze Bauer auf f6 statt auf f7, ist 4.Ld2 richtig. Spielst du das hier, dann hat nach 4…cxd4 Schwarz das bessere Spiel.",
+  "tip": "Entwickle mit Druck: Der Springer auf c3 greift den Bauern d5 an."
  },
  "4c8a9b46cbb1": {
   "move": "b1c3",
   "parts": {
    "why": "6.Sc3 erhöht den Druck auf d5 und entwickelt den Springer.",
    "gain": "Nach 6…Sc6 spielst du 7.Sf3. Das deckt den Bauern e5."
-  }
+  },
+  "tip": "Entwickle mit Druck: Der Springer auf c3 greift den Bauern d5 an."
  },
  "3192988aa6f0": {
   "move": "b1c3",
   "parts": {
    "why": "7.Sc3 erhöht den Druck auf d5 und entwickelt den Springer.",
    "gain": "Nach 7…e6 spielst du 8.Dd4. Das deckt den Bauern c5."
-  }
+  },
+  "tip": "Entwickle mit Druck: Der Springer auf c3 greift den Bauern d5 an."
  },
  "7dda9e5e2e3f": {
   "move": "b1c3",
@@ -933,14 +1054,16 @@
    "why": "7.Sc3 entwickelt den Springer und kontrolliert e4.",
    "threat": "Schwarz droht sonst 7…Dxb2 und gewinnt einen Bauern."
   },
-  "mixup": "Steht der schwarze Springer auf c6 statt auf b8 und die schwarze Dame auf d8 statt auf b6, ist 7.dxc5 richtig. Spielst du das hier, dann hat nach 7…Lxc5 Schwarz das bessere Spiel."
+  "mixup": "Steht der schwarze Springer auf c6 statt auf b8 und die schwarze Dame auf d8 statt auf b6, ist 7.dxc5 richtig. Spielst du das hier, dann hat nach 7…Lxc5 Schwarz das bessere Spiel.",
+  "tip": "Gegen Db6 darfst du b2 hergeben: Schnelle Entwicklung ist hier mehr wert."
  },
  "cb54d4bce4cc": {
   "move": "d4c5",
   "parts": {
    "why": "6.dxc5 tauscht auf c5 ab.",
    "gain": "Nach 6…Lxc5 spielst du 7.b4. Das greift den Läufer c5 an."
-  }
+  },
+  "tip": "Nimm auf c5 und jag den Läufer mit b4: So gewinnst du Platz am Damenflügel."
  },
  "508771c6a9fc": {
   "move": "b1b7",
@@ -948,14 +1071,16 @@
    "why": "10.Dxb7 schlägt den Bauern b7 und greift den Turm a8 an.",
    "caution": "10.dxc5 sieht verlockend aus, aber dann kommt 10…Dxb1+! und du verlierst einen Turm.",
    "gain": "Unterm Strich gewinnst du Material."
-  }
+  },
+  "tip": "Nimm den Bauern b7 mit der Dame: Sie greift dabei den Turm a8 an."
  },
  "784aedac7b9e": {
   "move": "d4c5",
   "parts": {
    "why": "8.dxc5 schlägt den Bauern c5.",
    "gain": "Nach 8…dxc4 spielst du 9.Sa3. Das greift den Bauern c4 an."
-  }
+  },
+  "tip": "Nimm auf c5: Schlägt Schwarz auf c4, greift dein Springer den Bauern von a3 an."
  },
  "bf919aaf87c9": {
   "move": "e1g1",
@@ -963,14 +1088,16 @@
    "why": "7.0-0 bringt den König mit der Rochade in Sicherheit.",
    "threat": "Schwarz droht sonst 7…Dxb2 und gewinnt einen Bauern."
   },
-  "mixup": "Steht der schwarze Springer auf c6 statt auf b8 und die schwarze Dame auf d8 statt auf b6, ist 7.dxc5 richtig. Spielst du das hier, dann hat nach 7…Lxc5 Schwarz das bessere Spiel."
+  "mixup": "Steht der schwarze Springer auf c6 statt auf b8 und die schwarze Dame auf d8 statt auf b6, ist 7.dxc5 richtig. Spielst du das hier, dann hat nach 7…Lxc5 Schwarz das bessere Spiel.",
+  "tip": "Gegen Db6 darfst du b2 hergeben: Schnelle Entwicklung ist hier mehr wert."
  },
  "bf162e97763e": {
   "move": "e1g1",
   "parts": {
    "why": "9.0-0 bringt den König mit der Rochade in Sicherheit.",
    "gain": "Nach 9…d4 spielst du 10.Ld2. Das bringt den Läufer in Sicherheit."
-  }
+  },
+  "tip": "Vor Sc3 erst rochieren: Sonst gabelt d4 den Springer c3 und den Läufer e3."
  },
  "1422e0219fcb": {
   "move": "c1e3",
@@ -978,7 +1105,8 @@
    "why": "5.Le3 entwickelt den Läufer und deckt den Bauern d4 zusätzlich.",
    "gain": "Nach 5…Db6 spielst du 6.Dc1. Das deckt den Bauern b2."
   },
-  "mixup": "Steht dein Bauer auf c5 statt auf d4 und fehlt der schwarze Bauer auf c6, ist 6.Lb5+ richtig. Spielst du das hier, dann kommt 5…cxb5! und du verlierst eine Figur."
+  "mixup": "Steht dein Bauer auf c5 statt auf d4 und fehlt der schwarze Bauer auf c6, ist 6.Lb5+ richtig. Spielst du das hier, dann kommt 5…cxb5! und du verlierst eine Figur.",
+  "tip": "Stell den Läufer schon vor c5 nach e3: Dann ist d4 gedeckt, bevor der Angriff kommt."
  },
  "7eb4bf4db8eb": {
   "move": "c1e3",
@@ -986,7 +1114,8 @@
    "why": "6.Le3 deckt den Bauern d4 und entwickelt den Läufer.",
    "gain": "Nach 6…Db6 spielst du 7.Sc3. Das kontrolliert e4."
   },
-  "mixup": "Steht dein Läufer auf e3 statt auf c1 und der schwarze Springer auf c6 statt auf b8, ist 7.dxc5 richtig. Spielst du das hier, dann hat nach 6…Lxc5 Schwarz das bessere Spiel."
+  "mixup": "Steht dein Läufer auf e3 statt auf c1 und der schwarze Springer auf c6 statt auf b8, ist 7.dxc5 richtig. Spielst du das hier, dann hat nach 6…Lxc5 Schwarz das bessere Spiel.",
+  "tip": "Greift Schwarz d4 an, stell den Läufer nach e3: Er deckt d4 und kommt ins Spiel."
  },
  "825f281807c1": {
   "move": "c1e3",
@@ -994,44 +1123,50 @@
    "why": "5.Le3 entwickelt den Läufer und kontrolliert d4.",
    "gain": "Nach 5…d4 spielst du 6.Ld2. Das bringt den Läufer in Sicherheit."
   },
-  "mixup": "Steht dein Läufer auf b5 statt auf f1 und der schwarze Läufer auf d7 statt auf c8, ist 6.Lxc6 richtig, nicht 6.Le3."
+  "mixup": "Steht dein Läufer auf b5 statt auf f1 und der schwarze Läufer auf d7 statt auf c8, ist 6.Lxc6 richtig, nicht 6.Le3.",
+  "tip": "Halte den Mehrbauern c5 mit dem Läufer e3: Er schaut auch auf das Feld d4."
  },
  "48d7516c4bd3": {
   "move": "c1e3",
   "parts": {
    "why": "6.Le3 entwickelt den Läufer und deckt den Bauern d4 zusätzlich.",
    "gain": "Nach 6…Db6 spielst du 7.Dc1. Das deckt den Bauern b2."
-  }
+  },
+  "tip": "Stell den Läufer schon vor c5 nach e3: Dann ist d4 gedeckt, bevor der Angriff kommt."
  },
  "a9ec0dbdb610": {
   "move": "c1e3",
   "parts": {
    "why": "5.Le3 deckt den Bauern d4 und entwickelt den Läufer.",
    "gain": "Nach 5…cxd4 spielst du 6.Sxd4. Das schlägt zurück."
-  }
+  },
+  "tip": "Greift Schwarz d4 an, stell den Läufer nach e3: Er deckt d4 und kommt ins Spiel."
  },
  "3d30740345b2": {
   "move": "b5c6",
   "parts": {
-   "why": "6.Lxc6+ tauscht auf c6 ab.",
+   "why": "6.Lxc6+! Erst tauschen, dann hält 7.Dd4 deinen Mehrbauern c5 fest.",
    "gain": "Nach 6…bxc6 spielst du 7.Dd4. Das deckt den Bauern c5."
   },
-  "mixup": "Steht der schwarze Läufer auf f5 statt auf c8 und der schwarze Bauer auf e7 statt auf e6, ist 6.Sf3 richtig, nicht 6.Lxc6+."
+  "mixup": "Steht der schwarze Läufer auf f5 statt auf c8 und der schwarze Bauer auf e7 statt auf e6, ist 6.Sf3 richtig, nicht 6.Lxc6+.",
+  "tip": "Tausch auf c6 und stell die Dame nach d4: Sie hält den Mehrbauern c5."
  },
  "be664a95b046": {
   "move": "b5c6",
   "parts": {
-   "why": "6.Lxc6 tauscht auf c6 ab."
+   "why": "6.Lxc6! Tausch, bevor der Springer frei wird: Sonst kommt Sxe5, und der Läufer d7 greift b5 an."
   },
-  "mixup": "Steht der schwarze Läufer auf f5 statt auf d7, ist 6.Sf3 richtig, nicht 6.Lxc6+."
+  "mixup": "Steht der schwarze Läufer auf f5 statt auf d7, ist 6.Sf3 richtig, nicht 6.Lxc6+.",
+  "tip": "Steht der Läufer d7 hinter Sc6, tausch ab: Sonst droht Sxe5 mit Angriff auf b5."
  },
  "cadd1106f9a8": {
   "move": "d4c6",
   "parts": {
-   "why": "8.Sxc6 tauscht auf c6 ab.",
+   "why": "8.Sxc6! Nach 8…bxc6 gibt 9.Lxc6+ Schach und greift zugleich den Turm a8 an.",
    "caution": "8.Lxc6+ sieht verlockend aus, aber dann ist nach 8…bxc6 dein Vorteil weg.",
    "gain": "Unterm Strich gewinnst du die Qualität, also einen Turm für eine kleinere Figur."
-  }
+  },
+  "tip": "Schlag auf c6: Nach bxc6 gibt Lxc6+ Schach und greift den Turm a8 an."
  },
  "a4c845a62d5c": {
   "move": "b5c6",
@@ -1039,14 +1174,16 @@
    "why": "8.Lxc6+ tauscht auf c6 ab.",
    "gain": "Nach 8…bxc6 spielst du 9.b4. Das deckt den Bauern c5."
   },
-  "mixup": "Steht die schwarze Dame auf c7 statt auf d8 und der schwarze Turm auf a8 statt auf c8, ist 8.Sxf5 richtig, nicht 8.Lxc6+."
+  "mixup": "Steht die schwarze Dame auf c7 statt auf d8 und der schwarze Turm auf a8 statt auf c8, ist 8.Sxf5 richtig, nicht 8.Lxc6+.",
+  "tip": "Tausch auf c6 und halte c5 danach mit dem b-Bauern fest."
  },
  "cc6a55dcc502": {
   "move": "b5c6",
   "parts": {
-   "why": "7.Lxc6+ tauscht auf c6 ab.",
+   "why": "7.Lxc6+! Gib den Läufer für den Springer: Danach deckt 8.Dd4 den Springer c3 und den Bauern c5.",
    "gain": "Nach 7…bxc6 spielst du 8.Dd4. Das deckt den Springer c3 und den Bauern c5."
-  }
+  },
+  "tip": "Tausch auf c6 und stell die Dame nach d4: Sie hält den Mehrbauern c5."
  },
  "fa619194f0bb": {
   "move": "g2g4",
@@ -1054,14 +1191,16 @@
    "why": "10.g4 greift den Läufer f5 an.",
    "caution": "10.Db1 sieht verlockend aus, aber dann hat nach 10…c5 Schwarz das bessere Spiel.",
    "gain": "Nach 10…Le4 spielst du 11.f3. Das greift den Läufer e4 an."
-  }
+  },
+  "tip": "Jag den Läufer f5 mit dem g-Bauern: Ein Bauernzug gegen eine Figur bringt Zeit und Platz."
  },
  "f9fb01c7c338": {
   "move": "f3d4",
   "parts": {
    "why": "8.Sd4 deckt den Bauern c2.",
    "gain": "Nach 8…Sxd4 spielst du 9.Lxd4. Das schlägt zurück."
-  }
+  },
+  "tip": "Stell den Springer nach d4: Er deckt c2 und greift den Läufer f5 an."
  },
  "5012e1f332fb": {
   "move": "f3d4",
@@ -1069,14 +1208,16 @@
    "why": "6.Sd4 greift den Läufer f5 an und deckt den Bauern c2.",
    "gain": "Nach 6…Ld7 spielst du 7.Sxc6. Das tauscht auf c6 ab."
   },
-  "mixup": "Steht die schwarze Dame auf a5 statt auf d8 und dein Läufer auf b5 statt auf f1, ist 7.Sc3 richtig. Spielst du das hier, dann ist dein Vorteil nach 6…e6 deutlich kleiner."
+  "mixup": "Steht die schwarze Dame auf a5 statt auf d8 und dein Läufer auf b5 statt auf f1, ist 7.Sc3 richtig. Spielst du das hier, dann ist dein Vorteil nach 6…e6 deutlich kleiner.",
+  "tip": "Stell den Springer nach d4: Er deckt c2 und greift den Läufer f5 an."
  },
  "cbde55e75255": {
   "move": "f3d4",
   "parts": {
    "why": "7.Sd4 deckt den Bauern c2.",
    "gain": "Nach 7…Sxd4 spielst du 8.Lxd4. Das schlägt zurück."
-  }
+  },
+  "tip": "Stell den Springer nach d4: Er deckt c2 und greift den Läufer f5 an."
  },
  "6a47da298dbb": {
   "move": "c1d2",
@@ -1084,14 +1225,16 @@
    "why": "4.Ld2 entwickelt den Läufer.",
    "gain": "Nach 4…fxe5 spielst du 5.dxe5. Das schlägt zurück."
   },
-  "mixup": "Steht der schwarze Bauer auf c5 statt auf c6 und der schwarze Bauer auf f7 statt auf f6, ist 4.Sc3 richtig, nicht 4.Ld2."
+  "mixup": "Steht der schwarze Bauer auf c5 statt auf c6 und der schwarze Bauer auf f7 statt auf f6, ist 4.Sc3 richtig, nicht 4.Ld2.",
+  "tip": "Gegen f6 bleib ruhig: Nimmt Schwarz auf e5, schlägst du mit dem d-Bauern zurück."
  },
  "e611aca6162c": {
   "move": "e3d2",
   "parts": {
    "why": "11.Ld2 stellt sich dem Schach in den Weg und greift die Dame b4 an.",
    "gain": "Nach 11…Db6 spielst du 12.Sc3. Das kontrolliert e4."
-  }
+  },
+  "tip": "Block das Schach mit dem Läufer d2: Er greift dabei die schwarze Dame an."
  },
  "74f8d0d09893": {
   "move": "h5h8",
@@ -1099,7 +1242,8 @@
    "why": "7.Dxh8 schlägt den Turm h8 und ist ein Doppelangriff auf den Springer g8 und den Bauern e5.",
    "caution": "7.Ld2 sieht verlockend aus, aber dann kommt 7…gxh5! und du verlierst die Dame.",
    "gain": "Unterm Strich gewinnst du einen Turm."
-  }
+  },
+  "tip": "Hat der h-Bauer geschlagen, ist die h-Linie offen: Deine Dame nimmt den Turm h8."
  },
  "f5fb762489cc": {
   "move": "d4e6",
@@ -1107,7 +1251,8 @@
    "why": "9.Sxe6 schlägt den Bauern e6 und gibt dem Läufer e3 den Weg zum Läufer c5 frei.",
    "caution": "9.De1 sieht verlockend aus, aber dann ist nach 9…Db6 dein Vorteil weg.",
    "gain": "Unterm Strich gewinnst du einen Bauern."
-  }
+  },
+  "tip": "Schlag auf e6: Nach fxe6 nimmt dein Läufer e3 den Läufer c5 – ein Bauer mehr."
  },
  "25ea0446bdb3": {
   "move": "e3c5",
@@ -1115,6 +1260,7 @@
    "why": "10.Lxc5 schlägt den Läufer c5 und kontrolliert d4.",
    "caution": "10.De1 sieht verlockend aus, aber dann steht nach 10…Lxe3 Schwarz klar besser.",
    "gain": "Nach 10…Se7 spielst du 11.c4. Das erhöht den Druck auf d5."
-  }
+  },
+  "tip": "Hol dir die Figur zurück: Nimm den Läufer c5, dann hast du einen Bauern mehr."
  }
 }
