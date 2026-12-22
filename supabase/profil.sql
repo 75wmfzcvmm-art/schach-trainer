@@ -19,6 +19,11 @@ create table if not exists public.lb_profiles (
   updated_at timestamptz not null default now()
 );
 -- Höchstens 64 Errungenschaften, nur eine Ebene (auch für schon bestehende Tabellen nachgetragen).
+-- Tabelle bis zum Ende sperren, damit die alte Meldefunktion nicht dazwischen schreibt; zu lange oder verschachtelte
+-- Listen aus der ersten Fassung leeren (die App meldet sie beim nächsten Mal neu), sonst scheitert die Regel.
+lock table public.lb_profiles in access exclusive mode;
+update public.lb_profiles set achievements = '{}'
+  where cardinality(achievements) > 64 or coalesce(array_ndims(achievements), 1) <> 1;
 alter table public.lb_profiles drop constraint if exists lb_profiles_achievements_max;
 alter table public.lb_profiles add constraint lb_profiles_achievements_max
   check (cardinality(achievements) <= 64 and coalesce(array_ndims(achievements), 1) = 1);
