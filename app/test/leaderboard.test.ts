@@ -214,3 +214,19 @@ test("someone who joined before profiles sends nothing until they confirmed the 
   await bestaetigeProfilHinweis();
   expect((server.players.get("id-1")!.profil as { days: number }).days).toBe(1);
 });
+
+test("the confirmation belongs to one player: another player on the same device must confirm again", async () => {
+  const { putMeta } = await import("../src/data/db");
+  const { profilHinweisGesehen } = await import("../src/core/profil");
+  await registerName("Tobias");
+  expect(await profilHinweisGesehen()).toBe(true);
+  expect(server.players.get("id-1")!.profil).toBeTruthy();
+  // anderer Spieler übernimmt das Gerät (z. B. Konto-Anmeldung), ohne den Hinweis gesehen zu haben
+  server.players.set("id-8", { secret: "s8", name: "Andere", days: new Set() });
+  await putMeta("player", { id: "id-8", secret: "s8", name: "Andere" });
+  expect(await profilHinweisGesehen()).toBe(false);
+  await flushCheckIns();
+  expect(server.players.get("id-8")!.profil).toBeUndefined();
+  await removeMe();
+  expect(await getMeta("lbProfilHinweis")).toBeNull();
+});

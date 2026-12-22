@@ -110,7 +110,7 @@ export async function registerName(name: string): Promise<Player> {
   await putMeta("lbAge16", true);
   await putMeta("lbBlitzeSent", 0);
   await putMeta("lbProfilSent", null);
-  await putMeta("lbProfilHinweis", true);   // der Hinweis zum Profil steht bei der Namenswahl
+  await putMeta("lbProfilHinweis", me.id);   // der Hinweis zum Profil steht bei der Namenswahl
   await flushCheckIns();
   return me;
 }
@@ -130,6 +130,7 @@ export async function removeMe(): Promise<void> {
   await putMeta("lbAge16", false);
   await putMeta("lbBlitzeSent", 0);
   await putMeta("lbProfilSent", null);
+  await putMeta("lbProfilHinweis", null);
 }
 
 /** „Heute trainiert“ merken und senden; ohne Netz oder ohne Namen wird später nachgemeldet. */

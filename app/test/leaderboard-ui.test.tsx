@@ -225,7 +225,7 @@ test("an old entry sees the profile notice once; Verstanden sends the profile an
   fireEvent.click(screen.getByRole("button", { name: "Verstanden" }));
   await waitFor(() => expect(screen.queryByText("Neu: dein Profil")).toBeNull());
   expect(calls).toContain("lb_report_profile");
-  expect(await getMeta("lbProfilHinweis")).toBe(true);
+  expect(await getMeta("lbProfilHinweis")).toBe("id-1");
 });
 
 test("someone who just picked a name does not get the profile notice", async () => {
