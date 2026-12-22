@@ -141,6 +141,68 @@
       "ziel": "Spiel sofort d4 und besetze die Mitte. Mit dem c-Bauern kannst du nach einem Tausch auf d4 zurückschlagen.",
       "gegner": "Schwarz will deinen Springer f3 mit dem Läufer auf g4 festhalten und so den Druck auf d4 verringern.",
       "falle": "Schlag nicht zu früh auf f7. Nach dem Schlagen mit dem König steht Schwarz gut, und dir fehlt der Läufer."
+    },
+    {
+      "id": "springer-g5",
+      "name": "Dein Springer springt nach g5 und greift f7 an",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "g8f6",
+          "f3g5"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "g8f6",
+          "d2d3",
+          "d7d6",
+          "f3g5"
+        ]
+      ],
+      "worum": "Springer g5 und Läufer c4 greifen zusammen den Punkt f7 an. Meist wehrt sich Schwarz mit dem Bauern d5.",
+      "ziel": "Nimm auf d5. Schlägt der Springer zurück, öffne die Mitte. Opfert Schwarz mit Sa5 einen Bauern, behalte ihn und bring erst deinen König in Sicherheit.",
+      "gegner": "Schwarz gibt oft einen Bauern her, um schneller zu entwickeln und deinen Springer zu jagen.",
+      "falle": "Nach Sa5 greift der Springer deinen Läufer c4 an. Zieh ihn mit Schach nach b5, statt ihn zu verlieren."
+    },
+    {
+      "id": "springer-e4",
+      "name": "Schwarz schlägt deinen Bauern e4 mit dem Springer",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "g8f6",
+          "d2d4",
+          "e5d4",
+          "e1g1",
+          "f6e4"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "g8f6",
+          "b1c3",
+          "f6e4"
+        ]
+      ],
+      "worum": "Schwarz nimmt mit dem Springer auf e4. Dafür bleibt sein König länger in der Mitte stehen.",
+      "ziel": "Hol dir das Material zurück und öffne schnell die Linien: Turm nach e1, alle Figuren ins Spiel.",
+      "gegner": "Schwarz will den Springer mit d5 stützen und Figuren tauschen, bis sein König sicher steht.",
+      "falle": "Nach 4.d4 exd4 5.0-0 Sxe4 6.Te1 d5 schlag mit dem Läufer auf d5. Nimmt die Dame, kommt Sc3 mit Angriff auf sie."
     }
   ],
   "landkarte": [
@@ -553,6 +615,207 @@
       ],
       "varianten": [
         "bauer-d6"
+      ]
+    },
+    {
+      "id": "mitte-auf",
+      "titel": "Die Mitte aufreißen",
+      "merksatz": "Schlägt der Springer auf d5 zurück, öffne sofort mit d4.",
+      "text": "Der König e8 steht noch in der Mitte – je schneller die Linien aufgehen, desto besser.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "g8f6",
+        "f3g5",
+        "d7d5",
+        "e4d5",
+        "f6d5"
+      ],
+      "pfeile": [
+        "d2d4"
+      ],
+      "ringe": [
+        "e8"
+      ],
+      "varianten": [
+        "springer-g5"
+      ]
+    },
+    {
+      "id": "mehrbauer",
+      "titel": "Erst Ruhe, dann der Mehrbauer",
+      "merksatz": "Ein Bauer mehr, aber Schwarz ist schneller: erst Figuren raus.",
+      "text": "Sc3 und 0-0 holen alles raus. Der Mehrbauer zählt erst, wenn dein König sicher steht.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "g8f6",
+        "f3g5",
+        "d7d5",
+        "e4d5",
+        "c6a5",
+        "c4b5",
+        "c7c6",
+        "d5c6",
+        "b7c6",
+        "b5d3",
+        "f6d5",
+        "g5f3",
+        "f8d6"
+      ],
+      "pfeile": [
+        "b1c3",
+        "e1g1"
+      ],
+      "ringe": [],
+      "varianten": [
+        "springer-g5"
+      ]
+    },
+    {
+      "id": "springer-zurueck",
+      "titel": "Der Springer kommt heim",
+      "merksatz": "Hat dein Springer auf g5 nichts mehr zu tun, hol ihn nach f3 zurück.",
+      "text": "Von dort greift er den Bauern e5 an, und dein Mehrbauer bleibt.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "g8f6",
+        "d2d3",
+        "d7d6",
+        "f3g5",
+        "d6d5",
+        "e4d5",
+        "c6a5",
+        "c4b5",
+        "c7c6",
+        "d5c6",
+        "b7c6",
+        "b5a4",
+        "f8e7",
+        "e1g1",
+        "e8g8"
+      ],
+      "pfeile": [
+        "g5f3"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "springer-g5"
+      ]
+    },
+    {
+      "id": "koenig-e6",
+      "titel": "Der König auf e6",
+      "merksatz": "Steht der König auf e6, reiß mit Bauern die Mitte auf.",
+      "text": "dxe5 öffnet die d-Linie und nimmt dem König Felder. Jeder Tausch bringt deine Figuren näher.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "g8f6",
+        "d2d3",
+        "d7d6",
+        "f3g5",
+        "d6d5",
+        "e4d5",
+        "f6d5",
+        "g5f7",
+        "e8f7",
+        "d1f3",
+        "f7e6",
+        "b1c3",
+        "c6e7",
+        "d3d4",
+        "c7c6"
+      ],
+      "pfeile": [
+        "d4e5"
+      ],
+      "ringe": [
+        "e6"
+      ],
+      "varianten": [
+        "springer-g5"
+      ]
+    },
+    {
+      "id": "e-linie",
+      "titel": "Alle Figuren gegen den König",
+      "merksatz": "Material zurück? Dann jede Figur gegen den König in der Mitte.",
+      "text": "Lg5 holt die letzte Figur ins Spiel, der Turm e1 steht schon auf der offenen Linie.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "g8f6",
+        "d2d4",
+        "e5d4",
+        "e1g1",
+        "f6e4",
+        "f1e1",
+        "d7d5",
+        "c4d5",
+        "d8d5",
+        "b1c3",
+        "d5h5",
+        "c3e4",
+        "c8e6"
+      ],
+      "pfeile": [
+        "c1g5"
+      ],
+      "ringe": [
+        "e8"
+      ],
+      "varianten": [
+        "springer-e4"
+      ]
+    },
+    {
+      "id": "d4-besetzen",
+      "titel": "Die offene Mitte besetzen",
+      "merksatz": "Nach dem Tausch auf e4 ist die Mitte frei: Besetz sie mit d4.",
+      "text": "d4 nimmt dem Läufer d6 das Feld e5 und öffnet deinem Läufer c1 den Weg.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "g8f6",
+        "b1c3",
+        "f6e4",
+        "c3e4",
+        "d7d5",
+        "c4d3",
+        "d5e4",
+        "d3e4",
+        "f8d6"
+      ],
+      "pfeile": [
+        "d2d4"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "springer-e4"
       ]
     }
   ]
