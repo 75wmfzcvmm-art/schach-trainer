@@ -8,7 +8,7 @@ import { arrival, worldLine, worldsOf } from "../src/ui/welten";
 const journey = { from: "Von Palermo zum Ätna", theme: "", places: [{ name: "Palermo" }, { name: "Cefalù" }, { name: "Ätna" }] } as unknown as JourneyData;
 const prog = (reached: number, seen: number, toNext: number): JourneyProgress => ({
   total: 20, seen, reached, toNext, order: [],
-  places: [4, 11, 19].map(at => ({ at, status: "later", learn: [], unlockAt: null })),
+  places: [4, 11, 19].map(at => ({ at, status: "later", learn: [] })),
 });
 
 describe("Welten", () => {

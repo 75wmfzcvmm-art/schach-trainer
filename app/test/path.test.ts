@@ -114,7 +114,7 @@ describe("pathView and ranks", () => {
     const bases = many(3, CLASSICAL);
     const cards = [...bases, card(CLASSICAL, { baseId: bases[0].id })];
     const states = new Map([[bases[0].id, state(SOLID_STABILITY_DAYS)], [bases[1].id, state(MASTERED_STABILITY_DAYS)]]);
-    expect(pathView(cards, states, S, ENTRY).stations[0]).toMatchObject({ name: CLASSICAL, stage: "open", solid: 2, mastered: 1, total: 4, locked: false, unlockAt: null });
+    expect(pathView(cards, states, S, ENTRY).stations[0]).toMatchObject({ name: CLASSICAL, stage: "open", solid: 2, mastered: 1, total: 4, locked: false });
   });
 
   test("a similar position whose base is deselected never keeps its station open", () => {
@@ -136,13 +136,13 @@ describe("pathView and ranks", () => {
   test("choosing variations opens their stations", () => {
     const cards = [...many(6, TWO_KNIGHTS), ...many(5, CLASSICAL), ...many(4, SICILIAN)];
     const settings = { ...S, strength: 800, variations: { [ENTRY]: [CLASSICAL] } };
-    expect(pathView(cards, new Map(), settings, ENTRY).stations[0]).toMatchObject({ locked: false, unlockAt: null });
+    expect(pathView(cards, new Map(), settings, ENTRY).stations[0]).toMatchObject({ locked: false });
   });
 
   test("the scheduler rare fallback also opens the rare station in the path", () => {
     const cards = many(2, "Italian Game: Paris Defense");
     const settings = { ...S, strength: 800, newPerDay: 10 };
-    expect(pathView(cards, new Map(), settings, ENTRY).stations[0]).toMatchObject({ locked: false, unlockAt: null });
+    expect(pathView(cards, new Map(), settings, ENTRY).stations[0]).toMatchObject({ locked: false });
     expect(buildSession(new Date("2026-12-12"), cards, new Map(), settings).map(c => c.id)).toEqual(cards.map(c => c.id));
   });
 

@@ -20,8 +20,8 @@ export interface Station {
 }
 export type StationStage = "open" | "learned" | "solid" | "mastered";
 export type PathBadge = "bronze" | "silver" | "gold" | null;
-/** unlockAt: veraltet (die Spielstärke schaltet nichts mehr frei), immer null. needSolid: so viele Karten der Station davor müssen noch sitzen. */
-export interface StationView { name: string; stage: StationStage; solid: number; mastered: number; total: number; locked: boolean; unlockAt: number | null; needSolid?: number }
+/** needSolid: so viele Karten der Station davor müssen noch sitzen. */
+export interface StationView { name: string; stage: StationStage; solid: number; mastered: number; total: number; locked: boolean; needSolid?: number }
 export interface PathView { stations: StationView[]; current: number | null; badge: PathBadge }
 
 const ORDER: StationStage[] = ["open", "learned", "solid", "mastered"];
@@ -148,7 +148,6 @@ export function pathView(cards: Card[], states: Map<string, CardState>, s: Setti
       mastered: stages.filter(x => x === "mastered").length,
       total: st.cardIds.length,
       locked,
-      unlockAt: null,
       ...(locked && i > 0 ? { needSolid: stillNeeded(built[i - 1], states) } : {}),
     };
   });

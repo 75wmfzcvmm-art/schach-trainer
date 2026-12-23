@@ -16,8 +16,8 @@ export const PLACE_SHARES: Record<number, number[]> = {
 };
 
 export type PlaceStatus = "learned" | "solid" | "mastered" | "next" | "later" | "locked";
-/** unlockAt: veraltet, immer null. needSolid: so viele Karten der Station davor müssen noch sitzen, bevor der Ort aufgeht. */
-export interface JourneyPlace { at: number; status: PlaceStatus; learn: string[]; unlockAt: number | null; needSolid?: number }
+/** needSolid: so viele Karten der Station davor müssen noch sitzen, bevor der Ort aufgeht. */
+export interface JourneyPlace { at: number; status: PlaceStatus; learn: string[]; needSolid?: number }
 export interface JourneyProgress {
   total: number;
   seen: number;
@@ -56,7 +56,7 @@ export function journeyProgress(cards: Card[], states: Map<string, CardState>, s
     const learn = [...new Set(legs.map(x => germanVariant(x.st.name)))];
     const lockedLegs = legs.filter(x => x.view.locked);
     const needSolid = lockedLegs.length ? Math.max(...lockedLegs.map(x => x.view.needSolid ?? 0)) : undefined;
-    return { at, learn, unlockAt: null, ...(needSolid === undefined ? {} : { needSolid }), status: statusOf(i, ids, states, reached, lockedLegs.length > 0) };
+    return { at, learn, ...(needSolid === undefined ? {} : { needSolid }), status: statusOf(i, ids, states, reached, lockedLegs.length > 0) };
   });
   return { total, seen, reached, toNext: reached < placeCount ? Math.max(0, targets[reached] - seen) : 0, places, order };
 }

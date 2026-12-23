@@ -6,8 +6,8 @@ import type { ActiveEntry } from "../src/ui/screens/Home";
 const entry: ActiveEntry = {
   slug: "italian-game-white", name: "Italian Game", color: "white", mastered: 2, total: 5,
   path: { stations: [
-    { name: "Italian Game: Classical Variation", stage: "learned", solid: 1, mastered: 0, total: 2, locked: false, unlockAt: null },
-    { name: "Italian Game: Two Knights Defense", stage: "open", solid: 0, mastered: 0, total: 3, locked: false, unlockAt: null },
+    { name: "Italian Game: Classical Variation", stage: "learned", solid: 1, mastered: 0, total: 2, locked: false },
+    { name: "Italian Game: Two Knights Defense", stage: "open", solid: 0, mastered: 0, total: 3, locked: false },
   ], current: 1, badge: "silver" },
 };
 
@@ -40,7 +40,7 @@ test("falls back to the progress row without stations", () => {
 });
 
 test("only the next locked station names a number, later ones just wait for the one before", () => {
-  const locked = { stage: "open" as const, solid: 0, mastered: 0, total: 4, locked: true, unlockAt: null };
+  const locked = { stage: "open" as const, solid: 0, mastered: 0, total: 4, locked: true };
   const stations = [entry.path!.stations[0], { ...locked, name: "Italian Game: Two Knights Defense", needSolid: 1 }, { ...locked, name: "Italian Game: Hungarian Defense", needSolid: 3 }];
   render(<PathStrip entry={{ ...entry, path: { stations, current: null, badge: null } }} onStation={vi.fn()} />);
   expect(screen.getByRole("button", { name: /Zweispringerspiel.*gesperrt, öffnet sich, sobald noch 1 Karte der Station davor sitzt$/ })).toBeTruthy();

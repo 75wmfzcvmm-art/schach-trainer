@@ -99,7 +99,7 @@ test("active entries show mastered of total under Dein Weg", () => {
 });
 
 test("clicking a station opens its sheet", () => {
-  const data = { ...base, active: [{ ...base.active[0], path: { stations: [{ name: "Italian Game: Classical Variation", stage: "learned" as const, solid: 2, mastered: 1, total: 3, locked: false, unlockAt: null }], current: null, badge: "bronze" as const } }] };
+  const data = { ...base, active: [{ ...base.active[0], path: { stations: [{ name: "Italian Game: Classical Variation", stage: "learned" as const, solid: 2, mastered: 1, total: 3, locked: false }], current: null, badge: "bronze" as const } }] };
   render(<HomeView data={data} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
   fireEvent.click(screen.getByRole("button", { name: "Italienische Partie: Klassische Variante: gelernt" }));
   expect(screen.getByRole("dialog", { name: "Italienische Partie: Klassische Variante" })).toBeTruthy();
@@ -108,8 +108,8 @@ test("clicking a station opens its sheet", () => {
 
 test("locked stations show a lock and say how many cards still have to stick", () => {
   const data = { ...base, active: [{ ...base.active[0], path: { stations: [
-    { name: "Italian Game: Classical Variation", stage: "learned" as const, solid: 0, mastered: 0, total: 8, locked: false, unlockAt: null },
-    { name: "Italian Game: Two Knights Defense", stage: "open" as const, solid: 0, mastered: 0, total: 3, locked: true, unlockAt: null, needSolid: 2 },
+    { name: "Italian Game: Classical Variation", stage: "learned" as const, solid: 0, mastered: 0, total: 8, locked: false },
+    { name: "Italian Game: Two Knights Defense", stage: "open" as const, solid: 0, mastered: 0, total: 3, locked: true, needSolid: 2 },
   ], current: null, badge: null } }] };
   render(<><HomeView data={data} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} /><ToastHost /></>);
   const button = screen.getByRole("button", { name: "Italienische Partie: Zweispringerspiel im Nachzug, gesperrt, öffnet sich, sobald noch 2 Karten der Station davor sitzen" });

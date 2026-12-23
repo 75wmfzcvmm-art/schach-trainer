@@ -37,8 +37,8 @@ test("Reise-Karte nennt die Welt", async () => {
       reached: 0,
       toNext: 1,
       places: [
-        { at: 3, status: "next", learn: [], unlockAt: null },
-        { at: 9, status: "later", learn: [], unlockAt: null },
+        { at: 3, status: "next", learn: [] },
+        { at: 9, status: "later", learn: [] },
       ],
       order: [],
     })}
