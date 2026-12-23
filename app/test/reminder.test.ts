@@ -42,11 +42,16 @@ describe('reminder', () => {
     const ics = reminderIcs({ time: '19:00', now, url: 'https://zugzy.app/' })
     expect(ics).toContain('RRULE:FREQ=DAILY')
     expect(ics).toContain('DTSTART:20261222T190000')
-    expect(ics).toContain('DTSTAMP:20261222T170000Z')
     expect(ics).toContain('BEGIN:VCALENDAR\r\n')
     expect(ics).toContain('\r\n')
     expect(ics).not.toMatch(/(?<!\r)\n/)
     expect(ics.endsWith('END:VCALENDAR\r\n')).toBe(true)
+  })
+
+  it('stempelt in Weltzeit, egal in welcher Zeitzone der Test läuft', () => {
+    const now = new Date(Date.UTC(2026, 11, 22, 17, 0))
+    const ics = reminderIcs({ time: '19:00', now, url: 'https://zugzy.app/' })
+    expect(ics).toContain('DTSTAMP:20261222T170000Z')
   })
 
   it('wirft bei ungültiger Uhrzeit', () => {
