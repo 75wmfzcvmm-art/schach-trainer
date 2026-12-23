@@ -1,5 +1,10 @@
 /* ---------- Eigenständiges Schachbrett ---------- */
-.board-wrap { position: relative; width: 100%; aspect-ratio: 1; }
+/* Ein Feld ist immer eine ganze Zahl von Gerätepixeln breit (Brettbreite = Vielfaches von --board-step):
+   sonst runden Browser Karomuster und Figuren verschieden, und Figuren stehen rechts und unten knapp neben der Feldmitte */
+:root { --board-step: 8px; }
+@media (min-resolution: 2dppx) { :root { --board-step: 4px; } }
+@media (min-resolution: 3dppx) { :root { --board-step: calc(8px / 3); } }
+.board-wrap { position: relative; width: 100%; width: round(down, 100%, var(--board-step)); margin-inline: auto; aspect-ratio: 1; }
 .board-wrap .board {
   width: 100%; height: 100%;
   border-radius: var(--r-sm); overflow: hidden;
@@ -18,7 +23,11 @@ cg-board {
 }
 cg-board square, cg-board piece { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; box-sizing: border-box; }
 cg-board square { z-index: 1; pointer-events: none; }
-cg-board piece { z-index: 2; background-size: cover; background-repeat: no-repeat; transition: transform var(--piece-ms, 140ms) var(--ease-out); }
+/* will-change bleibt auch in Ruhe an: sonst zeichnet der Browser die Figur nach dem Gleiten auf einer anderen Ebene neu
+   und sie rückt sichtbar um einen Bruchteil eines Pixels */
+cg-board piece { z-index: 2; background-size: cover; background-repeat: no-repeat; transition: transform var(--piece-ms, 80ms) var(--ease-piece); will-change: transform; }
+/* Die zuletzt gezogene Figur gleitet über die anderen hinweg, nicht darunter durch */
+cg-board piece.moved { z-index: 3; }
 cg-board piece.dragging, cg-board piece.ghost, cg-board piece.dropped { transition: none; }
 @media (prefers-reduced-motion: reduce) { cg-board piece { transition: none; } }
 cg-board.view-only { touch-action: auto; }
@@ -199,7 +208,11 @@ cg-board square.focus.r-br, .mini-sq--focus.r-br::after { border-bottom-right-ra
   0% { transform: scale(1.25); text-shadow: 0 0 12px var(--brass), 0 0 22px var(--brass); }
   100% { transform: scale(1); text-shadow: none; }
 }
-.train__brett { position: relative; width: min(100%, calc(100dvh - 345px - var(--safe-top) - var(--safe-bottom))); margin: 0 auto; }
+.train__brett {
+  position: relative; margin: 0 auto;
+  width: min(100%, calc(100dvh - 345px - var(--safe-top) - var(--safe-bottom)));
+  width: round(down, min(100%, calc(100dvh - 345px - var(--safe-top) - var(--safe-bottom))), var(--board-step));
+}
 .train__board .train__brett .board-wrap { width: 100%; }
 .serie-rahmen, .serie-puls, .serie-ruf { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1; pointer-events: none; z-index: 6; }
 .serie-rahmen { overflow: visible; }

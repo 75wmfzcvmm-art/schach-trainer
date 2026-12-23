@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { onboardWithItalian, servePacks, skipReplay } from "./helpers";
+import { onboardWithItalian, play, servePacks, skipReplay } from "./helpers";
 
 test.beforeEach(async ({ page }) => servePacks(page));
 
@@ -50,4 +50,23 @@ test("a slightly wobbly tap still keeps the piece selected", async ({ page, brow
   await page.waitForTimeout(300);
   await wobbly(at(to));
   await page.locator('.board-wrap[data-movable="none"]').waitFor({ timeout: 3000 });
+});
+
+/** Ruhelage: jede Figur genau auf ihrem Feld (Safari rundet sonst Figur und Karomuster verschieden). */
+test("pieces rest exactly on their squares after a glide", async ({ page }) => {
+  await onboardWithItalian(page);
+  await page.getByRole("button", { name: /Training starten/ }).click();
+  await skipReplay(page);
+  await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
+  const line = /linie|eröffnung/i.test(await page.locator(".train__head .train__kind").innerText());
+  await play(page, line ? "e2e4" : "f3d4");
+  await page.waitForTimeout(1500);
+  const off = await page.evaluate(() => {
+    const b = document.querySelector("cg-board")!.getBoundingClientRect(), sq = b.width / 8;
+    return Math.max(...[...document.querySelectorAll<HTMLElement>("cg-board piece")].map(p => {
+      const r = p.getBoundingClientRect(), s = p.dataset.square!;
+      return Math.max(Math.abs(r.x - b.x - (s.charCodeAt(0) - 97) * sq), Math.abs(r.y - b.y - (8 - Number(s[1])) * sq));
+    }));
+  });
+  expect(off).toBeLessThan(0.1);
 });

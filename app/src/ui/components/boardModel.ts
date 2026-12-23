@@ -64,7 +64,20 @@ export function squareAt(x: number, y: number, rect: DOMRect, orientation: Side)
   return `${FILES[file]}${rank + 1}`;
 }
 
-/** Figur nach einem Zug (ohne Rochade-Turm/En passant – die echte Stellung kommt gleich von der App). */
+/**
+ * Figuren nach einem Zug, samt Turm bei der Rochade und geschlagenem Bauern bei en passant:
+ * so bewegt sich alles im selben Bild. Die echte Stellung (z. B. Umwandlung) kommt gleich von der App.
+ */
 export function applyMove(men: Man[], from: string, to: string): Man[] {
-  return men.filter(m => m.square !== to).map(m => (m.square === from ? { ...m, square: to } : m));
+  const man = men.find(m => m.square === from);
+  if (!man) return men;
+  const files = to.charCodeAt(0) - from.charCodeAt(0);
+  const castling = man.role === "king" && Math.abs(files) === 2 && from[1] === to[1];
+  const rookFrom = castling ? `${files > 0 ? "h" : "a"}${from[1]}` : null;
+  const enPassant = man.role === "pawn" && files !== 0 && !men.some(m => m.square === to) ? `${to[0]}${from[1]}` : null;
+  return men.filter(m => m.square !== to && m.square !== enPassant).map(m => {
+    if (m.id === man.id) return { ...m, square: to };
+    if (m.square === rookFrom && m.role === "rook" && m.color === man.color) return { ...m, square: `${files > 0 ? "f" : "d"}${from[1]}` };
+    return m;
+  });
 }

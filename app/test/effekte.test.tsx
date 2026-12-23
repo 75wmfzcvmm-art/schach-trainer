@@ -1,3 +1,4 @@
+import { ANIMATION_MS } from "../src/core/speed";
 import { act, render, screen, waitFor } from "@testing-library/preact";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import example from "../../schema/fixtures/example-pack.json";
@@ -86,9 +87,28 @@ describe("Welle, Flamme, Figuren (Task 7)", () => {
     expect((container.querySelector(".streak__flamme") as HTMLElement).style.getPropertyValue("--wuchs")).toBe("1.1");
   });
 
-  test("Figuren gleiten standardmäßig 140 ms mit ease-out", () => {
+  test("Figuren gleiten mit eigener Kurve", () => {
     const css = readFileSync(`${process.cwd()}/src/ui/theme/board.css`, "utf8");
-    expect(css).toMatch(/transition:\s*transform var\(--piece-ms, 140ms\) var\(--ease-out\)/);
-    expect(css).not.toMatch(/--piece-ms, 80ms/);
+    expect(css).toMatch(/transition:\s*transform var\(--piece-ms, 80ms\) var\(--ease-piece\)/);
+    // Eigene Ebene auch in Ruhe, sonst rückt die Figur nach dem Gleiten um einen Pixelbruchteil.
+    expect(css).toMatch(/cg-board piece \{[^}]*will-change: transform/);
+  });
+
+  // Mit --ease-out stand die Figur ein Bild lang 1 px neben dem Feld und rückte dann nach.
+  test("Figuren bremsen gleichmäßig und schleichen nicht am Ziel", () => {
+    const tokens = readFileSync(`${process.cwd()}/src/ui/theme/tokens.css`, "utf8");
+    const [x1, y1, x2, y2] = tokens.match(/--ease-piece:\s*cubic-bezier\(([^)]+)\)/)![1].split(",").map(Number);
+    const at = (u: number, a: number, b: number) => 3 * (1 - u) ** 2 * u * a + 3 * (1 - u) * u * u * b + u ** 3;
+    const ease = (t: number) => {
+      let lo = 0, hi = 1;
+      for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (at(m, x1, x2) < t) lo = m; else hi = m; }
+      return at(lo, y1, y2);
+    };
+    // Bilder bei 60 Hz und „Normal“, Weg in Anteilen
+    const frames = [0, 1, 2, 3, 4].map(i => ease((i * 1000) / 60 / ANIMATION_MS)).concat(1);
+    const steps = frames.slice(1).map((v, i) => v - frames[i]);
+    expect(steps[0]).toBeLessThan(0.5);
+    for (let i = 1; i < steps.length; i++) expect(steps[i]).toBeLessThan(steps[i - 1]);
+    expect(steps[steps.length - 1]).toBeGreaterThan(0.02);
   });
 });

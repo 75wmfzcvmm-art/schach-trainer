@@ -64,6 +64,9 @@ export function Board(props: BoardProps) {
   const uid = useId();
   /** Skin je Figuren-Kennung, damit ein Skin beim Ziehen bei seiner Figur bleibt. */
   const skinOf = useRef(new Map<number, SkinId>());
+  /** Zuletzt gezogene Figuren (bei der Rochade zwei): sie liegen beim Gleiten über den anderen. */
+  const lastSquares = useRef(new Map<number, string>());
+  const movedIds = useRef(new Set<number>());
   /** Figuren der vorigen Darstellung: zeigt, ob noch dieselbe Partie läuft (dann wandert kein Skin auf eine andere Figur). */
   const menIds = useRef<number[]>([]);
 
@@ -177,6 +180,12 @@ export function Board(props: BoardProps) {
     menIds.current = men.map(m => m.id);
     return next;
   }, [men, props.skins]);
+  const moved = useMemo(() => {
+    const now = men.filter(m => (lastSquares.current.get(m.id) ?? m.square) !== m.square);
+    if (now.length) movedIds.current = new Set(now.map(m => m.id));
+    lastSquares.current = new Map(men.map(m => [m.id, m.square]));
+    return movedIds.current;
+  }, [men]);
   const art = (m: Man) => {
     const id = worn.get(m.id);
     return id ? <span class="skin-art" dangerouslySetInnerHTML={{ __html: skinSvg(id, m.color) }} /> : null;
@@ -204,7 +213,7 @@ export function Board(props: BoardProps) {
             {[...marks].map(([sq, cls]) => <square key={`${sq}`} class={cls.join(" ")} style={place(sq, orientation)} />)}
             {dragged && <piece key="ghost" class={`${dragged.color} ${dragged.role} ghost${worn.has(dragged.id) ? " skin" : ""}`} style={place(dragged.square, orientation)}>{art(dragged)}</piece>}
             {men.map(m => (
-              <piece key={m.id} data-square={m.square} data-skin={worn.get(m.id)} class={`${m.color} ${m.role}${worn.has(m.id) ? " skin" : ""}${drag?.id === m.id ? " dragging" : ""}${dropped === m.id ? " dropped" : ""}`} style={pieceStyle(m)}>{art(m)}</piece>
+              <piece key={m.id} data-square={m.square} data-skin={worn.get(m.id)} class={`${m.color} ${m.role}${worn.has(m.id) ? " skin" : ""}${drag?.id === m.id ? " dragging" : ""}${dropped === m.id ? " dropped" : ""}${moved.has(m.id) ? " moved" : ""}`} style={pieceStyle(m)}>{art(m)}</piece>
             ))}
           </cg-board>
           <Arrows arrows={arrows} orientation={orientation} uid={uid} />

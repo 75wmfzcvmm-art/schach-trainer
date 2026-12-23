@@ -1,6 +1,7 @@
 import { fireEvent, render } from "@testing-library/preact";
 import { expect, test, vi } from "vitest";
 import { Board, type BoardProps } from "../src/ui/components/Board";
+import { applyMove, parseFen } from "../src/ui/components/boardModel";
 
 const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const AFTER = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1";
@@ -80,6 +81,27 @@ test("a moved piece keeps its element so it glides to the new square", () => {
   const pawn = pieceOn(container, "e2");
   rerender(<Board {...props({ fen: AFTER })} />);
   expect(pieceOn(container, "e4")).toBe(pawn);
+});
+
+test("the moved piece glides above the others, castling lifts king and rook", () => {
+  const before = "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1";
+  const { container, rerender } = setup({ fen: before, movable: null });
+  expect(container.querySelectorAll("piece.moved")).toHaveLength(0);
+  rerender(<Board {...props({ fen: "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R4RK1 b kq - 1 1", movable: null })} />);
+  expect([...container.querySelectorAll<HTMLElement>("piece.moved")].map(p => p.dataset.square).sort()).toEqual(["f1", "g1"]);
+  rerender(<Board {...props({ fen: "r3k2r/pppp1ppp/8/4p3/8/8/PPPPPPPP/R4RK1 w kq - 0 2", movable: null })} />);
+  expect([...container.querySelectorAll<HTMLElement>("piece.moved")].map(p => p.dataset.square)).toEqual(["e5"]);
+});
+
+test("castling and en passant move everything in one step", () => {
+  const on = (fen: string, from: string, to: string) => new Set(applyMove(parseFen(fen), from, to).map(p => `${p.color[0]}${p.role}${p.square}`));
+  const wk = on("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1", "e1", "g1");
+  expect(wk).toEqual(new Set(["wkingg1", "wrookf1", "wrooka1", "bkinge8", "brooka8", "brookh8"]));
+  const bq = on("r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1", "e8", "c8");
+  expect(bq).toEqual(new Set(["wkinge1", "wrooka1", "wrookh1", "bkingc8", "brookd8", "brookh8"]));
+  expect(on("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2", "e5", "d6")).toEqual(new Set(["wkinge1", "bkinge8", "wpawnd6"]));
+  // Normaler Königsschritt lässt die Türme stehen
+  expect(on("4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1", "e1", "f1")).toContain("wrookh1");
 });
 
 test("a locked board ignores taps and reports none", () => {
