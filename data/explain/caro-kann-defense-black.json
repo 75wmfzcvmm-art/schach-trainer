@@ -273,7 +273,7 @@
    "gain": "Nach 6.Ld3 deckst du mit 6…Se7 den Läufer f5 und den Bauern d5."
   },
   "mixup": "Nach 5.Ld3 spielst du dagegen 5…Lxd3.",
-  "tip": "Gegen den Bauern e5 gehört der Springer nach d7: Er greift e5 an und stützt c5."
+  "tip": "Erst e6, dann Sd7: Der Springer greift e5 an und stützt den Gegenschlag c5."
  },
  "cb70311bd689": {
   "move": "c7c6",
@@ -526,7 +526,7 @@
    "why": "4…Lxf3: Du nimmst den Springer, der d4 und e5 deckt. Danach stützt e6 deinen Bauern d5.",
    "gain": "Nach 5.Dxf3 deckst du mit 5…e6 den Bauern d5."
   },
-  "tip": "Nimm den Springer f3: Er deckt d4 und e5 – ohne ihn wird die weiße Mitte schwächer."
+  "tip": "Nimm den Springer f3 oder stütz d5 sofort mit e6 – Stockfish mag e6 sogar etwas lieber."
  },
  "3b642ac4d988": {
   "move": "g4f3",
@@ -551,7 +551,7 @@
    "gain": "Nach 5.Se2 öffnest du mit 5…e6 dem Läufer f8 den Weg."
   },
   "mixup": "Steht der weiße Bauer noch auf g2 und der Springer auf f3, ist 4…Sd7 richtig. Spielst du das hier, kommt 5.gxf5! und du verlierst eine Figur.",
-  "tip": "Jagen Bauern deinen Läufer, bring ihn rechtzeitig nach g6 zurück."
+  "tip": "Jagt g4 deinen Läufer, weich nach g6 aus – 4…Le4 ist sogar etwas genauer."
  },
  "1f73bfb22b89": {
   "move": "b8d7",
@@ -560,7 +560,7 @@
    "gain": "Nach 5.Sh4 bringst du den Läufer mit 5…Le4 in Sicherheit."
   },
   "mixup": "Steht der weiße Springer noch auf g1 und der Bauer auf g4, ist 4…Lg6 richtig. Spielst du das hier, steht nach 5.e6 Weiß klar besser.",
-  "tip": "Gegen den Bauern e5 gehört der Springer nach d7: Er greift e5 an und stützt c5."
+  "tip": "Genauer ist hier 4…e6: Es stützt d5 und nimmt Weiß den Vorstoß e6."
  },
  "e3a0454401b5": {
   "move": "b8d7",
@@ -577,7 +577,7 @@
    "why": "5…Sd7: Der Springer greift e5 an und deckt das Feld c5 für deinen Gegenschlag.",
    "gain": "Nach 6.e6 schlägst du mit 6…fxe6 den Bauern e6."
   },
-  "tip": "Gegen den Bauern e5 gehört der Springer nach d7: Er greift e5 an und stützt c5."
+  "tip": "Genauer ist hier 5…e6: Es stützt d5 und nimmt Weiß den Vorstoß e6."
  },
  "2cb96b0f1710": {
   "move": "b8d7",
@@ -585,7 +585,7 @@
    "why": "4…Sd7: Der Springer greift e5 an und deckt das Feld c5 für deinen Gegenschlag."
   },
   "mixup": "Steht der weiße Bauer noch auf d2 und dein Läufer auf c8, ist 3…e6 richtig, nicht 3…Sd7.",
-  "tip": "Gegen den Bauern e5 gehört der Springer nach d7: Er greift e5 an und stützt c5."
+  "tip": "Sd7 greift e5 an. Etwas genauer ist hier 4…e6: Es stützt d5 sofort."
  },
  "2b6ee1257fa0": {
   "move": "b8d7",
