@@ -1,4 +1,4 @@
-import { TOUR_VERSION } from "../src/core/tour";
+import { INTRO_VERSION, TOUR_VERSION } from "../src/core/tour";
 import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
 import { beforeEach, expect, test, vi } from "vitest";
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "../src/core/settings";
@@ -14,7 +14,7 @@ test("intro only on the very first start", async () => {
 });
 
 test("people who saw the old intro see the new one once more; their progress stays", async () => {
-  await putMeta("introSeen", TOUR_VERSION - 1);                       // ältere Fassung gesehen
+  await putMeta("introSeen", INTRO_VERSION - 1);                      // ältere Fassung gesehen
   await saveSettings({ ...DEFAULT_SETTINGS, entries: ["italian-game-white"] });
   expect(await shouldShowIntro()).toBe(true);
   await markIntroSeen();
@@ -82,5 +82,15 @@ test("video that has not started after a moment shows the play button", async ()
 
 test("the old 'seen' flag counts as version 1", async () => {
   await putMeta("introSeen", true);
-  expect(await shouldShowIntro()).toBe(TOUR_VERSION > 1);
+  expect(await shouldShowIntro()).toBe(INTRO_VERSION > 1);
+});
+
+test("new video (version 3) shows once for people who saw video 2, without repeating the onboarding", async () => {
+  await putMeta("introSeen", 2);
+  await putMeta("onboarded", TOUR_VERSION);
+  await saveSettings({ ...DEFAULT_SETTINGS, entries: ["italian-game-white"] });
+  expect(INTRO_VERSION).toBe(3);
+  expect(await shouldShowIntro()).toBe(true);
+  const { shouldOnboard } = await import("../src/ui/screens/Onboarding");
+  expect(await shouldOnboard()).toBe(false);
 });

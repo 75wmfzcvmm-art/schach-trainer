@@ -26,3 +26,4 @@ Die 30-Tage-Simulation für Lerntempo und fällige Karten steht in `app/test/ada
 - Karten: optional `explainParts` {why, threat?, caution?, gain?}, `mixup` und `tip` (Merksatz, seit 2026-12-22; ältere Apps übergehen ihn) (Paketformat 4, Prüfung in `pack.ts`). Die Blase zeigt nur `why` (sonst `explain`), alle Teile mit Überschriften stehen im Blatt „Warum?“.
 - Neue Nutzer (kein Lernstand): `buildSession` nimmt eine kurze freigegebene Falle in die erste Runde, `planSession` setzt sie an Stelle zwei.
 - Ton `trap` (Fallenschlag, `core/audio.ts`): Holzschlag stärker und tiefer, danach die Erfolgstöne; ersetzt bei gelöster Falle `correct`.
+- Vorstellungsvideo und Einstieg haben getrennte Versionen (`core/tour.ts`): `INTRO_VERSION` (3 = Video vom 23.12.2026) zeigt ein neues Video jedem einmal, ohne den Einstieg zu wiederholen; `TOUR_VERSION` (2) gilt nur für den Einstieg.
