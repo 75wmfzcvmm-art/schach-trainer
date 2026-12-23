@@ -1,126 +1,79 @@
-/** Gambi – das Maskottchen: eine freundliche Springer-Figur im Profil (eigener Entwurf). Stimmung über Auge, Braue, Mund und kleine Extras. */
+/** Gambi – das Maskottchen: ein Fohlen als Springerfigur im Profil (eigener Entwurf, Vorlagen in docs/brand/zugzy-logo/maskottchen).
+ *  Vier flache Farben, keine Schatten. Die Stimmung steckt in Kopfhaltung, Ohr, Auge und Maul, nicht in Zubehör. */
 export type Mood = "neutral" | "happy" | "cheer" | "think" | "warn";
 export const MOODS: Mood[] = ["neutral", "happy", "cheer", "think", "warn"];
 
-const INK = "#1b2a44";
-const BODY = "#7493bc";
-const SHADE = "#5d7ca6";
-const LIGHT = "#a9c0de";
-const MANE = "#2f4a72";
-const MANE_LIGHT = "#4a6a96";
-const BRASS = "#e8b85a";
-const BRASS_DEEP = "#b98419";
-const BASE = "#3f5f88";
-const BASE_DARK = "#2f4b70";
-const CHEEK = "#ff9aa2";
+const INK = "#14233f";
+const HONEY = "#f2b544";
+const CHESTNUT = "#a94f24";
+const CREAM = "#ffe6b8";
 
-function Eyes({ mood }: { mood: Mood }) {
+/** Zeichenfläche und Kopfhaltung, auch für Zubehör, das genau auf dem Kopf sitzen muss (Brille im Video). */
+export const GAMBI_VIEWBOX = "8 -2 98 117.6";
+const HEAD_TILT: Record<Mood, number> = { neutral: 0, happy: -7, cheer: 15, think: 6, warn: -3 };
+const EAR_TILT: Record<Mood, number> = { neutral: 16, happy: 26, cheer: 4, think: 2, warn: 58 };
+export const headTransform = (mood: Mood) => `rotate(${HEAD_TILT[mood]} 68 52)`;
+
+const line = { fill: "none", stroke: INK, "stroke-linecap": "round", "stroke-linejoin": "round" } as const;
+
+function Eye({ mood }: { mood: Mood }) {
   if (mood === "happy" || mood === "cheer") {
-    // fröhlich zugekniffen
     return (
-      <g data-eyes="closed" fill="none" stroke={INK} stroke-width="3.2" stroke-linecap="round">
-        <path d="M31 35q6-7 12 0" />
-        <path d="M43 32q6-7 12 0" />
+      <g data-eyes="closed" {...line} stroke-width="3.4">
+        <path d={mood === "happy" ? "M37 45.5C39.5 51.5 47 52.5 51.5 46" : "M37 49.5C39 40.5 48.5 39 52 47"} />
       </g>
     );
   }
-  const l = mood === "think" ? { dx: 1, dy: -2.8 } : mood === "warn" ? { dx: 0, dy: 0.8 } : { dx: -1.6, dy: 0.6 };
+  const [dx, dy] = mood === "think" ? [-1.2, -1] : mood === "warn" ? [0.6, 1] : [0, 0];
   return (
     <g data-eyes="open" class="gambi__eyes">
-      <ellipse cx="49" cy="31" rx="6.6" ry="8" fill="#fff" stroke={INK} stroke-width="2.6" />
-      <ellipse cx="37" cy="34" rx="6.2" ry="7.6" fill="#fff" stroke={INK} stroke-width="2.6" />
-      <circle cx={47.6 + l.dx} cy={32 + l.dy} r="3.7" fill={INK} />
-      <circle cx={35.6 + l.dx} cy={35 + l.dy} r="3.5" fill={INK} />
-      <circle cx={48.9 + l.dx} cy={30.4 + l.dy} r="1.4" fill="#fff" />
-      <circle cx={36.9 + l.dx} cy={33.4 + l.dy} r="1.3" fill="#fff" />
+      <ellipse cx="44.5" cy="46" rx="6.6" ry="8.2" transform="rotate(8 44.5 46)" fill={INK} />
+      <circle cx={43.2 + dx} cy={43 + dy} r="1.9" fill="#fff" />
     </g>
   );
 }
 
-function Brows({ mood }: { mood: Mood }) {
-  if (mood === "think") return <path d="M44 20q6-5 12 0" fill="none" stroke={INK} stroke-width="3" stroke-linecap="round" />;
-  if (mood === "warn") {
-    return (
-      <g fill="none" stroke={INK} stroke-width="3" stroke-linecap="round">
-        <path d="M31 25l8-4" />
-        <path d="M56 21l-9-2" />
-      </g>
-    );
-  }
+function Brow({ mood }: { mood: Mood }) {
+  if (mood === "think") return <path d="M50.5 34.5Q55 33 58.5 37" {...line} stroke-width="2.6" />;
+  if (mood === "warn") return <path d="M33.5 40Q35.5 36 40 34.5" {...line} stroke-width="2.6" />;
   return null;
 }
 
+const MOUTH: Record<Exclude<Mood, "cheer">, string> = {
+  neutral: "M20.5 70.5Q29 73 35.5 66.5",
+  happy: "M20 69.5Q29 74.5 37 65.5",
+  think: "M24 71.5L33 69",
+  warn: "M22 72.5Q27 68 34 70",
+};
+
 function Mouth({ mood }: { mood: Mood }) {
-  switch (mood) {
-    case "cheer":
-      return (
-        <g>
-          <path d="M15 53q11 13 25 -1q-12 3 -25 1z" fill="#7a1f2b" stroke={INK} stroke-width="2.6" stroke-linejoin="round" />
-          <path d="M17 54.4q10 2.4 21 -1.2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
-          <ellipse cx="28" cy="59.6" rx="5" ry="2.2" fill="#ff8fa3" />
-        </g>
-      );
-    case "happy":
-      return <path d="M15 54q11 10 25 -2" fill="none" stroke={INK} stroke-width="3" stroke-linecap="round" />;
-    case "think":
-      return <path d="M21 58h9" fill="none" stroke={INK} stroke-width="3" stroke-linecap="round" />;
-    case "warn":
-      return <path d="M18 58q3-3 6 0t6 0" fill="none" stroke={INK} stroke-width="2.8" stroke-linecap="round" />;
-    default:
-      return <path d="M17 55q10 7 21 0" fill="none" stroke={INK} stroke-width="3" stroke-linecap="round" />;
-  }
+  if (mood === "cheer") return <path d="M20 69C26 71 32 69.5 37.5 64.5C40.5 71 37.5 78 31.5 79C25 79.5 20.5 76 20 69Z" fill={INK} />;
+  return <path d={MOUTH[mood]} {...line} stroke-width="2.8" />;
 }
 
 export function Gambi({ mood, size = 56 }: { mood: Mood; size?: number }) {
   return (
-    <svg class={`gambi gambi--${mood}`} viewBox="0 0 100 120" width={`${size}px`} height={`${Math.round(size * 1.2)}px`} role="img" aria-label="Gambi">
+    <svg class={`gambi gambi--${mood}`} viewBox={GAMBI_VIEWBOX} width={`${size}px`} height={`${Math.round(size * 1.2)}px`} role="img" aria-label="Gambi">
       <g class="gambi__body">
-        {/* Sockel */}
-        <rect x="16" y="104" width="70" height="11" rx="4.5" fill={BASE_DARK} stroke={INK} stroke-width="3" />
-        <path d="M27 95h48l6 10H21z" fill={BASE} stroke={INK} stroke-width="3" stroke-linejoin="round" />
-        <rect x="25" y="88" width="52" height="8" rx="4" fill={BRASS} stroke={INK} stroke-width="3" />
-        <path d="M29 92h44" stroke={BRASS_DEEP} stroke-width="1.6" stroke-linecap="round" opacity=".6" />
-        <rect x="29" y="81" width="44" height="8" rx="3" fill={SHADE} stroke={INK} stroke-width="3" />
-        <g class="gambi__head">
-          {/* Kopf und Hals im Profil – eine geschlossene Kontur */}
-          <path d="M33 82C32 74 35 68 41 64C34 64 25 63 19 61C12 59 8 53 9 47C10 40 17 36 23 32C30 22 41 13 54 12C67 11 77 21 80 35C84 51 81 68 72 82Z"
-            fill={BODY} stroke={INK} stroke-width="3" stroke-linejoin="round" />
-          <path d="M38 79c0-8 3-13 9-16" fill="none" stroke={SHADE} stroke-width="4" stroke-linecap="round" />
-          {/* Ohr mit Messingspitze – über dem Kopf, ohne Unterkante, damit die Kontur geschlossen bleibt */}
-          <path d="M44 22L52 0.5L62 19" fill={BODY} stroke={INK} stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
-          <path d="M49.8 6.6L52 0.5l2.7 6z" fill={BRASS} stroke={INK} stroke-width="1.4" stroke-linejoin="round" />
-          <path d="M51 9l-3 9" fill="none" stroke={SHADE} stroke-width="2.4" stroke-linecap="round" />
-          {/* helle Schnauze mit eingerollter Nüster */}
-          <ellipse cx="21" cy="50" rx="10.5" ry="8.6" fill={LIGHT} />
-          <path d="M14 47q2.6-3.4 5.2-0.4q-1 2.6-3.6 1.4" fill="none" stroke={INK} stroke-width="2.2" stroke-linecap="round" />
-          {/* Mähne am Rücken mit Strähnen */}
-          <path d="M61 13C73 15 82 26 85 40C88 56 84 72 76 84H67C73 71 76 56 74 43C72 31 66 21 58 16Z" fill={MANE} stroke={INK} stroke-width="3" stroke-linejoin="round" />
-          <path d="M65 20c7 6 10 15 11 24c1 12-1 23-5 33" fill="none" stroke={MANE_LIGHT} stroke-width="3" stroke-linecap="round" />
-          <path d="M71 22c5 7 7 14 8 21" fill="none" stroke={MANE_LIGHT} stroke-width="2" stroke-linecap="round" opacity=".8" />
-          {/* Stirnlocke */}
-          <path d="M57 15q-9 1-12 8q6-2 10-1q-2-4 2-7z" fill={MANE} stroke={INK} stroke-width="2.4" stroke-linejoin="round" />
-          {/* Gesicht */}
-          <ellipse cx="44" cy="47" rx="5" ry="3" fill={CHEEK} opacity=".5" />
-          <Brows mood={mood} />
-          <Eyes mood={mood} />
+        {/* Hals */}
+        <path d="M52 62C54 78 47 90 42 101H80C85 84 86 62 82 42Z" fill={HONEY} />
+        <g class="gambi__head" transform={headTransform(mood)}>
+          {/* Mähne hinter dem Kopf */}
+          <path d="M64 14C80 8 94 17 97 30C98 36 96.5 41 93 43C101 47 105 57 102 64C100 69 97 71 93.5 71C99 77 99.5 87 94 92C85 93 77 84 77 70C86 54 84 28 64 14Z" fill={CHESTNUT} />
+          {/* Kopf und helle Schnauze */}
+          <path d="M35 24C43 13 58 10 70 15C86 22 92 40 84 55C78 67 65 71 55 67.5C49 71 44 75 38 77.5C28 81.5 16 78 14 68C12.5 60 17 55 22 49C28 41 29 32 35 24Z" fill={HONEY} />
+          <path d="M19.3 52.3C27 50.5 34.5 53.5 38 61C40.5 66.5 40.2 71.5 39.2 77C28 81.5 16 78 14 68C12.9 61.5 15.7 56.8 19.3 52.3Z" fill={CREAM} />
+          {/* Schopf, davor ein kleines rundes Ohr hinten am Kopf (nie auf der Stirn, sonst wirkt es wie ein Horn) */}
+          <path d="M66 15C56 7 42 11 38.5 27C42.5 24.5 46 24 49 25.5C48.5 29 47.5 31.5 45.5 34.5C57 32.5 65.5 25.5 66 15Z" fill={CHESTNUT} />
+          <path transform={`translate(69 18) rotate(${EAR_TILT[mood]}) scale(.7)`} d="M-8 7C-9.5-3-7-10-1.5-14.5C0-15.8 2-15.6 3.2-14.2C8-9 10-2 8.5 7C4 10-4 10-8 7Z" fill={HONEY} />
+          <Brow mood={mood} />
+          <Eye mood={mood} />
+          <ellipse cx="21" cy="62" rx="1.7" ry="2.3" transform="rotate(24 21 62)" fill={INK} />
           <Mouth mood={mood} />
         </g>
+        {/* Sockel */}
+        <rect x="27" y="98" width="73" height="16" rx="8" fill={CHESTNUT} />
       </g>
-      {mood === "cheer" && (
-        <g class="gambi__sparkles" fill={BRASS} stroke={INK} stroke-width="1.6" stroke-linejoin="round">
-          <path d="M90 10l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" />
-          <path d="M10 14l1.9 4.4 4.4 1.9-4.4 1.9-1.9 4.4-1.9-4.4-4.4-1.9 4.4-1.9z" />
-        </g>
-      )}
-      {mood === "think" && (
-        <g class="gambi__thought" fill="#fff" stroke={INK} stroke-width="2">
-          <circle cx="12" cy="18" r="3" />
-          <circle cx="6" cy="8" r="4.4" />
-        </g>
-      )}
-      {mood === "warn" && (
-        <path class="gambi__sweat" d="M14 14q5 7 0 10q-5-3 0-10z" fill="#8fd3ff" stroke={INK} stroke-width="1.8" stroke-linejoin="round" />
-      )}
     </svg>
   );
 }

@@ -13,7 +13,7 @@ Stand: 2026-12-12.
 | `supabase-einrichten.md` | Server-Einrichtung |
 | `karte-website.md` | Zusammenfassung der Website |
 | `superpowers/specs/`, `plans/` | Designs und Pläne nach Datum (nur das passende lesen) |
-| `brand/`, `produkt/`, `screens/` | Logo, Bestandsaufnahme, Bildschirmfotos |
+| `brand/` (gültiges Logo: `brand/zugzy-logo/`), `produkt/`, `screens/` | Logo, Bestandsaufnahme, Bildschirmfotos |
 
 ## Regeln
 - Rechtliches als „keine Rechtsberatung“ kennzeichnen; Zahlen und Zusagen nur, wenn geprüft.

@@ -15,12 +15,6 @@ test("Gambi no longer bobs all the time: a rare attention loop of several second
   expect(Number(rest?.[1])).toBeGreaterThanOrEqual(80);
 });
 
-test("sparkles twinkle only when Gambi cheers or is happy", () => {
-  expect(rule(/\n\.gambi__sparkles path/)).not.toMatch(/animation/);
-  expect(css).toMatch(/\.gambi--cheer \.gambi__sparkles path/);
-  expect(css).toMatch(/\.gambi--happy \.gambi__sparkles path/);
-});
-
 test("Gambi pauses while a piece is held on the board", () => {
   expect(css).toMatch(/:has\(cg-board piece\.dragging\)[^{]*\.gambi[^{]*\{[^}]*animation-play-state:\s*paused/);
 });

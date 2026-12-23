@@ -2,7 +2,7 @@
 Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`.
 
 - `screens/`: Shop (Skins), Home, Openings, Train, SessionDone, Basics, Analyse, MyMistakes, RepeatedMistakes, Progress, Ranking, Settings, Onboarding, Intro, Kit (Bauteil-Schau)
-- `components/`: Brett `Board.tsx` + `boardModel.ts`; Maskottchen `Gambi.tsx`, `Coach.tsx`; `Leaderboard.tsx`, `AccountPanel.tsx`; Blätter `StationSheet.tsx`, `sheetGesture.ts`
+- `components/`: Brett `Board.tsx` + `boardModel.ts`; Maskottchen `Gambi.tsx` (Fohlen als Springerfigur, vier flache Farben; Stimmung nur über Kopfhaltung, Ohr, Auge, Maul, kein Zubehör; ein kleines Ohr hinten am Kopf, nie auf der Stirn; Vorlagen in `docs/brand/zugzy-logo/`), `Coach.tsx`; `Leaderboard.tsx`, `AccountPanel.tsx`; Blätter `StationSheet.tsx`, `sheetGesture.ts`
 - Reisen (ersetzen auf „Heute“ den Stationsstreifen, wenn es zur Eröffnung eine Reise gibt): `components/JourneyCard.tsx`, `components/JourneyMap.tsx`, `screens/Journey.tsx` (`#/journey/<slug>`), `journeyMap.ts` (SVG), `journeys.ts` (lädt `src/journeys/*.json` erst bei Bedarf). Die JSON-Dateien erzeugt `node scripts/reisen-export.mjs` aus `docs/produkt/reisen/` (nie von Hand ändern; `--check` prüft). Farben unter `.jmap` in `tokens.css`, Aufbau in `theme/journey.css`.
 - Blitze und Skins: `components/Blitz.tsx` (Symbol, Serien-Rahmen, „+N“), `components/Geschenk.tsx` (Startgeschenk), `skins/art.ts` (Set 2: 47 Skins in Teams, Zeichnungen in `skins/set2/`, Entwurf `docs/produkt/figuren/set2*.js`), `skins/SkinArt.tsx` (immer dieses Bauteil statt `skinSvg` benutzen, sonst wird bei jeder Fingerbewegung neu gezeichnet), `skins/wear.ts` (welche Figur welchen Skin trägt)
 - `theme/`: `tokens.css` (**Farben nur hier**), `base.css`, `board.css`, `screens.css`

@@ -2,7 +2,7 @@ import { Shield } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { Button } from "./Button";
 import { Konfetti } from "./Effekte";
-import { Gambi } from "./Gambi";
+import { Gambi, GAMBI_VIEWBOX, headTransform } from "./Gambi";
 
 /**
  * Platzhalter für ein kurzes Video (15 s): Gambi tanzt, die Untertitel wechseln alle 3 s.
@@ -58,9 +58,13 @@ export function VideoPause({ onDone, onClose }: { onDone: () => void; onClose: (
       <div class="video-pause__buehne">
         <div class="video-pause__gambi">
           <Gambi mood="cheer" size={150} />
-          <svg class="video-pause__brille" viewBox="0 0 62 22" aria-hidden="true">
-            <path d="M2 4h58l-3 3c0 8-5 13-12 13S34 15 33 9h-4C28 15 24 20 17 20S5 15 5 7z" fill="#0a1322" />
-            <path d="M11 8l5 7M39 8l5 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7" />
+          <svg class="video-pause__brille" viewBox={GAMBI_VIEWBOX} aria-hidden="true">
+            {/* Sonnenbrille im Profil: ein Glas über dem Auge, Bügel bis hinter die Backe */}
+            <g transform={headTransform("cheer")}>
+              <path d="M52 40L78 36" fill="none" stroke="#14233f" stroke-width="4" stroke-linecap="round" />
+              <path d="M31 38C39 36 48 36 56 38C58 48 54 57 45 57C36 57 31 49 31 38Z" fill="#14233f" />
+              <path d="M38 43l4 7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" />
+            </g>
           </svg>
         </div>
         <p class="video-pause__text" aria-live="polite">{untertitel}</p>

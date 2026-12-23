@@ -16,6 +16,19 @@ test("Gambi has five moods, each with its own face", () => {
   }
 });
 
+test("Gambi shows moods with posture, not with stickers around it", () => {
+  const poses = MOODS.map(mood => {
+    const { container, unmount } = render(<Gambi mood={mood} />);
+    const svg = container.querySelector("svg")!;
+    // nur der Körper, keine Sterne, Denkblasen oder Schweißtropfen daneben
+    expect(svg.children.length).toBe(1);
+    const pose = svg.querySelector(".gambi__head")!.getAttribute("transform");
+    unmount();
+    return pose;
+  });
+  expect(new Set(poses).size).toBe(MOODS.length);
+});
+
 test("the coach speaks as Gambi", () => {
   render(<Coach mood="cheer" text="Stark!" />);
   expect(screen.getByRole("img", { name: "Gambi" }).classList.contains("gambi--cheer")).toBe(true);
