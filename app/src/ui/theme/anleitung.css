@@ -1,0 +1,24 @@
+/* Klick-Anleitung über „Heute“ (components/Guide.tsx). Liegt über Tab-Leiste und Blättern, unter der Update-Meldung. */
+.anleitung { position: fixed; inset: 0; z-index: 48; overflow: hidden; touch-action: none; }
+.anleitung__scrim { position: absolute; inset: 0; background: var(--guide-scrim); }
+.anleitung__hole { position: absolute; border-radius: var(--r-md); box-shadow: 0 0 0 200vmax var(--guide-scrim); }
+.anleitung__ring { position: absolute; border-radius: var(--r-md); border: 3px solid var(--brass); pointer-events: none; animation: anleitung-ring 260ms var(--ease-out); }
+.anleitung__card {
+  position: absolute; left: 12px; right: 12px; max-width: 440px; margin-inline: auto; display: grid; gap: 12px;
+  max-height: calc(100dvh - 24px); overflow-y: auto; touch-action: pan-y; padding: 8px 16px 18px;
+  background: var(--surface-1); color: var(--text); border: 1px solid var(--line-strong); border-radius: var(--r-lg); outline: none;
+}
+.anleitung__top { display: flex; align-items: center; justify-content: space-between; margin-right: -8px; }
+.anleitung__skip {
+  min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--text-2);
+  font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; border-radius: var(--r-sm); -webkit-tap-highlight-color: transparent;
+}
+.anleitung__skip:active { background: var(--surface-3); }
+.anleitung__body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; }
+.anleitung__title { margin: 0 0 4px; font-size: 20px; font-weight: 900; line-height: 1.2; }
+.anleitung__body p { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--text-2); }
+.anleitung__board { display: grid; place-items: center; }
+.anleitung__nav { display: flex; gap: 10px; }
+.anleitung__next { flex: 1; }
+@keyframes anleitung-ring { from { opacity: 0; transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .anleitung__ring { animation: none; } }

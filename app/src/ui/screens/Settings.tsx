@@ -1,4 +1,4 @@
-import { Bug, Download, ExternalLink, FileText, HardDrive, LifeBuoy, ShieldCheck, Upload } from "lucide-preact";
+import { Bug, Compass, Download, ExternalLink, FileText, HardDrive, LifeBuoy, ShieldCheck, Upload } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { setSoundEnabled } from "../../core/audio";
 import { canVibrate, setVibrationEnabled } from "../../core/haptics";
@@ -17,6 +17,7 @@ import { Stepper, Switch } from "../components/Controls";
 import { toast } from "../components/Feedback";
 import { MINUTE_CHOICES, minutesOf, planFor } from "../../core/plan";
 import { navigate } from "../router";
+import { openGuide } from "../guide";
 import { AccountPanel } from "../components/AccountPanel";
 import { DeleteAllData } from "../components/DeleteAllData";
 import { CHESSCOM_NOTE, HELP_URL, PRIVACY_URL, TERMS_URL } from "../notices";
@@ -148,6 +149,7 @@ export function SettingsScreen() {
       <section class="stack stack--sm">
         <h2 class="section-title">Hilfe & Kontakt</h2>
         <div class="panel stack">
+          <Button icon={<Compass />} block onClick={openGuide}>Anleitung ansehen</Button>
           <a class="btn btn--secondary btn--block" href={HELP_URL} target="_blank" rel="noopener"><LifeBuoy aria-hidden="true" /> Hilfe und Kontakt <ExternalLink aria-hidden="true" class="btn__ext" /></a>
           <a class="btn btn--secondary btn--block" href={PRIVACY_URL} target="_blank" rel="noopener"><ShieldCheck aria-hidden="true" /> Datenschutz <ExternalLink aria-hidden="true" class="btn__ext" /></a>
           <a class="btn btn--secondary btn--block" href={TERMS_URL} target="_blank" rel="noopener"><FileText aria-hidden="true" /> Nutzungsbedingungen <ExternalLink aria-hidden="true" class="btn__ext" /></a>

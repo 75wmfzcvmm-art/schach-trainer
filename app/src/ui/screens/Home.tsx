@@ -31,6 +31,8 @@ import { StorageNotice } from "../components/StorageNotice";
 import { StreakFlame } from "../components/StreakFlame";
 import { Tagesaufgaben } from "../components/Tagesaufgaben";
 import { Truhe } from "../components/Truhe";
+import { Guide } from "../components/Guide";
+import { guideRequested, markGuided, shouldGuide } from "../guide";
 import { heuteDran } from "../components/heuteDran";
 import { navigate, openJourney } from "../router";
 import { extraToday, learnMore, moreCount, startTraining } from "../training";
@@ -94,7 +96,7 @@ export function backupDue(lastBackup: string | undefined, firstDay: string | und
 /** Multiplikator (Karten in Folge) als Knopf neben dem Trainingsknopf; öffnet das Serienschutz-Blatt. */
 function SerieKarte({ combo, shields, onOpen }: { combo: number; shields: number; onOpen: () => void }) {
   return (
-    <button type="button" class={`combo-home combo-home--karte ${combo === 0 ? "combo-home--leer" : ""}`} aria-label={`${combo} Karten in Folge richtig, ${shields} Serienschutz`} title="Karten in Folge richtig. Ein Fehler setzt sie zurück." onClick={onOpen}>
+    <button type="button" data-guide="folge" class={`combo-home combo-home--karte ${combo === 0 ? "combo-home--leer" : ""}`} aria-label={`${combo} Karten in Folge richtig, ${shields} Serienschutz`} title="Karten in Folge richtig. Ein Fehler setzt sie zurück." onClick={onOpen}>
       <span class="num" aria-hidden="true">×{combo}</span>
       {shields > 0 && <span class="home__schutz-badge num" aria-hidden="true">{shields}</span>}
     </button>
@@ -118,12 +120,12 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
   const goCls = serie ? "train-row__go" : undefined;
   const zeile = (knopf: ComponentChildren) => serie ? <div class="train-row">{knopf}{serie}</div> : knopf;
   const hero = data.active.length === 0 ? (
-    <div class="panel panel--hero">
+    <div class="panel panel--hero" data-guide="training">
       <EmptyState icon={<BookOpen />} title="Noch keine Eröffnung gewählt" text="Wähle, was du spielst. Die Karten kommen automatisch."
         action={zeile(<Button variant="primary" size="lg" class={goCls} onClick={onOpenings}>Eröffnung wählen</Button>)} />
     </div>
   ) : (
-    <section class="panel panel--hero stack">
+    <section class="panel panel--hero stack" data-guide="training">
       {total > 0 ? (
         <>
           <div>
@@ -144,7 +146,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         </>
       )}
       {onProgress && !neu && (
-        <Button variant="ghost" size="sm" icon={<ChartNoAxesColumn />} onClick={onProgress} class="home__progress">{sammlung.on ? "Fortschritt & Sammlung" : "Fortschritt"}</Button>
+        <Button variant="ghost" size="sm" data-guide="fortschritt" icon={<ChartNoAxesColumn />} onClick={onProgress} class="home__progress">{sammlung.on ? "Fortschritt & Sammlung" : "Fortschritt"}</Button>
       )}
       {data.daily && !neu && <DailyGoal {...data.daily} />}
     </section>
@@ -159,7 +161,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
               <StreakFlame days={data.streak} badge={freezes} />
             </button>
           ) : (
-            <span class="home__flamme" role="img" aria-label={`${data.streak} ${serieWort}`}>
+            <span class="home__flamme" data-guide="flamme" role="img" aria-label={`${data.streak} ${serieWort}`}>
               <StreakFlame days={data.streak} decorative />{/* ab 100 reicht die Zahl, sonst wird der Kopf auf schmalen Handys zu voll */}{data.streak < 100 && <>{" "}<span class="home__serie-text" aria-hidden="true">{data.streak === 1 ? "Tag" : "Tage"}</span></>}
             </span>
           )}
@@ -168,12 +170,12 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
             {shields > 0 && <span class="home__schutz-badge num" aria-hidden="true">{shields}</span>}
           </button>}
           {!neu && data.balance !== undefined && (!sammlung.on || onShop) && (
-            <button type="button" class="blitz-btn blitz num" aria-label={`${zahl(data.balance)} Blitze, ${sammlung.on ? "Shop" : "Rangliste"} öffnen`} onClick={sammlung.on ? onShop : () => navigate("ranking")}>
+            <button type="button" class="blitz-btn blitz num" data-guide="blitze" aria-label={`${zahl(data.balance)} Blitze, ${sammlung.on ? "Shop" : "Rangliste"} öffnen`} onClick={sammlung.on ? onShop : () => navigate("ranking")}>
               <BlitzIcon />{zahl(data.balance)}
             </button>
           )}
           {!extras.on && (
-            <button type="button" class="icon-btn" aria-label="Einstellungen" onClick={() => navigate("settings")}><Settings /></button>
+            <button type="button" class="icon-btn" data-guide="einstellungen" aria-label="Einstellungen" onClick={() => navigate("settings")}><Settings /></button>
           )}
         </div>}
       </header>
@@ -185,7 +187,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
       {extras.on && data.active.length > 0 && onShop && <GeschenkKarte onShop={onShop} nur="angekuendigt" />}
 
       {data.active.length > 0 && data.lessons && data.lessons.done < data.lessons.total && (
-        <section class="home-zeile">
+        <section class="home-zeile" data-guide="grundlagen">
           <GraduationCap aria-hidden="true" />
           <span class="grow">Grundlagen: {data.lessons.done} von {data.lessons.total}</span>
           <Button variant="secondary" size="sm" onClick={onBasics}>Weiter lernen</Button>
@@ -203,7 +205,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
       {data.active.length > 0 && (
         <section class="stack stack--sm">
           <h2 class="section-title">Dein Weg</h2>
-          <div class="path-list">
+          <div class="path-list" data-guide={data.active.some(e => e.journey) ? "reise" : "stationen"}>
             {data.active.map(e => e.journey ? <JourneyCard key={e.slug} slug={e.slug} name={e.name} progressFor={e.journey} memo={e.journeyMemo} onOpen={() => openJourney(e.slug)} /> : <PathStrip key={e.slug} entry={e} onStation={index => {
               const stations = e.path?.stations ?? [];
               if (stations[index]?.locked) toast(`Diese Station ${lockHint(stations, index)}.`);
@@ -276,9 +278,20 @@ async function loadHome(): Promise<HomeData> {
 
 export function HomeScreen() {
   const [data, setData] = useState<HomeData | null>(null);
+  const [guide, setGuide] = useState(false);
+  // z. B. nach Grundlagen oder neuer Eröffnung
+  const feiern = () => { if (sammlung.on) void pruefeErfolge().then(zeigeErfolge).catch(() => undefined); };
+  const closeGuide = () => {
+    guideRequested.value = false;
+    setGuide(false);
+    scrollTo(0, 0);
+    void markGuided().catch(() => undefined).finally(feiern);
+  };
   useEffect(() => {
     loadHome().then(setData);
-    if (sammlung.on) void pruefeErfolge().then(zeigeErfolge).catch(() => undefined);   // z. B. nach Grundlagen oder neuer Eröffnung
+    // Anleitung zuerst, die Feier danach: sonst liegen beide übereinander
+    if (guideRequested.value) setGuide(true);
+    else shouldGuide().catch(() => false).then(on => { if (on) setGuide(true); else feiern(); });
     refreshPacks().then(updated => {
       if (!updated.length) return;
       toast("Neue Karten geladen.");
@@ -298,5 +311,6 @@ export function HomeScreen() {
       onBasics={() => navigate("basics")} onShop={() => navigate("shop")}
       onClaim={claim} onReload={() => void loadHome().then(setData)}
       onBackup={() => downloadBackup().then(() => loadHome().then(setData), e => toast((e as Error).message))} />
+    {guide && <Guide onClose={closeGuide} />}
   </>;
 }

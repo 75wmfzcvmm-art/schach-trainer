@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { oldBackup, onboardWithItalian, play, seedOldDatabases, servePacks, skipReplay, solveCurrent } from "./helpers";
+import { oldBackup, onboardWithItalian, play, seedOldDatabases, servePacks, skipGuide, skipReplay, solveCurrent } from "./helpers";
 
 test.beforeEach(async ({ page }) => { await servePacks(page); });
 
@@ -48,6 +48,7 @@ test("migration from old idb keeps progress and selection", async ({ page }) => 
   await page.getByRole("button", { name: /Weiter mit \d+ Eröffnung/ }).click();
   await page.getByRole("button", { name: "10 Minuten, normal" }).click();
   await page.getByRole("button", { name: "Los geht’s" }).click();
+  await skipGuide(page);
   await expect(page.getByRole("heading", { name: "Heute" })).toBeVisible();
   await expect(page.getByText("Dein Weg")).toBeVisible();
   const migrated = await page.evaluate(() => new Promise<number>(ok => {

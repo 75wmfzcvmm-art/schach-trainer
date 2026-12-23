@@ -39,7 +39,13 @@ export async function play(page: Page, uci: string, color: "white" | "black" = "
 /** Wartet, bis das Brett wieder Züge annimmt (Gegnerzug fertig). */
 export const movable = (page: Page) => page.locator(".board cg-board").waitFor();
 
-export async function onboardWithItalian(page: Page) {
+/** Schließt die Klick-Anleitung, die beim ersten „Heute“ einmal erscheint. */
+export async function skipGuide(page: Page) {
+  await page.getByRole("button", { name: "Anleitung überspringen" }).click();
+  await page.locator(".anleitung").waitFor({ state: "detached" });
+}
+
+export async function onboardWithItalian(page: Page, guide: "skip" | "keep" = "skip") {
   await page.goto("./");
   await page.getByRole("button", { name: "Weiter" }).click();
   await page.getByRole("button", { name: "Ich kenne schon ein paar" }).click();
@@ -48,6 +54,7 @@ export async function onboardWithItalian(page: Page) {
   await page.getByRole("button", { name: "10 Minuten, normal" }).click();
   await page.getByRole("button", { name: "Los geht’s" }).click();
   // Erst wenn die Startseite steht, ist der Einstieg gespeichert (sonst landet ein schnelles Neuladen wieder im Einstieg)
+  if (guide === "skip") await skipGuide(page);
   await page.getByRole("heading", { name: "Heute" }).waitFor();
 }
 

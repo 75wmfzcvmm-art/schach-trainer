@@ -20,7 +20,7 @@ export function TabBar({ current, onSelect }: { current: View; onSelect: (v: Vie
   return (
     <nav class={`tabbar ${tabs.length === 5 ? "tabbar--5" : tabs.length === 3 ? "tabbar--3" : ""}`} aria-label="Hauptmenü">
       {tabs.map(({ view, label, Icon }) => (
-        <button key={view} class="tab" aria-current={current === view ? "page" : undefined} onClick={() => onSelect(view)}>
+        <button key={view} class="tab" data-guide={`tab-${view}`} aria-current={current === view ? "page" : undefined} onClick={() => onSelect(view)}>
           <Icon aria-hidden="true" strokeWidth={2.2} />
           <span>{label}</span>
         </button>

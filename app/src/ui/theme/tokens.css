@@ -34,6 +34,8 @@
   --coral-text: var(--coral);
   --sky-text: var(--sky);
   --brass-text: var(--brass);
+  /* Abdunkelung der Klick-Anleitung, in beiden Designs gleich */
+  --guide-scrim: rgba(4, 8, 16, 0.7);
   --secondary-deep: #15243d;
 
   /* Bewertungs-Symbole (eigene Farben) */
