@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { onboardWithItalian, servePacks } from "./helpers";
+import { guideSaved, onboardWithItalian, servePacks, skipGuide } from "./helpers";
 
 test.beforeEach(async ({ page }) => { await servePacks(page); });
 const guide = (page: Page) => page.locator(".anleitung__card");
@@ -25,7 +25,7 @@ test("the guide explains Heute step by step and stays away afterwards", async ({
     }
     await guide(page).getByRole("button", { name: i === total ? "Fertig" : "Weiter" }).click();
   }
-  await expect(page.locator(".anleitung")).toHaveCount(0);
+  await guideSaved(page);
   await page.reload();
   await expect(page.getByRole("button", { name: /Training starten/ })).toBeVisible();
   await page.waitForTimeout(500);
@@ -41,8 +41,7 @@ test("people who already use the app see the guide once, can skip it and reopen 
   }));
   await page.reload();
   await expect(guide(page)).toBeVisible();
-  await page.getByRole("button", { name: "Anleitung überspringen" }).click();
-  await expect(page.locator(".anleitung")).toHaveCount(0);
+  await skipGuide(page);
   await page.reload();
   await expect(page.getByRole("button", { name: /Training starten/ })).toBeVisible();
   await page.waitForTimeout(500);

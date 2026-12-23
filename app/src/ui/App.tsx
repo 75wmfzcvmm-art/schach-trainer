@@ -99,7 +99,8 @@ export function App() {
   return (
     <ErrorBoundary>
       <Shell />
-      <UpdateBanner needRefresh={needRefresh.value} onUpdate={() => void applyUpdate()} />
+      {/* nicht mitten im Training: der Hinweis läge über der Kopfzeile, und Neuladen bricht die Runde ab */}
+      <UpdateBanner needRefresh={needRefresh.value && currentView.value !== "train"} onUpdate={() => void applyUpdate()} />
     </ErrorBoundary>
   );
 }

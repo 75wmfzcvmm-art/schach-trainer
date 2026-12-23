@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 
 const root = new URL("../../", import.meta.url);
 export const examplePack = JSON.parse(readFileSync(new URL("schema/fixtures/example-pack.json", root), "utf8"));
@@ -39,10 +39,28 @@ export async function play(page: Page, uci: string, color: "white" | "black" = "
 /** Wartet, bis das Brett wieder Züge annimmt (Gegnerzug fertig). */
 export const movable = (page: Page) => page.locator(".board cg-board").waitFor();
 
+/**
+ * Die Anleitung verschwindet sofort und wird erst danach als gesehen gespeichert: vor dem Neuladen abwarten.
+ * Ist der Speicher gesperrt (eigener Test), gibt es nichts abzuwarten.
+ */
+export async function guideSaved(page: Page) {
+  await page.locator(".anleitung").waitFor({ state: "detached" });
+  await expect.poll(() => page.evaluate(() => new Promise<boolean>(ok => {
+    try {
+      const r = indexedDB.open("muster-trainer");
+      r.onerror = () => ok(true);
+      r.onsuccess = () => {
+        const q = r.result.transaction("meta").objectStore("meta").get("guideSeen");
+        q.onsuccess = () => { r.result.close(); ok(q.result > 0); };
+      };
+    } catch { ok(true); }
+  }))).toBe(true);
+}
+
 /** Schließt die Klick-Anleitung, die beim ersten „Heute“ einmal erscheint. */
 export async function skipGuide(page: Page) {
   await page.getByRole("button", { name: "Anleitung überspringen" }).click();
-  await page.locator(".anleitung").waitFor({ state: "detached" });
+  await guideSaved(page);
 }
 
 export async function onboardWithItalian(page: Page, guide: "skip" | "keep" = "skip") {

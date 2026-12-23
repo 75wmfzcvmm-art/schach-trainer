@@ -11,7 +11,7 @@ import "./ui/theme/erinnerung.css";
 import "./ui/theme/anleitung.css";
 import { render } from "preact";
 import { App } from "./ui/App";
-import { needRefresh, setUpdater } from "./ui/update";
+import { checkOnReturn, needRefresh, setUpdater } from "./ui/update";
 import { recordError } from "./core/problem";
 
 window.addEventListener("error", e => recordError(e.error ?? e.message));
@@ -23,6 +23,9 @@ if (w.__guard?.mounted) w.__guard.mounted(); else w.__appMounted = true;
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   import("virtual:pwa-register").then(({ registerSW }) => {
-    setUpdater(registerSW({ onNeedRefresh: () => (needRefresh.value = true) }));
+    setUpdater(registerSW({
+      onNeedRefresh: () => (needRefresh.value = true),
+      onRegisteredSW: (_url, registration) => { if (registration) checkOnReturn(registration); },
+    }));
   }).catch(() => { /* ohne Service Worker läuft die App trotzdem */ });
 }
