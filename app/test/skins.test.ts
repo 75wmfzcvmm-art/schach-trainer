@@ -17,8 +17,8 @@ test("Preise wie im Entwurf", () => {
   for (const s of SKINS.filter(s => ["knight", "bishop", "rook"].includes(s.role))) expect(s.price).toBe(2500);
   for (const s of SKINS.filter(s => s.role === "queen")) expect(s.price).toBe(7000);
   for (const s of SKINS.filter(s => s.role === "king")) expect(s.price).toBe(11000);
-  expect(SKINS).toHaveLength(15);
-  expect(SKINS.reduce((a, s) => a + s.price, 0)).toBe(55400);
+  expect(SKINS).toHaveLength(47);
+  expect(SKINS.reduce((a, s) => a + s.price, 0)).toBe(199900);
 });
 
 test("Plätze: 16 Felder mit richtigen Rollen und Namen", () => {

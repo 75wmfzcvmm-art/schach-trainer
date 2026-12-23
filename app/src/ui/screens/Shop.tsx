@@ -9,7 +9,8 @@ import { BlitzIcon, BlitzZahl, zahl } from "../components/Blitz";
 import { Button } from "../components/Button";
 import { toast } from "../components/Feedback";
 import { BLITZ_TEXT } from "../components/Geschenk";
-import { skinSvg, type SkinId } from "../skins/art";
+import type { SkinId } from "../skins/art";
+import { SkinArt } from "../skins/SkinArt";
 import { navigate } from "../router";
 
 type Estimate = { proKarte: number; proWoche: number } | null;
@@ -23,7 +24,7 @@ export function wochenText(fehlt: number, e: NonNullable<Estimate>): string {
 
 function Figur({ role, side, skin }: { role: SkinRole; side: Side; skin?: string }) {
   return skin && skinById(skin)
-    ? <span class="shop__art" dangerouslySetInnerHTML={{ __html: skinSvg(skin as SkinId, side) }} />
+    ? <SkinArt class="shop__art" id={skin as SkinId} side={side} />
     : <piece class={`${side} ${role} shop__art`} />;
 }
 

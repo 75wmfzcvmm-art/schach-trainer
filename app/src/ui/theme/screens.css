@@ -600,7 +600,8 @@ a.btn { text-decoration: none; }
 .shop__skin[aria-pressed="true"] { border-color: var(--brass-text); }
 .shop__skin small { font-size: 14px; font-weight: 800; color: var(--text-2); }
 .shop__mein { color: var(--mint-text); }
-.shop__kauf { display: grid; gap: 10px; padding: 16px; margin: 4px -16px 0; background: var(--surface-1); border-top: 1px solid var(--line); align-content: center; }
+/* Bleibt über der Tab-Leiste stehen: bei bis zu 12 Kacheln läge „Kaufen“ sonst unter dem Bildschirmrand */
+.shop__kauf { position: sticky; z-index: 2; bottom: calc(var(--tabbar-h) + var(--safe-bottom)); display: grid; gap: 10px; padding: 16px; margin: 4px -16px 0; background: var(--surface-1); border-top: 1px solid var(--line); align-content: center; }
 .shop__kauf p { margin: 0; font-weight: 700; }
 .shop__spar { height: 12px; border-radius: 6px; background: var(--surface-3); overflow: hidden; }
 .shop__spar i { display: block; height: 100%; border-radius: inherit; background: var(--brass); transform-origin: left center; }

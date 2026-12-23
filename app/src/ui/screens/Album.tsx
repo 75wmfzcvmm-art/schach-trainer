@@ -5,7 +5,8 @@ import { albumPages } from "../../core/album";
 import { germanName } from "../../core/names";
 import { getCards, getStates } from "../../data/db";
 import { loadSkins } from "../../core/skins";
-import { skinSvg, type SkinId } from "../skins/art";
+import type { SkinId } from "../skins/art";
+import { SkinArt } from "../skins/SkinArt";
 import { navigate } from "../router";
 import { ErfolgWappen, FallenSiegel, SeitenSiegel } from "../components/Wappen";
 import { erfolgeListe, pruefeErfolge, type ErfolgEintrag } from "../../core/erfolge";
@@ -86,7 +87,7 @@ export function AlbumScreen() {
                     {slot.filled ? (
                       <>
                         {isSkinPage ? (
-                          <span class="art" dangerouslySetInnerHTML={{ __html: skinSvg(slot.id as SkinId, "white") }} />
+                          <SkinArt class="art" id={slot.id as SkinId} />
                         ) : (
                           <>
                             <FallenSiegel class="siegel" />

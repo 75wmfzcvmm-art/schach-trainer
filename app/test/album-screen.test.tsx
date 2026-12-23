@@ -1,3 +1,4 @@
+import { SKINS } from "../src/core/skins";
 import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
 import { describe, expect, test, beforeEach, vi } from "vitest";
 import { AlbumScreen } from "../src/ui/screens/Album";
@@ -21,7 +22,7 @@ describe("AlbumScreen", () => {
     render(<AlbumScreen />);
 
     await waitFor(() => expect(screen.getByText(/von .* gesammelt/)).toBeTruthy());
-    await waitFor(() => expect(screen.getAllByText("?")).toHaveLength(16));
+    await waitFor(() => expect(screen.getAllByText("?")).toHaveLength(SKINS.length + 1));
   });
 
   test("Fallennamen stehen auf Deutsch, auch wenn die Karte den englischen Namen trägt", async () => {

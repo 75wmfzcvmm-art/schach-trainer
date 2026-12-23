@@ -1,7 +1,8 @@
 /** Startgeschenk: vor dem ersten Training angekündigt, danach einmal zu öffnen (Entwurf animation.html). */
 import { useEffect, useRef, useState } from "preact/hooks";
 import { geschenkAngekuendigt, geschenkFaellig, loadBlitze, oeffneGeschenk } from "../../core/blitze";
-import { skinSvg, type SkinId } from "../skins/art";
+import type { SkinId } from "../skins/art";
+import { SkinArt } from "../skins/SkinArt";
 import { BlitzIcon, zahl } from "./Blitz";
 import { Button } from "./Button";
 import { Sheet } from "./Feedback";
@@ -52,7 +53,7 @@ export function Geschenk({ onShop, onOpened }: { onShop: () => void; onOpened?: 
           <h2 class="title-md" tabIndex={-1} ref={titel}>Blitze für dich</h2>
           <p class="muted">{BLITZ_TEXT}</p>
           <div class="geschenk__familie" aria-hidden="true">
-            {ZEIGEN.map(id => <span key={id} dangerouslySetInnerHTML={{ __html: skinSvg(id, "white") }} />)}
+            {ZEIGEN.map(id => <SkinArt key={id} id={id} />)}
           </div>
           <p class="muted">Damit verkleidest du deine Figuren.</p>
           <Button variant="primary" size="lg" block onClick={onShop}>Zum Shop</Button>

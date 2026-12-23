@@ -1,7 +1,8 @@
 /** Wochen-Truhe auf „Heute“: Fortschritt der Woche, Öffnen mit Belohnung. */
 import { useState } from "preact/hooks";
 import { openChest, type ChestReward, type ChestStatus } from "../../core/chest";
-import { skinSvg, type SkinId } from "../skins/art";
+import type { SkinId } from "../skins/art";
+import { SkinArt } from "../skins/SkinArt";
 import { BlitzIcon, zahl } from "./Blitz";
 import { Button } from "./Button";
 import { Konfetti } from "./Effekte";
@@ -94,7 +95,7 @@ export function Truhe({ status, onReload }: TruheProps) {
             <div class="truhe-belohnung" aria-live="polite">
               {reward.kind === "skin" ? (
                 <>
-                  <span class="shop__art truhe-belohnung__skin" dangerouslySetInnerHTML={{ __html: skinSvg(reward.id as SkinId, "white") }} />
+                  <SkinArt class="shop__art truhe-belohnung__skin" id={reward.id as SkinId} />
                   <p class="section-title">Neuer Skin</p>
                   <h2 class="title-lg">{reward.name}</h2>
                   <p class="muted">Gehört jetzt dir. Lege ihn im Shop an.</p>

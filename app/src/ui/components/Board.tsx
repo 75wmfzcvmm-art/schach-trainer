@@ -6,7 +6,8 @@ import { Badge, type BadgeKind } from "./Badge";
 import { BoardCoords } from "./BoardCoords";
 import { MoveInput } from "./MoveInput";
 import { applyMove, cell, parseFen, reconcile, squareAt, type Man } from "./boardModel";
-import { skinSvg, type SkinId } from "../skins/art";
+import type { SkinId } from "../skins/art";
+import { SkinArt } from "../skins/SkinArt";
 import { assignSkins, type WornSkins } from "../skins/wear";
 
 export interface BoardProps {
@@ -188,7 +189,7 @@ export function Board(props: BoardProps) {
   }, [men]);
   const art = (m: Man) => {
     const id = worn.get(m.id);
-    return id ? <span class="skin-art" dangerouslySetInnerHTML={{ __html: skinSvg(id, m.color) }} /> : null;
+    return id ? <SkinArt class="skin-art" id={id} side={m.color} /> : null;
   };
   const pieceStyle = (m: Man) => {
     if (drag?.id !== m.id) return place(m.square, orientation);
