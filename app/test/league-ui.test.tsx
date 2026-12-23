@@ -56,12 +56,14 @@ test("the league shows the tier, last week's promotion and the group with up and
   expect(screen.getByRole("img", { name: "Aufstiegsplatz" }).closest(".lb-row")!.textContent).toContain("Lena-K");
   expect(screen.getByRole("img", { name: "Abstiegsplatz" }).closest(".lb-row")!.textContent).toContain("Rochade");
   expect(screen.getByRole("img", { name: "640 Blitze diese Woche" })).toBeTruthy();
+  expect(screen.getByText(/Es zählen nur Blitze, die du diese Woche .* im Training gesammelt hast/)).toBeTruthy();
 });
 
 test("before collecting Blitze this week you see how to get into a group", async () => {
   status = { ...status, joined: false, last_result: null };
   render(<LeagueView />);
   expect(await screen.findByText(/Sammle diese Woche Blitze/)).toBeTruthy();
+  expect(screen.getByText(/Das Startgeschenk zählt nicht/)).toBeTruthy();
   expect(screen.queryByRole("status")).toBeNull();
   expect(screen.queryByRole("list")).toBeNull();
 });

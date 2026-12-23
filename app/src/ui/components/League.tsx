@@ -49,6 +49,9 @@ function LeagueList({ rows, onOpen }: { rows: LeagueRow[]; onOpen?: (r: LeagueRo
   );
 }
 
+/** Was in die Liga zählt (league.ts weekPoints: nur Trainings-Blitze der Woche). */
+const ZAEHLT = "Es zählen nur Blitze, die du diese Woche (Montag bis Sonntag) im Training gesammelt hast. Das Startgeschenk zählt nicht, Einkäufe im Shop ziehen nichts ab.";
+
 /** Wochenliga: eigene Stufe, Ergebnis der Vorwoche und die eigene Gruppe mit Auf- und Abstiegsplätzen. */
 export function LeagueView({ onOpen }: { onOpen?: (r: LeagueRow) => void } = {}) {
   const [status, setStatus] = useState<LeagueStatus | null | undefined>(undefined);
@@ -88,6 +91,7 @@ export function LeagueView({ onOpen }: { onOpen?: (r: LeagueRow) => void } = {})
       {!status.joined || rows.length === 0 ? (
         <section class="panel stack lb-card">
           <p class="lb-intro"><BlitzIcon /> Sammle diese Woche Blitze, dann kommst du in eine Gruppe mit bis zu 20 Spielern.</p>
+          <p class="faint">{ZAEHLT}</p>
           <p class="faint">Die besten steigen am Montag auf, die letzten steigen ab.</p>
         </section>
       ) : (
@@ -97,6 +101,7 @@ export function LeagueView({ onOpen }: { onOpen?: (r: LeagueRow) => void } = {})
             {status.tier < LEAGUE_TIERS.length - 1 ? "Pfeil hoch: steigt am Montag auf." : "Diamant ist die höchste Liga."}
             {status.tier > 0 ? " Pfeil runter: steigt ab." : ""}
           </p>
+          <p class="faint league-note">{ZAEHLT}</p>
         </section>
       )}
     </>
