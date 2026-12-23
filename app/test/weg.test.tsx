@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/preact";
 import { afterEach, beforeEach, expect, test } from "vitest";
-import { journeyProgress } from "../src/core/journey";
+import { journeyProgress, loadJourneyMemory } from "../src/core/journey";
 import { DEFAULT_SETTINGS } from "../src/core/settings";
 import { extras } from "../src/ui/features";
 import { SessionDone } from "../src/ui/screens/SessionDone";
@@ -44,7 +44,10 @@ test("neuer Ort wird genannt, wenn die Runde einen Ort gebracht hat", async () =
   expect(to.reached).toBeGreaterThan(from.reached);
   render(<SessionDone summary={summary} onClose={() => {}} loadWays={async () => [{ slug, from, to }]} />);
   const name = journey.places[to.reached - 1].name;
-  await waitFor(() => expect(screen.getByText(`Neuer Ort: ${name}`)).toBeTruthy());
+  await waitFor(() => expect(screen.getByText(name, { selector: ".ort-ankunft__name" })).toBeTruthy());
+  expect(document.querySelector(".ort-ankunft")?.textContent).toContain("Neuer Ort erreicht");
+  // in der Reise nicht noch einmal abspielen
+  await waitFor(async () => expect((await loadJourneyMemory())[slug]?.shown).toBe(to.reached));
 });
 
 test("ohne neuen Ort nennt die Zeile die Karten bis zum nächsten Ort", async () => {

@@ -9,10 +9,12 @@ import { GeschenkKarte } from "../components/Geschenk";
 import { navigate, openJourney } from "../router";
 import { extras } from "../features";
 import { getCards, getStates } from "../../data/db";
+import { ErinnerungKarte } from "../components/Erinnerung";
 import { loadSettings } from "../../core/settings";
 import { tomorrowPreview } from "../../core/tomorrow";
-import type { JourneyProgress } from "../../core/journey";
+import { rememberJourney, type JourneyProgress } from "../../core/journey";
 import { JourneyMap } from "../components/JourneyMap";
+import { OrtAnkunft } from "../components/OrtAnkunft";
 import { loadJourney } from "../journeys";
 import type { JourneyData } from "../journeyMap";
 import type { WayResult } from "../training";
@@ -59,7 +61,10 @@ export function SessionDone({ summary, onClose, loadTomorrow, loadWays }: { summ
           const journey = await loadJourney(w.slug).catch(() => null);
           return journey ? { slug: w.slug, journey, from: w.from, to: w.to } : null;
         }));
-        if (!cancelled) setWays(geladen.filter((w): w is Welt => w !== null));
+        const welten = geladen.filter((w): w is Welt => w !== null);
+        if (!cancelled) setWays(welten);
+        // Ankunft hier gezeigt: in der Reise nicht noch einmal abspielen
+        for (const w of welten) if (arrival(w.journey, w.from, w.to)) void rememberJourney(w.slug, { reached: w.to.reached, shown: w.to.reached }).catch(() => {});
       } catch {
         // Ohne Reisen bleibt der Abschluss wie er ist
       }
@@ -154,9 +159,9 @@ export function SessionDone({ summary, onClose, loadTomorrow, loadWays }: { summ
               <span class="num">{line.reached} von {line.places} Orten</span>
             </div>
             <div class="jmap done__way" data-journey={w.journey.theme ?? ""}>
-              <JourneyMap journey={w.journey} progress={w.to} from={w.from} view={wayView(w.journey, w.to)} id={`done-way-${i}`} />
+              <JourneyMap journey={w.journey} progress={w.to} from={w.from} arrivedAt={neu ? w.to.reached - 1 : -1} view={wayView(w.journey, w.to)} id={`done-way-${i}`} />
             </div>
-            {neu ? <p class="done__welt-neu">Neuer Ort: {neu}</p>
+            {neu ? <OrtAnkunft ort={neu} />
               : line.next ? <p class="done__welt-next">Noch {cardsText(line.toNext)} bis {line.next}</p>
               : <p class="done__welt-next">Reise geschafft</p>}
             <Button variant="secondary" size="sm" onClick={() => openJourney(w.slug)}>Karte ansehen</Button>
@@ -183,6 +188,7 @@ export function SessionDone({ summary, onClose, loadTomorrow, loadWays }: { summ
           </div>
         </div>
       )}
+      <ErinnerungKarte />
       {extras.on && <GeschenkKarte announce={false} onShop={() => navigate("shop")} />}
       <Button variant="primary" size="lg" block onClick={onClose}>Fertig</Button>
     </main>

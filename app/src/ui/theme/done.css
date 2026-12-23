@@ -52,6 +52,40 @@
 .done__welt-titel { font-weight: 700; margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .done__welt-neu { color: var(--brass-text); font-weight: 700; margin: 0; }
 .done__welt-next { color: var(--text-2); margin: 0; }
+
+/* Ankunft an einem neuen Ort: erscheint, wenn die Figur angekommen ist (ANKUNFT_MS in OrtAnkunft.tsx) */
+.ort-ankunft {
+  position: relative; display: grid; justify-items: center; gap: 2px; margin: 0; padding: 10px 14px;
+  border: 2px solid var(--brass); border-radius: 14px; background: var(--surface-1); text-align: center;
+  animation: ort-ein 520ms var(--ease-out) 1350ms both;
+}
+.ort-ankunft__klein { color: var(--text-2); font-size: 13px; font-weight: 700; }
+.ort-ankunft__name { color: var(--brass-text); font-size: 20px; font-weight: 800; }
+.ort-ankunft__funken { position: absolute; inset: 0; }
+.ort-ankunft__funken i {
+  position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%;
+  background: var(--brass); opacity: 0; animation: ort-funke 700ms var(--ease-out) 1450ms both;
+}
+.ort-ankunft__funken i:nth-child(1) { --dx: -70px; --dy: -26px; }
+.ort-ankunft__funken i:nth-child(2) { --dx: 70px; --dy: -24px; }
+.ort-ankunft__funken i:nth-child(3) { --dx: -88px; --dy: 10px; }
+.ort-ankunft__funken i:nth-child(4) { --dx: 90px; --dy: 12px; }
+.ort-ankunft__funken i:nth-child(5) { --dx: -36px; --dy: -40px; }
+.ort-ankunft__funken i:nth-child(6) { --dx: 38px; --dy: -42px; }
+@keyframes ort-ein {
+  0% { opacity: 0; transform: translateY(8px) scale(.7); }
+  60% { opacity: 1; transform: translateY(0) scale(1.06); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ort-funke {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ort-ankunft { animation: ort-hell 300ms ease both; animation-delay: 0s; }
+  .ort-ankunft__funken { display: none; }
+}
+@keyframes ort-hell { from { opacity: 0; } to { opacity: 1; } }
 .done__welt .jmap { max-width: 100%; }
 
 /* „Morgen wartet“: Überschrift und Hinweis in eigenen Zeilen, linksbündig */

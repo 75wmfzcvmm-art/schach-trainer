@@ -12,6 +12,7 @@ import type { CardType } from "../../core/types";
 import { dbAvailable, storageStatus } from "../../data/db";
 import { downloadBackup, restoreFromFile } from "../backupActions";
 import { Button } from "../components/Button";
+import { ErinnerungEinstellung } from "../components/Erinnerung";
 import { Stepper, Switch } from "../components/Controls";
 import { toast } from "../components/Feedback";
 import { MINUTE_CHOICES, minutesOf, planFor } from "../../core/plan";
@@ -99,6 +100,7 @@ export function SettingsScreen() {
           {canVibrate() && <Switch label="Vibration" checked={s.vibration} onChange={v => update({ vibration: v })} />}
           <Switch label="Gambi spricht" hint="Gambi lobt und erklärt mit Stimme." checked={s.gambiVoice} onChange={v => update({ gambiVoice: v })} />
           <Switch label="Bewertungsbalken" hint="Zeigt neben dem Brett, wie die Stellung steht." checked={s.evalBar} onChange={v => update({ evalBar: v })} />
+          <ErinnerungEinstellung />
         </div>
       </section>
 
