@@ -8,14 +8,14 @@
   "correct-4": "Sì, richtig!",
   "correct-7": "Perfetto!",
   "correct-8": "Sì, genau!",
-  "combo-1": "Mamma mia, du bist on fire!",
-  "combo-3": "Bellissimo! Was für eine Serie!",
+  "combo-1": "Mamma mia, du bist richtig drin.",
+  "combo-3": "Bellissimo! Schöne Serie.",
   "wrong_first-3": "Mamma mia! Der Gegner hat eine Antwort.",
   "wrong_second-1": "Forza! Noch ein Versuch, du schaffst das!",
   "move_shown-1": "Allora, so geht's weiter. Jetzt du!",
   "practice-1": "Andiamo! Jetzt du, spiel es nach!",
-  "session_done-1": "Grazie! Training geschafft, ich bin stolz auf dich.",
-  "session_done-2": "Super Sitzung! Ciao, bis morgen!"
+  "session_done-1": "Grazie! Training geschafft, hat Spaß gemacht mit dir.",
+  "session_done-2": "Gute Runde. Ciao, bis morgen!"
  },
  "fr": {
   "welcome-1": "Bonjour! Ich bin Gambi! Lass uns zusammen deine Eröffnungen trainieren.",
@@ -26,14 +26,14 @@
   "correct-4": "Oui, richtig!",
   "correct-7": "C'est parfait!",
   "correct-8": "Oui, genau!",
-  "combo-1": "Oh là là, du bist on fire!",
-  "combo-3": "Formidable! Was für eine Serie!",
+  "combo-1": "Oh là là, du bist richtig drin.",
+  "combo-3": "Formidable! Schöne Serie.",
   "wrong_first-3": "Oh là là! Der Gegner hat eine Antwort.",
   "wrong_second-1": "Allez! Noch ein Versuch, du schaffst das!",
   "solution-1": "Voilà, so geht die Lösung.",
   "practice-1": "Allez! Jetzt du, spiel es nach!",
-  "session_done-1": "Merci! Training geschafft, ich bin stolz auf dich.",
-  "session_done-2": "Super Sitzung! À demain, bis morgen!"
+  "session_done-1": "Merci! Training geschafft, hat Spaß gemacht mit dir.",
+  "session_done-2": "Gute Runde. À demain, bis morgen!"
  },
  "gb": {
   "welcome-1": "Hello! Ich bin Gambi! Lass uns zusammen deine Eröffnungen trainieren.",
@@ -42,16 +42,16 @@
   "correct-1": "Brilliant! Stark!",
   "correct-2": "Well done! Genau so!",
   "correct-4": "Yes, richtig!",
-  "correct-7": "Lovely! Perfekt!",
+  "correct-7": "Lovely! Passt.",
   "correct-8": "Yes, genau!",
-  "combo-1": "Jolly good, du bist on fire!",
-  "combo-3": "Splendid! Was für eine Serie!",
+  "combo-1": "Jolly good, du bist richtig drin.",
+  "combo-3": "Splendid! Schöne Serie.",
   "wrong_first-3": "Oh dear! Der Gegner hat eine Antwort.",
   "wrong_second-1": "Come on! Noch ein Versuch, du schaffst das!",
   "move_shown-1": "Right, so geht's weiter. Jetzt du!",
   "practice-1": "Off you go! Jetzt du, spiel es nach!",
-  "session_done-1": "Cheers! Training geschafft, ich bin stolz auf dich.",
-  "session_done-2": "Super Sitzung! Goodbye, bis morgen!"
+  "session_done-1": "Cheers! Training geschafft, hat Spaß gemacht mit dir.",
+  "session_done-2": "Gute Runde. Goodbye, bis morgen!"
  },
  "scotland": {
   "welcome-1": "Och aye! Ich bin Gambi! Lass uns zusammen deine Eröffnungen trainieren.",
@@ -60,15 +60,15 @@
   "correct-1": "Braw! Stark!",
   "correct-2": "Aye, genau so!",
   "correct-4": "Aye, richtig!",
-  "correct-7": "Bonnie! Perfekt!",
+  "correct-7": "Bonnie! Passt.",
   "correct-8": "Aye, genau!",
-  "combo-1": "Och aye, du bist on fire!",
-  "combo-3": "Pure dead brilliant! Was für eine Serie!",
+  "combo-1": "Och aye, du bist richtig drin.",
+  "combo-3": "Pure dead brilliant! Schöne Serie.",
   "wrong_first-1": "Och, a wee bit daneben!",
   "wrong_first-4": "A wee bit fehlt noch!",
   "wrong_second-1": "Come on! Noch ein Versuch, du schaffst das!",
-  "session_done-1": "Cheers! Training geschafft, ich bin stolz auf dich.",
-  "session_done-2": "Super Sitzung! Cheerio, bis morgen!"
+  "session_done-1": "Cheers! Training geschafft, hat Spaß gemacht mit dir.",
+  "session_done-2": "Gute Runde. Cheerio, bis morgen!"
  },
  "at": {
   "welcome-1": "Servus! Ich bin Gambi! Lass uns zusammen deine Eröffnungen trainieren.",
@@ -79,12 +79,12 @@
   "correct-5": "Passt scho!",
   "correct-7": "Ur leiwand!",
   "correct-8": "Jo, genau!",
-  "combo-1": "Na geh, du bist on fire!",
-  "combo-3": "Ur stark! Was für eine Serie!",
+  "combo-1": "Na geh, du bist richtig drin.",
+  "combo-3": "Ur stark! Schöne Serie.",
   "wrong_first-3": "Jessas! Der Gegner hat eine Antwort.",
   "wrong_second-1": "Geh, noch ein Versuch, du schaffst das!",
-  "session_done-1": "Leiwand! Training geschafft, ich bin stolz auf dich.",
-  "session_done-2": "Super Sitzung! Baba, bis morgen!"
+  "session_done-1": "Leiwand! Training geschafft, hat Spaß gemacht mit dir.",
+  "session_done-2": "Gute Runde. Baba, bis morgen!"
  },
  "nordic": {
   "welcome-1": "Hej! Ich bin Gambi! Lass uns zusammen deine Eröffnungen trainieren.",
@@ -93,14 +93,14 @@
   "correct-1": "Bra! Stark!",
   "correct-2": "Jättebra! Genau so!",
   "correct-4": "Ja, richtig!",
-  "correct-7": "Perfekt, jättebra!",
+  "correct-7": "Passt, jättebra!",
   "correct-8": "Ja ja, genau!",
-  "combo-1": "Oj oj oj, du bist on fire!",
-  "combo-3": "Fantastiskt! Was für eine Serie!",
+  "combo-1": "Oj oj oj, du bist richtig drin.",
+  "combo-3": "Fantastiskt! Schöne Serie.",
   "wrong_first-3": "Oj! Der Gegner hat eine Antwort.",
   "wrong_second-1": "Kom igen! Noch ein Versuch, du schaffst das!",
-  "session_done-1": "Tack! Training geschafft, ich bin stolz auf dich.",
-  "session_done-2": "Super Sitzung! Hej då, bis morgen!"
+  "session_done-1": "Tack! Training geschafft, hat Spaß gemacht mit dir.",
+  "session_done-2": "Gute Runde. Hej då, bis morgen!"
  },
  "in": {
   "welcome-1": "Namaste! Ich bin Gambi! Lass uns zusammen deine Eröffnungen trainieren.",
@@ -111,11 +111,11 @@
   "correct-4": "Accha, richtig!",
   "correct-7": "Ekdum perfekt!",
   "correct-8": "Haan, genau!",
-  "combo-1": "Arre wah, du bist on fire!",
-  "combo-3": "Kya baat hai! Was für eine Serie!",
+  "combo-1": "Arre wah, du bist richtig drin.",
+  "combo-3": "Kya baat hai! Schöne Serie.",
   "wrong_first-3": "Arre! Der Gegner hat eine Antwort.",
   "wrong_second-1": "Chalo! Noch ein Versuch, du schaffst das!",
-  "session_done-1": "Dhanyavaad! Training geschafft, ich bin stolz auf dich.",
-  "session_done-2": "Super Sitzung! Phir milenge, bis morgen!"
+  "session_done-1": "Dhanyavaad! Training geschafft, hat Spaß gemacht mit dir.",
+  "session_done-2": "Gute Runde. Phir milenge, bis morgen!"
  }
 }

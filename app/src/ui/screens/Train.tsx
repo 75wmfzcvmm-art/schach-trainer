@@ -13,7 +13,7 @@ import { SessionQueue } from "../../core/scheduler";
 import { hintFromStart, hintSquares as adaptiveHintSquares } from "../../core/adapt";
 import { CardSession, cardLine, type PlayResult } from "../../core/session";
 import { motifIntro } from "../../core/motifTheme";
-import { say, setVoiceAccent, type PhraseCategory } from "../../core/voice";
+import { hush, say, sayThen, speak, setVoiceAccent, type PhraseCategory } from "../../core/voice";
 import { accentOf } from "../../core/accent";
 import type { Result } from "../../core/state";
 import type { Card } from "../../core/types";
@@ -124,6 +124,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setTaskFen(r.taskFen);
     setPhase("replay");
     setBadge(null); setArrows([]);
+    if (r.replay.length > 2) void speak("So entsteht die Stellung …");
     setCoach({ mood: "neutral", text: r.replay.length > 2 ? "So entsteht die Stellung …" : pickPhrase("neutral") });
     let f = r.startFen;
     show(f);
@@ -186,7 +187,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     void runReplay(s, t);
   }
 
-  useEffect(() => { void load(); return () => { token.current++; setVoiceAccent(null); }; }, []);
+  useEffect(() => { void load(); return () => { token.current++; setVoiceAccent(null); hush(); }; }, []);
   useEffect(() => { void syncVibrationSetting().catch(() => undefined); }, []);
 
   // Serien-Feier bei 5, 10, 15 … – einmal je neuer Serie.
@@ -281,10 +282,12 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (session.isPractice) {
       // Nochmal falsch: Lösung erneut vorspielen, dann wieder selbst nachspielen.
       const t = token.current;
+      void speak("Nicht ganz. Ich zeig’s dir nochmal.");
       setCoach({ mood: "warn", text: "Nicht ganz. Ich zeig’s dir nochmal." });
       setPhase("busy");
       await sleep(700);
       if (t !== token.current) return;
+      void speak("Schau genau hin:");
       await playSolution(session, "Schau genau hin:");
       return;
     }
@@ -426,7 +429,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       await sleep(deps.explainMs ?? 1600);
       if (t !== token.current) return;
       if (!walkOpen.current && shortExplain) setExplainMarks(marksFromText(shortExplain, session.fen(), taskFen));
-      const intro = say(card.type === "trap_punish" || card.type === "trap_avoid" ? "explain_trap" : "explain");
+      const intro = sayThen(card.type === "trap_punish" || card.type === "trap_avoid" ? "explain_trap" : "explain", [spoken]);
       setCoach({ mood: "happy", text: `${intro} ${spoken}` });
     }
   }
@@ -447,7 +450,9 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setFen(retryFrom.current.fen);
     setLastMove(retryFrom.current.last);
     setPhase("play");
-    setCoach({ mood: "neutral", text: `Versuch ${session.stepMistakes + 1} von ${ATTEMPTS}. Schau genau hin.` });
+    const versuch = `Versuch ${session.stepMistakes + 1} von ${ATTEMPTS}. Schau genau hin.`;
+    void speak(versuch);
+    setCoach({ mood: "neutral", text: versuch });
   }
 
   /** Nach drei Fehlversuchen: richtigen Zug samt Gegenantwort zeigen, dann wieder selbst weiter. */
@@ -460,6 +465,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setFen(before);
     setLastMove(retryFrom.current.last);
     setPhase("busy");
+    void speak("So geht es weiter:");
     setCoach({ mood: "neutral", text: "So geht es weiter:" });
     await sleep(replyMs);
     if (t !== token.current) return;
@@ -478,7 +484,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     }
     if (r.done) { await solved(false); return; }
     setPhase("play");
-    setCoach({ mood: "neutral", text: `${say("move_shown")} Wieder ${ATTEMPTS} Versuche.` });
+    setCoach({ mood: "neutral", text: `${sayThen("move_shown", [`Wieder ${ATTEMPTS} Versuche.`])} Wieder ${ATTEMPTS} Versuche.` });
   }
 
   async function showSolution() {
@@ -513,6 +519,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       try { for (const m of session.solution()) f = after(f, m).fen; } catch { /* unvollständige Lösung: bisherige Stellung */ }
       setExplainMarks(marksFromText(kurz, f, taskFen));
     }
+    void speak(kurz, "Jetzt du: Spiel es selbst nach.");
     setCoach({ mood: "neutral", text: `${kurz ? `${kurz} ` : ""}Jetzt du: Spiel es selbst nach.` });
   }
 

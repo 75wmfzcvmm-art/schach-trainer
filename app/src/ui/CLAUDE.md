@@ -31,6 +31,8 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Welle und Flamme (Task 7): `RichtigRing` hat zusätzlich `span.richtig-welle` über das Brett; die Flamme wächst mit `flammenGroesse` (+1 % je Tag, max. +30 %, als `--wuchs`). Figuren gleiten 140 ms mit `--ease-out`.
 - Skins: Ein Skin bleibt bei seiner Figur; wird sie geschlagen, ist er weg statt auf eine Nachbarfigur zu springen. Neu verteilt wird erst, wenn Figuren dazukommen (neue Karte, Zurückblättern) – `assignSkins(men, skins, prev, prevMen)`.
 
+- Gambi liest vor (2026-12-23): Merksatz nach dem Lösen (`sayThen`), Warum?-Blatt beim Öffnen (Merksatz, Erklärteile; „Nicht verwechseln“ beim Aufklappen), jeden Schritt von „Am Brett zeigen“ und die festen Trainingssätze (`src/data/spoken-lines.json`, Text dort und im Code gleich halten). Schließen verstummt nur den eigenen Satz (`hush(voiceTurn)`). Sprüche ruhiger, ohne „Wahnsinn“/„on fire“.
+
 ## Bindung (2026-12-19)
 - Blitz-Serienschutz: `core/combo.ts` (comboShield, MAX_SHIELDS 2, MIN_RESCUE_COMBO 3), Banner `train__rescue` in Train.tsx, Video-Platzhalter `components/VideoPause.tsx` (später Belohnungswerbung); angeboten nur im Training, wenn die Serie reißt (`RescueBanner`), nicht auf Heute (Tobias 2026-12-22).
 - Schilde oben auf Heute antippbar → Erklärblatt (Tage- und Blitz-Serie).

@@ -54,11 +54,51 @@ export const setVoiceEnabled = (soundOn: boolean, voiceOn: boolean) => { sound =
 
 const url = (id: string) => `${import.meta.env.BASE_URL}voice/${id}.mp3`;
 
+/** Zählt jeden neuen Sprechauftrag: eine laufende Folge von Sätzen bricht ab, sobald etwas Neues gesagt wird. */
+let turn = 0;
+
+/** Text so, wie er gesprochen und gerechnet wird: ohne doppelte Leerzeichen. */
+const norm = (text: string) => text.trim().split(/\s+/).join(" ");
+
+/** Name der Aufnahme eines beliebigen Textes: FNV-1a (32 Bit) über UTF-8 – dieselbe Rechnung wie text_id() in scripts/record_voice.py. */
+export function textId(text: string): string {
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(norm(text))) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, "0");
+}
+
+/**
+ * Texte nacheinander vorlesen (Erklärungen, Merksätze, feste Sätze), aus voice/t/<textId>.mp3.
+ * Fehlt eine Aufnahme, geht es still mit dem nächsten Text weiter. Bricht ab, sobald etwas anderes gesagt wird.
+ */
+export function speak(...texts: (string | null | undefined)[]): Promise<void> {
+  const mine = ++turn;
+  return speakFrom(mine, texts);
+}
+
+async function speakFrom(mine: number, texts: (string | null | undefined)[]): Promise<void> {
+  for (const text of texts) {
+    if (mine !== turn) return;
+    if (text && norm(text)) await play(`t/${textId(text)}`, null);
+  }
+}
+
+/** Nummer des letzten Sprechauftrags (für hush(nur)). */
+export const voiceTurn = () => turn;
+
+/** Gambi verstummt (z. B. Blatt geschlossen); mit `only` nur, wenn seitdem nichts Neues gesagt wurde. */
+export function hush(only?: number) {
+  if (only !== undefined && only !== turn) return;
+  ++turn;
+  try { player?.stop(); } catch { /* Stimme ist Beiwerk */ }
+}
+
 /**
  * Eine bestimmte Aufnahme abspielen (z. B. Eröffnungs-Erklärung); still, wenn Klang oder Gambi aus.
  * Das Ergebnis erfüllt sich, wenn die Aufnahme zu Ende ist (oder gar nicht lief) – nie mit Fehler.
  */
 export function playClip(id: string): Promise<void> {
+  ++turn;
   return play(id, null);
 }
 
@@ -82,11 +122,17 @@ function play(id: string, withAccent: string | null): Promise<void> {
 
 /** Spruch der Kategorie wählen (nie zweimal derselbe hintereinander), abspielen und den Text zurückgeben. */
 export function say(category: PhraseCategory, rnd: () => number = Math.random): string {
+  return sayThen(category, [], rnd);
+}
+
+/** Wie say(), danach liest Gambi die Texte vor (z. B. „Die Idee dahinter:“ und dann den Merksatz). */
+export function sayThen(category: PhraseCategory, then: (string | null | undefined)[], rnd: () => number = Math.random): string {
   const list = (phrases as Phrase[]).filter(p => p.category === category);
   if (!list.length) return "";
   const options = list.length > 1 ? list.filter(p => p.id !== last.get(category)) : list;
   const pick = options[Math.min(options.length - 1, Math.floor(rnd() * options.length))];
   last.set(category, pick.id);
-  void play(pick.id, accent);
+  const mine = ++turn;
+  void play(pick.id, accent).then(() => speakFrom(mine, then));
   return (accent && OWN[accent]?.[pick.id]) || pick.text;
 }

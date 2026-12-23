@@ -5,6 +5,8 @@ import { Compass } from "lucide-preact";
 import { Button } from "../../components/Button";
 import { Sheet } from "../../components/Feedback";
 import { ExplainParts } from "./ExplainParts";
+import { useEffect } from "preact/hooks";
+import { hush, speak, voiceTurn } from "../../../core/voice";
 
 /** „Warum dieser Zug?“ mit Erklärteilen, Engine-Sätzen und Variantenplan. */
 export function WhySheet({ open, onClose, card, why, hasWhy, cardIdea, walkSteps, onWalk, planSteps = [] }: {
@@ -19,6 +21,14 @@ export function WhySheet({ open, onClose, card, why, hasWhy, cardIdea, walkSteps
   /** Mittelspiel-Pläne der Variante als Schritte am Brett. */
   planSteps?: WalkStep[];
 }) {
+  // Gambi liest Merksatz und Erklärteile vor, solange das Blatt offen ist.
+  useEffect(() => {
+    if (!open) return;
+    const p = card.explainParts;
+    void speak(card.tip, p?.why, p?.threat, p?.caution, p?.gain);
+    const mine = voiceTurn();
+    return () => hush(mine);
+  }, [open, card.id]);
   return (
     <Sheet open={open} onClose={onClose} title="Warum dieser Zug?">
       <div class="why stack stack--sm">

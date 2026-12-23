@@ -1,3 +1,4 @@
+import { speak } from "../../../core/voice";
 import { Play } from "lucide-preact";
 import { useState } from "preact/hooks";
 import type { Card } from "../../../core/types";
@@ -16,7 +17,7 @@ export function ExplainParts({ parts, mixup, onWalk }: { parts: NonNullable<Card
       ))}
       {mixup && (showMixup
         ? <div><h3 class="section-title">Nicht verwechseln</h3><p>{mixup}</p></div>
-        : <Button variant="ghost" onClick={() => setShowMixup(true)}>Nicht verwechseln</Button>)}
+        : <Button variant="ghost" onClick={() => { setShowMixup(true); void speak(mixup); }}>Nicht verwechseln</Button>)}
     </section>
   );
 }

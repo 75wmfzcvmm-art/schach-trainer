@@ -96,7 +96,7 @@ export default defineConfig({
           {   // Gambis Stimme (auch Akzent-Ordner): nach dem ersten Abspielen aus dem Gerät, nicht mehr aus dem Netz
             urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes("/voice/"),
             handler: "CacheFirst",
-            options: { cacheName: "voice", rangeRequests: true, cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 600 } },
+            options: { cacheName: "voice", rangeRequests: true, cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 1500 } },
           },
           {
             urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.endsWith("/packs/index.json"),

@@ -5,10 +5,10 @@ import { GLOSSARY, splitGlossary } from "../../core/glossary";
 export type { Mood } from "./Gambi";
 
 export const PHRASES: Record<Mood, string[]> = {
-  happy: ["Stark!", "Genau so!", "Sauber gespielt!", "Das sitzt!", "Wie ein Großmeister!"],
+  happy: ["Stark.", "Genau so.", "Sauber gespielt.", "Das sitzt.", "Wie ein Großmeister."],
   neutral: ["Was ist hier der beste Plan?", "Schau genau hin.", "Du bist dran.", "Finde die Kombination."],
   warn: ["Fast – schau, was jetzt droht.", "Nicht ganz. Der Gegner hat eine Antwort.", "Vorsicht, das geht schief.", "Knapp daneben."],
-  cheer: ["Wahnsinn!", "Volltreffer!", "Du bist on fire!"],
+  cheer: ["Volltreffer.", "Läuft bei dir.", "Schön gespielt."],
   think: ["Hmm … was droht hier?", "Denk an den Plan.", "Welche Figur steht ungeschützt?"],
 };
 

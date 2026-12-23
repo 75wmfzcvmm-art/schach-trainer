@@ -1,24 +1,45 @@
-# Gambi spricht mit Jofra – Vorschlag (2026-12-22, noch nichts aufgenommen)
+# Gambis neue Stimme (Stand 2026-12-23)
 
-Stimme: „Jofra – Expressive & Neutral Narrator“ (ElevenLabs, Modell eleven_v4).
-Einstellungen: stability 0.55, similarity 0.75. Das ist etwas ruhiger als deine Hörprobe mit 0.50.
-Skript: `scripts/record_voice.py`. Schlüssel und Voice-ID setzt nur Tobias in der Umgebung.
+Stimme `nzFihrBIvB34imQBuxub` (Tobias 2026-12-23 nach Hörprobe; „Jofra“ klang nicht gut). ElevenLabs, Modell eleven_v4,
+stability 0.55, similarity 0.75. Akzente stark: „[extremely heavy … accent]“, stability 0.3, similarity 0.6.
+Skript: `scripts/record_voice.py` (`--count` zählt ohne Kosten). Den Schlüssel setzt nur Tobias in seinem Terminal.
 
-## Was Gambi heute spricht und was nicht
-| Stufe | Inhalt | Umfang | Kosten | Größe |
+## Was aufgenommen wird (Zählung mit `--count`)
+| Schritt | Befehl | Inhalt | Zeichen = Credits | Größe |
 |---|---|---|---|---|
-| A | 57 Sprüche, 16 Eröffnungs-Führungen, Aufgabensätze, feste Sätze im Training, Heute, Analyse | ≈ 9.000 Zeichen, ≈ 190 Dateien | ≈ 9.000 Credits | ≈ 4 MB |
-| A+ | Sprüche mit Akzent (7 Akzente) | ≈ 27.000 Zeichen | ≈ 27.000 Credits | ≈ 10 MB |
-| B | Karten-Erklärungen (Warum, Was droht, Was du davon hast, Nicht verwechseln) | ≈ 230.000 Zeichen, ≈ 6.000 Dateien | ≈ 230.000 Credits | ≈ 100 MB |
-| C | Zug-Notizen und Reisen (Varianten, Plan, Falle) | ≈ 340.000 Zeichen | ≈ 340.000 Credits | ≈ 150 MB |
+| 1 | ohne Option | 57 Sprüche, 16 Eröffnungs-Führungen | ≈ 7.200 | ≈ 3 MB |
+| 2 | `--accent all` | Sprüche mit starkem Akzent (7 Akzente) | ≈ 27.100 | ≈ 10 MB |
+| 3 | `--texts` | Merksätze, Erklärteile, „Nicht verwechseln“, feste Trainingssätze (3.831 Texte) | ≈ 269.300 | ≈ 140 MB |
+| | | zusammen | ≈ 303.600 | ≈ 150 MB |
 
-Heute gesprochen werden die 57 Sprüche, die Führungen und die Akzent-Sprüche, alles noch mit der alten Stimme.
-Nicht gesprochen werden alle Karten-Erklärungen, das Warum?-Blatt, die Aufgabensätze und Sätze wie „So geht es weiter:“.
+Die Dateien aus Schritt 3 lädt die App erst, wenn sie abgespielt werden, nicht beim Installieren.
+Züge werden in Sprechform umgewandelt: „4…fxe5“ → „f-Bauer schlägt e5“, „5.Dh5+“ → „Dame h5, Schach“, „0-0“ → „kurze Rochade“.
+Doppelungen werden vermieden: Steht im Satz schon „Schach“ oder „matt“, kommt es nicht noch einmal dazu; folgt „schlägt den …“ oder „schlägt zurück“, wird aus „Sxe5“ „Springer nach e5“. Nach „!“ oder „?“ vor einem neuen Satz folgt ein Punkt (Pause).
 
-B und C wären nur sinnvoll:
-- nach der laufenden Überarbeitung der Erklärungen, sonst ist das Geld weg, sobald sich die Texte ändern;
-- mit Zügen in Sprechform („Dame h5 Schach“ statt „5.Dh5+“);
-- nur bei Bedarf geladen, nicht beim Installieren der App.
+### Nachaufnahmen 23.12.2026 (ElevenLabs-Plugin)
+Nach diesen Regeln änderten sich 307 Texte. Neu aufgenommen über das Plugin (128 kbit/s statt 64), sortiert nach Schwere:
+- Stufe 3 (doppeltes „Schach“/„matt“): alle
+- Stufe 2 (doppeltes „schlägt“): alle bis auf 22 lange Sätze
+- Stufe 1 (nur fehlende Pause, 75 Texte): noch alte Aufnahme
+
+`python3 scripts/record_voice.py --count --texts` zeigt den Rest (zuletzt 100 Texte, ≈ 8.600 Zeichen); nach dem nächsten Monats-Guthaben mit `--texts` aufnehmen.
+
+## Was Gambi danach vorliest
+- Sprüche zu Aufgabe, Lob, Fehler, Rundenende und Begrüßung, mit Akzent der Eröffnung
+- nach dem Lösen „Die Idee dahinter:“ und den Merksatz
+- Warum?-Blatt beim Öffnen: Merksatz, Warum, Was droht, Vorsicht, Was du davon hast; „Nicht verwechseln“ beim Aufklappen
+- jeden Schritt von „Am Brett zeigen“
+- feste Trainingssätze wie „So geht es weiter:“ oder „Versuch 2 von 3. Schau genau hin.“
+
+## Was still bleibt
+- Mittelspiel-Pläne, „Der Plan“ und „In dieser Stellung“ (Engine-Sätze)
+- der Aufgabensatz unter der Überschrift sowie Gambis Sätze auf Heute und in der Analyse
+- Sätze, die erst beim Spielen entstehen: Drohung nach einem Fehlzug, „Hier funktioniert … nicht“, Zug-Notizen
+
+## Reihenfolge beim Hochladen
+Erst aufnehmen, dann Texte, MP3s und `scripts/voice-manifest.json` **zusammen** committen.
+Vorher passen Sprechblase und alte Aufnahmen nicht zusammen. Ohne Manifest würde der nächste Lauf alles neu aufnehmen.
+Ändern sich Karten-Texte, `--texts` erneut laufen lassen (nimmt nur Geändertes auf) und alte Dateien mit `--texts --prune` entfernen.
 
 ## Neue Sprüche (Stufe A)
 Weniger Ausrufezeichen, keine Wörter wie „Wahnsinn“, „on fire“ oder „Unaufhaltsam“, kurzes Lob.
@@ -72,7 +93,7 @@ Weniger Ausrufezeichen, keine Wörter wie „Wahnsinn“, „on fire“ oder „
 | solution-2 | Pass auf, so wird's gespielt. | Pass auf, so wird's gespielt. |
 | practice-1 | Jetzt du, spiel es nach! | Jetzt du. Spiel es nach. |
 | practice-2 | Und jetzt selbst nachspielen! | Und jetzt selbst nachspielen. |
-| solved_after_help-1 | Geschafft! Die Karte kommt gleich nochmal. | Geschafft. Die Karte kommt gleich noch mal. |
+| solved_after_help-1 | Geschafft! Die Karte kommt gleich nochmal. | Geschafft. Die Karte kommt gleich nochmal. |
 | solved_after_help-2 | Gut gemacht! Wir üben das gleich noch einmal. | Gut gemacht. Wir üben das gleich noch einmal. |
 | explain-1 … 4 | Und das war die Falle: / Schau, darum ging's: / Das war der Trick: / Die Idee dahinter: | unverändert |
 | session_done-1 | Training geschafft! Ich bin stolz auf dich. | Training geschafft. Hat Spaß gemacht mit dir. |

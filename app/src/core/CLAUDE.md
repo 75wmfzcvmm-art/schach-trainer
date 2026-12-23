@@ -12,7 +12,7 @@ Stand: 2026-12-12. Tests: `app/test/<name>.test.ts`.
 | Errungenschaften | `erfolge.ts` (8 Familien, bis 3 Stufen; aus vorhandenen Daten berechnet, Meta `erfolge` = Tag des Erreichens, `besteSerie`; erster Lauf trägt still ein) |
 | Erinnerung | `reminder.ts` (täglicher Kalendertermin als .ics, Meta `erinnerung` = `{time, at}` oder `{off:true}`) |
 | Blitze und Shop | `blitze.ts` (Gutschrift wie `entwurf/figuren/blitze.js`, Meta `blitze`), `skins.ts` (Preise, Kaufen, Anlegen, Meta `skins`); beide in der Sicherung; an den Server gehen nur die Summen (gesamt und je Woche) |
-| Ton und Sprache | `voice.ts`, `audio.ts`, `accent.ts`, `names.ts` (deutsche Namen) |
+| Ton und Sprache | `voice.ts` (`say`, `sayThen`, `speak` liest beliebige Texte aus `voice/t/<textId>.mp3`, fehlt eine Aufnahme, bleibt es still; `hush`), `audio.ts`, `accent.ts`, `names.ts` (deutsche Namen) |
 | Eingabe, Links, Hilfe | `moveInput.ts` (Zug per Tastatur), `links.ts` (nur chess.com/lichess), `problem.ts` (Fehler melden) |
 
 ## Regeln

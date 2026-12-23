@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { Mood } from "../../components/Coach";
 import type { Arrow, WalkStep } from "../../explainWalk";
 import { reducedMotion } from "./helpers";
+import { hush, speak, voiceTurn } from "../../../core/voice";
 
 /** Erklärung am Brett und die Markierungen der kurzen Erklärung nach dem Lösen. */
 export function useWalk(stepMs: number | undefined, setCoach: (value: { mood: Mood; text: string }) => void) {
@@ -10,9 +11,11 @@ export function useWalk(stepMs: number | undefined, setCoach: (value: { mood: Mo
   /** Markierungen der kurzen Erklärung nach dem Lösen (Pfeile und genannte Felder). */
   const [explainMarks, setExplainMarks] = useState<{ arrows: Arrow[]; focus: string[] } | null>(null);
   const walkOpen = useRef(false);
+  const walkTurn = useRef<number | undefined>(undefined);
 
   /** Schritt i der Erklärung am Brett zeigen: Gambi liest den Teil vor, die Pfeile kommen nacheinander. */
   function endWalk() {
+    hush(walkTurn.current);
     walkOpen.current = false;
     setWalk(null);
     setExplainMarks(null);
@@ -23,6 +26,8 @@ export function useWalk(stepMs: number | undefined, setCoach: (value: { mood: Mo
     walkOpen.current = true;
     setExplainMarks(null);
     setWalk({ steps, i, shown: reducedMotion() ? st.arrows.length : Math.min(1, st.arrows.length) });
+    void speak(st.text);
+    walkTurn.current = voiceTurn();
     setCoach({ mood: "neutral", text: `${st.title}: ${st.text}` });
   }
   function resetWalk() {
