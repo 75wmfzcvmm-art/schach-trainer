@@ -4,7 +4,7 @@ import type { Settings } from "./settings";
 import { stageOf } from "./stage";
 import type { CardState } from "./state";
 import type { Card } from "./types";
-import { motifInRange, rareUnlocked, unlockedStationCount } from "./strength";
+import { motifInRange } from "./strength";
 
 export const RARE = "Seltene Abzweigungen";
 /** Ab so vielen Grundkarten wird eine Variante eine eigene Station. */
@@ -20,7 +20,8 @@ export interface Station {
 }
 export type StationStage = "open" | "learned" | "solid" | "mastered";
 export type PathBadge = "bronze" | "silver" | "gold" | null;
-export interface StationView { name: string; stage: StationStage; solid: number; mastered: number; total: number; locked: boolean; unlockAt: number | null }
+/** unlockAt: veraltet (die Spielstärke schaltet nichts mehr frei), immer null. needSolid: so viele Karten der Station davor müssen noch sitzen. */
+export interface StationView { name: string; stage: StationStage; solid: number; mastered: number; total: number; locked: boolean; unlockAt: number | null; needSolid?: number }
 export interface PathView { stations: StationView[]; current: number | null; badge: PathBadge }
 
 const ORDER: StationStage[] = ["open", "learned", "solid", "mastered"];
@@ -43,30 +44,44 @@ export function selectable(cards: Card[], states: Map<string, CardState>, s: Set
   return { pool, fresh };
 }
 
-/** Gleicht die Stations- und Selten-Freigabe exakt an buildSession an; fresh ist dessen frischer Kartenpool. */
-export function stationUnlock(fresh: Card[], s: Settings, ranks: Map<string, number>, names: Map<string, string>) {
-  let allowedStations = unlockedStationCount(s.strength);
-  let rareOpen = rareUnlocked(s.strength);
-  const canIntroduce = (c: Card) => {
-    if (c.type === "motif") return motifInRange(c, s.strength);
-    if ((s.variations[c.entry] ?? []).length) return true;
-    const rank = ranks.get(c.id) ?? Number.MAX_SAFE_INTEGER;
-    return rank < allowedStations && (names.get(c.id) !== RARE || rareOpen);
-  };
-  while (!fresh.some(canIntroduce) && allowedStations < Infinity) {
-    if (fresh.some(c => c.type !== "motif" && !(s.variations[c.entry] ?? []).length && (ranks.get(c.id) ?? Number.MAX_SAFE_INTEGER) >= allowedStations)) allowedStations++;
-    else { rareOpen = true; break; }
-  }
-  return { allowedStations, rareOpen };
+/** Ab so vielen sitzenden Karten (Anteil der Station) öffnet die nächste Station der Eröffnung. */
+export const UNLOCK_SHARE = 0.25;
+const sits = (id: string, states: Map<string, CardState>) => ["solid", "mastered"].includes(stageOf(states.get(id)));
+
+/** Wie viele sitzende Karten einer Station noch fehlen, bis die nächste aufgeht. */
+export function stillNeeded(station: Station, states: Map<string, CardState>): number {
+  const need = Math.max(1, Math.ceil(station.cardIds.length * UNLOCK_SHARE));
+  return Math.max(0, need - station.cardIds.filter(id => sits(id, states)).length);
 }
 
-function unlockAt(rank: number, name: string): number | null {
-  if (name === RARE) return 1600;
-  if (rank < 2) return null;
-  if (rank < 4) return 1000;
-  if (rank < 6) return 1200;
-  if (rank < 10) return 1400;
-  return 1600;
+/** Je Eröffnung die Zahl offener Stationen: die erste, jede, wenn ein Viertel der davor sitzt, und jede mit schon geübten Karten. */
+function openCounts(cards: Card[], states: Map<string, CardState>, s: Settings): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const entry of new Set(cards.map(c => c.entry))) {
+    if (!entry) continue;
+    const stations = buildStations(cards, entry, s);
+    let open = stations.length ? 1 : 0;
+    while (open < stations.length && stillNeeded(stations[open - 1], states) === 0) open++;
+    stations.forEach((st, i) => { if (st.cardIds.some(id => states.has(id))) open = Math.max(open, i + 1); });
+    counts.set(entry, open);
+  }
+  return counts;
+}
+
+/**
+ * Welche Stationen für neue Karten offen sind – gemeinsame Regel für Scheduler und Weg; fresh ist dessen frischer Kartenpool.
+ * Gibt es in den offenen Stationen nichts Neues mehr, geht die nächste auf (bonus), damit niemand wartet.
+ */
+export function stationUnlock(cards: Card[], states: Map<string, CardState>, fresh: Card[], s: Settings, ranks: Map<string, number>) {
+  const counts = openCounts(cards, states, s);
+  const rankOf = (c: Card) => ranks.get(c.id) ?? Number.MAX_SAFE_INTEGER;
+  const chosen = (c: Card) => (s.variations[c.entry] ?? []).length > 0;
+  let bonus = 0;
+  const isOpen = (c: Card) => rankOf(c) < (counts.get(c.entry) ?? 0) + bonus;
+  const canIntroduce = (c: Card) => c.type === "motif" ? motifInRange(c, s.strength) : chosen(c) || isOpen(c);
+  const deepest = Math.max(0, ...[...ranks.values()]);
+  while (bonus <= deepest && !fresh.some(canIntroduce) && fresh.some(c => c.type !== "motif" && !chosen(c) && !isOpen(c))) bonus++;
+  return { counts, bonus, isOpen, canIntroduce };
 }
 
 export function buildStations(cards: Card[], entry: string, s: Settings): Station[] {
@@ -118,16 +133,14 @@ export function badgeOf(stages: StationStage[]): PathBadge {
 
 export function pathView(cards: Card[], states: Map<string, CardState>, s: Settings, entry: string): PathView {
   const { fresh } = selectable(cards, states, s);
-  const ranks = stationRanks(cards, s), names = stationNames(cards, s);
-  const { allowedStations, rareOpen } = stationUnlock(fresh, s, ranks, names);
+  const ranks = stationRanks(cards, s);
+  const { counts, bonus } = stationUnlock(cards, states, fresh, s, ranks);
   const chosen = (s.variations[entry] ?? []).length > 0;
-  const stations = buildStations(cards, entry, s).map(st => {
+  const built = buildStations(cards, entry, s);
+  const stations = built.map((st, i) => {
     const stages = st.cardIds.map(id => stageOf(states.get(id)));
-    const rank = ranks.get(st.cardIds[0]) ?? Number.MAX_SAFE_INTEGER;
-    const at = unlockAt(rank, st.name);
     const begun = st.cardIds.some(id => states.has(id));
-    const openByRule = chosen || rank < allowedStations && (st.name !== RARE || rareOpen);
-    const locked = !begun && !openByRule;
+    const locked = !begun && !chosen && i >= (counts.get(entry) ?? 0) + bonus;
     return {
       name: st.name,
       stage: stationStage(st, states),
@@ -135,7 +148,8 @@ export function pathView(cards: Card[], states: Map<string, CardState>, s: Setti
       mastered: stages.filter(x => x === "mastered").length,
       total: st.cardIds.length,
       locked,
-      unlockAt: locked ? at : null,
+      unlockAt: null,
+      ...(locked && i > 0 ? { needSolid: stillNeeded(built[i - 1], states) } : {}),
     };
   });
   const current = stations.findIndex(st => st.stage === "open" && !st.locked);

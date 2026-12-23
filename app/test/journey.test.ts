@@ -82,13 +82,12 @@ describe("journeyProgress states", () => {
     expect(p.places.map(x => x.status)).toEqual(["learned", "learned", "next"]);
   });
 
-  test("a place behind a locked station is locked until the strength allows it", () => {
+  test("a place behind a locked station is locked until enough cards of the station before it sit", () => {
     const black = "italian-game-black";
     const bc = packCards(black);
-    const low = { ...settingsFor(black, bc), strength: 600 };
-    const p = journeyProgress(bc, new Map(), low, black, 6);
+    const p = journeyProgress(bc, new Map(), settingsFor(black, bc), black, 6);
     expect(p.places.at(-1)!.status).toBe("locked");
-    expect(p.places.at(-1)!.unlockAt).toBeGreaterThan(600);
+    expect(p.places.at(-1)!.needSolid).toBeGreaterThan(0);
   });
 });
 

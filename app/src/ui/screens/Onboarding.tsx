@@ -11,7 +11,6 @@ import { Coach } from "../components/Coach";
 import { MinutesChoice } from "../components/MinutesChoice";
 import { useCatalog } from "../useCatalog";
 import { OpeningsGrid } from "./Openings";
-import { Stepper } from "../components/Controls";
 import { CHESSCOM_NOTE } from "../notices";
 import { PrivacyLink } from "../components/PrivacyLink";
 
@@ -25,7 +24,8 @@ const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
 export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (experience: "beginner" | "known") => void; rating?: (name: string) => Promise<number | null> }) {
   const [step, setStep] = useState(0);
   const [experience, setExperience] = useState<"beginner" | "known">("known");
-  const [strength, setStrength] = useState(1200);
+  /** Aus der chess.com-Wertung; bleibt auch, wenn danach eine der beiden Antworten angetippt wird. */
+  const rated = useRef<number | null>(null);
   const [username, setUsername] = useState("");
   const [ratingMessage, setRatingMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -42,8 +42,7 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
   const finish = async () => { await markOnboarded(); onDone(experience); };
   const chooseExperience = async (value: "beginner" | "known") => {
     setExperience(value);
-    setStrength(value === "beginner" ? 800 : 1200);
-    await saveSettings({ ...(await loadSettings()), experience: value, strength: value === "beginner" ? 800 : 1200 });
+    await saveSettings({ ...(await loadSettings()), experience: value, strength: rated.current ?? (value === "beginner" ? 800 : 1200) });
     setStep(2);
   };
   const assess = async () => {
@@ -55,9 +54,9 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
       else {
         const value = experienceFromRating(result);
         setExperience(value);
-        setStrength(clampStrength(result));
+        rated.current = clampStrength(result);
         setRatingMessage(`Deine Schnellschach-Wertung: ${result}`);
-        await saveSettings({ ...(await loadSettings()), experience: value, strength: clampStrength(result), chesscomUser: username.trim() });
+        await saveSettings({ ...(await loadSettings()), experience: value, strength: rated.current, chesscomUser: username.trim() });
       }
     } catch { setRatingMessage("Keine Wertung gefunden. Wähl einfach selbst."); }
     finally { setBusy(false); }
@@ -102,10 +101,7 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
       )}
       {step === 3 && (
         <div class="stack onboarding__hero">
-          {/* Erst die Stärke: die Zeitwahl führt sofort weiter */}
-          <h1 class="title-lg">Wie stark spielst du?</h1>
-          <Stepper label="Spielstärke" hint="Puzzles und neue Varianten richten sich danach. Steigt von selbst, wenn du gut löst." value={strength} min={600} max={2400} step={100} onChange={v => { setStrength(v); void loadSettings().then(s => saveSettings({ ...s, strength: v })); }} />
-          <h2 class="title-lg onboarding__subtitle">Wie viel Zeit hast du am Tag?</h2>
+          <h1 class="title-lg">Wie viel Zeit hast du am Tag?</h1>
           <MinutesChoice onChosen={() => setStep(4)} />
         </div>
       )}

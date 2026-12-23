@@ -16,13 +16,3 @@ export function updateStrength(strength: number, puzzleRating: number, solved: b
 export function motifInRange(card: Pick<Card, "type" | "rating">, strength: number): boolean {
   return card.type !== "motif" || card.rating === undefined || (card.rating >= strength - 150 && card.rating <= strength + 250);
 }
-
-export function unlockedStationCount(strength: number): number {
-  if (strength < 1000) return 2;
-  if (strength < 1200) return 4;
-  if (strength < 1400) return 6;
-  if (strength < 1600) return 10;
-  return Infinity;
-}
-
-export function rareUnlocked(strength: number): boolean { return strength >= 1600; }

@@ -75,7 +75,6 @@ export function SettingsScreen() {
                 aria-pressed={minutesOf(s) === minutes} onClick={() => update(planFor(minutes))}>{minutes} Min.</Button>)}
             </div>
           </div>
-          <Stepper label="Spielstärke" hint="Puzzles und neue Varianten richten sich danach. Steigt von selbst, wenn du gut löst." value={s.strength} min={600} max={2400} step={100} onChange={v => update({ strength: v })} />
           <Switch label="Anfänger-Modus (Begriffe erklären)" checked={s.experience === "beginner"}
             onChange={v => update({ experience: v ? "beginner" : "known" })} />
           <div class="setting">

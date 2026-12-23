@@ -106,15 +106,16 @@ test("clicking a station opens its sheet", () => {
   expect(screen.getByText("2 von 3 sitzen")).toBeTruthy();
 });
 
-test("locked stations show a lock, an accessible label and the strength hint", () => {
+test("locked stations show a lock and say how many cards still have to stick", () => {
   const data = { ...base, active: [{ ...base.active[0], path: { stations: [
-    { name: "Italian Game: Classical Variation", stage: "open" as const, solid: 0, mastered: 0, total: 3, locked: true, unlockAt: 1400 },
+    { name: "Italian Game: Classical Variation", stage: "learned" as const, solid: 0, mastered: 0, total: 8, locked: false, unlockAt: null },
+    { name: "Italian Game: Two Knights Defense", stage: "open" as const, solid: 0, mastered: 0, total: 3, locked: true, unlockAt: null, needSolid: 2 },
   ], current: null, badge: null } }] };
   render(<><HomeView data={data} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} /><ToastHost /></>);
-  const button = screen.getByRole("button", { name: "Italienische Partie: Klassische Variante, gesperrt, frei ab Spielstärke 1400" });
+  const button = screen.getByRole("button", { name: "Italienische Partie: Zweispringerspiel im Nachzug, gesperrt, öffnet sich, sobald noch 2 Karten der Station davor sitzen" });
   expect(button.querySelector("svg")).toBeTruthy();
   fireEvent.click(button);
-  expect(screen.getByRole("status").textContent).toBe("Wird frei ab Spielstärke 1400. Deine Stärke steigt, wenn du Puzzles löst. Du kannst sie auch in den Einstellungen höher stellen.");
+  expect(screen.getByRole("status").textContent).toBe("Diese Station öffnet sich, sobald noch 2 Karten der Station davor sitzen.");
 });
 
 import { dbAvailable } from "../src/data/db";

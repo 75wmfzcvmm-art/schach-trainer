@@ -54,6 +54,8 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 
 ## Bedienbarkeit (2026-12-21)
 - Einstieg: In „Was spielst du?“ wählt ein Tipp aus/ab (`OpeningsGrid quickSelect`), Einzelheiten hinter dem Info-Knopf; „Weiter“ erst, wenn die Karten geladen sind. `useCatalog` lädt nacheinander (`pending`).
+- Spielstärke (2026-12-23): in der Oberfläche nicht mehr einstellbar, auch nicht im Einstieg (dort zuletzt nur „Wie viel Zeit hast du am Tag?“). Startwert 800/1200 nach der Antwort oder die chess.com-Wertung, danach passt sie sich über Puzzles an.
+- Gesperrte Stationen öffnen nach Lernfortschritt (`needSolid` aus `core/path.ts`): `lockHint` in `PathStrip.tsx` ist der gemeinsame Text; nur die nächste gesperrte zeigt „noch N“. In der Reise ohne Zahl („noch gesperrt“), weil ein Ort mehrere Stationen umfassen kann.
 - Heute am ersten Tag (noch nie trainiert, `firstDay`): keine Zähler, kein Tagesziel, keine Tagesaufgaben, kein Serienschutz-Video, kein „Fortschritt & Sammlung“.
 - Tippflächen mindestens 44 px (Schalter über `::after`).
 

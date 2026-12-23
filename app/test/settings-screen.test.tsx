@@ -31,11 +31,10 @@ test("adaptive training switch appears below the new card limit and persists", a
   expect(await getMeta("tempo")).toBeUndefined();
 });
 
-test("strength can be changed in steps of 100", async () => {
+test("the strength is not a setting anymore; it adapts silently", async () => {
   render(<SettingsScreen />);
-  fireEvent.click(await screen.findByRole("button", { name: "Spielstärke: mehr" }));
-  await waitFor(async () => expect((await loadSettings()).strength).toBe(1300));
-  expect(screen.getByText("Puzzles und neue Varianten richten sich danach. Steigt von selbst, wenn du gut löst.")).toBeTruthy();
+  await screen.findByRole("heading", { name: "Lernplan" });
+  expect(screen.queryByText(/Spielstärke/)).toBeNull();
 });
 
 test("limits are enforced", async () => {

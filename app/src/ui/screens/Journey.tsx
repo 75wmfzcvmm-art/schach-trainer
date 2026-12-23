@@ -39,7 +39,7 @@ async function load(slug: string): Promise<Loaded | null> {
 
 function subtitle(p: JourneyProgress, i: number): string {
   const place = p.places[i];
-  return STAGE[place.status] ?? (place.status === "locked" ? `ab Spielstärke ${place.unlockAt}` : `noch ${cardsText(Math.max(0, place.at - p.seen))}`);
+  return STAGE[place.status] ?? (place.status === "locked" ? "noch gesperrt" : `noch ${cardsText(Math.max(0, place.at - p.seen))}`);
 }
 
 export function JourneyScreen() {
@@ -116,7 +116,7 @@ function PlaceSheet({ journey, progress: p, index, variants, orientation, onClos
     learned: "Erreicht: Alle Karten dieser Etappe kennst du.", solid: "Sitzt: Du kannst die Karten dieser Etappe sicher.",
     mastered: "Gemeistert: Diese Etappe vergisst du nicht mehr.", next: `Dein nächstes Ziel: noch ${cardsText(Math.max(0, info.at - p.seen))}.`,
     later: `Kommt später: noch ${cardsText(Math.max(0, info.at - p.seen))}.`,
-    locked: `Öffnet sich ab Spielstärke ${info.unlockAt}, oder wenn du alles andere gelernt hast.`,
+    locked: "Öffnet sich, sobald genug Karten der Orte davor sitzen.",
   };
   return <Sheet open onClose={onClose} title={place.name}>
     <div class={`jsheet jmap${variants.length ? " jsheet--compact" : ""}`} data-journey={journey.theme ?? ""}>

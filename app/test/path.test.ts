@@ -133,19 +133,6 @@ describe("pathView and ranks", () => {
     expect(pathView([], new Map(), S, ENTRY)).toEqual({ stations: [], current: null, badge: null });
   });
 
-  test("stations locked by strength show their unlock rating", () => {
-    const cards = [...many(6, TWO_KNIGHTS), ...many(5, CLASSICAL), ...many(4, SICILIAN)];
-    const view = pathView(cards, new Map(), { ...S, strength: 800 }, ENTRY);
-    expect(view.stations.map(st => [st.locked, st.unlockAt])).toEqual([[false, null], [false, null], [true, 1000]]);
-    expect(view.current).toBe(0);
-  });
-
-  test("a started station is open even below its normal strength gate", () => {
-    const cards = [...many(6, TWO_KNIGHTS), ...many(5, CLASSICAL), ...many(4, SICILIAN)];
-    const view = pathView(cards, new Map([[cards[11].id, state(1)]]), { ...S, strength: 800 }, ENTRY);
-    expect(view.stations[2]).toMatchObject({ locked: false, unlockAt: null });
-  });
-
   test("choosing variations opens their stations", () => {
     const cards = [...many(6, TWO_KNIGHTS), ...many(5, CLASSICAL), ...many(4, SICILIAN)];
     const settings = { ...S, strength: 800, variations: { [ENTRY]: [CLASSICAL] } };
@@ -173,5 +160,69 @@ describe("pathView and ranks", () => {
     const ranks = stationRanks([...small, ...big, similar], S);
     expect(big.map(c => ranks.get(c.id))).toEqual([0, 0, 0, 0]);
     expect([...small, similar].map(c => ranks.get(c.id))).toEqual([1, 1, 1, 1]);
+  });
+});
+
+describe("Freischaltung: die nächste Station öffnet, wenn ein Viertel der letzten sitzt", () => {
+  const TODAY = new Date("2026-12-12");
+  const stage0 = many(8, TWO_KNIGHTS), stage1 = many(5, CLASSICAL), stage2 = many(4, SICILIAN);
+  const cards = [...stage0, ...stage1, ...stage2];
+  const settings = { ...S, newPerDay: 50, strength: 2400 };
+  const sitting = (list: Card[]) => new Map(list.map(c => [c.id, state(SOLID_STABILITY_DAYS)]));
+  const learning = (list: Card[]) => new Map(list.map(c => [c.id, state(1)]));
+  const introduced = (states: Map<string, CardState>) => new Set(buildSession(TODAY, cards, states, settings).filter(c => !states.has(c.id)).map(c => c.id));
+
+  test("at the start only the first station is open, whatever the strength", () => {
+    const view = pathView(cards, new Map(), settings, ENTRY);
+    expect(view.stations.map(st => st.locked)).toEqual([false, true, true]);
+    expect(introduced(new Map())).toEqual(new Set(stage0.map(c => c.id)));
+  });
+
+  test("a locked station says how many cards of the one before still have to sit", () => {
+    const view = pathView(cards, new Map([...learning(stage0.slice(1, 3)), ...sitting(stage0.slice(0, 1))]), settings, ENTRY);
+    expect(view.stations[1]).toMatchObject({ locked: true, needSolid: 1 });
+  });
+
+  test("two of eight sitting cards open the second station, not the third", () => {
+    const states = new Map([...learning(stage0.slice(2, 4)), ...sitting(stage0.slice(0, 2))]);
+    const view = pathView(cards, states, settings, ENTRY);
+    expect(view.stations.map(st => st.locked)).toEqual([false, false, true]);
+    const fresh = introduced(states);
+    expect(stage1.every(c => fresh.has(c.id))).toBe(true);
+    expect(stage2.some(c => fresh.has(c.id))).toBe(false);
+  });
+
+  test("learning cards alone do not open the next station while the first still has new cards", () => {
+    const states = learning(stage0.slice(0, 4));
+    expect(pathView(cards, states, settings, ENTRY).stations[1].locked).toBe(true);
+    expect(stage1.some(c => introduced(states).has(c.id))).toBe(false);
+  });
+
+  test("nothing new left in the open stations: the next one opens anyway, so nobody waits", () => {
+    const states = learning(stage0);
+    const fresh = introduced(states);
+    expect(stage1.every(c => fresh.has(c.id))).toBe(true);
+    expect(stage2.some(c => fresh.has(c.id))).toBe(false);
+  });
+
+  test("a station that was already started stays open for existing learners, with the ones before it", () => {
+    const states = learning(stage2.slice(0, 1));
+    expect(pathView(cards, states, settings, ENTRY).stations.map(st => st.locked)).toEqual([false, false, false]);
+  });
+
+  test("the rare branches come last, after every other station", () => {
+    const rare = [card("Italian Game: Paris Defense")];
+    const all = [...stage0, ...stage1, ...rare];
+    const states = new Map([...sitting(stage0.slice(0, 2)), ...sitting(stage1.slice(0, 2))]);
+    expect(pathView(all, states, settings, ENTRY).stations.map(st => [st.name === RARE, st.locked])).toEqual([[false, false], [false, false], [true, false]]);
+    expect(pathView(all, sitting(stage0.slice(0, 2)), settings, ENTRY).stations.at(-1)).toMatchObject({ locked: true });
+  });
+
+  test("every opening counts for itself", () => {
+    const other = Array.from({ length: 4 }, () => card(CLASSICAL, { entry: "slav-defense-black" }));
+    const both = { ...settings, entries: [ENTRY, "slav-defense-black"] };
+    const fresh = new Set(buildSession(TODAY, [...cards, ...other], new Map(), both).map(c => c.id));
+    expect(other.every(c => fresh.has(c.id))).toBe(true);
+    expect(stage1.some(c => fresh.has(c.id))).toBe(false);
   });
 });

@@ -524,7 +524,6 @@
 
 /* Feldname im Erklärtext – passt zum blauen Ring auf dem Brett */
 .sq-ref { font-weight: 800; text-decoration: underline 2px var(--sky); text-underline-offset: 3px; text-decoration-skip-ink: none; }
-.onboarding__subtitle { margin-top: 12px; }
 
 /* Links zur Website (Hilfe, Datenschutz) */
 p.faint a { color: var(--sky-text); text-decoration: underline; text-underline-offset: 2px; }

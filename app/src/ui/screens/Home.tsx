@@ -22,7 +22,7 @@ import { Button } from "../components/Button";
 import { Coach } from "../components/Coach";
 import { EmptyState, Sheet, Skeleton, toast } from "../components/Feedback";
 import { pathView, type PathView } from "../../core/path";
-import { PathStrip } from "../components/PathStrip";
+import { lockHint, PathStrip } from "../components/PathStrip";
 import { JourneyCard } from "../components/JourneyCard";
 import { hasJourney } from "../journeys";
 import { journeyProgress, loadJourneyMemory, type JourneyMemo, type JourneyProgress } from "../../core/journey";
@@ -205,8 +205,8 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
           <h2 class="section-title">Dein Weg</h2>
           <div class="path-list">
             {data.active.map(e => e.journey ? <JourneyCard key={e.slug} slug={e.slug} name={e.name} progressFor={e.journey} memo={e.journeyMemo} onOpen={() => openJourney(e.slug)} /> : <PathStrip key={e.slug} entry={e} onStation={index => {
-              const station = e.path?.stations[index];
-              if (station?.locked) toast(`Wird frei ab Spielstärke ${station.unlockAt}. Deine Stärke steigt, wenn du Puzzles löst. Du kannst sie auch in den Einstellungen höher stellen.`);
+              const stations = e.path?.stations ?? [];
+              if (stations[index]?.locked) toast(`Diese Station ${lockHint(stations, index)}.`);
               else setSelectedStation({ entry: e, index });
             }} />)}
           </div>

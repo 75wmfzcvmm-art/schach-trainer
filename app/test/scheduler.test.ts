@@ -261,7 +261,8 @@ describe("path order", () => {
     const small = Array.from({ length: 3 }, () => card({ variation: SMALL }));
     const big = Array.from({ length: 4 }, () => card({ variation: BIG }));
     const session = buildSession(NOW, [...small, ...big], new Map(), { ...S, newPerDay: 5 });
-    expect(session.map(c => c.variation)).toEqual([BIG, BIG, BIG, BIG, SMALL]);
+    // Die zweite Station öffnet erst, wenn ein Viertel der ersten sitzt – auch wenn heute noch Platz wäre.
+    expect(session.map(c => c.variation)).toEqual([BIG, BIG, BIG, BIG]);
   });
 
   test("once the first station is seen, its similar positions do not block the next station", () => {

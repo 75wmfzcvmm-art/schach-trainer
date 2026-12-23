@@ -38,3 +38,13 @@ test("falls back to the progress row without stations", () => {
   expect(screen.getByText("2 von 5 gemeistert")).toBeTruthy();
   expect(screen.queryByRole("button", { name: /offen|gelernt/ })).toBeNull();
 });
+
+test("only the next locked station names a number, later ones just wait for the one before", () => {
+  const locked = { stage: "open" as const, solid: 0, mastered: 0, total: 4, locked: true, unlockAt: null };
+  const stations = [entry.path!.stations[0], { ...locked, name: "Italian Game: Two Knights Defense", needSolid: 1 }, { ...locked, name: "Italian Game: Hungarian Defense", needSolid: 3 }];
+  render(<PathStrip entry={{ ...entry, path: { stations, current: null, badge: null } }} onStation={vi.fn()} />);
+  expect(screen.getByRole("button", { name: /Zweispringerspiel.*gesperrt, öffnet sich, sobald noch 1 Karte der Station davor sitzt$/ })).toBeTruthy();
+  expect(screen.getByRole("button", { name: /gesperrt, öffnet sich nach der Station davor$/ })).toBeTruthy();
+  expect(screen.getByText("noch 1")).toBeTruthy();
+  expect(screen.queryByText("noch 3")).toBeNull();
+});

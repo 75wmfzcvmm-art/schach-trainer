@@ -3,8 +3,7 @@ import { createEmptyCard, fsrs, generatorParameters, Rating, type Card as FsrsCa
 import type { Settings } from "./settings";
 import type { CardState, Result } from "./state";
 import type { Card } from "./types";
-import { RARE, selectable, stationNames, stationRanks, stationUnlock } from "./path";
-import { motifInRange } from "./strength";
+import { selectable, stationRanks, stationUnlock } from "./path";
 import { DUE_LIMIT, newCardsPerDay, trickShare, type Tempo } from "./adapt";
 import { byLength } from "./sessionPlan";
 
@@ -52,15 +51,8 @@ export function buildSession(now: Date, cards: Card[], states: Map<string, CardS
 
   // Je Eröffnung die aktuelle Station des Wegs zuerst, innerhalb einer Station die kürzesten Karten
   const ranks = stationRanks(cards, s);
-  const names = stationNames(cards, s);
   const rank = (c: Card) => ranks.get(c.id) ?? Number.MAX_SAFE_INTEGER;
-  const { allowedStations, rareOpen } = stationUnlock(fresh, s, ranks, names);
-  const canIntroduce = (c: Card) => {
-    if (c.type === "motif") return motifInRange(c, s.strength);
-    if ((s.variations[c.entry] ?? []).length) return true;
-    const r = rank(c);
-    return r < allowedStations && (names.get(c.id) !== RARE || rareOpen);
-  };
+  const { canIntroduce } = stationUnlock(cards, states, fresh, s, ranks);
   const ordered = [...fresh].filter(canIntroduce).sort((a, b) => {
     if (a.type === "motif" && b.type === "motif" && a.rating !== undefined && b.rating !== undefined)
       return Math.abs(a.rating - (s.strength + 50)) - Math.abs(b.rating - (s.strength + 50));

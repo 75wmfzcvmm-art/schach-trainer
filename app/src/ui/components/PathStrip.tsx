@@ -5,7 +5,7 @@ import type { ActiveEntry } from "../screens/Home";
 import { OpeningCharacter } from "./OpeningCharacter";
 import { ProgressRing } from "./ProgressRing";
 
-import type { StationStage } from "../../core/path";
+import type { StationStage, StationView } from "../../core/path";
 
 export const STAGE_TEXT: Record<StationStage, string> = { open: "offen", learned: "gelernt", solid: "sitzt", mastered: "gemeistert" };
 const ICON: Record<StationStage, typeof Check> = { open: Circle, learned: Check, solid: CircleDot, mastered: Crown };
@@ -19,10 +19,18 @@ export function centerIn(strip: HTMLElement, target: HTMLElement) {
   strip.scrollLeft += offset - (strip.clientWidth - target.clientWidth) / 2;
 }
 
+/** Nur die nächste gesperrte Station nennt eine Zahl: Erst sie hängt an Karten, die man schon üben kann. */
+export function lockHint(stations: StationView[], index: number): string {
+  const n = stations[index].needSolid;
+  if (!n || stations.findIndex(s => s.locked) !== index) return "öffnet sich nach der Station davor";
+  return `öffnet sich, sobald noch ${n} ${n === 1 ? "Karte" : "Karten"} der Station davor ${n === 1 ? "sitzt" : "sitzen"}`;
+}
+
 export function PathStrip({ entry, onStation }: { entry: ActiveEntry; onStation: (index: number) => void }) {
   const strip = useRef<HTMLDivElement>(null);
   const nodes = useRef<(HTMLElement | null)[]>([]);
   const path = entry.path ?? { stations: [], current: null, badge: null };
+  const nextLocked = path.stations.findIndex(s => s.locked);
   useLayoutEffect(() => {
     const target = nodes.current[path.current ?? path.stations.length];
     if (strip.current && target) centerIn(strip.current, target);
@@ -42,10 +50,10 @@ export function PathStrip({ entry, onStation }: { entry: ActiveEntry; onStation:
       <div class="path-track">
         {path.stations.map((station, i) => <div class={`path-step${station.locked ? " path-step--locked" : ""}`} key={`${station.name}-${i}`}>
           {i > 0 && <span class="path-link" aria-hidden="true" />}
-          <button ref={el => { nodes.current[i] = el; }} type="button" class={`path-node path-node--${station.stage}${path.current === i ? " path-node--current" : ""}${station.locked ? " path-node--locked" : ""}`} aria-label={station.locked ? `${germanName(station.name)}, gesperrt, frei ab Spielstärke ${station.unlockAt}` : `${germanName(station.name)}: ${STAGE_TEXT[station.stage]}`} aria-current={path.current === i ? "step" : undefined} onClick={() => onStation(i)}>
+          <button ref={el => { nodes.current[i] = el; }} type="button" class={`path-node path-node--${station.stage}${path.current === i ? " path-node--current" : ""}${station.locked ? " path-node--locked" : ""}`} aria-label={station.locked ? `${germanName(station.name)}, gesperrt, ${lockHint(path.stations, i)}` : `${germanName(station.name)}: ${STAGE_TEXT[station.stage]}`} aria-current={path.current === i ? "step" : undefined} onClick={() => onStation(i)}>
             {station.locked ? <Lock aria-hidden="true" /> : (() => { const Icon = ICON[station.stage]; return <Icon aria-hidden="true" />; })()}
           </button>
-          {station.locked && <span class="path-lock-label">ab {station.unlockAt}</span>}
+          {i === nextLocked && !!station.needSolid && <span class="path-lock-label">noch {station.needSolid}</span>}
         </div>)}
         <div class="path-step path-step--badge"><span class="path-link" aria-hidden="true" /><span ref={el => { nodes.current[path.stations.length] = el; }} class={`path-goal path-badge--${path.badge ?? "none"}`} aria-hidden="true"><Award /></span></div>
       </div>

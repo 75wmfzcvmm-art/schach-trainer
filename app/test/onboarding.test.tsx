@@ -59,3 +59,24 @@ test("in the opening step one tap selects, details sit behind the info button", 
   fireEvent.click(screen.getByRole("button", { name: "Infos zu Italienische Partie" }));
   expect(await screen.findByRole("dialog")).toBeTruthy();
 });
+
+test("the chess.com rating survives tapping an answer afterwards", async () => {
+  await toExperience(async () => 1700);
+  fireEvent.click(screen.getByText("Mit chess.com-Namen einschätzen"));
+  fireEvent.input(screen.getByLabelText("chess.com-Name"), { target: { value: "testuser" } });
+  fireEvent.click(screen.getByRole("button", { name: "Einschätzen" }));
+  await screen.findByText("Deine Schnellschach-Wertung: 1700");
+  fireEvent.click(screen.getByRole("button", { name: "Ich kenne schon ein paar" }));
+  await screen.findByRole("heading", { name: "Was spielst du?" });
+  expect((await loadSettings()).strength).toBe(1700);
+});
+
+test("after the openings only the daily time is asked, not the strength", async () => {
+  mockCatalog.active = ["italian-game-white"];
+  await toExperience();
+  fireEvent.click(screen.getByRole("button", { name: "Ich kenne schon ein paar" }));
+  fireEvent.click(await screen.findByRole("button", { name: /Weiter mit 1 Eröffnung/ }));
+  expect(await screen.findByRole("heading", { level: 1, name: "Wie viel Zeit hast du am Tag?" })).toBeTruthy();
+  expect(screen.queryByText(/Spielstärke|Wie stark/)).toBeNull();
+  expect((await loadSettings()).strength).toBe(1200);
+});
