@@ -5,7 +5,7 @@ import { movesInText, squaresInText } from "../../../core/explainMoves";
 import type { Card } from "../../../core/types";
 import type { BlitzPunkt } from "../../components/BlitzFlug";
 import { cell } from "../../components/boardModel";
-import type { Arrow } from "../../explainWalk";
+import type { Arrow, WayFrame } from "../../explainWalk";
 
 export const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
@@ -17,6 +17,15 @@ export function replaySteps(n: number, base = REPLAY_MS, total = REPLAY_TOTAL_MS
   const calm = Math.min(n, CALM_PLIES), early = n - calm;
   const fast = Math.min(base * EARLY_FACTOR, Math.max(0, total - calm * base) / Math.max(1, early));
   return Array.from({ length: n }, (_, i) => (i < early ? Math.floor(fast) : base));
+}
+
+/** Pausen vor jedem Bild auf dem Weg zum Plan: zurück flott (höchstens gut 2 s), vor wie beim Vorspielen (höchstens etwa 6 s). */
+export function wayTimes(way: WayFrame[], base = REPLAY_MS): number[] {
+  const back = way.filter(f => f.back).length;
+  const forth = replaySteps(way.length - back, base, base * 7.5);
+  const quick = Math.min(base * 0.32, (base * 2.6) / Math.max(1, back));
+  // Vor dem ersten Bild kurz warten, damit man Gambis Satz mitbekommt.
+  return way.map((f, i) => Math.round(i === 0 ? base : f.back ? quick : forth[i - back]));
 }
 
 /** Zugmöglichkeiten der Seite am Zug – für das freie Weiterziehen nach dem Lösen. */

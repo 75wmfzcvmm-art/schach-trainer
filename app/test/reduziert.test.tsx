@@ -91,7 +91,7 @@ test("gelöste Falle ohne „Freund herausfordern“", () => {
   const nichts = () => {};
   render(<TrainActions phase="solved" card={card} session={new CardSession(card)} tempo="medium" review={null} walk={null} step={null}
     canExplain={false} ideaNew={false} cardStart={0} onSkip={nichts} onSkipSolution={nichts} onReplayAgain={nichts} onRetry={nichts}
-    onShowMove={nichts} onShowSolution={nichts} onGoWalk={nichts} onEndWalk={nichts} onPractice={nichts} onNext={nichts} onOpenWhy={nichts} />);
+    onShowMove={nichts} onShowSolution={nichts} onGoWalk={nichts} onSkipWay={nichts} onEndWalk={nichts} onPractice={nichts} onNext={nichts} onOpenWhy={nichts} />);
   expect(screen.queryByRole("button", { name: /Freund/ })).toBeNull();
   expect(screen.getByRole("button", { name: "Weiter" })).toBeTruthy();
 });

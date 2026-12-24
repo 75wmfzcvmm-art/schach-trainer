@@ -4,18 +4,19 @@ import { ATTEMPTS } from "../../../core/config";
 import type { CardSession } from "../../../core/session";
 import type { Card } from "../../../core/types";
 import type { WalkStep } from "../../explainWalk";
+import type { Walk } from "./useWalk";
 import { Button } from "../../components/Button";
 import { extras } from "../../features";
 import { challengeResult, shareChallenge, type Phase } from "./types";
 
 /** Aktionsleiste unter dem Brett: Überspringen, Nochmal, Zug zeigen, Weiter und Warum?. */
-export function TrainActions({ phase, card, session, tempo, review, walk, step, canExplain, ideaNew, cardStart, onSkip, onSkipSolution, onReplayAgain, onRetry, onShowMove, onShowSolution, onGoWalk, onEndWalk, onPractice, onNext, onOpenWhy, hasPlans = false, onPlans, onReadAll }: {
+export function TrainActions({ phase, card, session, tempo, review, walk, step, canExplain, ideaNew, cardStart, onSkip, onSkipSolution, onReplayAgain, onRetry, onShowMove, onShowSolution, onGoWalk, onSkipWay, onEndWalk, onPractice, onNext, onOpenWhy, hasPlans = false, onPlans, onReadAll }: {
   phase: Phase;
   card: Card;
   session: CardSession;
   tempo: Tempo;
   review: string | null;
-  walk: { steps: WalkStep[]; i: number; shown: number } | null;
+  walk: Walk | null;
   step: WalkStep | null;
   canExplain: boolean;
   ideaNew: boolean;
@@ -27,6 +28,8 @@ export function TrainActions({ phase, card, session, tempo, review, walk, step, 
   onShowMove: () => void | Promise<void>;
   onShowSolution: () => void | Promise<void>;
   onGoWalk: (i: number) => void;
+  /** Den Weg zur Plan-Stellung überspringen. */
+  onSkipWay: () => void;
   onEndWalk: () => void;
   onPractice: () => void;
   onNext: () => void;
@@ -54,7 +57,13 @@ export function TrainActions({ phase, card, session, tempo, review, walk, step, 
         <Button variant="secondary" size="lg" block icon={<Lightbulb />} onClick={() => void onShowMove()}>Zug zeigen</Button>
       )}
       {phase === "solved" && review && <p class="faint next-review" data-testid="next-review">{review}</p>}
-      {step && (
+      {step && walk!.way && (
+        <div class="action-row">
+          <Button variant="primary" size="lg" block icon={<SkipForward />} onClick={onSkipWay}>Überspringen</Button>
+          <Button size="lg" onClick={onEndWalk}>Beenden</Button>
+        </div>
+      )}
+      {step && !walk!.way && (
         <div class="action-row">
           {walk!.i < walk!.steps.length - 1
             ? <Button variant="primary" size="lg" block onClick={() => onGoWalk(walk!.i + 1)}>{step.plan ? "Nächster Plan" : "Nächster Schritt"} ({walk!.i + 2}/{walk!.steps.length})</Button>

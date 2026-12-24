@@ -26,14 +26,17 @@ export function assignSkins(men: Man[], skins: WornSkins | undefined, prev: Map<
   // Kennt das Brett schon Figuren von vorher, ist es dieselbe Partie: Ein Skin, dessen Figur fehlt
   // (geschlagen, umgewandelt), bleibt weg – sonst springt er mitten im Spiel auf eine Nachbarfigur.
   const known = new Set(prevMen);
-  // Kommen Figuren dazu (neue Karte, Zurückblättern), ist es eine neue Stellung: dann neu verteilen.
-  const sameGame = men.some(m => known.has(m.id)) && men.length <= prevMen.length;
+  // Kommt genau eine Figur dazu, wurde ein Schlagzug zurückgenommen: Nur ein Skin dieser Art darf wieder erscheinen, und zwar auf ihr.
+  // Kommen mehrere dazu (neue Karte, Sprung zum Anfang), ist es eine neue Stellung: dann neu verteilen.
+  const sameGame = men.some(m => known.has(m.id)) && men.length <= prevMen.length + 1;
+  const back = sameGame && men.length === prevMen.length + 1 ? own.find(m => !known.has(m.id)) : undefined;
   const here = new Set(men.map(m => m.id));
   const gone = new Map([...prev].filter(([holder]) => !here.has(holder)).map(([holder, skin]) => [skin, holder]));
   for (const [platz, id] of wanted) {
     if (done.has(platz)) continue;
     // Bleibt bei der verschwundenen Figur hängen (nicht sichtbar), bis eine neue Stellung kommt.
     const ghost = sameGame ? gone.get(id as SkinId) : undefined;
+    if (ghost !== undefined && back && !out.has(back.id) && id.startsWith(`${back.role}-`)) { out.set(back.id, id as SkinId); continue; }
     if (ghost !== undefined) { out.set(ghost, id as SkinId); continue; }
     const start = mirror(platz, skins.side);
     const free = own.filter(m => !out.has(m.id) && id.startsWith(`${m.role}-`));

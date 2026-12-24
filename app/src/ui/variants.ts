@@ -70,11 +70,19 @@ export function variantOf(v: Variants, moves: string[]): Variant | undefined {
 }
 
 export const MAX_PLANS = 4;
-/** Mittelspiel-Pläne zu den Zügen einer Karte: die ihrer Variante (und die für alle), sonst alle; höchstens vier. */
+/** Wie viele Züge der Karte man zurücknehmen muss, um zum Plan zu kommen. */
+const undoCount = (moves: string[], line: string[]) => {
+  let k = 0;
+  while (k < moves.length && moves[k] === line[k]) k++;
+  return moves.length - k;
+};
+/** Mittelspiel-Pläne zu den Zügen einer Karte: die ihrer Variante (und die für alle), sonst alle; höchstens vier.
+ *  Zuerst die, die am nächsten an der Endstellung der Karte liegen. */
 export function plansFor(v: Variants, moves: string[]): Plan[] {
   const id = variantOf(v, moves)?.id;
   const fit = id ? v.mittelspiel.filter(p => p.varianten.length === 0 || p.varianten.includes(id)) : [];
-  return (fit.length ? fit : v.mittelspiel).slice(0, MAX_PLANS);
+  return [...(fit.length ? fit : v.mittelspiel)]
+    .sort((a, b) => undoCount(moves, a.zuege) - undoCount(moves, b.zuege)).slice(0, MAX_PLANS);
 }
 
 /** Eine Variante an einem Ort der Reise, mit der Zugfolge, die das Brett zeigt. */

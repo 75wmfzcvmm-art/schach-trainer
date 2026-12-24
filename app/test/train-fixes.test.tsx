@@ -151,6 +151,52 @@ describe("Merksatz und Mittelspiel", () => {
     expect(screen.getByRole("button", { name: "Weiter" })).toBeTruthy();
   });
 
+  const openPlans = async (over = {}, zuege = ["e2e4", "e7e5"]) => {
+    setFetcher(async () => new Response(JSON.stringify({ ...plans, mittelspiel: [{ ...plans.mittelspiel[0], zuege }] })));
+    forgetMittelspiel();
+    const c = { ...trap, explainParts: { why: "4.Sxd4! nimmt zurück." } } as Card;
+    const view = render(<Train cards={[c]} deps={deps({ explainMs: 1, walkStepMs: 1, ...over })} />);
+    await solve();
+    fireEvent.click(await screen.findByRole("button", { name: /^Warum dieser Zug\?/ }));
+    fireEvent.click(await screen.findByRole("button", { name: "Mittelspiel" }));
+    return view;
+  };
+
+  test("Mittelspiel: das Brett zieht Zug für Zug zur Plan-Stellung, erklärt wird erst dort", async () => {
+    await openPlans({ replayMs: 30 });
+    const seen: string[] = [];
+    await waitFor(() => {
+      const f = board.fen.split(" ")[0];
+      if (seen.at(-1) !== f) seen.push(f);
+      if (!board.arrows?.length) {
+        expect(board.focus ?? []).toEqual([]);
+        expect(screen.getByRole("status").textContent).not.toContain("Mit d4 greifst du");
+        expect(board.movable).toBeNull();
+      }
+      expect(board.arrows).toEqual([{ from: "d2", to: "d4", color: "green" }]);
+    }, { interval: 4, timeout: 4000 });
+    expect(seen.length).toBeGreaterThan(3);
+    expect(seen.at(-1)).toBe("rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR");
+    expect(screen.getByRole("status").textContent).toContain("Mit d4 greifst du e5 an.");
+  });
+
+  test("Mittelspiel: Überspringen zeigt sofort die Plan-Stellung, Beenden stoppt den Weg", async () => {
+    const view = await openPlans({ replayMs: 60 });
+    fireEvent.click(await screen.findByRole("button", { name: "Überspringen" }));
+    expect(board.fen).toMatch(/^rnbqkbnr\/pppp1ppp\/8\/4p3\/4P3\//);
+    expect(screen.getByRole("button", { name: "Fertig" })).toBeTruthy();
+    view.unmount();
+
+    await openPlans({ replayMs: 60 });
+    const end = board.fen;
+    fireEvent.click(await screen.findByRole("button", { name: "Beenden" }));
+    await new Promise(r => setTimeout(r, 200));
+    expect(screen.queryByRole("button", { name: "Überspringen" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Weiter" })).toBeTruthy();
+    expect(board.fen).not.toMatch(/^rnbqkbnr\/pppp1ppp/);
+    expect(end).toBeTruthy();
+  });
+
   test("das Blatt zeigt den Merksatz und den Knopf zum Mittelspiel", async () => {
     setFetcher(async () => new Response(JSON.stringify(plans)));
     forgetMittelspiel();

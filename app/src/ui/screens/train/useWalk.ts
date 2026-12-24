@@ -1,30 +1,49 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { Mood } from "../../components/Coach";
-import type { Arrow, WalkStep } from "../../explainWalk";
-import { reducedMotion } from "./helpers";
+import { Chess } from "chess.js";
+import { playSound } from "../../../core/audio";
+import { REPLAY_MS } from "../../../core/config";
+import { fenOf, wayText, wayTo, type Arrow, type Line, type WalkStep, type WayFrame } from "../../explainWalk";
+import { reducedMotion, wayTimes } from "./helpers";
 import { hush, speak, voiceTurn } from "../../../core/voice";
 
+/** Schritt i der Erklärung, davon `shown` Pfeile sichtbar. `way`: Das Brett zieht noch dorthin (`at` = gezeigtes Bild, -1 = noch am Anfang). */
+export interface Walk { steps: WalkStep[]; i: number; shown: number; way?: { start: string; last?: string; frames: WayFrame[]; times: number[]; at: number } }
+
 /** Erklärung am Brett und die Markierungen der kurzen Erklärung nach dem Lösen. */
-export function useWalk(stepMs: number | undefined, setCoach: (value: { mood: Mood; text: string }) => void) {
-  /** Erklärung am Brett: Schritt i, davon schon `shown` Pfeile sichtbar. */
-  const [walk, setWalk] = useState<{ steps: WalkStep[]; i: number; shown: number } | null>(null);
+export function useWalk(stepMs: number | undefined, replayMs: number | undefined, setCoach: (value: { mood: Mood; text: string }) => void) {
+  const [walk, setWalk] = useState<Walk | null>(null);
   /** Markierungen der kurzen Erklärung nach dem Lösen (Pfeile und genannte Felder). */
   const [explainMarks, setExplainMarks] = useState<{ arrows: Arrow[]; focus: string[] } | null>(null);
   const walkOpen = useRef(false);
   const walkTurn = useRef<number | undefined>(undefined);
 
-  /** Schritt i der Erklärung am Brett zeigen: Gambi liest den Teil vor, die Pfeile kommen nacheinander. */
   function endWalk() {
     hush(walkTurn.current);
     walkOpen.current = false;
     setWalk(null);
     setExplainMarks(null);
   }
-  function goWalk(i: number, steps = walk?.steps ?? []) {
+  /**
+   * Schritt i der Erklärung am Brett zeigen. Bei Plänen zieht das Brett zuerst von der gezeigten Stellung (`from`)
+   * dorthin; erklärt wird, wenn die Stellung steht.
+   */
+  function goWalk(i: number, steps = walk?.steps ?? [], from?: Line) {
     const st = steps[i];
     if (!st) { endWalk(); return; }
     walkOpen.current = true;
     setExplainMarks(null);
+    const frames = from && st.line ? wayTo(from, { start: new Chess().fen(), moves: st.line }) : [];
+    if (!frames.length) { arrive(steps, i); return; }
+    const text = wayText(frames);
+    void speak(text);
+    walkTurn.current = voiceTurn();
+    setCoach({ mood: "neutral", text: `${st.title}. ${text}` });
+    setWalk({ steps, i, shown: 0, way: { start: fenOf(from!), last: from!.moves.at(-1), frames, times: wayTimes(frames, replayMs ?? REPLAY_MS), at: -1 } });
+  }
+  /** Die Stellung steht: Gambi liest den Teil vor, die Pfeile kommen nacheinander. */
+  function arrive(steps: WalkStep[], i: number) {
+    const st = steps[i];
     setWalk({ steps, i, shown: reducedMotion() ? st.arrows.length : Math.min(1, st.arrows.length) });
     void speak(st.text);
     walkTurn.current = voiceTurn();
@@ -37,10 +56,25 @@ export function useWalk(stepMs: number | undefined, setCoach: (value: { mood: Mo
   }
 
   useEffect(() => {
-    if (!walk || walk.shown >= walk.steps[walk.i].arrows.length) return;
+    if (!walk?.way) return;
+    const { frames, times, at } = walk.way;
+    // Das letzte Bild steht noch einen Moment, bevor Gambi erklärt.
+    const t = setTimeout(() => {
+      const f = frames[at + 1];
+      if (!f) { arrive(walk.steps, walk.i); return; }
+      if (!f.back) playSound(f.capture ? "capture" : "move");
+      setWalk({ ...walk, way: { ...walk.way!, at: at + 1 } });
+    }, times[at + 1] ?? Math.round((replayMs ?? REPLAY_MS) * 0.6));
+    return () => clearTimeout(t);
+  }, [walk]);
+  /** Weg nicht abwarten: gleich die Plan-Stellung zeigen. */
+  const skipWay = () => { if (walk?.way) arrive(walk.steps, walk.i); };
+
+  useEffect(() => {
+    if (!walk || walk.way || walk.shown >= walk.steps[walk.i].arrows.length) return;
     const t = setTimeout(() => setWalk(w => w && { ...w, shown: w.shown + 1 }), stepMs ?? 900);
     return () => clearTimeout(t);
   }, [walk]);
 
-  return { walk, explainMarks, setExplainMarks, walkOpen, endWalk, goWalk, resetWalk };
+  return { walk, explainMarks, setExplainMarks, walkOpen, endWalk, goWalk, skipWay, resetWalk };
 }
