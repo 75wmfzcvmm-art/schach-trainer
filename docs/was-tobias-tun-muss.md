@@ -32,7 +32,7 @@ Wer in der Rangliste auf einen Namen tippt, sieht dessen Profil (Zahlen und Erru
 ## Sicherheit deiner Zugänge (wichtigster Schutz)
 
 - [ ] **Zwei-Faktor-Anmeldung** einschalten bei: GitHub, Namecheap, Supabase, Yahoo (und später Apple).
-- [ ] **Namecheap:** Domain-Sperre („Registrar Lock“) für zugzy.app einschalten.
+- [x] **Namecheap:** Domain-Sperre („Registrar Lock“) für zugzy.app ist aktiv (bei der .app-Registry geprüft, 13.12.2026).
 - [ ] **Supabase → Authentication → Providers:** Ist „Email“ an? Solange Konten in der App ausgeschaltet sind,
   ausschalten – sonst kann jeder über die Schnittstelle Konten anlegen und Mails verschicken lassen.
 - [ ] **Supabase → Database → Advisors → Security:** einmal laufen lassen und mir die Meldungen zeigen
@@ -41,8 +41,7 @@ Wer in der Rangliste auf einen Namen tippt, sieht dessen Profil (Zahlen und Erru
 
 ## E-Mail
 
-- [ ] **Weiterleitung testen:** Von einer *Nicht-Yahoo*-Adresse eine Mail an support@zugzy.app schicken,
-  15–30 Minuten warten, auch im Spam-Ordner nachsehen.
+- [x] **Weiterleitung getestet:** Mail an support@zugzy.app kommt an (12.12.2026).
 - [ ] **Mail an chess.com** (rechtliche Absicherung der Abfragen): Entwurf liegt in
   [mail-chesscom-entwurf.md](mail-chesscom-entwurf.md). Von deiner Adresse an legal@chess.com schicken.
 
@@ -73,5 +72,5 @@ Wer in der Rangliste auf einen Namen tippt, sieht dessen Profil (Zahlen und Erru
 ## Erledigt
 
 - [x] Website zugzy.app veröffentlicht, HTTPS, Domain bei GitHub bestätigt (12.12.2026)
-- [x] Weiterleitung support@zugzy.app → Yahoo angelegt (12.12.2026, Zustellung noch ungetestet)
+- [x] Weiterleitung support@zugzy.app → Yahoo angelegt (12.12.2026, Zustellung getestet)
 - [x] DMARC- und CAA-Eintrag für zugzy.app (12.12.2026)

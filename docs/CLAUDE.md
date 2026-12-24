@@ -9,6 +9,7 @@ Stand: 2026-12-12.
 | `impressum-vorlage.md` | Wartet auf Adresse |
 | `barrierefreiheit.md` | BFSG-Ausnahme, WCAG-Stand |
 | `mail-chesscom-entwurf.md` | Entwurf an chess.com |
+| `datenschutz-anpassung-entwurf.md` | Entwurf: Datenschutz-Absatz zur Anpassung (Trainingsprotokoll), § 25 TDDDG offen |
 | `datenschutz-profil-entwurf.md` | Entwurf: Datenschutz-Absatz Spielerprofil (21.12.2026), für die Website |
 | `supabase-einrichten.md` | Server-Einrichtung |
 | `karte-website.md` | Zusammenfassung der Website |
