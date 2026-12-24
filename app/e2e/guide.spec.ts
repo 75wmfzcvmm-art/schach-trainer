@@ -5,14 +5,18 @@ import { guideSaved, onboardWithItalian, servePacks, skipGuide } from "./helpers
 test.beforeEach(async ({ page }) => { await servePacks(page); });
 const guide = (page: Page) => page.locator(".anleitung__card");
 
-test("the guide explains Heute step by step and stays away afterwards", async ({ page }) => {
+test("the guide walks through every page step by step and stays away afterwards", async ({ page }) => {
   await onboardWithItalian(page, "keep");
   await expect(guide(page)).toBeVisible();
   const total = Number((await guide(page).locator(".anleitung__top .num").innerText()).split(" ")[2]);
-  expect(total).toBeGreaterThanOrEqual(8);
+  expect(total).toBeGreaterThanOrEqual(25);
+  const chapters = new Set<string>();
   const view = page.viewportSize()!;
   for (let i = 1; i <= total; i++) {
     await expect(guide(page).locator(".anleitung__top .num")).toHaveText(`${i} von ${total}`);
+    chapters.add(await guide(page).locator(".anleitung__chapter").innerText());
+    // Jeder Schritt mit Ziel zeigt seine Stelle wirklich (sonst stünde die Karte nur mittig)
+    if (await guide(page).getAttribute("data-ziel")) await expect(page.locator(".anleitung__hole"), `Schritt ${i}: Stelle fehlt`).toHaveCount(1);
     // Text immer ganz im Bild und nie über der erklärten Stelle; Überspringen in jedem Schritt da
     const card = (await guide(page).boundingBox())!;
     expect(card.y).toBeGreaterThanOrEqual(0);
@@ -25,7 +29,9 @@ test("the guide explains Heute step by step and stays away afterwards", async ({
     }
     await guide(page).getByRole("button", { name: i === total ? "Fertig" : "Weiter" }).click();
   }
+  expect([...chapters]).toEqual(expect.arrayContaining(["Heute", "Training", "Eröffnungen", "Meine Partien", "Fortschritt", "Grundlagen", "Einstellungen"]));
   await guideSaved(page);
+  await expect(page).toHaveURL(/#\/home$/);
   await page.reload();
   await expect(page.getByRole("button", { name: /Training starten/ })).toBeVisible();
   await page.waitForTimeout(500);
@@ -51,12 +57,18 @@ test("people who already use the app see the guide once, can skip it and reopen 
   await expect(guide(page)).toBeVisible();
 });
 
+test("a chapter can be skipped", async ({ page }) => {
+  await onboardWithItalian(page, "keep");
+  await guide(page).getByRole("button", { name: "Kapitel überspringen" }).click();
+  await expect(guide(page).locator(".anleitung__chapter")).toHaveText("Training");
+});
+
 test("taps never reach the app behind the guide", async ({ page }) => {
   await onboardWithItalian(page, "keep");
   await guide(page).getByRole("button", { name: "Weiter" }).click();
   const start = (await page.getByRole("button", { name: /Training starten/, includeHidden: true }).boundingBox())!;
   await page.mouse.click(start.x + 20, start.y + 20);   // Tipp auf die helle Stelle: nur der nächste Schritt
-  await expect(guide(page).getByRole("heading", { name: "So läuft eine Karte" })).toBeVisible();
+  await expect(guide(page).locator(".anleitung__top .num")).toHaveText(/^3 von /);
   await expect(page.locator(".train__head")).toHaveCount(0);
 });
 

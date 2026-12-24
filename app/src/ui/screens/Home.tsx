@@ -31,8 +31,7 @@ import { StorageNotice } from "../components/StorageNotice";
 import { StreakFlame } from "../components/StreakFlame";
 import { Tagesaufgaben } from "../components/Tagesaufgaben";
 import { Truhe } from "../components/Truhe";
-import { Guide } from "../components/Guide";
-import { guideRequested, markGuided, shouldGuide } from "../guide";
+import { guideJourney, guideOpen, guideRequested, shouldGuide } from "../guide";
 import { heuteDran } from "../components/heuteDran";
 import { navigate, openJourney } from "../router";
 import { extraToday, learnMore, moreCount, startTraining } from "../training";
@@ -278,20 +277,18 @@ async function loadHome(): Promise<HomeData> {
 
 export function HomeScreen() {
   const [data, setData] = useState<HomeData | null>(null);
-  const [guide, setGuide] = useState(false);
   // z. B. nach Grundlagen oder neuer Eröffnung
   const feiern = () => { if (sammlung.on) void pruefeErfolge().then(zeigeErfolge).catch(() => undefined); };
-  const closeGuide = () => {
-    guideRequested.value = false;
-    setGuide(false);
-    scrollTo(0, 0);
-    void markGuided().catch(() => undefined).finally(feiern);
-  };
   useEffect(() => {
-    loadHome().then(setData);
-    // Anleitung zuerst, die Feier danach: sonst liegen beide übereinander
-    if (guideRequested.value) setGuide(true);
-    else shouldGuide().catch(() => false).then(on => { if (on) setGuide(true); else feiern(); });
+    // Anleitung erst, wenn „Heute“ steht (sie misst die Stellen); die Feier danach, sonst liegen beide übereinander
+    loadHome().then(d => {
+      setData(d);
+      guideJourney.value = d.active.find(e => e.journey)?.slug;
+      if (guideOpen.value) return;
+      const oeffne = () => setTimeout(() => { guideOpen.value = true; }, 0);   // nach dem Zeichnen von „Heute“
+      if (guideRequested.value) { oeffne(); return; }
+      shouldGuide().catch(() => false).then(on => { if (on) oeffne(); else feiern(); });
+    });
     refreshPacks().then(updated => {
       if (!updated.length) return;
       toast("Neue Karten geladen.");
@@ -311,6 +308,5 @@ export function HomeScreen() {
       onBasics={() => navigate("basics")} onShop={() => navigate("shop")}
       onClaim={claim} onReload={() => void loadHome().then(setData)}
       onBackup={() => downloadBackup().then(() => loadHome().then(setData), e => toast((e as Error).message))} />
-    {guide && <Guide onClose={closeGuide} />}
   </>;
 }

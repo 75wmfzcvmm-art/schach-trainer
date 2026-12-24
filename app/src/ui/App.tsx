@@ -32,6 +32,8 @@ import { lastSummary, lastWays, trainCards, trainDeps } from "./training";
 const loadLastWays = async () => lastWays.value;
 import { sammlung, visibleView } from "./features";
 import { ErfolgFeier } from "./components/ErfolgFeier";
+import { Guide } from "./components/Guide";
+import { closeGuide, guideOpen } from "./guide";
 
 function TrainScreen() {
   const [deps, setDeps] = useState<TrainDeps | null>(null);
@@ -89,7 +91,9 @@ function Shell() {
                 : view === "journey" ? <JourneyScreen />
                   : <HomeScreen />}
       {tabbed && <TabBar current={view} onSelect={navigate} />}
-      {sammlung.on && <ErfolgFeier />}
+      {/* Anleitung über allen Seiten, damit sie sie nacheinander öffnen kann; Feiern erst danach */}
+      {guideOpen.value && <Guide onClose={closeGuide} />}
+      {sammlung.on && !guideOpen.value && <ErfolgFeier />}
       <ToastHost />
     </div>
   );

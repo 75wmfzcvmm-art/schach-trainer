@@ -15,9 +15,9 @@ export const TOUR_VERSION = 2;
 export const INTRO_VERSION = 3;
 /**
  * Klick-Anleitung auf „Heute“ (ui/guide.ts). Hochzählen, wenn sie allen noch einmal gezeigt werden soll.
- * Fassung 1: 23.12.2026.
+ * Fassung 1: 23.12.2026 (nur „Heute“). Fassung 2: 24.12.2026 (durch alle Seiten, in Kapiteln).
  */
-export const GUIDE_VERSION = 1;
+export const GUIDE_VERSION = 2;
 const VERSION = { introSeen: INTRO_VERSION, onboarded: TOUR_VERSION, guideSeen: GUIDE_VERSION } as const;
 type TourKey = keyof typeof VERSION;
 

@@ -23,7 +23,7 @@ const titel = () => screen.getByRole("dialog").querySelector("h2")!.textContent;
 const durchklicken = (onClose: () => void) => {
   render(<Guide onClose={onClose} />);
   const seen: (string | null)[] = [];
-  for (let n = 0; n < 20; n++) {
+  for (let n = 0; n < 80; n++) {
     seen.push(titel());
     const fertig = screen.queryByRole("button", { name: "Fertig" });
     if (fertig) { fireEvent.click(fertig); break; }
@@ -40,11 +40,11 @@ test("everyone sees the guide once, also people who already have openings", asyn
   expect(await shouldGuide()).toBe(false);
 });
 
-test("the guide walks through everything that is visible on Heute", () => {
+test("the guide walks through every page of the app", () => {
   seite(home);
   const close = vi.fn();
   const seen = durchklicken(close);
-  expect(seen).toEqual(expect.arrayContaining(["Dein Training", "So läuft eine Karte", "Karten in Folge", "Fortschritt & Sammlung", "Deine Tage", "Blitze und Shop", "Grundlagen", "Dein Weg", "Eröffnungen", "Meine Partien", "Einstellungen"]));
+  expect(seen).toEqual(expect.arrayContaining(["Dein Training", "So läuft eine Karte", "Karten in Folge", "Fortschritt & Sammlung", "Deine Tage", "Blitze und Shop", "Grundlagen", "Dein Weg", "Das Menü", "Warum?", "Runde geschafft", "Eröffnung suchen", "Meine Partien", "Deine Zahlen", "Sammelalbum", "Skins", "Lernplan", "Kartentypen", "Hilfe"]));
   expect(seen.filter(t => t === "Dein Weg")).toHaveLength(1);
   expect(close).toHaveBeenCalledTimes(1);
 });
@@ -73,4 +73,14 @@ test("skipping and Escape close it in any step, back goes one step back", () => 
 
 test("the guide says nothing about hidden extras", () => {
   expect(GUIDE_STEPS.map(s => s.title + s.text).join(" ")).not.toMatch(/Truhe|Geschenk|Tagesaufgabe|Wochenrückblick/);
+});
+
+test("every page of the app has its own chapter in the guide", () => {
+  // Training und Rundenende erklärt das Kapitel „Training“ ohne echte Runde; Bausteine nur in der Entwicklung; Herausforderung gehört zu den Extras
+  const ausnahmen = ["train", "done", "kit", "challenge"];
+  const pages = ["home", "openings", "analyse", "ranking", "settings", "progress", "basics", "journey", "shop", "album"];
+  const shown = new Set(GUIDE_STEPS.map(s => s.view ?? "home"));
+  for (const p of pages) expect(shown, p).toContain(p);
+  expect(GUIDE_STEPS.some(s => ausnahmen.includes(s.view ?? ""))).toBe(false);
+  expect(GUIDE_STEPS.filter(s => s.chapter === "Training").map(s => s.title)).toEqual(expect.arrayContaining(["So läuft eine Karte", "Warum?", "Runde geschafft"]));
 });

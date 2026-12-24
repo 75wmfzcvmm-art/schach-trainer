@@ -66,7 +66,7 @@ export function SettingsScreen() {
       <h1 class="title-xl">Einstellungen</h1>
       <AccountPanel />
 
-      <section class="stack stack--sm">
+      <section class="stack stack--sm" data-guide="set-lernplan">
         <h2 class="section-title">Lernplan</h2>
         <div class="panel settings-group">
           <div class="setting setting--column">
@@ -85,7 +85,7 @@ export function SettingsScreen() {
         </div>
       </section>
 
-      <section class="stack stack--sm">
+      <section class="stack stack--sm" data-guide="set-training">
         <h2 class="section-title">Training</h2>
         <div class="panel settings-group">
           <Stepper label="Tagesziel" value={s.dailyGoal} min={LIMITS.dailyGoal[0]} max={LIMITS.dailyGoal[1]} step={5} format={v => `${v} Karten`} onChange={v => update({ dailyGoal: v })} />
@@ -104,14 +104,14 @@ export function SettingsScreen() {
         </div>
       </section>
 
-      <section class="stack stack--sm">
+      <section class="stack stack--sm" data-guide="set-typen">
         <h2 class="section-title">Kartentypen</h2>
         <div class="panel settings-group">
           {TYPES.map(t => <Switch label={TYPE_LABEL[t]} checked={s.types.includes(t)} onChange={v => toggleType(t, v)} />)}
         </div>
       </section>
 
-      <section class="stack stack--sm">
+      <section class="stack stack--sm" data-guide="set-chesscom">
         <h2 class="section-title">chess.com</h2>
         <div class="panel settings-group">
           <div class="field setting setting--column">
@@ -125,7 +125,7 @@ export function SettingsScreen() {
         </div>
       </section>
 
-      <section class="stack stack--sm">
+      <section class="stack stack--sm" data-guide="set-daten">
         <h2 class="section-title">Daten</h2>
         <div class="panel stack">
           <div class="row storage">
@@ -146,7 +146,7 @@ export function SettingsScreen() {
         </div>
       </section>
 
-      <section class="stack stack--sm">
+      <section class="stack stack--sm" data-guide="set-hilfe">
         <h2 class="section-title">Hilfe & Kontakt</h2>
         <div class="panel stack">
           <Button icon={<Compass />} block onClick={openGuide}>Anleitung ansehen</Button>
