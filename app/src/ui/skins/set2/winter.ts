@@ -1,5 +1,5 @@
 /* Team „Winter“ */
-import { FORM, SPITZEN, type Zeichnung, type Kit } from "./kit";
+import { FORM, SPITZEN, type Kit, type Zeichnung } from "./kit";
 
 const flocke = (k: Kit, x: number, y: number, r: number, rand?: string) => {
   const d = [0, 60, 120].map(w => { const a = (w + 90) * Math.PI / 180, dx = +(Math.cos(a) * r).toFixed(2), dy = +(Math.sin(a) * r).toFixed(2); return `M${x - dx} ${y - dy}L${x + dx} ${y + dy}`; }).join("");
@@ -32,7 +32,7 @@ export const WINTER = {
       k.f("M22.5 6L33.5 15.5Q22.5 12.5 11.5 15.5z", k.c("#3cb36a"), { w: 1 }) +
       k.f("M22.5 3L29.5 10.5Q22.5 8.5 15.5 10.5z", gr, { w: 1 }) +
       k.o(19.5, 11.8, 1.6, rot, .9) + k.o(14.5, 17.3, 1.7, go, .9) + k.o(20.5, 16.3, 1.7, k.c("#3aa0e8"), .9) + k.o(30.5, 17.3, 1.7, rot, .9) +
-      k.l("M30 9.5L25 15.5", 2.7, k.ink) +
+      k.kerbe() +
       k.f("M22.5 1.4l1.5 2.9 3.2.5-2.3 2.3.5 3.2-2.9-1.5-2.9 1.5.5-3.2-2.3-2.3 3.2-.5z", go, { w: 1.2, x: -.8, y: -.8 }) +
       k.f("M22.5 29.5L15 26.8v5.8zM22.5 29.5L30 26.8v5.8z", rot, { w: 1.3, x: -1 }) + k.o(22.5, 29.5, 2, rot, 1.2);
   },

@@ -54,9 +54,9 @@ test("SkinArt zeichnet beim Neuzeichnen nicht neu, bei anderem Skin schon", () =
   expect(container.querySelector("svg")).not.toBe(svg);
 });
 
-test.skipIf(!existsSync(`${FIGUREN}set2.js`))("Ausgabe und Namen entsprechen dem Entwurf", () => {
+test.skipIf(!existsSync(`${FIGUREN}skins-2d/baukasten.js`))("Ausgabe und Namen entsprechen dem Entwurf", () => {
   const teams = ["burg", "zauber", "meer", "weltall", "winter", "wiese", "backstube", "stadt"];
-  const code = ["set2", ...teams.map(t => `set2-${t}`)].map(f => readFileSync(`${FIGUREN}${f}.js`, "utf8")).join("\n");
+  const code = ["eigene-figuren", "skins-2d/baukasten", ...teams.map(t => `skins-2d/${t}`)].map(f => readFileSync(`${FIGUREN}${f}.js`, "utf8")).join("\n");
   const ref = new Function(`${code}\nreturn { SKINS2, zeichne };`)() as {
     SKINS2: { id: string; name: string; role: string }[]; zeichne: (s: unknown, side: string) => string;
   };

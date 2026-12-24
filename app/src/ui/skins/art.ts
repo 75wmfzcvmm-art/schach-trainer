@@ -1,4 +1,4 @@
-/* Figuren-Skins als SVG-Text (Raster 45 × 45): „Set 2“, 47 Skins in Teams. Zeichnungen in set2/, Entwurf in docs/produkt/figuren/. */
+/* Figuren-Skins als SVG-Text (Raster 45 × 45): 47 Skins in Teams, im Stil der eigenen Figuren. Zeichnungen in set2/, Entwurf in docs/produkt/figuren/skins-2d/. */
 import type { Side } from "../../core/types";
 import { BACKSTUBE } from "./set2/backstube";
 import { BURG } from "./set2/burg";

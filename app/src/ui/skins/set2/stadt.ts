@@ -15,8 +15,7 @@ export const STADT = {
   "pawn-detektiv": k => {
     const mantel = k.c("#d6b06c"), kragen = k.c("#b78a48"), braun = k.c("#2f7f73"), karo = k.c("#8fd0b8"), go = k.c("#ffc83d");
     const muster = k.l("M13 0v20M18 0v20M23 0v20M28 0v20M33 0v20M0 5.5h45M0 10.5h45", 1.1, karo);
-    return k.bauer(mantel) + k.f("M16 24.5l6.5 6-5.5 2.5-3-5.5zM29 24.5l-6.5 6 5.5 2.5 3-5.5z", kragen, { w: 1.2 }) +
-      k.l("M14 34h17", 2.2, braun) +
+    return k.bauer(mantel, { in: k.p("M15 26L22.5 33 30 26V22H15z", kragen) + k.p("M19.8 26L22.5 30.3 25.2 26z", "#fffaf0") + k.p("M8 33.7H37V36H8z", braun) }) +
       k.gesicht(22.5, 18.5, { mund: "" }) + k.l("M18.6 22.3q1.2 1.2 2.4 0", 1, k.eye) +
       k.f("M12.5 13C12.5 1.5 32.5 1.5 32.5 13Q22.5 10.5 12.5 13z", braun, { in: muster }) +
       k.f("M14 9.5C10 9.5 6 11 4.5 14.5q5.5 0 11.5-1.5z", braun) + k.f("M31 9.5c4 0 8 1.5 9.5 5q-5.5 0-11.5-1.5z", braun) +

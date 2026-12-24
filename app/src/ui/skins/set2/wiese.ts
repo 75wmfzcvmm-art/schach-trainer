@@ -1,5 +1,5 @@
 /* Team „Blumenwiese“ */
-import { FORM, SPITZEN, type Zeichnung, type Kit } from "./kit";
+import { FORM, SPITZEN, type Kit, type Zeichnung } from "./kit";
 
 /* Blüte als ein Kranz aus Blättern mit Mitte */
 const bluete = (k: Kit, x: number, y: number, r: number, farbe: string, mitte = "#ffd23f", n = 5) => {
@@ -34,7 +34,7 @@ export const WIESE = {
     const fluegel = (x: number, y: number, w: number, rx: number, ry: number) => `<g transform="rotate(${w} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#aee3fb" fill-opacity=".88" ${k.str(1.4)}/>${k.glanz(`M${x - rx * .55} ${y - ry * .2}q${rx * .2}-${ry * .5} ${rx * .7}-${ry * .55}`, 1.2, .95)}</g>`;
     return fluegel(9, 22.5, 35, 8, 5) + fluegel(36, 22.5, -35, 8, 5) + fluegel(9.5, 31, -5, 6, 3.6) + fluegel(35.5, 31, 5, 6, 3.6) +
       k.laeufer(ge, { in: k.p("M0 29.3H45V32.5H0z", sw) + k.p("M0 35H45V38H0z", sw) }) +
-      k.l("M18.5 8.5Q15.5 2.8 11 4M25.8 7.8Q29.5 2.8 34 4", 1.5, k.ink) + k.o(10.5, 4.2, 2, sw) + k.o(34.5, 4.2, 2, sw) +
+      k.l("M18.5 8.5Q15.5 2.8 11 4M25.8 7.8Q29.5 2.8 34 4", 1.6, k.ink) + k.o(10.5, 4.2, 2, sw) + k.o(34.5, 4.2, 2, sw) +
       k.koerper(FORM.mitra) + k.gesicht(22.5, 21.3) +
       k.f("M22.5 5.5c5.6 3.8 8.9 7.7 10 11.5Q22.5 13.5 12.5 17c1.1-3.8 4.4-7.7 10-11.5z", ge, { in: k.p("M8 0H37V8.2Q22.5 7 8 8.2z", sw) + k.p("M8 14Q22.5 12 37 14v5Q22.5 17 8 19z", sw) }) +
       k.kerbe() + k.o(22.5, 4.8, 2.5, ge);
@@ -46,7 +46,7 @@ export const WIESE = {
       k.f(FORM.zinnen, k.body, { tief: k.hell ? .13 : .3, in: k.p("M0 14H45V22H0z", holz) + k.l("M0 14H45", 1.1, k.ink) + k.l("M12.4 9.5v4.5M22.5 9.5v4.5M32.6 9.5v4.5", 1.1, holz) }) +
       k.gesicht(22.5, 23.3) +
       k.f("M15 36.3v-4.5a3.3 3.3 0 0 1 6.6 0v4.5z", holz, { w: 1.3 }) + k.o(19.8, 33.3, .7, k.c("#ffd257"), 0) +
-      k.l("M25.8 37.5L27 26M31 37.5L30.8 26M26.2 34h4.7M26.5 31h4.3M26.8 28h4", 1.4, k.hell ? dunkel : k.c("#d99a55")) +
+      k.l("M25.8 37.5L27 26M31 37.5L30.8 26M26.2 34h4.7M26.5 31h4.3M26.8 28h4", 1.6, k.hell ? dunkel : k.c("#d99a55")) +
       k.f("M7.5 13.5c2.5-2.5 5.5-1 5.5 1 2.5-.5 3.5 2.5 1.5 3.8 0 2.5-3.5 3-4.5 1-2.5 1.5-5.5-.5-4.5-2.8-1-1.5 0-3 2-3z", b, { w: 1.3 }) +
       k.f("M37.5 13c-2.5-2.5-5.5-1-5.5 1.2-2.5-.3-3.2 2.5-1.5 3.8.5 2.2 3.5 2.5 4.5.8 2.5 1.2 5-.8 4-2.8 1-1.5-.3-3.2-1.5-3z", b, { w: 1.3 }) +
       bluete(k, 10.5, 16, 2.2, k.c("#f0609a"));

@@ -5,7 +5,7 @@ export const WELTALL = {
   "pawn-astronaut": k => {
     const anzug = k.c("#f3f5fa"), or = k.c("#ff8a1f"), blau = k.c("#6fd0fa");
     return k.f(FORM.bauerLeib, anzug, { in: k.p("M8 32.3H37V40H8z", or) + k.p("M15 24h15v4H15z", or) }) + k.sockel() +
-      k.f("M18.6 28.2h7.8v5.6h-7.8z", k.c("#8fa0bd"), { w: 1.2 }) + k.o(20.8, 31, 1.2, k.c("#e2413a"), 0) + k.o(24.2, 31, 1.2, k.c("#4fd06a"), 0) +
+      k.f("M19.3 29h6.4v4.6h-6.4z", k.c("#8fa0bd"), { w: 1.1 }) + k.o(21.1, 31.3, 1, k.c("#e2413a"), 0) + k.o(23.9, 31.3, 1, k.c("#4fd06a"), 0) +
       k.f("M22.5 2.8a12.2 12.2 0 1 1 0 24.4a12.2 12.2 0 1 1 0-24.4z", anzug) +
       k.f("M22.5 6a9.4 9.2 0 1 1 0 18.4a9.4 9.2 0 1 1 0-18.4z", blau, { w: 1.3 }) +
       k.koerper("M22.5 8.8a7.2 7 0 1 1 0 14a7.2 7 0 1 1 0-14z", { w: 1, x: -1, y: -.8 }) +

@@ -1,5 +1,5 @@
 /* Team „Zauberwald“ */
-import { FORM, type Zeichnung } from "./kit";
+import { FORM, SPITZEN, type Zeichnung } from "./kit";
 
 export const ZAUBER = {
   "pawn-lehrling": k => {
@@ -33,16 +33,15 @@ export const ZAUBER = {
       k.f("M19 36.3v-4.3q3.5-5 7 0v4.3z", vi, { w: 1.3 }) + k.p("M20.8 35.8v-3.3q1.7-2.6 3.4 0v3.3z", li) +
       `<g transform="rotate(-4 22.5 17)">` + kristall(12.4, vi, 1.5, -1) + kristall(22.5, tq, .8, .3) + kristall(32.6, vi, 2, 1) +
       k.f(FORM.zinnen, k.body, { tief: k.hell ? .13 : .3, in: k.p("M8 15.5L37 13v8H8z", vi) }) +
-      `<circle cx="22.5" cy="13" r="5" fill="#e6b8ff" fill-opacity=".4"/>` +
       k.f("M19.5 15.5v-3.5q3-4.5 6 0v3.5z", li, { w: 1.3 }) + k.l("M22.5 10v5.5", .9, "#5b2f96") + `</g>` +
       pilz(11.5, 33.5, 4.2) + pilz(34.5, 35.5, 3);
   },
   "queen-zauberin": k => {
     const vi = k.c("#8a4fd0"), go = k.c("#ffc83d"), pink = k.c("#ff77b7");
     const stern5 = (x: number, y: number, r: number) => "M" + Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .5 : r; return `${(x + q * Math.cos(a)).toFixed(2)} ${(y + q * Math.sin(a)).toFixed(2)}`; }).join("L") + "z";
-    return k.kopfK() + k.gesicht(22.5, 29.5, { g: 4.3 }) + [[5.6, 11.5], [13.8, 8], [22.5, 5.6], [31.2, 8], [39.4, 11.5]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#ffe680" fill-opacity=".35"/>`).join("") + k.f(FORM.krone, vi) +
+    return k.kopfK() + k.gesicht(22.5, 29.5, { g: 4.3 }) + k.f(FORM.krone, vi) +
       k.f("M9 23Q22.5 19 36 23l-1 3.5Q22.5 23 10 26.5z", go, { w: 1.3 }) +
-      [[5.6, 11.5], [13.8, 8], [22.5, 5.6], [31.2, 8], [39.4, 11.5]].map(([x, y]) => k.f(stern5(x, y, 4.4), go, { w: 1.1, tief: .12 })).join("") +
+      SPITZEN.map(([x, y]) => k.f(stern5(x, y, 4.4), go, { w: 1.1, tief: .12 })).join("") +
       k.f("M22.5 13.5l4.3 5.3-4.3 6.2-4.3-6.2z", pink, { w: 1.3 }) + k.glanz("M20.2 18.5l2-2.5", 1.2);
   },
   "king-drache": k => {
