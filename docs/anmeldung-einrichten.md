@@ -7,7 +7,7 @@ Schlüssel und Passwörter gibst nur du ein, direkt auf den Seiten. Nie in Datei
 
 ## 1. Supabase (15 Minuten)
 
-- [ ] **SQL Editor:** diese drei Dateien aus dem Ordner `supabase/` nacheinander einfügen und **Run** drücken: `sicherheit.sql`, `melden.sql`, `account.sql`. Jedes Mal muss „Success“ kommen. (Schon gemacht? Dann überspringen.)
+- [ ] **SQL Editor:** `supabase/account.sql` noch einmal einfügen und **Run** drücken. Es muss „Success“ kommen. (Korrektur vom 26.12., die anderen Dateien sind schon live.)
 - [ ] **Authentication → Sign In / Providers → Email:** an. „Confirm email“ **an lassen**. „Email OTP expiration“: `600`. „Email OTP length“: `6`.
 - [ ] Auf derselben Seite **aus**: „Allow anonymous sign-ins“ und „Allow manual linking“.
 - [ ] **Authentication → URL Configuration:**

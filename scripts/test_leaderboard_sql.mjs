@@ -370,7 +370,7 @@ const alsFails = (jwt, sql, params, msg) => assert.rejects(als(jwt, sql, params)
 const warte = () => db.query("update public.acct_progress set updated_at = now() - interval '1 minute'");
 const save = (jwt, data, rev) => als(jwt, "select public.acct_save($1, $2) as r", [JSON.stringify(data), rev]);
 const ladeStand = (jwt, rev = 0) => als(jwt, "select public.acct_load($1) as r", [rev]);
-const ALLE = [["acct_start(true)"], ["acct_me()"], ["acct_register('Neuling', true)"], ["acct_claim(gen_random_uuid(), 'x')"], ["acct_load(0)"], ["acct_save('{}'::jsonb, 0)"], ["acct_delete()"]].flat();
+const ALLE = [["acct_start(true)"], ["acct_me()"], ["acct_register('Neuling', true)"], ["acct_claim(gen_random_uuid(), 'x')"], ["acct_load(0)"], ["acct_save('{}'::jsonb, 0)"], ["acct_logout_all()"], ["acct_delete()"]].flat();
 
 const p1 = await person(), p2 = await person({}, "oauth");
 // Ohne Anmeldung geht keine Funktion, auch nicht mit dem öffentlichen Schlüssel
@@ -387,6 +387,7 @@ for (const t of ["acct_users", "acct_progress", "lb_players", "lb_secret", "lb_n
   await alsFails(p1, `delete from public.${t}`, [], "permission denied");
 }
 await alsFails(p1, "select public.acct_uid()", [], "permission denied");
+await alsFails(p1, "select public.acct_lock()", [], "permission denied");
 await alsFails(p1, "select public.acct_token_hook('{}'::jsonb)", [], "permission denied");
 await alsFails(p1, "select public.lb_moderate('Boeser', false, null)", [], "permission denied");
 // Erst das Alter bestätigen, dann speichern
@@ -432,6 +433,31 @@ const p3 = await person();
 await alsFails(p3, "select public.acct_claim($1, $2)", [frei.id, frei.secret], "age_required");
 await als(p3, "select public.acct_start(true)");
 await alsFails(p3, "select public.acct_claim($1, $2)", [frei.id, frei.secret], "player_taken");
+// Auf allen Geräten abmelden: alle Sitzungen und die Geheimkennung enden zusammen, der Name bleibt, andere merken nichts
+const p4 = await person(), p4b = { ...p4, session_id: await uuid() };
+await db.query("insert into auth.sessions values ($1, $2)", [p4b.session_id, p4.sub]);
+await als(p4, "select public.acct_start(true)");
+const k4 = await als(p4b, "select public.acct_register('Verloren', true) as r");
+assert.ok(!(await als(p4, "select public.acct_logout_all() as r")), "gibt keine Geheimkennung heraus");
+for (const jwt of [p4, p4b]) for (const f of ["acct_me()", "acct_load(0)", "acct_logout_all()"]) await alsFails(jwt, `select public.${f}`, [], "not_signed_in");
+await fails("select public.lb_rename($1, $2, 'Diebstahl')", [k4.id, k4.secret], "not_allowed");
+assert.equal((await db.query("select name from public.lb_players where id = $1", [k4.id])).rows[0].name, "Verloren");
+assert.equal((await als(p2, "select public.acct_me() as r")).name, "Geraetename");
+// Was eine Geheimkennung ausgibt oder ändert, wartet je Person aufeinander, und zwar vor der Prüfung der Sitzung.
+// Sonst holt sich ein anderes Gerät genau während des Abmeldens noch eine neue.
+const person5 = await person();
+await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify(person5)]);
+for (const f of ["acct_me()", "acct_register('Sperrtest', true)", "acct_logout_all()"]) {
+  await db.transaction(async tx => {
+    await tx.query(`select public.${f}`);
+    assert.ok((await tx.query("select 1 from pg_locks where locktype = 'advisory'")).rows.length > 0, `${f} sperrt`);
+  });
+}
+await db.query("select set_config('request.jwt.claims', '', false)");
+for (const f of ["acct_me", "acct_register", "acct_claim", "acct_logout_all"]) {
+  const src = (await db.query("select prosrc from pg_proc where proname = $1", [f])).rows[0].prosrc;
+  assert.ok(src.includes("acct_lock()") && !src.includes("acct_uid()"), `${f} sperrt vor der Prüfung`);
+}
 // Löschen: alles weg, sofort; andere bleiben
 await als(p1, "select public.acct_delete()");
 await alsFails(p1, "select public.acct_load(0)", [], "not_signed_in");

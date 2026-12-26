@@ -48,6 +48,25 @@ test("a second name on this device can still be deleted, and comes back after si
   expect(s.players.map(p => p.name)).toEqual(["Konto"]);
 });
 
+test("deleting a former name that is already gone never touches the account's own entry", async () => {
+  await signIn(); await registerAccountName("Konto"); await signOut();
+  await registerName("Lokal"); await signIn();
+  s.players = s.players.filter(p => p.name !== "Lokal");   // auf einem anderen Weg schon gelöscht
+  await removeOldPlayer();
+  expect(s.players.map(p => p.name)).toEqual(["Konto"]);
+  expect((await getPlayer())?.name).toBe("Konto");
+  expect(await oldPlayer()).toBeFalsy();
+});
+
+test("signing out everywhere ends sessions and leaderboard key in one step", async () => {
+  await signIn(); await registerAccountName("Tobias");
+  const key = s.players[0].secret, from = s.calls.length;
+  await signOut(true);
+  expect(s.calls.slice(from).map(c => c.path)).toEqual(["/rest/v1/rpc/acct_logout_all"]);   // dazwischen kann sich kein anderes Gerät einen neuen Schlüssel holen
+  expect(s.players[0].secret).not.toBe(key);
+  expect(s.auth.sessions.size).toBe(0);
+});
+
 test("a name that belongs to another account stays there and is not handed over", async () => {
   await registerName("Tobias");
   s.players[0].user = "jemand-anderes";

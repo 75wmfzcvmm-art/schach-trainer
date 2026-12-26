@@ -28,6 +28,7 @@ export function fakeServer() {
           case "acct_claim": { if (!server.started.has(uid)) fail("age_required"); if (mine) fail("already_has_player"); const p = server.players.find(x => x.id === b.p_id && x.secret === b.p_secret); if (!p) return fail("not_allowed"); if (p.user) fail("player_taken"); p.user = uid; return { id: p.id, name: p.name }; }
           case "acct_load": return !saved ? null : saved.rev === b.p_rev ? { rev: saved.rev } : { rev: saved.rev, data: structuredClone(saved.data) };
           case "acct_save": if ((saved?.rev ?? 0) !== b.p_rev) fail("conflict"); if ("player" in (b.p_data as object)) fail("progress_invalid"); server.progress.set(uid, { data: structuredClone(b.p_data), rev: Number(b.p_rev) + 1 }); return Number(b.p_rev) + 1;
+          case "acct_logout_all": if (mine) mine.secret = randomUUID(); for (const x of [...auth.sessions.values()]) if (x.user.id === uid) auth.sessions.delete(x.id); return null;
           case "acct_delete": server.players = server.players.filter(p => p.user !== uid); server.progress.delete(uid); for (const s of [...auth.sessions.values()]) if (s.user.id === uid) auth.sessions.delete(s.id); return null;
         }
       }

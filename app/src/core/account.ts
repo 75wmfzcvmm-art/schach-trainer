@@ -115,12 +115,12 @@ export async function accountPlayer(): Promise<Player | null> {
 export async function signOut(everywhere = false): Promise<void> {
   const s = await storedSession();
   if (!s) return;
-  const out = async () => {
-    if (everywhere) await accountRpc("acct_me", {}, s.userId);
+  const here = async () => {
     const now = await getValidSession();
-    if (now?.userId === s.userId) await api(`/auth/v1/logout?scope=${everywhere ? "global" : "local"}`, { auth: now.access });
+    if (now?.userId === s.userId) await api("/auth/v1/logout?scope=local", { auth: now.access });
   };
-  if (everywhere) await out(); else await out().catch(() => undefined);
+  // Überall: Sitzungen und Ranglisten-Kennung enden auf dem Server in einem Schritt, sonst holt sich ein anderes Gerät dazwischen eine neue.
+  if (everywhere) await accountRpc("acct_logout_all", {}, s.userId); else await here().catch(() => undefined);
   await forget(s);
 }
 

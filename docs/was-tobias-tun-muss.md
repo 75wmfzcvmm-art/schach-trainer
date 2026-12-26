@@ -4,9 +4,8 @@ Stand 26.12.2026. Von oben nach unten abarbeiten. Keine Rechtsberatung.
 
 ## 1. Heute (15 Minuten)
 
-- [ ] **Supabase:** SQL Editor → New query → diese drei Dateien aus `supabase/` nacheinander einfügen und **Run**: `sicherheit.sql`, `melden.sql`, `account.sql`. Erwartet: jedes Mal „Success“.
-- [ ] **Website hochladen:** GitHub Desktop → *zugzy-website* → „Push origin“. Eilig: Die Spielerprofile sind schon live, stehen aber noch nicht in der Datenschutzerklärung. Kurz gegenlesen: Es sind Zusagen in deinem Namen.
-- [ ] **Danach die App hochladen:** GitHub Desktop → *schach-trainer* → „Push origin“. (Vorher muss committet sein, das mache ich auf dein Wort.) Die Anmeldung bleibt dabei noch unsichtbar.
+- [ ] **Supabase:** SQL Editor → New query → `supabase/account.sql` noch einmal einfügen → **Run**. Erwartet: „Success“. (Korrektur vom 26.12.)
+- [ ] **Danach die App hochladen:** GitHub Desktop → *schach-trainer* → „Push origin“.
 - [ ] **Apple-Developer-Konto** bestellen: developer.apple.com/programs, 99 € im Jahr. Die Freischaltung kann einige Tage dauern.
 
 ## 1b. Anmelden mit E-Mail, Google und Apple
@@ -54,7 +53,8 @@ Stand 26.12.2026. Von oben nach unten abarbeiten. Keine Rechtsberatung.
 
 ## Erledigt
 
-- [x] Supabase: `sicherheit.sql`, `liga.sql`, `profil.sql` sind live (geprüft 25.12.2026). `sicherheit.sql` gibt es seitdem neu, siehe Punkt 1
+- [x] Supabase: `sicherheit.sql`, `liga.sql`, `profil.sql`, `melden.sql`, `account.sql` sind live, alles von außen gesperrt (geprüft 26.12.2026)
+- [x] Website und App hochgeladen (26.12.2026)
 - [x] Supabase-Sicherheitsbericht geprüft (25.12.2026): Tabellen von außen gesperrt, eine Kleinigkeit behebt `melden.sql`
 - [x] ElevenLabs: Plan „Creator“ ist aktiv (geprüft 25.12.2026)
 - [x] Entschieden: eigene Rangliste, Stockfish bleibt

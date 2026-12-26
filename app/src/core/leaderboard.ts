@@ -155,20 +155,20 @@ export async function renameMe(name: string): Promise<void> {
 }
 
 /** Eintrag löschen. „not_allowed“: Den Eintrag gibt es mit dieser Kennung nicht mehr, dann reicht das Vergessen im Gerät. */
-const removeEntry = (p: Player) => rpc("lb_remove", { p_id: p.id, p_secret: p.secret }).catch(e => { if ((e as Error).message !== "not_allowed") throw e; });
+const removeEntry = (p: Player, call: typeof rpc) => call("lb_remove", { p_id: p.id, p_secret: p.secret }).catch(e => { if ((e as Error).message !== "not_allowed") throw e; });
 
 /** Früherer Name dieses Geräts, der beim Anmelden durch den Namen des Kontos ersetzt wurde. */
 export const oldPlayer = () => getMeta<Player | null>("lbOld");
 export async function removeOldPlayer(): Promise<void> {
   const old = await oldPlayer();
-  if (old) await removeEntry(old);
+  if (old) await removeEntry(old, rpcOnce);   // nicht über rpc: Dessen zweiter Versuch gilt dem heutigen Eintrag und würde diesen löschen
   await putMeta("lbOld", null);
 }
 
 export async function removeMe(): Promise<void> {
   const me = await getPlayer();
   if (!me) return;
-  await removeEntry(me);
+  await removeEntry(me, rpc);
   await putMeta("player", null);
   await putMeta("lbAge16", false);
   await putMeta("lbBlitzeSent", 0);

@@ -33,6 +33,15 @@ begin
   return v_uid;
 end $$;
 
+-- Wie acct_uid, aber Aufrufe derselben Person warten aufeinander, und erst danach wird die Sitzung geprüft.
+-- Für alles, was eine Geheimkennung ausgibt: Sonst holt sich ein anderes Gerät genau während „überall abmelden“ noch eine neue.
+create or replace function public.acct_lock() returns uuid
+language plpgsql volatile security definer set search_path = '' as $$
+begin
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('zugzy_konto:' || auth.uid()::text, 0));
+  return public.acct_uid();
+end $$;
+
 create table if not exists public.acct_users (
   user_id uuid primary key references auth.users(id) on delete cascade,
   age_confirmed_at timestamptz not null default now()
@@ -60,7 +69,7 @@ end $$;
 create or replace function public.acct_me() returns json
 language plpgsql volatile security definer set search_path = public, extensions as $$
 declare
-  v_uid uuid := acct_uid();
+  v_uid uuid := acct_lock();
   v_id uuid;
   v_name text;
   v_secret text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
@@ -74,7 +83,7 @@ end $$;
 create or replace function public.acct_register(p_name text, p_age16 boolean default false) returns json
 language plpgsql volatile security definer set search_path = public, extensions as $$
 declare
-  v_uid uuid := acct_uid();
+  v_uid uuid := acct_lock();
   v_secret text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
   v_id uuid;
 begin
@@ -96,7 +105,7 @@ end $$;
 create or replace function public.acct_claim(p_id uuid, p_secret text) returns json
 language plpgsql volatile security definer set search_path = public, extensions as $$
 declare
-  v_uid uuid := acct_uid();
+  v_uid uuid := acct_lock();
   v_name text;
 begin
   if not exists (select 1 from acct_users where user_id = v_uid) then raise exception 'age_required'; end if;
@@ -140,6 +149,16 @@ begin
   return v_rev;
 end $$;
 
+-- Auf allen Geräten abmelden: Alle Sitzungen und die Geheimkennung der Rangliste enden zusammen. Die neue Kennung erfährt niemand;
+-- wer sich wieder anmeldet, bekommt über acct_me eine eigene.
+create or replace function public.acct_logout_all() returns void
+language plpgsql volatile security definer set search_path = public, extensions as $$
+declare v_uid uuid := acct_lock();
+begin
+  delete from auth.sessions where user_id = v_uid;
+  update lb_players set secret_hash = lb_hash(replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '')) where user_id = v_uid;
+end $$;
+
 -- Konto löschen: Zugang, Sitzungen, Lernstand und verbundener Ranglisten-Eintrag, sofort und endgültig.
 create or replace function public.acct_delete() returns void
 language plpgsql volatile security definer set search_path = public as $$
@@ -159,10 +178,10 @@ begin
   return event;
 end $$;
 
-revoke all on function public.acct_uid(), public.acct_start(boolean), public.acct_me(), public.acct_register(text, boolean),
+revoke all on function public.acct_uid(), public.acct_lock(), public.acct_logout_all(), public.acct_start(boolean), public.acct_me(), public.acct_register(text, boolean),
   public.acct_claim(uuid, text), public.acct_load(bigint), public.acct_save(jsonb, bigint), public.acct_delete(),
   public.acct_token_hook(jsonb) from public, anon, authenticated;
-grant execute on function public.acct_start(boolean), public.acct_me(), public.acct_register(text, boolean),
+grant execute on function public.acct_logout_all(), public.acct_start(boolean), public.acct_me(), public.acct_register(text, boolean),
   public.acct_claim(uuid, text), public.acct_load(bigint), public.acct_save(jsonb, bigint), public.acct_delete() to authenticated;
 grant usage on schema public to supabase_auth_admin;
 grant execute on function public.acct_token_hook(jsonb) to supabase_auth_admin;
