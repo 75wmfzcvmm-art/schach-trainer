@@ -24,6 +24,11 @@ const env = loadEnv("ios", APP, "VITE_");
 if (!process.argv.includes("--ohne-rangliste") && !(env.VITE_SUPABASE_URL && env.VITE_SUPABASE_ANON_KEY)) {
   stop("In app/.env.ios.local fehlen VITE_SUPABASE_URL und VITE_SUPABASE_ANON_KEY. Siehe docs/app-store-hochladen.md.");
 }
+// Apple-Richtlinie 4.8: Wer Google anbietet, muss auch „Mit Apple anmelden“ anbieten.
+const accounts = (env.VITE_ACCOUNTS ?? "").split(",").map(s => s.trim()).filter(Boolean);
+if (accounts.some(a => !["email", "google", "apple"].includes(a))) stop("VITE_ACCOUNTS darf nur email, google und apple enthalten.");
+if (accounts.includes("google") && !accounts.includes("apple")) stop("Google geht auf dem iPhone nur zusammen mit Apple: VITE_ACCOUNTS=email,google,apple");
+console.log(`Anmeldungen: ${accounts.join(", ") || "keine"}`);
 
 const { version } = JSON.parse(readFileSync(join(APP, "package.json"), "utf8"));
 const xcode = [...readFileSync(join(APP, "ios/App/App.xcodeproj/project.pbxproj"), "utf8").matchAll(/MARKETING_VERSION = ([^;]+);/g)].map(m => m[1]);

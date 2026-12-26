@@ -22,3 +22,4 @@ app/playwright-report/
 *.nosync/
 
 app/dist-ios/
+app/dist-konto/

@@ -43,8 +43,8 @@ function reviveState(s: CardState): CardState {
   return out as unknown as CardState;
 }
 
-export async function exportBackup(): Promise<Blob> {
-  const data: BackupV2 = {
+async function collect(): Promise<BackupV2> {
+  return {
     kind: "muster-trainer-backup",
     version: 2,
     exported: new Date().toISOString(),
@@ -52,15 +52,34 @@ export async function exportBackup(): Promise<Blob> {
     mistakes: (await getCards("")).filter(c => c.type === "my_mistake"),
     settings: await loadSettings(),
     progress: (await getMeta<Progress>("progress")) ?? { days: [] },
-    player: (await getMeta("player")) ?? null,
     lessonsDone: await loadLessonsDone(),
     journeys: await loadJourneyMemory(),
     blitze: await loadBlitze(),
     skins: await loadSkins(),
     blockiert: await ladeBlockierte(),
   };
+}
+
+export async function exportBackup(): Promise<Blob> {
+  const player = await getMeta<{ id: string } | null>("player");
+  // Mit dem Konto verbunden: Der Eintrag kommt beim Anmelden zurück, seine Geheimkennung gehört nicht in die Datei.
+  const linked = !!player && (await getMeta<{ player?: string } | null>("session"))?.player === player.id;
+  const data: BackupV2 = { ...(await collect()), player: linked ? null : player ?? null };
   await putMeta("lastBackup", data.exported);
   return new Blob([JSON.stringify(data)], { type: "application/json" });
+}
+
+/** Für die Sicherung im Konto: ohne Geheimkennung der Rangliste und ohne blockierte Spieler (davon erfährt der Server nichts). */
+export async function cloudBackup(): Promise<Omit<BackupV2, "player" | "blockiert" | "exported">> {
+  const { blockiert: _b, exported: _e, ...data } = await collect();
+  return data;
+}
+
+/** Ist auf diesem Gerät schon gelernt worden? */
+export async function hasProgress(): Promise<boolean> {
+  return (await getStates()).size > 0 || (await loadBlitze()).gesamt > 0 || (await loadSkins()).owned.length > 0
+    || Object.values(await loadJourneyMemory()).some(j => j.reached > 0) || ((await getMeta<Progress>("progress"))?.days.length ?? 0) > 0 || (await loadLessonsDone()).length > 0
+    || (await getCards("")).some(c => c.type === "my_mistake");
 }
 
 const reviewTime = (s?: CardState) => (s?.last_review ? new Date(s.last_review).getTime() : -1);
@@ -80,6 +99,8 @@ async function importRescue(r: Rescue, getCatalog?: () => Promise<PackIndexEntry
       states: mine.states ?? [],
       mistakes: (mine.cards ?? []).map(([, c]) => c as Card).filter(c => c.type === "my_mistake"),
       settings: meta.get("settings"), progress: meta.get("progress") ?? { days: [] },
+      player: meta.get("player") ?? undefined, lessonsDone: meta.get("lessonsDone"), journeys: meta.get("journeys"),
+      blitze: meta.get("blitze"), skins: meta.get("skins"), blockiert: meta.get("lbBlockiert"),
     });
     total.states += rep.states; total.mistakes += rep.mistakes; total.settings = rep.settings;
   }

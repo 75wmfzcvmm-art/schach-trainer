@@ -18,6 +18,9 @@
     });
   }
 
+  // Angemeldet: Der Ranglisten-Name kommt mit dem Konto zurück, seine Geheimkennung muss nicht in die Datei.
+  function linked(kv) { var i = kv[0].indexOf("session"); return i >= 0 && !!kv[1][i]; }
+
   function collect() {
     var out = { kind: "muster-trainer-rescue", version: 1, exported: new Date().toISOString(), databases: {} };
     return Promise.all(DBS.map(function (name) {
@@ -28,7 +31,9 @@
         return Promise.all(stores.map(function (s) {
           var os = db.transaction(s).objectStore(s);
           return Promise.all([req(os.getAllKeys()), req(os.getAll())]).then(function (kv) {
-            data[s] = kv[0].map(function (k, i) { return [String(k), kv[1][i]]; });
+            // Zugangsschlüssel des Kontos gehören nicht in eine Datei, die man weitergibt.
+            data[s] = kv[0].map(function (k, i) { return [String(k), kv[1][i]]; })
+              .filter(function (e) { return s !== "meta" || (e[0] !== "session" && e[0] !== "login" && !(e[0] === "player" && linked(kv))); });
           });
         })).then(function () { db.close(); out.databases[name] = data; });
       });

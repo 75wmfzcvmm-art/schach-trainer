@@ -1,6 +1,6 @@
 # iPhone-App bauen und hochladen
 
-Stand 25.12.2026. Voraussetzung: Apple-Developer-Konto ist aktiv, `supabase/melden.sql` ist ausgeführt.
+Stand 26.12.2026. Voraussetzung: Apple-Developer-Konto ist aktiv, [anmeldung-einrichten.md](anmeldung-einrichten.md) ist erledigt.
 
 ## Einmal einrichten
 
@@ -9,11 +9,12 @@ Stand 25.12.2026. Voraussetzung: Apple-Developer-Konto ist aktiv, `supabase/meld
    ```
    VITE_SUPABASE_URL=…
    VITE_SUPABASE_ANON_KEY=…
+   VITE_ACCOUNTS=email,google,apple
    ```
 
    Nur den öffentlichen Schlüssel nehmen („publishable“ oder „anon“). **Nie** „secret“ oder „service_role“.
 2. Xcode → Settings → Accounts: mit deiner Apple-ID anmelden.
-3. `app/ios/App/App.xcodeproj` öffnen → Ziel „App“ → Signing & Capabilities → dein Team wählen.
+3. `app/ios/App/App.xcodeproj` öffnen → Ziel „App“ → Signing & Capabilities → dein Team wählen. „Sign in with Apple“ muss dort stehen.
 4. Auf appstoreconnect.apple.com → Apps → „+“ → Neue App: iOS, Name „Zugzy – Schach-Eröffnungen“, Sprache Deutsch, Bundle-ID `app.zugzy`, SKU `zugzy`.
 
 ## Jede Version
@@ -35,6 +36,7 @@ Stand 25.12.2026. Voraussetzung: Apple-Developer-Konto ist aktiv, `supabase/meld
 - [ ] Erinnerung einschalten, kommt sie?
 - [ ] Sicherung speichern und wieder laden
 - [ ] Rangliste: Name anlegen, anderen Namen melden, blockieren, freigeben
+- [ ] Konto: anmelden mit Apple, Google und E-Mail, abmelden, App neu starten, Konto löschen
 - [ ] „Meine Partien“ mit deinem chess.com-Namen
 - [ ] Datenschutz-Link und „Problem melden“ öffnen Safari und Mail
 - [ ] Dunkelmodus

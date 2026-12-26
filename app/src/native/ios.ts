@@ -1,4 +1,5 @@
 /** Geräte-Funktionen der iPhone-App. Wird nur im Build „ios“ geladen (siehe main.tsx), nie in der Web-App. */
+import { registerPlugin } from "@capacitor/core";
 import { Haptics, ImpactStyle, NotificationType } from "@capacitor/haptics";
 import { LocalNotifications } from "@capacitor/local-notifications";
 import { setNative } from "../core/native";
@@ -6,6 +7,14 @@ import { setNative } from "../core/native";
 /** Feste Nummer: eine neue Uhrzeit ersetzt die alte Erinnerung. */
 const REMINDER_ID = 1;
 const still = () => undefined;
+
+/** Eigenes Plugin der App: ios/App/App/KontoPlugin.swift. */
+const Konto = registerPlugin<{
+  apple(o: { nonce: string }): Promise<{ idToken: string; code: string }>;
+  web(o: { url: string }): Promise<{ url: string }>;
+  lesen(): Promise<{ wert: string }>;
+  schreiben(o: { wert: string }): Promise<void>;
+}>("Konto");
 
 async function clearReminder(): Promise<void> {
   await LocalNotifications.cancel({ notifications: [{ id: REMINDER_ID }] });
@@ -33,5 +42,11 @@ export function installIos(): void {
       return true;
     },
     clearReminder,
+    appleLogin: nonce => Konto.apple({ nonce }),
+    webLogin: async url => (await Konto.web({ url })).url,
+    vault: {
+      get: async () => (await Konto.lesen()).wert || null,
+      set: value => Konto.schreiben({ wert: value ?? "" }),
+    },
   });
 }

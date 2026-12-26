@@ -1,6 +1,6 @@
 # Zugzy – Master-Übersicht
 
-Lern-App für Schach-Eröffnungen (PWA) mit Kartenrechner, Rangliste und Website. Stand: 2026-12-25. Antworten an Tobias auf Deutsch.
+Lern-App für Schach-Eröffnungen (PWA) mit Kartenrechner, Rangliste und Website. Stand: 2026-12-26. Antworten an Tobias auf Deutsch.
 
 ## Arbeitsweise: immer nur ein Bereich
 1. Aus der Tabelle den **einen** passenden Bereich wählen und nur dessen Zusammenfassung lesen; den Skill des Bereichs benutzen (liegt lokal in `.claude/skills/`).
@@ -23,11 +23,11 @@ Lern-App für Schach-Eröffnungen (PWA) mit Kartenrechner, Rangliste und Website
 |---|---|
 | Karten-IDs: `app/src/core/ids.ts` | `generator/ids.py` (identisch, sonst geht Lernstand verloren) |
 | Kartenformat: `app/src/core/types.ts`, `pack.ts` | `generator/model.py`, `schema/pack.schema.json` |
-| SQL-Funktionen oder Fehlercodes in `supabase/` | `app/src/core/leaderboard.ts`, `account.ts`, `app/test/leaderboard.test.ts` (bildet das SQL nach) |
+| SQL-Funktionen oder Fehlercodes in `supabase/` | `app/src/core/leaderboard.ts`, `account.ts`, `app/test/leaderboard.test.ts` (bildet das SQL nach), `app/e2e-konto/` |
 | Neue Netzwerkadresse in der App | CSP in `app/vite.config.ts` |
 | Texte über Browser, Herunterladen, Home-Bildschirm | iPhone-Fassung über `native()` |
 | Texte oder Beschriftungen in der Oberfläche | Selektoren in `app/test/` und `app/e2e/` |
-| Datenerhebung, Altersgrenze, Rangliste | Datenschutz und Nutzungsbedingungen (Website), `docs/app-store-angaben.md`, `app/ios/App/App/PrivacyInfo.xcprivacy` |
+| Datenerhebung, Altersgrenze, Rangliste, Konto | Datenschutz und Nutzungsbedingungen (Website), `docs/app-store-angaben.md`, `app/ios/App/App/PrivacyInfo.xcprivacy` |
 
 ## Feste Regeln
 - Adresse und Domain der App **nie** ändern (kein Umzug auf eigene Domain, kein Repo `75wmfzcvmm-art.github.io`): Der Lernstand hängt an der Adresse.

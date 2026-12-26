@@ -52,7 +52,10 @@ test("rescue file from the startup guard imports new and old data", async () => 
       "muster-trainer": {
         states: [["aaaaaaaaaaaa", state("2026-12-05T10:00:00Z")]],
         cards: [[`:${mistake.id}`, mistake]],
-        meta: [["settings", { ...DEFAULT_SETTINGS, chesscomUser: "neu" }], ["progress", { days: ["2026-12-05"] }]],
+        meta: [["settings", { ...DEFAULT_SETTINGS, chesscomUser: "neu" }], ["progress", { days: ["2026-12-05"] }],
+          ["lessonsDone", ["gabel"]], ["journeys", { italienisch: { reached: 3, shown: 2 } }], ["skins", { owned: ["pawn-knappe"], worn: {} }],
+          ["blitze", { guthaben: 40, gesamt: 90, tage: {}, stand: {} }], ["player", { id: "p1", secret: "s1", name: "Tobias" }],
+          ["lbBlockiert", [{ id: "11111111-1111-4111-8111-111111111111", name: "Grob" }]]],
       },
       "schach-cards": { cards: old.cards.map((c: any) => [c.id, c]) },
       "schach-state": { state: old.state },
@@ -64,6 +67,12 @@ test("rescue file from the startup guard imports new and old data", async () => 
   expect(await getState("aaaaaaaaaaaa")).toBeTruthy();
   expect((await getCards("")).map(c => c.id)).toContain(mistake.id);
   expect((await loadSettings()).chesscomUser).toBe("neu");
+  expect(await getMeta("lessonsDone")).toEqual(["gabel"]);
+  expect(await getMeta("journeys")).toEqual({ italienisch: { reached: 3, shown: 2 } });
+  expect(await getMeta("skins")).toEqual({ owned: ["pawn-knappe"], worn: {} });
+  expect(await getMeta("blitze")).toMatchObject({ guthaben: 40, gesamt: 90 });
+  expect(await getMeta("player")).toMatchObject({ id: "p1", secret: "s1" });
+  expect(await getMeta("lbBlockiert")).toMatchObject([{ name: "Grob" }]);
 });
 
 test("restore keeps streak protection and today's count (own and from the file)", async () => {

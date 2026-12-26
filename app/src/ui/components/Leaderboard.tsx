@@ -3,13 +3,14 @@ import { useId, useState } from "preact/hooks";
 import { errorText, MIN_AGE, registerName, renameMe, validName, type Row, type Sort } from "../../core/leaderboard";
 import { BlitzIcon, zahl } from "./Blitz";
 import { registerAccountName } from "../../core/account";
+import { accountsEnabled, storedSession } from "../../core/auth";
 import { istBlockiert } from "../../core/melden";
 import { Button } from "./Button";
 import { LEADERBOARD_NOTE, TERMS_URL } from "../notices";
 import { PrivacyLink } from "./PrivacyLink";
 
 /** Namenswahl (Anmelden oder Umbenennen). */
-export function NamePicker({ initial = "", action, onDone }: { initial?: string; action: "register" | "rename" | "account"; onDone: (name: string) => void }) {
+export function NamePicker({ initial = "", action, onDone }: { initial?: string; action: "register" | "rename"; onDone: (name: string) => void }) {
   const [name, setName] = useState(initial);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -23,7 +24,9 @@ export function NamePicker({ initial = "", action, onDone }: { initial?: string;
     if (bad) { setError(bad); return; }
     setBusy(true);
     try {
-      if (action === "register") await registerName(n); else if (action === "account") await registerAccountName(n); else await renameMe(n);
+      if (action === "rename") await renameMe(n);
+      else if (accountsEnabled() && await storedSession()) await registerAccountName(n);   // angemeldet: gleich mit dem Konto verbinden
+      else await registerName(n);
       onDone(n);
     } catch (e) {
       setError(errorText(e));
@@ -42,7 +45,7 @@ export function NamePicker({ initial = "", action, onDone }: { initial?: string;
       {joining && <AgeCheck checked={adult} onChange={setAdult} />}
       {joining && <p class="faint">Keine beleidigenden Namen. Wer mitmacht, stimmt den <a href={TERMS_URL} target="_blank" rel="noopener">Nutzungsbedingungen</a> zu.</p>}
       {error && <p class="lb-error" role="alert">{error}</p>}
-      <Button type="submit" variant="primary" block disabled={busy || (joining && !adult)}>{action === "register" ? "Mitmachen" : action === "account" ? "Weiter" : "Speichern"}</Button>
+      <Button type="submit" variant="primary" block disabled={busy || (joining && !adult)}>{joining ? "Mitmachen" : "Speichern"}</Button>
     </form>
   );
 }

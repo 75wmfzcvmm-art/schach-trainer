@@ -27,6 +27,7 @@ import { ErrorBoundary } from "./ErrorBoundary";
 import { UpdateBanner } from "./components/UpdateBanner";
 import { startup } from "./startup";
 import { applyUpdate, needRefresh } from "./update";
+import { syncedIn } from "../core/sync";
 import { lastSummary, lastWays, trainCards, trainDeps } from "./training";
 
 const loadLastWays = async () => lastWays.value;
@@ -89,7 +90,7 @@ function Shell() {
                   : view === "challenge" ? <ChallengeScreen />
                 : view === "progress" ? <ProgressScreen />
                 : view === "journey" ? <JourneyScreen />
-                  : <HomeScreen />}
+                  : <HomeScreen key={syncedIn.value} />}
       {tabbed && <TabBar current={view} onSelect={navigate} />}
       {/* Anleitung über allen Seiten, damit sie sie nacheinander öffnen kann; Feiern erst danach */}
       {guideOpen.value && <Guide onClose={closeGuide} />}

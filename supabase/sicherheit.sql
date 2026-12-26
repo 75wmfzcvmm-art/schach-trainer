@@ -1,7 +1,6 @@
   -- Sicherheit der Rangliste (Rechts-Todo 6 und 14), Stand 20.12.2026 (Blitze-Rangliste dazu).
-  -- Nach leaderboard.sql (und, falls benutzt, account.sql) im SQL-Editor des Supabase-Projekts ausführen.
-  -- Läuft auch, wenn account.sql nie ausgeführt wurde. Mehrfach ausführen schadet nicht; nach jedem erneuten Ausführen
-  -- von leaderboard.sql oder account.sql diese Datei noch einmal ausführen.
+  -- Nach leaderboard.sql im SQL-Editor des Supabase-Projekts ausführen.
+  -- Mehrfach ausführen schadet nicht; nach jedem erneuten Ausführen von leaderboard.sql diese Datei noch einmal ausführen.
   --
   -- 1. Rangliste erst ab 16: Anmelden nur mit Bestätigung „Ich bin mindestens 16 Jahre alt“.
   --    Wer schon vorher drin war und noch nicht bestätigt hat, ist für andere unsichtbar, bis er in der App bestätigt.
@@ -33,6 +32,7 @@
     created_at timestamptz not null default now()
   );
   create index if not exists lb_signups_recent on public.lb_signups (ip_hash, created_at);
+  create index if not exists lb_signups_zeit on public.lb_signups (created_at);
   alter table public.lb_signups enable row level security;
   revoke all on public.lb_signups from anon, authenticated;
   
@@ -46,13 +46,18 @@
     v_ip text := v_headers->>'cf-connecting-ip';
     v_hash text := case when v_ip is null then null else lb_hash((select pepper from lb_secret) || ':' || v_ip) end;
   begin
+    -- Zweimal zählen: erst ohne Sperre (wer drüber ist, hält niemanden auf), dann mit Sperre nacheinander.
+    -- Sonst sehen viele gleichzeitige Aufrufe alle denselben alten Stand und umgehen die Grenze.
+    for v_runde in 1..2 loop
+      if v_hash is not null and (select count(*) from lb_signups where ip_hash = v_hash and created_at > now() - interval '1 hour') >= 5 then
+        raise exception 'too_many';
+      end if;
+      if (select count(*) from lb_signups where created_at > now() - interval '1 hour') >= 200 then
+        raise exception 'too_many';
+      end if;
+      if v_runde = 1 then perform pg_advisory_xact_lock(hashtext('zugzy_signup')); end if;
+    end loop;
     delete from lb_signups where created_at < now() - interval '1 day';
-    if v_hash is not null and (select count(*) from lb_signups where ip_hash = v_hash and created_at > now() - interval '1 hour') >= 5 then
-      raise exception 'too_many';
-    end if;
-    if (select count(*) from lb_signups where created_at > now() - interval '1 hour') >= 200 then
-      raise exception 'too_many';
-    end if;
     insert into lb_signups (ip_hash) values (coalesce(v_hash, 'ohne-adresse'));
   end $$;
   
@@ -68,6 +73,7 @@
   begin
     if p_age16 is not true then raise exception 'age_required'; end if;
     if not lb_valid_name(p_name) then raise exception 'name_invalid'; end if;
+    if exists (select 1 from lb_players where lower(name) = lower(p_name)) then raise exception 'name_taken'; end if;   -- vor der Sperre in lb_rate_check
     perform lb_rate_check();
     begin
       insert into lb_players (secret_hash, name, age_confirmed_at) values (lb_hash(v_secret), p_name, now()) returning id into v_id;
@@ -77,25 +83,7 @@
     return json_build_object('id', v_id, 'secret', v_secret);
   end $$;
   
-  create or replace function public.acct_register(p_name text, p_age16 boolean default false) returns json
-  language plpgsql volatile security definer set search_path = public, extensions as $$
-  declare
-    v_secret text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
-    v_id uuid;
-  begin
-    if auth.uid() is null then raise exception 'not_signed_in'; end if;
-    if p_age16 is not true then raise exception 'age_required'; end if;
-    if exists (select 1 from lb_players where user_id = auth.uid()) then raise exception 'already_has_player'; end if;
-    if not lb_valid_name(p_name) then raise exception 'name_invalid'; end if;
-    perform lb_rate_check();
-    begin
-      insert into lb_players (secret_hash, name, user_id, age_confirmed_at) values (lb_hash(v_secret), p_name, auth.uid(), now()) returning id into v_id;
-    exception when unique_violation then
-      if exists (select 1 from lb_players where user_id = auth.uid()) then raise exception 'already_has_player'; end if;
-      raise exception 'name_taken';
-    end;
-    return json_build_object('id', v_id, 'secret', v_secret);
-  end $$;
+  -- acct_register (Name mit Konto) steht in account.sql.
   
   -- Wer schon vor dieser Änderung in der Rangliste war: Alter nachträglich bestätigen.
   create or replace function public.lb_confirm_age(p_id uuid, p_secret text) returns void
@@ -148,11 +136,10 @@
     order by r.rk, r.name
   $$;
   
-  revoke all on function public.lb_rate_check(), public.lb_register(text, boolean), public.acct_register(text, boolean),
+  revoke all on function public.lb_rate_check(), public.lb_register(text, boolean),
     public.lb_confirm_age(uuid, text), public.lb_top(int, uuid, text, text), public.lb_report_blitze(uuid, text, int) from public, anon, authenticated;
   grant execute on function public.lb_register(text, boolean), public.lb_confirm_age(uuid, text), public.lb_top(int, uuid, text, text),
     public.lb_report_blitze(uuid, text, int) to anon, authenticated;
-  grant execute on function public.acct_register(text, boolean) to authenticated;
   
   commit;
   

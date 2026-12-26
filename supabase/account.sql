@@ -1,134 +1,172 @@
--- Konten, Meldungen und Lernstand für die Rangliste.
--- Einmal nach leaderboard.sql im SQL-Editor des Supabase-Projekts ausführen, danach sicherheit.sql.
+-- Konten: Anmelden mit E-Mail, Google oder Apple, Lernstand sichern (26.12.2026, ersetzt die nie benutzte Fassung vom 12.12.).
+-- Als letzte Datei im SQL-Editor des Supabase-Projekts ausführen, nach leaderboard, sicherheit, liga, profil und melden.
+-- Mehrfach ausführen schadet nicht.
+--
+-- 1. Kein direkter Zugriff auf Tabellen, nur die Funktionen acct_* – und nur für den eigenen Zugang (acct_uid).
+-- 2. acct_uid prüft bei jedem Aufruf: Sitzung noch gültig (abgemeldet oder gelöscht wirkt sofort, nicht erst nach einer Stunde),
+--    kein anonymer Zugang, keine Passwort-Sitzung. Passwörter gibt es in Zugzy nicht; sonst könnte jemand eine fremde
+--    E-Mail-Adresse mit eigenem Passwort vormerken und später mitlesen.
+-- 3. Konto nur mit Bestätigung „mindestens 16“ (acct_start), sonst wird nichts gespeichert.
+-- 4. Lernstand mit Versionsnummer: Ein Gerät kann den neueren Stand eines anderen nicht überschreiben.
 
-alter table public.lb_players
-  add column if not exists user_id uuid unique references auth.users(id) on delete cascade,
-  add column if not exists hidden boolean not null default false;
+begin;
 
-create table if not exists public.lb_reports (
-  id bigint generated always as identity primary key,
-  player uuid not null references public.lb_players(id) on delete cascade,
-  reporter uuid references auth.users(id) on delete cascade,
-  reason text check (char_length(reason) <= 200),
-  created_at timestamptz default now(),
-  unique (player, reporter)
+do $$ begin
+  if to_regclass('public.lb_name_reports') is null then raise exception 'Bitte zuerst melden.sql ausführen.'; end if;
+end $$;
+
+-- Wer ruft auf? Wirft 'not_signed_in', wenn die Anmeldung nicht (mehr) gilt.
+create or replace function public.acct_uid() returns uuid
+language plpgsql stable security definer set search_path = '' as $$
+declare
+  v_uid uuid := auth.uid();
+  v_jwt jsonb := auth.jwt();
+begin
+  if v_uid is null
+     or coalesce((v_jwt->>'is_anonymous')::boolean, false)
+     or coalesce(v_jwt->'amr', '[]'::jsonb) @> '[{"method":"password"}]'::jsonb
+     or not exists (select 1 from auth.sessions s
+                    where s.id = (v_jwt->>'session_id')::uuid and s.user_id = v_uid
+                      and (s.not_after is null or s.not_after > now())) then
+    raise exception 'not_signed_in';
+  end if;
+  return v_uid;
+end $$;
+
+create table if not exists public.acct_users (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  age_confirmed_at timestamptz not null default now()
 );
-
--- Wann der Server einen Trainingstag gesehen hat (der Tag selbst darf ±1 vom Datum abweichen und ist daher fälschbar).
-alter table public.lb_days add column if not exists seen_at timestamptz not null default now();
-
--- Durch Moderation gesperrte Namen bleiben gesperrt, auch wenn der Spieler sich löscht und neu anlegt.
-create table if not exists public.lb_blocked_names (
-  name_lower text primary key,
-  created_at timestamptz not null default now()
-);
-alter table public.lb_blocked_names enable row level security;
-revoke all on public.lb_blocked_names from anon, authenticated;
-
-create or replace function public.lb_valid_name(p_name text) returns boolean
-language sql stable security definer set search_path = public as $$
-  select coalesce(p_name ~ '^[A-Za-z0-9ÄÖÜäöüß_-]{3,20}$', false)
-     and lower(p_name) !~ '(arsch|fick|ficken|hure|nazi|hitler|fotze|wichser|nigg|neger|schwuchtel|vergas|admin|moderator|anthropic|claude)'
-     and not exists (select 1 from lb_blocked_names b where b.name_lower = lower(p_name))
-$$;
-revoke all on function public.lb_valid_name(text) from public, anon, authenticated;
-
-create table if not exists public.user_progress (
-  user_id uuid primary key references auth.users(id) on delete cascade default auth.uid(),
-  data jsonb not null check (pg_column_size(data) <= 2000000),
+create table if not exists public.acct_progress (
+  user_id uuid primary key references public.acct_users(user_id) on delete cascade,
+  data jsonb not null,
+  rev bigint not null default 1,
   updated_at timestamptz not null default now()
 );
+alter table public.acct_users enable row level security;
+alter table public.acct_progress enable row level security;
+revoke all on public.acct_users, public.acct_progress from public, anon, authenticated;
 
-alter table public.lb_reports enable row level security;
-alter table public.user_progress enable row level security;
-revoke all on public.lb_reports, public.user_progress from anon, authenticated;
+-- Nach jedem Anmelden: Alter bestätigen, Konto anlegen.
+create or replace function public.acct_start(p_age16 boolean) returns void
+language plpgsql volatile security definer set search_path = public as $$
+declare v_uid uuid := acct_uid();
+begin
+  if p_age16 is not true then raise exception 'age_required'; end if;
+  insert into acct_users (user_id) values (v_uid) on conflict do nothing;
+end $$;
 
-drop policy if exists user_progress_select_own on public.user_progress;
-drop policy if exists user_progress_insert_own on public.user_progress;
-drop policy if exists user_progress_update_own on public.user_progress;
-drop policy if exists user_progress_delete_own on public.user_progress;
-create policy user_progress_select_own on public.user_progress for select to authenticated using (user_id = auth.uid());
-create policy user_progress_insert_own on public.user_progress for insert to authenticated with check (user_id = auth.uid());
-create policy user_progress_update_own on public.user_progress for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
-create policy user_progress_delete_own on public.user_progress for delete to authenticated using (user_id = auth.uid());
-grant select, insert, update, delete on public.user_progress to authenticated;
-
--- Konto: vorhandenen Ranglisteneintrag abrufen und eine neue Geheimkennung ausgeben.
+-- Eigener Ranglisten-Eintrag mit frischer Geheimkennung (die alte gilt danach nicht mehr); null = noch keiner.
 create or replace function public.acct_me() returns json
 language plpgsql volatile security definer set search_path = public, extensions as $$
 declare
+  v_uid uuid := acct_uid();
   v_id uuid;
   v_name text;
   v_secret text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
 begin
-  if auth.uid() is null then raise exception 'not_signed_in'; end if;
-  select id, name into v_id, v_name from lb_players where user_id = auth.uid() for update;
-  if not found then return null; end if;
-  update lb_players set secret_hash = lb_hash(v_secret) where id = v_id;
+  update lb_players set secret_hash = lb_hash(v_secret) where user_id = v_uid returning id, name into v_id, v_name;
+  if v_id is null then return null; end if;
   return json_build_object('id', v_id, 'name', v_name, 'secret', v_secret);
 end $$;
 
--- acct_register (mit Altersbestätigung) steht in sicherheit.sql.
+-- Neuer Name für die Rangliste, gleich mit dem Konto verbunden.
+create or replace function public.acct_register(p_name text, p_age16 boolean default false) returns json
+language plpgsql volatile security definer set search_path = public, extensions as $$
+declare
+  v_uid uuid := acct_uid();
+  v_secret text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
+  v_id uuid;
+begin
+  if p_age16 is not true then raise exception 'age_required'; end if;
+  if exists (select 1 from lb_players where user_id = v_uid) then raise exception 'already_has_player'; end if;
+  if not lb_valid_name(p_name) then raise exception 'name_invalid'; end if;
+  if exists (select 1 from lb_players where lower(name) = lower(p_name)) then raise exception 'name_taken'; end if;
+  perform lb_rate_check();
+  begin
+    insert into lb_players (secret_hash, name, user_id, age_confirmed_at) values (lb_hash(v_secret), p_name, v_uid, now()) returning id into v_id;
+  exception when unique_violation then
+    if exists (select 1 from lb_players where user_id = v_uid) then raise exception 'already_has_player'; end if;
+    raise exception 'name_taken';
+  end;
+  return json_build_object('id', v_id, 'secret', v_secret);
+end $$;
 
+-- Vorhandenen Namen dieses Geräts mit dem Konto verbinden (nur mit seiner Geheimkennung).
 create or replace function public.acct_claim(p_id uuid, p_secret text) returns json
 language plpgsql volatile security definer set search_path = public, extensions as $$
-declare v_name text;
+declare
+  v_uid uuid := acct_uid();
+  v_name text;
 begin
-  if auth.uid() is null then raise exception 'not_signed_in'; end if;
-  if exists (select 1 from lb_players where user_id = auth.uid()) then raise exception 'already_has_player'; end if;
+  if not exists (select 1 from acct_users where user_id = v_uid) then raise exception 'age_required'; end if;
   perform lb_auth(p_id, p_secret);
-  select name into v_name from lb_players where id = p_id and user_id is null for update;
-  if not found then raise exception 'player_taken'; end if;
   begin
-    update lb_players set user_id = auth.uid() where id = p_id;
+    update lb_players set user_id = v_uid, age_confirmed_at = coalesce(age_confirmed_at, now()) where id = p_id and user_id is null returning name into v_name;
   exception when unique_violation then
     raise exception 'already_has_player';
   end;
+  if v_name is null then raise exception 'player_taken'; end if;
   return json_build_object('id', p_id, 'name', v_name);
 end $$;
 
-create or replace function public.acct_report(p_player uuid, p_reason text) returns void
-language plpgsql volatile security definer set search_path = public, extensions as $$
-declare v_reporters int;
+-- Lernstand holen. Hat das Gerät schon Version p_rev, kommt nur die Nummer zurück. null = noch nichts gesichert.
+create or replace function public.acct_load(p_rev bigint default 0) returns json
+language plpgsql stable security definer set search_path = public as $$
+declare v_uid uuid := acct_uid();
 begin
-  if auth.uid() is null then raise exception 'not_signed_in'; end if;
-  if exists (select 1 from lb_players where id = p_player and user_id = auth.uid()) then raise exception 'cannot_report_self'; end if;
-  if char_length(p_reason) > 200 then raise exception 'reason_too_long'; end if;
-  if (select count(*) from lb_reports where reporter = auth.uid() and created_at >= now() - interval '1 day') >= 20 then
-    raise exception 'too_many_reports';
-  end if;
-  insert into lb_reports (player, reporter, reason) values (p_player, auth.uid(), p_reason) on conflict (player, reporter) do nothing;
-  -- Nur Meldungen von etablierten Konten zählen (eigener Spieler, an mindestens 3 verschiedenen Server-Tagen trainiert, Konto älter als 2 Tage),
-  -- damit niemand mit schnell angelegten Wegwerf-Konten fremde Namen ausblenden kann. Tobias kann jederzeit von Hand freigeben.
-  select count(distinct r.reporter) into v_reporters
-  from lb_reports r
-  join auth.users u on u.id = r.reporter and u.created_at <= now() - interval '2 days'
-  join lb_players rp on rp.user_id = r.reporter and not rp.hidden
-  where r.player = p_player and (select count(distinct (d.seen_at at time zone 'utc')::date) from lb_days d where d.player_id = rp.id) >= 3;
-  if v_reporters >= 3 then
-    update lb_players set hidden = true where id = p_player;
-    insert into lb_blocked_names (name_lower) select lower(name) from lb_players where id = p_player on conflict do nothing;
-  end if;
+  return (select case when rev = p_rev then json_build_object('rev', rev) else json_build_object('rev', rev, 'data', data) end
+          from acct_progress where user_id = v_uid);
 end $$;
 
+-- Lernstand sichern. p_rev = Version, auf der die Änderung aufbaut (0 = erste Sicherung). Sonst 'conflict'.
+create or replace function public.acct_save(p_data jsonb, p_rev bigint) returns bigint
+language plpgsql volatile security definer set search_path = public as $$
+declare
+  v_uid uuid := acct_uid();
+  v_rev bigint;
+begin
+  if not exists (select 1 from acct_users where user_id = v_uid) then raise exception 'age_required'; end if;
+  if p_data is null or jsonb_typeof(p_data) <> 'object' or octet_length(p_data::text) > 2000000 then raise exception 'progress_invalid'; end if;
+  -- Die Geheimkennung der Rangliste gehört nicht in die Sicherung (sie liegt sonst nur als Prüfsumme auf dem Server).
+  if p_data ? 'player' then raise exception 'progress_invalid'; end if;
+  if exists (select 1 from acct_progress where user_id = v_uid and updated_at > now() - interval '2 seconds') then raise exception 'too_fast'; end if;
+  if coalesce(p_rev, 0) = 0 then
+    insert into acct_progress (user_id, data) values (v_uid, p_data) on conflict do nothing returning rev into v_rev;
+  else
+    update acct_progress set data = p_data, rev = rev + 1, updated_at = now() where user_id = v_uid and rev = p_rev returning rev into v_rev;
+  end if;
+  if v_rev is null then raise exception 'conflict'; end if;
+  return v_rev;
+end $$;
+
+-- Konto löschen: Zugang, Sitzungen, Lernstand und verbundener Ranglisten-Eintrag, sofort und endgültig.
 create or replace function public.acct_delete() returns void
-language plpgsql volatile security definer set search_path = public, extensions as $$
+language plpgsql volatile security definer set search_path = public as $$
+declare v_uid uuid := acct_uid();
 begin
-  if auth.uid() is null then raise exception 'not_signed_in'; end if;
-  delete from auth.users where id = auth.uid();
+  delete from auth.users where id = v_uid;
 end $$;
 
--- lb_top (ohne ausgeblendete und nicht bestätigte Spieler) steht in sicherheit.sql.
+-- Zweite Sicherung gegen Passwort-Zugänge: Supabase gibt dafür gar keine Sitzung aus.
+-- Einschalten im Dashboard: Authentication → Hooks → „Customize Access Token (JWT) Claims“ → Postgres → acct_token_hook.
+create or replace function public.acct_token_hook(event jsonb) returns jsonb
+language plpgsql stable security invoker set search_path = '' as $$
+begin
+  if event->>'authentication_method' in ('password', 'anonymous') then
+    return jsonb_build_object('error', jsonb_build_object('http_code', 403, 'message', 'login_method_not_allowed'));
+  end if;
+  return event;
+end $$;
 
--- Nur die vorgesehenen RPCs sind öffentlich erreichbar.
-revoke all on function public.acct_me(), public.acct_claim(uuid, text),
-  public.acct_report(uuid, text), public.acct_delete() from public, anon, authenticated;
-grant execute on function public.acct_me(), public.acct_claim(uuid, text),
-  public.acct_report(uuid, text), public.acct_delete() to authenticated;
+revoke all on function public.acct_uid(), public.acct_start(boolean), public.acct_me(), public.acct_register(text, boolean),
+  public.acct_claim(uuid, text), public.acct_load(bigint), public.acct_save(jsonb, bigint), public.acct_delete(),
+  public.acct_token_hook(jsonb) from public, anon, authenticated;
+grant execute on function public.acct_start(boolean), public.acct_me(), public.acct_register(text, boolean),
+  public.acct_claim(uuid, text), public.acct_load(bigint), public.acct_save(jsonb, bigint), public.acct_delete() to authenticated;
+grant usage on schema public to supabase_auth_admin;
+grant execute on function public.acct_token_hook(jsonb) to supabase_auth_admin;
 
--- Freigeben von Hand: update lb_players set hidden = false where name = '…'; delete from lb_blocked_names where name_lower = lower('…');
--- Prüfung von Hand
--- select public.acct_me();
--- select * from public.lb_top(10, null);
--- select public.acct_report('00000000-0000-0000-0000-000000000000', 'Test');
--- select public.acct_delete();
+commit;
+
+notify pgrst, 'reload schema';

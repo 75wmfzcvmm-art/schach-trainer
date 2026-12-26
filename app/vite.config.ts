@@ -49,7 +49,9 @@ function contentSecurityPolicy(): Plugin {
           "base-uri 'self'",
           "form-action 'none'",
         ].join("; ");
-        return html.replace(/<meta charset="UTF-8" \/>/, m => `${m}\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`);
+        const out = html.replace(/<meta charset="UTF-8" \/>/, m => `${m}\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`);
+        if (out === html) throw new Error("Content-Security-Policy fehlt: <meta charset> nicht gefunden.");
+        return out;
       },
     },
   };

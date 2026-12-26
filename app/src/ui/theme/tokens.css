@@ -77,6 +77,9 @@
   --t-fast: 150ms;
   --t-mid: 240ms;
   --t-slow: 420ms;
+  /* Anmeldeknöpfe: von Apple und Google vorgegeben, nicht anpassen */
+  --login-apple-bg: #ffffff; --login-apple-fg: #000000;
+  --login-google-bg: #131314; --login-google-fg: #e3e3e3; --login-google-line: #8e918f;
   --font: "Nunito Variable", "Nunito", ui-rounded, system-ui, -apple-system, sans-serif;
   --tabbar-h: 68px;
   --safe-top: env(safe-area-inset-top, 0px);
@@ -86,6 +89,8 @@
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
+    --login-apple-bg: #000000; --login-apple-fg: #ffffff;
+    --login-google-bg: #ffffff; --login-google-fg: #1f1f1f; --login-google-line: #747775;
     --bg: #e6ecf5;
     --surface-1: #f7f9fd;
     --surface-2: #ffffff;

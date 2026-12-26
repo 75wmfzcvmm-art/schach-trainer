@@ -267,7 +267,7 @@ export function AnalyseScreen() {
           await saveSettings({ ...(await loadSettings()), chesscomUser: u });
           setUser(u); void load(u);
         }}>Partien laden</Button>
-        <p class="faint" id="cc-user-note">{CHESSCOM_NOTE} Deine Auswertung bleibt auf diesem Gerät. <PrivacyLink /></p>
+        <p class="faint" id="cc-user-note">{CHESSCOM_NOTE} Ausgewertet wird auf diesem Gerät. <PrivacyLink /></p>
       </div>
     </main>
   );

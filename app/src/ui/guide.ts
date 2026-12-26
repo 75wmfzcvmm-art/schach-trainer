@@ -1,7 +1,7 @@
 import { signal } from "@preact/signals";
 import { markTourSeen, needsTour } from "../core/tour";
 import { leaderboardEnabled } from "../core/leaderboard";
-import { accountsEnabled } from "../core/account";
+import { accountsEnabled } from "../core/auth";
 import { pruefeErfolge } from "../core/erfolge";
 import { zeigeErfolge } from "./components/ErfolgFeier";
 import { sammlung } from "./features";

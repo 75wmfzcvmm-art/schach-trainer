@@ -4,7 +4,7 @@ Stand 25.12.2026. Keine Rechtsberatung. Vor dem ersten Verkauf sollte ein Anwalt
 
 ## Stand vor dem Start (25.12.2026)
 
-Version 1: nur iPhone, kostenlos, ohne Käufe, ohne Werbung, ohne Konten.
+Version 1: nur iPhone, kostenlos, ohne Käufe, ohne Werbung, Konto freiwillig (Anmelden mit E-Mail, Google oder Apple).
 
 | Punkt | Stand |
 |---|---|
@@ -42,6 +42,7 @@ Wir bauen eine iPhone-App (Capacitor) für den App Store. Damit gelten zusätzli
 - **Konto:** Anmeldung per E-Mail, selbst gewählter Name, eigenes Konto. Daraus folgen: Konto in der App löschbar (Apple 5.1.1), Melden und Filtern von Namen (Apple 1.2), Altersfrage vor dem öffentlichen Namen, E-Mail als personenbezogenes Datum in Datenschutzerklärung und Store-Angaben, Auftragsverarbeitungsvertrag mit Supabase und EU-Region. Bonus: Lernstand-Sync wird möglich (Punkt 9A).
 
 - **Supabase (12.12.2026):** Region Irland (EU). Der Vertrag zur Auftragsverarbeitung (DPA Version 2.1 vom 7.12.2026) gilt automatisch mit Supabases Nutzungsbedingungen, ebenso die EU-Standardvertragsklauseln (Abschnitt 12.2). Eine eigene Unterschrift ist nicht nötig. Datenbank und Backups liegen in Irland, Logs und Betriebsdaten können laut Abschnitt 6.1 anderswo verarbeitet werden. Das gehört in die Datenschutzerklärung, mit Link zur Liste der Unterauftragnehmer.
+- **Brevo (26.12.2026):** verschickt die Anmelde-Codes (Frankreich, EU). Der Vertrag zur Auftragsverarbeitung ist Anhang 3 der Nutzungsbedingungen, laut Hilfe-Seite ohne eigene Unterschrift. Gilt, sobald das Brevo-Konto angelegt ist.
 - **International:** Die App soll international werden. Dafür braucht es eine englische Fassung von App, Store-Texten, Datenschutzerklärung und Nutzungsbedingungen. Außerdem gelten dann Gesetze anderer Länder: in den USA COPPA (unter 13, das ist abgedeckt) und die Datenschutzgesetze der Bundesstaaten wie CCPA, im Vereinigten Königreich UK-GDPR. Der Name muss in allen Märkten funktionieren und darf keine Marke verletzen.
 
 - **Name (12.12.2026):** Zuerst „Kibitzo“ gewählt, dann verworfen: kibitzo.com ist eine aktive Schach-Trainings-App mit fast gleichem Konzept (Verwechslungsgefahr). Jetzt **„Zugzy“** (von Zugzwang). Geprüft am 12.12.2026: zugzy.com nur zum Verkauf bei HugeDomains (kein Produkt), zugsy.com ebenfalls zum Verkauf (Atom); zugzy.app und zugsy.app laut .app-Registry (RDAP) nicht registriert, zugzy.de frei (DENIC); kein App-Store-Treffer; Websuche ohne Schach-Produkt; US-Markenregister (USPTO) ohne Treffer für „zugzy“/„zugz“. Offen: EUIPO und DPMA selbst prüfen. App-Symbol (Pferd auf dem Brett, KI-Bild von Tobias) in docs/brand/app-symbol/.
@@ -152,7 +153,7 @@ Das betrifft DSGVO Art. 17 und Apples Richtlinie 5.1.1.
 - **B Nur Anleitung:** Hinweis in der Datenschutzerklärung (App löschen + E-Mail für die Rangliste). Möglich, aber für den App Store zu dünn.
 
 ### 9. Datenverlust bei zahlenden Nutzern
-**Erledigt 12.12.2026 (B):** Dauerhafter Speicher wird beim Start angefragt, die Startseite erinnert an eine Sicherung, Hinweis in den Nutzungsbedingungen. Konto mit Cloud-Sync (A) ist gebaut, aber noch ausgeschaltet.
+**Erledigt 12.12.2026 (B):** Dauerhafter Speicher wird beim Start angefragt, die Startseite erinnert an eine Sicherung, Hinweis in den Nutzungsbedingungen. Konto mit Cloud-Sync (A) ist gebaut (Fassung vom 26.12.2026) und wird mit `anmeldung-einrichten.md` eingeschaltet.
 iOS löscht die Daten von Webseiten nach 7 Tagen ohne Nutzung, wenn die App nicht auf dem Homescreen liegt. Bei vollem Speicher geht ebenfalls etwas verloren.
 - **A Konto mit Cloud-Sync:** Anmeldung über Supabase mit Apple oder E-Mail, der Lernstand wird gesichert. Das ist ohnehin auf der Liste, und Käufe hängen daran.
 - **B ★ Erst einmal günstig absichern:** Dauerhaften Speicher anfordern (`navigator.storage.persist()`) und nach Möglichkeit automatisch sichern, etwa wöchentlich mit „Sicherung exportieren“ in die Dateien-App. In der Capacitor-App wird nativ gespeichert. Danach A.

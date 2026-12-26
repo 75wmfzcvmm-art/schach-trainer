@@ -1,5 +1,5 @@
 # Bereich: Recht, Store, Aufgaben, Designs
-Stand: 2026-12-25.
+Stand: 2026-12-26.
 
 | Datei | Wofür |
 |---|---|
@@ -13,7 +13,8 @@ Stand: 2026-12-25.
 | `mail-chesscom-entwurf.md` | Entwurf an chess.com |
 | `datenschutz-anpassung-entwurf.md` | Eingebaut (Website); offen bleibt nur die Frage zu § 25 TDDDG |
 | `datenschutz-profil-entwurf.md` | Eingebaut (Website) |
-| `supabase-einrichten.md` | Server-Einrichtung |
+| `supabase-einrichten.md` | Server-Einrichtung (Rangliste) |
+| `anmeldung-einrichten.md` | Konto einschalten: Supabase, Mailversand, Google, Apple; was geprüft ist |
 | `karte-website.md` | Zusammenfassung der Website |
 | `superpowers/specs/`, `plans/` | Designs und Pläne nach Datum (nur das passende lesen) |
 | `brand/` (gültiges Logo: `brand/zugzy-logo/`), `produkt/`, `screens/` | Logo, Bestandsaufnahme, Bildschirmfotos |

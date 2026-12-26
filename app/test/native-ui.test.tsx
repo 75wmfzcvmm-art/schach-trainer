@@ -29,6 +29,9 @@ const fakeNative = (over: Partial<Native> = {}): Native => ({
   haptic: vi.fn(),
   setReminder: vi.fn(async () => true),
   clearReminder: vi.fn(async () => undefined),
+  appleLogin: vi.fn(async () => ({ idToken: "", code: "" })),
+  webLogin: vi.fn(async () => ""),
+  vault: { get: async () => null, set: async () => undefined },
   ...over,
 });
 

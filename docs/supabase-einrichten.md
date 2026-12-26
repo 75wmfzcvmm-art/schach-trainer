@@ -1,7 +1,8 @@
 # Rangliste einrichten (Supabase) – einmalig, ca. 10 Minuten
 
 Die Rangliste braucht einen kleinen Online-Speicher. Supabase ist dafür kostenlos. Gespeichert werden nur
-**Benutzername, Trainingstage und eine geheime Gerätekennung** (als Prüfsumme) – keine E-Mail, kein Passwort.
+**Benutzername, Trainingstage und eine geheime Gerätekennung** (als Prüfsumme).
+Das Konto (E-Mail, Google, Apple) kommt danach: [anmeldung-einrichten.md](anmeldung-einrichten.md).
 
 ## 1. Konto und Projekt anlegen
 
@@ -39,7 +40,7 @@ Danach einmal Claude Bescheid geben – beim nächsten Hochladen ist die Ranglis
 
 ## 4b. Sicherheit und Mindestalter (seit 12.12.2026)
 
-Nach `leaderboard.sql` (und `account.sql`, falls Konten genutzt werden) im SQL-Editor immer auch `supabase/sicherheit.sql` ausführen. Die Datei läuft auch allein auf dem heutigen Stand; mehrfach ausführen schadet nicht.
+Nach `leaderboard.sql` im SQL-Editor immer auch `supabase/sicherheit.sql` ausführen. Die Datei läuft auch allein auf dem heutigen Stand; mehrfach ausführen schadet nicht.
 Das bewirkt:
 
 - **Rangliste erst ab 16:** Ein Name wird nur mit dem Häkchen „Ich bin mindestens 16 Jahre alt“ angelegt.
@@ -53,14 +54,21 @@ neuen Namen mehr anlegen (sie fragt nicht nach dem Alter).
 ## 4c. Liga, Profile und Melden (seit 25.12.2026)
 
 Danach in dieser Reihenfolge ausführen: `liga.sql`, `profil.sql`, `melden.sql`. Mehrfach ausführen schadet nicht.
-Läuft `leaderboard.sql` noch einmal, danach auch `melden.sql` noch einmal.
+Läuft `leaderboard.sql` noch einmal, danach auch alle anderen. `account.sql` kommt immer zuletzt.
 
 Gemeldete Namen ansehen und entscheiden (SQL Editor):
 
 ```sql
 select * from public.lb_open_reports;
+```
+
+Dann den fertigen Befehl aus der Spalte `sperren` oder `unbegruendet` kopieren und ausführen.
+
+Kam die Meldung per E-Mail, kennst du nur den Namen:
+
+```sql
 select public.lb_moderate('DerName', true);   -- ausblenden und sperren
-select public.lb_moderate('DerName', false);  -- unbegründet oder wieder freigeben
+select public.lb_moderate('DerName', false);  -- wieder freigeben
 ```
 
 ## 5. Zugangsdaten auf dem Mac

@@ -1,6 +1,6 @@
 # App Store: Texte und Angaben zum Einfügen
 
-Stand 25.12.2026, Version 2.0.0. Keine Rechtsberatung.
+Stand 26.12.2026, Version 2.0.0. Keine Rechtsberatung. Gilt mit eingeschaltetem Konto ([Anleitung](anmeldung-einrichten.md)). Ohne Konto: Zeilen mit „Konto“ weglassen.
 Gezählt am 25.12.2026 aus `app/public/packs/index.json`: 16 Eröffnungen, 1.527 Karten. Vor jeder neuen Version neu zählen.
 
 ## Texte (Deutsch)
@@ -24,8 +24,9 @@ Zugzy spielt deine Eröffnung bis zur entscheidenden Stelle vor. Du findest den 
 • Lernreisen, Tagesaufgaben, Sammelalbum und Skins für deine Figuren
 • Auf Wunsch: Übungskarten aus deinen chess.com-Partien
 • Rangliste und Wochenliga ab 16, freiwillig
+• Konto ab 16, freiwillig: dein Lernstand auf allen Geräten
 
-Kostenlos. Ohne Werbung, ohne Konto, ohne Tracking. Trainieren klappt auch offline. Dein Lernstand bleibt auf deinem iPhone. Nur für die Rangliste gehen deine Ergebnisse an unseren Server, wenn du mitmachst.
+Kostenlos. Ohne Werbung, ohne Tracking. Trainieren klappt offline und ohne Konto. Dein Lernstand bleibt auf deinem iPhone, außer du legst ein Konto an oder machst bei der Rangliste mit.
 
 Zugzy ist nicht mit chess.com verbunden.
 
@@ -50,10 +51,13 @@ Zugzy ist nicht mit chess.com verbunden.
 
 | Datenart | Was | Mit Identität verknüpft |
 |---|---|---|
-| Kennungen → Benutzer-ID | Ranglisten-Name und zufällige Kennung | ja |
-| Benutzerinhalte → Gameplay-Inhalte | Blitze, Rekord, Trainingstage, Liga, Profil | ja |
+| Kontaktinfo → E-Mail-Adresse | Konto | ja |
+| Kontaktinfo → Name | Konto: schickt Google mit, wir nutzen ihn nicht | ja |
+| Kennungen → Benutzer-ID | Konto; Ranglisten-Name und zufällige Kennung | ja |
+| Benutzerinhalte → Gameplay-Inhalte | Konto: Lernstand; Rangliste: Blitze, Rekord, Trainingstage, Liga, Profil | ja |
+| Benutzerinhalte → Andere Benutzerinhalte | Konto: eigene Karten, Einstellungen, chess.com-Name | ja |
 | Benutzerinhalte → Kundensupport | gemeldete Namen | ja |
-| Andere Daten | Prüfwert der IP-Adresse, 1 Tag, gegen Massen-Anmeldungen | nein |
+| Andere Daten | Konto: Zeit, IP-Adresse und Gerätetyp der Anmeldung, Profilbild-Adresse von Google; Rangliste: Prüfwert der IP-Adresse, 1 Tag | ja |
 
 Dasselbe steht in `app/ios/App/App/PrivacyInfo.xcprivacy`. Beides immer zusammen ändern.
 
@@ -70,11 +74,13 @@ Ehrlich beantworten, Apple rechnet die Stufe aus:
 | Lootboxen | Nein. Die Wochen-Truhe gibt einen zufälligen Skin, lässt sich aber nicht kaufen, auch nicht mit Blitzen. Kommen Käufe dazu: neu prüfen. |
 | Wettbewerbe | Ja, selten (Rangliste und Wochenliga, ohne Preise) |
 | Gewalt, Sexuelles, Drogen, Medizin | Nein |
-| Altersabfrage in der App | Ja, nur für die Rangliste (ab 16) |
+| Altersabfrage in der App | Ja, für Rangliste und Konto (ab 16) |
 
 ## Hinweise für die Prüfer (Englisch, in „App Review Information“ einfügen)
 
-> Zugzy is a chess opening trainer in German. No account or login is needed.
+> Zugzy is a chess opening trainer in German. All training works without an account.
+>
+> Optional account (Settings, "Konto"): Sign in with Apple, Google or an e-mail code; it backs up progress to other devices. Tick "Ich bin mindestens 16 Jahre alt" first. Sign out and delete the account in the same place ("Konto löschen"); this also revokes the Sign in with Apple connection.
 >
 > Start: choose "Weiter", pick an opening, then "Training starten" on the first tab.
 >

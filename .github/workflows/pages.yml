@@ -45,6 +45,8 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          # Anmeldungen einschalten: Repository-Variable VITE_ACCOUNTS, z. B. email,google,apple (docs/anmeldung-einrichten.md)
+          VITE_ACCOUNTS: ${{ vars.VITE_ACCOUNTS }}
         run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

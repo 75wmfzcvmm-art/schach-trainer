@@ -66,3 +66,28 @@ test("nach einem echten Startfehler bleibt der Hinweis stehen", () => {
   (w.__guard as unknown as { mounted(): void }).mounted();
   expect(document.querySelector("#rescue")).toBeTruthy();
 });
+
+test("die Rettungsdatei enthält keine Zugangsschlüssel des Kontos", async () => {
+  const a = await openDB("muster-trainer", 1);
+  await a.put("meta", { access: "schluessel-1", refresh: "schluessel-2" }, "session");
+  await a.put("meta", { verifier: "schluessel-3" }, "login");
+  await a.put("meta", { dailyGoal: 30 }, "settings");
+  a.close();
+  install();
+  const text = JSON.stringify(await w.__guard.collect());
+  expect(text).toContain("dailyGoal");
+  expect(text).not.toContain("schluessel-");
+});
+
+test("die Rettungsdatei enthält die Ranglisten-Kennung nur ohne Konto", async () => {
+  const a = await openDB("muster-trainer", 1);
+  await a.delete("meta", "session");   // Rest aus dem Test davor
+  await a.put("meta", { id: "p1", secret: "geheimkennung" }, "player");
+  a.close();
+  install();
+  expect(JSON.stringify(await w.__guard.collect())).toContain("geheimkennung");   // sonst wäre der Name für immer verloren
+  const b = await openDB("muster-trainer", 1);
+  await b.put("meta", { userId: "u" }, "session");
+  b.close();
+  expect(JSON.stringify(await w.__guard.collect())).not.toContain("geheimkennung");
+});

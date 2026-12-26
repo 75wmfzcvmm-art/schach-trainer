@@ -47,6 +47,16 @@ const MESSAGES: Record<string, string> = {
   profile_missing: "Dieses Profil gibt es nicht mehr.",
   report_invalid: "Dieser Name lässt sich nicht melden.",
   report_limit: "Das waren viele Meldungen für heute.",
+  otp_expired: "Der Code stimmt nicht oder ist abgelaufen.",
+  over_email_send_rate_limit: "Warte kurz, dann kannst du einen neuen Code anfordern.",
+  over_request_rate_limit: "Gerade zu viele Versuche – warte ein paar Minuten.",
+  email_address_invalid: "Bitte prüfe die E-Mail-Adresse.",
+  validation_failed: "Bitte prüfe die E-Mail-Adresse.",
+  user_banned: "Dieses Konto ist gesperrt.",
+  login_cancelled: "Abgebrochen.",
+  login_expired: "Das hat zu lange gedauert – melde dich nochmal an.",
+  not_signed_in: "Bitte melde dich neu an.",
+  already_has_player: "Dein Konto hat schon einen Namen.",
 };
 export const errorText = (e: unknown) => MESSAGES[(e as Error)?.message] ?? "Das hat nicht geklappt – versuch es gleich nochmal.";
 
@@ -56,19 +66,22 @@ export async function rpc<T>(fn: string, body: Record<string, unknown>): Promise
   catch (e) {
     // Anmeldung auf einem anderen Gerät ersetzt die Geheimkennung – mit Konto holen wir uns eine frische und versuchen es einmal neu.
     if ((e as Error).message !== "not_allowed" || !("p_secret" in body)) throw e;
-    const fresh = await refreshPlayerFromAccount();
+    const fresh = await refreshPlayerFromAccount(body.p_secret);
     if (!fresh) throw e;
     return rpcOnce<T>(fn, { ...body, p_id: fresh.id, p_secret: fresh.secret });
   }
 }
 
-async function refreshPlayerFromAccount(): Promise<Player | null> {
+/** Mehrere Aufrufe zugleich teilen sich eine Abfrage: Jede gibt eine neue Kennung aus und macht die vorige ungültig. */
+let refreshing: Promise<Player | null> | null = null;
+async function refreshPlayerFromAccount(usedSecret: unknown): Promise<Player | null> {
+  const now = await getPlayer();
+  if (now && now.secret !== usedSecret) return now;   // inzwischen schon erneuert
+  return (refreshing ??= fetchPlayer().finally(() => { refreshing = null; }));
+}
+async function fetchPlayer(): Promise<Player | null> {
   try {
-    const { accountMe, getValidSession } = await import("./account");
-    const s = await getValidSession();
-    const me = s ? await accountMe(s.access) : null;
-    if (me) await putMeta("player", me);
-    return me;
+    return await (await import("./account")).accountPlayer();
   } catch { return null; }
 }
 
@@ -94,6 +107,19 @@ async function rpcOnce<T>(fn: string, body: Record<string, unknown>): Promise<T>
 }
 
 export const getPlayer = () => getMeta<Player | null>("player");
+
+/** Eintrag dieses Geräts wechseln (Anmelden, Abmelden). Bei einem anderen Eintrag beginnt das Melden der Stände von vorn. */
+export async function usePlayer(p: Player | null, age16 = false): Promise<void> {
+  const before = await getPlayer();
+  await putMeta("player", p);
+  if (age16) await putMeta("lbAge16", true);
+  if ((before?.id ?? null) === (p?.id ?? null)) return;
+  if (!age16) await putMeta("lbAge16", false);
+  await putMeta("lbBlitzeSent", 0);
+  await putMeta("lbProfilSent", null);
+  await putMeta("lbLastDay", null);
+  await putMeta("lbComboPending", !!p && ((await getMeta<number>("lbBestCombo")) ?? 0) > 0);
+}
 
 /** Mindestalter für die Rangliste (DSGVO Art. 8, Rechts-Todo 6). */
 export const MIN_AGE = 16;
@@ -128,10 +154,21 @@ export async function renameMe(name: string): Promise<void> {
   await putMeta("player", { ...me, name });
 }
 
+/** Eintrag löschen. „not_allowed“: Den Eintrag gibt es mit dieser Kennung nicht mehr, dann reicht das Vergessen im Gerät. */
+const removeEntry = (p: Player) => rpc("lb_remove", { p_id: p.id, p_secret: p.secret }).catch(e => { if ((e as Error).message !== "not_allowed") throw e; });
+
+/** Früherer Name dieses Geräts, der beim Anmelden durch den Namen des Kontos ersetzt wurde. */
+export const oldPlayer = () => getMeta<Player | null>("lbOld");
+export async function removeOldPlayer(): Promise<void> {
+  const old = await oldPlayer();
+  if (old) await removeEntry(old);
+  await putMeta("lbOld", null);
+}
+
 export async function removeMe(): Promise<void> {
   const me = await getPlayer();
   if (!me) return;
-  await rpc("lb_remove", { p_id: me.id, p_secret: me.secret });
+  await removeEntry(me);
   await putMeta("player", null);
   await putMeta("lbAge16", false);
   await putMeta("lbBlitzeSent", 0);

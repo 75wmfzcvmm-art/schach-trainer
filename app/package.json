@@ -9,7 +9,8 @@
     "build": "tsc --noEmit -p . && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "e2e:konto": "playwright test -c playwright.konto.config.ts"
   },
   "dependencies": {
     "@capacitor/core": "^9.2.1",

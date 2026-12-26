@@ -1,4 +1,4 @@
-// Prüft supabase/leaderboard.sql + sicherheit.sql + liga.sql + profil.sql + melden.sql mit PGlite (Postgres als WebAssembly) – ohne Supabase-Konto.
+// Prüft supabase/leaderboard.sql + sicherheit.sql + liga.sql + profil.sql + melden.sql + account.sql mit PGlite (Postgres als WebAssembly) – ohne Supabase-Konto.
 // Aufruf: node scripts/test_leaderboard_sql.mjs <Pfad zu node_modules mit @electric-sql/pglite>
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -10,10 +10,16 @@ const { pgcrypto } = require("@electric-sql/pglite/contrib/pgcrypto");
 const db = new PGlite({ extensions: { pgcrypto } });
 // Supabase nachbilden: Rollen, extensions- und auth-Schema
 await db.exec(`
-  create role anon nologin; create role authenticated nologin;
+  create role anon nologin; create role authenticated nologin; create role supabase_auth_admin nologin;
   create schema extensions; create extension pgcrypto schema extensions;
   create schema auth; create table auth.users (id uuid primary key);
-  create function auth.uid() returns uuid language sql stable as $$ select null::uuid $$;
+  create table auth.sessions (id uuid primary key, user_id uuid not null references auth.users(id) on delete cascade, not_after timestamptz);
+  create function auth.jwt() returns jsonb language sql stable as $$ select nullif(current_setting('request.jwt.claims', true), '')::jsonb $$;
+  create function auth.uid() returns uuid language sql stable as $$ select (auth.jwt() ->> 'sub')::uuid $$;
+  grant usage on schema auth to anon, authenticated;
+  -- wie bei Supabase: Neues ist erst einmal für alle offen, jede Datei muss selbst sperren
+  alter default privileges in schema public grant all on tables to anon, authenticated;
+  alter default privileges in schema public grant all on functions to anon, authenticated;
   set search_path = public, extensions;
 `);
 const load = f => db.exec(readFileSync(new URL(`../supabase/${f}`, import.meta.url), "utf8"));
@@ -83,6 +89,21 @@ assert.deepEqual(await names(null, null), ["Alt", "Mama"]);
 await fromIp("2.2.2.2");
 for (let i = 0; i < 5; i++) await reg(`Flut${i}`);
 await fails("select public.lb_register($1, true)", ["Flut5"], "too_many");
+// Viele gleichzeitige Aufrufe dürfen die Grenze nicht umgehen: zählen und eintragen nur nacheinander (Sperre bis zum Ende des Aufrufs).
+await fromIp("2.2.2.3");
+await db.exec("begin");
+await db.query("select public.lb_rate_check()");
+assert.equal((await db.query("select count(*)::int as n from pg_locks where locktype = 'advisory' and granted")).rows[0].n, 1, "Sperre fehlt");
+await db.exec("rollback");
+// Wer die Grenze schon erreicht hat, hält niemanden auf: Ablehnung schon vor der Sperre (sie bliebe sonst bis zum Ende bestehen).
+await fromIp("2.2.2.2");
+await db.exec(`do $$ begin
+  begin perform public.lb_rate_check(); exception when others then
+    if sqlerrm <> 'too_many' then raise; end if;
+    if (select count(*) from pg_locks where locktype = 'advisory') > 0 then raise exception 'Sperre trotz Ablehnung'; end if;
+  end;
+end $$`);
+await fails("select public.lb_register($1, true)", ["flut0"], "name_taken");
 await fromIp("3.3.3.3");
 const c = await reg("Andere");
 await fails("select * from public.lb_secret", [], "permission denied");
@@ -238,10 +259,17 @@ assert.equal((await prof(pa.id, pa.id, pa.secret)).name, "ProfilA");
 await asAnon("select public.lb_remove($1, $2)", [pa.id, pa.secret]);
 assert.equal((await db.query("select count(*)::int as n from public.lb_profiles where player_id = $1", [pa.id])).rows[0].n, 0);
 // Melden und Sperren (melden.sql)
+// Erst der Aufbau der ersten Fassung vom 25.12.2026: Ein neuer Lauf muss ihn umstellen
+await db.exec(`create table public.lb_name_reports (id bigint generated always as identity primary key,
+  player uuid not null references public.lb_players(id) on delete cascade, reporter uuid not null references public.lb_players(id) on delete cascade,
+  name text not null, reason text not null, created_at timestamptz not null default now(), done_at timestamptz, unique (player, reporter, name));
+  create view public.lb_open_reports as select player, name from public.lb_name_reports;
+  create function public.lb_moderate(p_name text, p_hide boolean) returns int language sql as 'select 0'`);
 await load("melden.sql");
 await load("melden.sql");
 await fromIp("5.5.5.5");
 const m1 = await reg("Melder"), m2 = await reg("Boeser");
+const offen = async n => (await db.query("select count(*)::int as n from public.lb_name_reports where done_at is null and name = $1", [n])).rows[0].n;
 const meld = (p, target, reason) => asAnon("select public.lb_report_name($1, $2, $3, $4)", [p.id, p.secret, target, reason]);
 await meld(m1, m2.id, "offensive");
 await meld(m1, m2.id, "other");                             // gleicher Name, gleicher Melder: zählt einmal
@@ -258,13 +286,16 @@ await fails("select public.lb_moderate('Boeser', true)", [], "permission denied"
 await fails("select public.lb_valid_name('Boeser')", [], "permission denied");
 assert.ok(await prof(m2.id), "eine Meldung blendet niemanden aus");
 assert.deepEqual((await db.query("select gemeldeter_name, meldungen, gruende from public.lb_open_reports")).rows, [{ gemeldeter_name: "Boeser", meldungen: 1, gruende: "offensive" }]);
+assert.equal((await db.query("select sperren from public.lb_open_reports")).rows[0].sperren, `select public.lb_moderate('Boeser', true, '${m2.id}');`);
 // Grenze: 20 Meldungen am Tag
 await db.query("insert into public.lb_name_reports (player, reporter, name, reason) select $1, $2, 'x' || i, 'other' from generate_series(1, 19) i", [m2.id, m1.id]);
 await assert.rejects(meld(m1, b.id, "other"), /report_limit/);
 // Ausblenden: weg aus der Liste, Name gesperrt (auch nach dem Löschen), Meldungen erledigt; danach wieder freigeben
 assert.equal((await db.query("select public.lb_moderate('BOESER', true) as n")).rows[0].n, 1);
 assert.equal(await prof(m2.id), null);
-assert.equal((await db.query("select count(*)::int as n from public.lb_open_reports")).rows[0].n, 0);
+assert.equal(await offen("Boeser"), 0);
+assert.equal(await offen("x1"), 1, "andere gemeldete Namen bleiben offen");
+await db.query("delete from public.lb_name_reports where name ~ '^x'");
 await asAnon("select public.lb_remove($1, $2)", [m2.id, m2.secret]);
 await fails("select public.lb_register($1, true)", ["boeser"], "name_invalid");
 await fails("select public.lb_rename($1, $2, 'Boeser')", [m1.id, m1.secret], "name_invalid");
@@ -273,6 +304,38 @@ const m3 = await mk("Unschuldig");
 await db.query("select public.lb_moderate('Unschuldig', true)"); await db.query("select public.lb_moderate('Unschuldig', false)");
 assert.ok(await prof(m3.id), "freigegeben");
 assert.equal((await db.query("select count(*)::int as n from public.lb_blocked_names where name_lower = 'unschuldig'")).rows[0].n, 0);
+// Der Sperre entkommen: Umbenennen, Löschen, leicht veränderter Name, alte erledigte Meldung
+const befehl = async (name, spalte) => (await db.query(`select ${spalte} as b from public.lb_open_reports where gemeldeter_name = $1`, [name])).rows[0].b;
+const m4 = await mk("Schlimm"), m5 = await mk("Fluechtig");
+await meld(m1, m4.id, "offensive");
+await asAnon("select public.lb_rename($1, $2, 'Harmlos')", [m4.id, m4.secret]);
+await db.query(await befehl("Schlimm", "sperren"));
+assert.equal(await prof(m4.id), null, "nach dem Umbenennen trotzdem ausgeblendet");
+await fails("select public.lb_rename($1, $2, 'Schlimm')", [m4.id, m4.secret], "name_invalid");
+for (const n of ["schlimm", "Schl1mm", "S-chlimm_", "5chlimm"]) await fails("select public.lb_rename($1, $2, $3)", [m1.id, m1.secret, n], "name_invalid");
+await db.query("select public.lb_moderate('Schl1mm', false, $1)", [m4.id]);
+assert.ok(await prof(m4.id), "freigegeben, auch über eine veränderte Schreibweise");
+await meld(m1, m5.id, "offensive");
+await asAnon("select public.lb_remove($1, $2)", [m5.id, m5.secret]);
+assert.equal(await offen("Fluechtig"), 1, "Löschen lässt die Meldung stehen");
+const m6 = await mk("Fluechtig");
+await db.query(await befehl("Fluechtig", "sperren"));
+assert.equal(await prof(m6.id), null, "neu angelegt mit dem gemeldeten Namen: auch ausgeblendet");
+assert.equal(await offen("Fluechtig"), 0);
+const m7 = await mk("Wieder");
+await meld(m1, m7.id, "other"); await db.query(await befehl("Wieder", "unbegruendet"));
+assert.equal(await offen("Wieder"), 0); assert.ok(await prof(m7.id));
+await meld(m1, m7.id, "offensive");
+assert.equal(await offen("Wieder"), 1, "erneut gemeldet: wieder offen");
+assert.equal((await db.query("select reason from public.lb_name_reports where name = 'Wieder'")).rows[0].reason, "offensive");
+// Eine andere Meldung als unbegründet abschließen hebt die Sperre nicht auf
+await asAnon("select public.lb_rename($1, $2, 'Zweiter')", [m7.id, m7.secret]); await meld(m1, m7.id, "offensive");
+await db.query(await befehl("Zweiter", "sperren"));
+assert.equal(await offen("Wieder"), 1);
+await db.query(await befehl("Wieder", "unbegruendet"));
+assert.equal(await prof(m7.id), null, "heutiger Name ist gesperrt, bleibt ausgeblendet");
+await assert.rejects(db.query("select public.lb_moderate(null, true)"), /moderate_invalid/);
+await fails("select public.lb_moderate('Boeser', true, null)", [], "permission denied");
 // Alte Meldungen verschwinden beim nächsten Melden
 await db.query("insert into public.lb_name_reports (player, reporter, name, reason, created_at) values ($1, $2, 'alt', 'other', now() - interval '181 days')", [b.id, m3.id]);
 await meld(m3, b.id, "impersonation");
@@ -283,5 +346,106 @@ for (const n of ["h1tl3r", "N4zi_1", "f-i-c-k", "Zugzy_Support", "Admin1"]) asse
 for (const n of ["Tobias", "Mama_K-2", "Jürgen", "Magnus2000", "Springer-7"]) assert.equal(await valid(n), true, n);
 // Nach dem Festlegen der Suchpfade laufen Liga und Anmeldung weiter
 assert.ok((await status(m3)).week); assert.equal(await pts(m3, 5), 5);
+
+// ---------- Konten (account.sql) ----------
+await load("account.sql");
+await load("account.sql");
+await load("sicherheit.sql"); await load("melden.sql"); // spätere Wiederholung älterer Dateien darf Konten nicht aufweichen
+await db.query("delete from public.lb_signups");
+const uuid = async () => (await db.query("select gen_random_uuid() as u")).rows[0].u;
+// Angemeldete Person wie bei Supabase: Eintrag in auth.users und auth.sessions, Angaben im JWT
+const person = async (extra = {}, method = "otp") => {
+  const sub = await uuid(), session_id = await uuid();
+  await db.query("insert into auth.users values ($1)", [sub]);
+  await db.query("insert into auth.sessions values ($1, $2)", [session_id, sub]);
+  return { sub, session_id, role: "authenticated", is_anonymous: false, amr: [{ method, timestamp: 1 }], ...extra };
+};
+const als = async (jwt, sql, params = []) => {
+  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify(jwt)]);
+  await db.exec("set role authenticated");
+  try { return (await db.query(sql, params)).rows[0]?.r; }
+  finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
+};
+const alsFails = (jwt, sql, params, msg) => assert.rejects(als(jwt, sql, params), e => String(e.message).includes(msg), `${sql} sollte „${msg}“ melden`);
+const warte = () => db.query("update public.acct_progress set updated_at = now() - interval '1 minute'");
+const save = (jwt, data, rev) => als(jwt, "select public.acct_save($1, $2) as r", [JSON.stringify(data), rev]);
+const ladeStand = (jwt, rev = 0) => als(jwt, "select public.acct_load($1) as r", [rev]);
+const ALLE = [["acct_start(true)"], ["acct_me()"], ["acct_register('Neuling', true)"], ["acct_claim(gen_random_uuid(), 'x')"], ["acct_load(0)"], ["acct_save('{}'::jsonb, 0)"], ["acct_delete()"]].flat();
+
+const p1 = await person(), p2 = await person({}, "oauth");
+// Ohne Anmeldung geht keine Funktion, auch nicht mit dem öffentlichen Schlüssel
+for (const f of ALLE) await fails(`select public.${f}`, [], "permission denied");
+// Ungültige Sitzungen: Passwort, anonym, abgemeldet, abgelaufen, fremde Sitzung, ohne Sitzung
+const faul = [await person({}, "password"), await person({ is_anonymous: true }, "anonymous"), { ...p1, session_id: p2.session_id }, { ...p1, session_id: undefined }, { ...p1, sub: undefined }];
+faul.push(await person({ amr: [{ method: "totp", timestamp: 2 }, { method: "password", timestamp: 1 }] }));
+const abgemeldet = await person(); await db.query("delete from auth.sessions where id = $1", [abgemeldet.session_id]); faul.push(abgemeldet);
+const abgelaufen = await person(); await db.query("update auth.sessions set not_after = now() - interval '1 second' where id = $1", [abgelaufen.session_id]); faul.push(abgelaufen);
+for (const jwt of faul) for (const f of ALLE) await alsFails(jwt, `select public.${f}`, [], "not_signed_in");
+// Tabellen und innere Funktionen sind auch angemeldet nicht erreichbar
+for (const t of ["acct_users", "acct_progress", "lb_players", "lb_secret", "lb_name_reports", "lb_blocked_names"]) {
+  await alsFails(p1, `select * from public.${t}`, [], "permission denied");
+  await alsFails(p1, `delete from public.${t}`, [], "permission denied");
+}
+await alsFails(p1, "select public.acct_uid()", [], "permission denied");
+await alsFails(p1, "select public.acct_token_hook('{}'::jsonb)", [], "permission denied");
+await alsFails(p1, "select public.lb_moderate('Boeser', false, null)", [], "permission denied");
+// Erst das Alter bestätigen, dann speichern
+await alsFails(p1, "select public.acct_start(false)", [], "age_required");
+await alsFails(p1, "select public.acct_start(null)", [], "age_required");
+await assert.rejects(save(p1, { a: 1 }, 0), /age_required/);
+await als(p1, "select public.acct_start(true)"); await als(p1, "select public.acct_start(true)"); await als(p2, "select public.acct_start(true)");
+// Lernstand: nur der eigene, kein Überschreiben eines neueren Stands
+assert.equal(await ladeStand(p1), null);
+assert.equal(await save(p1, { stand: "eins" }, 0), 1);
+await assert.rejects(save(p1, { stand: "schnell" }, 1), /too_fast/);
+await warte();
+await assert.rejects(save(p1, { stand: "zweites Gerät" }, 0), /conflict/);
+assert.equal(await save(p1, { stand: "zwei" }, 1), 2); await warte();
+await assert.rejects(save(p1, { stand: "veraltet" }, 1), /conflict/);
+assert.deepEqual(await ladeStand(p1), { rev: 2, data: { stand: "zwei" } });
+assert.deepEqual(await ladeStand(p1, 2), { rev: 2 }, "nichts Neues: nur die Nummer");
+assert.equal(await ladeStand(p2), null, "fremder Stand bleibt unsichtbar");
+await assert.rejects(save(p2, { stand: "fremd" }, 2), /conflict/);
+await assert.rejects(save(p1, { player: { secret: "geheim" } }, 2), /progress_invalid/);
+await assert.rejects(save(p1, [1], 2), /progress_invalid/);
+await assert.rejects(save(p1, { x: "y".repeat(2_000_001) }, 2), /progress_invalid/);
+await alsFails(p1, "select public.acct_save(null, 2)", [], "progress_invalid");
+// Name mit Konto
+assert.equal(await als(p1, "select public.acct_me() as r"), null);
+await alsFails(p1, "select public.acct_register('Kontoname', false)", [], "age_required");
+await alsFails(p1, "select public.acct_register('Boeser', true)", [], "name_invalid");
+await alsFails(p1, "select public.acct_register('Unschuldig', true)", [], "name_taken");
+const k1 = await als(p1, "select public.acct_register('Kontoname', true) as r");
+await alsFails(p1, "select public.acct_register('Zweitname', true)", [], "already_has_player");
+await asAnon("select public.lb_rename($1, $2, 'Kontoname2')", [k1.id, k1.secret]);
+// Anmelden auf einem neuen Gerät: neue Geheimkennung, die alte gilt nicht mehr
+const k1b = await als(p1, "select public.acct_me() as r");
+assert.equal(k1b.id, k1.id); assert.equal(k1b.name, "Kontoname2"); assert.notEqual(k1b.secret, k1.secret);
+await fails("select public.lb_rename($1, $2, 'Alt')", [k1.id, k1.secret], "not_allowed");
+// Vorhandenen Namen verbinden: nur mit Geheimkennung, nur einmal, nie einen fremden
+const frei = await mk("Geraetename");
+await alsFails(p2, "select public.acct_claim($1, 'falsch')", [frei.id], "not_allowed");
+await alsFails(p2, "select public.acct_claim($1, $2)", [k1b.id, k1b.secret], "player_taken");
+await alsFails(p1, "select public.acct_claim($1, $2)", [frei.id, frei.secret], "already_has_player");
+assert.equal((await als(p2, "select public.acct_claim($1, $2) as r", [frei.id, frei.secret])).name, "Geraetename");
+const p3 = await person();
+await alsFails(p3, "select public.acct_claim($1, $2)", [frei.id, frei.secret], "age_required");
+await als(p3, "select public.acct_start(true)");
+await alsFails(p3, "select public.acct_claim($1, $2)", [frei.id, frei.secret], "player_taken");
+// Löschen: alles weg, sofort; andere bleiben
+await als(p1, "select public.acct_delete()");
+await alsFails(p1, "select public.acct_load(0)", [], "not_signed_in");
+const rest = async t => (await db.query(`select count(*)::int as n from ${t} where ${t === "auth.users" ? "id" : "user_id"} = $1`, [p1.sub])).rows[0].n;
+for (const t of ["auth.users", "auth.sessions", "public.acct_users", "public.acct_progress", "public.lb_players"]) assert.equal(await rest(t), 0, t);
+assert.equal((await als(p2, "select public.acct_me() as r")).name, "Geraetename");
+// Hook: Passwort und anonym bekommen keine Sitzung, alles andere bleibt unverändert
+const hook = async m => { await db.exec("set role supabase_auth_admin"); try { return (await db.query("select public.acct_token_hook($1) as r", [JSON.stringify({ user_id: p2.sub, claims: { sub: p2.sub }, authentication_method: m })])).rows[0].r; } finally { await db.exec("reset role"); } };
+for (const m of ["password", "anonymous"]) assert.equal((await hook(m)).error.http_code, 403);
+for (const m of ["otp", "oauth", "token_refresh", "email/signup", "magiclink"]) assert.deepEqual((await hook(m)).claims, { sub: p2.sub }, m);
+
 assert.equal((await db.query("select count(*)::int as n from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proconfig is null and p.proname ~ '^(lb|league|acct)_'")).rows[0].n, 0, "jede Funktion hat einen festen Suchpfad");
+// Jede Tabelle ist geschützt, jede Funktion nur so weit offen wie gedacht
+assert.deepEqual((await db.query("select relname from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and relkind = 'r' and not relrowsecurity")).rows, []);
+assert.deepEqual((await db.query("select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute') order by 1")).rows.map(r => r.proname),
+  ["lb_check_in", "lb_confirm_age", "lb_profile", "lb_register", "lb_remove", "lb_rename", "lb_report_blitze", "lb_report_combo", "lb_report_name", "lb_report_profile", "lb_top", "league_report_points", "league_standings", "league_status"]);
 console.log("SQL-Test: alles bestanden");
