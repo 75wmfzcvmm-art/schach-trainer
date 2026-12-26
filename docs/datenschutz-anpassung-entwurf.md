@@ -1,5 +1,7 @@
 # Entwurf: Datenschutz-Absatz zur Anpassung
 
+> **Eingebaut am 25.12.2026** in `datenschutz.html` der Website. Gültig ist nur noch der Text dort.
+
 Stand 13.12.2026. **Nur Entwurf, nicht veröffentlicht.** Keine Rechtsberatung.
 Gehört zu `docs/superpowers/specs/2026-12-13-unsichtbare-anpassung-design.md`.
 

@@ -7,6 +7,7 @@ import { applyMigration, migrateOld, parseOldBackup } from "./migrate";
 import { mergeProgress, type Progress } from "./progress";
 import { loadBlitze, restoreBlitze, type Blitze } from "./blitze";
 import { loadSkins, restoreSkins, type SkinState } from "./skins";
+import { ladeBlockierte, restoreBlockierte, type Blockiert } from "./melden";
 import type { PackIndexEntry } from "./types";
 import type { Card } from "./types";
 
@@ -30,6 +31,8 @@ interface BackupV2 {
   blitze?: Blitze;
   /** Gekaufte und angelegte Figuren-Skins. */
   skins?: SkinState;
+  /** In der Rangliste blockierte Spieler. */
+  blockiert?: Blockiert[];
 }
 
 const DATE_KEYS = ["due", "last_review", "introduced"] as const;
@@ -54,6 +57,7 @@ export async function exportBackup(): Promise<Blob> {
     journeys: await loadJourneyMemory(),
     blitze: await loadBlitze(),
     skins: await loadSkins(),
+    blockiert: await ladeBlockierte(),
   };
   await putMeta("lastBackup", data.exported);
   return new Blob([JSON.stringify(data)], { type: "application/json" });
@@ -124,5 +128,6 @@ export async function importBackup(json: unknown, getCatalog?: () => Promise<Pac
   await mergeJourneyMemory(b.journeys);
   if (b.blitze) await restoreBlitze(b.blitze);
   if (b.skins) await restoreSkins(b.skins);
+  await restoreBlockierte(b.blockiert);
   return { states, mistakes: mistakes.length, settings };
 }

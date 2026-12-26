@@ -98,7 +98,7 @@ test("gelöste Falle ohne „Freund herausfordern“", () => {
 
 test("Settings: Sicherung mit Rangliste-Hinweis", async () => {
   render(<SettingsScreen />);
-  expect(await screen.findByText("Die Sicherung enthält auch den Schlüssel zu deinem Ranglisten-Namen. Gib die Datei nicht weiter.")).toBeTruthy();
+  expect(await screen.findByText("Gib die Datei nicht weiter: Sie enthält den Schlüssel zu deinem Ranglisten-Namen.")).toBeTruthy();
 });
 
 test("Tage-Serie immer sichtbar, auch am ersten Tag und bei 0, mit sichtbarem Text", () => {

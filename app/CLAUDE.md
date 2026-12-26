@@ -1,5 +1,5 @@
 # Bereich: App (Build, Tests, Deploy)
-Stand: 2026-12-12. Vite, TypeScript, Preact, IndexedDB, Stockfish (WASM), PWA unter `/schach-trainer/`.
+Stand: 2026-12-25. Vite, TypeScript, Preact, IndexedDB, Stockfish (WASM), PWA unter `/schach-trainer/`.
 Logik: `src/core/CLAUDE.md`. Oberfläche: `src/ui/CLAUDE.md`.
 
 ## Befehle (Node liegt in `~/.local/node/bin`)
@@ -10,6 +10,15 @@ npx vite build && npx playwright test        # e2e: nutzt dist/, vorher immer ba
 ```
 - Playwright: Chromium-Handy und iPhone-WebKit, Port 4173 (`E2E_PORT`). `e2e/a11y.spec.ts` prüft WCAG 2.1 AA mit axe.
 - Volle e2e-Läufe dauern ca. 2 Minuten: im Hintergrund starten.
+
+## iPhone-App (Capacitor, Ordner `ios/`)
+- Gleicher Code wie die Web-App; Unterschiede nur über `src/core/native.ts` (`native()`) und `src/native/ios.ts` (nur im Modus `ios` geladen). Die Web-Version enthält keinen Capacitor-Code.
+- Bauen: `/usr/local/bin/node scripts/ios-build.mjs` (Capacitor braucht das neuere Node; bricht ohne `.env.ios.local` ab; kein `.env.local` anlegen, das gälte auch für Tests und Web-Build, zum Ausprobieren `--ohne-rangliste`). Danach Xcode: `docs/app-store-hochladen.md`.
+- **Nie ändern:** Bundle-ID `app.zugzy`, `iosScheme`/`hostname` in `capacitor.config.json` (Lernstand hängt an `capacitor://localhost`).
+- `ios/App/App/PrivacyInfo.xcprivacy` und `docs/app-store-angaben.md` immer zusammen ändern.
+- Kein Service Worker, keine Web-Update-Hinweise, keine „Browser“-Texte in der App.
+- `CapacitorView.swift` lässt das Logo stehen, bis die Seite geladen ist (sonst weißer Bildschirm auf langsamen Geräten).
+- Store-Bilder: `scripts/store-bilder.mjs`. Symbole: `scripts/render-icons.mjs`.
 
 ## Wichtig
 - `vite.config.ts`: fügt beim Build eine Content-Security-Policy ein (erlaubt: eigene Dateien, chess.com-API, Supabase).

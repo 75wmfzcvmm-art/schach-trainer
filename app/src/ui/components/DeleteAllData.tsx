@@ -1,8 +1,9 @@
 /** „Alle meine Daten löschen“ mit Bestätigung und dem Angebot, vorher zu sichern (Rechts-Todo 8). */
+import { accountsEnabled } from "../../core/account";
 import { Download, Trash2 } from "lucide-preact";
 import { useState } from "preact/hooks";
 import { wipeAllData } from "../../core/wipe";
-import { downloadBackup } from "../backupActions";
+import { downloadBackup, SICHERN_LABEL } from "../backupActions";
 import { Button } from "./Button";
 import { Sheet, toast } from "./Feedback";
 
@@ -37,9 +38,9 @@ export function DeleteAllData({ wipe = wipeAllData, restart = restartApp }: Dele
       <Button variant="ghost" icon={<Trash2 />} block onClick={() => setOpen(true)}>Alle meine Daten löschen</Button>
       <Sheet open={open} onClose={close} title="Alle Daten löschen?">
         <div class="stack">
-          <p>Gelöscht werden dein Lernstand, deine eigenen Karten, deine Einstellungen und – falls vorhanden – dein Ranglisten-Eintrag und dein Konto.</p>
-          <p class="faint">Das lässt sich nicht rückgängig machen. Mit einer Sicherung kannst du später weitermachen.</p>
-          <Button icon={<Download />} block disabled={busy} onClick={() => downloadBackup().catch(e => toast((e as Error).message))}>Vorher Sicherung herunterladen</Button>
+          <p>Weg sind dann: Lernstand, eigene Karten, Einstellungen und dein Ranglisten-Name{accountsEnabled() ? " mit Konto" : ""}.</p>
+          <p class="faint">Das geht nicht rückgängig. Nur mit einer Sicherung kannst du später weitermachen.</p>
+          <Button icon={<Download />} block disabled={busy} onClick={() => downloadBackup().catch(e => toast((e as Error).message))}>Vorher {SICHERN_LABEL()}</Button>
           {error && <p class="lb-error" role="alert">{error}</p>}
           <Button variant="danger" block disabled={busy} onClick={() => void confirm()}>{busy ? "Wird gelöscht …" : "Endgültig löschen"}</Button>
           <Button variant="ghost" block disabled={busy} onClick={close}>Abbrechen</Button>

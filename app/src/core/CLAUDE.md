@@ -1,5 +1,5 @@
 # Bereich: App-Logik (ohne Oberfläche)
-Stand: 2026-12-12. Tests: `app/test/<name>.test.ts`.
+Stand: 2026-12-25. Tests: `app/test/<name>.test.ts`.
 
 | Thema | Dateien |
 |---|---|
@@ -13,6 +13,7 @@ Stand: 2026-12-12. Tests: `app/test/<name>.test.ts`.
 | Erinnerung | `reminder.ts` (täglicher Kalendertermin als .ics, Meta `erinnerung` = `{time, at}` oder `{off:true}`) |
 | Blitze und Shop | `blitze.ts` (Gutschrift wie `entwurf/figuren/blitze.js`, Meta `blitze`), `skins.ts` (Preise, Kaufen, Anlegen, Meta `skins`); beide in der Sicherung; an den Server gehen nur die Summen (gesamt und je Woche) |
 | Ton und Sprache | `voice.ts` (`say`, `sayThen`, `speak` liest beliebige Texte aus `voice/t/<textId>.mp3`, fehlt eine Aufnahme, bleibt es still; `hush`), `audio.ts`, `accent.ts`, `names.ts` (deutsche Namen) |
+| iPhone-App, Melden | `native.ts` (`native()` = Geräte-Funktionen der iPhone-App oder null: Mitteilung, Vibration; `WEB_APP` für Herausforderungs-Links), `melden.ts` (Namen melden, blockieren, Meta `lbBlockiert`, nur auf dem Gerät) |
 | Eingabe, Links, Hilfe | `moveInput.ts` (Zug per Tastatur), `links.ts` (nur chess.com/lichess), `problem.ts` (Fehler melden) |
 
 ## Regeln

@@ -1,16 +1,18 @@
 # Bereich: Recht, Store, Aufgaben, Designs
-Stand: 2026-12-12.
+Stand: 2026-12-25.
 
 | Datei | Wofür |
 |---|---|
-| `was-tobias-tun-muss.md` | Offene Aufgaben nur für Tobias – **hier weiterführen** |
+| `was-tobias-tun-muss.md` | Startliste nur für Tobias, der Reihe nach – **hier weiterführen**, eine Zeile je Schritt |
+| `app-store-hochladen.md` | iPhone-App bauen, signieren, hochladen, auf dem Gerät testen |
 | `rechtliches-todo.md` | Rechtsfragen 1–23 mit Stand (lang: per `grep "^### "` gezielt lesen) |
-| `app-store-angaben.md` | Store-Texte, App Privacy, Altersfreigabe |
+| `app-store-angaben.md` | Store-Texte zum Einfügen, App Privacy (= `PrivacyInfo.xcprivacy`), Altersfreigabe, Prüfer-Hinweise |
+| `store/bilder/` | Store-Bildschirmfotos (erfundene Namen), erzeugt mit `app/scripts/store-bilder.mjs` |
 | `impressum-vorlage.md` | Wartet auf Adresse |
 | `barrierefreiheit.md` | BFSG-Ausnahme, WCAG-Stand |
 | `mail-chesscom-entwurf.md` | Entwurf an chess.com |
-| `datenschutz-anpassung-entwurf.md` | Entwurf: Datenschutz-Absatz zur Anpassung (Trainingsprotokoll), § 25 TDDDG offen |
-| `datenschutz-profil-entwurf.md` | Entwurf: Datenschutz-Absatz Spielerprofil (21.12.2026), für die Website |
+| `datenschutz-anpassung-entwurf.md` | Eingebaut (Website); offen bleibt nur die Frage zu § 25 TDDDG |
+| `datenschutz-profil-entwurf.md` | Eingebaut (Website) |
 | `supabase-einrichten.md` | Server-Einrichtung |
 | `karte-website.md` | Zusammenfassung der Website |
 | `superpowers/specs/`, `plans/` | Designs und Pläne nach Datum (nur das passende lesen) |
@@ -18,4 +20,6 @@ Stand: 2026-12-12.
 
 ## Regeln
 - Rechtliches als „keine Rechtsberatung“ kennzeichnen; Zahlen und Zusagen nur, wenn geprüft.
-- Offen beim Launch App Store: Apple-Konto, Impressum, Preismodell, Game Center, Stockfish (GPL), ElevenLabs-Plan; dann Capacitor-App, In-App-Kauf, Privacy-Manifest.
+- Version 1: nur iPhone, kostenlos, ohne Käufe, Werbung, Konten und Game Center; Stockfish bleibt. Offen: siehe `was-tobias-tun-muss.md`.
+- Nie „fertig zum Einreichen“ schreiben, solange dort Punkte offen sind.
+- Texte kurz halten (Wunsch von Tobias).

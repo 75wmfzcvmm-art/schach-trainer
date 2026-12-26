@@ -11,7 +11,7 @@ test("nothing is deleted until the user confirms", async () => {
   const wipe = vi.fn(async () => undefined);
   render(<DeleteAllData wipe={wipe} restart={vi.fn()} />);
   await openSheet();
-  expect(screen.getByText(/lässt sich nicht rückgängig machen/)).toBeTruthy();
+  expect(screen.getByText(/geht nicht rückgängig/)).toBeTruthy();
   expect(screen.getByRole("button", { name: "Vorher Sicherung herunterladen" })).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Abbrechen" }));
   expect(wipe).not.toHaveBeenCalled();

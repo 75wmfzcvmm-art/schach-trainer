@@ -242,13 +242,14 @@
 
 /* ---------- Vorstellungsvideo beim allerersten Start ---------- */
 .intro { position: fixed; inset: 0; z-index: 50; background: #050b16; display: grid; place-items: center; }
-.intro__video { width: 100%; height: 100%; object-fit: contain; background: #050b16; }
+/* unten ausgerichtet: oben bleibt Platz für die Knöpfe, sie verdecken sonst das Logo im Video */
+.intro__video { width: 100%; height: 100%; object-fit: contain; object-position: 50% calc(100% - var(--safe-bottom) - 4px); background: #050b16; }
 .intro__top {
   position: absolute; z-index: 2; left: 16px; right: 16px; top: calc(var(--safe-top) + 12px);
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
 .intro__skip { --b-bg: rgba(10, 19, 34, 0.62); --b-edge: rgba(0, 0, 0, 0.35); --b-fg: #eef2f8; color: #eef2f8; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.intro__bar { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--safe-bottom) + 4px); background: rgba(255, 255, 255, 0.08); }
+.intro__bar { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--safe-bottom) + 4px); background: linear-gradient(rgba(255, 255, 255, 0.08) 0 100%) top / 100% 4px no-repeat; }
 .intro__fill { width: 100%; height: 4px; transform-origin: left center; background: var(--brass); transition: transform 0.25s linear; }
 .intro__play {
   position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px;
@@ -349,6 +350,15 @@
 .lb-platz--2 { background: #c3ccd9; }
 .lb-platz--3 { background: #d99a68; }
 .lb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.link-btn { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.lizenztext { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.5 ui-monospace, Menlo, monospace; color: var(--text-2); }
+.lb-name--blockiert { color: var(--text-3); font-style: italic; }
+.profil__melden { border-top: 1px solid var(--line); padding-top: 12px; }
+.profil__melden p { margin: 0; }
+.profil__aktionen { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.blockiert summary { min-height: 44px; display: flex; align-items: center; font-weight: 800; cursor: pointer; }
+.blockiert__liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.blockiert__liste li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
 .lb-value { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; color: var(--brass-text); }
 .lb-value svg { width: 16px; height: 16px; }
 .ranking__sort { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -671,7 +681,6 @@ a.btn { text-decoration: none; }
   animation: video-brille 1.4s var(--ease-bounce) 1.2s backwards;
 }
 .video-pause__text { margin: 0; min-height: 3em; max-width: 28ch; font-size: 17px; font-weight: 800; line-height: 1.4; }
-.video-pause__hinweis { margin: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--text-3); }
 .video-pause__fertig { display: grid; justify-items: center; gap: 16px; text-align: center; }
 .video-pause__fertig h2 { margin: 0; font-size: 24px; }
 .video-pause__schild { width: 88px; height: 88px; color: var(--mint); }

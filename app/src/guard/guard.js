@@ -38,6 +38,10 @@
   function download() {
     return collect().then(function (data) {
       var blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+      // iPhone-App: kein Download möglich, dort über das Teilen-Blatt sichern.
+      if (W.Capacitor && navigator.share) {
+        return navigator.share({ files: [new File([blob], "zugzy-rettung.json", { type: "application/json" })] }).catch(function () { /* abgebrochen */ });
+      }
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "zugzy-rettung.json";

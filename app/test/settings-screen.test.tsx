@@ -24,7 +24,7 @@ test("adaptive training switch appears below the new card limit and persists", a
   await putMeta("tempo", { day: "2026-12-13", level: "calm" });
   expect(await getMeta("practiceLog")).toBeDefined();
   const toggle = await screen.findByRole("switch", { name: "Training an mich anpassen" });
-  expect(toggle.parentElement?.textContent).toContain("Zugzy passt Tempo, Hilfen und Blitze an dein Training an.");
+  expect(toggle.parentElement?.textContent).toContain("Tempo, Hilfen und Blitze passen sich an.");
   fireEvent.click(toggle);
   await waitFor(async () => expect((await loadSettings()).adaptive).toBe(false));
   await waitFor(async () => expect(await getMeta("practiceLog")).toBeUndefined());
@@ -121,12 +121,12 @@ test("learning plan selects and saves daily minutes and opens basics", async () 
 
 test("the 'geht nicht' share explains itself in one short line", async () => {
   render(<SettingsScreen />);
-  expect(await screen.findByText("Stellungen, die bekannt aussehen, in denen der gewohnte Zug aber nicht klappt. So viel Prozent deiner Karten.")).toBeTruthy();
+  expect(await screen.findByText("Hier klappt der gewohnte Zug nicht. Anteil deiner Karten.")).toBeTruthy();
 });
 
 test("data section offers deleting all data and chess.com field explains what is sent", async () => {
   render(<SettingsScreen />);
   expect(await screen.findByRole("button", { name: "Alle meine Daten löschen" })).toBeTruthy();
   const input = screen.getByLabelText("chess.com-Name");
-  expect(document.getElementById(input.getAttribute("aria-describedby")!)?.textContent).toMatch(/nur an chess.com geschickt.*nicht mit chess.com verbunden/);
+  expect(document.getElementById(input.getAttribute("aria-describedby")!)?.textContent).toMatch(/nur an chess.com.*gehört nicht zu chess.com/);
 });

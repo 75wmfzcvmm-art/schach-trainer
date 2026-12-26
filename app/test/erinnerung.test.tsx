@@ -81,7 +81,7 @@ describe("ErinnerungEinstellung", () => {
   test("zeigt Zeile und Knopf; Herunterladen speichert die gewählte Uhrzeit", async () => {
     render(<ErinnerungEinstellung />);
     expect(screen.getByText("Tägliche Erinnerung")).toBeTruthy();
-    expect(screen.getByText("Abbestellen kannst du ihn dort.", { exact: false })).toBeTruthy();
+    expect(screen.getByText("Ein täglicher Termin in deinem Kalender.", { exact: false })).toBeTruthy();
     const input = screen.getByLabelText("Uhrzeit") as HTMLInputElement;
     fireEvent.input(input, { target: { value: "08:15" } });
     fireEvent.click(screen.getByRole("button", { name: "Termin erstellen" }));

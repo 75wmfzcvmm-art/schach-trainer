@@ -127,7 +127,7 @@ test("storage notice appears only when saving is impossible", () => {
   expect(container.textContent).toBe("");
   dbAvailable.value = false;
   render(<StorageNotice />);
-  expect(screen.getByText(/Speichern gerade nicht möglich/)).toBeTruthy();
+  expect(screen.getByText(/Speichern klappt gerade nicht/)).toBeTruthy();
   dbAvailable.value = true;
 });
 

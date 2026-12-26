@@ -13,7 +13,7 @@ export function getLastError(): string | null {
   return lastError;
 }
 
-export function problemMailto(info: { version: string; standalone: boolean; lastError?: string | null }): string {
+export function problemMailto(info: { version: string; geoeffnetAls: string; lastError?: string | null }): string {
   const lines = [
     "Beschreib kurz, was passiert ist und was du erwartet hast:",
     "",
@@ -21,7 +21,7 @@ export function problemMailto(info: { version: string; standalone: boolean; last
     "",
     "---",
     `Zugzy-Version: ${info.version}`,
-    `Geöffnet als: ${info.standalone ? "App vom Home-Bildschirm" : "Webseite im Browser"}`,
+    `Geöffnet als: ${info.geoeffnetAls}`,
     ...(info.lastError ? [`Letzte Fehlermeldung: ${info.lastError}`] : []),
   ];
   return `mailto:${SUPPORT_MAIL}?subject=${encodeURIComponent(`Zugzy ${info.version}: Problem`)}&body=${encodeURIComponent(lines.join("\n"))}`;

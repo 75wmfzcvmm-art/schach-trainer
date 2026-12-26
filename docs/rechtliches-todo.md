@@ -1,6 +1,27 @@
 # Rechtlich sauber vor dem Geldverdienen – Prüfung und Todo
 
-Stand 12.12.2026. Keine Rechtsberatung. Vor dem ersten Verkauf sollte ein Anwalt für IT-Recht die erledigte Liste einmal gegenprüfen (Pauschalpakete kosten etwa 200–500 €).
+Stand 25.12.2026. Keine Rechtsberatung. Vor dem ersten Verkauf sollte ein Anwalt für IT-Recht die erledigte Liste einmal gegenprüfen (Pauschalpakete kosten etwa 200–500 €).
+
+## Stand vor dem Start (25.12.2026)
+
+Version 1: nur iPhone, kostenlos, ohne Käufe, ohne Werbung, ohne Konten.
+
+| Punkt | Stand |
+|---|---|
+| 1 Impressum | offen: Anschrift fehlt |
+| 2 Datenschutz | für iPhone-App, Profil, Liga und Meldungen neu geschrieben (Website, noch nicht hochgeladen); Prüfung offen |
+| 3 Stockfish (GPL) | bleibt, Lizenz und Quellcode-Links in der App; Restrisiko |
+| 4 Stimme | ElevenLabs-Plan „Creator“ aktiv; Rechnungen ablegen |
+| 5 Namen | Melden, Blockieren, Filter und Sperrliste gebaut; `supabase/melden.sql` muss noch laufen |
+| 11 Web-Hülle (4.2) | iPhone-App mit Mitteilungen, Vibration, Teilen, komplett offline; Urteil liegt bei Apple |
+| 12 chess.com | Mail-Entwurf liegt bereit, nicht verschickt |
+| 19 Rangliste | eigene Rangliste bleibt, kein Game Center |
+| 20 Support-Seite | online |
+| 21 Store-Datenschutz | Angaben und Privacy-Manifest fertig, stimmen überein |
+| 22 In-App-Kauf | entfällt in Version 1 |
+| 23 Altersfreigabe, Export | Antworten in [app-store-angaben.md](app-store-angaben.md) |
+
+Ältere Texte unten zeigen den Stand ihres Datums.
 
 ## Ziel: App im App Store – was sich dadurch ändert
 
@@ -74,13 +95,13 @@ Apple verlangt die „App Privacy“-Angaben und eine Datei PrivacyInfo.xcprivac
 | 4 | Offene Datenbank (Supabase ohne RLS) | ✅ RLS an, Zugriff nur über Funktionen |
 | 5 | Geheime Schlüssel im Frontend oder im Git-Verlauf | ✅ nur der öffentliche anon-Key, Verlauf sauber |
 | 6 | Open-Source-Lizenzverstöße (GPL) | ⚠️ Brett ersetzt, Figuren BSD; Stockfish GPL mit Quellcode-Hinweis in LICENSES.txt |
-| 7 | Fremde Inhalte/Medien ohne Lizenz (Bilder, Stimmen, Daten) | ⚠️ Gambi-Stimme: ElevenLabs-Plan prüfen |
+| 7 | Fremde Inhalte/Medien ohne Lizenz (Bilder, Stimmen, Daten) | ⚠️ Gambi-Stimme: Plan „Creator“ aktiv, Rechnungen als Nachweis ablegen |
 | 8 | Fremde Marken und Namen | ✅ „nicht mit chess.com verbunden“ in App und Website, keine chess.com-Bewertung mehr |
 | 9 | Kinder und Altersgrenzen | ✅ Rangliste und Konto ab 16 (App und Server) |
-| 10 | Nutzerinhalte ohne Melde- oder Sperrfunktion | ⚠️ Sperrliste und Melden (mit Konto); Konten noch nicht live |
+| 10 | Nutzerinhalte ohne Melde- oder Sperrfunktion | ⚠️ Melden, Blockieren, Filter gebaut (25.12.2026); `melden.sql` muss noch laufen |
 | 11 | Keine Löschung und Auskunft | ✅ „Alle meine Daten löschen“, Auskunft per support@zugzy.app |
 | 12 | Verbraucherrecht beim Bezahlen (Widerruf, Abo-Kündigung, Preise) | ❌ noch nichts vorbereitet |
-| 13 | App-Store-Ablehnung (Web-Hülle, Bezahlpflicht über Apple, Datenschutz-Angaben) | ⚠️ PWA allein reicht Apple nicht |
+| 13 | App-Store-Ablehnung (Web-Hülle, Bezahlpflicht über Apple, Datenschutz-Angaben) | ⚠️ eigene iPhone-App gebaut (25.12.2026); 4.2 entscheidet Apple |
 | 14 | Barrierefreiheit (BFSG seit Juni 2025) | ✅ vermutlich ausgenommen; WCAG AA automatisch geprüft (axe) |
 | 15 | Datenverlust und Abstürze bei zahlenden Nutzern | ✅ dauerhafter Speicher, Sicherungs-Erinnerung, „Problem melden“ |
 

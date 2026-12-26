@@ -69,7 +69,6 @@ export function VideoPause({ onDone, onClose }: { onDone: () => void; onClose: (
         </div>
         <p class="video-pause__text" aria-live="polite">{untertitel}</p>
       </div>
-      <p class="video-pause__hinweis">Platzhalter: Hier läuft später die Belohnungswerbung.</p>
     </div>
   );
 }

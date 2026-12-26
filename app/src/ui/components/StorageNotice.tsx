@@ -1,4 +1,5 @@
 import { TriangleAlert } from "lucide-preact";
+import { native } from "../../core/native";
 import { dbAvailable } from "../../data/db";
 
 /** Hinweis, wenn der Browser nicht speichern lässt (privates Surfen, Speicher voll). */
@@ -7,7 +8,7 @@ export function StorageNotice() {
   return (
     <div class="storage-notice" role="alert">
       <TriangleAlert aria-hidden="true" />
-      <span>Speichern gerade nicht möglich. Dein Fortschritt geht beim Schließen verloren. Privates Surfen aus? Speicher voll?</span>
+      <span>Speichern klappt gerade nicht. {native() ? "Ist der Speicher voll?" : "Privates Surfen aus? Speicher voll?"}</span>
     </div>
   );
 }

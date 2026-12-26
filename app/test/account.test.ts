@@ -1,5 +1,5 @@
 import { beforeEach, expect, test, vi } from "vitest";
-import { deleteAccount, getValidSession, reportPlayer, requestCode, signOut, verifyCode } from "../src/core/account";
+import { deleteAccount, getValidSession, requestCode, signOut, verifyCode } from "../src/core/account";
 import { registerName, setLeaderboardConfig, setLeaderboardFetcher } from "../src/core/leaderboard";
 import { getMeta, putMeta, resetDb } from "../src/data/db";
 
@@ -54,12 +54,6 @@ test("signing out keeps local progress; deletion calls the account RPC and clear
   await deleteAccount();
   expect(calls.some(c => c.includes("/rpc/acct_delete"))).toBe(true);
   expect(await getMeta("session")).toBeNull();
-});
-
-test("reports a player with the selected reason", async () => {
-  await verifyCode("t@example.test", "123456");
-  await reportPlayer("other", "offensive");
-  expect(calls.some(c => c.includes("/rpc/acct_report"))).toBe(true);
 });
 
 test("a device whose secret was replaced by a sign-in elsewhere fetches a fresh one and retries", async () => {

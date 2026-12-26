@@ -1,6 +1,7 @@
 import { Share, SquarePlus } from "lucide-preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { experienceFromRating } from "../../core/plan";
+import { native } from "../../core/native";
 import { fetchRapidRating } from "../../core/chesscom";
 import { loadSettings, saveSettings } from "../../core/settings";
 import { clampStrength } from "../../core/strength";
@@ -63,11 +64,11 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
   };
   return (
     <main class="screen screen--full stack onboarding">
-      <div class="dots" aria-hidden="true">{[0, 1, 2, 3, 4].map(i => <span class={i === step ? "on" : ""} />)}</div>
+      <div class="dots" aria-hidden="true">{(native() ? [0, 1, 2, 3] : [0, 1, 2, 3, 4]).map(i => <span class={i === step ? "on" : ""} />)}</div>
       {step === 0 && (
         <div class="stack onboarding__hero">
           <h1 class="title-xl">Eröffnungen, die sitzen.</h1>
-          <p class="muted">Zugzy spielt dir eine echte Partie bis zur entscheidenden Stelle vor. Du findest den Zug. Was du kannst, kommt seltener dran, was hakt, öfter.</p>
+          <p class="muted">Zugzy spielt eine Partie bis zur entscheidenden Stelle vor. Du findest den Zug.</p>
           <Coach mood="happy" text={hello} />
           <Button variant="primary" size="lg" block onClick={() => setStep(1)}>Weiter</Button>
         </div>
@@ -102,7 +103,8 @@ export function Onboarding({ onDone, rating = fetchRapidRating }: { onDone: (exp
       {step === 3 && (
         <div class="stack onboarding__hero">
           <h1 class="title-lg">Wie viel Zeit hast du am Tag?</h1>
-          <MinutesChoice onChosen={() => setStep(4)} />
+          {/* Die iPhone-App liegt schon auf dem Home-Bildschirm */}
+          <MinutesChoice onChosen={() => { if (native()) void finish(); else setStep(4); }} />
         </div>
       )}
       {step === 4 && (

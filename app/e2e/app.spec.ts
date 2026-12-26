@@ -309,7 +309,7 @@ test("deleting all data wipes learning state and starts fresh", async ({ page })
   await onboardWithItalian(page);
   await page.goto("./#/settings");
   await page.getByRole("button", { name: "Alle meine Daten löschen" }).click();
-  await expect(page.getByText(/lässt sich nicht rückgängig machen/)).toBeVisible();
+  await expect(page.getByText(/geht nicht rückgängig/)).toBeVisible();
   await page.locator('.sheet[data-state="open"]').waitFor();
   await page.waitForTimeout(400);   // nur fürs Bildschirmfoto: Einfahren abwarten
   await page.screenshot({ path: "test-results/daten-loeschen-blatt.png" });

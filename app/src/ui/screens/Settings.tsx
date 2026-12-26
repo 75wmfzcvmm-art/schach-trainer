@@ -10,7 +10,7 @@ import { loadSettings, saveSettings, type Settings } from "../../core/settings";
 import { clearPracticeLog } from "../../core/practiceLog";
 import type { CardType } from "../../core/types";
 import { dbAvailable, storageStatus } from "../../data/db";
-import { downloadBackup, restoreFromFile } from "../backupActions";
+import { downloadBackup, restoreFromFile, SICHERN_LABEL } from "../backupActions";
 import { Button } from "../components/Button";
 import { ErinnerungEinstellung } from "../components/Erinnerung";
 import { Stepper, Switch } from "../components/Controls";
@@ -23,6 +23,8 @@ import { DeleteAllData } from "../components/DeleteAllData";
 import { CHESSCOM_NOTE, HELP_URL, PRIVACY_URL, TERMS_URL } from "../notices";
 import { PrivacyLink } from "../components/PrivacyLink";
 import { getLastError, problemMailto } from "../../core/problem";
+import { native } from "../../core/native";
+import { Lizenzen } from "../components/Lizenzen";
 import { pushProgress } from "../../core/sync";
 
 const TYPES: CardType[] = ["trap_punish", "key_move", "motif", "line", "trap_avoid", "my_mistake"];
@@ -90,9 +92,9 @@ export function SettingsScreen() {
         <div class="panel settings-group">
           <Stepper label="Tagesziel" value={s.dailyGoal} min={LIMITS.dailyGoal[0]} max={LIMITS.dailyGoal[1]} step={5} format={v => `${v} Karten`} onChange={v => update({ dailyGoal: v })} />
           <Stepper label="Neue Karten pro Tag" hint="Weniger, wenn viele Wiederholungen anstehen." value={s.newPerDay} min={LIMITS.newPerDay[0]} max={LIMITS.newPerDay[1]} onChange={v => update({ newPerDay: v })} />
-          <Switch label="Training an mich anpassen" hint="Zugzy passt Tempo, Hilfen und Blitze an dein Training an." checked={s.adaptive}
+          <Switch label="Training an mich anpassen" hint="Tempo, Hilfen und Blitze passen sich an." checked={s.adaptive}
             onChange={v => update({ adaptive: v })} />
-          <Stepper label="Trickaufgaben" hint="Stellungen, die bekannt aussehen, in denen der gewohnte Zug aber nicht klappt. So viel Prozent deiner Karten." value={s.failRatio} min={LIMITS.failRatio[0]} max={LIMITS.failRatio[1]} step={0.05} format={pct} onChange={v => update({ failRatio: v })} />
+          <Stepper label="Trickaufgaben" hint="Hier klappt der gewohnte Zug nicht. Anteil deiner Karten." value={s.failRatio} min={LIMITS.failRatio[0]} max={LIMITS.failRatio[1]} step={0.05} format={pct} onChange={v => update({ failRatio: v })} />
           <Switch label="Zeitmodus" hint="Zu langsam gelöst zählt als „schwer“." checked={s.timeMode} onChange={v => update({ timeMode: v })} />
           {s.timeMode && <Stepper label="Zeit pro Karte" value={s.timeLimitSec} min={LIMITS.timeLimitSec[0]} max={LIMITS.timeLimitSec[1]} step={5} format={v => `${v} s`} onChange={v => update({ timeLimitSec: v })} />}
           <Stepper label="Zugtempo" wide value={s.moveSpeed} min={1} max={MOVE_SPEEDS.length} format={v => MOVE_SPEEDS[v - 1].label} onChange={v => update({ moveSpeed: v })} />
@@ -117,7 +119,7 @@ export function SettingsScreen() {
           <div class="field setting setting--column">
             <label for="cc-name">chess.com-Name</label>
             <input id="cc-name" class="input" autocomplete="off" autocapitalize="off" spellcheck={false} value={s.chesscomUser} aria-describedby="cc-name-note"
-              placeholder="z. B. magnuscarlsen" onChange={e => update({ chesscomUser: (e.target as HTMLInputElement).value.trim().toLowerCase() })} />
+              placeholder="Name bei chess.com" onChange={e => update({ chesscomUser: (e.target as HTMLInputElement).value.trim().toLowerCase() })} />
             <p class="faint" id="cc-name-note">{CHESSCOM_NOTE} <PrivacyLink /></p>
           </div>
           <Stepper label="Partien laden" value={s.gameCount} min={LIMITS.gameCount[0]} max={LIMITS.gameCount[1]} step={10} onChange={v => update({ gameCount: v })} />
@@ -131,12 +133,12 @@ export function SettingsScreen() {
           <div class="row storage">
             <HardDrive aria-hidden="true" />
             <div class="grow">
-              <strong>{!dbAvailable.value ? "Speicher nicht verfügbar" : storage?.persisted ? "Dauerhaft gespeichert" : "Browser darf Daten löschen"}</strong>
-              <p class="faint">{!dbAvailable.value ? "Fortschritt wird gerade nicht gespeichert (privates Surfen?)." : storage?.persisted ? `Belegt: ${mb(storage.usage)}` : "Öffne die App über den Home-Bildschirm und sichere regelmäßig."}</p>
+              <strong>{!dbAvailable.value ? "Speicher nicht verfügbar" : storage?.persisted ? "Dauerhaft gespeichert" : native() ? "Auf diesem iPhone gespeichert" : "Browser darf Daten löschen"}</strong>
+              <p class="faint">{!dbAvailable.value ? native() ? "Fortschritt wird gerade nicht gespeichert (Speicher voll?)." : "Fortschritt wird gerade nicht gespeichert (privates Surfen?)." : storage?.persisted ? `Belegt: ${mb(storage.usage)}` : native() ? "Neues iPhone? Vorher eine Sicherung speichern." : "Öffne die App über den Home-Bildschirm und sichere regelmäßig."}</p>
             </div>
           </div>
-          <Button icon={<Download />} block onClick={() => downloadBackup().catch(e => toast((e as Error).message))}>Sicherung herunterladen</Button>
-          <p class="faint">Die Sicherung enthält auch den Schlüssel zu deinem Ranglisten-Namen. Gib die Datei nicht weiter.</p>
+          <Button icon={<Download />} block onClick={() => downloadBackup().catch(e => toast((e as Error).message))}>{SICHERN_LABEL()}</Button>
+          <p class="faint">Gib die Datei nicht weiter: Sie enthält den Schlüssel zu deinem Ranglisten-Namen.</p>
           <label class="btn btn--secondary btn--block file-btn">
             <Upload aria-hidden="true" /> Sicherung laden
             <input type="file" accept="application/json,.json" aria-label="Sicherung laden" onChange={onFile} />
@@ -153,14 +155,14 @@ export function SettingsScreen() {
           <a class="btn btn--secondary btn--block" href={HELP_URL} target="_blank" rel="noopener"><LifeBuoy aria-hidden="true" /> Hilfe und Kontakt <ExternalLink aria-hidden="true" class="btn__ext" /></a>
           <a class="btn btn--secondary btn--block" href={PRIVACY_URL} target="_blank" rel="noopener"><ShieldCheck aria-hidden="true" /> Datenschutz <ExternalLink aria-hidden="true" class="btn__ext" /></a>
           <a class="btn btn--secondary btn--block" href={TERMS_URL} target="_blank" rel="noopener"><FileText aria-hidden="true" /> Nutzungsbedingungen <ExternalLink aria-hidden="true" class="btn__ext" /></a>
-          <a class="btn btn--secondary btn--block" href={problemMailto({ version: __APP_VERSION__, standalone: isStandalone(), lastError: getLastError() })}><Bug aria-hidden="true" /> Problem melden</a>
-          <p class="faint">„Problem melden“ öffnet eine E-Mail an uns. Darin stehen nur die App-Version, wie du Zugzy geöffnet hast, und die letzte Fehlermeldung, falls es eine gab. Du siehst alles, bevor du sie abschickst.</p>
+          <a class="btn btn--secondary btn--block" href={problemMailto({ version: __APP_VERSION__, geoeffnetAls: native() ? "iPhone-App" : isStandalone() ? "App vom Home-Bildschirm" : "Webseite im Browser", lastError: getLastError() })}><Bug aria-hidden="true" /> Problem melden</a>
+          <p class="faint">„Problem melden“ öffnet eine E-Mail mit App-Version und letzter Fehlermeldung. Du siehst alles vor dem Senden.</p>
         </div>
       </section>
 
       <section class="stack stack--sm faint about">
         <p>Zugzy, Version {__APP_VERSION__}</p>
-        <p>Daten: Lichess-Eröffnungsliste und -Puzzles (CC0), Engine: Stockfish (GPL-3.0). chess.com ist eine Marke von Chess.com, LLC. Zugzy ist nicht mit chess.com verbunden. <a href={`${import.meta.env.BASE_URL}LICENSES.txt`}>Lizenzen</a></p>
+        <p>Daten: Lichess-Eröffnungsliste und -Puzzles (CC0), Engine: Stockfish (GPL-3.0). chess.com ist eine Marke von Chess.com, LLC. Zugzy ist nicht mit chess.com verbunden. <Lizenzen /></p>
       </section>
     </main>
   );

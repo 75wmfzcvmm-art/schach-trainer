@@ -117,7 +117,7 @@ export const GUIDE_STEPS: GuideStep[] = [
 
   // Rangliste
   { chapter: "Rangliste", view: "ranking", sel: ".ranking__sort", title: "Rangliste", text: "Vergleiche dich nach Blitzen oder Karten in Folge. In der Wochenliga spielst du in einer Gruppe: Die Besten steigen am Montag auf.", mood: "cheer", when: leaderboardEnabled },
-  { chapter: "Rangliste", view: "ranking", sel: ".lb-card", title: "Mitmachen", text: "Wähle einen Namen, dann stehst du drin. Tipp auf einen Namen, um das Profil zu sehen. Mitmachen ist freiwillig.", mood: "happy", when: leaderboardEnabled },
+  { chapter: "Rangliste", view: "ranking", sel: ".lb-card", title: "Mitmachen", text: "Wähle einen Namen, dann stehst du drin. Tipp auf einen Namen, um das Profil zu sehen, zu melden oder zu blockieren. Mitmachen ist freiwillig.", mood: "happy", when: leaderboardEnabled },
 
   // Fortschritt & Sammlung
   { chapter: "Fortschritt", view: "progress", sel: ".werte", title: "Deine Zahlen", text: "Wie viele Tage du trainiert hast, wie viele in Folge und wie viele Karten sitzen.", mood: "happy" },

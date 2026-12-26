@@ -1,5 +1,5 @@
 # Bereich: Oberfläche
-Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`.
+Stand: 2026-12-25. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`.
 
 - `screens/`: Shop (Skins), Home, Openings, Train, SessionDone, Basics, Analyse, MyMistakes, RepeatedMistakes, Progress, Ranking, Settings, Onboarding, Intro, Kit (Bauteil-Schau)
 - `components/`: Brett `Board.tsx` + `boardModel.ts`; Maskottchen `Gambi.tsx` (Fohlen als Springerfigur, vier flache Farben; Stimmung nur über Kopfhaltung, Ohr, Auge, Maul, kein Zubehör; ein kleines Ohr hinten am Kopf, nie auf der Stirn; Vorlagen in `docs/brand/zugzy-logo/`), `Coach.tsx`; `Leaderboard.tsx`, `AccountPanel.tsx`; Blätter `StationSheet.tsx`, `sheetGesture.ts`
@@ -11,7 +11,9 @@ Stand: 2026-12-12. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 ## Regeln
 - Barrierefreiheit: Kontrast 4,5:1; `aria-label` auf `span`/`div` braucht `role="img"`; der zugängliche Name eines Knopfs muss den sichtbaren Text enthalten. Stand: `docs/barrierefreiheit.md`.
 - Hell und dunkel prüfen, Zielbreite 390 px.
-- Texte sind Deutsch, Anrede „du“.
+- Texte sind Deutsch, Anrede „du“, so kurz wie möglich (Wunsch von Tobias).
+- iPhone-App: Texte und Knöpfe über `native()` unterscheiden (Sicherung teilen statt herunterladen, Mitteilung statt Kalendertermin). `components/Lizenzen.tsx` zeigt die Lizenzen in der App.
+- Rangliste: Melden und Blockieren stehen im Profilblatt (`components/Profil.tsx`), blockierte Spieler blendet `core/melden.ts` aus.
 - Design-Vorgaben: `docs/superpowers/specs/2026-12-09-design-politur-design.md`, Marke in `docs/brand/`.
 
 - Training: Unter der Überschrift sagt ein Satz vor dem Zug, was gefragt ist (`taskSentence` in `core/labels.ts`, je Kartentyp; bei `works: false` ohne Lösung zu verraten).

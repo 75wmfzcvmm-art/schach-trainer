@@ -260,7 +260,7 @@ export function AnalyseScreen() {
         <div class="field">
           <label for="cc-user">Dein chess.com-Name</label>
           <input id="cc-user" class="input" autocapitalize="off" autocomplete="off" spellcheck={false} value={name} aria-describedby="cc-user-note"
-            onInput={e => setName((e.target as HTMLInputElement).value)} placeholder="z. B. magnuscarlsen" />
+            onInput={e => setName((e.target as HTMLInputElement).value)} placeholder="Name bei chess.com" />
         </div>
         <Button variant="primary" size="lg" block disabled={!name.trim()} onClick={async () => {
           const u = name.trim().toLowerCase();

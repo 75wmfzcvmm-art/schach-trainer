@@ -3,8 +3,9 @@ import { useId, useState } from "preact/hooks";
 import { errorText, MIN_AGE, registerName, renameMe, validName, type Row, type Sort } from "../../core/leaderboard";
 import { BlitzIcon, zahl } from "./Blitz";
 import { registerAccountName } from "../../core/account";
+import { istBlockiert } from "../../core/melden";
 import { Button } from "./Button";
-import { LEADERBOARD_NOTE } from "../notices";
+import { LEADERBOARD_NOTE, TERMS_URL } from "../notices";
 import { PrivacyLink } from "./PrivacyLink";
 
 /** Namenswahl (Anmelden oder Umbenennen). */
@@ -39,6 +40,7 @@ export function NamePicker({ initial = "", action, onDone }: { initial?: string;
       </label>
       <p class="faint" id={noteId}>{LEADERBOARD_NOTE} <PrivacyLink /></p>
       {joining && <AgeCheck checked={adult} onChange={setAdult} />}
+      {joining && <p class="faint">Keine beleidigenden Namen. Wer mitmacht, stimmt den <a href={TERMS_URL} target="_blank" rel="noopener">Nutzungsbedingungen</a> zu.</p>}
       {error && <p class="lb-error" role="alert">{error}</p>}
       <Button type="submit" variant="primary" block disabled={busy || (joining && !adult)}>{action === "register" ? "Mitmachen" : action === "account" ? "Weiter" : "Speichern"}</Button>
     </form>
@@ -72,18 +74,24 @@ export function RowMain({ id, onOpen, children }: { id?: string; onOpen?: () => 
     : <span class="lb-row__main">{children}</span>;
 }
 
+/** Name in einer Zeile; blockierte Spieler behalten ihren Platz, aber ohne Namen. */
+export function RowName({ id, name, children }: { id?: string; name: string; children?: ComponentChildren }) {
+  return istBlockiert(id)
+    ? <span class="lb-name lb-name--blockiert">Blockiert{children}</span>
+    : <span class="lb-name">{name}{children}</span>;
+}
+
 /** Ranglisten-Zeilen; die eigene Zeile ist hervorgehoben. Antippen öffnet das Profil (`onOpen`). */
-export function LeaderboardList({ rows, sort = "combo", onReport, onOpen }: { rows: Row[]; sort?: Sort; onReport?: (r: Row) => void; onOpen?: (r: Row) => void }) {
+export function LeaderboardList({ rows, sort = "combo", onOpen }: { rows: Row[]; sort?: Sort; onOpen?: (r: Row) => void }) {
   return (
     <ol class="lb-list" aria-label={sort === "blitze" ? "Rangliste: Blitze gesammelt" : "Rangliste: Karten in Folge"}>
       {rows.map(r => (
         <li key={`${r.rank}-${r.name}`} class={`lb-row ${r.me ? "lb-row--me" : ""}`} aria-current={r.me ? "true" : undefined}>
-          <RowMain id={r.id} onOpen={onOpen && (() => onOpen(r))}>
+          <RowMain id={r.id} onOpen={onOpen && !istBlockiert(r.id) ? () => onOpen(r) : undefined}>
             <span class="lb-rank num">{r.rank <= 3 ? <span class={`lb-platz lb-platz--${r.rank}`}>{r.rank}</span> : r.rank}</span>
-            <span class="lb-name">{r.name}</span>
+            <RowName id={r.id} name={r.name} />
             <RowValue row={r} sort={sort} />
           </RowMain>
-          {!r.me && r.id && onReport && <button class="btn btn--ghost btn--sm" aria-label={`Name melden: ${r.name}`} onClick={() => onReport(r)}>Melden</button>}
         </li>
       ))}
     </ol>

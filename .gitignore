@@ -20,3 +20,5 @@ app/playwright-report/
 .cache
 .venv
 *.nosync/
+
+app/dist-ios/

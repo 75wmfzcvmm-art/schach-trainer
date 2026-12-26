@@ -5,7 +5,8 @@ import { LEAGUE_TIERS, leagueStandings, leagueStatus, type LeagueRow, type Leagu
 import { BlitzIcon, zahl } from "./Blitz";
 import { Button } from "./Button";
 import { Skeleton } from "./Feedback";
-import { RowMain } from "./Leaderboard";
+import { istBlockiert } from "../../core/melden";
+import { RowMain, RowName } from "./Leaderboard";
 import { LigaWappen } from "./Wappen";
 
 const DAY_MS = 864e5;
@@ -35,12 +36,11 @@ function LeagueList({ rows, onOpen }: { rows: LeagueRow[]; onOpen?: (r: LeagueRo
     <ol class="lb-list" aria-label="Deine Liga-Gruppe">
       {rows.map(r => (
         <li key={`${r.rank}-${r.name}`} class={`lb-row league-row ${r.zone ? `league-row--${r.zone}` : ""} ${r.me ? "lb-row--me" : ""}`} aria-current={r.me ? "true" : undefined}>
-          <RowMain id={r.id} onOpen={onOpen && (() => onOpen(r))}>
+          <RowMain id={r.id} onOpen={onOpen && !istBlockiert(r.id) ? () => onOpen(r) : undefined}>
             <span class="lb-rank num">{r.rank}.</span>
-            <span class="lb-name">
-              {r.name}
+            <RowName id={r.id} name={r.name}>
               {r.zone && <span class="league-zone" role="img" aria-label={ZONE_LABEL[r.zone]}>{r.zone === "up" ? <ArrowUp aria-hidden="true" /> : <ArrowDown aria-hidden="true" />}</span>}
-            </span>
+            </RowName>
             <span class="lb-value blitz num" role="img" aria-label={`${zahl(r.points)} Blitze diese Woche`}><BlitzIcon />{zahl(r.points)}</span>
           </RowMain>
         </li>
@@ -50,7 +50,7 @@ function LeagueList({ rows, onOpen }: { rows: LeagueRow[]; onOpen?: (r: LeagueRo
 }
 
 /** Was in die Liga zählt (league.ts weekPoints: nur Trainings-Blitze der Woche). */
-const ZAEHLT = "Es zählen nur Blitze, die du diese Woche (Montag bis Sonntag) im Training gesammelt hast. Das Startgeschenk zählt nicht, Einkäufe im Shop ziehen nichts ab.";
+const ZAEHLT = "Es zählen nur Blitze, die du diese Woche im Training gesammelt hast. Das Startgeschenk zählt nicht.";
 
 /** Wochenliga: eigene Stufe, Ergebnis der Vorwoche und die eigene Gruppe mit Auf- und Abstiegsplätzen. */
 export function LeagueView({ onOpen }: { onOpen?: (r: LeagueRow) => void } = {}) {

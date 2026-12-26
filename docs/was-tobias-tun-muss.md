@@ -1,76 +1,56 @@
-# Was Tobias selbst tun muss
+# Was Tobias tun muss: Start im App Store
 
-Gesammelt aus der Arbeit am 12.12.2026. Diese Liste wird weiter ergänzt. Abhaken mit `[x]`.
-Details zu den Rechtsfragen stehen in [rechtliches-todo.md](rechtliches-todo.md).
+Stand 25.12.2026. Von oben nach unten abarbeiten. Keine Rechtsberatung.
 
-## Jetzt, damit die fertigen Änderungen live gehen
+## 1. Heute (15 Minuten)
 
-- [ ] **Supabase-SQL ausführen:** Im Supabase-Dashboard → SQL Editor → New query den Inhalt von
-  `supabase/sicherheit.sql` einfügen und **Run** drücken. Erwartet: „Success“. (Rangliste ab 16, Begrenzung.)
-- [ ] **Gleich danach die App hochladen:** In GitHub Desktop das Repository *schach-trainer* committen und
-  „Push origin“. (Die alte App-Version kann nach dem SQL keine neuen Namen mehr anlegen.)
-- [ ] **Website hochladen:** In GitHub Desktop das Repository *zugzy-website* committen und pushen
-  (Datenschutz ergänzt, Nutzungsbedingungen, CSP, Hinweis „nicht mit chess.com verbunden“).
-- [ ] **Nutzungsbedingungen gegenlesen:** Entwurf auf zugzy.app/nutzungsbedingungen.html (Haftung, Regeln
-  der Rangliste, deutsches Recht). Vor dem Verkauf zusammen mit der Datenschutzerklärung prüfen lassen.
-- [ ] **Datenschutz-Texte gegenlesen:** Auf zugzy.app/datenschutz.html stehen jetzt Zusagen in deinem Namen,
-  z. B. dass Support-Mails nach Erledigung gelöscht werden und dass Yahoo dein Postfach ist. Stimmt das so?
+- [ ] **Supabase:** SQL Editor → New query → Inhalt von `supabase/melden.sql` einfügen → **Run**. Erwartet: „Success“. (Namen melden und sperren)
+- [ ] **Danach die App hochladen:** GitHub Desktop → *schach-trainer* → „Push origin“. (Vorher muss committet sein, das mache ich auf dein Wort.)
+- [ ] **Website hochladen:** GitHub Desktop → *zugzy-website* → „Push origin“. Eilig: Die Spielerprofile sind schon live, stehen aber noch nicht in der Datenschutzerklärung. Kurz gegenlesen: Es sind Zusagen in deinem Namen.
+- [ ] **Apple-Developer-Konto** bestellen: developer.apple.com/programs, 99 € im Jahr. Die Freischaltung kann einige Tage dauern.
 
-## Spielerprofile in der Rangliste (21.12.2026)
+## 2. Entscheiden
 
-Wer in der Rangliste auf einen Namen tippt, sieht dessen Profil (Zahlen und Errungenschaften).
-- [ ] **Zuerst Supabase, genau in dieser Reihenfolge** (SQL Editor → New query → Inhalt einfügen → **Run**,
-  erwartet jeweils „Success“): 1. `supabase/sicherheit.sql` (falls oben noch nicht erledigt),
-  2. `supabase/liga.sql` (die Liga-Liste liefert jetzt die Spieler-Kennung mit), 3. `supabase/profil.sql`.
-- [ ] **Entscheiden:** Einverstanden, dass diese Profilzahlen an den Server gehen und für alle sichtbar sind?
-  (Wer schon in der Rangliste ist, bekommt einmal einen Hinweis; seine Zahlen gehen erst nach „Verstanden“ raus.)
-- [ ] **Erst danach die App hochladen** (GitHub Desktop: committen, „Push origin“).
-- [ ] **Datenschutzerklärung der Website ergänzen:** Entwurf in
-  [datenschutz-profil-entwurf.md](datenschutz-profil-entwurf.md) (keine Rechtsberatung) – im Repository
-  *zugzy-website* einbauen lassen und pushen, am besten gleichzeitig mit der App.
+- [ ] **Anschrift und Telefon:** eigene oder gemietete Anschrift? Du brauchst sie für Datenschutz, Impressum und Apple. Sag mir Bescheid, dann baue ich die Seiten fertig ([Vorlage](impressum-vorlage.md)).
+- [ ] **Händler bei Apple (EU):** Ja oder nein? Wer mit der App Geld verdienen will, ist in der Regel Händler. Dann zeigt Apple Anschrift, Telefon und E-Mail öffentlich.
+- [ ] **Profile okay?** Trainingstage, gemeisterte Karten und Errungenschaften sind für alle in der Rangliste sichtbar.
+- [ ] **Version 1 so okay?** Nur iPhone, kostenlos, ohne Käufe, ohne Werbung, auf Deutsch. So habe ich es vorbereitet.
 
-## Sicherheit deiner Zugänge (wichtigster Schutz)
+## 3. Vor dem Einreichen
 
-- [ ] **Zwei-Faktor-Anmeldung** einschalten bei: GitHub, Namecheap, Supabase, Yahoo (und später Apple).
-- [x] **Namecheap:** Domain-Sperre („Registrar Lock“) für zugzy.app ist aktiv (bei der .app-Registry geprüft, 13.12.2026).
-- [ ] **Supabase → Authentication → Providers:** Ist „Email“ an? Solange Konten in der App ausgeschaltet sind,
-  ausschalten – sonst kann jeder über die Schnittstelle Konten anlegen und Mails verschicken lassen.
-- [ ] **Supabase → Database → Advisors → Security:** einmal laufen lassen und mir die Meldungen zeigen
-  (keine Schlüssel kopieren, nur die Texte der Meldungen).
-- [ ] **DNSSEC** bei Namecheap: nur wenn du willst – sag mir Bescheid, dann schalte ich es ein.
+- [ ] **Datenschutz und Nutzungsbedingungen prüfen lassen** (Anwalt oder Generator). Danach nehme ich „Entwurf“ heraus.
+- [ ] **ElevenLabs:** Rechnungen für die Monate der Aufnahmen speichern. Sie belegen, dass du Gambis Stimme gewerblich nutzen darfst.
+- [ ] **Hochladen:** Schritt für Schritt in [app-store-hochladen.md](app-store-hochladen.md).
+- [ ] **Auf deinem iPhone testen** (Liste steht auch dort).
+- [ ] **Texte und Bilder eintragen** aus [app-store-angaben.md](app-store-angaben.md), dann „Zur Prüfung einreichen“.
 
-## E-Mail
+## 4. Empfohlen, hält den Start nicht auf
 
-- [x] **Weiterleitung getestet:** Mail an support@zugzy.app kommt an (12.12.2026).
-- [ ] **Mail an chess.com** (rechtliche Absicherung der Abfragen): Entwurf liegt in
-  [mail-chesscom-entwurf.md](mail-chesscom-entwurf.md). Von deiner Adresse an legal@chess.com schicken.
+- [ ] **Zwei-Faktor-Anmeldung** bei GitHub, Supabase, Namecheap, Yahoo und Apple.
+- [ ] **Supabase → Authentication → Providers:** „Email“ ausschalten. Die App nutzt keine Konten.
+- [ ] **Mail an chess.com** schicken: [Entwurf](mail-chesscom-entwurf.md). Apple kann nach der Erlaubnis fragen.
+- [ ] **Marke „Zugzy“** bei DPMA und EUIPO suchen (kostenlos, 10 Minuten).
+- [ ] **VoiceOver** einmal durchgehen (20 Minuten).
+- [ ] **DNSSEC** bei Namecheap: nur wenn du willst, sag mir Bescheid.
 
-## Entscheidungen, die nur du treffen kannst
+## 5. Nach dem Start, jeden Tag kurz
 
-- [ ] **Impressum:** eigene Adresse oder gemietete Anschrift (ca. 10–20 €/Monat)? Dazu Telefonnummer für den
-  App Store. Vorlage zum Ausfüllen: [impressum-vorlage.md](impressum-vorlage.md). (Rechts-Todo 1)
-- [ ] **Rangliste im App Store:** Game Center oder eigene Rangliste behalten? (Rechts-Todo 19)
-- [ ] **Stockfish im App Store:** behalten (GPL, Quellcode-Hinweis) oder ersetzen? (Rechts-Todo 3)
-- [ ] **ElevenLabs:** Mit welchem Plan wurden Gambis Stimme und das Video erzeugt? Im kostenlosen Plan ist
-  kommerzielle Nutzung nicht erlaubt. (Rechts-Todo 4)
-- [ ] **Datenschutzerklärung rechtlich prüfen lassen:** Generator (z. B. eRecht24) oder Anwalt (ca. 200–500 €).
-- [ ] **Markenrecherche** „Zugzy“ bei EUIPO und DPMA (kostenlos online, ca. 10 Minuten).
+- [ ] **Gemeldete Namen ansehen:** Supabase → SQL Editor → `select * from public.lb_open_reports;` Apple erwartet, dass du schnell reagierst. Sperren: [Anleitung](supabase-einrichten.md), Abschnitt 4c.
+- [ ] **support@zugzy.app** lesen.
 
-## Testen und gegenlesen
+## 6. Vor dem ersten Euro
 
-- [ ] **VoiceOver-Test:** Auf dem iPhone VoiceOver einschalten (Einstellungen → Bedienungshilfen) und einmal
-  Einstieg, Training, Analyse und Einstellungen durchgehen. Auffälliges notieren. (ca. 20 Minuten)
-- [ ] **Lernstand-Übernahme** auf deinem iPhone prüfen: Ist nach dem Update noch alles da? (tasks/todo.md, Phase 4)
-- [ ] **Store-Texte gegenlesen:** Entwurf in [app-store-angaben.md](app-store-angaben.md).
+- [ ] Gewerbe und Kleinunternehmerregelung mit Finanzamt oder Steuerberater klären.
 
-## Vor dem ersten Euro
+## Das kann Apple trotzdem beanstanden
 
-- [ ] **Gewerbe anmelden** und Kleinunternehmerregelung mit Finanzamt/Steuerberater klären.
-- [ ] **Apple-Developer-Konto** (99 €/Jahr) und ggf. **Google-Play-Konto** (25 € einmalig).
-- [ ] **Händlerangaben** für den App Store (Adresse, Telefon, E-Mail – öffentlich, EU-Pflicht).
+- **„Nur eine verpackte Webseite“ (4.2):** Alles liegt in der App, dazu Mitteilungen, Vibration und Offline-Training. Entscheiden wird Apple.
+- **Stockfish (GPL):** im Store üblich, aber nicht ganz ohne Risiko. Lizenz und Quellcode-Links sind in der App.
 
 ## Erledigt
 
-- [x] Website zugzy.app veröffentlicht, HTTPS, Domain bei GitHub bestätigt (12.12.2026)
-- [x] Weiterleitung support@zugzy.app → Yahoo angelegt (12.12.2026, Zustellung getestet)
-- [x] DMARC- und CAA-Eintrag für zugzy.app (12.12.2026)
+- [x] Supabase: `sicherheit.sql`, `liga.sql`, `profil.sql` sind live (geprüft 25.12.2026)
+- [x] Supabase-Sicherheitsbericht geprüft (25.12.2026): Tabellen von außen gesperrt, eine Kleinigkeit behebt `melden.sql`
+- [x] ElevenLabs: Plan „Creator“ ist aktiv (geprüft 25.12.2026)
+- [x] Entschieden: eigene Rangliste, Stockfish bleibt
+- [x] Website, HTTPS, Domain-Sperre, Mail-Weiterleitung, DMARC und CAA (Dezember 2026)

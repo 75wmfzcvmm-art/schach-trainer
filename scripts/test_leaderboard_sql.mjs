@@ -1,4 +1,4 @@
-// Prüft supabase/leaderboard.sql + sicherheit.sql + liga.sql + profil.sql mit PGlite (Postgres als WebAssembly) – ohne Supabase-Konto.
+// Prüft supabase/leaderboard.sql + sicherheit.sql + liga.sql + profil.sql + melden.sql mit PGlite (Postgres als WebAssembly) – ohne Supabase-Konto.
 // Aufruf: node scripts/test_leaderboard_sql.mjs <Pfad zu node_modules mit @electric-sql/pglite>
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -237,4 +237,51 @@ assert.equal((await prof(pa.id, pa.id, pa.secret)).name, "ProfilA");
 // Austragen löscht das Profil
 await asAnon("select public.lb_remove($1, $2)", [pa.id, pa.secret]);
 assert.equal((await db.query("select count(*)::int as n from public.lb_profiles where player_id = $1", [pa.id])).rows[0].n, 0);
+// Melden und Sperren (melden.sql)
+await load("melden.sql");
+await load("melden.sql");
+await fromIp("5.5.5.5");
+const m1 = await reg("Melder"), m2 = await reg("Boeser");
+const meld = (p, target, reason) => asAnon("select public.lb_report_name($1, $2, $3, $4)", [p.id, p.secret, target, reason]);
+await meld(m1, m2.id, "offensive");
+await meld(m1, m2.id, "other");                             // gleicher Name, gleicher Melder: zählt einmal
+assert.equal((await db.query("select count(*)::int as n from public.lb_name_reports")).rows[0].n, 1);
+await fails("select public.lb_report_name($1, 'falsch', $2, 'offensive')", [m1.id, m2.id], "not_allowed");
+await assert.rejects(meld(m1, m1.id, "offensive"), /report_invalid/, "sich selbst melden");
+await assert.rejects(meld(m1, m2.id, "<b>freier Text</b>"), /report_invalid/, "nur feste Gründe");
+await assert.rejects(meld(m1, m2.id, null), /report_invalid/);
+await assert.rejects(meld(m1, null, "other"), /report_invalid/);
+await assert.rejects(meld(m1, "00000000-0000-0000-0000-000000000000", "other"), /report_invalid/);
+await assert.rejects(meld(m1, pa.id, "other"), /report_invalid/);
+for (const t of ["lb_name_reports", "lb_blocked_names", "lb_open_reports"]) await fails(`select * from public.${t}`, [], "permission denied");
+await fails("select public.lb_moderate('Boeser', true)", [], "permission denied");
+await fails("select public.lb_valid_name('Boeser')", [], "permission denied");
+assert.ok(await prof(m2.id), "eine Meldung blendet niemanden aus");
+assert.deepEqual((await db.query("select gemeldeter_name, meldungen, gruende from public.lb_open_reports")).rows, [{ gemeldeter_name: "Boeser", meldungen: 1, gruende: "offensive" }]);
+// Grenze: 20 Meldungen am Tag
+await db.query("insert into public.lb_name_reports (player, reporter, name, reason) select $1, $2, 'x' || i, 'other' from generate_series(1, 19) i", [m2.id, m1.id]);
+await assert.rejects(meld(m1, b.id, "other"), /report_limit/);
+// Ausblenden: weg aus der Liste, Name gesperrt (auch nach dem Löschen), Meldungen erledigt; danach wieder freigeben
+assert.equal((await db.query("select public.lb_moderate('BOESER', true) as n")).rows[0].n, 1);
+assert.equal(await prof(m2.id), null);
+assert.equal((await db.query("select count(*)::int as n from public.lb_open_reports")).rows[0].n, 0);
+await asAnon("select public.lb_remove($1, $2)", [m2.id, m2.secret]);
+await fails("select public.lb_register($1, true)", ["boeser"], "name_invalid");
+await fails("select public.lb_rename($1, $2, 'Boeser')", [m1.id, m1.secret], "name_invalid");
+assert.equal((await db.query("select public.lb_moderate('GibtsNicht', true) as n")).rows[0].n, 0);
+const m3 = await mk("Unschuldig");
+await db.query("select public.lb_moderate('Unschuldig', true)"); await db.query("select public.lb_moderate('Unschuldig', false)");
+assert.ok(await prof(m3.id), "freigegeben");
+assert.equal((await db.query("select count(*)::int as n from public.lb_blocked_names where name_lower = 'unschuldig'")).rows[0].n, 0);
+// Alte Meldungen verschwinden beim nächsten Melden
+await db.query("insert into public.lb_name_reports (player, reporter, name, reason, created_at) values ($1, $2, 'alt', 'other', now() - interval '181 days')", [b.id, m3.id]);
+await meld(m3, b.id, "impersonation");
+assert.equal((await db.query("select count(*)::int as n from public.lb_name_reports where name = 'alt'")).rows[0].n, 0);
+// Wortsperre: auch mit Ziffern und Trennstrichen; harmlose Namen bleiben erlaubt
+const valid = async n => (await db.query("select public.lb_valid_name($1) as v", [n])).rows[0].v;
+for (const n of ["h1tl3r", "N4zi_1", "f-i-c-k", "Zugzy_Support", "Admin1"]) assert.equal(await valid(n), false, n);
+for (const n of ["Tobias", "Mama_K-2", "Jürgen", "Magnus2000", "Springer-7"]) assert.equal(await valid(n), true, n);
+// Nach dem Festlegen der Suchpfade laufen Liga und Anmeldung weiter
+assert.ok((await status(m3)).week); assert.equal(await pts(m3, 5), 5);
+assert.equal((await db.query("select count(*)::int as n from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proconfig is null and p.proname ~ '^(lb|league|acct)_'")).rows[0].n, 0, "jede Funktion hat einen festen Suchpfad");
 console.log("SQL-Test: alles bestanden");

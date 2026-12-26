@@ -2,6 +2,7 @@
 import { deleteAccount, getValidSession } from "./account";
 import { getPlayer, removeMe } from "./leaderboard";
 import { deleteAllLocalData } from "../data/db";
+import { native } from "./native";
 
 export interface WipeDeps {
   signedIn(): Promise<boolean>;
@@ -16,7 +17,10 @@ const defaultDeps: WipeDeps = {
   hasPlayer: async () => !!(await getPlayer()),
   deleteAccount,
   removePlayer: removeMe,
-  deleteLocal: deleteAllLocalData,
+  deleteLocal: async () => {
+    await native()?.clearReminder().catch(() => undefined);   // sonst meldet sich die iPhone-App weiter
+    await deleteAllLocalData();
+  },
 };
 
 export const SERVER_DELETE_FAILED =

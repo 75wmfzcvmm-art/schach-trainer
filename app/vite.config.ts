@@ -6,6 +6,8 @@ import { VitePWA } from "vite-plugin-pwa";
 import pkg from "./package.json" with { type: "json" };
 
 const BASE = "/schach-trainer/";
+/** iPhone-App (Capacitor): eigener Ordner, Dateien liegen in der App, kein Service Worker. Aufruf: scripts/ios-build.mjs */
+const IOS_OUT = "dist-ios";
 
 /** Startschutz direkt in index.html einbetten (läuft auch, wenn das App-Bundle nicht lädt). */
 function inlineGuard(): Plugin {
@@ -53,13 +55,15 @@ function contentSecurityPolicy(): Plugin {
   };
 }
 
-export default defineConfig({
-  base: BASE,
+export default defineConfig(({ mode }) => ({
+  base: mode === "ios" ? "/" : BASE,
+  build: mode === "ios" ? { outDir: IOS_OUT, emptyOutDir: true } : {},
   plugins: [
     preact(),
     inlineGuard(),
     contentSecurityPolicy(),
     VitePWA({
+      disable: mode === "ios",
       filename: "sw.js",            // gleicher Name wie früher → ersetzt den alten Service Worker
       scope: BASE,
       registerType: "prompt",
@@ -118,4 +122,4 @@ export default defineConfig({
     setupFiles: ["test/setup.ts"],
     include: ["test/**/*.test.{ts,tsx}"],
   },
-});
+}));

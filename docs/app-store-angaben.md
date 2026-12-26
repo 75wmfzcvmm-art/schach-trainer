@@ -1,82 +1,103 @@
-# App-Store-Angaben – Vorbereitung
+# App Store: Texte und Angaben zum Einfügen
 
-Stand 12.12.2026. Rechts-Todo Punkte 18, 21 und 23. Keine Rechtsberatung.
-Zahlen geprüft am 12.12.2026 aus `app/public/packs/index.json`: 16 Eröffnungen, 1.527 Karten
-(710 Linien, 518 Schlüsselzüge, 257 „Falle vermeiden“, 42 „Falle bestrafen“). Vor dem Einreichen neu zählen.
+Stand 25.12.2026, Version 2.0.0. Keine Rechtsberatung.
+Gezählt am 25.12.2026 aus `app/public/packs/index.json`: 16 Eröffnungen, 1.527 Karten. Vor jeder neuen Version neu zählen.
 
-## 1. Regeln für Store-Texte (Punkt 18)
+## Texte (Deutsch)
 
-- Nur Aussagen, die wir belegen können. Jede Zahl aus der aktuellen Version nachzählen.
-- Keine Superlative ohne Beleg („Nr. 1“, „beste Schach-App“), keine Versprechen zur Wertung („+200 Elo garantiert“).
-- Keine fremden Marken in Name, Untertitel oder Schlüsselwörtern. chess.com nur beschreibend nennen
-  („lädt deine öffentlichen Partien von chess.com“) und mit dem Hinweis, dass Zugzy nicht verbunden ist.
-- Keine gekauften oder geschenkten Bewertungen, keine Bewertung gegen Belohnung erbitten.
-- Screenshots zeigen die echte App (keine Funktionen, die es nicht gibt).
-
-## 2. Entwurf Store-Text (Deutsch)
-
-**Name:** Zugzy – Schach-Eröffnungen
-**Untertitel (max. 30 Zeichen):** Eröffnungen, die sitzen
+| Feld | Text |
+|---|---|
+| Name (30) | Zugzy – Schach-Eröffnungen |
+| Untertitel (30) | Fallen, Pläne, eigene Fehler |
+| Werbetext (170) | Zugzy spielt vor, du findest den Zug. Ein paar Minuten am Tag, und deine Eröffnung sitzt. |
+| Schlüsselwörter (100) | taktik,italienisch,sizilianisch,caro kann,damengambit,skandinavisch,lernen,training,puzzle,anfänger |
+| Copyright | 2026 [dein Name] |
 
 **Beschreibung:**
-Zugzy spielt deine Eröffnung bis zur entscheidenden Stelle vor – und du findest den richtigen Zug.
-Wie bei Karteikarten kommt wieder, was noch hakt, und seltener, was du schon kannst.
 
-- 16 Eröffnungen für Weiß und Schwarz mit über 1.500 Lernkarten: Hauptlinien, Schlüsselzüge und typische Fallen
-- Lernt mit dir: Wiederholung nach dem FSRS-Verfahren, genau dann, wenn du eine Stellung fast vergessen hättest
-- Deine eigenen Fehler: Zugzy lädt auf Wunsch deine öffentlichen chess.com-Partien und macht aus wiederholten Fehlern Karten
-- Analyse auf deinem Gerät mit der Schach-Engine Stockfish – ohne Konto, ohne Tracking
-- Grundlagen für Einsteiger und Erklärungen zu jeder Eröffnung
-- Dein Lernstand bleibt auf deinem Gerät
+Zugzy spielt deine Eröffnung bis zur entscheidenden Stelle vor. Du findest den Zug.
 
-Zugzy ist nicht mit chess.com verbunden. chess.com ist eine Marke von Chess.com, LLC.
+• 16 Eröffnungen für Weiß und Schwarz, über 1.500 Karten
+• Fallen stellen und Fallen ausweichen
+• „Warum?“ zeigt dir jede Idee am Brett
+• Was hakt, kommt öfter. Was sitzt, seltener.
+• Lernreisen, Tagesaufgaben, Sammelalbum und Skins für deine Figuren
+• Auf Wunsch: Übungskarten aus deinen chess.com-Partien
+• Rangliste und Wochenliga ab 16, freiwillig
 
-## 3. Entwurf Store-Text (Englisch, für später)
+Kostenlos. Ohne Werbung, ohne Konto, ohne Tracking. Trainieren klappt auch offline. Dein Lernstand bleibt auf deinem iPhone. Nur für die Rangliste gehen deine Ergebnisse an unseren Server, wenn du mitmachst.
 
-**Subtitle:** Chess openings that stick
-Zugzy plays your opening up to the critical moment – you find the right move. Like flashcards, what you struggle with comes back sooner and what you know comes back later.
-- 16 openings for White and Black with more than 1,500 cards: main lines, key moves and typical traps
-- Spaced repetition (FSRS)
-- Your own mistakes: optionally import your public chess.com games
-- On-device analysis with Stockfish – no account, no tracking
-Zugzy is not affiliated with Chess.com.
-(Voraussetzung: App und Erklärungen auf Englisch übersetzt.)
+Zugzy ist nicht mit chess.com verbunden.
 
-## 4. „App Privacy“-Angaben (Punkt 21)
+## Adressen und Einordnung
 
-Grundsatz: Kein Tracking (keine Werbung, keine Analyse-Dienste) → „Data Used to Track You“: **keine**.
+| Feld | Eintrag |
+|---|---|
+| Support-URL | https://zugzy.app/support.html |
+| Marketing-URL | https://zugzy.app |
+| Datenschutz-URL | https://zugzy.app/datenschutz.html |
+| Lizenzvertrag | Apples Standard-EULA |
+| Kategorie | Bildung, zweite: Spiele (Brettspiel) |
+| Preis | Kostenlos, keine In-App-Käufe |
+| Länder | Deutschland, Österreich, Schweiz (App ist nur auf Deutsch, später mehr) |
+| Inhalte Dritter | Ja, mit den nötigen Rechten (Stockfish, Figuren und Daten mit Lizenz; eigene Partien von chess.com auf Wunsch) |
+| Bundle-ID | `app.zugzy` |
+| Kinder-Kategorie | Nein (Rangliste, Links nach außen) |
 
-| Fall | Datenart in App Store Connect | Verknüpft mit Nutzer | Zweck |
-|---|---|---|---|
-| Ohne Rangliste und ohne Konto | **Data Not Collected** | – | – |
-| Eigene Rangliste (heutiger Stand) | Identifiers → **User ID** (Ranglisten-Name) | ja | App Functionality |
-| | User Content → **Gameplay Content** (Trainingstage, Rekord, gesammelte Blitze, Wochenliga: Stufe, Gruppe, Wochenpunkte; Spielerprofil: Tage trainiert, längste Tage-Serie, gemeisterte Karten und Fallen, erreichte Errungenschaften – für alle sichtbar) | ja | App Functionality |
-| Mit Konto (wenn eingeschaltet) | Contact Info → **Email Address** | ja | App Functionality |
-| | User Content → **Other User Content** (gesicherter Lernstand) | ja | App Functionality |
-| Game Center statt eigener Rangliste | in der Regel nichts zusätzlich (Apple-Dienst) | – | – |
+## App-Datenschutz (App Privacy)
 
-Hinweise:
-- Die chess.com-Abfrage geht vom Gerät direkt an chess.com und nicht an uns. Nach Apples Definition „erheben“ wir diese Daten nicht; trotzdem in der Datenschutzerklärung genannt.
-- Der Prüfwert der IP-Adresse (Schutz vor Massen-Anmeldungen, 1 Tag) dient nur der Sicherheit. Beim Ausfüllen prüfen, ob Apple ihn unter „Other Data“ verlangt; im Zweifel angeben.
-- Support-Mails schickt der Nutzer selbst aus seinem Mailprogramm – nicht über die App erhoben.
+„Erfasst ihr Daten?“ **Ja.** Tracking: **nein.** Zweck überall nur **App-Funktionalität**.
 
-**Privacy-Manifest (PrivacyInfo.xcprivacy)** – beim Bau der Capacitor-App anlegen:
-- `NSPrivacyTracking`: false, `NSPrivacyTrackingDomains`: leer.
-- `NSPrivacyCollectedDataTypes`: wie Tabelle oben.
-- „Required Reason APIs“ aus den genutzten Capacitor-Plugins übernehmen (z. B. UserDefaults → Grund `CA92.1`, Dateizeitstempel → `C617.1`), jeweils nach den Angaben der Plugins prüfen.
+| Datenart | Was | Mit Identität verknüpft |
+|---|---|---|
+| Kennungen → Benutzer-ID | Ranglisten-Name und zufällige Kennung | ja |
+| Benutzerinhalte → Gameplay-Inhalte | Blitze, Rekord, Trainingstage, Liga, Profil | ja |
+| Benutzerinhalte → Kundensupport | gemeldete Namen | ja |
+| Andere Daten | Prüfwert der IP-Adresse, 1 Tag, gegen Massen-Anmeldungen | nein |
 
-## 5. Altersfreigabe und Export (Punkt 23)
+Dasselbe steht in `app/ios/App/App/PrivacyInfo.xcprivacy`. Beides immer zusammen ändern.
 
-- **Altersfreigabe:** Fragebogen ehrlich ausfüllen. Keine Gewalt, kein Glücksspiel, keine Werbung. Die Rangliste mit
-  frei gewählten Namen zählt als nutzergenerierter Inhalt; Meldefunktion und Sperrliste angeben. Die App ist für alle
-  Altersgruppen nutzbar, die Rangliste selbst erst ab 16 (in der App abgefragt).
-- **Nicht** in die Kinder-Kategorie einordnen (dort wären Rangliste, Links nach außen und Käufe ohne Elternsperre problematisch).
-- **Export-Verschlüsselung:** nur Standard-HTTPS → in Info.plist `ITSAppUsesNonExemptEncryption` = `false`.
+## Altersfreigabe
 
-## 6. Weitere Pflichtangaben in App Store Connect
+Ehrlich beantworten, Apple rechnet die Stufe aus:
 
-- Support-URL: https://zugzy.app/support.html
-- Datenschutz-URL: https://zugzy.app/datenschutz.html
-- Nutzungsbedingungen: Apples Standard-EULA oder https://zugzy.app/nutzungsbedingungen.html
-- Händlerangaben (EU, DSA): Name, Adresse, Telefon, E-Mail – öffentlich sichtbar (siehe Impressum, Punkt 1)
-- Bei In-App-Kauf: Knopf „Käufe wiederherstellen“ (Punkt 22)
+| Frage | Antwort |
+|---|---|
+| Nutzergenerierte Inhalte | Ja (Ranglisten-Namen; Filter, Melden und Blockieren vorhanden) |
+| Chat, Nachrichten | Nein |
+| Werbung | Nein |
+| Glücksspiel | Nein |
+| Lootboxen | Nein. Die Wochen-Truhe gibt einen zufälligen Skin, lässt sich aber nicht kaufen, auch nicht mit Blitzen. Kommen Käufe dazu: neu prüfen. |
+| Wettbewerbe | Ja, selten (Rangliste und Wochenliga, ohne Preise) |
+| Gewalt, Sexuelles, Drogen, Medizin | Nein |
+| Altersabfrage in der App | Ja, nur für die Rangliste (ab 16) |
+
+## Hinweise für die Prüfer (Englisch, in „App Review Information“ einfügen)
+
+> Zugzy is a chess opening trainer in German. No account or login is needed.
+>
+> Start: choose "Weiter", pick an opening, then "Training starten" on the first tab.
+>
+> Leaderboard ("Rangliste", last tab): optional. Users confirm they are 16 or older, agree to the terms (no offensive names) and pick a nickname. Nicknames are filtered. To report or block, tap a name in the list: "Name melden" (report) and "Blockieren" (block). We review reports and hide offending names. Contact: support@zugzy.app.
+>
+> Delete all data: Settings (gear on the first tab), "Alle meine Daten löschen".
+>
+> "Meine Partien" is optional and loads the user's own public games from the public chess.com API, directly from the device. Zugzy is not affiliated with Chess.com.
+>
+> All training content, voice and the chess engine are bundled and work offline. Native features: daily local notification (optional), haptics, share sheet for backups.
+>
+> The chess engine is Stockfish 19 (GPLv3), using the unmodified stockfish.js 19.0.1 build. License text and source links: Settings, "Lizenzen".
+
+Dazu dein Name, deine Telefonnummer und E-Mail als Ansprechpartner.
+
+## Bildschirmfotos
+
+Fertig in [store/bilder](store/bilder/): 6,3 Zoll (1206 × 2622) und 6,9 Zoll (1320 × 2868), je 6 Bilder. Namen und Lernstand sind erfunden.
+Reihenfolge im Store: 3 Training, 2 Reise, 1 Heute, 4 Eröffnungen, 6 Skins, 5 Rangliste.
+Neu erzeugen: `app/scripts/store-bilder.mjs` (Anleitung oben in der Datei).
+
+## Regeln für alle Store-Texte
+
+- Nur belegbare Aussagen, Zahlen vorher nachzählen. Keine Superlative, keine Elo-Versprechen.
+- Fremde Marken nicht in Name, Untertitel oder Schlüsselwörter. chess.com nur beschreibend, mit „nicht verbunden“.
+- Keine gekauften oder belohnten Bewertungen.

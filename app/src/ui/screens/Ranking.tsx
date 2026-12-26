@@ -7,7 +7,7 @@ import { LeaderboardList, NamePicker } from "../components/Leaderboard";
 import { LeagueView } from "../components/League";
 import { ProfilBlatt, ProfilHinweis } from "../components/Profil";
 import { bestaetigeProfilHinweis, profilHinweisGesehen } from "../../core/profil";
-import { getValidSession, reportPlayer, accountsEnabled } from "../../core/account";
+import { blockierte, gibFrei, ladeBlockierte } from "../../core/melden";
 import { logView } from "../../core/practiceLog";
 
 /** So viele Plätze zeigt der Reiter (mehr gibt der Server nicht her); der eigene kommt immer dazu. */
@@ -27,8 +27,6 @@ export function RankingScreen() {
   const [player, setPlayer] = useState<Player | null | undefined>(undefined);
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [signedIn, setSignedIn] = useState(false);
-  const [reporting, setReporting] = useState<Row | null>(null);
   const [needsAge, setNeedsAge] = useState(false);
   /** Schon dabei, aber den Hinweis zum Profil noch nicht gesehen (Einträge von vor dem 22.12.2026). */
   const [needsHinweis, setNeedsHinweis] = useState(false);
@@ -46,7 +44,7 @@ export function RankingScreen() {
   const load = async (by: View = sort) => {
     setError(null);
     const me = await getPlayer();
-    setSignedIn(!!(await getValidSession()));
+    await ladeBlockierte();
     setPlayer(me ?? null);
     if (!me) {   // ohne Namen: Listen zum Anschauen (ohne Liga), Profile lassen sich trotzdem öffnen
       const by2 = by === "liga" ? "blitze" : by;
@@ -117,22 +115,32 @@ export function RankingScreen() {
         <>
           {mine && <p class="ranking__me">Dein Platz: <strong class="num">{mine.rank}</strong></p>}
           <section class="panel lb-card">
-            <LeaderboardList rows={rows} sort={sort as Sort} onOpen={open} onReport={!accountsEnabled() ? undefined : r => {
-              if (!signedIn) { setError("Zum Melden anmelden"); return; }
-              setReporting(r);
-            }} />
+            <LeaderboardList rows={rows} sort={sort as Sort} onOpen={open} />
           </section>
-          {reporting && <div class="panel stack" role="dialog" aria-modal="true" aria-label={`Name melden: ${reporting.name}`}>
-            <strong>Name melden: {reporting.name}</strong><label class="field"><span>Grund</span><select class="input" id="report-reason"><option value="offensive">Beleidigend</option><option value="inappropriate">Unpassend</option><option value="other">Sonstiges</option></select></label>
-            <Button block onClick={() => { const reason = (document.getElementById("report-reason") as HTMLSelectElement).value; void reportPlayer(reporting.id!, reason).then(() => { setReporting(null); setError("Danke, wir sehen uns das an."); }, e => setError(errorText(e))); }}>Melden</Button>
-            <Button variant="ghost" block onClick={() => setReporting(null)}>Abbrechen</Button>
-          </div>}
-          {accountsEnabled() && !signedIn && <p class="faint">Zum Melden anmelden</p>}
-          {error === "Danke, wir sehen uns das an." && <p role="status">{error}</p>}
         </>
         )}
       </>)}
+      {leaderboardEnabled() && player !== undefined && !needsAge && <BlockierteListe />}
       {profil && <ProfilBlatt id={profil.id} name={profil.name} onClose={() => setProfil(null)} />}
     </main>
+  );
+}
+
+/** Blockierte Spieler mit „Freigeben“; ohne Blockierte unsichtbar. */
+function BlockierteListe() {
+  const list = blockierte.value;
+  if (list.length === 0) return null;
+  return (
+    <details class="panel lb-card blockiert">
+      <summary>Blockierte Spieler ({list.length})</summary>
+      <ul class="blockiert__liste">
+        {list.map(b => (
+          <li key={b.id}>
+            <span class="lb-name">{b.name}</span>
+            <Button size="sm" variant="ghost" aria-label={`${b.name} freigeben`} onClick={() => void gibFrei(b.id)}>Freigeben</Button>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }

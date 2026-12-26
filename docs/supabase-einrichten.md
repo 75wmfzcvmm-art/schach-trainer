@@ -50,14 +50,23 @@ Das bewirkt:
 Reihenfolge: erst das SQL ausführen, dann gleich die neue App-Version hochladen. Die alte App-Version kann danach keine
 neuen Namen mehr anlegen (sie fragt nicht nach dem Alter).
 
-## 5. (Optional) Für Tests auf dem Mac
+## 4c. Liga, Profile und Melden (seit 25.12.2026)
 
-Datei `app/.env.local` anlegen (wird nie hochgeladen):
+Danach in dieser Reihenfolge ausführen: `liga.sql`, `profil.sql`, `melden.sql`. Mehrfach ausführen schadet nicht.
+Läuft `leaderboard.sql` noch einmal, danach auch `melden.sql` noch einmal.
 
+Gemeldete Namen ansehen und entscheiden (SQL Editor):
+
+```sql
+select * from public.lb_open_reports;
+select public.lb_moderate('DerName', true);   -- ausblenden und sperren
+select public.lb_moderate('DerName', false);  -- unbegründet oder wieder freigeben
 ```
-VITE_SUPABASE_URL=https://abcdefgh.supabase.co
-VITE_SUPABASE_ANON_KEY=…
-```
+
+## 5. Zugangsdaten auf dem Mac
+
+Nur für die iPhone-App, in `app/.env.ios.local`: [Anleitung](app-store-hochladen.md).
+Kein `app/.env.local` anlegen: Dann würden auch die Tests in die echte Rangliste schreiben.
 
 ## Gut zu wissen
 

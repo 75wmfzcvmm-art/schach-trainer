@@ -1,5 +1,7 @@
 # Entwurf: Datenschutz-Absatz „Spielerprofil“ (21.12.2026)
 
+> **Eingebaut am 25.12.2026** in `datenschutz.html` der Website. Gültig ist nur noch der Text dort.
+
 **Keine Rechtsberatung.** Entwurf zum Einbauen in die Datenschutzerklärung der Website
 (Repository *zugzy-website*, Abschnitt „Rangliste (freiwillig)“). Vor dem Verkauf zusammen mit dem Rest prüfen lassen.
 

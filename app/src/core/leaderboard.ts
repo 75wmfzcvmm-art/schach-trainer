@@ -23,12 +23,16 @@ export const leaderboardEnabled = () => !!(config.url && config.key);
 export class LeaderboardError extends Error {}
 
 const NAME = /^[A-Za-z0-9ÄÖÜäöüß_-]{3,20}$/;
-const BLOCKED = /(arsch|fick|hure|nazi|hitler|fotze|wichser|nigg|neger|schwuchtel|vergas|admin|moderator|anthropic|claude)/;
+const BLOCKED = /(arsch|fick|hure|nazi|hitler|fotze|wichser|nigg|neger|schwuchtel|vergas|kanake|missgeburt|siegheil|fuck|cunt|bitch|faggot|porno|penis|admin|moderator|support|zugzy|anthropic|claude)/;
+/** Ziffern statt Buchstaben (h1tl3r) und Trenner (n_a_z_i) wie auf dem Server (supabase/melden.sql). */
+const ERSATZ: Record<string, string> = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", _: "", "-": "" };
+const entziffert = (name: string) => name.replace(/[013457_-]/g, z => ERSATZ[z]);
 
 /** Gleiche Regeln wie auf dem Server; Fehlermeldung oder null. */
 export function validName(name: string): string | null {
   if (!NAME.test(name)) return "3 bis 20 Zeichen: Buchstaben, Ziffern, _ und -.";
-  if (BLOCKED.test(name.toLowerCase())) return "Bitte wähle einen anderen Namen.";
+  const klein = name.toLowerCase();
+  if (BLOCKED.test(klein) || BLOCKED.test(entziffert(klein))) return "Bitte wähle einen anderen Namen.";
   return null;
 }
 
@@ -41,6 +45,8 @@ const MESSAGES: Record<string, string> = {
   too_many: "Gerade melden sich sehr viele an – versuch es in einer Stunde nochmal.",
   profile_out_of_range: "Das Profil konnte nicht gespeichert werden.",
   profile_missing: "Dieses Profil gibt es nicht mehr.",
+  report_invalid: "Dieser Name lässt sich nicht melden.",
+  report_limit: "Das waren viele Meldungen für heute.",
 };
 export const errorText = (e: unknown) => MESSAGES[(e as Error)?.message] ?? "Das hat nicht geklappt – versuch es gleich nochmal.";
 
@@ -83,7 +89,7 @@ async function rpcOnce<T>(fn: string, body: Record<string, unknown>): Promise<T>
   }
   const text = await res.text();
   const data = text ? JSON.parse(text) : null;
-  if (!res.ok) throw new LeaderboardError(String(data?.message ?? "error").match(/name_taken|name_invalid|not_allowed|day_out_of_range|age_required|too_many|blitze_out_of_range|week_over|points_out_of_range|profile_out_of_range/)?.[0] ?? "error");
+  if (!res.ok) throw new LeaderboardError(String(data?.message ?? "error").match(/name_taken|name_invalid|not_allowed|day_out_of_range|age_required|too_many|blitze_out_of_range|week_over|points_out_of_range|profile_out_of_range|report_invalid|report_limit/)?.[0] ?? "error");
   return data as T;
 }
 

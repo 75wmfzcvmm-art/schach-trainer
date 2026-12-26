@@ -52,7 +52,9 @@ const last = new Map<string, string>();
 export const setVoicePlayer = (p: VoicePlayer) => { player = p; };
 export const setVoiceEnabled = (soundOn: boolean, voiceOn: boolean) => { sound = soundOn; voice = voiceOn; };
 
-const url = (id: string) => `${import.meta.env.BASE_URL}voice/${id}.mp3`;
+/** In der iPhone-App liegen dieselben Aufnahmen kleiner als AAC (scripts/ios-build.mjs). */
+const EXT = import.meta.env.MODE === "ios" ? "m4a" : "mp3";
+const url = (id: string) => `${import.meta.env.BASE_URL}voice/${id}.${EXT}`;
 
 /** Zählt jeden neuen Sprechauftrag: eine laufende Folge von Sätzen bricht ab, sobald etwas Neues gesagt wird. */
 let turn = 0;

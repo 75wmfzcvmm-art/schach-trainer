@@ -17,11 +17,17 @@ import { recordError } from "./core/problem";
 window.addEventListener("error", e => recordError(e.error ?? e.message));
 window.addEventListener("unhandledrejection", e => recordError(e.reason));
 
-render(<App />, document.getElementById("app")!);
-const w = window as unknown as { __appMounted?: boolean; __guard?: { mounted?: () => void } };
-if (w.__guard?.mounted) w.__guard.mounted(); else w.__appMounted = true;
+function start(): void {
+  render(<App />, document.getElementById("app")!);
+  const w = window as unknown as { __appMounted?: boolean; __guard?: { mounted?: () => void } };
+  if (w.__guard?.mounted) w.__guard.mounted(); else w.__appMounted = true;
+}
 
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
+// iPhone-App: erst die Geräte-Funktionen bereitstellen. Der Web-Build enthält diesen Zweig nicht.
+if (import.meta.env.MODE === "ios") void import("./native/ios").then(m => { m.installIos(); start(); });
+else start();
+
+if (import.meta.env.PROD && import.meta.env.MODE !== "ios" && "serviceWorker" in navigator) {
   import("virtual:pwa-register").then(({ registerSW }) => {
     setUpdater(registerSW({
       onNeedRefresh: () => (needRefresh.value = true),

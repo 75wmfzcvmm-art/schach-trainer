@@ -1,4 +1,6 @@
 /** Herausforderungen unter Freunden: alles steckt im Hash, ohne Server und ohne persönliche Daten. */
+import { native, WEB_APP } from "./native";
+
 export interface ChallengeResult {
   /** Versuche insgesamt (Fehler + 1). */
   tries: number;
@@ -19,7 +21,8 @@ const COUNT = /^\d{1,3}$/;
 
 /** Link auf eine Karte, wahlweise mit dem eigenen Ergebnis; nur Karten-ID und Zahlen, nie Name oder Konto. */
 export function challengeLink(cardId: string, result?: ChallengeResult): string {
-  const base = `${location.origin}${location.pathname}#/challenge/${encodeURIComponent(cardId)}`;
+  // Aus der iPhone-App heraus auf die Web-App verweisen: capacitor://localhost kann sonst niemand öffnen.
+  const base = `${native() ? WEB_APP : location.origin + location.pathname}#/challenge/${encodeURIComponent(cardId)}`;
   return result ? `${base}?t=${result.tries}&s=${result.seconds}` : base;
 }
 

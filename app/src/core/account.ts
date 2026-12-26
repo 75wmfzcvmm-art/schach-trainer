@@ -66,11 +66,6 @@ export async function deleteAccount(): Promise<void> {
   await accountRpc("acct_delete", {}, s.access);
   await putMeta("session", null); await putMeta("player", null);
 }
-export async function reportPlayer(id: string, reason: string): Promise<void> {
-  const s = await getValidSession();
-  if (!s) throw new Error("not_signed_in");
-  await accountRpc("acct_report", { p_player: id, p_reason: reason }, s.access);
-}
 export const accountMe = (access: string) => accountRpc<{ id: string; secret: string; name: string } | null>("acct_me", {}, access);
 export async function registerAccountName(name: string): Promise<Player> {
   const s = await getValidSession(); if (!s) throw new Error("not_signed_in");

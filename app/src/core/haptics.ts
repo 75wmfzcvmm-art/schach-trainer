@@ -1,4 +1,5 @@
-/** Kurze Vibration als Bestätigung (nur wo `navigator.vibrate` existiert, z. B. Android). */
+/** Kurze Vibration als Bestätigung (iPhone-App: Taptic Engine; sonst nur, wo `navigator.vibrate` existiert, z. B. Android). */
+import { native } from "./native";
 import { loadSettings } from "./settings";
 
 export type HapticKind = "move" | "error" | "success";
@@ -21,11 +22,13 @@ let enabled = true;
 export const setVibrationEnabled = (on: boolean): void => { enabled = on; };
 
 export function canVibrate(): boolean {
-  return typeof navigator !== "undefined" && typeof navigator.vibrate === "function";
+  return !!native() || typeof navigator !== "undefined" && typeof navigator.vibrate === "function";
 }
 
 export function haptic(kind: HapticKind): void {
   if (!enabled || !canVibrate()) return;
+  const n = native();
+  if (n) { n.haptic(kind); return; }
   try {
     navigator.vibrate(PATTERNS[kind] as VibratePattern);
   } catch {
