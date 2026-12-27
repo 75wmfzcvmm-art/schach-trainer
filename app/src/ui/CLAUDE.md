@@ -41,6 +41,7 @@ Stand: 2026-12-26. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Blitz-Serienschutz: `core/combo.ts` (comboShield, MAX_SHIELDS 2, MIN_RESCUE_COMBO 3), Banner `train__rescue` in Train.tsx, Video-Platzhalter `components/VideoPause.tsx` (später Belohnungswerbung); angeboten nur im Training, wenn die Serie reißt (`RescueBanner`), nicht auf Heute (Tobias 2026-12-22).
 - Schilde oben auf Heute antippbar → Erklärblatt (Tage- und Blitz-Serie).
 - Tagesaufgaben: `core/quests.ts`, `components/Tagesaufgaben.tsx`; Fortschritt aus training.ts.
+- Fehler-Fenster „Hakt etwas?“: `components/FehlerFenster.tsx` (Signal `bugAsk`, `problemLink()` auch für die Einstellungen), erscheint auf „Heute“; `SessionDone` entscheidet über `core/feedback.ts` und stößt auf dem iPhone die Bewertungsfrage an.
 - „Morgen wartet“: `core/tomorrow.ts`, Karte in SessionDone.
 - Wochenrückblick: `core/weekReview.ts`, `components/Wochenrueckblick.tsx` oben in Progress.
 - Wochen-Truhe: `core/chest.ts`, `components/Truhe.tsx` auf Heute.

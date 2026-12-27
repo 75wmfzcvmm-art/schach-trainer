@@ -9,6 +9,10 @@ import { GeschenkKarte } from "../components/Geschenk";
 import { navigate, openJourney } from "../router";
 import { extras } from "../features";
 import { getCards, getStates } from "../../data/db";
+import { afterSession } from "../../core/feedback";
+import { native } from "../../core/native";
+import { bugAsk } from "../components/FehlerFenster";
+import { neueErfolge } from "../components/ErfolgFeier";
 import { ErinnerungKarte } from "../components/Erinnerung";
 import { loadSettings } from "../../core/settings";
 import { tomorrowPreview } from "../../core/tomorrow";
@@ -42,6 +46,11 @@ export interface SessionSummary {
 export const DONE_TIMELINE = { coach: 0, title: 110, text: 230, stats: [290, 360, 410], streak: 450, streakJump: 560 } as const;
 const at = (ms: number) => ({ "--d": `${ms}ms` });
 
+/** Jede Runde zählt nur einmal, auch wenn die Seite neu aufgebaut wird. */
+const gezaehlt = new WeakSet<SessionSummary>();
+/** Bewertungsfrage erst, wenn der Erfolg zu sehen war. */
+const RATING_DELAY = 1500;
+
 const fmtTime = (ms: number) => { const s = Math.round(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 const ruhig = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -72,6 +81,17 @@ export function SessionDone({ summary, onClose, loadTomorrow, loadWays }: { summ
     return () => { cancelled = true; };
   }, [loadWays]);
   const [cheer] = useState(() => say("session_done"));
+  useEffect(() => {
+    if (gezaehlt.has(summary)) return;
+    gezaehlt.add(summary);
+    // Kurz warten: Eine neue Errungenschaft erscheint zuerst, dann wird nicht nach der Bewertung gefragt.
+    setTimeout(() => {
+      void afterSession(summary, new Date(), !!native() && !neueErfolge.value.length).then(ask => {
+        if (ask === "rating") native()?.askReview();
+        else if (ask === "bug") bugAsk.value = true;
+      }).catch(() => undefined);
+    }, native() ? RATING_DELAY : 0);
+  }, [summary]);
   useEffect(() => {
     if (summary.streakAfter === summary.streakBefore) return;
     const t = setTimeout(() => setDays(summary.streakAfter), DONE_TIMELINE.streakJump);

@@ -2,9 +2,10 @@ import AuthenticationServices
 import Capacitor
 import CryptoKit
 import Security
+import StoreKit
 
 /// Anmelden auf dem iPhone: „Mit Apple anmelden“, sicheres Systemfenster für Google und der Schlüsselbund für die
-/// Zugangsschlüssel. Gegenstück: src/native/ios.ts.
+/// Zugangsschlüssel. Außerdem die Bewertungsfrage von Apple. Gegenstück: src/native/ios.ts.
 @objc(KontoPlugin)
 final class KontoPlugin: CAPInstancePlugin, CAPBridgedPlugin {
     let identifier = "KontoPlugin"
@@ -13,11 +14,23 @@ final class KontoPlugin: CAPInstancePlugin, CAPBridgedPlugin {
         CAPPluginMethod(#selector(apple(_:)), returnType: .promise),
         CAPPluginMethod(#selector(web(_:)), returnType: .promise),
         CAPPluginMethod(#selector(lesen(_:)), returnType: .promise),
-        CAPPluginMethod(#selector(schreiben(_:)), returnType: .promise)
+        CAPPluginMethod(#selector(schreiben(_:)), returnType: .promise),
+        CAPPluginMethod(#selector(bewerten(_:)), returnType: .promise)
     ]
     private static let cancelled = "login_cancelled"
     private var appleCall: CAPPluginCall?
     private var webSession: ASWebAuthenticationSession?
+
+    // MARK: Bewertung
+
+    @objc func bewerten(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            if let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene {
+                AppStore.requestReview(in: scene)
+            }
+            call.resolve()
+        }
+    }
 
     // MARK: Apple
 

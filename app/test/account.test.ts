@@ -143,7 +143,7 @@ test("without a network the account is not deleted and stays signed in", async (
 
 const phone = (appleLogin: (nonce: string) => Promise<{ idToken: string; code: string }>) => {
   let chain: string | null = null;
-  setNative({ haptic: vi.fn(), setReminder: async () => true, clearReminder: async () => undefined, webLogin: async () => "", appleLogin,
+  setNative({ haptic: vi.fn(), setReminder: async () => true, clearReminder: async () => undefined, askReview: () => undefined, webLogin: async () => "", appleLogin,
     vault: { get: async () => chain, set: async v => { chain = v; } } });
 };
 test("Apple: deleting ends the connection at Apple; if that fails the account is deleted anyway, with a hint", async () => {

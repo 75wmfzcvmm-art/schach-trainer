@@ -125,7 +125,7 @@ test("another tab renewed first (old browser without locks): this tab stays sign
 describe("iPhone", () => {
   let chain: string | null;
   const phone = (over: Partial<Native> = {}): Native => ({
-    haptic: vi.fn(), setReminder: vi.fn(async () => true), clearReminder: vi.fn(async () => undefined),
+    haptic: vi.fn(), setReminder: vi.fn(async () => true), clearReminder: vi.fn(async () => undefined), askReview: vi.fn(),
     appleLogin: async nonce => appleAnswer("i@example.test", nonce),
     webLogin: async url => (await s.auth.handle(new URL(url), {})).location!,
     vault: { get: async () => chain, set: async v => { chain = v; } },

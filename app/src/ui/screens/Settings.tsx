@@ -22,14 +22,13 @@ import { AccountPanel } from "../components/AccountPanel";
 import { DeleteAllData } from "../components/DeleteAllData";
 import { CHESSCOM_NOTE, HELP_URL, PRIVACY_URL, TERMS_URL } from "../notices";
 import { PrivacyLink } from "../components/PrivacyLink";
-import { getLastError, problemMailto } from "../../core/problem";
+import { problemLink } from "../components/FehlerFenster";
 import { native } from "../../core/native";
 import { Lizenzen } from "../components/Lizenzen";
 import { pushProgress } from "../../core/sync";
 
 const TYPES: CardType[] = ["trap_punish", "key_move", "motif", "line", "trap_avoid", "my_mistake"];
 const pct = (v: number) => `${Math.round(v * 100)} %`;
-const isStandalone = () => window.matchMedia?.("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
 const mb = (b?: number) => (b === undefined ? "–" : `${(b / 1_048_576).toFixed(1)} MB`);
 
 export function SettingsScreen() {
@@ -155,7 +154,7 @@ export function SettingsScreen() {
           <a class="btn btn--secondary btn--block" href={HELP_URL} target="_blank" rel="noopener"><LifeBuoy aria-hidden="true" /> Hilfe und Kontakt <ExternalLink aria-hidden="true" class="btn__ext" /></a>
           <a class="btn btn--secondary btn--block" href={PRIVACY_URL} target="_blank" rel="noopener"><ShieldCheck aria-hidden="true" /> Datenschutz <ExternalLink aria-hidden="true" class="btn__ext" /></a>
           <a class="btn btn--secondary btn--block" href={TERMS_URL} target="_blank" rel="noopener"><FileText aria-hidden="true" /> Nutzungsbedingungen <ExternalLink aria-hidden="true" class="btn__ext" /></a>
-          <a class="btn btn--secondary btn--block" href={problemMailto({ version: __APP_VERSION__, geoeffnetAls: native() ? "iPhone-App" : isStandalone() ? "App vom Home-Bildschirm" : "Webseite im Browser", lastError: getLastError() })}><Bug aria-hidden="true" /> Problem melden</a>
+          <a class="btn btn--secondary btn--block" href={problemLink()}><Bug aria-hidden="true" /> Problem melden</a>
           <p class="faint">„Problem melden“ öffnet eine E-Mail mit App-Version und letzter Fehlermeldung. Du siehst alles vor dem Senden.</p>
         </div>
       </section>

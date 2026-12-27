@@ -19,7 +19,7 @@ npx vite build && npx playwright test        # e2e: nutzt dist/, vorher immer ba
 - `ios/App/App/PrivacyInfo.xcprivacy` und `docs/app-store-angaben.md` immer zusammen ändern.
 - Kein Service Worker, keine Web-Update-Hinweise, keine „Browser“-Texte in der App.
 - `CapacitorView.swift` lässt das Logo stehen, bis die Seite geladen ist (sonst weißer Bildschirm auf langsamen Geräten). `GermanDialogs` darin gibt Rückfragen (`confirm`) deutsche Knöpfe.
-- `KontoPlugin.swift`: Apple-Anmeldung, Systemfenster für Google, Schlüsselbund. Gegenstück `src/native/ios.ts`.
+- `KontoPlugin.swift`: Apple-Anmeldung, Systemfenster für Google, Schlüsselbund, Bewertungsfrage (`bewerten`). Gegenstück `src/native/ios.ts`.
 - Store-Bilder: `scripts/store-bilder.mjs`. Symbole: `scripts/render-icons.mjs`.
 
 ## Wichtig
@@ -30,4 +30,4 @@ npx vite build && npx playwright test        # e2e: nutzt dist/, vorher immer ba
 
 ## Deploy
 `.github/workflows/pages.yml`: Push auf `main` → Tests → Build → GitHub Pages.
-Rangliste ist live. Anmeldung (E-Mail, Google, Apple) ist gebaut und erscheint erst mit der GitHub-Variable `VITE_ACCOUNTS`, z. B. `email,google`: `docs/anmeldung-einrichten.md`.
+Rangliste ist live. Anmeldung (Google, Apple; E-Mail-Code vorerst aus, kein Mailversand) ist gebaut und erscheint erst mit der GitHub-Variable `VITE_ACCOUNTS`, z. B. `google`: `docs/anmeldung-einrichten.md`.

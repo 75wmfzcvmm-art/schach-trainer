@@ -9,6 +9,8 @@ export interface Native {
   /** Tägliche Mitteilung zur Uhrzeit HH:MM. false = Mitteilungen sind für Zugzy nicht erlaubt. */
   setReminder(time: string): Promise<boolean>;
   clearReminder(): Promise<void>;
+  /** Bewertungsfrage von Apple. Ob sie erscheint, entscheidet das iPhone (höchstens dreimal im Jahr). */
+  askReview(): void;
   /** „Mit Apple anmelden“ des iPhones. `nonce` landet als Prüfsumme in der Antwort von Apple. Wirft „login_cancelled“. */
   appleLogin(nonce: string): Promise<{ idToken: string; code: string }>;
   /** Anmeldeseite im sicheren Systemfenster öffnen (Google erlaubt keine eingebetteten Webseiten); liefert die Rückkehradresse. */

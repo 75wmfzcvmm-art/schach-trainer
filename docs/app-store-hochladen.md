@@ -9,7 +9,7 @@ Stand 26.12.2026. Voraussetzung: Apple-Developer-Konto ist aktiv, [anmeldung-ein
    ```
    VITE_SUPABASE_URL=…
    VITE_SUPABASE_ANON_KEY=…
-   VITE_ACCOUNTS=email,google,apple
+   VITE_ACCOUNTS=google,apple
    ```
 
    Nur den öffentlichen Schlüssel nehmen („publishable“ oder „anon“). **Nie** „secret“ oder „service_role“.
@@ -36,9 +36,10 @@ Stand 26.12.2026. Voraussetzung: Apple-Developer-Konto ist aktiv, [anmeldung-ein
 - [ ] Erinnerung einschalten, kommt sie?
 - [ ] Sicherung speichern und wieder laden
 - [ ] Rangliste: Name anlegen, anderen Namen melden, blockieren, freigeben
-- [ ] Konto: anmelden mit Apple, Google und E-Mail, abmelden, App neu starten, Konto löschen
+- [ ] Konto: anmelden mit Apple und Google, abmelden, App neu starten, Konto löschen
 - [ ] „Meine Partien“ mit deinem chess.com-Namen
 - [ ] Datenschutz-Link und „Problem melden“ öffnen Safari und Mail
+- [ ] Bewertungsfrage: nach guten Runden an drei Tagen (aus Xcode gestartet erscheint sie, in TestFlight nie)
 - [ ] Dunkelmodus
 - [ ] Flugmodus: Training läuft weiter
 - [ ] „Alle meine Daten löschen“

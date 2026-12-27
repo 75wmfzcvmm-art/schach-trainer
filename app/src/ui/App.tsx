@@ -34,6 +34,8 @@ const loadLastWays = async () => lastWays.value;
 import { sammlung, visibleView } from "./features";
 import { ErfolgFeier } from "./components/ErfolgFeier";
 import { Guide } from "./components/Guide";
+import { FehlerFenster } from "./components/FehlerFenster";
+import { neueErfolge } from "./components/ErfolgFeier";
 import { closeGuide, guideOpen } from "./guide";
 
 function TrainScreen() {
@@ -95,6 +97,8 @@ function Shell() {
       {/* Anleitung über allen Seiten, damit sie sie nacheinander öffnen kann; Feiern erst danach */}
       {guideOpen.value && <Guide onClose={closeGuide} />}
       {sammlung.on && !guideOpen.value && <ErfolgFeier />}
+      {/* Erst auf „Heute“, nie mitten in einer Runde oder über einer Feier */}
+      {view === "home" && !guideOpen.value && !neueErfolge.value.length && <FehlerFenster />}
       <ToastHost />
     </div>
   );

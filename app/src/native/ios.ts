@@ -14,6 +14,7 @@ const Konto = registerPlugin<{
   web(o: { url: string }): Promise<{ url: string }>;
   lesen(): Promise<{ wert: string }>;
   schreiben(o: { wert: string }): Promise<void>;
+  bewerten(): Promise<void>;
 }>("Konto");
 
 async function clearReminder(): Promise<void> {
@@ -42,6 +43,7 @@ export function installIos(): void {
       return true;
     },
     clearReminder,
+    askReview: () => void Konto.bewerten().catch(still),
     appleLogin: nonce => Konto.apple({ nonce }),
     webLogin: async url => (await Konto.web({ url })).url,
     vault: {
