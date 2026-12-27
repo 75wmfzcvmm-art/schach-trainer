@@ -4,13 +4,12 @@ Stand 26.12.2026. Von oben nach unten abarbeiten. Keine Rechtsberatung.
 
 ## 1. Heute (15 Minuten)
 
-- [ ] **Supabase:** SQL Editor → New query → `supabase/account.sql` noch einmal einfügen → **Run**. Erwartet: „Success“. (Korrektur vom 26.12.)
 - [ ] **Danach die App hochladen:** GitHub Desktop → *schach-trainer* → „Push origin“.
 - [ ] **Apple-Developer-Konto** bestellen: developer.apple.com/programs, 99 € im Jahr. Die Freischaltung kann einige Tage dauern.
 
-## 1b. Anmelden mit E-Mail, Google und Apple
+## 1b. Anmelden mit Google und Apple
 
-- [ ] Schritt für Schritt in [anmeldung-einrichten.md](anmeldung-einrichten.md). E-Mail und Google: etwa 1 Stunde. Apple erst mit dem Entwicklerkonto.
+- [ ] Schritt für Schritt in [anmeldung-einrichten.md](anmeldung-einrichten.md). Google: etwa 30 Minuten. Apple erst mit dem Entwicklerkonto. E-Mail-Code später.
 
 ## 2. Entscheiden
 

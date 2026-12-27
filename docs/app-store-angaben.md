@@ -80,7 +80,7 @@ Ehrlich beantworten, Apple rechnet die Stufe aus:
 
 > Zugzy is a chess opening trainer in German. All training works without an account.
 >
-> Optional account (Settings, "Konto"): Sign in with Apple, Google or an e-mail code; it backs up progress to other devices. Tick "Ich bin mindestens 16 Jahre alt" first. Sign out and delete the account in the same place ("Konto löschen"); this also revokes the Sign in with Apple connection.
+> Optional account (Settings, "Konto"): Sign in with Apple or Google; it backs up progress to other devices. Tick "Ich bin mindestens 16 Jahre alt" first. Sign out and delete the account in the same place ("Konto löschen"); this also revokes the Sign in with Apple connection.
 >
 > Start: choose "Weiter", pick an opening, then "Training starten" on the first tab.
 >
