@@ -1,4 +1,5 @@
 /** Gelegentliches Fenster „Hakt etwas?“: Die Meldung geht als E-Mail an uns, nicht in den App Store. Wann, entscheidet core/feedback.ts. */
+import { isStandalone } from "../standalone";
 import { signal } from "@preact/signals";
 import { Bug } from "lucide-preact";
 import { bugAnswered } from "../../core/feedback";
@@ -9,7 +10,6 @@ import { Sheet } from "./Feedback";
 
 export const bugAsk = signal(false);
 
-const isStandalone = () => window.matchMedia?.("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
 
 /** Vorausgefüllte E-Mail, auch für „Problem melden“ in den Einstellungen. */
 export const problemLink = () => problemMailto({ version: __APP_VERSION__, geoeffnetAls: native() ? "iPhone-App" : isStandalone() ? "App vom Home-Bildschirm" : "Webseite im Browser", lastError: getLastError() });

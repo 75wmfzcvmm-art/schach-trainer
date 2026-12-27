@@ -25,6 +25,11 @@ export function isControlCard(id: string): boolean {
   return [...id].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 3 === 0;
 }
 
+/** Neue Linien zeigt Gambi erst einmal vor: Sechs, sieben nie gesehene Züge kann niemand raten. Fallen und Motive bleiben Rätsel. */
+export function showFirst(card: Card, isNew: boolean): boolean {
+  return isNew && card.type === "line" && card.works;
+}
+
 export function hintFromStart(o: { card: Card; tempo: Tempo; isNew: boolean; firstPass: boolean; struggling: boolean }): boolean {
   if (o.card.type === "motif" || o.tempo === "fast") return false;
   if (o.tempo === "calm" && o.isNew && o.firstPass && o.card.type !== "my_mistake")

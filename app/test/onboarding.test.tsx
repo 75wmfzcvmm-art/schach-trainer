@@ -20,13 +20,14 @@ beforeEach(async () => {
 
 async function toExperience(rating: (name: string) => Promise<number | null> = async () => null) {
   render(<Onboarding onDone={() => {}} rating={rating} />);
-  fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
+  fireEvent.click(screen.getByRole("button", { name: "Überspringen" }));   // Aufgabe
+  fireEvent.click(screen.getByRole("button", { name: "Später" }));         // Home-Bildschirm
 }
 
 test("choosing beginner saves experience and selects the two recommendations", async () => {
   await toExperience();
   fireEvent.click(screen.getByRole("button", { name: "Ich fange gerade an" }));
-  expect(await screen.findByText("Für Anfänger empfohlen: Italienische Partie (Weiß) und Skandinavische Verteidigung (Schwarz). Beide sind schon ausgewählt.")).toBeTruthy();
+  expect(await screen.findByText("Diese zwei passen gut für den Anfang. Du kannst sie jederzeit ändern.")).toBeTruthy();
   await waitFor(() => expect(mockCatalog.toggle).toHaveBeenCalledTimes(2));
   await waitFor(async () => expect((await loadSettings()).experience).toBe("beginner"));
 });
@@ -67,7 +68,7 @@ test("the chess.com rating survives tapping an answer afterwards", async () => {
   fireEvent.click(screen.getByRole("button", { name: "Einschätzen" }));
   await screen.findByText("Deine Schnellschach-Wertung: 1700");
   fireEvent.click(screen.getByRole("button", { name: "Ich kenne schon ein paar" }));
-  await screen.findByRole("heading", { name: "Was spielst du?" });
+  await screen.findByRole("heading", { name: "Was willst du lernen?" });
   expect((await loadSettings()).strength).toBe(1700);
 });
 
@@ -79,4 +80,9 @@ test("after the openings only the daily time is asked, not the strength", async 
   expect(await screen.findByRole("heading", { level: 1, name: "Wie viel Zeit hast du am Tag?" })).toBeTruthy();
   expect(screen.queryByText(/Spielstärke|Wie stark/)).toBeNull();
   expect((await loadSettings()).strength).toBe(1200);
+});
+
+test("both answers look the same until a rating decides", async () => {
+  await toExperience();
+  for (const name of ["Ich fange gerade an", "Ich kenne schon ein paar"]) expect(screen.getByRole("button", { name }).className).not.toContain("btn--primary");
 });

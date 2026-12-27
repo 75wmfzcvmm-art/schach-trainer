@@ -17,8 +17,8 @@ import { loadTempo } from "../core/tempo";
 import { planSession, safeCards, type SessionPlan } from "../core/sessionPlan";
 import { daysBetween, logCard, logSession } from "../core/practiceLog";
 import { loadNotes, noteKey, type MoveNote } from "../data/notes";
-import { currentStreak, isMastered, recordSolved } from "../core/progress";
-import { buildSession, grade } from "../core/scheduler";
+import { currentStreak, isMastered, recordSolved, type Progress } from "../core/progress";
+import { buildSession, grade, unseenCount } from "../core/scheduler";
 import { loadSettings, saveSettings } from "../core/settings";
 import { updateStrength } from "../core/strength";
 import { moveTimings } from "../core/speed";
@@ -61,6 +61,15 @@ interface ExtraNew { day: string; count: number; before?: number }
 const WHY_MS = 700;
 const today = () => new Date().toDateString();
 export const moreCount = (newPerDay: number) => newPerDay || 10;
+
+/** Am ersten Tag höchstens so viele Runden nacheinander anbieten (etwa 15 bis 20 Minuten), danach ist Schluss. */
+export const FIRST_DAY_ROUNDS = 3;
+
+/** Nach der Runde gleich noch eine anbieten? Nur am ersten Trainingstag und solange es neue Karten gibt. */
+export async function offerMore(): Promise<boolean> {
+  const [cards, states, settings, extra, progress] = await Promise.all([getCards(), getStates(), loadSettings(), extraToday(), getMeta<Progress>("progress")]);
+  return (progress?.days.length ?? 0) <= 1 && extra < (FIRST_DAY_ROUNDS - 1) * moreCount(settings.newPerDay) && unseenCount(cards, states, settings) > 0;
+}
 
 export async function extraToday(): Promise<number> {
   const extra = await getMeta<ExtraNew>("extraNew");
@@ -177,7 +186,7 @@ export async function trainDeps(): Promise<TrainDeps> {
       const start = wayStart?.cards === trainCards.value ? wayStart : undefined;
       wayStart = undefined;
       noteSession(true);
-      lastSummary.value = { ...s, streakBefore, streakAfter: await currentStreak() };
+      lastSummary.value = { ...s, streakBefore, streakAfter: await currentStreak(), more: await offerMore().catch(() => false) };
       lastWays.value = await waysAfter(start).catch(() => []);
       trainCards.value = null;
       navigate("done");

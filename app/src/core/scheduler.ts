@@ -116,7 +116,12 @@ export interface SessionQueueOptions {
   encore?: boolean;
   /** Leichte Karte, die nach einem Fehler vor der Wiederholung kommt. */
   comfort?: (rest: Card[]) => Card | undefined;
+  /** Diese Karte wird erst vorgespielt und nachgespielt, danach ohne Hilfe abgefragt. */
+  intro?: (c: Card) => boolean;
 }
+
+/** So viele andere Karten kommen zwischen dem Nachspielen und der Abfrage ohne Hilfe. */
+export const INTRO_GAP = 2;
 
 type Role = "normal" | "comfort" | "encore";
 
@@ -133,12 +138,15 @@ export class SessionQueue {
   private comfortCard?: Card;
   private lastPlayed?: Card;
   private readonly comfort?: SessionQueueOptions["comfort"];
+  private readonly intro?: SessionQueueOptions["intro"];
+  private introduced = new Set<string>();
 
   constructor(cards: Card[], opts: SessionQueueOptions = {}) {
     this.queue = [...cards];
     this.closing = opts.closing;
     this.encorePending = !!opts.encore && !opts.closing;
     this.comfort = opts.comfort;
+    this.intro = opts.intro;
   }
 
   next(exists: (id: string) => boolean): Card | undefined {
@@ -184,6 +192,22 @@ export class SessionQueue {
     this.queue = easy ? [easy, c, ...this.queue.filter(q => q.id !== easy.id)] : [...this.queue, c];
   }
 
+  /** Karte muss erst noch vorgespielt werden. */
+  needsIntro(c: Card): boolean { return !!this.intro?.(c) && !this.introduced.has(c.id); }
+
+  /** „Kenn ich schon“: ohne Vorspielen gleich abfragen. */
+  skipIntro(c: Card): void { this.introduced.add(c.id); }
+
+  /** Vorgespielt und nachgespielt: zählt nicht als Versuch, kommt nach INTRO_GAP anderen Karten ohne Hilfe wieder. */
+  recordIntro(c: Card): void {
+    this.done++;
+    this.current = null;
+    this.role = "normal";
+    this.lastPlayed = c;
+    this.introduced.add(c.id);
+    this.queue = [...this.queue.slice(0, INTRO_GAP), c, ...this.queue.slice(INTRO_GAP)];
+  }
+
   /** Wie oft diese Karte schon hintereinander richtig war. */
   streakOf(id: string): number { return this.streak.get(id) ?? 0; }
 
@@ -192,7 +216,7 @@ export class SessionQueue {
 
   /** Versuche erledigt / insgesamt nötig (für die Fortschrittsleiste). */
   get progress(): { done: number; total: number } {
-    const need = (c: Card) => this.needed(c.id) - this.streakOf(c.id);
+    const need = (c: Card) => this.needed(c.id) - this.streakOf(c.id) + (this.needsIntro(c) ? 1 : 0);
     const open = [...this.queue, ...(this.current && this.role !== "encore" ? [this.current] : []), ...(this.closing ? [this.closing] : [])];
     const encore = this.encorePending || this.role === "encore" ? 1 : 0;
     return { done: this.done, total: this.done + encore + open.reduce((a, c) => a + need(c), 0) };

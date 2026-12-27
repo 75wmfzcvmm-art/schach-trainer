@@ -39,16 +39,18 @@ function Tile({ e, active, busy, stats, pressed, onTap }: { e: PackIndexEntry; a
     <button class={`tile ${active ? "tile--active" : ""}`} onClick={onTap} disabled={!available} aria-pressed={pressed}>
       <div class="tile__board">
         <div class="tile__mini" aria-hidden="true"><MiniBoard moves={e.moves} orientation={e.color} label={`Stellung ${germanName(e.name)}`} /></div>
-        <span class="tile__logo"><OpeningCharacter slug={e.slug} color={e.color} name={germanName(e.name)} size={38} /></span>
-        {active && (
-          <div class="tile__ring">
-            <ProgressRing value={stats?.total ? stats.mastered / stats.total : 0} size={34} stroke={4} label={`${stats?.mastered ?? 0} von ${stats?.total ?? 0} gemeistert`} />
-            <Check class="tile__check" />
-          </div>
-        )}
       </div>
+      {active && (
+        <div class="tile__ring">
+          <ProgressRing value={stats?.total ? stats.mastered / stats.total : 0} size={34} stroke={4} label={`${stats?.mastered ?? 0} von ${stats?.total ?? 0} gemeistert`} />
+          <Check class="tile__check" />
+        </div>
+      )}
       <div class="tile__body">
-        <span class="tile__name">{germanName(e.name)}<span class="sr-only">, {SIDE_LABEL[e.color]}{active && stats ? `, ${stats.mastered} von ${stats.total} gemeistert` : ""},</span></span>
+        <span class="tile__kopf">
+          <OpeningCharacter slug={e.slug} color={e.color} name={germanName(e.name)} size={28} />
+          <span class="tile__name">{germanName(e.name)}<span class="sr-only">, {SIDE_LABEL[e.color]}{active && stats ? `, ${stats.mastered} von ${stats.total} gemeistert` : ""},</span></span>
+        </span>
         <span class="tile__meta">
           {active && !busy ? <span class="chip chip--mint">{meta}</span> : meta}
         </span>

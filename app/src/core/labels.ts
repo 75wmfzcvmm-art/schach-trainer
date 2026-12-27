@@ -24,16 +24,17 @@ export const SIDE_LABEL: Record<Side, string> = { white: "Weiß", black: "Schwar
 const FARBE: Record<Side, string> = { white: "Weiß", black: "Schwarz" };
 const GEGNER: Record<Side, string> = { white: "Schwarz", black: "Weiß" };
 
-/** Ein Satz vor dem Zug: was diese Karte von dir will, in einfachen Worten. */
+/** Ein Satz vor dem Zug: was diese Karte von dir will, in einfachen Worten.
+ *  Höchstens etwa 34 Zeichen: Der Satz muss bei 390 px in eine Zeile passen, sonst springt das Brett nach dem Lösen. */
 export function taskSentence(card: { type: CardType; side: Side; works?: boolean }): string {
   // Wo der gewohnte Zug nicht klappt, darf der Satz die Antwort nicht vorwegnehmen.
-  if (card.works === false) return "Das sieht bekannt aus. Klappt dein üblicher Zug hier? Schau genau hin.";
+  if (card.works === false) return "Klappt dein üblicher Zug hier?";
   switch (card.type) {
-    case "trap_punish": return `${GEGNER[card.side]} hat gerade einen Fehler gemacht. Bestrafe ihn!`;
-    case "trap_avoid": return "Hier lauert eine Falle. Finde den sicheren Zug!";
+    case "trap_punish": return `${GEGNER[card.side]} patzt. Bestrafe den Fehler!`;
+    case "trap_avoid": return "Vorsicht, Falle. Zieh sicher!";
     case "key_move": return `Finde den besten Zug für ${FARBE[card.side]}.`;
-    case "line": return "Spiel die nächsten Züge deiner Eröffnung.";
+    case "line": return "Spiel deine nächsten Züge.";
     case "motif": return "Finde den stärksten Zug.";
-    case "my_mistake": return "In deiner Partie ist dir hier ein Fehler passiert. Welcher Zug wäre besser?";
+    case "my_mistake": return "Aus deiner Partie: Was ist besser?";
   }
 }

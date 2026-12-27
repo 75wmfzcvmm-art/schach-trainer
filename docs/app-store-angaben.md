@@ -19,9 +19,10 @@ Zugzy spielt deine Eröffnung bis zur entscheidenden Stelle vor. Du findest den 
 
 • 16 Eröffnungen für Weiß und Schwarz, über 1.500 Karten
 • Fallen stellen und Fallen ausweichen
+• Neue Züge erst sehen, dann selbst spielen
 • „Warum?“ zeigt dir jede Idee am Brett
 • Was hakt, kommt öfter. Was sitzt, seltener.
-• Lernreisen, Tagesaufgaben, Sammelalbum und Skins für deine Figuren
+• Lernreisen, Sammelalbum und Skins für deine Figuren
 • Auf Wunsch: Übungskarten aus deinen chess.com-Partien
 • Rangliste und Wochenliga ab 16, freiwillig
 • Konto ab 16, freiwillig: dein Lernstand auf allen Geräten
@@ -98,7 +99,7 @@ Dazu dein Name, deine Telefonnummer und E-Mail als Ansprechpartner.
 
 ## Bildschirmfotos
 
-Fertig in [store/bilder](store/bilder/): 6,3 Zoll (1206 × 2622) und 6,9 Zoll (1320 × 2868), je 6 Bilder. Namen und Lernstand sind erfunden.
+Fertig in [store/bilder](store/bilder/): 6,3 Zoll (1206 × 2622) und 6,9 Zoll (1320 × 2868), je 6 Bilder mit einem kurzen Satz. Namen und Lernstand sind erfunden.
 Reihenfolge im Store: 3 Training, 2 Reise, 1 Heute, 4 Eröffnungen, 6 Skins, 5 Rangliste.
 Neu erzeugen: `app/scripts/store-bilder.mjs` (Anleitung oben in der Datei).
 

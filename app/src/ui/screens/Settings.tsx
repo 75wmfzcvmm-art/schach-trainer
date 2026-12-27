@@ -1,4 +1,4 @@
-import { Bug, Compass, Download, ExternalLink, FileText, HardDrive, LifeBuoy, ShieldCheck, Upload } from "lucide-preact";
+import { Bug, ChevronLeft, Compass, Download, ExternalLink, FileText, HardDrive, LifeBuoy, ShieldCheck, Upload } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { setSoundEnabled } from "../../core/audio";
 import { canVibrate, setVibrationEnabled } from "../../core/haptics";
@@ -64,11 +64,14 @@ export function SettingsScreen() {
 
   return (
     <main class="screen stack settings">
-      <h1 class="title-xl">Einstellungen</h1>
+      <header class="row">
+        <button type="button" class="icon-btn" aria-label="Zurück" onClick={() => navigate("home")}><ChevronLeft /></button>
+        <h1 class="title-lg">Einstellungen</h1>
+      </header>
       <AccountPanel />
 
       <section class="stack stack--sm" data-guide="set-lernplan">
-        <h2 class="section-title">Lernplan</h2>
+        <h2 class="section-title">Das Wichtigste</h2>
         <div class="panel settings-group">
           <div class="setting setting--column">
             <span class="setting__label">Zeit pro Tag</span>
@@ -77,15 +80,28 @@ export function SettingsScreen() {
                 aria-pressed={minutesOf(s) === minutes} onClick={() => update(planFor(minutes))}>{minutes} Min.</Button>)}
             </div>
           </div>
-          <Switch label="Anfänger-Modus (Begriffe erklären)" checked={s.experience === "beginner"}
-            onChange={v => update({ experience: v ? "beginner" : "known" })} />
-          <div class="setting">
-            <span class="setting__label">Grundlagen<small class="faint">Die wichtigsten Schachideen in kurzen Lektionen.</small></span>
-            <Button variant="secondary" size="sm" aria-label="Grundlagen ansehen" onClick={() => navigate("basics")}>Ansehen</Button>
-          </div>
+          <Stepper label="Zugtempo" wide value={s.moveSpeed} min={1} max={MOVE_SPEEDS.length} format={v => MOVE_SPEEDS[v - 1].label} onChange={v => update({ moveSpeed: v })} />
+          <Switch label="Klang" checked={s.sound} onChange={v => update({ sound: v })} />
+          <Switch label="Gambi spricht" hint="Gambi lobt und erklärt mit Stimme." checked={s.gambiVoice} onChange={v => update({ gambiVoice: v })} />
+          <ErinnerungEinstellung />
         </div>
       </section>
 
+      <section class="stack stack--sm" data-guide="set-hilfe">
+        <h2 class="section-title">Hilfe & Kontakt</h2>
+        <div class="panel settings-group liste">
+          <button type="button" class="liste__zeile" onClick={openGuide}><Compass aria-hidden="true" /> Anleitung ansehen</button>
+          <a class="liste__zeile" href={HELP_URL} target="_blank" rel="noopener"><LifeBuoy aria-hidden="true" /> Hilfe und Kontakt <ExternalLink aria-hidden="true" class="btn__ext" /></a>
+          <a class="liste__zeile" href={problemLink()}><Bug aria-hidden="true" /> Problem melden</a>
+          <a class="liste__zeile" href={PRIVACY_URL} target="_blank" rel="noopener"><ShieldCheck aria-hidden="true" /> Datenschutz <ExternalLink aria-hidden="true" class="btn__ext" /></a>
+          <a class="liste__zeile" href={TERMS_URL} target="_blank" rel="noopener"><FileText aria-hidden="true" /> Nutzungsbedingungen <ExternalLink aria-hidden="true" class="btn__ext" /></a>
+        </div>
+        <p class="faint">„Problem melden“ öffnet eine E-Mail mit App-Version und letzter Fehlermeldung. Du siehst alles vor dem Senden.</p>
+      </section>
+
+      <details class="settings-mehr">
+        <summary>Mehr Einstellungen</summary>
+        <div class="stack">
       <section class="stack stack--sm" data-guide="set-training">
         <h2 class="section-title">Training</h2>
         <div class="panel settings-group">
@@ -96,12 +112,14 @@ export function SettingsScreen() {
           <Stepper label="Trickaufgaben" hint="Hier klappt der gewohnte Zug nicht. Anteil deiner Karten." value={s.failRatio} min={LIMITS.failRatio[0]} max={LIMITS.failRatio[1]} step={0.05} format={pct} onChange={v => update({ failRatio: v })} />
           <Switch label="Zeitmodus" hint="Zu langsam gelöst zählt als „schwer“." checked={s.timeMode} onChange={v => update({ timeMode: v })} />
           {s.timeMode && <Stepper label="Zeit pro Karte" value={s.timeLimitSec} min={LIMITS.timeLimitSec[0]} max={LIMITS.timeLimitSec[1]} step={5} format={v => `${v} s`} onChange={v => update({ timeLimitSec: v })} />}
-          <Stepper label="Zugtempo" wide value={s.moveSpeed} min={1} max={MOVE_SPEEDS.length} format={v => MOVE_SPEEDS[v - 1].label} onChange={v => update({ moveSpeed: v })} />
-          <Switch label="Klang" checked={s.sound} onChange={v => update({ sound: v })} />
           {canVibrate() && <Switch label="Vibration" checked={s.vibration} onChange={v => update({ vibration: v })} />}
-          <Switch label="Gambi spricht" hint="Gambi lobt und erklärt mit Stimme." checked={s.gambiVoice} onChange={v => update({ gambiVoice: v })} />
           <Switch label="Bewertungsbalken" hint="Zeigt neben dem Brett, wie die Stellung steht." checked={s.evalBar} onChange={v => update({ evalBar: v })} />
-          <ErinnerungEinstellung />
+          <Switch label="Anfänger-Modus (Begriffe erklären)" checked={s.experience === "beginner"}
+            onChange={v => update({ experience: v ? "beginner" : "known" })} />
+          <div class="setting">
+            <span class="setting__label">Grundlagen<small class="faint">Die wichtigsten Schachideen in kurzen Lektionen.</small></span>
+            <Button variant="secondary" size="sm" aria-label="Grundlagen ansehen" onClick={() => navigate("basics")}>Ansehen</Button>
+          </div>
         </div>
       </section>
 
@@ -146,18 +164,8 @@ export function SettingsScreen() {
           <DeleteAllData />
         </div>
       </section>
-
-      <section class="stack stack--sm" data-guide="set-hilfe">
-        <h2 class="section-title">Hilfe & Kontakt</h2>
-        <div class="panel stack">
-          <Button icon={<Compass />} block onClick={openGuide}>Anleitung ansehen</Button>
-          <a class="btn btn--secondary btn--block" href={HELP_URL} target="_blank" rel="noopener"><LifeBuoy aria-hidden="true" /> Hilfe und Kontakt <ExternalLink aria-hidden="true" class="btn__ext" /></a>
-          <a class="btn btn--secondary btn--block" href={PRIVACY_URL} target="_blank" rel="noopener"><ShieldCheck aria-hidden="true" /> Datenschutz <ExternalLink aria-hidden="true" class="btn__ext" /></a>
-          <a class="btn btn--secondary btn--block" href={TERMS_URL} target="_blank" rel="noopener"><FileText aria-hidden="true" /> Nutzungsbedingungen <ExternalLink aria-hidden="true" class="btn__ext" /></a>
-          <a class="btn btn--secondary btn--block" href={problemLink()}><Bug aria-hidden="true" /> Problem melden</a>
-          <p class="faint">„Problem melden“ öffnet eine E-Mail mit App-Version und letzter Fehlermeldung. Du siehst alles vor dem Senden.</p>
         </div>
-      </section>
+      </details>
 
       <section class="stack stack--sm faint about">
         <p>Zugzy, Version {__APP_VERSION__}</p>

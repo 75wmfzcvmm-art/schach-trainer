@@ -61,3 +61,27 @@ test("done.css: only transform/opacity, nothing from scale(0), and reduced motio
   const main = readFileSync(`${process.cwd()}/src/main.tsx`, "utf8");
   expect(main).toContain('import "./ui/theme/done.css"');
 });
+
+test("on the first day “Noch eine Runde” is the main button and starts only once", () => {
+  const onMore = vi.fn(() => new Promise<void>(() => {}));
+  const { rerender } = render(<SessionDone summary={{ ...summary, more: true }} onClose={() => {}} onMore={onMore} />);
+  const noch = screen.getByRole("button", { name: "Noch eine Runde" });
+  expect(noch.className).toContain("btn--primary");
+  fireEvent.click(noch); fireEvent.click(noch);
+  expect(onMore).toHaveBeenCalledTimes(1);
+  rerender(<SessionDone summary={summary} onClose={() => {}} onMore={onMore} />);
+  expect(screen.queryByRole("button", { name: "Noch eine Runde" })).toBeNull();
+});
+
+test("a zero is not shown as a result", () => {
+  const { container } = render(<SessionDone summary={{ ...summary, newlyMastered: 0 }} onClose={() => {}} />);
+  expect(container.querySelectorAll(".done__stat")).toHaveLength(2);
+  expect(screen.queryByText("neu gemeistert")).toBeNull();
+});
+
+test("everything right is not called almost right", () => {
+  const { rerender } = render(<SessionDone summary={{ ...summary, total: 5, correct: 5 }} onClose={() => {}} />);
+  expect(screen.getByText("Alles richtig.")).toBeTruthy();
+  rerender(<SessionDone summary={{ ...summary, total: 5, correct: 4 }} onClose={() => {}} />);
+  expect(screen.getByText("Fast alles richtig.")).toBeTruthy();
+});

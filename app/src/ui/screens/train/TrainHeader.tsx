@@ -23,23 +23,18 @@ function WeltChip({ w }: { w: WorldLine }) {
   </span>;
 }
 
-/** Kopfzeile mit Eröffnungsfigur, Aufgabe und Kartentitel. */
+/** Kopfzeile: nur Titel und Aufgabe. Ist die Karte gelöst, steht an der Stelle der Aufgabe das Ziel der Reise, so bleibt das Brett stehen. */
 export function TrainHeader({ card, showTask }: { card: Card; showTask: boolean }) {
   const w = trainWorlds.value[card.entry];
   return (
-    <>
-      <header class="train__head">
-        <OpeningCharacter slug={card.entry} color={card.side} name={germanName(card.openingName)} size={40} />
-        <div class="train__headtext">
-        <div class="train__kopfzeile">
-          <span class={`train__kind${w && card.works ? " sr-only" : ""}`}>{TASK_LABEL[card.type]}{!card.works ? ": Geht das hier?" : ""}</span>
-          {w && <WeltChip key={card.entry} w={w} />}
-        </div>
+    <header class="train__head">
+      <OpeningCharacter slug={card.entry} color={card.side} name={germanName(card.openingName)} size={40} />
+      <div class="train__headtext">
+        <span class="train__kind sr-only">{TASK_LABEL[card.type]}{!card.works ? ": Geht das hier?" : ""}</span>
         <h1 class="title-md">{germanName(card.variation || card.openingName)}</h1>
-        {w && <span class="welt-zeile__bar" aria-hidden="true"><i style={{ transform: `scaleX(${w.part})` }} /></span>}
-        </div>
-      </header>
-      {showTask && <p class="train__task" data-testid="task">{taskSentence(card)}</p>}
-    </>
+        {showTask ? <p class="train__task" data-testid="task">{taskSentence(card)}</p>
+          : <p class="train__task">{w ? <WeltChip key={card.entry} w={w} /> : "\u00a0"}</p>}
+      </div>
+    </header>
   );
 }

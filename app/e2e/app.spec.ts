@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { oldBackup, onboardWithItalian, play, seedOldDatabases, servePacks, skipGuide, skipReplay, solveCurrent } from "./helpers";
+import { oldBackup, onboardWithItalian, play, seedOldDatabases, servePacks, skipFirstTask, skipGuide, skipReplay, solveCurrent } from "./helpers";
 
 test.beforeEach(async ({ page }) => { await servePacks(page); });
 
@@ -43,11 +43,10 @@ test("migration from old idb keeps progress and selection", async ({ page }) => 
   await page.goto("./");
   await expect(page.getByText("Dein bisheriger Lernstand wurde übernommen.")).toBeVisible();
   // Bisherige Nutzer sehen das Tutorial der neuen Fassung (TOUR_VERSION) einmal – die Auswahl bleibt erhalten
-  await page.getByRole("button", { name: "Weiter" }).click();
+  await skipFirstTask(page);
   await page.getByRole("button", { name: "Ich kenne schon ein paar" }).click();
   await page.getByRole("button", { name: /Weiter mit \d+ Eröffnung/ }).click();
   await page.getByRole("button", { name: "10 Minuten, normal" }).click();
-  await page.getByRole("button", { name: "Los geht’s" }).click();
   await skipGuide(page);
   await expect(page.getByRole("heading", { name: "Heute" })).toBeVisible();
   await expect(page.getByText("Dein Weg")).toBeVisible();
@@ -83,33 +82,39 @@ test("wrong again while practising shows the solution again", async ({ page }) =
   await expect(page.getByText(/Die Karte kommt gleich nochmal|Wir üben das gleich noch einmal/)).toBeVisible();
 });
 
-test("very first start shows the intro video once, skippable", async ({ page }) => {
-  await page.route("**/intro/vorstellung.mp4", () => undefined); // Video bleibt „am Laden“, Intro sichtbar
-  await page.goto("./", { waitUntil: "domcontentloaded" });
-  await expect(page.locator("video.intro__video")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Mit Ton ansehen" })).toBeVisible();
-  await page.getByRole("button", { name: "Überspringen" }).click();
-  await expect(page.getByRole("heading", { name: "Eröffnungen, die sitzen." })).toBeVisible();
-  await page.reload({ waitUntil: "domcontentloaded" });
-  await expect(page.getByRole("heading", { name: "Eröffnungen, die sitzen." })).toBeVisible();
-  await expect(page.locator("video.intro__video")).toHaveCount(0);
-});
-
-test("intro video with blocked autoplay starts with a tap on the play button", async ({ page }) => {
-  await page.route("**/intro/**", r => r.continue()); // echtes Video
-  await page.addInitScript(() => {   // Stromsparmodus: erster (automatischer) Start wird verweigert
-    const orig = HTMLMediaElement.prototype.play;
-    let first = true;
-    HTMLMediaElement.prototype.play = function () {
-      if (first) { first = false; return Promise.reject(new DOMException("blocked", "NotAllowedError")); }
-      return orig.call(this);
-    };
-  });
+test("very first start: solve a task, answer three questions, then the first round shows new moves before asking", async ({ page }) => {
   await page.goto("./");
-  await page.getByRole("button", { name: "Video abspielen" }).click();
-  await expect(page.getByRole("button", { name: "Video abspielen" })).toHaveCount(0);
-  await expect.poll(() => page.locator("video.intro__video").evaluate(v => (v as HTMLVideoElement).currentTime), { timeout: 10000 }).toBeGreaterThan(0.5);
-  expect(await page.locator("video.intro__video").evaluate(v => (v as HTMLVideoElement).muted)).toBe(false);
+  await expect(page.locator("video")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Eröffnungen, die sitzen." })).toBeVisible();
+  await play(page, "h5f7");
+  await expect(page.getByText(/Schachmatt!/)).toBeVisible();
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await page.getByRole("button", { name: "Später" }).click();
+  await page.getByRole("button", { name: "Ich fange gerade an" }).click();
+  await page.getByRole("button", { name: /Weiter mit/ }).click();
+  await page.getByRole("button", { name: "10 Minuten, normal" }).click();
+  // Runde läuft sofort, ohne „Heute“ und ohne Anleitung
+  await expect(page.locator(".train__head")).toBeVisible();
+  await expect(page.locator(".anleitung")).toHaveCount(0);
+  for (let i = 0; i < 3; i++) {
+    const zeigen = page.getByRole("button", { name: "Kenn ich schon" });
+    if (await zeigen.isVisible()) {
+      await expect(page.getByText("Jetzt du: Spiel es selbst nach.")).toBeVisible({ timeout: 20_000 });
+      for (const m of ["e2e4", "g1f3", "f1c4"]) await play(page, m);
+      await expect(page.getByText(/Gleich frage ich dich das ohne Hilfe/)).toBeVisible();
+    } else {
+      await skipReplay(page);
+      await solveCurrent(page);
+    }
+    await page.getByRole("button", { name: "Weiter" }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Sitzung geschafft!" })).toBeVisible();
+  await expect(page.getByText("neu gemeistert")).toHaveCount(0);
+  // Die Knöpfe stehen unten fest, auch wenn Reisen und Morgen-Karte darüber lang sind.
+  await expect(page.getByRole("button", { name: "Fertig" })).toBeInViewport({ ratio: 1 });
+  await page.getByRole("button", { name: "Fertig" }).click();
+  await expect(page.locator(".anleitung__card")).toBeVisible();
+  await expect(page.locator(".anleitung__top .num")).toHaveText("1 von 3");
 });
 
 test("dragging a piece lifts it and highlights the target square", async ({ page }) => {
@@ -261,6 +266,9 @@ test("the training board uses the full screen width", async ({ page }) => {
   await solveCurrent(page);
   const weiter = (await page.getByRole("button", { name: "Weiter" }).boundingBox())!;
   expect(weiter.y + weiter.height).toBeLessThanOrEqual(vh);
+  // auch wenn Gambi viel zu sagen hat
+  await page.locator(".train__coach [role=status]").evaluate(e => { e.textContent = "Der Läufer greift sofort an und die Dame hilft ihm dabei. ".repeat(4); });
+  await expect(page.getByRole("button", { name: "Weiter" })).toBeInViewport({ ratio: 1 });
 });
 
 test("dragging a piece over the right edge never widens the page", async ({ page }) => {
@@ -278,13 +286,9 @@ test("dragging a piece over the right edge never widens the page", async ({ page
 });
 
 test("a beginner can move a piece in the first basics lesson task", async ({ page }) => {
-  await servePacks(page);
-  await page.goto("./");
-  await page.getByRole("button", { name: "Weiter" }).click();
-  await page.getByRole("button", { name: "Ich fange gerade an" }).click();
-  await page.getByRole("button", { name: /Weiter mit/ }).click();
-  await page.getByRole("button", { name: "10 Minuten, normal" }).click();
-  await page.getByRole("button", { name: "Los geht’s" }).click();
+  await onboardWithItalian(page);
+  await page.getByRole("button", { name: "Weiter lernen" }).click();
+  await page.locator(".basics-row").first().click();
   for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Weiter", exact: true }).click();
   await expect(page.getByText("Jetzt du")).toBeVisible();
   await play(page, "e2e4");
@@ -308,13 +312,14 @@ test("opening a journey scrolls the next place into view", async ({ page }) => {
 test("deleting all data wipes learning state and starts fresh", async ({ page }) => {
   await onboardWithItalian(page);
   await page.goto("./#/settings");
+  await page.getByText("Mehr Einstellungen").click();
   await page.getByRole("button", { name: "Alle meine Daten löschen" }).click();
   await expect(page.getByText(/geht nicht rückgängig/)).toBeVisible();
   await page.locator('.sheet[data-state="open"]').waitFor();
   await page.waitForTimeout(400);   // nur fürs Bildschirmfoto: Einfahren abwarten
   await page.screenshot({ path: "test-results/daten-loeschen-blatt.png" });
   await page.getByRole("button", { name: "Endgültig löschen" }).click();
-  // Frischer Start: Vorstellung bzw. Begrüßung (WebKit zeigt das Video trotz Ladefehler) statt Startseite
+  // Frischer Start: erste Aufgabe statt Startseite
   await expect(page.getByRole("button", { name: /^(Weiter|Überspringen)$/ }).first()).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { name: "Heute" })).toHaveCount(0);

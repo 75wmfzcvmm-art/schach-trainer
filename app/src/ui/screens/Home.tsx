@@ -31,7 +31,7 @@ import { StorageNotice } from "../components/StorageNotice";
 import { StreakFlame } from "../components/StreakFlame";
 import { Tagesaufgaben } from "../components/Tagesaufgaben";
 import { Truhe } from "../components/Truhe";
-import { guideJourney, guideOpen, guideRequested, shouldGuide } from "../guide";
+import { guideArt, guideJourney, guideOpen, guideRequested, guideTrained, shouldGuide, type GuideArt } from "../guide";
 import { heuteDran } from "../components/heuteDran";
 import { navigate, openJourney } from "../router";
 import { extraToday, learnMore, moreCount, startTraining } from "../training";
@@ -115,7 +115,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
   const more = moreCount(data.newPerDay);
   const serieWort = data.streak === 1 ? "Tag in Folge" : "Tage in Folge";
   // Ohne Spielkram steht der Multiplikator neben dem Trainingsknopf (genau einmal), mit Spielkram bleibt er im Kopf
-  const serie = !extras.on ? <SerieKarte combo={combo} shields={shields} onOpen={() => setSchutzSheet("blitz")} /> : null;
+  const serie = !extras.on && (combo > 0 || shields > 0) ? <SerieKarte combo={combo} shields={shields} onOpen={() => setSchutzSheet("blitz")} /> : null;
   const goCls = serie ? "train-row__go" : undefined;
   const zeile = (knopf: ComponentChildren) => serie ? <div class="train-row">{knopf}{serie}</div> : knopf;
   const hero = data.active.length === 0 ? (
@@ -129,7 +129,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
         <>
           <div>
             <h2 class="home__what">{heuteDran(data.due, data.fresh)}</h2>
-            <p class="home__time">etwa {estimateMinutes(total)} {estimateMinutes(total) === 1 ? "Minute" : "Minuten"}</p>
+            <p class="home__time">etwa {estimateMinutes(total, data.fresh)} {estimateMinutes(total, data.fresh) === 1 ? "Minute" : "Minuten"}</p>
           </div>
           {zeile(<Button variant="primary" size="lg" block={!serie} class={goCls} icon={<Play />} onClick={onStart}>Training starten</Button>)}
         </>
@@ -159,7 +159,7 @@ export function HomeView({ data, onStart, onBackup, onOpenings, onMore, onProgre
             <button type="button" class="home__flamme" aria-label={`${data.streak} Tage Serie, ${freezes} Serienschutz`} title="Serienschutz für deine Tage-Serie: rettet deine Serie, wenn du einen Tag verpasst" onClick={() => setSchutzSheet("tag")}>
               <StreakFlame days={data.streak} badge={freezes} />
             </button>
-          ) : (
+          ) : data.streak > 0 && (
             <span class="home__flamme" data-guide="flamme" role="img" aria-label={`${data.streak} ${serieWort}`}>
               <StreakFlame days={data.streak} decorative />{/* ab 100 reicht die Zahl, sonst wird der Kopf auf schmalen Handys zu voll */}{data.streak < 100 && <>{" "}<span class="home__serie-text" aria-hidden="true">{data.streak === 1 ? "Tag" : "Tage"}</span></>}
             </span>
@@ -284,10 +284,11 @@ export function HomeScreen() {
     loadHome().then(d => {
       setData(d);
       guideJourney.value = d.active.find(e => e.journey)?.slug;
+      guideTrained.value = !d.firstDay;
       if (guideOpen.value) return;
-      const oeffne = () => setTimeout(() => { guideOpen.value = true; }, 0);   // nach dem Zeichnen von „Heute“
-      if (guideRequested.value) { oeffne(); return; }
-      shouldGuide().catch(() => false).then(on => { if (on) oeffne(); else feiern(); });
+      const oeffne = (art: GuideArt) => setTimeout(() => { guideArt.value = art; guideOpen.value = true; }, 0);   // nach dem Zeichnen von „Heute“
+      if (guideRequested.value) { oeffne("alles"); return; }
+      shouldGuide().catch(() => false).then(on => { if (on) oeffne("start"); else feiern(); });
     });
     refreshPacks().then(updated => {
       if (!updated.length) return;

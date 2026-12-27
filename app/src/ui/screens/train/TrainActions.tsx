@@ -10,7 +10,7 @@ import { extras } from "../../features";
 import { challengeResult, shareChallenge, type Phase } from "./types";
 
 /** Aktionsleiste unter dem Brett: Überspringen, Nochmal, Zug zeigen, Weiter und Warum?. */
-export function TrainActions({ phase, card, session, tempo, review, walk, step, canExplain, ideaNew, cardStart, onSkip, onSkipSolution, onReplayAgain, onRetry, onShowMove, onShowSolution, onGoWalk, onSkipWay, onEndWalk, onPractice, onNext, onOpenWhy, hasPlans = false, onPlans, onReadAll }: {
+export function TrainActions({ phase, card, session, tempo, review, walk, step, canExplain, ideaNew, cardStart, teaching = false, tips = 0, onTip, onSkip, onSkipSolution, onReplayAgain, onRetry, onShowMove, onShowSolution, onGoWalk, onSkipWay, onEndWalk, onPractice, onNext, onOpenWhy, hasPlans = false, onPlans, onReadAll }: {
   phase: Phase;
   card: Card;
   session: CardSession;
@@ -21,6 +21,11 @@ export function TrainActions({ phase, card, session, tempo, review, walk, step, 
   canExplain: boolean;
   ideaNew: boolean;
   cardStart: number;
+  /** Neue Linie: wird gerade vorgespielt oder nachgespielt. */
+  teaching?: boolean;
+  /** Schon gezeigte Tipps beim aktuellen Zug (0–2). */
+  tips?: number;
+  onTip?: () => void;
   onSkip: () => void;
   onSkipSolution: () => void;
   onReplayAgain: () => void;
@@ -42,9 +47,14 @@ export function TrainActions({ phase, card, session, tempo, review, walk, step, 
 }) {
   return (
     <div class="train__actions">
-      {phase === "replay" && <Button size="lg" block icon={<SkipForward />} onClick={onSkip}>Überspringen</Button>}
+      {phase === "replay" && <Button size="lg" block icon={<SkipForward />} onClick={onSkip}>{teaching ? "Kenn ich schon" : "Überspringen"}</Button>}
       {phase === "showing" && <Button size="lg" block icon={<SkipForward />} onClick={onSkipSolution}>Überspringen</Button>}
-      {(phase === "play") && card.history.length > 0 && <Button variant="ghost" icon={<RotateCcw />} onClick={onReplayAgain}>Nochmal ansehen</Button>}
+      {phase === "play" && (
+        <div class="action-row action-row--leise">
+          {(card.history.length > 0 || teaching) && <Button variant="ghost" icon={<RotateCcw />} onClick={onReplayAgain}>Nochmal ansehen</Button>}
+          {onTip && <Button variant="ghost" icon={<Lightbulb />} disabled={tips >= 2} onClick={onTip}>{tips ? "Noch ein Tipp" : "Tipp"}</Button>}
+        </div>
+      )}
       {phase === "wrong" && (
         <div class="action-row">
           {session.stepMistakes < ATTEMPTS

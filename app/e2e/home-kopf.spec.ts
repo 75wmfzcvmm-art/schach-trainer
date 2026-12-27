@@ -8,6 +8,18 @@ for (const [breite, tage, blitze, luft] of [[390, "17", "671", 12], [375, "99", 
     await page.setViewportSize({ width: breite, height: 800 });
     await servePacks(page);
     await onboardWithItalian(page);
+    // Die Flamme gibt es erst ab einem Trainingstag
+    await page.evaluate(() => new Promise<void>(ok => {
+      const r = indexedDB.open("muster-trainer");
+      r.onsuccess = () => {
+        const d = new Date(), tag = new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+        const tx = r.result.transaction("meta", "readwrite");
+        tx.objectStore("meta").put({ days: [tag], freezes: 0 }, "progress");
+        tx.oncomplete = () => { r.result.close(); ok(); };
+      };
+    }));
+    await page.reload();
+    await page.locator(".home__flamme").waitFor();
     const r = await page.evaluate(([t, b]) => {
       const kopf = document.querySelector(".home > header")!;
       const badges = kopf.querySelector(".home__badges")!;

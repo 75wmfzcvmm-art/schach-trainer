@@ -101,11 +101,13 @@ test("Settings: Sicherung mit Rangliste-Hinweis", async () => {
   expect(await screen.findByText("Gib die Datei nicht weiter: Sie enthält den Schlüssel zu deinem Ranglisten-Namen.")).toBeTruthy();
 });
 
-test("Tage-Serie immer sichtbar, auch am ersten Tag und bei 0, mit sichtbarem Text", () => {
-  render(<HomeView data={{ ...home, streak: 0, firstDay: true }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
-  const flamme = screen.getByRole("img", { name: /Tage in Folge/ });
-  expect(flamme.textContent).toContain("Tage");
-  expect(screen.getByText("Tage")).toBeTruthy();
+test("Tage-Serie erst ab einem Tag, ×N erst ab einer Karte oder mit Serienschutz", () => {
+  const { rerender } = render(<HomeView data={{ ...home, streak: 0, combo: 0, shields: 0 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.queryByRole("img", { name: /in Folge/ })).toBeNull();
+  expect(screen.queryByText("×0")).toBeNull();
+  rerender(<HomeView data={{ ...home, streak: 1, combo: 0, shields: 1 }} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
+  expect(screen.getByRole("img", { name: "1 Tag in Folge" })).toBeTruthy();
+  expect(screen.getByRole("button", { name: /Karten in Folge richtig/ })).toBeTruthy();
 });
 
 test("Tage-Serie bei einem Tag: „Tag in Folge“", () => {
@@ -120,8 +122,8 @@ test("Tage-Serie ab 100 Tagen: nur die Zahl, vorgelesen wird weiter alles", () =
   expect(screen.getByRole("img", { name: "100 Tage in Folge" }).textContent!.trim()).toBe("100");
 });
 
-test("Multiplikator sitzt genau einmal neben „Training starten“, auch bei ×0 und am ersten Tag", () => {
-  for (const data of [{ ...home, combo: 0 }, { ...home, combo: 6, shields: 1, firstDay: true }]) {
+test("Multiplikator sitzt genau einmal neben „Training starten“, auch am ersten Tag", () => {
+  for (const data of [{ ...home, combo: 1 }, { ...home, combo: 6, shields: 1, firstDay: true }]) {
     const { unmount } = render(<HomeView data={data} onStart={vi.fn()} onBackup={vi.fn()} onOpenings={vi.fn()} />);
     const start = screen.getByRole("button", { name: /Training starten/ });
     const serien = screen.getAllByRole("button", { name: /Karten in Folge richtig/ });

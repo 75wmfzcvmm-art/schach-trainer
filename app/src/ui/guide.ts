@@ -1,4 +1,5 @@
 import { signal } from "@preact/signals";
+import { getMeta, putMeta } from "../data/db";
 import { markTourSeen, needsTour } from "../core/tour";
 import { leaderboardEnabled } from "../core/leaderboard";
 import { accountsEnabled } from "../core/auth";
@@ -8,7 +9,15 @@ import { sammlung } from "./features";
 import { currentView, navigate, openJourney, type View } from "./router";
 import type { Mood } from "./components/Gambi";
 
-/** Anleitung durch die ganze App: kommt einmal je Fassung (GUIDE_VERSION in core/tour.ts) von selbst auf „Heute“, danach über die Einstellungen. */
+/**
+ * Drei Arten: „start“ (kurz, einmal von selbst auf „Heute“), „seite“ (ein Kapitel beim ersten Besuch einer Seite)
+ * und „alles“ (ganze App, nur über Einstellungen → „Anleitung ansehen“).
+ */
+export type GuideArt = "start" | "seite" | "alles";
+export const guideArt = signal<GuideArt>("start");
+/** Seite, deren Kapitel gerade läuft (nur bei „seite“). */
+const guidePage = signal<View | null>(null);
+
 export const shouldGuide = (): Promise<boolean> => needsTour("guideSeen");
 export const markGuided = () => markTourSeen("guideSeen");
 
@@ -18,6 +27,8 @@ export const guideRequested = signal(false);
 export const guideOpen = signal(false);
 /** Eröffnung mit Reise, die das Kapitel „Reise“ zeigt. Setzt „Heute“ beim Laden. */
 export const guideJourney = signal<string | undefined>(undefined);
+/** Schon mindestens einmal trainiert (sonst ist die Fortschrittsseite noch leer). Setzt „Heute“ beim Laden. */
+export const guideTrained = signal(true);
 
 export function openGuide(): void {
   guideRequested.value = true;
@@ -25,13 +36,52 @@ export function openGuide(): void {
   navigate("home");
 }
 
-/** Schließen (auch Überspringen): zurück nach „Heute“, merken, danach erst Errungenschaften feiern. */
+/**
+ * Schon erklärte Seiten. Den Eintrag legt erst die kurze Anleitung an: Wer früher den ganzen Rundgang gesehen hat,
+ * hat ihn nicht und bekommt deshalb keine Kapitel mehr vorgesetzt.
+ */
+const PAGES_KEY = "guidePages";
+/** Seiten mit Kapitel beim ersten Besuch. Grundlagen und Einstellungen erklären sich selbst. */
+const PAGES: View[] = ["openings", "analyse", "ranking", "progress", "album", "shop", "journey"];
+export const pageSteps = (view: View): GuideStep[] => GUIDE_STEPS.filter(s => s.view === view && (!s.when || s.when()));
+
+/** Beim Öffnen einer Seite: ihr Kapitel, falls es noch aussteht. */
+export async function guideFirstVisit(view: View): Promise<void> {
+  if (guideOpen.value || !PAGES.includes(view)) return;
+  if (view === "progress" && !guideTrained.value) return;   // leere Seite erklärt sich selbst, das Kapitel kommt später
+  const seen = await getMeta<View[]>(PAGES_KEY);
+  if (!seen || seen.includes(view) || !pageSteps(view).length) return;
+  if (guideOpen.value || currentView.value !== view) return;
+  guideArt.value = "seite";
+  guidePage.value = view;
+  guideOpen.value = true;
+}
+
+/** Schritte für die gerade laufende Anleitung. */
+export const currentGuideSteps = (): GuideStep[] =>
+  guideArt.value === "alles" ? GUIDE_STEPS : guideArt.value === "seite" && guidePage.value ? pageSteps(guidePage.value) : START_STEPS;
+
+/** Schließen (auch Überspringen). Kapitel einer Seite: dort bleiben. Sonst zurück nach „Heute“, merken, danach erst Errungenschaften feiern. */
 export function closeGuide(): void {
+  if (guideArt.value === "seite") {
+    const page = guidePage.value;
+    guideOpen.value = false;
+    guidePage.value = null;
+    if (page) void getMeta<View[]>(PAGES_KEY).then(seen => putMeta(PAGES_KEY, [...new Set([...(seen ?? []), page])])).catch(() => undefined);
+    return;
+  }
+  const kurz = guideArt.value === "start";
   guideRequested.value = false;
   guideOpen.value = false;
   if (currentView.value !== "home") navigate("home");
   scrollTo(0, 0);
-  void markGuided().catch(() => undefined).finally(() => {
+  // „alles“ zeigt jede Seite: danach kommen keine Kapitel mehr
+  const merken = async () => {
+    if (kurz) { if (!await getMeta(PAGES_KEY)) await putMeta(PAGES_KEY, []); }
+    else if (await getMeta(PAGES_KEY)) await putMeta(PAGES_KEY, PAGES);
+    await markGuided();
+  };
+  void merken().catch(() => undefined).finally(() => {
     if (sammlung.on) void pruefeErfolge().then(zeigeErfolge).catch(() => undefined);
   });
 }
@@ -74,6 +124,7 @@ export function goTo(s: GuideStep): boolean {
 
 const mitSammlung = () => sammlung.on;
 const ohneSammlung = () => !sammlung.on;
+const trainiert = () => guideTrained.value;
 
 /**
  * Alles, was man in Zugzy sehen und tun kann, Kapitel für Kapitel, in der Reihenfolge des Menüs.
@@ -120,10 +171,11 @@ export const GUIDE_STEPS: GuideStep[] = [
   { chapter: "Rangliste", view: "ranking", sel: ".lb-card", title: "Mitmachen", text: "Wähle einen Namen, dann stehst du drin. Tipp auf einen Namen, um das Profil zu sehen, zu melden oder zu blockieren. Mitmachen ist freiwillig.", mood: "happy", when: leaderboardEnabled },
 
   // Fortschritt & Sammlung
-  { chapter: "Fortschritt", view: "progress", sel: ".werte", title: "Deine Zahlen", text: "Wie viele Tage du trainiert hast, wie viele in Folge und wie viele Karten sitzen.", mood: "happy" },
-  { chapter: "Fortschritt", view: "progress", sel: ".forecast", title: "Die nächsten 7 Tage", text: "So viele Karten kommen in den nächsten Tagen zur Wiederholung.", mood: "neutral" },
-  { chapter: "Fortschritt", view: "progress", sel: ".cal", title: "Letzte 4 Wochen", text: "Jeder helle Tag ist ein Trainingstag.", mood: "neutral" },
-  { chapter: "Fortschritt", view: "progress", sel: ".stage-help", title: "Stufen", text: "Jede Eröffnung steigt in Stufen auf, je besser du sie kannst. Hier steht, was die Stufen bedeuten.", mood: "neutral" },
+  { chapter: "Fortschritt", view: "progress", sel: ".progress-leer", title: "Fortschritt", text: "Nach deiner ersten Runde siehst du hier deine Tage, deine Karten und was als Nächstes ansteht.", mood: "happy", when: () => !trainiert() },
+  { chapter: "Fortschritt", view: "progress", sel: ".werte", title: "Deine Zahlen", text: "Wie viele Tage du trainiert hast, wie viele in Folge und wie viele Karten sitzen.", mood: "happy", when: trainiert },
+  { chapter: "Fortschritt", view: "progress", sel: ".forecast", title: "Die nächsten 7 Tage", text: "So viele Karten kommen in den nächsten Tagen zur Wiederholung.", mood: "neutral", when: trainiert },
+  { chapter: "Fortschritt", view: "progress", sel: ".cal", title: "Letzte 4 Wochen", text: "Jeder helle Tag ist ein Trainingstag.", mood: "neutral", when: trainiert },
+  { chapter: "Fortschritt", view: "progress", sel: ".stage-help", title: "Stufen", text: "Jede Eröffnung steigt in Stufen auf, je besser du sie kannst. Hier steht, was die Stufen bedeuten.", mood: "neutral", when: trainiert },
   { chapter: "Sammlung", view: "album", sel: ".album__seite, .album__bar", title: "Sammelalbum", text: "Gelernte Fallen und gekaufte Skins landen als Bilder im Album. Dazu kommen Errungenschaften.", mood: "cheer", when: mitSammlung },
   { chapter: "Sammlung", view: "shop", sel: ".shop__brett", title: "Shop: deine Figuren", text: "Tipp auf eine Figur, um sie zu verkleiden. Du kannst Weiß und Schwarz ansehen.", mood: "cheer", when: mitSammlung },
   { chapter: "Sammlung", view: "shop", sel: ".shop__skins", title: "Skins", text: "Mit Blitzen kaufst du neue Skins und legst sie an oder wieder ab. Was du gekauft hast, gehört dir.", mood: "happy", when: mitSammlung },
@@ -133,12 +185,20 @@ export const GUIDE_STEPS: GuideStep[] = [
 
   // Einstellungen
   { chapter: "Einstellungen", view: "settings", title: "Dein Konto", text: "Hier meldest du dich an, damit dein Lernstand auch auf einem anderen Gerät da ist.", mood: "neutral", when: accountsEnabled },
-  { chapter: "Einstellungen", view: "settings", target: "set-lernplan", title: "Lernplan", text: "Wie viel Zeit du am Tag hast. Daraus mache ich deinen Plan. Der Anfänger-Modus erklärt Fachbegriffe, und die Grundlagen kannst du jederzeit wieder ansehen.", mood: "neutral" },
-  { chapter: "Einstellungen", view: "settings", target: "set-training", title: "Training", text: "Tagesziel, neue Karten pro Tag, ob ich mich an dich anpasse, Trickaufgaben, Zeitmodus, Zugtempo, Klang, meine Stimme, Bewertungsbalken und eine tägliche Erinnerung.", mood: "think" },
+  { chapter: "Einstellungen", view: "settings", target: "set-lernplan", title: "Das Wichtigste", text: "Wie viel Zeit du am Tag hast, wie schnell die Figuren ziehen, Klang, meine Stimme und eine tägliche Erinnerung.", mood: "neutral" },
+  { chapter: "Einstellungen", view: "settings", target: "set-hilfe", title: "Hilfe", text: "Hier findest du diese Anleitung wieder, dazu Hilfe, Datenschutz und „Problem melden“.", mood: "happy" },
+  { chapter: "Einstellungen", view: "settings", target: "set-training", title: "Training", text: "Unter „Mehr Einstellungen“ stehen Tagesziel, neue Karten pro Tag, Trickaufgaben, Zeitmodus, Bewertungsbalken, der Anfänger-Modus und die Grundlagen.", mood: "think" },
   { chapter: "Einstellungen", view: "settings", target: "set-typen", title: "Kartentypen", text: "Wähle, welche Arten von Karten du üben willst.", mood: "neutral" },
   { chapter: "Einstellungen", view: "settings", target: "set-chesscom", title: "chess.com", text: "Dein chess.com-Name für „Meine Partien“.", mood: "neutral" },
-  { chapter: "Einstellungen", view: "settings", target: "set-daten", title: "Deine Daten", text: "Lade ab und zu eine Sicherung herunter, dann geht dein Lernstand nie verloren. Hier kannst du auch alles löschen.", mood: "think" },
-  { chapter: "Einstellungen", view: "settings", target: "set-hilfe", title: "Hilfe", text: "Hier findest du diese Anleitung wieder, dazu Hilfe, Datenschutz und „Problem melden“. Viel Spaß!", mood: "happy" },
+  { chapter: "Einstellungen", view: "settings", target: "set-daten", title: "Deine Daten", text: "Lade ab und zu eine Sicherung herunter, dann geht dein Lernstand nie verloren. Hier kannst du auch alles löschen. Das war’s, viel Spaß!", mood: "think" },
+];
+
+/** Kurze Anleitung nach der ersten Runde. */
+export const START_STEPS: GuideStep[] = [
+  { chapter: "Heute", target: "training", title: "Dein Training", text: "Hier geht es jeden Tag weiter. Was du kannst, kommt seltener. Was hakt, kommt öfter.", mood: "happy" },
+  { chapter: "Heute", target: "reise", title: "Dein Weg", text: "Jede Eröffnung ist eine Reise. Mit jeder gelernten Karte kommst du dem nächsten Ort näher.", mood: "neutral" },
+  { chapter: "Heute", target: "stationen", title: "Dein Weg", text: "Jede Eröffnung hat Stationen, die sich nach und nach öffnen.", mood: "neutral" },
+  { chapter: "Heute", sel: ".tabbar", title: "Das Menü", text: "Schau dich in Ruhe um. Jede Seite erkläre ich dir kurz, wenn du sie zum ersten Mal öffnest.", mood: "neutral" },
 ];
 
 /** Schritte, die es gerade gibt. Schritte auf „Heute“ fallen weg, wenn ihr Element fehlt (z. B. am ersten Tag); andere Seiten sind noch nicht offen. */

@@ -10,7 +10,7 @@ import { ATTEMPTS, REPLAY_MS, REPLY_DELAY_MS } from "../../core/config";
 import { formatMoves, sanOf, toGermanSan } from "../../core/notation";
 import { mistakeSummary } from "../../core/mistakes";
 import { SessionQueue } from "../../core/scheduler";
-import { hintFromStart, hintSquares as adaptiveHintSquares } from "../../core/adapt";
+import { hintFromStart, showFirst, hintSquares as adaptiveHintSquares } from "../../core/adapt";
 import { CardSession, cardLine, type PlayResult } from "../../core/session";
 import { motifIntro } from "../../core/motifTheme";
 import { hush, say, sayThen, speak, setVoiceAccent, type PhraseCategory } from "../../core/voice";
@@ -53,7 +53,7 @@ export { replayStepMs, replaySteps } from "./train/helpers";
 
 export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const Board = deps.Board ?? RealBoard;
-  const queue = useRef(new SessionQueue(cards, { ...deps.plan, comfort: deps.comfort }));
+  const queue = useRef(new SessionQueue(cards, { ...deps.plan, comfort: deps.comfort, intro: c => showFirst(c, deps.isNew?.(c.id) ?? false) }));
   const graded = useRef(new Map<string, Result>());
   const stats = useRef({ correct: 0, mastered: 0, started: Date.now() });
   const token = useRef(0);
@@ -107,6 +107,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   // Je Karte beim Laden festgelegt, damit Anzeige und Wertung dasselbe meinen.
   const fromStart = useRef(false);
   const helpedThisCard = useRef(false);
+  /** Neue Linie: Gambi spielt sie vor, du spielst sie nach. Dieser Durchgang wird nicht gewertet. */
+  const teach = useRef(false);
+  /** „Tipp“ beim aktuellen Zug: 1 = Figur, 2 = auch das Zielfeld. */
+  const [tips, setTips] = useState(0);
+  const tipped = useRef(false);
   const tempo = deps.tempo ?? "medium";
   const isStruggling = () => recent.current.filter(c => !c).length >= 2;
   const show = (f: string, mv?: string) => { setFen(f); setLastMove(mv ? [mv.slice(0, 2), mv.slice(2, 4)] : undefined); };
@@ -125,7 +130,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setPhase("replay");
     setBadge(null); setArrows([]);
     if (r.replay.length > 2) void speak("So entsteht die Stellung …");
-    setCoach({ mood: "neutral", text: r.replay.length > 2 ? "So entsteht die Stellung …" : pickPhrase("neutral") });
+    setCoach({ mood: "neutral", text: r.replay.length > 2 ? "So entsteht die Stellung …" : teach.current ? "Schau genau hin:" : pickPhrase("neutral") });
     let f = r.startFen;
     show(f);
     const steps = replaySteps(r.replay.length, replayMs, deps.replayTotalMs ?? REPLAY_MS);
@@ -139,6 +144,20 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     }
     await sleep(replayMs);
     if (t !== token.current) return;
+    if (teach.current) {
+      void speak("Schau genau hin:");
+      setCoach({ mood: "neutral", text: "Schau genau hin:" });
+      for (const m of s.solution()) {
+        await sleep(replayMs);
+        if (t !== token.current) return;
+        const a = after(f, m);
+        f = a.fen;
+        show(f, m);
+        playSound(a.capture ? "capture" : "move");
+      }
+      await sleep(replayMs * 2);
+      if (t !== token.current) return;
+    }
     startPlay(s, r.taskFen, r.replay.at(-1));
   }
 
@@ -147,6 +166,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     opponentMove.current = s.card.setupMove ? { fen: s.card.fen, uci: s.card.setupMove } : null;
     setPhase("play");
     setCardStart(Date.now());
+    if (teach.current) {
+      void speak("Jetzt du: Spiel es selbst nach.");
+      setCoach({ mood: "neutral", text: "Jetzt du: Spiel es selbst nach." });
+      return;
+    }
     // Gambi kündigt an, worum es geht – ohne die Lösung zu verraten. Die Idee der Variante kommt nach dem Lösen.
     // Bei Motiven (Taktik mitten in der Partie) zählt das Thema, nicht der Eröffnungsplan.
     const intro = s.card.type === "motif" ? motifIntro(s.card.themes) : null;
@@ -180,11 +204,18 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setNav(null);
     setCard(c);
     const firstPass = !graded.current.has(c.id);
-    fromStart.current = hintFromStart({ card: c, tempo, isNew: deps.isNew?.(c.id) ?? false, firstPass, struggling: isStruggling() });
-    helpedThisCard.current = fromStart.current;
+    teach.current = firstPass && queue.current.needsIntro(c);
+    tipped.current = false;
+    setTips(0);
+    setHints(c, firstPass);
     setSession(s);
     const t = ++token.current;
     void runReplay(s, t);
+  }
+
+  function setHints(c: Card, firstPass: boolean) {
+    fromStart.current = teach.current || hintFromStart({ card: c, tempo, isNew: deps.isNew?.(c.id) ?? false, firstPass, struggling: isStruggling() });
+    helpedThisCard.current = fromStart.current;
   }
 
   useEffect(() => { void load(); return () => { token.current++; setVoiceAccent(null); hush(); }; }, []);
@@ -249,8 +280,10 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   }
 
   function skip() {
-    if (!session || phase !== "replay") return;
+    if (!session || !card || phase !== "replay") return;
     token.current++;
+    // „Kenn ich schon“: gleich abfragen und werten
+    if (teach.current) { teach.current = false; queue.current.skipIntro(card); setHints(card, true); }
     const r = session.start();
     startPlay(session, r.taskFen, r.replay.at(-1));
   }
@@ -294,7 +327,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       return;
     }
     // Die Zugabe am Schluss zählt nicht, also kostet sie auch keine Serie.
-    if (!queue.current.isEncore) breakSeries(combo);
+    if (!queue.current.isEncore && !teach.current) breakSeries(combo);
     retryFrom.current = { fen: before, last: lastMove };
     setPhase("wrong");
     const reaction = say(session.stepMistakes >= ATTEMPTS ? "wrong_last" : session.stepMistakes === 2 ? "wrong_second" : "wrong_first");
@@ -336,6 +369,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       if (own) setCoach({ mood: "happy", text: noteSentence(own, prev, true) });
     }
     const wasPractice = session.isPractice;
+    setTips(0);
     setPhase("busy");
     if (res.reply) {
       await sleep(replyMs);
@@ -361,13 +395,14 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
 
   async function solved(practice: boolean) {
     if (!card || !session) return;
+    if (teach.current) { introduced(); return; }
     const t = token.current;
     const guided = card.id === deps.plan?.openingId || card === deps.plan?.closing || queue.current.isComfort;
     setPhase("solved");
     const first = !graded.current.has(card.id);
     // Im 2. oder 3. Versuch gelöst: „schwer“ (kommt früher wieder), aber nicht sofort nochmal in dieser Sitzung.
     // Zug gezeigt: nicht gelöst (kommt am Ende nochmal). Nur Fehlversuche: „schwer“.
-    const result: Result = practice || session.revealed ? "wrong" : session.mistakes > 0 ? "playable" : session.result();
+    const result: Result = practice || session.revealed ? "wrong" : session.mistakes > 0 || tipped.current ? "playable" : session.result();
     if (first) {
       graded.current.set(card.id, result);
       if (result !== "wrong") stats.current.correct++;
@@ -410,7 +445,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (first) {
       const pending = deps.grade(card, result, Date.now() - cardStart, {
         mistakes: session.mistakes,
-        hinted: fromStart.current,
+        hinted: fromStart.current || tipped.current,
         revealed: practice || session.revealed,
         helped: helpedThisCard.current,
         guided,
@@ -434,6 +469,23 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       const intro = sayThen(card.type === "trap_punish" || card.type === "trap_avoid" ? "explain_trap" : "explain", [spoken]);
       setCoach({ mood: "happy", text: `${intro} ${spoken}` });
     }
+  }
+
+  /** Neue Linie nachgespielt: keine Wertung, sie kommt gleich ohne Hilfe wieder. */
+  function introduced() {
+    if (!card) return;
+    setPhase("solved");
+    queue.current.recordIntro(card);
+    setDone(d => d + 1);
+    playSound("correct");
+    haptic("success");
+    setCoach({ mood: "happy", text: `${say("correct")} Gleich frage ich dich das ohne Hilfe.` });
+  }
+
+  function tip() {
+    if (phaseRef.current !== "play") return;
+    tipped.current = true;
+    setTips(n => Math.min(2, n + 1));
   }
 
   /** Tagesziel mit dieser Karte erreicht: einmal am Tag kurz feiern (Vibration kam schon mit dem Lösen). */
@@ -626,7 +678,9 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   } else if (reviewing && explainMarks) {
     view = { ...view, arrows: explainMarks.arrows };
   }
-  const marksFocus = !step && reviewing && !free && nav === null && explainMarks ? explainMarks.focus : [];
+  // „Tipp“ ist gewollte Hilfe, also deutlich als Ring
+  const tipFocus = expectedMove && tips ? [expectedMove.slice(0, 2), ...(tips > 1 ? [expectedMove.slice(2, 4)] : [])] : [];
+  const marksFocus = tipFocus.length ? tipFocus : !step && reviewing && !free && nav === null && explainMarks ? explainMarks.focus : [];
   const ringPos = ring ? cell(ring.square, card.side) : null;
 
   return (
@@ -720,6 +774,9 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         canExplain={canExplain}
         ideaNew={ideaNew}
         cardStart={cardStart}
+        teaching={teach.current}
+        tips={tips}
+        onTip={tip}
         onSkip={skip}
         onSkipSolution={skipSolution}
         onReplayAgain={replayAgain}

@@ -20,6 +20,7 @@
 .search .input { width: 100%; padding-left: 44px; }
 .tile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .tile {
+  position: relative;
   display: flex; flex-direction: column; text-align: left; gap: 10px;
   padding: 10px; border-radius: var(--r-md);
   border: 1px solid var(--line); background: var(--surface-2); box-shadow: var(--edge);
@@ -44,6 +45,7 @@
 .tile__check { position: absolute; width: 16px; height: 16px; color: var(--mint); stroke-width: 3.5; }
 .tile__body { display: grid; gap: 4px; padding: 0 2px 2px; }
 .tile__name { font-weight: 800; font-size: 15px; line-height: 1.2; }
+.tile__kopf { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .tile__meta { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); font-weight: 700; }
 .status-chip { align-self: flex-start; font-size: 14px; padding: 6px 12px; }
 .status-chip svg { width: 16px; height: 16px; stroke-width: 3; }
@@ -55,8 +57,11 @@
 .variation input { width: 20px; height: 20px; accent-color: var(--mint); }
 
 /* ---------- Erster Start ---------- */
-.onboarding { padding-top: calc(var(--safe-top) + 24px); }
-.onboarding__hero { gap: 20px; padding-top: 8vh; }
+.onboarding { display: flex; flex-direction: column; gap: 16px; padding-top: calc(var(--safe-top) + 16px); }
+/* Überschrift oben, Knöpfe unten in Daumennähe */
+.einstieg { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.einstieg__figur { flex: 1; display: grid; place-items: center; }
+.einstieg__unten { margin-top: auto; }
 .dots { display: flex; gap: 6px; justify-content: center; }
 .dots span { width: 8px; height: 8px; border-radius: 4px; background: var(--surface-4); transition: width var(--t-mid) var(--ease); }
 .dots span.on { width: 24px; background: var(--brass); }
@@ -172,6 +177,14 @@
 /* Kleine Links und Knöpfe in den Einstellungen mit mindestens 44 px Tippfläche */
 .about a, .settings .field a { display: inline-block; padding: 14px 6px; margin: -14px -6px; }
 .settings .btn--sm { min-height: 44px; }
+.settings-mehr > summary { min-height: 56px; display: flex; align-items: center; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); font-weight: 800; cursor: pointer; }
+.settings-mehr > summary::after { content: ""; width: 9px; height: 9px; margin-left: auto; border: solid var(--text-2); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.settings-mehr[open] > summary::after { transform: rotate(-135deg); }
+.settings-mehr > .stack { margin-top: 16px; }
+.liste__zeile { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer; }
+.liste__zeile + .liste__zeile { border-top: 1px solid var(--line); }
+.liste__zeile > svg { width: 20px; height: 20px; color: var(--text-2); flex: none; }
+.liste__zeile > .btn__ext { width: 16px; height: 16px; margin-left: auto; }
 
 /* ---------- Analyse ---------- */
 .game-list { padding: 4px; display: grid; }
@@ -285,7 +298,6 @@
 
 /* ---------- Eröffnungs-Figuren ---------- */
 .opening-character { display: inline-block; vertical-align: middle; flex: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25)); }
-.tile__logo { position: absolute; left: 6px; top: 6px; z-index: 2; line-height: 0; }
 .active-row__name .opening-character { margin-right: 4px; }
 
 /* ---------- Varianten ansehen ---------- */
@@ -489,7 +501,7 @@
 
 /* Fortschritt */
 /* Mehrere Zahlen: eine Fläche mit Trennlinien statt gleicher Kästen nebeneinander */
-.werte { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; padding: 14px 0; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); text-align: left; }
+.werte { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; padding: 14px 0; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); text-align: left; }
 .werte > * { display: grid; align-content: start; gap: 2px; padding: 0 14px; font-size: 14px; line-height: 1.25; }
 .werte > * + * { border-left: 1px solid var(--line-strong); }
 .werte__zahl { font-size: 24px; font-weight: 900; line-height: 1.15; color: var(--text); }
@@ -500,7 +512,6 @@
 .basics-row__number { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-pill); background: var(--surface-3); font-weight: 900; }
 .basics-row__done { display: grid; place-items: center; color: var(--mint-text); }
 .basics-row__done svg { width: 20px; height: 20px; }
-.basics-flow > .board-wrap { width: 100%; width: round(down, 100%, var(--board-step)); }
 .basics-flow p { margin: 0; line-height: 1.5; }
 .home__progress { align-self: center; }
 .forecast { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; }
@@ -518,7 +529,7 @@
 .cal__cell--played { background: var(--mint); }
 .cal__cell--frozen { background: var(--sky-soft); box-shadow: inset 0 0 0 2px var(--sky); }
 .cal__cell--missed { background: var(--surface-3); }
-.cal__cell--future { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.cal__cell--before, .cal__cell--future { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
 .stage-bar { display: flex; gap: 2px; height: 12px; border-radius: var(--r-pill); overflow: hidden; background: var(--surface-3); }
 .stage-bar__seg { flex-basis: 0; min-width: 4px; }
 .stage-bar__seg--mastered { background: var(--mint); }
@@ -805,6 +816,7 @@ a.btn { text-decoration: none; }
 .album__bar { height: 10px; border-radius: var(--r-pill); background: var(--surface-3); overflow: hidden; flex: 1; min-width: 0; margin-top: 8px; }
 .album__bar > div { height: 100%; background: var(--brass); transform-origin: left center; transition: transform var(--t-mid) var(--ease-out); }
 .album__seite { margin-top: 16px; }
+.album__mehr { display: flex; margin: 6px auto 0; min-height: 44px; }
 .album__seite--voll { border: 3px solid var(--brass); border-radius: var(--r-lg); padding: 12px; background: color-mix(in srgb, var(--brass) 10%, var(--surface-1)); }
 .album__abzeichen { display: inline-flex; align-items: center; gap: 6px; font-weight: 900; color: var(--brass-ink); background: var(--brass); border-radius: var(--r-pill); padding: 4px 10px; font-size: 13px; }
 .album__kopf-seite { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
@@ -897,7 +909,8 @@ a.btn { text-decoration: none; }
 }
 .erfolg-feier__anlass { font-weight: 800; color: #f2b544; animation: erfolg-text 360ms var(--ease-out) 420ms both; }
 .erfolg-feier__name { margin: 0; color: #fff; letter-spacing: -0.02em; animation: erfolg-text 360ms var(--ease-out) 500ms both; }
-.erfolg-feier__text { margin: 0 0 14px; animation: erfolg-text 360ms var(--ease-out) 580ms both; }
+/* Der Grund ist immer dunkel, auch im hellen Design */
+.erfolg-feier .erfolg-feier__text { color: #a9b7cc; margin: 0 0 14px; animation: erfolg-text 360ms var(--ease-out) 580ms both; }
 .erfolg-feier__knopf { width: 100%; animation: erfolg-text 360ms var(--ease-out) 700ms both; }
 
 @keyframes erfolg-scrim { from { opacity: 0; } to { opacity: 1; } }

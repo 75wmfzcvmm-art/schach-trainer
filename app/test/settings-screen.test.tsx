@@ -33,7 +33,7 @@ test("adaptive training switch appears below the new card limit and persists", a
 
 test("the strength is not a setting anymore; it adapts silently", async () => {
   render(<SettingsScreen />);
-  await screen.findByRole("heading", { name: "Lernplan" });
+  await screen.findByRole("heading", { name: "Das Wichtigste" });
   expect(screen.queryByText(/Spielstärke/)).toBeNull();
 });
 
@@ -109,7 +109,7 @@ test("learning plan selects and saves daily minutes and opens basics", async () 
   const { currentView } = await import("../src/ui/router");
   await saveSettings({ ...DEFAULT_SETTINGS, dailyGoal: 20 });
   render(<SettingsScreen />);
-  expect(await screen.findByRole("heading", { name: "Lernplan" })).toBeTruthy();
+  expect(await screen.findByRole("heading", { name: "Das Wichtigste" })).toBeTruthy();
   expect(screen.getByRole("button", { name: "10 Min." }).getAttribute("aria-pressed")).toBe("true");
   fireEvent.click(screen.getByRole("button", { name: "15 Min." }));
   await waitFor(async () => expect((await loadSettings())).toMatchObject({ dailyGoal: 30, newPerDay: 8 }));

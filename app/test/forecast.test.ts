@@ -29,7 +29,7 @@ test("activityGrid starts on Monday and has the requested complete weeks", () =>
   expect(grid[3].map(cell => cell.day)).toEqual([
     "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13",
   ]);
-  expect(grid[3].map(cell => cell.state)).toEqual(["played", "frozen", "missed", "missed", "future", "future", "future"]);
+  expect(grid[3].map(cell => cell.state)).toEqual(["played", "frozen", "missed", "future", "future", "future", "future"]);
 });
 
 test("activityGrid handles Sunday as the last day of the current week", () => {
@@ -38,7 +38,13 @@ test("activityGrid handles Sunday as the last day of the current week", () => {
   expect(grid[3].map(cell => cell.day)).toEqual([
     "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13",
   ]);
-  expect(grid[3].every(cell => cell.state === "missed")).toBe(true);
+  expect(grid[3].map(cell => cell.state)).toEqual([...Array(6).fill("before"), "future"]);
+});
+
+test("days before the first training are not missed", () => {
+  const grid = activityGrid(["2026-12-08", "2026-12-10"], [], new Date(2026, 11, 10, 9));
+  expect(grid[3].map(cell => cell.state)).toEqual(["before", "played", "missed", "played", "future", "future", "future"]);
+  expect(grid[0].every(cell => cell.state === "before")).toBe(true);
 });
 
 test("totalSolvedDays counts unique days", () => {

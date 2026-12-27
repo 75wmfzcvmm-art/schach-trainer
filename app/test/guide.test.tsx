@@ -1,15 +1,16 @@
-import { fireEvent, render, screen } from "@testing-library/preact";
+import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { GUIDE_VERSION } from "../src/core/tour";
 import { DEFAULT_SETTINGS, saveSettings } from "../src/core/settings";
-import { getMeta, resetDb } from "../src/data/db";
+import { getMeta, putMeta, resetDb } from "../src/data/db";
 import { Guide } from "../src/ui/components/Guide";
 import { TabBar } from "../src/ui/components/TabBar";
 import { extras } from "../src/ui/features";
-import { GUIDE_STEPS, markGuided, shouldGuide } from "../src/ui/guide";
+import { closeGuide, GUIDE_STEPS, guideArt, guideFirstVisit, guideOpen, guideTrained, markGuided, pageSteps, shouldGuide, START_STEPS } from "../src/ui/guide";
+import { currentView } from "../src/ui/router";
 import { HomeView, type HomeData } from "../src/ui/screens/Home";
 
-beforeEach(async () => { await resetDb(); extras.on = false; });
+beforeEach(async () => { await resetDb(); extras.on = false; guideArt.value = "alles"; guideOpen.value = false; guideTrained.value = true; });
 afterEach(() => { extras.on = true; });
 
 const home: HomeData = {
@@ -44,7 +45,7 @@ test("the guide walks through every page of the app", () => {
   seite(home);
   const close = vi.fn();
   const seen = durchklicken(close);
-  expect(seen).toEqual(expect.arrayContaining(["Dein Training", "So läuft eine Karte", "Karten in Folge", "Fortschritt & Sammlung", "Deine Tage", "Blitze und Shop", "Grundlagen", "Dein Weg", "Das Menü", "Warum?", "Runde geschafft", "Eröffnung suchen", "Meine Partien", "Deine Zahlen", "Sammelalbum", "Skins", "Lernplan", "Kartentypen", "Hilfe"]));
+  expect(seen).toEqual(expect.arrayContaining(["Dein Training", "So läuft eine Karte", "Karten in Folge", "Fortschritt & Sammlung", "Deine Tage", "Blitze und Shop", "Grundlagen", "Dein Weg", "Das Menü", "Warum?", "Runde geschafft", "Eröffnung suchen", "Meine Partien", "Deine Zahlen", "Sammelalbum", "Skins", "Das Wichtigste", "Kartentypen", "Hilfe"]));
   expect(seen.filter(t => t === "Dein Weg")).toHaveLength(1);
   expect(close).toHaveBeenCalledTimes(1);
 });
@@ -83,4 +84,46 @@ test("every page of the app has its own chapter in the guide", () => {
   for (const p of pages) expect(shown, p).toContain(p);
   expect(GUIDE_STEPS.some(s => ausnahmen.includes(s.view ?? ""))).toBe(false);
   expect(GUIDE_STEPS.filter(s => s.chapter === "Training").map(s => s.title)).toEqual(expect.arrayContaining(["So läuft eine Karte", "Warum?", "Runde geschafft"]));
+});
+
+test("after the first round there are only three steps", () => {
+  guideArt.value = "start";
+  seite(home);
+  expect(durchklicken(vi.fn())).toEqual(["Dein Training", "Dein Weg", "Das Menü"]);
+  expect(START_STEPS.length).toBeLessThanOrEqual(4);
+});
+
+test("a page explains itself once, only for people who had the short start", async () => {
+  currentView.value = "openings";
+  await guideFirstVisit("openings");
+  expect(guideOpen.value).toBe(false);                 // früher den ganzen Rundgang gesehen: nichts aufdrängen
+  await putMeta("guidePages", []);
+  await guideFirstVisit("openings");
+  expect(guideOpen.value).toBe(true);
+  expect(guideArt.value).toBe("seite");
+  closeGuide();
+  expect(currentView.value).toBe("openings");          // bleibt auf der Seite
+  await waitFor(async () => expect(await getMeta("guidePages")).toEqual(["openings"]));
+  await guideFirstVisit("openings");
+  expect(guideOpen.value).toBe(false);
+  await guideFirstVisit("settings");                   // erklärt sich selbst
+  expect(guideOpen.value).toBe(false);
+  currentView.value = "home";
+});
+
+test("page chapters are short, and an empty progress page waits", async () => {
+  for (const v of ["openings", "analyse", "ranking", "progress", "album", "shop"] as const) expect(pageSteps(v).length, v).toBeLessThanOrEqual(4);
+  await putMeta("guidePages", []);
+  guideTrained.value = false;
+  currentView.value = "progress";
+  await guideFirstVisit("progress");
+  expect(guideOpen.value).toBe(false);
+  currentView.value = "home";
+});
+
+test("the short start remembers itself and unlocks the page chapters", async () => {
+  guideArt.value = "start"; guideOpen.value = true;
+  closeGuide();
+  await waitFor(async () => expect(await shouldGuide()).toBe(false));
+  expect(await getMeta("guidePages")).toEqual([]);
 });

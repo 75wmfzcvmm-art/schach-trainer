@@ -20,7 +20,7 @@ export function JourneyCard({ slug, name, progressFor, memo, onOpen }: {
   const n = journey.places.length, next = journey.places[Math.min(p.reached, n - 1)];
   const top = Math.min(Math.max(0, next.art[1] - 14), journey.height - CUT_H);
   const fresh = p.reached > (memo?.shown ?? 0) ? journey.places[p.reached - 1] : null;
-  const line = fresh ? `Angekommen in ${fresh.name}!` : p.reached >= n ? "Reise geschafft" : `Nächstes Ziel: ${next.name}, noch ${cardsText(p.toNext)}`;
+  const line = fresh ? `Angekommen ${fresh.greet ?? `in ${fresh.name}`}!` : p.reached >= n ? "Reise geschafft" : `Nächstes Ziel: ${next.name}, noch ${cardsText(p.toNext)}`;
   return <button type="button" class="jcard" onClick={onOpen}>
     <span class="jmap" data-journey={journey.theme ?? ""}>
       <JourneyMap journey={journey} progress={p} view={`0 ${top} 390 ${CUT_H}`} id={`h-${slug}`} />

@@ -11,10 +11,10 @@ export const SECONDS_PER_CARD = 30;
 /** Erfahrungswert: so viele Karten gehen beim ersten Versuch schief – jede kommt dann noch zweimal. */
 export const EXPECTED_MISS_SHARE = 0.25;
 const REPEATS_PER_MISS = 2;
-/** Minuten für eine Sitzung: erste Versuche, die erwarteten Wiederholungen nach Fehlern und die Zugabe am Schluss. */
-export const estimateMinutes = (cards: number): number => {
+/** Minuten für eine Sitzung: erste Versuche, die erwarteten Wiederholungen nach Fehlern und die Zugabe am Schluss; neue Karten (`fresh`) werden erst vorgespielt und nachgespielt. */
+export const estimateMinutes = (cards: number, fresh = 0): number => {
   if (cards <= 0) return 0;
-  const attempts = cards * (1 + EXPECTED_MISS_SHARE * REPEATS_PER_MISS) + 1;
+  const attempts = cards * (1 + EXPECTED_MISS_SHARE * REPEATS_PER_MISS) + 1 + fresh;
   return Math.max(1, Math.round((attempts * SECONDS_PER_CARD) / 60));
 };
 export const BACKUP_REMINDER_DAYS = 7;

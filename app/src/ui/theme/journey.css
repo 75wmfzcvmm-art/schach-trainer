@@ -89,15 +89,12 @@
 @media (prefers-reduced-motion: no-preference) { .pvar__chip { transition: background-color 140ms ease-out, border-color 140ms ease-out; } }
 
 /* Welt im Training: Ziel neben der Aufgabe, Balken als Linie ohne eigene Höhe (der Kopf darf nicht wachsen) */
-.train__kopfzeile { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 .train__kind { flex: none; font-size: 13px; font-weight: 800; color: var(--text-2); }
-.welt-zeile { display: inline-flex; align-items: center; gap: 4px; flex: 1 1 0; min-width: 0; font-size: 13px; line-height: 1.2; font-weight: 700; color: var(--brass-text); white-space: nowrap; animation: welt-ein 320ms var(--ease-out); }
+.welt-zeile { display: inline-flex; align-items: center; gap: 4px; flex: 1 1 0; min-width: 0; font-size: 15px; line-height: 1.35; font-weight: 700; color: var(--brass-text); max-width: 100%; white-space: nowrap; animation: welt-ein 320ms var(--ease-out); }
 .welt-zeile svg { flex: none; width: 13px; height: 13px; }
 .welt-zeile__rest { min-width: 0; overflow: hidden; text-overflow: ellipsis; animation: welt-ein 260ms var(--ease-out); }
 .train__headtext { position: relative; }
-.welt-zeile__bar { position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; border-radius: var(--r-pill); background: var(--surface-2); overflow: hidden; }
-.welt-zeile__bar i { display: block; width: 100%; height: 100%; background: var(--brass); transform-origin: left; transition: transform 400ms var(--ease-out); }
 @keyframes welt-ein { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) {
-  .welt-zeile, .welt-zeile__rest, .welt-zeile__bar i { animation: none; transition: none; }
+  .welt-zeile, .welt-zeile__rest { animation: none; transition: none; }
 }

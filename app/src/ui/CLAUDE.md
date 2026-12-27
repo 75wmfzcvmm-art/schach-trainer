@@ -1,5 +1,5 @@
 # Bereich: Oberfläche
-Stand: 2026-12-26. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`.
+Stand: 2026-12-27. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`.
 
 - `screens/`: Shop (Skins), Home, Openings, Train, SessionDone, Basics, Analyse, MyMistakes, RepeatedMistakes, Progress, Ranking, Settings, Onboarding, Intro, Kit (Bauteil-Schau)
 - `components/`: Brett `Board.tsx` + `boardModel.ts`; Maskottchen `Gambi.tsx` (Fohlen als Springerfigur, vier flache Farben; Stimmung nur über Kopfhaltung, Ohr, Auge, Maul, kein Zubehör; ein kleines Ohr hinten am Kopf, nie auf der Stirn; Vorlagen in `docs/brand/zugzy-logo/`), `Coach.tsx`; `Leaderboard.tsx`; Konto (Einstellungen, nur mit `VITE_ACCOUNTS`): `AccountPanel.tsx`, `LoginButtons.tsx` (Knöpfe nach den Vorgaben von Apple und Google, Farben in `tokens.css`), Rückkehr aus dem Browser in `ui/login.ts`; erst nach dem Häkchen „mindestens 16“; `DeleteAllData.tsx` löscht das Konto mit; Blätter `StationSheet.tsx`, `sheetGesture.ts`
@@ -75,6 +75,17 @@ Stand: 2026-12-26. Preact. Einstieg `App.tsx`, Ansichten per Hash in `router.ts`
 - Errungenschaften: `ErfolgWappen familie stufe gesperrt` (Medaille, Rand Bronze/Silber/Gold, Gold mit Lorbeer, Farbe je Familie). Seite „Errungenschaften“ oben im Sammelalbum (erreichte antippbar → Feier nochmal). Feier `components/ErfolgFeier.tsx` liegt in App.tsx über allem (`zeigeErfolge`), geprüft nach jeder Runde, auf Heute und im Album; Medaille schlägt mit Nachfedern ein, Ring, Strahlen, Glanz, Konfetti, Ton `done` und Vibration im selben Moment (260 ms). Bei „weniger Bewegung“ nur Einblenden. Alle Medaillen zum Ausprobieren in `#/kit`.
 - Heute (bei `extras.on = false`): Flamme mit „17 Tage“ immer im Kopf (vorgelesen „17 Tage in Folge“, ab 100 nur die Zahl), ×N (Karten in Folge) rechts neben „Training starten“ (Tobias 2026-12-21).
 - Bei `extras.on = false` ist nur der Serienschutz der **Tage**-Serie aus (Flamme reine Anzeige, kein automatisches Retten). Der Serienschutz der **Karten**-Serie (×N, Schild, Video) bleibt (Tobias 2026-12-21).
+
+## Die ersten 15 bis 20 Minuten (2026-12-27, Prüfung `docs/produkt/2026-12-27-aussehen-pruefung.md`; geht älteren Zeilen oben vor)
+- Einstieg (`Onboarding.tsx`): zuerst eine Aufgabe (`ErsteAufgabe.tsx`, Matt in einem Zug), im Browser dann der Home-Bildschirm-Hinweis (vor den Fragen, weil der Lernstand sonst nicht mitkommt; `standalone.ts`), Vorwissen, Eröffnungen, Zeit. Kein Video am Anfang (`Intro.tsx` liegt noch da). Danach startet die erste Runde von selbst.
+- Neue Linien zeigt Gambi erst („Schau genau hin“), dann spielt man sie ohne Bewertung nach, zwei Karten später kommt sie als Frage. „Kenn ich schon“ fragt sofort ab. Hilfen beim Lösen: „Nochmal ansehen“, zwei Tipps (Feld, dann Pfeil); mit Tipp zählt die Karte als „spielbar“.
+- Rundenende: am ersten Trainingstag „Noch eine Runde“ als Hauptknopf (`offerMore` in training.ts, höchstens `FIRST_DAY_ROUNDS` = 3), „Fertig“ daneben. Beide stehen unten fest (`.done__knoepfe`), sonst schieben Reisen und Morgen-Karte sie weit unter den Rand.
+- Nullen zeigen wir nicht: „neu gemeistert“, Flamme und ×N erst ab 1 (×N auch mit Serienschutz). Fortschritt ohne Training: ein Satz und „Training starten“. Kalender: Tage vor dem ersten Training sind `before`, heute ohne Training steht noch offen.
+- Anleitung (`guide.ts`, Signal `guideArt`): `start` = 3 Schritte auf „Heute“; `seite` = Kapitel beim ersten Besuch einer Seite (`guideFirstVisit`, Meta `guidePages`; fehlt es, war es ein früherer Nutzer und nichts erscheint); `alles` = ganzer Rundgang aus den Einstellungen. Zugeklappte Bereiche (`details`) öffnet die Anleitung selbst.
+- Trainingskopf: nur Titel und Aufgabe. Nach dem Lösen steht an der Stelle der Aufgabe das Ziel der Reise. Kein Balken, keine Kartenart (nur vorgelesen).
+- Einstellungen: oben Lernzeit, Zugtempo, Klang, Stimme, Erinnerung; Hilfe als Liste; alles andere unter „Mehr Einstellungen“.
+- Sammelalbum: Gesammeltes und je Seite die nächsten 4 offenen (Errungenschaften 3), Rest über „Noch N zeigen“. Ein Stand für Album und Fortschritt (`albumStand`).
+- Kacheln: Figur neben dem Namen, Ring auf der Kartenkante; auf dem Mini-Brett liegt nichts mehr.
 
 ## Aussehen (2026-12-22, Tobias: „nicht wie eine gevibecodete App“)
 - Leitregel: Knöpfe und antippbare Karten haben unten eine Kante (`--edge`, beim Drücken sinken sie ein) wie ein Holzstein. Alles andere liegt flach mit dünnem Rand: kein Schatten, kein Verlauf, kein Schein im Hintergrund.

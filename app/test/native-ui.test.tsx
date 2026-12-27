@@ -198,7 +198,7 @@ describe("Settings screen native", () => {
   test("contains no browser, home screen or download hints", async () => {
     setNative(fakeNative());
     const { container } = render(<SettingsScreen />);
-    await screen.findByRole("heading", { name: "Lernplan" });
+    await screen.findByRole("heading", { name: "Das Wichtigste" });
     expect(screen.getByRole("button", { name: "Sicherung speichern" })).toBeTruthy();
     expect(container.textContent ?? "").not.toMatch(/Browser|Home-Bildschirm|privates Surfen|herunterladen/i);
   });
@@ -206,7 +206,6 @@ describe("Settings screen native", () => {
 
 describe("Onboarding native", () => {
   async function chooseMinutes() {
-    fireEvent.click(screen.getByRole("button", { name: "Weiter" }));
     fireEvent.click(screen.getByRole("button", { name: "Ich kenne schon ein paar" }));
     fireEvent.click(await screen.findByRole("button", { name: /Weiter mit 1 Eröffnung/ }));
     await screen.findByRole("heading", { level: 1, name: "Wie viel Zeit hast du am Tag?" });
@@ -219,25 +218,31 @@ describe("Onboarding native", () => {
     const onDone = vi.fn();
     render(<Onboarding onDone={onDone} rating={async () => null} />);
 
-    await screen.findByRole("button", { name: "Weiter" });
+    fireEvent.click(screen.getByRole("button", { name: "Überspringen" }));
+    expect(screen.queryByText("Leg Zugzy auf deinen Home-Bildschirm")).toBeNull();
     await chooseMinutes();
-
     await waitFor(() => expect(onDone).toHaveBeenCalledWith("known"));
-    expect(screen.queryByText("Leg die App auf deinen Home-Bildschirm")).toBeNull();
   });
 
-  test("web still shows the home screen step after choosing minutes", async () => {
+  test("web shows the home screen step before any question, because progress stays with the installed app", async () => {
     mockCatalog.active = ["italian-game-white"];
     setNative(null);
     const onDone = vi.fn();
     render(<Onboarding onDone={onDone} rating={async () => null} />);
 
-    await screen.findByRole("button", { name: "Weiter" });
+    fireEvent.click(screen.getByRole("button", { name: "Überspringen" }));
+    expect(screen.getByText("Leg Zugzy auf deinen Home-Bildschirm")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Später" }));
     await chooseMinutes();
-
-    expect(await screen.findByText("Leg die App auf deinen Home-Bildschirm")).toBeTruthy();
-    expect(onDone).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: /Los geht/ }));
     await waitFor(() => expect(onDone).toHaveBeenCalledWith("known"));
+  });
+
+  test("the installed web app skips the home screen step", () => {
+    setNative(null);
+    vi.stubGlobal("matchMedia", (q: string) => ({ matches: q.includes("standalone"), addEventListener() {}, removeEventListener() {} }));
+    render(<Onboarding onDone={vi.fn()} rating={async () => null} />);
+    fireEvent.click(screen.getByRole("button", { name: "Überspringen" }));
+    expect(screen.getByRole("heading", { name: "Wie gut kennst du Eröffnungen?" })).toBeTruthy();
+    vi.unstubAllGlobals();
   });
 });

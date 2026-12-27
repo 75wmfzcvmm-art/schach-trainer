@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
-import { goTo, guideSteps, selectorOf, type GuideStep } from "../guide";
+import { currentGuideSteps, goTo, guideArt, guideSteps, selectorOf, type GuideStep } from "../guide";
 import { Button } from "./Button";
 import { Gambi } from "./Gambi";
 import { MiniBoard } from "./MiniBoard";
@@ -34,12 +34,12 @@ function arrange(h: Hole | null, height: number): { top: number; hole: Hole | nu
 }
 
 /**
- * Klick-Anleitung durch die ganze App: öffnet nacheinander die Seiten, hebt die echten Stellen hervor, Gambi erklärt sie.
+ * Klick-Anleitung (kurz, je Seite oder durch die ganze App, siehe ui/guide.ts): öffnet nacheinander die Seiten, hebt die echten Stellen hervor, Gambi erklärt sie.
  * Tipps gehen nie zur App durch (sonst startet aus Versehen ein Training); ein Tipp auf die helle Stelle blättert weiter.
  */
 export function Guide({ onClose, steps: all }: { onClose: () => void; steps?: GuideStep[] }) {
   // einmal beim Start, solange „Heute“ offen ist: Schritte auf „Heute“ ohne Element fallen weg
-  const [steps] = useState(() => guideSteps(all));
+  const [steps] = useState(() => guideSteps(all ?? currentGuideSteps()));
   const [i, setI] = useState(0);
   const [hole, setHole] = useState<Hole | null>(null);
   const [top, setTop] = useState<number | null>(null);
@@ -54,7 +54,7 @@ export function Guide({ onClose, steps: all }: { onClose: () => void; steps?: Gu
 
   useLayoutEffect(() => {
     const sel = selectorOf(step);
-    const moved = goTo(step);
+    const moved = guideArt.value === "seite" ? false : goTo(step);   // Kapitel einer Seite: die Seite ist schon offen
     let stop = false, frame = 0, frames = 0;
     const place = () => {
       const at = arrange(measure(sel), card.current?.offsetHeight ?? 0);
@@ -63,6 +63,7 @@ export function Guide({ onClose, steps: all }: { onClose: () => void; steps?: Gu
     };
     const show = () => {
       const el = find(sel);
+      el?.closest("details:not([open])")?.setAttribute("open", "");   // zugeklappt lässt sich nichts zeigen
       if (el) {
         const r = el.getBoundingClientRect();
         if (r.top < 0 || r.bottom > innerHeight - 80) el.scrollIntoView?.({ block: r.height > innerHeight * 0.45 ? "start" : "center" });
@@ -113,8 +114,8 @@ export function Guide({ onClose, steps: all }: { onClose: () => void; steps?: Gu
       <div ref={card} class="anleitung__card" data-ziel={selectorOf(step) ? "ja" : undefined} role="dialog" aria-modal="true" aria-labelledby="anleitung-title" aria-describedby="anleitung-text" tabIndex={-1}
         style={{ top: `${top ?? 0}px`, visibility: top === null ? "hidden" : undefined }}>
         <div class="anleitung__top">
-          <span class="faint"><span class="anleitung__chapter">{step.chapter}</span> <span class="num">{i + 1} von {steps.length}</span></span>
-          <button type="button" class="anleitung__skip" aria-label="Anleitung überspringen" onClick={onClose}>Überspringen</button>
+          <span class="faint"><span class="anleitung__chapter">{step.chapter}</span> {steps.length > 1 && <span class="num">{i + 1} von {steps.length}</span>}</span>
+          {steps.length > 1 && <button type="button" class="anleitung__skip" aria-label="Anleitung überspringen" onClick={onClose}>Überspringen</button>}
         </div>
         <div class="anleitung__body">
           <Gambi mood={step.mood} size={64} />

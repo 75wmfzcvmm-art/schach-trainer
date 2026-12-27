@@ -15,8 +15,6 @@ export const fixtureIndex = {
 
 /** Kartenpakete aus festen Testdaten statt vom Server. */
 export async function servePacks(page: Page) {
-  // Vorstellungsvideo in den übrigen Tests nicht laden: Ladefehler → App geht direkt zur Begrüßung.
-  await page.route("**/intro/**", r => r.abort());
   await page.route("**/packs/index.json", r => r.fulfill({ json: fixtureIndex }));
   await page.route("**/motifs/index.json", r => r.fulfill({ json: {} })); // Testkarten ohne echte Motive
   await page.route("**/packs/italian-game-white.json", r => r.fulfill({ json: examplePack }));
@@ -63,16 +61,38 @@ export async function skipGuide(page: Page) {
   await guideSaved(page);
 }
 
+/** Einstieg: Aufgabe und Hinweis zum Home-Bildschirm überspringen. */
+export async function skipFirstTask(page: Page) {
+  await page.getByRole("button", { name: "Überspringen" }).click();
+  await page.getByRole("button", { name: "Später" }).click();
+}
+
+/** Kapitel beim ersten Besuch einer Seite abschalten, sonst lägen sie in jedem Test über der Seite (eigener Test in guide.spec.ts). */
+async function skipPageGuides(page: Page) {
+  await page.evaluate(() => new Promise<void>(ok => {
+    try {
+      const r = indexedDB.open("muster-trainer");
+      r.onerror = () => ok();
+      r.onsuccess = () => {
+        const tx = r.result.transaction("meta", "readwrite");
+        tx.objectStore("meta").put(["openings", "analyse", "ranking", "progress", "album", "shop", "journey"], "guidePages");
+        tx.oncomplete = () => { r.result.close(); ok(); };
+      };
+    } catch { ok(); }
+  }));
+}
+
 export async function onboardWithItalian(page: Page, guide: "skip" | "keep" = "skip") {
   await page.goto("./");
-  await page.getByRole("button", { name: "Weiter" }).click();
+  await skipFirstTask(page);
   await page.getByRole("button", { name: "Ich kenne schon ein paar" }).click();
   await page.getByRole("button", { name: /Italienische Partie.*Weiß/ }).click();
   await page.getByRole("button", { name: /Weiter mit 1 Eröffnung/ }).click();
   await page.getByRole("button", { name: "10 Minuten, normal" }).click();
-  await page.getByRole("button", { name: "Los geht’s" }).click();
+  // Die erste Runde startet von selbst; die Tests beginnen auf „Heute“
+  await page.getByRole("button", { name: "Training beenden" }).click();
   // Erst wenn die Startseite steht, ist der Einstieg gespeichert (sonst landet ein schnelles Neuladen wieder im Einstieg)
-  if (guide === "skip") await skipGuide(page);
+  if (guide === "skip") { await skipGuide(page); await skipPageGuides(page); }
   await page.getByRole("heading", { name: "Heute" }).waitFor();
 }
 
@@ -96,7 +116,7 @@ export async function seedOldDatabases(page: Page, data: typeof oldBackup) {
 
 /** Löst die aktuell gezeigte Karte des Test-Pakets (Falle oder Linie). */
 export async function solveCurrent(page: Page) {
-  await page.getByRole("button", { name: "Überspringen" }).waitFor({ state: "hidden" });
+  await page.getByRole("button", { name: /Überspringen|Kenn ich schon/ }).waitFor({ state: "hidden" });
   await page.waitForTimeout(300);
   const kind = await page.locator(".train__head .train__kind").innerText();
   const moves = /linie|eröffnung/i.test(kind) ? ["e2e4", "g1f3", "f1c4"] : ["f3d4", "e1g1"];
@@ -104,7 +124,7 @@ export async function solveCurrent(page: Page) {
   await page.locator(".coach--happy, .coach--cheer").first().waitFor();
 }
 
-/** Vorspiel überspringen, falls es noch läuft (bei Linien ist es sofort vorbei). */
+/** Vorspiel überspringen, falls es noch läuft; neue Linien mit „Kenn ich schon“ gleich abfragen lassen. */
 export async function skipReplay(page: Page) {
-  await page.getByRole("button", { name: "Überspringen" }).click({ timeout: 1500 }).catch(() => undefined);
+  await page.getByRole("button", { name: /Überspringen|Kenn ich schon/ }).click({ timeout: 1500 }).catch(() => undefined);
 }

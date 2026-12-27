@@ -12,7 +12,6 @@ import { ChallengeScreen } from "./screens/Challenge";
 import { HomeScreen } from "./screens/Home";
 import { JourneyScreen } from "./screens/Journey";
 import { BasicsScreen } from "./screens/Basics";
-import { IntroVideo, markIntroSeen, shouldShowIntro } from "./screens/Intro";
 import { Kit } from "./screens/Kit";
 import { Onboarding, shouldOnboard } from "./screens/Onboarding";
 import { OpeningsScreen } from "./screens/Openings";
@@ -28,7 +27,8 @@ import { UpdateBanner } from "./components/UpdateBanner";
 import { startup } from "./startup";
 import { applyUpdate, needRefresh } from "./update";
 import { syncedIn } from "../core/sync";
-import { lastSummary, lastWays, trainCards, trainDeps } from "./training";
+import { lastSummary, lastWays, learnMore, startTraining, trainCards, trainDeps } from "./training";
+import { getStates } from "../data/db";
 
 const loadLastWays = async () => lastWays.value;
 import { sammlung, visibleView } from "./features";
@@ -36,7 +36,7 @@ import { ErfolgFeier } from "./components/ErfolgFeier";
 import { Guide } from "./components/Guide";
 import { FehlerFenster } from "./components/FehlerFenster";
 import { neueErfolge } from "./components/ErfolgFeier";
-import { closeGuide, guideOpen } from "./guide";
+import { closeGuide, guideArt, guideFirstVisit, guideOpen } from "./guide";
 
 function TrainScreen() {
   const [deps, setDeps] = useState<TrainDeps | null>(null);
@@ -49,13 +49,18 @@ function TrainScreen() {
 function Shell() {
   const view = visibleView(currentView.value);
   const [onboard, setOnboard] = useState<boolean | null>(null);
-  const [intro, setIntro] = useState(false);
   useEffect(() => {
     startup()
-      .then(() => Promise.all([shouldOnboard(), shouldShowIntro()]))
-      .then(([on, first]) => { setIntro(first); setOnboard(on); }, () => setOnboard(false));
+      .then(shouldOnboard)
+      .then(setOnboard, () => setOnboard(false));
     loadSettings().then(s => { setSoundEnabled(s.sound); setVoiceEnabled(s.sound, s.gambiVoice); });
   }, []);
+  // Erster Besuch einer Seite: Gambi erklärt sie kurz
+  useEffect(() => {
+    if (onboard !== false) return;
+    if (guideOpen.value && guideArt.value === "seite") closeGuide();   // Zurück-Taste, während ein Kapitel offen ist
+    void guideFirstVisit(view).catch(() => undefined);
+  }, [view, onboard]);
   if (onboard === null) return (
     <div class="app splash" aria-busy="true">
       <div class="coach__avatar"><Gambi mood="happy" size={88} /></div>
@@ -63,25 +68,17 @@ function Shell() {
       <ToastHost />
     </div>
   );
-  if (intro && view !== "kit") return (
-    <div class="app">
-      <IntroVideo src={`${import.meta.env.BASE_URL}intro/vorstellung.mp4`} poster={`${import.meta.env.BASE_URL}intro/vorstellung.jpg`}
-        onDone={() => { void markIntroSeen().catch(() => undefined).finally(() => setIntro(false)); }} />
-    </div>
-  );
-  if (onboard && view !== "kit") return <div class="app"><Onboarding onDone={experience => {
-    setOnboard(false);
-    if (experience === "beginner") {
-      location.hash = "#/basics/zentrum";
-      navigate("basics");
-    } else navigate("home");
+  if (onboard && view !== "kit") return <div class="app"><Onboarding onDone={() => {
+    // Neue starten gleich die erste Runde; „Heute“ mit seinen Hinweisen kommt danach. Wer schon Lernstand hat, landet auf „Heute“.
+    navigate("home");
+    void getStates().then(async states => { if (!states.size) await startTraining(); }).catch(() => undefined).finally(() => setOnboard(false));
   }} /><ToastHost /></div>;
   const tabbed = view !== "train" && view !== "done" && view !== "journey";
   return (
     <div class="app">
       {view === "kit" && import.meta.env.DEV ? <Kit />
         : view === "train" ? <TrainScreen />
-          : view === "done" && lastSummary.value ? <SessionDone summary={lastSummary.value} onClose={() => navigate("home")} loadWays={loadLastWays} />
+          : view === "done" && lastSummary.value ? <SessionDone summary={lastSummary.value} onClose={() => navigate("home")} onMore={learnMore} loadWays={loadLastWays} />
             : view === "openings" ? <OpeningsScreen />
               : view === "analyse" ? <AnalyseScreen />
                 : view === "ranking" && leaderboardEnabled() ? <RankingScreen />

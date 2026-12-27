@@ -85,3 +85,9 @@ test("loadProgress counts days, mastery and the cards due this week", async () =
   expect(d.mastered).toBe(1);
   expect(d.forecast.slice(0, 2)).toEqual([0, 1]);
 });
+
+test("before the first round there is a sentence and a button instead of zeros", () => {
+  render(<ProgressView data={{ ...data, solvedDays: 0, streak: 0, mastered: 0 }} onBack={() => {}} onReload={() => {}} />);
+  expect(screen.getByRole("button", { name: "Training starten" })).toBeTruthy();
+  expect(screen.queryByText("Letzte 4 Wochen")).toBeNull();
+});

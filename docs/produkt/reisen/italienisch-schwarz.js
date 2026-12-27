@@ -5,7 +5,7 @@ REISEN["italienisch-schwarz"] = {
   strength: 1050, height: 1600, start: [60, 50],
   places: [
     { id: "neapel", name: "Neapel", at: 8, art: [176, 40, 208], pier: [120, 222], chip: [12, 236], learn: ["Giuoco Pianissimo, Normal"], fact: "Der Vesuv neben der Stadt ist ein echter Vulkan." },
-    { id: "capri", name: "Capri", at: 18, art: [6, 300, 200], pier: [250, 462], chip: [236, 480], learn: ["Giuoco Pianissimo, Normal"], fact: "Durch das Felsentor der Faraglioni passt ein Boot." },
+    { id: "capri", name: "Capri", greet: "auf Capri", at: 18, art: [6, 300, 200], pier: [250, 462], chip: [236, 480], learn: ["Giuoco Pianissimo, Normal"], fact: "Durch das Felsentor der Faraglioni passt ein Boot." },
     { id: "amalfi", name: "Amalfi", at: 33, art: [160, 556, 226], pier: [112, 742], chip: [14, 766], learn: ["Giuoco Piano", "Klassische Variante, Greco Gambit, Traditional Line"], unlock: 1000, fact: "Hier wachsen Zitronen auf Terrassen über dem Meer." },
     { id: "matera", inland: true, name: "Matera", at: 49, art: [170, 806, 214], pier: [120, 985], chip: [14, 1003], learn: ["Klassische Variante, Greco Gambit, Traditional Line", "Klassische Variante, Giuoco Pianissimo"], unlock: 1000, fact: "Viele Häuser sind direkt in den Fels gebaut." },
     { id: "alberobello", inland: true, name: "Alberobello", at: 67, art: [8, 1060, 206], pier: [256, 1216], chip: [222, 1236], learn: ["Klassische Variante, Greco Gambit, Hauptvariante", "Klassische Variante, Greco Gambit, Modern Line", "Klassische Variante, Albin Gambit"], unlock: 1400, fact: "Die runden Steinhäuser heißen Trulli." },

@@ -90,3 +90,9 @@
 
 /* „Morgen wartet“: Überschrift und Hinweis in eigenen Zeilen, linksbündig */
 .tomorrow-card__text { display: grid; gap: 2px; text-align: left; }
+
+/* Knöpfe am Rundenende: stehen unten fest, der Inhalt scrollt dahinter */
+.screen.done { padding-bottom: 0; }
+.done__knoepfe { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 8px; width: calc(100% + 32px); margin: auto -16px 0; padding: 12px 16px calc(var(--safe-bottom) + 16px); box-sizing: border-box; background: var(--bg); border-top: 1px solid var(--line); }
+.done__knoepfe .btn { flex: 1; }
+.done__knoepfe .btn--primary { flex: 2; }

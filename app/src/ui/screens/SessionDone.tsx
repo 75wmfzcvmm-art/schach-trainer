@@ -37,6 +37,8 @@ const wayView = (j: JourneyData, p: JourneyProgress) => {
 
 export interface SessionSummary {
   total: number; correct: number; ms: number; newlyMastered: number; streakBefore: number; streakAfter: number;
+  /** Erster Tag und noch neue Karten da: „Noch eine Runde“ ist dann der Hauptknopf. */
+  more?: boolean;
 }
 
 /**
@@ -56,8 +58,9 @@ const ruhig = () => typeof matchMedia === "function" && matchMedia("(prefers-red
 
 interface Zaehlwerte { prozent: number; richtig: number; gesamt: number; zeit: number; gemeistert: number }
 
-export function SessionDone({ summary, onClose, loadTomorrow, loadWays }: { summary: SessionSummary; onClose: () => void; loadTomorrow?: () => Promise<{ due: number; fresh: number; opening?: string }>; loadWays?: () => Promise<WayResult[]> }) {
+export function SessionDone({ summary, onClose, onMore, loadTomorrow, loadWays }: { summary: SessionSummary; onClose: () => void; onMore?: () => void | Promise<void>; loadTomorrow?: () => Promise<{ due: number; fresh: number; opening?: string }>; loadWays?: () => Promise<WayResult[]> }) {
   const [days, setDays] = useState(summary.streakBefore);
+  const [startet, setStartet] = useState(false);
   // Reisen der Runde: je Welt zeichnet sich der Weg vom Stand davor bis zum Stand jetzt.
   const [ways, setWays] = useState<Welt[]>([]);
   useEffect(() => {
@@ -160,14 +163,14 @@ export function SessionDone({ summary, onClose, loadTomorrow, loadWays }: { summ
       {extras.on && <Konfetti count={40} originX={0} originY={0} regen />}
       <div class="done__coach" style={at(DONE_TIMELINE.coach)}><Coach mood="cheer" size={96} text={cheer} /></div>
       <h1 class="title-xl done__title done__title--pop" style={at(DONE_TIMELINE.title)}>Sitzung geschafft!</h1>
-      <p class="muted done__text" style={at(DONE_TIMELINE.text)}>{rate >= 0.8 ? "Fast alles richtig." : rate >= 0.5 ? "Was gehakt hat, kommt bald wieder." : "Schwere Runde. Die Karten kommen bald wieder."}</p>
+      <p class="muted done__text" style={at(DONE_TIMELINE.text)}>{rate === 1 ? "Alles richtig." : rate >= 0.8 ? "Fast alles richtig." : rate >= 0.5 ? "Was gehakt hat, kommt bald wieder." : "Schwere Runde. Die Karten kommen bald wieder."}</p>
       <div class="werte">
         <div class="done__stat" style={at(DONE_TIMELINE.stats[0])}>
           <span class="werte__zahl num">{werte.prozent} %</span>
           <span class="faint">{werte.richtig} von {werte.gesamt} richtig</span>
         </div>
         <div class="done__stat" style={at(DONE_TIMELINE.stats[1])}><span class="werte__zahl num">{fmtTime(werte.zeit)}</span><span class="faint">Minuten</span></div>
-        <div class="done__stat" style={at(DONE_TIMELINE.stats[2])}><span class="werte__zahl num">{werte.gemeistert}</span><span class="faint">neu gemeistert</span></div>
+        {summary.newlyMastered > 0 && <div class="done__stat" style={at(DONE_TIMELINE.stats[2])}><span class="werte__zahl num">{werte.gemeistert}</span><span class="faint">neu gemeistert</span></div>}
       </div>
       {ways.map((w, i) => {
         const line = worldLine(w.slug, w.journey, w.to);
@@ -188,7 +191,7 @@ export function SessionDone({ summary, onClose, loadTomorrow, loadWays }: { summ
           </section>
         );
       })}
-      <div class={`done__streak ${days !== summary.streakBefore ? "done__streak--up" : ""}`} style={at(DONE_TIMELINE.streak)}><StreakFlame days={days} /><span class="muted">Tage in Folge</span></div>
+      {summary.streakAfter > 0 && <div class={`done__streak ${days !== summary.streakBefore ? "done__streak--up" : ""}`} style={at(DONE_TIMELINE.streak)}><StreakFlame days={days} /><span class="muted">{days === 1 ? "Tag" : "Tage"} in Folge</span></div>}
       {tomorrow && (
         <div class={`tomorrow-card ${tomorrowShow ? "tomorrow-card--show" : ""}`} aria-label="Morgen wartet">
           <Sunrise aria-hidden="true" />
@@ -210,7 +213,13 @@ export function SessionDone({ summary, onClose, loadTomorrow, loadWays }: { summ
       )}
       <ErinnerungKarte />
       {extras.on && <GeschenkKarte announce={false} onShop={() => navigate("shop")} />}
-      <Button variant="primary" size="lg" block onClick={onClose}>Fertig</Button>
+      {/* Bleibt unten stehen: Reisen und Morgen-Karte schieben die Knöpfe sonst weit unter den Rand. */}
+      <div class="done__knoepfe">
+        {summary.more && onMore && (
+          <Button variant="primary" size="lg" disabled={startet} onClick={() => { setStartet(true); void Promise.resolve(onMore()).finally(() => setStartet(false)); }}>Noch eine Runde</Button>
+        )}
+        <Button variant={summary.more && onMore ? "secondary" : "primary"} size="lg" onClick={onClose}>Fertig</Button>
+      </div>
     </main>
   );
 }

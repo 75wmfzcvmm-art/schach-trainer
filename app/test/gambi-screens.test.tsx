@@ -17,7 +17,8 @@ test("at the end of a session Gambi cheers and says so", () => {
   expect(voice.play.mock.calls.at(-1)![0]).toMatch(/session_done-\d+\.mp3$/);
 });
 
-test("on the first start Gambi introduces himself", () => {
+test("on the first start Gambi opens with a task, not with questions", () => {
   render(<Onboarding onDone={() => {}} />);
-  expect(inCategory("welcome", screen.getByRole("status").textContent!)).toBe(true);
+  expect(screen.getByRole("status").textContent).toContain("Gleich bist du dran");
+  expect(screen.queryByText("Wie gut kennst du Eröffnungen?")).toBeNull();
 });

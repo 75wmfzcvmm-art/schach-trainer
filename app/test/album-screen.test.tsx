@@ -1,3 +1,4 @@
+import { ERFOLGE } from "../src/core/erfolge";
 import { SKINS } from "../src/core/skins";
 import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
 import { describe, expect, test, beforeEach, vi } from "vitest";
@@ -10,7 +11,7 @@ vi.mock("../src/ui/router", () => ({ navigate: vi.fn() }));
 beforeEach(async () => { await resetDb(); });
 
 describe("AlbumScreen", () => {
-  test("zeigt Gesamtfortschritt und leere Plätze mit ?", async () => {
+  test("zeigt den Gesamtstand, je Seite nur die nächsten offenen Plätze und den Rest auf Wunsch", async () => {
     await putMeta("skins", { owned: [], worn: {} });
     await putCards([
       {
@@ -22,7 +23,12 @@ describe("AlbumScreen", () => {
     render(<AlbumScreen />);
 
     await waitFor(() => expect(screen.getByText(/von .* gesammelt/)).toBeTruthy());
-    await waitFor(() => expect(screen.getAllByText("?")).toHaveLength(SKINS.length + 1));
+    // eine Falle und die nächsten vier Skins
+    await waitFor(() => expect(screen.getAllByText("?")).toHaveLength(5));
+    fireEvent.click(screen.getByRole("button", { name: `Skins: noch ${SKINS.length - 4} zeigen` }));
+    expect(screen.getAllByText("?")).toHaveLength(SKINS.length + 1);
+    // Errungenschaften zählen oben mit
+    await waitFor(() => expect(screen.getByText(`0 von ${SKINS.length + 1 + ERFOLGE.length} gesammelt`)).toBeTruthy());
   });
 
   test("Fallennamen stehen auf Deutsch, auch wenn die Karte den englischen Namen trägt", async () => {

@@ -11,12 +11,16 @@ import { getCards, getMeta, getStates } from "../../data/db";
 import { loadBlitze } from "../../core/blitze";
 import { chestStatus, type ChestStatus } from "../../core/chest";
 import { loadSkins } from "../../core/skins";
-import { albumPages } from "../../core/album";
+import { albumPages, albumStand } from "../../core/album";
+import { erfolgeListe } from "../../core/erfolge";
 import { OpeningCharacter } from "../components/OpeningCharacter";
 import { Wochenrueckblick } from "../components/Wochenrueckblick";
 import { Truhe } from "../components/Truhe";
 import { navigate } from "../router";
 import { extras, sammlung } from "../features";
+import { Button } from "../components/Button";
+import { Coach } from "../components/Coach";
+import { startTraining } from "../training";
 import { entryStats } from "../useCatalog";
 import "../theme/sammlung.css";
 
@@ -37,7 +41,7 @@ export interface ProgressData {
 }
 
 const WEEKDAY = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
-const CELL_TEXT: Record<Cell["state"], string> = { played: "trainiert", frozen: "Serienschutz", missed: "nicht trainiert", future: "kommt noch" };
+const CELL_TEXT: Record<Cell["state"], string> = { played: "trainiert", frozen: "Serienschutz", missed: "nicht trainiert", before: "vor deinem Start", future: "kommt noch" };
 /** Ohne Spielkram gibt es keinen Serienschutz: gerettete Tage gelten als ausgelassen. */
 const cellText = (state: Cell["state"]) => (state === "frozen" && !extras.on ? "ausgelassen" : CELL_TEXT[state]);
 const STAGE_ORDER: [Stage, string][] = [["mastered", "gemeistert"], ["solid", "sitzen"], ["learning", "lernen"], ["new", "neu"]];
@@ -55,6 +59,7 @@ const shortDate = (key: string) => { const [, m, d] = key.split("-"); return `${
 const tage = (n: number) => (n === 1 ? "Tag" : "Tage");
 
 export function ProgressView({ data, onBack, onReload }: { data: ProgressData; onBack: () => void; onReload: () => void }) {
+  const leer = data.solvedDays === 0;
   const peak = Math.max(1, ...data.forecast);
   return (
     <div class="stack progress-page">
@@ -62,6 +67,11 @@ export function ProgressView({ data, onBack, onReload }: { data: ProgressData; o
         <button class="icon-btn" aria-label="Zurück" onClick={onBack}><ChevronLeft /></button>
         <h1 class="title-lg">{sammlung.on ? "Fortschritt & Sammlung" : "Fortschritt"}</h1>
       </header>
+
+      {leer ? <section class="panel stack progress-leer">
+        <Coach mood="happy" text="Nach deiner ersten Runde siehst du hier, was schon sitzt." />
+        <Button variant="primary" size="lg" block onClick={() => void startTraining()}>Training starten</Button>
+      </section> : <>
 
       {extras.on && <Wochenrueckblick review={data.review} />}
 
@@ -139,6 +149,7 @@ export function ProgressView({ data, onBack, onReload }: { data: ProgressData; o
           })}
         </section>
       )}
+      </>}
     </div>
   );
 }
@@ -153,10 +164,7 @@ export async function loadProgress(now = new Date()): Promise<ProgressData> {
   const ids = new Set(cards.map(c => c.id));
   const review = weekReview(now, states, cards, progress ?? { days: [] }, blitze ?? undefined);
   const pages = albumPages(cards, states, skins.owned);
-  const album = {
-    filled: pages.reduce((s, p) => s + p.filled, 0),
-    total: pages.reduce((s, p) => s + p.total, 0),
-  };
+  const album = albumStand(pages, await erfolgeListe().catch(() => []));
   const chest = await chestStatus(now, progress ?? { days: [] });
   return {
     streak,

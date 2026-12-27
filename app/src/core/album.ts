@@ -52,3 +52,18 @@ export function albumPages(cards: Card[], states: Map<string, CardState>, ownedS
 
   return [...fallenPages, skinPage];
 }
+
+/** Ein Stand für Album und Fortschritt: Fallen, Skins und Errungenschaften zusammen. */
+export function albumStand(pages: AlbumPage[], erfolge: { am?: string }[]): { filled: number; total: number } {
+  return {
+    filled: pages.reduce((s, p) => s + p.filled, 0) + erfolge.filter(e => e.am !== undefined).length,
+    total: pages.reduce((s, p) => s + p.total, 0) + erfolge.length,
+  };
+}
+
+/** Alles Gesammelte und nur die nächsten `n` offenen, damit die Seite keine Wand aus Fragezeichen ist. */
+export function naechste<T>(items: T[], da: (t: T) => boolean, n: number): { zeigen: T[]; rest: number } {
+  let offen = 0;
+  const zeigen = items.filter(t => da(t) || ++offen <= n);
+  return { zeigen, rest: items.length - zeigen.length };
+}
