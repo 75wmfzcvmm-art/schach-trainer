@@ -64,6 +64,6 @@ Details, Schnittstellen und Tests je Aufgabe: `tasks/plan.md`. Design: `docs/sup
 - [x] (28.12.2026, `docs/oberflaeche-verlauf.md` „Erklärung zum Durchklicken“) Zweit- und drittbesten Zug zeigen: Am Ende der Karte auch diese Züge nennen und auf dem Brett zeigen, wenn sie ähnlich gut sind wie die Lösung, mit einem kurzen Satz, warum. Sind sie deutlich schlechter, nicht zeigen.
   - Vorhanden: `playable` in der Karte (höchstens 0,5 Bauern schlechter, `PLAYABLE_MARGIN_CP`), wird beim Spielen schon als „spielbar“ angenommen, am Ende aber nicht gezeigt. Prüfen, ob dort die besten zwei stehen und in welcher Reihenfolge.
   - Fertig, wenn: Karten mit ähnlich guten Zügen zeigen höchstens zwei weitere, Karten ohne solche Züge bleiben wie bisher.
-- [ ] Stimme für die Sätze zu den guten Zügen aufnehmen (`record_voice.py` kennt `*.alts.json` noch nicht).
+- [ ] Stimme für die Sätze zu den guten Zügen aufnehmen: `record_voice.py --texts` nimmt sie mit auf, vorher Kontingent prüfen (`--count`).
 - [ ] Schwache Erklärungen verbessern: Karten durchgehen und Texte neu schreiben, die nicht sagen, warum der Zug gut ist oder warum ein ähnlich guter Zug nicht die Lösung ist. Jede Aussage an der Stellung prüfen (`generator/CLAUDE.md`).
   - Zuerst eine Liste der schwachen Texte. Beispiele von Tobias helfen: Karte und was daran unklar war.

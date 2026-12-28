@@ -102,13 +102,15 @@ def spoken(text: str) -> str:
 
 
 def card_texts() -> list[str]:
-    """Alles, was die App zu einer Karte vorliest: Merksatz, Erklärteile, „Nicht verwechseln“, feste Sätze."""
+    """Alles, was die App zu einer Karte vorliest: Merksatz, Erklärteile, „Nicht verwechseln“, gute Alternativen, feste Sätze."""
     out = json.loads((ROOT / "app/src/data/spoken-lines.json").read_text())
     for f in sorted((ROOT / "app/public/packs").glob("*.json")):
         for c in json.loads(f.read_text()).get("cards", []):
             parts = c.get("explainParts") or {}
             out += [c.get("tip"), parts.get("why"), parts.get("threat"), parts.get("caution"), parts.get("gain"),
                     c.get("mixup")]
+    for f in sorted((ROOT / "app/public/notes").glob("*.alts.json")):       # auch gute Züge
+        out += [a["text"] for alts in json.loads(f.read_text())["cards"].values() for a in alts]
     seen: dict[str, str] = {}
     for t in out:
         if t and " ".join(t.split()):

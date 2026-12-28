@@ -76,5 +76,10 @@ def test_published_moves_fit_the_cards(path):
             assert san_de(board, a["move"]).replace("O", "0") in a["text"] and len(a["text"]) <= config.ALT_MAX_CHARS, a["text"]
 
 
+def test_every_sentence_gives_a_reason():
+    texts = [a["text"] for f in FILES for alts in json.loads(f.read_text())["cards"].values() for a in alts]
+    assert [t for t in texts if t.startswith("Nach ") and "spielst du" in t] == []
+
+
 def test_every_opening_has_a_file():
     assert len(FILES) == len([p for p in (PUBLIC / "packs").glob("*.json") if p.name != "index.json"])

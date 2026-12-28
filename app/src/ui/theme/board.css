@@ -164,6 +164,13 @@ cg-board piece { cursor: pointer; }
 .brett-voll .board-wrap { width: round(down, min(100%, calc(100dvh - 380px - var(--safe-top) - var(--safe-bottom))), var(--board-step)); }
 
 /* Training: Brett randlos über die ganze Breite, Bewertung als Streifen darüber */
+/* Kleine Handys: In der Erklärung geht Gambis Text vor Bewertungsbalken und Luft unter den Knöpfen. */
+@media (max-height: 600px) {
+  .train--erklaert .eval-hbar { display: none; }
+  .train--erklaert { gap: 4px; }
+  .train--erklaert .train__actions .btn--lg { min-height: 48px; height: 48px; }
+  .train--erklaert .train__actions { padding-bottom: calc(8px + var(--safe-bottom)); gap: 4px; }
+}
 .train__board { display: grid; gap: 6px; margin: 0 -16px; }
 .train__board .board-wrap .board { border-radius: 0; box-shadow: none; }
 /* so groß wie möglich: volle Breite, aber nie so hoch, dass „Weiter“ aus dem Bild rutscht (Rest ≈ 345 px) */

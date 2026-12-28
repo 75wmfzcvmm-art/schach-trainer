@@ -5,7 +5,9 @@ Ergebnis je Eröffnung: `app/public/notes/<slug>.alts.json` {version, slug, card
 """
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 
 import chess
 
@@ -16,6 +18,8 @@ from .model import Card, card_from_json
 from .why import _generic, _null_threat, _why
 
 ALTS_VERSION = 1
+# Handtexte für Züge ohne automatisch belegbaren Grund: {"<EPD> <Zug>": Satz}
+HAND = json.loads((Path(__file__).resolve().parents[1] / "data" / "alts.json").read_text())
 
 
 def first_step(card: Card) -> int | None:
@@ -80,8 +84,8 @@ def _line(board: chess.Board, uci: str, pv: list[str], engine, depth: int) -> st
     return f"Nach {san} und {reply} spielst du {san_de(b, pv[2])}."
 
 
-def _text(*args) -> str | None:
-    text = _line(*args)
+def _text(board: chess.Board, uci: str, pv: list[str], engine, depth: int) -> str | None:
+    text = HAND.get(f"{board.epd()} {uci}") or _line(board, uci, pv, engine, depth)
     return text and text.replace("O-O-O", "0-0-0").replace("O-O", "0-0")      # wie in allen Texten der App
 
 

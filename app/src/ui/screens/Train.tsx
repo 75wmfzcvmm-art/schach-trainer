@@ -727,7 +727,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const ringPos = ring ? cell(ring.square, card.side) : null;
 
   return (
-    <main class="screen screen--full train">
+    <main class={`screen screen--full train${step ? " train--erklaert" : ""}`}>
       <TrainTop
         onExit={() => { token.current++; deps.onExit?.(); }}
         progress={progress}
