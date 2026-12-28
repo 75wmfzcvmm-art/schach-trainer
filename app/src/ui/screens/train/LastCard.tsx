@@ -13,8 +13,10 @@ import { Button } from "../../components/Button";
 import { Coach } from "../../components/Coach";
 import { EvalBar } from "../../components/EvalBar";
 import { OpeningCharacter } from "../../components/OpeningCharacter";
-import { buildWalk } from "../../explainWalk";
+import { buildWalk, stepView } from "../../explainWalk";
 import { after, freeDests, marksFromText } from "./helpers";
+import { nextLabel } from "./TrainActions";
+import { useAlts } from "./useAlts";
 import { useWalk } from "./useWalk";
 import { WhySheet } from "./WhySheet";
 
@@ -43,15 +45,17 @@ export function LastCard({ card, Board, beginner, idea, explain, evaluate, anima
   const [why, setWhy] = useState<string[] | "loading" | "open" | null>(null);
   const [coach, setCoach] = useState(text);
   const { walk, endWalk, goWalk } = useWalk(walkStepMs, undefined, c => setCoach(c.text));
-  const walkSteps = card.explainParts ? buildWalk(taskFen, card.solution, card.explainParts) : [];
+  const altSteps = useAlts(card);
+  const walkSteps = [...(card.explainParts ? buildWalk(taskFen, card.solution, card.explainParts, card.side) : []), ...altSteps];
   const step = walk ? walk.steps[walk.i] : null;
+  const shownStep = step && stepView(step, walk!.shown);
   const closeWalk = () => { endWalk(); setCoach(text); };
   useEffect(() => () => endWalk(), []);
 
   const marks = !step && !free && at === end && short ? marksFromText(short, fenAt(end), taskFen) : null;
   const move = at > 0 ? line.moves[at - 1] : undefined;
-  const fen = step?.fen ?? free?.fen ?? fenAt(at);
-  const last: [string, string] | undefined = step ? undefined : free ? free.last : move ? [move.slice(0, 2), move.slice(2, 4)] : undefined;
+  const fen = shownStep?.fen ?? free?.fen ?? fenAt(at);
+  const last: [string, string] | undefined = shownStep ? (shownStep.last ? [shownStep.last.slice(0, 2), shownStep.last.slice(2, 4)] : undefined) : free ? free.last : move ? [move.slice(0, 2), move.slice(2, 4)] : undefined;
 
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
   useEffect(() => {
@@ -87,25 +91,25 @@ export function LastCard({ card, Board, beginner, idea, explain, evaluate, anima
       <div class="train__board">
         <div class="train__brett">
           <Board fen={fen} orientation={card.side} animationMs={animationMs} lastMove={last} badge={null}
-            arrows={step ? step.arrows.slice(0, walk!.shown) : marks?.arrows ?? []} focus={step ? step.focus : marks?.focus ?? []}
+            arrows={shownStep ? shownStep.arrows : marks?.arrows ?? []} focus={shownStep ? shownStep.focus : marks?.focus ?? []}
             check={new Chess(fen).inCheck()} movable={freeDests(fen)} onMove={onMove} skins={skins} />
         </div>
         {evaluation && <EvalBar horizontal whiteWin={evaluation.whiteWin} text={evaluation.text} label={evaluation.label} orientation={card.side} />}
       </div>
-      <div class="train__nav">
+      {!step && <div class="train__nav">
         <button class="icon-btn" aria-label="Zum Anfang" disabled={at === 0} onClick={() => go(0)}><ChevronsLeft /></button>
         <button class="icon-btn" aria-label="Zug zurück" disabled={at === 0} onClick={() => go(at - 1)}><ChevronLeft /></button>
         <span class="train__navpos num" role="img" aria-label={`Zug ${at} von ${end}`}>{at}/{end}</span>
         <button class="icon-btn" aria-label="Zug vor" disabled={at === end} onClick={() => go(at + 1)}><ChevronRight /></button>
         <button class="icon-btn" aria-label="Zum Ende" disabled={at === end} onClick={() => go(end)}><ChevronsRight /></button>
-      </div>
+      </div>}
       {free && <button class="train__freeback" onClick={() => setFree(null)}><RotateCcw aria-hidden="true" /> Zurück zur Lösung</button>}
       <div class="train__coach"><Coach mood="neutral" text={coach} glossary={beginner} /></div>
       <div class="train__actions">
         {step && (
           <div class="action-row">
             {walk!.i < walk!.steps.length - 1
-              ? <Button size="lg" block onClick={() => goWalk(walk!.i + 1)}>Nächster Schritt ({walk!.i + 2}/{walk!.steps.length})</Button>
+              ? <Button size="lg" block onClick={() => goWalk(walk!.i + 1)}>{nextLabel(walk!)} ({walk!.i + 2}/{walk!.steps.length})</Button>
               : <Button size="lg" block onClick={closeWalk}>Fertig</Button>}
           </div>
         )}

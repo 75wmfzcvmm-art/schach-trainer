@@ -33,7 +33,7 @@ describe("germanName", () => {
     const names = new Set<string>();
     for (const dir of ["packs", "motifs", "notes"]) {
       const root = `public/${dir}/`;
-      for (const file of readdirSync(root).filter(f => f.endsWith(".json") && !f.endsWith(".variants.json"))) {
+      for (const file of readdirSync(root).filter(f => f.endsWith(".json") && !/\.(variants|alts)\.json$/.test(f))) {
         const data = JSON.parse(readFileSync(root + file, "utf8"));
         for (const c of data.cards ?? []) names.add(c.variation).add(c.openingName);
         if (dir === "notes") for (const v of data.variations ?? []) names.add(v.name);

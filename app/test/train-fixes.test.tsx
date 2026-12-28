@@ -36,6 +36,9 @@ describe("Erklärung mit Überschriften", () => {
     await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Kurz: Sxd4!"));
     expect(screen.getByRole("status").textContent).not.toContain("LANG");
     fireEvent.click(await screen.findByRole("button", { name: /^Warum dieser Zug\?/ }));
+    // „Alles lesen“ kommt erst am letzten Schritt, damit Gambis Text Platz hat.
+    expect(screen.queryByRole("button", { name: "Alles lesen" })).toBeNull();
+    for (let i = 0; i < 3; i++) fireEvent.click(screen.getByRole("button", { name: /Nächster Schritt/ }));
     fireEvent.click(screen.getByRole("button", { name: "Alles lesen" }));
     for (const t of ["Warum", "Was droht", "Vorsicht", "Was du davon hast"]) expect(screen.getByRole("heading", { name: t })).toBeTruthy();
     expect(screen.getByText("Danach droht Lxf7+.")).toBeTruthy();
@@ -56,7 +59,9 @@ describe("Erklärung am Brett", () => {
     fireEvent.click(screen.getByRole("button", { name: /Nächster Schritt/ }));
     await waitFor(() => expect(board.arrows).toHaveLength(2));
     expect(board.arrows![0]).toEqual({ from: "d2", to: "d3", color: "red" });
-    expect(board.focus).toEqual(["c5"]);
+    await waitFor(() => expect(board.focus).toEqual(["c5"]));
+    // Das Brett hat beide Züge gespielt.
+    expect(board.lastMove).toEqual(["f8", "c5"]);
     fireEvent.click(screen.getByRole("button", { name: "Fertig" }));
     expect(board.arrows).toEqual([]);
     expect(screen.getByRole("button", { name: "Weiter" })).toBeTruthy();

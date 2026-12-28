@@ -37,3 +37,17 @@ export function squaresInText(text: string): string[] {
   });
   return out;
 }
+
+/**
+ * Züge mit Nummer („9…d4“, „10.Ld2“), wenn sie ab `fen` genau nacheinander gespielt werden können – sonst leer.
+ * Frühere Züge (vor der Stellung) zählen nicht mit.
+ */
+export function numberedMoves(fen: string, text: string): string[] {
+  const f = fen.split(" ");
+  const now = 2 * Number(f[5]) + (f[1] === "b" ? 1 : 0);
+  const found = [...text.matchAll(/(\d+)(\.{3}|…|\.)([KDTLSa-h0][^\s,;:)“"]*)/g)]
+    .map(m => ({ ply: 2 * Number(m[1]) + (m[2] === "." ? 0 : 1), san: m[3] })).filter(m => m.ply >= now);
+  if (!found.length || found.some((m, i) => m.ply !== now + i)) return [];
+  const moves = movesInText(fen, found.map(m => m.san).join(" "));
+  return moves.length === found.length ? moves : [];
+}

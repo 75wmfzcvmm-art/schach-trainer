@@ -38,3 +38,7 @@ EXPLAIN_DEPTH = 16                  # Karten-Erklärungen: Drohungen, Widerlegun
 EXPLAIN_THREAT_CP = 150             # „droht“ nur, wenn Nichtstun mindestens so viel kostet
 EXPLAIN_MAX_DIFF = 4                # ähnliche Karte: höchstens so viele Felder Unterschied
 EXPLAIN_MAX_CHARS = 300
+ALT_DEPTH = 18                      # auch gute Züge: Reihenfolge und Abstand
+ALT_MAX = 2                         # höchstens so viele weitere Züge je Karte
+ALT_EQUAL_CP = 15                   # bis hier „genauso gut“, darüber „fast so gut“
+ALT_MAX_CHARS = 90

@@ -3,11 +3,11 @@ import type { Mood } from "../../components/Coach";
 import { Chess } from "chess.js";
 import { playSound } from "../../../core/audio";
 import { REPLAY_MS } from "../../../core/config";
-import { fenOf, wayText, wayTo, type Arrow, type Line, type WalkStep, type WayFrame } from "../../explainWalk";
+import { fenOf, lastTick, stepView, wayText, wayTo, type Arrow, type Line, type WalkStep, type WayFrame } from "../../explainWalk";
 import { reducedMotion, wayTimes } from "./helpers";
 import { hush, speak, voiceTurn } from "../../../core/voice";
 
-/** Schritt i der Erklärung, davon `shown` Pfeile sichtbar. `way`: Das Brett zieht noch dorthin (`at` = gezeigtes Bild, -1 = noch am Anfang). */
+/** Schritt i der Erklärung, `shown` = wie weit er gezeigt ist (`stepView`). `way`: Das Brett zieht noch dorthin (`at` = gezeigtes Bild, -1 = noch am Anfang). */
 export interface Walk { steps: WalkStep[]; i: number; shown: number; way?: { start: string; last?: string; frames: WayFrame[]; times: number[]; at: number } }
 
 /** Erklärung am Brett und die Markierungen der kurzen Erklärung nach dem Lösen. */
@@ -25,7 +25,7 @@ export function useWalk(stepMs: number | undefined, replayMs: number | undefined
     setExplainMarks(null);
   }
   /**
-   * Schritt i der Erklärung am Brett zeigen. Bei Plänen zieht das Brett zuerst von der gezeigten Stellung (`from`)
+   * Schritt i der Erklärung am Brett zeigen. Bei Plänen und guten Alternativen zieht das Brett zuerst von der gezeigten Stellung (`from`)
    * dorthin; erklärt wird, wenn die Stellung steht.
    */
   function goWalk(i: number, steps = walk?.steps ?? [], from?: Line) {
@@ -34,7 +34,8 @@ export function useWalk(stepMs: number | undefined, replayMs: number | undefined
     walkOpen.current = true;
     setExplainMarks(null);
     const frames = from && st.line ? wayTo(from, { start: new Chess().fen(), moves: st.line }) : [];
-    if (!frames.length) { arrive(steps, i); return; }
+    // Nur ein Zug Abstand: kein eigener Weg, die Figur gleitet einfach.
+    if (frames.length < 2) { arrive(steps, i); return; }
     const text = wayText(frames);
     void speak(text);
     walkTurn.current = voiceTurn();
@@ -44,7 +45,7 @@ export function useWalk(stepMs: number | undefined, replayMs: number | undefined
   /** Die Stellung steht: Gambi liest den Teil vor, die Pfeile kommen nacheinander. */
   function arrive(steps: WalkStep[], i: number) {
     const st = steps[i];
-    setWalk({ steps, i, shown: reducedMotion() ? st.arrows.length : Math.min(1, st.arrows.length) });
+    setWalk({ steps, i, shown: reducedMotion() ? lastTick(st) : Math.min(1, st.arrows.length) });
     void speak(st.text);
     walkTurn.current = voiceTurn();
     setCoach({ mood: "neutral", text: `${st.title}: ${st.text}` });
@@ -71,8 +72,13 @@ export function useWalk(stepMs: number | undefined, replayMs: number | undefined
   const skipWay = () => { if (walk?.way) arrive(walk.steps, walk.i); };
 
   useEffect(() => {
-    if (!walk || walk.way || walk.shown >= walk.steps[walk.i].arrows.length) return;
-    const t = setTimeout(() => setWalk(w => w && { ...w, shown: w.shown + 1 }), stepMs ?? 900);
+    if (!walk || walk.way || walk.shown >= lastTick(walk.steps[walk.i])) return;
+    const st = walk.steps[walk.i];
+    const t = setTimeout(() => {
+      const next = stepView(st, walk.shown + 1);
+      if (next.fen !== stepView(st, walk.shown).fen) playSound("move");
+      setWalk({ ...walk, shown: walk.shown + 1 });
+    }, stepMs ?? 900);
     return () => clearTimeout(t);
   }, [walk]);
 

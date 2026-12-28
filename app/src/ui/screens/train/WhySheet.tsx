@@ -21,6 +21,7 @@ export function WhySheet({ open, onClose, card, why, hasWhy, cardIdea, walkSteps
   /** Mittelspiel-Pläne der Variante als Schritte am Brett. */
   planSteps?: WalkStep[];
 }) {
+  const alts = walkSteps.filter(s => s.alt);
   // Gambi liest Merksatz und Erklärteile vor, solange das Blatt offen ist.
   useEffect(() => {
     if (!open) return;
@@ -35,6 +36,12 @@ export function WhySheet({ open, onClose, card, why, hasWhy, cardIdea, walkSteps
         {card.tip && <p class="why__tip"><span class="section-title">Merksatz</span>{card.tip}</p>}
         {card.explainParts && <ExplainParts parts={card.explainParts} mixup={card.mixup}
           onWalk={walkSteps.some(s => s.arrows.length) ? () => { onClose(); onWalk(0, walkSteps); } : undefined} />}
+        {alts.length > 0 && (
+          <section class="stack stack--sm">
+            <h3 class="section-title">Auch gut</h3>
+            {alts.map(s => <p key={s.text}>{s.text}</p>)}
+          </section>
+        )}
         {hasWhy && (
           <section class="stack stack--sm">
             <h3 class="section-title">In dieser Stellung</h3>

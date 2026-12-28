@@ -9,6 +9,13 @@ import { Button } from "../../components/Button";
 import { extras } from "../../features";
 import { challengeResult, shareChallenge, type Phase } from "./types";
 
+/** Beschriftung von „weiter“ in der Erklärung: sagt, was als Nächstes kommt. */
+export function nextLabel({ steps, i }: Pick<Walk, "steps" | "i">): string {
+  if (steps[i].plan) return "Nächster Plan";
+  if (steps[i + 1]?.alt) return steps[i].alt ? "Noch ein Zug" : "Auch gut";
+  return "Nächster Schritt";
+}
+
 /** Aktionsleiste unter dem Brett: Überspringen, Nochmal, Zug zeigen, Weiter und Warum?. */
 export function TrainActions({ phase, card, session, tempo, review, walk, step, canExplain, ideaNew, cardStart, teaching = false, tips = 0, onTip, onLast, onSkip, onSkipSolution, onReplayAgain, onRetry, onShowMove, onShowSolution, onGoWalk, onSkipWay, onEndWalk, onPractice, onNext, onOpenWhy, hasPlans = false, onPlans, onReadAll }: {
   phase: Phase;
@@ -74,7 +81,7 @@ export function TrainActions({ phase, card, session, tempo, review, walk, step, 
       {phase === "wrong" && session.stepMistakes >= ADAPT[tempo].revealAfter && session.stepMistakes < ATTEMPTS && (
         <Button variant="secondary" size="lg" block icon={<Lightbulb />} onClick={() => void onShowMove()}>Zug zeigen</Button>
       )}
-      {phase === "solved" && review && <p class="faint next-review" data-testid="next-review">{review}</p>}
+      {phase === "solved" && review && !step && <p class="faint next-review" data-testid="next-review">{review}</p>}
       {step && walk!.way && (
         <div class="action-row">
           <Button variant="primary" size="lg" block icon={<SkipForward />} onClick={onSkipWay}>Überspringen</Button>
@@ -84,13 +91,13 @@ export function TrainActions({ phase, card, session, tempo, review, walk, step, 
       {step && !walk!.way && (
         <div class="action-row">
           {walk!.i < walk!.steps.length - 1
-            ? <Button variant="primary" size="lg" block onClick={() => onGoWalk(walk!.i + 1)}>{step.plan ? "Nächster Plan" : "Nächster Schritt"} ({walk!.i + 2}/{walk!.steps.length})</Button>
+            ? <Button variant="primary" size="lg" block onClick={() => onGoWalk(walk!.i + 1)}>{nextLabel(walk!)} ({walk!.i + 2}/{walk!.steps.length})</Button>
             : <Button variant="primary" size="lg" block onClick={onEndWalk}>Fertig</Button>}
           {walk!.i < walk!.steps.length - 1 && <Button size="lg" onClick={onEndWalk}>Beenden</Button>}
           {walk!.i === walk!.steps.length - 1 && !step.plan && hasPlans && onPlans && <Button size="lg" icon={<Compass />} onClick={onPlans}>Mittelspiel</Button>}
         </div>
       )}
-      {step && !step.plan && onReadAll && (
+      {step && !walk!.way && walk!.i === walk!.steps.length - 1 && !step.plan && onReadAll && (
         <Button variant="ghost" block onClick={onReadAll}>Alles lesen</Button>
       )}
       {!step && (phase === "shown" || phase === "solved") && (

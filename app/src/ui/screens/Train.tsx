@@ -17,7 +17,7 @@ import { hush, say, sayThen, speak, setVoiceAccent, type PhraseCategory } from "
 import { accentOf } from "../../core/accent";
 import type { Result } from "../../core/state";
 import type { Card } from "../../core/types";
-import { buildWalk, type Line, type WalkStep } from "../explainWalk";
+import { buildWalk, lastTick, stepView, type Line, type WalkStep } from "../explainWalk";
 import type { BadgeKind } from "../components/Badge";
 import { Board as RealBoard, type BoardProps } from "../components/Board";
 import { Coach, pickPhrase, type Mood } from "../components/Coach";
@@ -40,6 +40,7 @@ import { TrainHeader } from "./train/TrainHeader";
 import { TrainTop } from "./train/TrainTop";
 import { RescueBanner } from "./train/RescueBanner";
 import { WhySheet } from "./train/WhySheet";
+import { useAlts } from "./train/useAlts";
 import { useMittelspiel } from "./train/useMittelspiel";
 import { FALLE_GLEIT_MS, istFalleMoment, trapSquare } from "./train/falle";
 import { useWalk } from "./train/useWalk";
@@ -121,7 +122,10 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const show = (f: string, mv?: string) => { setFen(f); setLastMove(mv ? [mv.slice(0, 2), mv.slice(2, 4)] : undefined); };
 
   const { walk, explainMarks, setExplainMarks, walkOpen, endWalk, goWalk, skipWay, resetWalk } = useWalk(deps.walkStepMs, deps.replayMs, setCoach);
+  /** Stellung, die gerade auf dem Brett steht (für das freie Weiterziehen). */
+  const boardFen = useRef("");
   const planSteps = useMittelspiel(card);
+  const altSteps = useAlts(card);
   const blitz = useBlitzFlug(deps.initialBalance, deps.credit, token);
   const { gain, balance, shown, hop, setShown, setHop } = blitz;
   const { rescue, shieldCount, canShieldVideo, shieldVideo, setShieldVideo, clearRescue, breakSeries, useRescueShield, rescueByVideo } =
@@ -253,7 +257,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [evaluation, setEvaluation] = useState<Evaluation | null | "error">(null);
   const shownFen = (() => {
     // Beim Plan gilt der Balken der Plan-Stellung, sobald sie auf dem Brett steht.
-    if (walk && !walk.way && walk.steps[walk.i].plan) return walk.steps[walk.i].fen;
+    // Bei den Erklärschritten gilt die Stellung, wenn alle Züge des Schritts gespielt sind.
+    if (walk && !walk.way && (walk.steps[walk.i].plan || walk.steps[walk.i].play)) return stepView(walk.steps[walk.i], lastTick(walk.steps[walk.i])).fen;
     if (free) return free.fen;
     if (!card || nav === null || (phase !== "solved" && phase !== "shown")) return fen;
     const l = cardLine(card);
@@ -389,11 +394,13 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
 
   /** Nach dem Lösen frei weiterziehen – beide Seiten, ab der gerade gezeigten Stellung. */
   function freeMove(from: string, to: string) {
-    const g = new Chess(shownFen);
+    const g = new Chess(boardFen.current);
     try {
       const m = g.move({ from, to, promotion: "q" });
       playSound(m.captured ? "capture" : "move");
     } catch { return; }
+    // Mitten in der Erklärung: Ab hier zieht der Spieler selbst.
+    if (walkOpen.current) endWalk();
     setFree({ fen: g.fen(), last: [from, to] });
   }
 
@@ -667,29 +674,31 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const reviewing = phase === "solved" || phase === "shown";
   const cardIdea = deps.idea?.(card);
   const canExplain = Boolean(deps.why || cardIdea || card.explainParts);
-  const walkSteps = card.explainParts && taskFen ? buildWalk(taskFen, card.solution, card.explainParts) : [];
+  const walkSteps = card.explainParts && taskFen ? buildWalk(taskFen, card.solution, card.explainParts, card.side) : [];
   const canWalk = walkSteps.some(s => s.arrows.length);
+  /** Erst die Erklärung, dann der zweit- und drittbeste Zug. */
+  const whySteps = [...walkSteps, ...altSteps];
   /** „Warum?“: gleich am Brett erklären; das Blatt nur ohne Pfeile oder wenn die Variantenidee neu ist. */
-  const startWhy = () => { if (canWalk && !ideaNew) goWalk(0, walkSteps); else openWhy(); };
+  const startWhy = () => { if (canWalk && !ideaNew) goWalk(0, whySteps); else openWhy(); };
   const step = walk ? walk.steps[walk.i] : null;
   const line = cardLine(card);
   const cur = nav ?? line.moves.length;
-  const goNav = (i: number) => { setFree(null); setExplainMarks(null); setNav(Math.max(0, Math.min(line.moves.length, i))); };
+  const goNav = (i: number) => { if (walkOpen.current) endWalk(); setFree(null); setExplainMarks(null); setNav(Math.max(0, Math.min(line.moves.length, i))); };
   /** Zugfolge, die gerade auf dem Brett steht: Plan, Erklärschritt, angesehener Zug oder das Ende der Karte. */
   const boardLine = (): Line => {
-    if (step?.line) return { start: new Chess().fen(), moves: step.line };
+    if (step?.line) return { start: new Chess().fen(), moves: [...step.line, ...(step.play ?? []).slice(0, Math.max(0, walk!.shown - 1))] };
     const done = session.played().length === card.solution.length;
     const moves = done ? [...line.moves.slice(0, line.moves.length - card.solution.length), ...session.played()] : line.moves;
     if (!step) return { start: line.startFen, moves: nav === null || free ? moves : moves.slice(0, nav) };
     let f = line.startFen, n = 0;
     while (n < moves.length && f !== step.fen) f = after(f, moves[n++]).fen;
-    return { start: line.startFen, moves: moves.slice(0, n) };
+    return { start: line.startFen, moves: [...moves.slice(0, n), ...(f === step.fen ? (step.play ?? []).slice(0, Math.max(0, walk!.shown - 1)) : [])] };
   };
   const go = (i: number, steps?: WalkStep[]) => goWalk(i, steps, boardLine());
   /** Weg zum Plan: gezeigtes Bild (null, solange noch die alte Stellung steht). */
   const frame = walk?.way ? walk.way.frames[walk.way.at] ?? null : null;
   // Beim Plan zeigt die Zugliste die Züge, die auf dem Brett stehen (Linien haben keine Zugliste).
-  const planMoves = walk?.way ? frame?.moves : step?.line;
+  const planMoves = walk?.way ? frame?.moves : step?.line && [...step.line, ...(step.play ?? []).slice(0, Math.max(0, walk!.shown - 1))];
   const listed = allMoves && planMoves ? formatMoves(planMoves, new Chess().fen()) : allMoves;
   const tokens = listed.split(" ").filter(Boolean);
   const history = tokens.length > 9 ? `… ${tokens.slice(-9).join(" ")}` : listed;
@@ -699,7 +708,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     const f = frame ?? { fen: walk.way.start, last: walk.way.last };
     view = { fen: f.fen, lastMove: f.last ? [f.last.slice(0, 2), f.last.slice(2, 4)] : undefined, badge: null, arrows: [] };
   } else if (step) {
-    view = { fen: step.fen, lastMove: undefined, badge: null, arrows: step.arrows.slice(0, walk!.shown) };
+    const v = stepView(step, walk!.shown);
+    view = { fen: v.fen, lastMove: v.last ? [v.last.slice(0, 2), v.last.slice(2, 4)] : undefined, badge: null, arrows: v.arrows };
   } else if (reviewing && free) {
     view = { fen: free.fen, lastMove: free.last, badge: null, arrows: [] };
   } else if (reviewing && nav !== null) {
@@ -710,6 +720,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   } else if (reviewing && explainMarks) {
     view = { ...view, arrows: explainMarks.arrows };
   }
+  boardFen.current = view.fen;
   // „Tipp“ ist gewollte Hilfe, also deutlich als Ring
   const tipFocus = expectedMove && tips ? [expectedMove.slice(0, 2), ...(tips > 1 ? [expectedMove.slice(2, 4)] : [])] : [];
   const marksFocus = tipFocus.length ? tipFocus : !step && reviewing && !free && nav === null && explainMarks ? explainMarks.focus : [];
@@ -755,7 +766,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
             check={new Chess(view.fen).inCheck()}
             movable={canMove ? { color: turn, dests: session.dests() } : reviewing && !walk?.way ? freeDests(view.fen) : null}
             onMove={(f, t) => void onMove(f, t)} hint={hintSquares} skins={skins}
-            focus={step && !walk!.way && walk!.shown >= step.arrows.length ? step.focus : marksFocus} />
+            focus={step && !walk!.way ? stepView(step, walk!.shown).focus : marksFocus} />
           <SerieRahmen serie={combo} />
           {ring && ringPos && <RichtigRing key={ring.key} col={ringPos.col} row={ringPos.row} />}
           {falle && <FalleMoment key={falle.key} {...cell(falle.square, card.side)} onDone={() => setFalle(null)} />}
@@ -765,7 +776,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
           <EvalBar horizontal whiteWin={evaluation.whiteWin} text={evaluation.text} label={evaluation.label} orientation={card.side} />
         )}
       </div>
-      {reviewing && (
+      {/* Während der Erklärung gehört der Platz Gambis Text. */}
+      {reviewing && !step && (
         <div class="train__nav">
           <button class="icon-btn" aria-label="Zum Anfang" disabled={cur === 0} onClick={() => goNav(0)}><ChevronsLeft /></button>
           <button class="icon-btn" aria-label="Zug zurück" disabled={cur === 0} onClick={() => goNav(cur - 1)}><ChevronLeft /></button>
@@ -777,7 +789,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       {reviewing && free && (
         <button class="train__freeback" onClick={() => setFree(null)}><RotateCcw aria-hidden="true" /> Zurück zur Lösung</button>
       )}
-      {history && <p class="train__moves faint" title={listed}>{history}</p>}
+      {history && (!step || step.plan) && <p class="train__moves faint" title={listed}>{history}</p>}
       {card.type === "my_mistake" && (
         <p class="train__mistake">
           {mistakeSummary(card)}{" "}
@@ -833,7 +845,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         why={why}
         hasWhy={Boolean(deps.why)}
         cardIdea={cardIdea}
-        walkSteps={walkSteps}
+        walkSteps={whySteps}
         onWalk={go}
         planSteps={planSteps}
       />

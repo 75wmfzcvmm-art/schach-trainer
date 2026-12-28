@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import config
+from .alts import pack_alts
 from .engine import StockfishEngine, find_stockfish
 from .explorer import Explorer, load_token
 from .invariants import Entry, check_pack, load_catalog
@@ -122,6 +123,21 @@ def run_explain(entries: list[Entry], packs_dir: Path, openings, engine, catalog
     return 3 if failed else 0
 
 
+def run_alts(entries: list[Entry], packs_dir: Path, out: Path, engine) -> int:
+    """Auch gute Züge je Karte (notes/<slug>.alts.json); die Pakete bleiben unverändert."""
+    for e in entries:
+        path = packs_dir / f"{e.slug}.json"
+        if not path.exists():
+            print(f"{e.slug}: kein Paket – übersprungen", flush=True)
+            continue
+        data, weak = pack_alts(json.loads(path.read_text()), e.slug, engine)
+        tmp = out / f"{e.slug}.alts.tmp"
+        tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
+        tmp.replace(out / f"{e.slug}.alts.json")
+        print(f"{e.slug}: {len(data['cards'])} Karten, {sum(map(len, data['cards'].values()))} Züge, ohne Text: {len(weak)}", flush=True)
+    return 0
+
+
 def run_motifs(entries: list[Entry], out_dir: Path, openings, puzzles: Path, catalog: list[Entry],
                generate: Callable | None = None) -> int:
     """Nur Motivkarten erzeugen und einen unabhängigen Motivindex pflegen."""
@@ -210,6 +226,12 @@ def main(argv: list[str] | None = None) -> int:
     xwho.add_argument("--entry")
     xwho.add_argument("--all", action="store_true")
     x.add_argument("--packs", type=Path, default=PACKS)
+    al = sub.add_parser("alts", help="Auch gute Züge je Karte aus den fertigen Paketen (ohne Lichess)")
+    alwho = al.add_mutually_exclusive_group(required=True)
+    alwho.add_argument("--entry")
+    alwho.add_argument("--all", action="store_true")
+    al.add_argument("--packs", type=Path, default=PACKS)
+    al.add_argument("--out", type=Path, default=NOTES)
     m = sub.add_parser("measure-similar", help="Ähnliche Stellungen je Muster zählen")
     m.add_argument("--entry", required=True)
     m.add_argument("--report", type=Path)
@@ -242,6 +264,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "motifs":
         entries = catalog if args.all else [e for e in catalog if e.repertoire] if args.repertoire else [by_slug[slug]]
         return run_motifs(entries, args.out, openings, args.puzzles, catalog)
+    if args.cmd == "alts":
+        CACHE.mkdir(exist_ok=True)
+        engine = StockfishEngine(find_stockfish(), CACHE / "alts.sqlite")
+        try:
+            return run_alts(catalog if args.all else [by_slug[slug]], args.packs, args.out, engine)
+        finally:
+            engine.close()
     if args.cmd == "explain":
         CACHE.mkdir(exist_ok=True)
         engine = StockfishEngine(find_stockfish(), CACHE / "explain.sqlite")
