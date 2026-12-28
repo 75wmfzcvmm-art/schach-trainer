@@ -334,3 +334,32 @@ test("deleting all data wipes learning state and starts fresh", async ({ page })
   }));
   expect(onboarded).toBeFalsy();
 });
+
+test("„Letzte Karte“ zeigt die vorige Karte und führt zurück zur Aufgabe", async ({ page }) => {
+  await onboardWithItalian(page);
+  await page.getByRole("button", { name: /Training starten/ }).click();
+  await skipReplay(page);
+  await expect(page.getByRole("button", { name: "Letzte Karte" })).toHaveCount(0);
+  await solveCurrent(page);
+  await page.getByRole("button", { name: "Weiter" }).click();
+  await skipReplay(page);
+  const knopf = page.getByRole("button", { name: "Letzte Karte" });
+  await expect(knopf).toBeInViewport({ ratio: 1 });
+  // Alle Knöpfe der Reihe stehen nebeneinander im Bild, auch auf schmalen Handys
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  for (const b of await page.locator(".train__actions .btn").all()) {
+    const box = (await b.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(320);
+  }
+  if (process.env.BILDER) for (const w of [320, 390]) { await page.setViewportSize({ width: w, height: w === 320 ? 640 : 844 }); await page.waitForTimeout(300); await page.screenshot({ path: `${process.env.BILDER}/spiel-${w}.png` }); }
+  await knopf.click();
+  await expect(page.getByText("Letzte Karte", { exact: true })).toBeVisible();
+  const zurueck = page.getByRole("button", { name: "Zurück zur Aufgabe" });
+  await expect(zurueck).toBeInViewport({ ratio: 1 });
+  if (process.env.BILDER) { await page.waitForTimeout(500); await page.screenshot({ path: `${process.env.BILDER}/letzte.png` }); await page.emulateMedia({ colorScheme: "light" }); await page.waitForTimeout(300); await page.screenshot({ path: `${process.env.BILDER}/letzte-hell.png` }); }
+  await zurueck.click();
+  await solveCurrent(page);
+  await expect(page.getByRole("button", { name: "Weiter" })).toBeVisible();
+});

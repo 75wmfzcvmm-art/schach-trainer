@@ -34,5 +34,11 @@ export function useBlitzFlug(initialBalance: number | undefined, creditFn: ((ser
     }, () => undefined);
   }
 
-  return { gain, balance, shown, hop, setShown, setHop, credit };
+  /** Laufenden Flug beenden, der Zähler steht sofort richtig (sonst flöge er nach „Letzte Karte“ noch einmal). */
+  function settle() {
+    setGain(null);
+    setShown(balanceRef.current);
+  }
+
+  return { settle, gain, balance, shown, hop, setShown, setHop, credit };
 }

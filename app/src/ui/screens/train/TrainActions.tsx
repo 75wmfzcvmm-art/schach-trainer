@@ -1,4 +1,4 @@
-import { Compass, Eye, HelpCircle, Lightbulb, RotateCcw, Share2, SkipForward } from "lucide-preact";
+import { Compass, Eye, HelpCircle, History, Lightbulb, RotateCcw, Share2, SkipForward } from "lucide-preact";
 import { ADAPT, type Tempo } from "../../../core/adapt";
 import { ATTEMPTS } from "../../../core/config";
 import type { CardSession } from "../../../core/session";
@@ -10,7 +10,7 @@ import { extras } from "../../features";
 import { challengeResult, shareChallenge, type Phase } from "./types";
 
 /** Aktionsleiste unter dem Brett: Überspringen, Nochmal, Zug zeigen, Weiter und Warum?. */
-export function TrainActions({ phase, card, session, tempo, review, walk, step, canExplain, ideaNew, cardStart, teaching = false, tips = 0, onTip, onSkip, onSkipSolution, onReplayAgain, onRetry, onShowMove, onShowSolution, onGoWalk, onSkipWay, onEndWalk, onPractice, onNext, onOpenWhy, hasPlans = false, onPlans, onReadAll }: {
+export function TrainActions({ phase, card, session, tempo, review, walk, step, canExplain, ideaNew, cardStart, teaching = false, tips = 0, onTip, onLast, onSkip, onSkipSolution, onReplayAgain, onRetry, onShowMove, onShowSolution, onGoWalk, onSkipWay, onEndWalk, onPractice, onNext, onOpenWhy, hasPlans = false, onPlans, onReadAll }: {
   phase: Phase;
   card: Card;
   session: CardSession;
@@ -26,6 +26,8 @@ export function TrainActions({ phase, card, session, tempo, review, walk, step, 
   /** Schon gezeigte Tipps beim aktuellen Zug (0–2). */
   tips?: number;
   onTip?: () => void;
+  /** Vorige Karte ansehen (fehlt: es gibt keine). */
+  onLast?: () => void;
   onSkip: () => void;
   onSkipSolution: () => void;
   onReplayAgain: () => void;
@@ -47,12 +49,18 @@ export function TrainActions({ phase, card, session, tempo, review, walk, step, 
 }) {
   return (
     <div class="train__actions">
-      {phase === "replay" && <Button size="lg" block icon={<SkipForward />} onClick={onSkip}>{teaching ? "Kenn ich schon" : "Überspringen"}</Button>}
+      {phase === "replay" && (
+        <div class={onLast ? "action-row" : undefined}>
+          <Button size="lg" block icon={<SkipForward />} onClick={onSkip}>{teaching ? "Kenn ich schon" : "Überspringen"}</Button>
+          {onLast && <Button variant="ghost" size="lg" icon={<History />} onClick={onLast}>Letzte Karte</Button>}
+        </div>
+      )}
       {phase === "showing" && <Button size="lg" block icon={<SkipForward />} onClick={onSkipSolution}>Überspringen</Button>}
       {phase === "play" && (
-        <div class="action-row action-row--leise">
+        <div class={`action-row action-row--leise${onLast ? " action-row--drei" : ""}`}>
           {(card.history.length > 0 || teaching) && <Button variant="ghost" icon={<RotateCcw />} onClick={onReplayAgain}>Nochmal ansehen</Button>}
           {onTip && <Button variant="ghost" icon={<Lightbulb />} disabled={tips >= 2} onClick={onTip}>{tips ? "Noch ein Tipp" : "Tipp"}</Button>}
+          {onLast && <Button variant="ghost" icon={<History />} onClick={onLast}>Letzte Karte</Button>}
         </div>
       )}
       {phase === "wrong" && (

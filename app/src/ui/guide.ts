@@ -147,7 +147,7 @@ export const GUIDE_STEPS: GuideStep[] = [
   { chapter: "Heute", sel: ".tabbar", title: "Das Menü", text: "Unten wechselst du zwischen den Seiten. Ich zeige dir gleich jede davon.", mood: "neutral" },
 
   // Training (wird nicht gestartet, sonst wären Karten verbraucht)
-  { chapter: "Training", title: "So läuft eine Karte", text: "Ich spiele dir eine Partie vor, bis du dran bist. Dann ziehst du die Figur: antippen und Zielfeld antippen oder ziehen. „Nochmal ansehen“ spielt die Partie noch einmal vor.", mood: "think", board: true },
+  { chapter: "Training", title: "So läuft eine Karte", text: "Ich spiele dir eine Partie vor, bis du dran bist. Dann ziehst du die Figur: antippen und Zielfeld antippen oder ziehen. „Nochmal ansehen“ spielt die Partie noch einmal vor, „Letzte Karte“ zeigt dir die Karte davor.", mood: "think", board: true },
   { chapter: "Training", title: "Wenn es hakt", text: "Falscher Zug? Du hast drei Versuche. Danach zeige ich dir den Zug, und du spielst ihn selbst nach. Mit „Lösung“ siehst du sofort die ganze Antwort.", mood: "think" },
   { chapter: "Training", title: "Warum?", text: "Nach jeder Karte erklärt dir „Warum?“ den Zug Schritt für Schritt am Brett. „Alles lesen“ zeigt den ganzen Text, „Nicht verwechseln“ warnt vor ähnlichen Stellungen, „Mittelspiel“ zeigt die Pläne danach.", mood: "think" },
   { chapter: "Training", title: "Fallen und Trickaufgaben", text: "Manche Karten sind Fallen: Du stellst sie dem Gegner oder weichst ihnen aus. Trickaufgaben sehen bekannt aus, aber der gewohnte Zug klappt dort nicht.", mood: "cheer" },

@@ -109,6 +109,10 @@ cg-board piece { cursor: pointer; }
 .train__coach { min-height: 64px; }
 .action-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .action-row--leise { display: flex; justify-content: center; }
+/* Mit „Letzte Karte“ sind es drei Knöpfe: ohne Symbole passen sie auf 360 px nebeneinander, darunter umbrechen. */
+.action-row--drei { flex-wrap: wrap; gap: 0 4px; }
+.action-row--drei .btn { padding: 0 8px; font-size: 14px; }
+.action-row--drei .btn svg { display: none; }
 .action-row .btn--lg { padding: 0 16px; }
 /* Klebt unten: Eine lange Sprechblase schiebt „Weiter“ auf kleinen iPhones sonst unter den Rand. */
 .train__actions { position: sticky; bottom: 0; z-index: 1; display: grid; gap: 8px; margin: auto 0 calc(-16px - var(--safe-bottom)); padding-bottom: calc(20px + var(--safe-bottom)); min-height: 60px; align-content: end; background: var(--bg); }

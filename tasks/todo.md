@@ -59,3 +59,10 @@ Details, Schnittstellen und Tests je Aufgabe: `tasks/plan.md`. Design: `docs/sup
 
 ## Offen: Oberfläche
 - [x] Felder immer markieren, sobald etwas erklärt wird (erledigt 18.12.2026, Sprechblase nach dem Lösen und „Jetzt du“; Warum?-Blatt über „Am Brett zeigen“): Jede Erklärung zur Karte (Gambis Sprechblase nach dem Lösen, „Jetzt du – spiel es selbst nach“, das Blatt „Warum?“, Drohungen) markiert die genannten Felder und Züge auf dem sichtbaren Brett, nicht nur „Am Brett zeigen“. Wunsch von Tobias, 18.12.2026: Am Ende der Karte waren in den Erklärungen keine Felder markiert. Bausteine: `movesInText` und `squaresInText` (`app/src/core/explainMoves.ts`), `buildWalk` (`app/src/ui/explainWalk.ts`), Board-Props `arrows` und `focus`.
+
+## Offen: Erklärungen (Tobias, 28.12.2026)
+- [ ] Zweit- und drittbesten Zug zeigen: Am Ende der Karte auch diese Züge nennen und auf dem Brett zeigen, wenn sie ähnlich gut sind wie die Lösung, mit einem kurzen Satz, warum. Sind sie deutlich schlechter, nicht zeigen.
+  - Vorhanden: `playable` in der Karte (höchstens 0,5 Bauern schlechter, `PLAYABLE_MARGIN_CP`), wird beim Spielen schon als „spielbar“ angenommen, am Ende aber nicht gezeigt. Prüfen, ob dort die besten zwei stehen und in welcher Reihenfolge.
+  - Fertig, wenn: Karten mit ähnlich guten Zügen zeigen höchstens zwei weitere, Karten ohne solche Züge bleiben wie bisher.
+- [ ] Schwache Erklärungen verbessern: Karten durchgehen und Texte neu schreiben, die nicht sagen, warum der Zug gut ist oder warum ein ähnlich guter Zug nicht die Lösung ist. Jede Aussage an der Stellung prüfen (`generator/CLAUDE.md`).
+  - Zuerst eine Liste der schwachen Texte. Beispiele von Tobias helfen: Karte und was daran unklar war.

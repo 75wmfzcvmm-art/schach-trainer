@@ -34,6 +34,7 @@ import { RichtigRing, SerieFeier } from "../components/Effekte";
 import { FalleMoment } from "../components/FalleMoment";
 import { cell } from "../components/boardModel";
 import { after, brettMitte, freeDests, marksFromText, replaySteps, sleep } from "./train/helpers";
+import { LastCard } from "./train/LastCard";
 import { TrainActions } from "./train/TrainActions";
 import { TrainHeader } from "./train/TrainHeader";
 import { TrainTop } from "./train/TrainTop";
@@ -60,6 +61,9 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const grading = useRef<Promise<{ mastered: boolean; due?: Date; stage?: Stage }> | null>(null);
   const finished = useRef(false);
   const [card, setCard] = useState<Card | null>(null);
+  /** Vorige Karte der Runde, zum Nachsehen; `lookingBack`: seit wann sie offen ist. */
+  const [lastCard, setLastCard] = useState<Card | null>(null);
+  const [lookingBack, setLookingBack] = useState<number | null>(null);
   const [session, setSession] = useState<CardSession | null>(null);
   const [phase, setPhaseState] = useState<Phase>("replay");
   const ideasShown = useRef(new Set<string>());
@@ -596,7 +600,28 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setPhase("busy");
     token.current++;
     setReview(null);
+    setLastCard(card);
     void load();
+  }
+
+  /** Vorige Karte ansehen. Die laufende Aufgabe wartet solange. */
+  function openLast() {
+    if (phaseRef.current !== "replay" && phaseRef.current !== "play") return;
+    if (phaseRef.current === "replay") token.current++;
+    hush();
+    blitz.settle();
+    setFeier(null);
+    setLookingBack(Date.now());
+  }
+
+  /** Zurück zur Aufgabe: Vorspiel beginnt neu, sonst geht es dort weiter, wo man war. Die Zeit dazwischen zählt nicht. */
+  function closeLast() {
+    if (lookingBack === null) return;
+    const t = Date.now();
+    setCardStart(s => s + t - lookingBack);
+    setNow(t);
+    setLookingBack(null);
+    if (session && phaseRef.current === "replay") void runReplay(session, ++token.current);
   }
 
   function practice() {
@@ -614,6 +639,13 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   }
 
   if (!card || !session) return <main class="screen screen--full" />;
+  // Kommt dieselbe Karte gleich nochmal, verriete der Blick zurück die Lösung.
+  const canLookBack = lastCard !== null && lastCard.id !== card.id;
+  if (lookingBack !== null && lastCard) {
+    return <LastCard card={lastCard} Board={Board} beginner={deps.beginner} idea={deps.idea?.(lastCard)} explain={deps.why} evaluate={deps.evaluate}
+      animationMs={deps.animationMs} walkStepMs={deps.walkStepMs} onClose={closeLast}
+      skins={deps.skinsWorn && Object.keys(deps.skinsWorn).length ? { side: lastCard.side, worn: deps.skinsWorn } : undefined} />;
+  }
   // Fortschritt = Versuche, die bis „jede Karte sitzt“ noch nötig sind (done hält nur die Anzeige frisch).
   void done;
   const progress = queue.current.progress;
@@ -778,6 +810,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         tips={tips}
         onTip={tip}
         onSkip={skip}
+        onLast={canLookBack ? openLast : undefined}
         onSkipSolution={skipSolution}
         onReplayAgain={replayAgain}
         onRetry={retry}
