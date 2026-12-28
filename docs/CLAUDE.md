@@ -16,6 +16,7 @@ Stand: 2026-12-26.
 | `supabase-einrichten.md` | Server-Einrichtung (Rangliste) |
 | `anmeldung-einrichten.md` | Konto einschalten: Supabase, Mailversand, Google, Apple; was geprüft ist |
 | `karte-website.md` | Zusammenfassung der Website |
+| `oberflaeche-verlauf.md` | Einzelheiten je Funktion der Oberfläche (lang: nur per `grep`) |
 | `superpowers/specs/`, `plans/` | Designs und Pläne nach Datum (nur das passende lesen) |
 | `brand/` (gültiges Logo: `brand/zugzy-logo/`), `produkt/`, `screens/` | Logo, Bestandsaufnahme, Bildschirmfotos |
 
