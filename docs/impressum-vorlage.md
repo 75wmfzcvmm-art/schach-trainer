@@ -1,6 +1,6 @@
 # Impressum – Vorlage (Rechts-Todo Punkt 1)
 
-Stand 12.12.2026. Keine Rechtsberatung. Noch **nicht** veröffentlicht – erst ausfüllen, wenn du dich für eine Adresse
+Stand 29.12.2026: umgesetzt in `impressum.html` (Website). Diese Vorlage ist nur noch Nachschlagewerk. Keine Rechtsberatung. Noch **nicht** veröffentlicht – erst ausfüllen, wenn du dich für eine Adresse
 entschieden hast (eigene Wohnadresse oder gemietete Impressums-Anschrift). Danach baue ich daraus die Seite
 `impressum.html` auf zugzy.app und verlinke sie in der App und in der Fußzeile.
 

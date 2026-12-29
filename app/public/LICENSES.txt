@@ -30,6 +30,8 @@ Verwendete Werke:
   - Build für den Browser (stockfish.js 19.0.1): https://github.com/nmrugg/stockfish.js/tree/v19.0.1
     bzw. das Paket selbst: https://registry.npmjs.org/stockfish/-/stockfish-19.0.1.tgz
   - Stockfish 19: https://github.com/official-stockfish/Stockfish/tree/sf_19
+  Das neuronale Netz von Stockfish beruht auf Daten des Projekts Leela Chess Zero
+  (Open Database License, https://opendatacommons.org/licenses/odbl/).
   Auf Anfrage an support@zugzy.app schicken wir den Quellcode auch zu.
 - ts-fsrs (MIT), idb (ISC), Preact und Preact Signals (MIT), Workbox (MIT), Lucide (ISC/MIT), Lizenztexte unten
 - Capacitor mit Haptics und Local Notifications (MIT, nur in der iPhone-App), Lizenztext unten

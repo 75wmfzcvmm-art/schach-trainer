@@ -2,6 +2,21 @@
 
 Stand 25.12.2026. Keine Rechtsberatung. Vor dem ersten Verkauf sollte ein Anwalt für IT-Recht die erledigte Liste einmal gegenprüfen (Pauschalpakete kosten etwa 200–500 €).
 
+## Klagerisiko, geprüft 29.12.2026
+
+Keine Rechtsberatung. Ganz ausschließen lässt sich eine Klage oder Abmahnung nie.
+
+| Rang | Risiko | Was hilft | Wer |
+|---|---|---|---|
+| 1 | Impressum (§ 5 DDG) | Seite gebaut, noch hochladen; Telefon oder zweiter schneller Kontaktweg fehlt | Tobias |
+| 2 | Datenschutz ist „Entwurf“ (Verantwortlicher ergänzt, noch hochladen) | prüfen lassen | Tobias |
+| 3 | Kein Auftragsverarbeitungsvertrag mit Supabase | Supabase → Organization → Legal Documents | Tobias |
+| 4 | Stockfish (GPL) im App Store | Lizenz und Quellcode-Links sind drin, Restrisiko; ganz weg nur ohne Stockfish | entschieden: bleibt |
+| 5 | chess.com-Abfrage | Hilfeseite erlaubt die API, auch gewerblich, ohne Kopieren und mit Hinweis „nicht verbunden“ (Treffer einer Websuche, Seite nicht selbst gelesen); Mail trotzdem schicken | Tobias |
+| 6 | Markenname | TMview: kein Treffer für „Zugzy“ (29.12.2026); ähnliche Zeichen nicht geprüft | erledigt |
+
+Quellen: [e-Recht24 App-Impressum](https://www.e-recht24.de/impressum/10176-app-impressum.html), [chess.com Hilfe](https://support.chess.com/en/articles/9650547), [TMview](https://www.tmdn.org/tmview/).
+
 ## Stand vor dem Start (25.12.2026)
 
 Version 1: nur iPhone, kostenlos, ohne Käufe, ohne Werbung, Konto freiwillig (Anmelden mit E-Mail, Google oder Apple).

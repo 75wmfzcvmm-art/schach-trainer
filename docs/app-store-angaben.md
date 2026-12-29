@@ -81,7 +81,7 @@ Ehrlich beantworten, Apple rechnet die Stufe aus:
 
 > Zugzy is a chess opening trainer in German. All training works without an account.
 >
-> Optional account (Settings, "Konto"): Sign in with Apple or Google; it backs up progress to other devices. Tick "Ich bin mindestens 16 Jahre alt" first. Sign out and delete the account in the same place ("Konto löschen"); this also revokes the Sign in with Apple connection.
+> Optional account (Settings, "Konto"): Sign in with Apple, Google or an email code; it backs up progress to other devices. Tick "Ich bin mindestens 16 Jahre alt" first. Sign out and delete the account in the same place ("Konto löschen"); this also revokes the Sign in with Apple connection.
 >
 > Start: choose "Weiter", pick an opening, then "Training starten" on the first tab.
 >
@@ -108,3 +108,9 @@ Neu erzeugen: `app/scripts/store-bilder.mjs` (Anleitung oben in der Datei).
 - Nur belegbare Aussagen, Zahlen vorher nachzählen. Keine Superlative, keine Elo-Versprechen.
 - Fremde Marken nicht in Name, Untertitel oder Schlüsselwörter. chess.com nur beschreibend, mit „nicht verbunden“.
 - Keine gekauften oder belohnten Bewertungen.
+
+## Eigene Lizenzvereinbarung (wegen Stockfish)
+
+App Store Connect → App-Informationen → Lizenzvereinbarung → „Eigene“, alle Länder. Apple erlaubt eigene Texte ([Standard-EULA](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/)). Mindert den Konflikt mit der GPL, beseitigt ihn nicht. Keine Rechtsberatung.
+
+> Zugzy is free software, licensed under the GNU General Public License, version 3 or (at your option) any later version (https://www.gnu.org/licenses/gpl-3.0.html). You may use, copy, modify and redistribute it under that license. As between you and the provider of Zugzy, the GPL prevails over any conflicting term. Zugzy includes the chess engine Stockfish (GPL v3). Source code: https://github.com/75wmfzcvmm-art/schach-trainer. Zugzy comes without any warranty, to the extent permitted by law. This agreement is between you and the provider of Zugzy, not Apple. Apple is not responsible for the app, its maintenance or any claims relating to it. Apple and its subsidiaries are third-party beneficiaries of this agreement and may enforce it.

@@ -9,6 +9,8 @@ Stand 26.12.2026. Von oben nach unten abarbeiten. Keine Rechtsberatung.
 
 ## 1b. Anmelden mit Google und Apple
 
+- [ ] **Jetzt (29.12.):** bei Supabase anmelden und bei resend.com ein Konto anlegen. Du willst Apple, Google und E-Mail.
+- [ ] **Website hochladen** (GitHub Desktop → *zugzy-website*): Impressum und Datenschutz mit Anschrift.
 - [ ] Schritt für Schritt in [anmeldung-einrichten.md](anmeldung-einrichten.md). Google: etwa 30 Minuten. Apple erst mit dem Entwicklerkonto. E-Mail-Code später.
 
 ## 2. Entscheiden
@@ -20,6 +22,8 @@ Stand 26.12.2026. Von oben nach unten abarbeiten. Keine Rechtsberatung.
 
 ## 3. Vor dem Einreichen
 
+- [ ] **Lizenztext bei Apple eintragen** (wegen Stockfish): letzter Abschnitt in [app-store-angaben.md](app-store-angaben.md).
+- [ ] **Vertrag mit Supabase** (Auftragsverarbeitung): Organization → Legal Documents.
 - [ ] **Datenschutz und Nutzungsbedingungen prüfen lassen** (Anwalt oder Generator). Danach nehme ich „Entwurf“ heraus.
 - [ ] **ElevenLabs:** Rechnungen für die Monate der Aufnahmen speichern. Sie belegen, dass du Gambis Stimme gewerblich nutzen darfst.
 - [ ] **Hochladen:** Schritt für Schritt in [app-store-hochladen.md](app-store-hochladen.md).

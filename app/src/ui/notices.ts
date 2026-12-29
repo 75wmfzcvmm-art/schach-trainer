@@ -8,3 +8,4 @@ export const SITE_URL = "https://zugzy.app";
 export const HELP_URL = `${SITE_URL}/support.html`;
 export const PRIVACY_URL = `${SITE_URL}/datenschutz.html`;
 export const TERMS_URL = `${SITE_URL}/nutzungsbedingungen.html`;
+export const IMPRINT_URL = `${SITE_URL}/impressum.html`;

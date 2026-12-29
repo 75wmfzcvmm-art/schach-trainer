@@ -1,4 +1,4 @@
-import { Bug, ChevronLeft, Compass, Download, ExternalLink, FileText, HardDrive, LifeBuoy, ShieldCheck, Upload } from "lucide-preact";
+import { Info, Bug, ChevronLeft, Compass, Download, ExternalLink, FileText, HardDrive, LifeBuoy, ShieldCheck, Upload } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
 import { setSoundEnabled } from "../../core/audio";
 import { canVibrate, setVibrationEnabled } from "../../core/haptics";
@@ -20,7 +20,7 @@ import { navigate } from "../router";
 import { openGuide } from "../guide";
 import { AccountPanel } from "../components/AccountPanel";
 import { DeleteAllData } from "../components/DeleteAllData";
-import { CHESSCOM_NOTE, HELP_URL, PRIVACY_URL, TERMS_URL } from "../notices";
+import { CHESSCOM_NOTE, HELP_URL, IMPRINT_URL, PRIVACY_URL, TERMS_URL } from "../notices";
 import { PrivacyLink } from "../components/PrivacyLink";
 import { problemLink } from "../components/FehlerFenster";
 import { native } from "../../core/native";
@@ -95,6 +95,7 @@ export function SettingsScreen() {
           <a class="liste__zeile" href={problemLink()}><Bug aria-hidden="true" /> Problem melden</a>
           <a class="liste__zeile" href={PRIVACY_URL} target="_blank" rel="noopener"><ShieldCheck aria-hidden="true" /> Datenschutz <ExternalLink aria-hidden="true" class="btn__ext" /></a>
           <a class="liste__zeile" href={TERMS_URL} target="_blank" rel="noopener"><FileText aria-hidden="true" /> Nutzungsbedingungen <ExternalLink aria-hidden="true" class="btn__ext" /></a>
+          <a class="liste__zeile" href={IMPRINT_URL} target="_blank" rel="noopener"><Info aria-hidden="true" /> Impressum <ExternalLink aria-hidden="true" class="btn__ext" /></a>
         </div>
         <p class="faint">„Problem melden“ öffnet eine E-Mail mit App-Version und letzter Fehlermeldung. Du siehst alles vor dem Senden.</p>
       </section>

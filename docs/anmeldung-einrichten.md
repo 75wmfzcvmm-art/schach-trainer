@@ -52,9 +52,17 @@ Auf developer.apple.com → Certificates, Identifiers & Profiles:
 - [ ] Web-App vom **iPhone-Home-Bildschirm** starten und mit Google anmelden. Das konnte ich hier nicht testen.
 - [ ] Auf dem echten iPhone mit Apple anmelden, Konto löschen, dann in den iPhone-Einstellungen unter deinem Namen → „Mit Apple anmelden“ nachsehen: Zugzy ist weg.
 
-## Später: E-Mail-Code
+## E-Mail-Code (gewünscht seit 29.12.2026)
 
-Die App kann es schon. Dafür fehlt nur ein Mailversand. Brevo erlaubt nur berufliche Nutzung (Bedingungen 1.3), also erst mit Gewerbe oder mit einem anderen Dienst. Sag mir dann Bescheid: Die Schritte, Datenschutz und Store-Angaben ergänze ich.
+Ersetzt „Email: aus“ in Teil 1. Versand über Resend: kostenlos, 100 Mails am Tag, ab 18, auch privat (Bedingungen gelesen 29.12.2026).
+
+- [ ] resend.com: Konto anlegen (du).
+- [ ] Domains → `zugzy.app` hinzufügen, Region EU (Irland) wählen. Die angezeigten DNS-Einträge bei Namecheap ergänzen, vorhandene nicht ändern. DNSSEC bleibt, wie es ist.
+- [ ] API Keys → Key „supabase“, nur „Sending access“.
+- [ ] Supabase → Authentication → Emails → SMTP Settings: Host `smtp.resend.com`, Port `465`, User `resend`, Passwort = der Key (nur du), Absender `anmeldung@zugzy.app`, Name `Zugzy`.
+- [ ] Supabase → Email Templates „Confirm signup“ **und** „Magic Link“: der Text muss `{{ .Token }}` zeigen, ohne Link.
+- [ ] Email-Anbieter **an**, „Confirm email“ **an**, Hook `acct_token_hook` an (sperrt Passwörter).
+- [ ] `VITE_ACCOUNTS=email,google,apple`.
 
 ## Nie tun
 
