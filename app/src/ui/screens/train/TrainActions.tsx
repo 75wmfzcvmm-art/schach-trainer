@@ -65,7 +65,7 @@ export function TrainActions({ phase, card, session, tempo, review, walk, step, 
       {phase === "showing" && <Button size="lg" block icon={<SkipForward />} onClick={onSkipSolution}>Überspringen</Button>}
       {phase === "play" && (
         <div class={`action-row action-row--leise${onLast ? " action-row--drei" : ""}`}>
-          {(card.history.length > 0 || teaching) && <Button variant="ghost" icon={<RotateCcw />} onClick={onReplayAgain}>Nochmal ansehen</Button>}
+          {(card.history.length > 0 || teaching) && <Button variant="ghost" icon={<RotateCcw />} onClick={onReplayAgain} aria-label="Nochmal ansehen">Nochmal</Button>}
           {onTip && <Button variant="ghost" icon={<Lightbulb />} disabled={tips >= 2} onClick={onTip}>{tips ? "Noch ein Tipp" : "Tipp"}</Button>}
           {onLast && <Button variant="ghost" icon={<History />} onClick={onLast}>Letzte Karte</Button>}
         </div>
@@ -98,7 +98,7 @@ export function TrainActions({ phase, card, session, tempo, review, walk, step, 
         </div>
       )}
       {step && !walk!.way && walk!.i === walk!.steps.length - 1 && !step.plan && onReadAll && (
-        <Button variant="ghost" block onClick={onReadAll}>Alles lesen</Button>
+        <Button variant="ghost" block class={ideaNew ? "btn--neu" : undefined} onClick={onReadAll}>Alles lesen</Button>
       )}
       {!step && (phase === "shown" || phase === "solved") && (
         <div class="action-row">

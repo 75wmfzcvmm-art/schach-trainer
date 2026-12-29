@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/preact";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/preact";
 import { describe, expect, test, vi } from "vitest";
 import example from "../../schema/fixtures/example-pack.json";
 import type { BoardProps } from "../src/ui/components/Board";
@@ -40,11 +40,14 @@ describe("Erklärung mit Überschriften", () => {
     expect(screen.queryByRole("button", { name: "Alles lesen" })).toBeNull();
     for (let i = 0; i < 3; i++) fireEvent.click(screen.getByRole("button", { name: /Nächster Schritt/ }));
     fireEvent.click(screen.getByRole("button", { name: "Alles lesen" }));
-    for (const t of ["Warum", "Was droht", "Vorsicht", "Was du davon hast"]) expect(screen.getByRole("heading", { name: t })).toBeTruthy();
-    expect(screen.getByText("Danach droht Lxf7+.")).toBeTruthy();
-    expect(screen.queryByText("Nicht verwechseln mit Sxe5.")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Nicht verwechseln" }));
-    expect(screen.getByText("Nicht verwechseln mit Sxe5.")).toBeTruthy();
+    const blatt = within(screen.getByRole("dialog"));
+    for (const t of ["Was droht", "Vorsicht"]) expect(blatt.getByRole("heading", { name: t })).toBeTruthy();
+    for (const t of ["Kurz: Sxd4!", "Du gewinnst einen Bauern.", "Danach droht Lxf7+."]) expect(blatt.getByText(t)).toBeTruthy();
+    // Einzelheiten sind zugeklappt, Leeres steht nicht da.
+    const mehr = blatt.getByText("Nicht verwechseln mit Sxe5.").closest("details")!;
+    expect(mehr.open).toBe(false);
+    expect(mehr.querySelector("summary")!.textContent).toBe("Nicht verwechseln");
+    for (const t of ["Der Plan", "Auch gut", "In dieser Stellung"]) expect(blatt.queryByText(t)).toBeNull();
   });
 });
 

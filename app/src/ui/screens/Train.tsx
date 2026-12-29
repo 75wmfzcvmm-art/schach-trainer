@@ -80,6 +80,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [badge, setBadge] = useState<{ square: string; kind: BadgeKind } | null>(null);
   const [arrows, setArrows] = useState<BoardProps["arrows"]>([]);
   const [ideaNew, setIdeaNew] = useState(false);
+  /** Das Blatt wurde mit neuer Idee geöffnet: Ihre Zeile steht offen. */
+  const [ideaOpen, setIdeaOpen] = useState(false);
   const [coach, setCoach] = useState<{ mood: Mood; text: string }>({ mood: "neutral", text: "" });
   const [review, setReview] = useState<string | null>(null);
   const [combo, setCombo] = useState(deps.initialCombo ?? 0);
@@ -279,6 +281,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   /** „Warum dieser Zug?“: Engine-Erklärung zum ersten eigenen Zug, dazu Plan und Idee. */
   function openWhy() {
     if (!card) return;
+    setIdeaOpen(ideaNew);
     setIdeaNew(false);
     if (!deps.why) { setWhy("open"); return; }
     setWhy("loading");
@@ -349,7 +352,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       const threat = await deps.threat(wrongFen);
       if (t !== token.current) return;
       setArrows([{ from: threat.arrow[0], to: threat.arrow[1], color: "red" }]);
-      setCoach({ mood: "warn", text: `${reaction} ${threat.text}`.trim() });
+      // Nur die Drohung: „Der Gegner hat eine Antwort. Der Gegner droht …“ sagte dasselbe zweimal.
+      setCoach({ mood: "warn", text: threat.text });
     } catch { /* ohne Engine: nur die Lösung zeigen */ }
   }
 
@@ -678,8 +682,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const canWalk = walkSteps.some(s => s.arrows.length);
   /** Erst die Erklärung, dann der zweit- und drittbeste Zug. */
   const whySteps = [...walkSteps, ...altSteps];
-  /** „Warum?“: gleich am Brett erklären; das Blatt nur ohne Pfeile oder wenn die Variantenidee neu ist. */
-  const startWhy = () => { if (canWalk && !ideaNew) goWalk(0, whySteps); else openWhy(); };
+  /** „Warum?“: gleich am Brett erklären; das Blatt nur ohne Pfeile. Eine neue Variantenidee steht am Ende hinter „Alles lesen“. */
+  const startWhy = () => { if (canWalk) goWalk(0, whySteps); else openWhy(); };
   const step = walk ? walk.steps[walk.i] : null;
   const line = cardLine(card);
   const cur = nav ?? line.moves.length;
@@ -843,8 +847,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         onClose={() => setWhy(null)}
         card={card}
         why={why}
-        hasWhy={Boolean(deps.why)}
         cardIdea={cardIdea}
+        ideaOpen={ideaOpen}
         walkSteps={whySteps}
         onWalk={go}
         planSteps={planSteps}

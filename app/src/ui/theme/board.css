@@ -109,6 +109,7 @@ cg-board piece { cursor: pointer; }
 .train__coach { min-height: 64px; }
 .action-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .action-row--leise { display: flex; justify-content: center; }
+.action-row--leise .btn { white-space: nowrap; }
 /* Mit „Letzte Karte“ sind es drei Knöpfe: ohne Symbole passen sie auf 360 px nebeneinander, darunter umbrechen. */
 .action-row--drei { flex-wrap: wrap; gap: 0 4px; }
 .action-row--drei .btn { padding: 0 8px; font-size: 14px; }
@@ -185,10 +186,14 @@ cg-board piece { cursor: pointer; }
 .eval-hbar--flip { flex-direction: row-reverse; }
 .eval-hbar__white { width: 100%; height: 100%; flex: none; transform-origin: left center; background: #f1ede4; transition: transform var(--t-slow) var(--ease-out); }
 .eval-hbar--flip .eval-hbar__white { transform-origin: right center; }
+/* Die Zahl steht am Ende der Seite, die besser steht: dort ist der Grund einfarbig. */
 .eval-hbar__text {
-  position: absolute; inset: 0; display: grid; place-items: center; font-size: 10px; font-weight: 900;
-  color: #8b93a3; mix-blend-mode: normal; letter-spacing: 0.2px;
+  position: absolute; inset: 0 auto 0 8px; display: grid; place-items: center;
+  font-size: 11px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: #22262e;
 }
+.eval-hbar__text--dunkel { inset: 0 8px 0 auto; color: #f1ede4; }
+.eval-hbar--flip .eval-hbar__text { inset: 0 8px 0 auto; }
+.eval-hbar--flip .eval-hbar__text--dunkel { inset: 0 auto 0 8px; }
 
 /* Unmerkliche Hilfe: nur ein Hauch dunkler – soll nicht bewusst auffallen */
 cg-board square.hint { background: rgba(0, 0, 0, 0.07); }

@@ -79,6 +79,12 @@ export function LastCard({ card, Board, beginner, idea, explain, evaluate, anima
     explain(taskFen, card.solution[0]).then(done, () => done([]));
   }
 
+  /** Wie im Training: erst am Brett erklären, das Blatt am Ende hinter „Alles lesen“. */
+  const startWhy = () => {
+    if (!walkSteps.some(s => s.arrows.length)) { openWhy(); return; }
+    setFree(null); setAt(end); goWalk(0, walkSteps);
+  };
+
   return (
     <main class="screen screen--full train">
       <header class="train__head">
@@ -110,15 +116,15 @@ export function LastCard({ card, Board, beginner, idea, explain, evaluate, anima
           <div class="action-row">
             {walk!.i < walk!.steps.length - 1
               ? <Button size="lg" block onClick={() => goWalk(walk!.i + 1)}>{nextLabel(walk!)} ({walk!.i + 2}/{walk!.steps.length})</Button>
-              : <Button size="lg" block onClick={closeWalk}>Fertig</Button>}
+              : <><Button size="lg" block onClick={closeWalk}>Fertig</Button><Button size="lg" variant="ghost" onClick={() => { closeWalk(); openWhy(); }}>Alles lesen</Button></>}
           </div>
         )}
         <div class="action-row">
           <Button variant="primary" size="lg" block onClick={onClose}>Zurück zur Aufgabe</Button>
-          {!step && (explain || idea || card.explainParts) && <Button size="lg" icon={<HelpCircle />} aria-label="Warum dieser Zug?" onClick={openWhy}>Warum?</Button>}
+          {!step && (explain || idea || card.explainParts) && <Button size="lg" icon={<HelpCircle />} aria-label="Warum dieser Zug?" onClick={startWhy}>Warum?</Button>}
         </div>
       </div>
-      <WhySheet open={why !== null} onClose={() => setWhy(null)} card={card} why={why} hasWhy={Boolean(explain)} cardIdea={idea}
+      <WhySheet open={why !== null} onClose={() => setWhy(null)} card={card} why={why} cardIdea={idea}
         walkSteps={walkSteps} onWalk={(i, steps) => { setFree(null); setAt(end); goWalk(i, steps); }} />
     </main>
   );

@@ -939,19 +939,20 @@ a.btn { text-decoration: none; }
 .erfolg--gesperrt .erfolg__name { color: var(--text-2); }
 
 /* ---------- Warum?: Merksatz wie vom Trainer ---------- */
-.why__tip {
-  display: flex; flex-direction: column; gap: 4px;
-  margin: 0; padding: 12px 14px;
-  border-radius: var(--r-sm);
-  background: var(--brass-soft);
-  color: var(--text);
-  font-size: 17px; font-weight: 700; line-height: 1.35;
-}
-.why__tip .section-title { font-size: 14px; color: var(--brass-text); }
-
-/* Warum?-Blatt: Überschrift gehört sichtbar zum Text darunter */
-.why, .explain-parts { gap: 18px; }
-.why section:not(.explain-parts) { gap: 4px; }
-.why section .btn { margin-top: 6px; }
-.why .explain-parts > .btn { margin-top: 0; }
-.why .explain-parts > .btn--ghost { align-self: flex-start; margin-left: -18px; }
+.why { display: grid; gap: 16px; }
+.why p { margin: 0; }
+.why__tip { font-size: 19px; font-weight: 800; line-height: 1.35; text-wrap: pretty; }
+.why__kern { display: grid; gap: 10px; }
+.why__kern .section-title { margin-bottom: 2px; }
+.why__brett { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+.why__brett .btn { padding-inline: 10px; }
+@media (max-width: 359px) { .why__brett { grid-auto-flow: row; } }
+/* Einzelheiten: eine Liste aus Zeilen, jede klappt auf */
+.why__liste:empty { display: none; }
+.why__mehr { border-top: 1px solid var(--line); }
+.why__mehr:last-child { border-bottom: 1px solid var(--line); }
+.why__mehr > summary { min-height: 52px; display: flex; align-items: center; font-weight: 800; cursor: pointer; list-style: none; }
+.why__mehr > summary::-webkit-details-marker { display: none; }
+.why__mehr > summary::after { content: ""; width: 9px; height: 9px; margin: 0 4px 0 auto; border: solid var(--text-2); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.why__mehr[open] > summary::after { transform: rotate(-135deg); }
+.why__mehrtext { display: grid; gap: 8px; padding-bottom: 14px; color: var(--text-2); }

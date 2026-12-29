@@ -32,6 +32,7 @@ Einzelheiten und Gründe je Funktion: `docs/oberflaeche-verlauf.md` – **vor de
 - Reise: Varianten an den Orten, immer mit Brett, wenig Text.
 - Trainingskopf: nur Titel und Aufgabe, kein Balken. Trainingskarte auf Heute mittig.
 - Erklärung in kurzen Schritten: ein Gedanke je Klick, das Brett spielt mit, danach höchstens zwei ähnlich gute Züge. Gambis Text muss dabei ganz zu sehen sein.
+- Warum-Blatt: oben nur das Wesentliche, Einzelheiten zum Aufklappen, nie leere Abschnitte.
 - Zum Mittelspiel-Plan zieht das Brett hin, es springt nicht.
 - Einstieg: erst eine Aufgabe, dann Fragen, kein Video. Neue Linien zeigt Gambi erst, dann ohne Bewertung nachspielen, später abfragen.
 - Einstellungen: oben das Wichtige, der Rest unter „Mehr Einstellungen“.

@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { onboardWithItalian, play, servePacks, skipReplay } from "./helpers";
@@ -31,8 +32,6 @@ for (const { width, scheme } of [{ width: 390, scheme: "light" }, { width: 320, 
     /** Gambis Text ist ganz zu sehen, nicht hinter den Knöpfen. */
     const readable = () => expect.poll(() => page.evaluate(() =>
       document.querySelector(".train__actions")!.getBoundingClientRect().top - document.querySelector(".train__coach")!.getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(0);
-    const sheet = page.getByRole("button", { name: "Am Brett zeigen" });
-    if (await sheet.isVisible({ timeout: 1000 }).catch(() => false)) await sheet.click();
     const status = page.locator(".train__coach");
     await expect(status).toContainText("Warum:");
     await readable();
@@ -52,7 +51,18 @@ for (const { width, scheme } of [{ width: 390, scheme: "light" }, { width: 320, 
       await shot(page, `${width}-${i + 2}-auch-gut`);
     }
     await expect(page.getByRole("button", { name: "Fertig" })).toBeInViewport({ ratio: 1 });
-    await page.getByRole("button", { name: "Fertig" }).click();
+    // Das Blatt: das Wesentliche passt ohne Scrollen, Einzelheiten klappen auf.
+    await page.getByRole("button", { name: "Alles lesen" }).click();
+    const sheet = page.getByRole("dialog");
+    await expect(sheet.getByRole("button", { name: "Am Brett zeigen" })).toBeInViewport({ ratio: 1 });
+    await page.waitForTimeout(500);
+    await shot(page, `${width}-4-blatt`);
+    await sheet.getByText("Auch gut", { exact: true }).click();
+    await expect(sheet.getByText(alts[card.id][0].text)).toBeVisible();
+    await shot(page, `${width}-5-blatt-auf`);
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+    expect(violations.flatMap(v => v.nodes.map(n => `${v.id} ${n.target} ${n.any[0]?.message}`))).toEqual([]);
+    await sheet.getByRole("button", { name: "Schließen" }).click();
     await expect(page.getByRole("button", { name: "Weiter" })).toBeVisible();
   });
 }

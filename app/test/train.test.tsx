@@ -294,7 +294,9 @@ describe("Train", () => {
     move("e1g1");
     fireEvent.click(await screen.findByRole("button", { name: /^Warum dieser Zug\?/ }));
     expect(await screen.findByText("Jetzt droht Lxf7+ – das gewinnt einen Bauern.")).toBeTruthy();
-    expect(screen.getByText("Plan der Eröffnung.")).toBeTruthy();
+    // Zur Variante gibt es eine eigene Idee: Der allgemeine Plan steht nicht noch darunter. Neu heißt: gleich offen.
+    expect(screen.getByText("Idee dieser Variante.").closest("details")!.open).toBe(true);
+    expect(screen.queryByText("Plan der Eröffnung.")).toBeNull();
     const first = trap.solution[0];
     expect(why).toHaveBeenCalledWith(expect.any(String), first);
     expect(new Chess((why.mock.calls[0] as unknown as [string])[0]).moves({ verbose: true }).some(m => m.from + m.to === first.slice(0, 4))).toBe(true);
@@ -451,7 +453,8 @@ describe("Train", () => {
     await waitFor(() => expect(movable()).toBe(true));
     move("d2d3");
     await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Der Gegner droht Dh4."));
-    expect(inCategory("wrong_first", screen.getByRole("status").textContent!)).toBe(true);
+    // Die Drohung ersetzt den ersten Satz: nicht zweimal dasselbe.
+    expect(screen.getByRole("status").textContent!.trim()).toBe("Der Gegner droht Dh4.");
   });
 
   test("after solving Gambi explains the trap of the card", async () => {

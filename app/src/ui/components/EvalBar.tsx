@@ -9,7 +9,7 @@ export function EvalBar({ whiteWin, text, label, orientation, horizontal }: { wh
     return (
       <div class={`eval-hbar ${orientation === "black" ? "eval-hbar--flip" : ""}`} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={label ?? `Bewertung ${text}`}>
         <div class="eval-hbar__white" style={{ transform: `scaleX(${pct / 100})` }} />
-        <span class="eval-hbar__text">{text}</span>
+        <span class={`eval-hbar__text ${whiteWin >= 0.5 ? "" : "eval-hbar__text--dunkel"}`}>{text}</span>
       </div>
     );
   }
