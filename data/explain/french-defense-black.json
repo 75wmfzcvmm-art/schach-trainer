@@ -720,5 +720,88 @@
   },
   "mixup": "Steht dein Läufer auf d6 statt auf e7, ist 6…De7+ richtig, nicht 6…Lg4.",
   "tip": "Fessle den Springer f3 mit Lg4 an die Dame: So kommt dein Läufer c8 aktiv raus."
+ },
+ "914104a06805": {
+  "move": "e7e6",
+  "parts": {
+   "why": "3…c5 greift den Bauern d4 an, das Fundament der weißen Kette."
+  },
+  "tip": "Greif eine Bauernkette unten an: Fällt d4, wackelt e5.",
+  "mixup": "Nach 3.exd5 schlägst du zurück: 3…exd5."
+ },
+ "8468ef005396": {
+  "move": "e7e6",
+  "parts": {
+   "why": "3…exd5 schlägt zurück und öffnet dem Läufer c8 den Weg."
+  },
+  "tip": "Schlag mit dem e-Bauern zurück: Dein Läufer c8 wird frei.",
+  "mixup": "Nach 3.e5 greifst du mit 3…c5 an."
+ },
+ "d8dd1ae83b69": {
+  "move": "e7e6",
+  "parts": {
+   "why": "3…Lb4 fesselt den Springer c3, der den Bauern e4 deckt.",
+   "threat": "Danach drohst du, mit 4…dxe4 einen Bauern zu gewinnen."
+  },
+  "tip": "Fessle den Springer, der e4 deckt.",
+  "mixup": "Nach 3.e5 greifst du mit 3…c5 an."
+ },
+ "faf9d8f9240e": {
+  "move": "e7e6",
+  "parts": {
+   "why": "3…exd5 schlägt zurück und greift den Läufer c4 an.",
+   "gain": "Weiß muss ihn wieder ziehen, und du gewinnst Zeit."
+  },
+  "tip": "Schlag mit dem Bauern zurück und greif dabei den Läufer an."
+ },
+ "030bc58257d8": {
+  "move": "e7e6",
+  "parts": {
+   "why": "3…Lxd6 schlägt zurück und entwickelt gleich den Läufer."
+  },
+  "tip": "Schlägst du mit einer Figur zurück, entwickelst du dich dabei.",
+  "mixup": "Nach 3.d4 schlägst du selbst: 3…dxe5."
+ },
+ "ed4083d26373": {
+  "move": "e7e6",
+  "parts": {
+   "why": "3…Sc6 greift den Bauern e5 ein zweites Mal an."
+  },
+  "tip": "Erhöh den Druck auf e5: Bauer d6 und Springer c6.",
+  "mixup": "Nach 3.exd6 schlägst du mit 3…Lxd6 zurück."
+ },
+ "79ec3796466d": {
+  "move": "e7e6",
+  "parts": {
+   "why": "3…exd5 holt den Bauern zurück und macht den Läufer c8 frei."
+  },
+  "tip": "Nach dem Tausch auf d5 ist die e-Linie offen: Entwickle schnell.",
+  "mixup": "Nach 3.e5 greifst du mit 3…c5 an."
+ },
+ "27f3b0b3d8f0": {
+  "move": "e7e6",
+  "parts": {
+   "why": "3…c5 kontrolliert d4, von wo aus Weiß den Bauern e5 stützen will."
+  },
+  "tip": "Steht Weiß auf e5, kommt dein Hebel c5.",
+  "mixup": "Nach 3.Sc3 spielst du 3…Sf6."
+ },
+ "dcd2b0846457": {
+  "move": "e7e6",
+  "parts": {
+   "why": "3…Sf6 entwickelt den Springer und greift e4 ein zweites Mal an.",
+   "gain": "Nach 4.e5 geht er mit 4…Sfd7 zurück, und du greifst die Mitte mit c5 an."
+  },
+  "tip": "Bauer d5 und Springer f6 drücken zusammen auf e4.",
+  "mixup": "Nach 3.e5 spielst du 3…c5."
+ },
+ "846ac7b6724a": {
+  "move": "e7e6",
+  "parts": {
+   "why": "3…dxe5 öffnet die d-Linie und bietet den Damentausch an.",
+   "gain": "Nach 4.dxe5 Dxd1+ 5.Kxd1 darf Weiß nicht mehr rochieren."
+  },
+  "tip": "Verliert Weiß beim Damentausch die Rochade, tausch die Damen.",
+  "mixup": "Nach 3.Sf3 spielst du 3…Sc6."
  }
 }

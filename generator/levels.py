@@ -30,23 +30,21 @@ def short_lines(cards: list[Card], own_moves: int, openings: list[Opening]) -> l
     return list(out.values())
 
 
-def _level(c: Card, own_moves: int) -> int:
-    end = last_move(c)
-    if c.type == "line":
-        return 1 if end <= own_moves else 2 if end <= own_moves + config.LEVEL_LINE_STEP else 3
-    return 1 if end <= config.LEVEL_1_END else 2 if end <= config.LEVEL_2_END else 3
+def _level(c: Card, own_moves: int, step: int) -> int:
+    end = last_move(c) - (c.type != "line")
+    return 1 if end <= own_moves else 2 if end <= own_moves + step else 3
 
 
 def add_levels(pack: dict, openings: list[Opening]) -> dict:
-    """Kurze Linien ergänzen und jeder Karte ihre Stufe geben; Eröffnungen ohne Eintrag in LEVEL_OWN_MOVES bleiben gleich."""
-    own_moves = config.LEVEL_OWN_MOVES.get(pack["entry"]["slug"])
-    if not own_moves:
+    """Kurze Linien ergänzen und jeder Karte ihre Stufe geben; Eröffnungen ohne Eintrag in LEVELS bleiben gleich."""
+    if pack["entry"]["slug"] not in config.LEVELS:
         return pack
+    own_moves, step = config.LEVELS[pack["entry"]["slug"]]
     cards = [card_from_json(c) for c in pack["cards"]]
     cards = short_lines(cards, own_moves, openings) + cards
     bases = {c.id: c for c in cards if not c.base_id}
     for c in bases.values():
-        c.level = _level(c, own_moves)
+        c.level = _level(c, own_moves, step)
     # Der erste Tag braucht eine Falle, die man gewinnen kann.
     traps = [c for c in bases.values() if c.type == "trap_punish"]
     if traps and all(c.level > 1 for c in traps):

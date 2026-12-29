@@ -843,5 +843,95 @@
    "gain": "Nach 6…Sg4 befreit 7.0-0 deinen Springer c3 von der Fesselung durch den Läufer b4."
   },
   "tip": "Der Läufer e3 hält das Feld d4 – dort will der Springer c6 hin."
+ },
+ "caad11d32e15": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.Lg2 stellt den Läufer auf die lange Diagonale und deckt e4."
+  },
+  "tip": "Nach g3 gehört der Läufer nach g2.",
+  "mixup": "Nach 3…d5 schlägst du zuerst: 4.exd5."
+ },
+ "b22e5ef158d7": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.Lg2 deckt e4 auch dann, wenn Schwarz deinen Springer c3 abtauscht."
+  },
+  "tip": "Deck e4 rechtzeitig: Der Springer c3 kann getauscht werden.",
+  "mixup": "Nach 3…d5 schlägst du zuerst: 4.exd5."
+ },
+ "48f1a8e6dd9c": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.d3 deckt e4 und macht dem Läufer c1 den Weg frei."
+  },
+  "tip": "Erst d3, dann f4: So bereitest du den Angriff vor.",
+  "mixup": "Nach 3…Lc5 greifst du mit 4.Dg4 den Bauern g7 an."
+ },
+ "d294b85b6552": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.Dg4 greift den Bauern g7 an, den keine Figur deckt."
+  },
+  "tip": "Ist der Läufer von f8 weg, schau auf den Bauern g7.",
+  "mixup": "Nach 3…Sf6 ist das Feld g4 bewacht, dort spielst du 4.d3."
+ },
+ "8c02b96acdbc": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.Sge2 deckt c3: Nach 4…Lxc3 schlägst du mit dem Springer zurück.",
+   "gain": "So bekommst du keine Doppelbauern."
+  },
+  "tip": "Wird dein Springer c3 angegriffen, deck ihn mit dem anderen Springer.",
+  "mixup": "Nach 3…Lc5 greifst du mit 4.Dg4 den Bauern g7 an."
+ },
+ "4a6aa2a50314": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.d3 deckt e4, bevor du mit f4 angreifst."
+  },
+  "tip": "Deck zuerst e4, dann stoß mit f4 vor."
+ },
+ "078642037eb0": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.d3 deckt den Läufer c4, den der Läufer e6 angreift.",
+   "gain": "Nach 4…Lxc4 5.dxc4 kontrolliert dein Bauer das Feld d5."
+  },
+  "tip": "Bietet Schwarz auf e6 den Tausch an, deck deinen Läufer mit d3."
+ },
+ "b94e601aaf70": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.Lg2 deckt e4 und bringt dich der Rochade näher."
+  },
+  "tip": "Läufer g2, Springer e2, Rochade: Das ist dein Aufbau.",
+  "mixup": "Nach 3…d5 schlägst du zuerst: 4.exd5."
+ },
+ "92da690d9d20": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.exd5 schlägt den Bauern, der e4 angreift.",
+   "gain": "Nach 4…Sxd5 greift 5.Lg2 den Springer d5 an."
+  },
+  "tip": "Greift Schwarz mit d5 an, schlag zu, bevor du Lg2 spielst.",
+  "mixup": "Nach 3…Lc5 oder 3…Sc6 spielst du gleich 4.Lg2."
+ },
+ "87cf14cba68d": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.d4 greift den Läufer c5 und den Bauern e5 an."
+  },
+  "tip": "Steht ein Läufer auf c5, gewinnt d4 oft Zeit.",
+  "mixup": "Nach 3…Sc6 schlägst du mit 4.Sxe5."
+ },
+ "b7d92ac87719": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.Sxe5 opfert den Springer nur kurz, denn du holst die Figur zurück.",
+   "gain": "Nach 4…Sxe5 gabelt 5.d4 den Läufer c5 und den Springer e5."
+  },
+  "tip": "Merk dir die Bauerngabel: d4 greift Läufer und Springer zugleich an.",
+  "mixup": "Nach 3…d6 ist e5 gut gedeckt, dort spielst du 4.d4."
  }
 }

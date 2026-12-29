@@ -5,55 +5,36 @@ Stand: 2026-12-13, Verhältnis zum Weg, Stil und Orte von Tobias freigegeben. En
 ## Idee
 Jede Eröffnung ist eine Reise. Die Landkarte ist am Anfang nur eine blaue Skizze. Mit jeder gelernten Karte fährt deine Schachfigur ein Stück weiter, und wo sie ankommt, wird der Ort farbig. Wer Italienisch gelernt hat, hat sich seine Italienkarte selbst ausgemalt.
 
-## Italienisch (Weiß, 114 Grundkarten, drei Stufen)
-| Stufe | Ort | erreicht nach |
-|---|---|---:|
-| 1 Grundzüge (18 Karten, je 5 Züge) | Venedig | 9 Karten |
-| | Portofino | 18 |
-| 2 Varianten (34 Karten, 2–3 Züge weiter) | Cinque Terre | 35 |
-| | Pisa | 52 |
-| 3 Tiefe (62 Karten, ganze Linien) | Elba | 81 |
-| | Rom | 109 |
+## Drei Stufen je Reise (Tobias, 2026-12-29, für alle 16)
+Erst kurze Linien, dann dieselben tiefer: Grundzüge, Varianten, Tiefe. Jede Stufe endet an einem Ort. Die nächste öffnet, wenn alle Karten der Stufe gesehen und 80 % zuletzt richtig waren. Bei neuen Linien spielt das Brett den bekannten Anfang vor; beim Wiederholen kommt die ganze Linie. Erreichte Orte bleiben.
 
-**Stufen (Tobias, 2026-12-29, zuerst nur hier):** Erst kurze Linien, dann dieselben tiefer. Jede Stufe endet an einem Ort. Die nächste öffnet, wenn alle Karten der Stufe gesehen und 80 % zuletzt richtig waren. Bei neuen Linien spielt das Brett den bekannten Anfang vor; beim Wiederholen kommt die ganze Linie. Erreichte Orte bleiben.
+Je Stufe: Zahl der Grundkarten, dann die Orte und nach wie vielen Karten sie erreicht sind. Grenzen je Eröffnung: `LEVELS` in `generator/config.py`.
 
-Venedig ist bei 10 neuen Karten am Tag schon am ersten Tag erreichbar. Die Karte ist frei gezeichnet: Venedig liegt in Wirklichkeit am anderen Meer, deine Reihenfolge war wichtiger.
+| Reise | 1 Grundzüge | 2 Varianten | 3 Tiefe |
+|---|---|---|---|
+| Italienische Partie (Weiß) | 18: Venedig 9, Portofino 18 | 34: Cinque Terre 35, Pisa 52 | 62: Elba 81, Rom 109 |
+| Sizilianisch: Alapin (Weiß) | 18: Trapani 9, Agrigent 18 | 36: Ragusa 36, Noto 54 | 40: Syrakus 72, Catania 90 |
+| Französisch: Vorstoß (Weiß) | 12: Lyon 12 | 25: Avignon 25, Arles 37 | 39: Marseille 55, Nizza 73 |
+| Caro-Kann: Vorstoß (Weiß) | 10: Bauerndorf 5, Alte Mühle 10 | 33: Marktstadt 27, Turnierplatz 43 | 69: Klosterbibliothek 75, Königsburg 107 |
+| London-System (Weiß) | 17: Greenwich 17 | 21: Tower Bridge 38 | 22: Big Ben 57 |
+| Damengambit (Weiß) | 21: Rosentor 21 | 24: Seerosensee 33, Heckenlabyrinth 45 | 49: Kristallgrotte 68, Damenschloss 90 |
+| Schottische Partie (Weiß) | 12: Edinburgh 6, Stirling 12 | 35: Glencoe 30, Glenfinnan 47 | 66: Eilean Donan 78, Isle of Skye 108 |
+| Wiener Partie (Weiß) | 16: Wiener Riesenrad 16 | 41: Schönbrunn 37, Dürnstein 57 | 24: Hallstatt 67, Salzburg 77 |
+| Caro-Kann-Verteidigung (Schwarz) | 23: Pilzdorf 23 | 13: Zauberwald 36 | 30: Drachenberg 50, Wolkenschloss 63 |
+| Slawische Verteidigung (Schwarz) | 22: Prag 22 | 40: Krakau 42, Hohe Tatra 62 | 27: Ljubljana 74, Bled 85 |
+| Sizilianische Verteidigung (Schwarz) | 18: Palermo 18 | 32: Cefalù 50 | 16: Taormina 57, Ätna 63 |
+| Französische Verteidigung (Schwarz) | 15: Paris 15 | 33: Rouen 32, Étretat 48 | 22: Mont-Saint-Michel 58, Saint-Malo 67 |
+| Skandinavische Verteidigung (Schwarz) | 22: Stockholm 22 | 27: Bergen 36, Geirangerfjord 49 | 25: Lofoten 60, Nordkap 71 |
+| Italienische Partie (Schwarz) | 21: Neapel 11, Capri 21 | 28: Amalfi 35, Matera 49 | 67: Alberobello 80, Polignano a Mare 111 |
+| Abgelehntes Damengambit (Schwarz) | 15: Eiswald 15 | 14: Frostdorf 29 | 23: Eispalast 50 |
+| Königsindische Verteidigung (Schwarz) | 17: Udaipur 17 | 29: Jodhpur 46 | 23: Jaipur 56, Agra 66 |
 
-## Italienisch (Schwarz, 90 Grundkarten ohne seltene)
-| Ort | erreicht nach | Etappe | Fahrzeug | frei ab Spielstärke |
-|---|---:|---:|---|---:|
-| Neapel | 8 Karten | 8 | Boot | sofort |
-| Capri | 18 | 10 | Boot | sofort |
-| Amalfi | 33 | 15 | Boot | 1000 |
-| Matera | 49 | 16 | Roller | 1000 |
-| Alberobello | 67 | 18 | Roller | 1400 |
-| Polignano a Mare | 86 | 19 | Roller | 1600 |
-
-Die Sperren kommen aus den heutigen Regeln, weil Schwarz 15 Stationen hat. Wer darunter liegt, kommt trotzdem weiter: Die Sperre öffnet sich, sobald sonst nichts Neues mehr da ist.
-
-## London-System (44 Grundkarten, 1 Station)
-| Ort | erreicht nach | Etappe |
-|---|---:|---:|
-| Greenwich | 9 Karten | 9 |
-| Tower Bridge | 25 | 16 |
-| Big Ben | 42 | 17 |
-
-Nichts ist gesperrt. London beweist die Regel für Eröffnungen mit nur einer Station: Aus einer Station werden drei Ziele.
-
-## Skandinavisch (Schwarz, 60 Grundkarten ohne seltene)
-| Ort | erreicht nach | Etappe | frei ab Spielstärke |
-|---|---:|---:|---:|
-| Stockholm | 6 Karten | 6 | sofort |
-| Bergen | 17 | 11 | sofort |
-| Geirangerfjord | 29 | 12 | sofort |
-| Lofoten | 42 | 13 | 1000 |
-| Nordkap | 57 | 15 | 1200 |
-
-Erste Schneelandschaft, im dunklen Modus mit Nordlicht über dem Wasser.
+Die Italienkarte ist frei gezeichnet: Venedig liegt in Wirklichkeit am anderen Meer, deine Reihenfolge war wichtiger. Skandinavisch ist die erste Schneelandschaft, im dunklen Modus mit Nordlicht über dem Wasser.
 
 ## Regel für alle Eröffnungen
-- Gezählt werden Grundkarten, die du einmal gesehen hast (heute „gelernt“), **ohne „Seltene Abzweigungen“**. Aufgerundet wird immer. Neue Karten kommen weiter in der Reihenfolge der Stationen.
-- Orte liegen bei festen Anteilen. Erste Etappen sind kurz, der letzte Ort liegt bei 95 %. Ohne die Ausnahme für seltene Abzweigungen wäre das Ziel bei Italienisch mit Schwarz nur mit ihnen erreichbar.
+- Gezählt werden Grundkarten, die du einmal gesehen hast. Aufgerundet wird immer. Der letzte Ort liegt bei 95 %.
+- Mit Stufen teilen sich die Orte einer Stufe deren Karten gleichmäßig (`LEVEL_PLACES`, `levelTargets` in `journey.ts`).
+- Ohne Stufen (heute keine Eröffnung) und für alte Lernstände gelten die festen Anteile unten, ohne „Seltene Abzweigungen“.
 
 | Orte | Anteile |
 |---|---|
@@ -61,8 +42,6 @@ Erste Schneelandschaft, im dunklen Modus mit Nordlicht über dem Wasser.
 | 4 | 12, 35, 63, 95 % |
 | 5 | 10, 28, 48, 70, 95 % |
 | 6 | 8, 20, 36, 54, 74, 95 % |
-
-**Warum nicht ein Ort je Station?** London hat 1 Station, Alapin 2, Italienisch Schwarz 15. Und die erste Station von Italienisch hat 29 Karten, also etwa drei Tage ohne Erfolg.
 
 ## Verhältnis zum heutigen Weg
 **Entschieden von Tobias am 2026-12-13: Die Reise ersetzt die Kreise auf der Startseite, die Stationen bleiben im Hintergrund.** Eröffnungen ohne fertige Reise zeigen weiter die Kreise.
@@ -83,10 +62,10 @@ Antippen eines Ortes zeigt, welche Varianten auf der Etappe liegen.
 | Gemeistert | farbig, goldene Krone | „Gemeistert“ |
 | Nächstes Ziel | Skizze, Schild mit goldenem Rand | „noch 9 Karten“ |
 | Später | Skizze | „noch 29 Karten“ |
-| Gesperrt | Skizze, Schloss | „ab Spielstärke 1200“ |
+| Gesperrt | Skizze, Schloss | „noch gesperrt“, darunter der Grund: Karten der Stufe davor |
 
 - „Sitzt“ und „Gemeistert“ gelten für die Karten der Etappe, mit den heutigen Regeln.
-- **Gesperrt** ist ein Ort nur, wenn die freien Stationen nicht bis zu ihm reichen. Die heutige Sperre bleibt, auch dass sie sich von selbst öffnet, wenn sonst nichts Neues mehr da ist.
+- **Gesperrt** ist ein Ort, wenn seine Stufe noch zu ist. Sie öffnet nur durch die Karten der Stufe davor, nicht von selbst.
 - **Erreicht bleibt erreicht.** Auch wenn neue Karten dazukommen, du Varianten änderst oder etwas vergisst. Es gibt keine Frist und keinen Verlust.
 - Bronze, Silber und Gold für die ganze Eröffnung bleiben. Bronze braucht weiter alle Karten, Rom nur 95 %.
 

@@ -794,5 +794,132 @@
    "gain": "Nach 7.Sa4 schlägst du mit 7…Sxe4 den Bauern e4."
   },
   "tip": "Greift dein b-Bauer den Springer c3 an, verliert der Bauer e4 seinen Beschützer."
+ },
+ "df51eb104ead": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…dxc4 nimmt den Bauern c4, den Weiß gerade nicht deckt.",
+   "gain": "Nach 5.e3 oder 5.e4 hältst du ihn mit 5…b5."
+  },
+  "tip": "Geht der Läufer nach g5 und e3 fehlt noch, nimm den Bauern c4.",
+  "mixup": "Nach 4.e3 ist c4 gedeckt, dort spielst du 4…e6."
+ },
+ "0d0bb1cfddf5": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…e6 stützt d5 und macht dem Läufer f8 den Weg frei."
+  },
+  "tip": "Deckt Weiß c4 mit e3, bau fest auf: e6, dann Sbd7.",
+  "mixup": "Nach 4.Lg5 oder 4.Lf4 nimmst du mit 4…dxc4 den Bauern."
+ },
+ "f69e59a52ba4": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…dxc4 schlägt den ungedeckten Bauern c4.",
+   "gain": "Nach 5.e3 oder 5.e4 hältst du ihn mit 5…b5."
+  },
+  "tip": "Nimm c4, wenn du den Bauern mit b5 halten kannst.",
+  "mixup": "Nach 4.e3 ist c4 gedeckt, dort spielst du 4…e6."
+ },
+ "f1bf1e025d2c": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…cxd5 schlägt zurück und hält deinen Bauern in der Mitte.",
+   "gain": "Dein Springer bekommt das Feld c6."
+  },
+  "tip": "Schlag mit dem c-Bauern zurück: So wird das Feld c6 frei.",
+  "mixup": "Tauscht Weiß nicht und spielt 4.Sf3, kommt 4…e6."
+ },
+ "d286bf75e073": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Lf5 bringt den Läufer heraus, bevor e6 ihn einsperrt."
+  },
+  "tip": "Erst der Läufer nach f5, dann der Bauer nach e6.",
+  "mixup": "Nach 4.Lg5 oder 4.Lf4 nimmst du den Bauern: 4…dxc4."
+ },
+ "38b250652780": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…dxc4 schlägt den Bauern c4, den keine weiße Figur deckt.",
+   "gain": "Nach 5.e3 hältst du ihn mit 5…b5."
+  },
+  "tip": "Ist c4 ungedeckt, nimm ihn und stütz ihn mit b5.",
+  "mixup": "Nach 4.e3 ist c4 gedeckt, dort spielst du 4…Lf5."
+ },
+ "dc629ea8b7f9": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…dxc4 nimmt den Bauern c4, denn der Läufer f1 ist noch eingesperrt.",
+   "gain": "Nach 5.e3 hältst du ihn mit 5…b5."
+  },
+  "tip": "Läufer auf f4, aber noch kein Bauer auf e3: Dann nimm c4.",
+  "mixup": "Nach 4.e3 ist c4 gedeckt, dort spielst du 4…Lf5."
+ },
+ "1f94d813281c": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Lf5 entwickelt den Läufer, bevor e6 ihm den Weg versperrt."
+  },
+  "tip": "Der Bauer steht auf c6 statt e6, also darf der Läufer c8 heraus.",
+  "mixup": "Nach 4.cxd5 schlägst du zuerst zurück: 4…cxd5."
+ },
+ "a9d6311240c5": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…cxd5 schlägt zurück und macht c6 für deinen Springer frei."
+  },
+  "tip": "Erst zurückschlagen, dann den Springer nach c6.",
+  "mixup": "Nach 4.Sf3 oder 4.c5 spielst du 4…Lf5."
+ },
+ "8964923539c8": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Sf6 entwickelt den Springer und deckt d5 zusätzlich."
+  },
+  "tip": "Greift der Springer c3 deinen Bauern d5 an, deck ihn mit Sf6.",
+  "mixup": "Nach 4.Lf4 kommt zuerst 4…Sc6."
+ },
+ "5e276d958c56": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Sc6 entwickelt den Springer und greift d4 an."
+  },
+  "tip": "Nach dem Tausch auf d5 gehören deine Springer nach c6 und f6.",
+  "mixup": "Nach 4.Sc3 kommt zuerst 4…Sf6."
+ },
+ "12859641d91d": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…e5 greift den Bauern d4 an, der c5 stützt.",
+   "gain": "Nach 5.dxe5 greift 5…Sg4 den Bauern e5 an."
+  },
+  "tip": "Rückt Weiß nach c5 vor, schlag in der Mitte zu.",
+  "mixup": "Nach 4.Sf3 ist e5 bewacht, dort spielst du 4…b6."
+ },
+ "9dea9e2621a9": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…b6 greift den vorgerückten Bauern c5 an.",
+   "gain": "Stützt Weiß ihn mit 5.b4, greifst du mit 5…a5 weiter an."
+  },
+  "tip": "Greif einen vorgerückten Bauern von der Seite an: b6, dann a5.",
+  "mixup": "Nach 4.Sc3 stößt du mit 4…e5 vor."
+ },
+ "d0abe4d97f3c": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…e6 stützt d5 und öffnet dem Läufer f8 den Weg."
+  },
+  "tip": "Der Springer c3 drückt auf d5: Halt den Bauern mit e6 fest.",
+  "mixup": "Nach 4.Lg5 oder 4.Lf4 nimmst du mit 4…dxc4 den Bauern."
+ },
+ "c11b5858417f": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Lf5 entwickelt den Läufer, bevor du e6 spielst."
+  },
+  "tip": "Lässt Weiß dir Zeit, bring zuerst den Läufer c8 heraus.",
+  "mixup": "Nach 4.Lg5 oder 4.Lf4 nimmst du mit 4…dxc4 den Bauern."
  }
 }

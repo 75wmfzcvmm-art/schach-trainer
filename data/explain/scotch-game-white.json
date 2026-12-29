@@ -1140,5 +1140,66 @@
   },
   "mixup": "Steht der schwarze Läufer auf e7 und der andere noch auf c8, ist 7.Dxg7 richtig. Spielst du 7.Dxg7 hier, kommt 7…Lxg7! und du verlierst die Dame.",
   "tip": "Mit Ld2 räumst du c1 frei: Dann kann die lange Rochade bald kommen."
+ },
+ "9531bd6eefcc": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Le3 deckt den Springer d4, den Läufer c5 und Springer c6 angreifen.",
+   "gain": "Schlägt dein Springer danach auf c6, greift der Läufer e3 den Läufer c5 an."
+  },
+  "tip": "Zähl Angreifer und Verteidiger auf d4, bevor du ziehst.",
+  "mixup": "Nach 4…Sf6 tauschst du mit 5.Sxc6."
+ },
+ "5952faf40284": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Sc3 entwickelt den Springer und deckt e4."
+  },
+  "tip": "Halt die Spannung in der Mitte und bring erst die Figuren heraus.",
+  "mixup": "Nach 4…a6 tauschst du mit 5.Lxc6+."
+ },
+ "a5965c1d109b": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Dxd4 holt die Figur zurück und stellt die Dame in die Mitte.",
+   "gain": "Der Springer c6 ist weg und kann sie dort nicht mehr angreifen."
+  },
+  "tip": "Ist der Springer c6 getauscht, darf die Dame auf d4 stehen.",
+  "mixup": "Nach 4…Lc5 deckst du den Springer mit 5.Le3."
+ },
+ "8a9424fa5571": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Lxc6+ tauscht den Springer, der e5 deckt.",
+   "gain": "Nach 5…bxc6 gewinnst du mit 6.dxe5 einen Bauern."
+  },
+  "tip": "Nimm den Verteidiger weg, dann fällt der Bauer.",
+  "mixup": "Nach 4…Ld7 entwickelst du 5.Sc3."
+ },
+ "f7a632cf8d8e": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Sxc6 tauscht die Springer und bereitet e5 vor.",
+   "gain": "Nach 5…bxc6 greift 6.e5 den Springer f6 an."
+  },
+  "tip": "Erst auf c6 tauschen, dann den Springer mit e5 jagen.",
+  "mixup": "Nach 4…Lc5 deckst du den Springer mit 5.Le3."
+ },
+ "9d44e3a80257": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Lc4 entwickelt den Läufer und zielt auf f7.",
+   "threat": "Danach drohst du 6.Dd5 mit Angriff auf f7 und den Springer e4."
+  },
+  "tip": "Läufer c4 und Dame d5 greifen zusammen f7 an.",
+  "mixup": "Nach 4…Sxe5 schlägst du mit 5.Sxe5."
+ },
+ "546d79b9341b": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Sxd4 schlägt zurück und greift den gefesselten Springer c6 noch einmal an."
+  },
+  "tip": "Greif eine gefesselte Figur mit einer zweiten Figur an.",
+  "mixup": "Nach 4…Ld7 entwickelst du 5.Sc3."
  }
 }

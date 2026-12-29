@@ -1263,5 +1263,136 @@
   },
   "mixup": "Steht der weiße Springer schon auf c3 und dein Bauer auf d6, ist Lg4 richtig, nicht Se7.",
   "tip": "Über e7 nach g6: Der Springer deckt d5 und hilft später am Königsflügel."
+ },
+ "5d99cf2c3e07": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…0-0 bringt den König in Sicherheit, und der Turm f8 deckt den Bauern f7.",
+   "gain": "Schlägt Weiß zweimal auf f7, gibt er Läufer und Springer für Turm und Bauer."
+  },
+  "tip": "Greifen Läufer und Springer f7 an, deck das Feld mit der Rochade.",
+  "mixup": "Nach 5.0-0 ist f7 nicht doppelt angegriffen, dort spielst du 5…d6."
+ },
+ "9c31efda873b": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…d6 deckt den Bauern e5 und öffnet dem Läufer c8 den Weg."
+  },
+  "tip": "Deck e5 mit d6, dann hat auch dein Läufer c8 freie Bahn.",
+  "mixup": "Nach 5.Sg5 ist f7 doppelt angegriffen, dort rochierst du."
+ },
+ "93cf08ab948f": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…h6 greift den Läufer g5 an: Er muss tauschen oder zurückgehen.",
+   "gain": "Nach 6.Lxf6 Dxf6 steht deine Dame gut, und du hast beide Läufer."
+  },
+  "tip": "Fesselt ein Läufer deinen Springer, frag ihn mit h6, was er will.",
+  "mixup": "Zieht Weiß stattdessen 5.Sg5, rochierst du."
+ },
+ "214e3bb5eca2": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…d6 deckt e5 und macht dem Läufer c8 Platz."
+  },
+  "tip": "Droht nichts, bau in Ruhe auf: d6, dann h6 und Rochade.",
+  "mixup": "Nach 5.Lg5 fragst du den Läufer zuerst mit 5…h6."
+ },
+ "e9b7d6ab3eca": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…d6 sichert den Bauern e5, bevor Weiß mit d4 die Mitte angreift."
+  },
+  "tip": "Bereitet Weiß mit c3 den Zug d4 vor, stütz e5 mit d6.",
+  "mixup": "Nach 5.Sg5 rochierst du sofort, denn f7 ist doppelt angegriffen."
+ },
+ "8992bece1f44": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…d6 stützt den Bauern e5 und gibt dem Läufer c8 freie Bahn."
+  },
+  "tip": "Weiß spielt ruhig mit d3, also baust du ruhig mit d6 auf.",
+  "mixup": "Nach 5.d4 schlägst du dagegen mit 5…exd4."
+ },
+ "76b64df29582": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…d6 deckt e5. Jetzt kann der Läufer c8 nach g4 oder e6."
+  },
+  "tip": "Hat Weiß e4 mit d3 gedeckt, bau mit d6 ruhig weiter.",
+  "mixup": "Nach 5.d4 schlägst du mit 5…Lxd4, nach 5.c3 mit 5…Sxe4."
+ },
+ "754ff2603fff": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…d6 deckt e5 und hält deine Mitte zusammen."
+  },
+  "tip": "Erst e5 sichern, dann den Läufer c8 entwickeln.",
+  "mixup": "Nach 5.d4 schlägst du mit 5…Lxd4."
+ },
+ "5ca9796a1398": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…Lxd4 schlägt den Bauern d4. Nach 6.Sxd4 Sxd4 hast du einen Bauern mehr."
+  },
+  "tip": "Bietet Weiß d4 als Opfer an, nimm mit dem Läufer.",
+  "mixup": "Nach 5.c3 schlägst du den Bauern e4: 5…Sxe4."
+ },
+ "7c7c1e630c7a": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…d6 deckt e5 und öffnet die Diagonale des Läufers c8."
+  },
+  "tip": "In ruhigen Stellungen zuerst e5 decken, dann weiter entwickeln.",
+  "mixup": "Nach 5.Sg5 rochierst du, denn f7 ist doppelt angegriffen."
+ },
+ "f47b8cbff8cf": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…d6 deckt e5. Danach ist der Läufer c8 an der Reihe."
+  },
+  "tip": "Rochiert Weiß ruhig, antworte ruhig: Der Bauer d6 hält e5.",
+  "mixup": "Nach 5.Sg5 rochierst du, denn f7 ist doppelt angegriffen."
+ },
+ "35b5b758f73a": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…d6 deckt e5 und nutzt, dass 5.h3 nichts angreift."
+  },
+  "tip": "Greift Weiß nichts an, stärk deine Mitte.",
+  "mixup": "Nach 5.Sg5 rochierst du, denn f7 ist doppelt angegriffen."
+ },
+ "cb43ec124d17": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…La5 rettet den Läufer vor dem Bauern c3, und du bleibst einen Bauern vorn.",
+   "gain": "Nach 6.d4 ist der Bauer c3 an den König e1 gefesselt."
+  },
+  "tip": "Greift c3 deinen Läufer b4 an, geh nach a5 und behalt c3 im Blick."
+ },
+ "433eafd85c90": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…Sxe4 schlägt den Bauern e4, den keine weiße Figur deckt."
+  },
+  "tip": "Schau nach jedem Zug, ob e4 noch gedeckt ist.",
+  "mixup": "Nach 5.Te1 ist e4 gedeckt, dort rochierst du."
+ },
+ "2b017ed97c74": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…exd4 schlägt den Bauern, der e5 und deinen Läufer c5 angreift.",
+   "gain": "Nach 6.cxd4 gibst du mit 6…Lb4+ Schach."
+  },
+  "tip": "Greift d4 zwei Sachen an, schlag den Bauern weg.",
+  "mixup": "Nach 5.d3 greift nichts an, dort spielst du 5…d6."
+ },
+ "2a69e95044a7": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…0-0 bringt deinen König aus der Mitte, bevor sie sich öffnet."
+  },
+  "tip": "Deckt Weiß e4 mit dem Turm, nutz die Zeit für deine Rochade.",
+  "mixup": "Spielt Weiß 5.c3 statt 5.Te1, ist e4 ungedeckt und du nimmst ihn."
  }
 }

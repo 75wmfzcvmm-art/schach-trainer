@@ -685,5 +685,95 @@
    "gain": "Nach 8.Se4 kommt 8…Dd8 – das bringt die Dame in Sicherheit."
   },
   "tip": "Bleib mit dem Läufer auf der Linie nach f3 – auch wenn Le2 gerade dazwischen steht."
+ },
+ "9abc45fbc9b1": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Sc6 entwickelt den Springer und macht den Weg für die lange Rochade frei.",
+   "gain": "Nach 5.0-0 rochierst du gleich mit 5…0-0-0."
+  },
+  "tip": "Läufer g4, Springer c6, lange Rochade: So bist du schnell fertig.",
+  "mixup": "Nach 4.Sc3 ist deine Dame angegriffen, dort ziehst du 4…De6+."
+ },
+ "2b7e382d6b89": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Sc6 greift den Bauern d4 ein zweites Mal an."
+  },
+  "tip": "Greif d4 mit Bauer und Springer an.",
+  "mixup": "Nach 4.Sf3 spielst du zuerst 4…e6."
+ },
+ "d2b904eb5dc0": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…e6 stützt d5, und der Läufer f8 deckt jetzt den Bauern c5."
+  },
+  "tip": "Der Läufer c8 steht schon draußen, jetzt darf der Bauer nach e6.",
+  "mixup": "Nach 4.c3 spielst du zuerst 4…Sc6."
+ },
+ "7224b0299cfd": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Lg4 bringt den Läufer heraus und fesselt den Springer f3 an die Dame d1."
+  },
+  "tip": "Bring den Läufer c8 heraus, bevor du e6 spielst."
+ },
+ "1854831b3833": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…f5 greift den Springer e4 an, und er muss wieder ziehen.",
+   "gain": "Deine Bauern e5 und f5 nehmen viel Raum in der Mitte."
+  },
+  "tip": "Steht ein Springer allein auf e4, vertreib ihn mit dem f-Bauern.",
+  "mixup": "Nach 4.d3 entwickelst du mit 4…Sf6."
+ },
+ "f11eda5c8dd0": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…e5 greift den Springer f4 an: Er muss zum vierten Mal ziehen.",
+   "gain": "Deine Bauern d4 und e5 beherrschen die Mitte."
+  },
+  "tip": "Jag einen frühen Springer mit Bauern: So gewinnst du Zeit."
+ },
+ "42fcf2b874d5": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Sf6 entwickelt den Springer und kontrolliert e4 und d5."
+  },
+  "tip": "Die Dame a5 steht gut: Jetzt kommen die leichten Figuren.",
+  "mixup": "Nach 4.d3 spielst du 4…g6."
+ },
+ "5c23db834004": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Sf6 entwickelt den Springer und bremst den Bauernzug nach d5."
+  },
+  "tip": "Nach Da5 immer erst entwickeln: Springer f6, dann c6.",
+  "mixup": "Nach 4.d3 spielst du 4…g6."
+ },
+ "9f0461a7a91a": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…g6 macht dem Läufer f8 den Weg frei, nach g7 oder h6."
+  },
+  "tip": "Spielt Weiß zurückhaltend d3, bring den Läufer über g6 ins Spiel.",
+  "mixup": "Nach 4.d4 oder 4.Sf3 spielst du 4…Sf6."
+ },
+ "e631458796ba": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Sf6 entwickelt den Springer und kontrolliert d5."
+  },
+  "tip": "Zielt der Läufer c4 auf f7, entwickle zügig und spiel dann c6.",
+  "mixup": "Nach 4.d3 spielst du 4…g6."
+ },
+ "6675534479d9": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…De6+ zieht die angegriffene Dame mit Schach weg.",
+   "gain": "Nach 5.Le2 Lxf3 muss Weiß 6.gxf3 spielen und hat Doppelbauern."
+  },
+  "tip": "Muss die Dame ziehen, such zuerst nach einem Schach.",
+  "mixup": "Nach 4.Le2 ist die Dame nicht angegriffen, dort spielst du 4…Sc6."
  }
 }

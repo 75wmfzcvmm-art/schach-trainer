@@ -18,29 +18,30 @@ def load(slug):
 
 
 def test_published_levels_are_complete_and_stable():
-    for slug, own in config.LEVEL_OWN_MOVES.items():
+    for slug in config.LEVELS:
         pack = load(slug)
         assert check_pack(pack) == []
         assert add_levels(pack, OPENINGS) == pack, f"{slug}: erneut `explain` laufen lassen"
         level = {c["id"]: c["level"] for c in pack["cards"]}
         assert all(level[c["id"]] == level[c["baseId"]] for c in pack["cards"] if c["baseId"])
         first = [c for c in pack["cards"] if c["level"] == 1 and not c["baseId"]]
-        assert any(c["type"] == "trap_punish" for c in first)
+        traps = any(c["type"] == "trap_punish" and not c["baseId"] for c in pack["cards"])
+        assert any(c["type"] == "trap_punish" for c in first) == traps
         assert all(c.get("tip") and c.get("explainParts") for c in first)
 
 
-def test_other_openings_stay_unchanged():
+def test_every_published_opening_has_levels():
+    assert {p.stem for p in PACKS.glob("*.json")} - {"index"} == set(config.LEVELS)
+
+
+def test_openings_without_levels_stay_unchanged(monkeypatch):
+    monkeypatch.setattr(config, "LEVELS", {})
     pack = load("london-system-white")
     assert add_levels(pack, OPENINGS) is pack
 
 
-def test_black_short_line_keeps_the_first_white_move(monkeypatch):
-    monkeypatch.setitem(config.LEVEL_OWN_MOVES, "caro-kann-defense-black", 3)
-    pack = load("caro-kann-defense-black")
-    old = {c["id"] for c in pack["cards"]}
-    out = add_levels(pack, OPENINGS)
-    fresh = [c for c in out["cards"] if c["id"] not in old]
-    assert fresh and check_pack({**out, "cards": out["cards"]}) == []
-    for c in fresh:
-        assert c["setupMove"] and len(c["solution"]) == 5 and c["fen"] == chess.STARTING_FEN
-        assert c["id"] == line_id([c["setupMove"]] + c["solution"])
+def test_black_short_lines_keep_the_first_white_move():
+    for c in load("caro-kann-defense-black")["cards"]:
+        if c["type"] == "line" and c["level"] == 1:
+            assert c["setupMove"] and len(c["solution"]) <= 7 and c["fen"] == chess.STARTING_FEN
+            assert c["id"] == line_id([c["setupMove"]] + c["solution"])

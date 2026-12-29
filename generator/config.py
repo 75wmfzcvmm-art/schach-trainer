@@ -6,11 +6,16 @@ UNIQUE_BEST_CP = 100           # „geht nicht“ und Meine Fehler: Bestzug eind
 MIN_OWN_MOVES = 2
 MAX_OWN_MOVES = 6
 MAX_LINE_OWN_MOVES = 10        # Linien bis Zug 10
-# Stufen einer Reise: so viele eigene Züge haben die kurzen Linien der Stufe 1 (fehlt ein Eintrag: keine Stufen)
-LEVEL_OWN_MOVES = {"italian-game-white": 5}
-LEVEL_LINE_STEP = 2            # Stufe 2: Linien bis so viele Züge weiter
-LEVEL_1_END = 6                # Fallen und Kombinationen: letzter eigener Zug höchstens hier
-LEVEL_2_END = 8
+# Stufen einer Reise (fehlt ein Eintrag: keine Stufen): (eigene Züge der kurzen Linien in Stufe 1, so viele Züge weiter reicht Stufe 2).
+# Gewählt je Eröffnung, damit Stufe 1 höchstens zwei Dutzend Karten hat. Fallen und Kombinationen dürfen je einen Zug später enden.
+LEVELS = {
+    "italian-game-white": (5, 2), "italian-game-black": (5, 1), "london-system-white": (4, 1),
+    "scandinavian-defense-black": (4, 2), "sicilian-defense-alapin-variation-white": (4, 2), "sicilian-defense-black": (3, 2),
+    "french-defense-advance-variation-white": (5, 2), "french-defense-black": (3, 2),
+    "caro-kann-defense-advance-variation-white": (5, 3), "caro-kann-defense-black": (4, 1),
+    "queens-gambit-white": (4, 1), "queens-gambit-declined-black": (4, 1), "scotch-game-white": (5, 3),
+    "vienna-game-white": (4, 2), "slav-defense-black": (4, 2), "kings-indian-defense-black": (5, 2),
+}
 MIN_MISTAKE_OWN_MOVES = 1
 MAX_MISTAKE_OWN_MOVES = 3
 MOVE_SHARE_MIN = 0.03

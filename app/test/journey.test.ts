@@ -63,23 +63,25 @@ describe("journeyProgress states", () => {
   const order = () => journeyProgress(cards, new Map(), s, slug, 3).order;
 
   test("counts learned base cards and reaches places", () => {
-    const states = new Map(order().slice(0, 10).map(id => [id, state(1)]));
+    const states = new Map(order().slice(0, 20).map(id => [id, state(1)]));
     const p = journeyProgress(cards, states, s, slug, 3);
-    expect(p.seen).toBe(10);
+    expect(p.seen).toBe(20);
     expect(p.reached).toBe(1);
-    expect(p.places.map(x => x.status)).toEqual(["learned", "next", "later"]);
-    expect(p.toNext).toBe(15);
+    expect(p.places.map(x => x.status)).toEqual(["learned", "next", "locked"]);
+    expect(p.toNext).toBe(p.places[1].at - 20);
   });
 
   test("a place is mastered when all its cards are mastered", () => {
-    const states = new Map(order().map((id, i) => [id, state(i < 9 ? MASTERED_STABILITY_DAYS : 1)]));
+    const first = journeyProgress(cards, new Map(), s, slug, 3).places[0].at;
+    const states = new Map(order().map((id, i) => [id, state(i < first ? MASTERED_STABILITY_DAYS : 1)]));
     expect(journeyProgress(cards, states, s, slug, 3).places[0].status).toBe("mastered");
   });
 
   test("reached stays reached when cards are forgotten", () => {
     const p = journeyProgress(cards, new Map(), s, slug, 3, 2);
     expect(p.reached).toBe(2);
-    expect(p.places.map(x => x.status)).toEqual(["learned", "learned", "next"]);
+    // Der dritte Ort gehört zur Stufe „Tiefe“ und ist ohne Lernstand noch zu.
+    expect(p.places.map(x => x.status)).toEqual(["learned", "learned", "locked"]);
   });
 
   test("a place behind a locked station is locked until enough cards of the station before it sit", () => {

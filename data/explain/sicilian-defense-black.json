@@ -550,5 +550,103 @@
   },
   "mixup": "Steht der weiße Springer auf c3 statt auf b1 und dein Bauer auf h7 statt auf h6, ist dort 5…Ld7 richtig. Spielst du hier statt 6…Sxe4 den Läuferzug nach d7, ist nach 7.Te1 dein Vorteil weg.",
   "tip": "Ist der Springer g5 vertrieben, steht e4 ohne Schutz: Nimm ihn."
+ },
+ "e4f7421b2496": {
+  "move": "c7c5",
+  "parts": {
+   "why": "3…Sf6 entwickelt den Springer und greift den Bauern e4 an."
+  },
+  "tip": "Mit d6 im Rücken darf der Springer nach f6: Kommt e5, schlägst du.",
+  "mixup": "Nach 3.Lb5+ musst du zuerst das Schach abwehren: 3…Ld7."
+ },
+ "96015c501787": {
+  "move": "c7c5",
+  "parts": {
+   "why": "3…Sf6 entwickelt den Springer und setzt e4 unter Druck."
+  },
+  "tip": "Der Springer gehört nach f6, sobald d6 steht.",
+  "mixup": "Nach 3.d4 schlägst du zuerst: 3…cxd4."
+ },
+ "84dde85479e4": {
+  "move": "c7c5",
+  "parts": {
+   "why": "3…Sf6 greift e4 an. Mit Sc3 kann Weiß nicht decken, dort steht ein Bauer."
+  },
+  "tip": "Steht ein weißer Bauer auf c3, greif sofort e4 an.",
+  "mixup": "Nach 3.d4 schlägst du zuerst: 3…cxd4."
+ },
+ "13f569ae3470": {
+  "move": "c7c5",
+  "parts": {
+   "why": "3…Sc6 entwickelt den Springer und kontrolliert d4."
+  },
+  "tip": "Erst e6 gegen den Läufer c4, dann der Springer nach c6.",
+  "mixup": "Nach 3.d4 schlägst du zuerst: 3…cxd4."
+ },
+ "16b842e012ed": {
+  "move": "c7c5",
+  "parts": {
+   "why": "3…Sc6 entwickelt den Springer und kontrolliert d4 und e5."
+  },
+  "tip": "Steht e6 dem Läufer c4 im Weg, entwickle in Ruhe weiter.",
+  "mixup": "Nach 3.d4 schlägst du zuerst: 3…cxd4."
+ },
+ "8379d7e75179": {
+  "move": "c7c5",
+  "parts": {
+   "why": "3…Sc6 entwickelt den Springer und greift die Dame d4 an."
+  },
+  "tip": "Kommt die Dame früh heraus, greif sie mit einer Figur an.",
+  "mixup": "Nach 3.c3 nimmst du den Bauern: 3…dxc3."
+ },
+ "83c6868b8476": {
+  "move": "c7c5",
+  "parts": {
+   "why": "3…e5 kontrolliert d4, damit Weiß die Mitte nicht leicht öffnet."
+  },
+  "tip": "c5, e5 und Sc6 halten zusammen das Feld d4.",
+  "mixup": "Nach 3.Lc4 spielst du 3…e6, nach 3.f4 den Zug 3…g6."
+ },
+ "1d5c58ba0881": {
+  "move": "c7c5",
+  "parts": {
+   "why": "3…e6 nimmt dem Läufer c4 die Sicht auf f7 und bereitet d5 vor."
+  },
+  "tip": "Zielt ein Läufer auf f7, stell ihm den Bauern e6 in den Weg.",
+  "mixup": "Nach 3.Sf3 spielst du 3…e5."
+ },
+ "fc3ce21cf1bf": {
+  "move": "c7c5",
+  "parts": {
+   "why": "3…cxd4 tauscht deinen c-Bauern gegen einen Bauern aus der Mitte."
+  },
+  "tip": "Dein c-Bauer gegen den d-Bauern: Diesen Tausch willst du.",
+  "mixup": "Nach 3.Sc3 oder 3.Lc4 spielst du 3…Sf6."
+ },
+ "b50ea1fe86a4": {
+  "move": "c7c5",
+  "parts": {
+   "why": "3…Ld7 blockt das Schach und bietet den Läufertausch an."
+  },
+  "tip": "Block ein Läuferschach mit dem Läufer und entwickle dich dabei.",
+  "mixup": "Ohne Schach, etwa nach 3.Lc4, spielst du 3…Sf6."
+ },
+ "9a4b0d82f1c9": {
+  "move": "c7c5",
+  "parts": {
+   "why": "3…cxd4 schlägt den Bauern aus der Mitte.",
+   "gain": "Nach 4.Dxd4 greifst du die Dame mit 4…Sc6 an."
+  },
+  "tip": "Kommt d4, schlag mit dem c-Bauern.",
+  "mixup": "Nach 3.Sf3 oder 3.Sc3 spielst du 3…Sc6."
+ },
+ "d0cabb87de52": {
+  "move": "c7c5",
+  "parts": {
+   "why": "3…dxc3 nimmt den angebotenen Bauern.",
+   "gain": "Weiß entwickelt sich schnell, aber du hast einen Bauern mehr."
+  },
+  "tip": "Nimm das Opfer an und entwickle danach zügig.",
+  "mixup": "Nach 3.Dxd4 greifst du die Dame mit 3…Sc6 an."
  }
 }

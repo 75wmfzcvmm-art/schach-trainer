@@ -30,8 +30,11 @@ test("the guide walks through every page step by step and stays away afterwards"
     await expect(guide(page).getByRole("button", { name: "Anleitung überspringen" })).toBeVisible();
     const hole = page.locator(".anleitung__hole");
     if (await hole.count()) {
-      const h = (await hole.boundingBox())!;
-      expect(h.y + h.height <= card.y + 1 || card.y + card.height <= h.y + 1, `Schritt ${i} verdeckt`).toBe(true);
+      // Karte und Stelle rücken nacheinander an ihren Platz: gemessen wird, wo sie stehen bleiben
+      await expect.poll(async () => {
+        const c = (await guide(page).boundingBox())!, h = (await hole.boundingBox())!;
+        return h.y + h.height <= c.y + 1 || c.y + c.height <= h.y + 1;
+      }, { message: `Schritt ${i} verdeckt`, timeout: 3000 }).toBe(true);
     }
     await guide(page).getByRole("button", { name: i === total ? "Fertig" : "Weiter" }).click();
   }

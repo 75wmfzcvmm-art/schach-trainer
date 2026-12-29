@@ -65,7 +65,7 @@ export function journeyProgress(cards: Card[], real: Map<string, CardState>, s: 
   const seen = order.filter(id => states.has(id)).length;
   const byLevel = route.length === 3 && route.every(x => x.st.level && x.st.baseIds.length > 1) ? levelTargets(route.map(x => x.st.baseIds.length), placeCount) : null;
   const targets = byLevel?.map(x => x.at) ?? placeTargets(total, placeCount);
-  const reached = Math.max(Math.min(remembered, placeCount), targets.filter(t => seen >= t).length, byLevel ? reachedBefore(route[0].st.baseIds, order, real, placeCount) : 0);
+  const reached = Math.max(Math.min(remembered, placeCount), targets.filter(t => seen >= t).length, byLevel ? reachedBefore(route[0].st.baseIds, cards, real, s, entry, placeCount) : 0);
   const variationOf = new Map(cards.map(c => [c.id, c.variation]));
 
   const places = targets.map((at, i): JourneyPlace => {
@@ -80,14 +80,17 @@ export function journeyProgress(cards: Card[], real: Map<string, CardState>, s: 
 }
 
 /**
- * Wer schon vor den Stufen gelernt hat, behält seine Orte: Zählung wie früher, ohne die kurzen Linien.
+ * Wer schon vor den Stufen gelernt hat, behält seine Orte: Zählung wie früher (Stationen nach Varianten), ohne die kurzen Linien.
  * Zu erkennen an geübten Karten späterer Stufen, obwohl in Stufe 1 noch welche fehlen.
  */
-function reachedBefore(first: string[], order: string[], real: Map<string, CardState>, placeCount: number): number {
+function reachedBefore(first: string[], cards: Card[], real: Map<string, CardState>, s: Settings, entry: string, placeCount: number): number {
   const missing = new Set(first.filter(id => !real.has(id)));
-  const old = order.filter(id => !missing.has(id));
+  const early = new Set(first);
+  if (!missing.size || !cards.some(c => !early.has(c.id) && !c.baseId && c.type !== "motif" && real.has(c.id))) return 0;
+  const before = cards.filter(c => !missing.has(c.id)).map(({ level: _, ...c }): Card => c);
+  const old = buildStations(before, entry, s).filter(st => st.name !== RARE).flatMap(st => st.baseIds);
   const seen = old.filter(id => real.has(id)).length;
-  return missing.size && seen > first.length - missing.size ? placeTargets(old.length, placeCount).filter(t => seen >= t).length : 0;
+  return old.length ? placeTargets(old.length, placeCount).filter(t => seen >= t).length : 0;
 }
 
 function statusOf(i: number, ids: string[], states: Map<string, CardState>, reached: number, locked: boolean): PlaceStatus {

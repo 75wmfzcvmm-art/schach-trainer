@@ -602,5 +602,109 @@
    "gain": "Nach 8.Dxa6 schlägst du mit 8…Sxa6 zurück."
   },
   "tip": "Biete mit Da6 den Damentausch an: Ohne Damen wird der Angriff von Weiß zahm."
+ },
+ "75949d570ae8": {
+  "move": "c7c6",
+  "parts": {
+   "why": "4…e6 stützt d5 und öffnet dem Läufer f8 den Weg."
+  },
+  "tip": "Erst den Läufer nach f5, dann e6: Sonst sperrst du ihn ein.",
+  "mixup": "Nach 4.Ld3 tauschst du: 4…Lxd3."
+ },
+ "59bcddb50569": {
+  "move": "c7c6",
+  "parts": {
+   "why": "4…Sc6 entwickelt den Springer und greift den Bauern d4 an."
+  },
+  "tip": "Nach dem Tausch auf d5 drückt dein Springer von c6 auf d4.",
+  "mixup": "Nach 4.c4 spielst du 4…Sf6, nach 4.Lb5+ den Zug 4…Ld7."
+ },
+ "43c19f53a1c1": {
+  "move": "c7c6",
+  "parts": {
+   "why": "4…Lf5 entwickelt den Läufer und greift den Springer e4 an.",
+   "gain": "Nach 5.Sg3 weicht er mit 5…Lg6 aus."
+  },
+  "tip": "Bring den Läufer c8 heraus, bevor du e6 spielst."
+ },
+ "514971d0c6bf": {
+  "move": "c7c6",
+  "parts": {
+   "why": "4…Sc6 entwickelt den Springer und drückt auf d4."
+  },
+  "tip": "Springer c6, dann Läufer g4: So setzt du d4 unter Druck.",
+  "mixup": "Nach 4.Lb5+ blockst du mit 4…Ld7, nach 4.Sc3 spielst du 4…Sf6."
+ },
+ "ecda9db18810": {
+  "move": "c7c6",
+  "parts": {
+   "why": "4…Sf6 entwickelt den Springer und deckt d5 gegen den Springer c3."
+  },
+  "tip": "Greift ein Springer d5 an, stell deinen zur Deckung nach f6.",
+  "mixup": "Nach 4.d4 spielst du 4…Sc6."
+ },
+ "6a6b0ba56ce9": {
+  "move": "c7c6",
+  "parts": {
+   "why": "4…Lxf3 tauscht den angegriffenen Läufer gegen den Springer f3."
+  },
+  "tip": "Fragt h3 deinen Läufer, nimm den Springer und spiel danach e6.",
+  "mixup": "Nach 4.Le2 greift nichts den Läufer an, dort spielst du 4…e6."
+ },
+ "2678107b0527": {
+  "move": "c7c6",
+  "parts": {
+   "why": "4…Sc6 entwickelt den Springer und kontrolliert d4 und e5."
+  },
+  "tip": "Weiß hat den Läufer zweimal gezogen: Nutz die Zeit zum Entwickeln."
+ },
+ "19dd6f0777cd": {
+  "move": "c7c6",
+  "parts": {
+   "why": "4…Sc6 blockt das Schach und entwickelt den Springer.",
+   "gain": "Nach 5.Lxc6+ bxc6 stützt der neue c-Bauer deinen Bauern d5."
+  },
+  "tip": "Block ein Schach am besten mit einer Figur, die ohnehin heraus will.",
+  "mixup": "Steht der weiße Springer auf f3, blockst du mit 4…Ld7."
+ },
+ "cbda9f91696b": {
+  "move": "c7c6",
+  "parts": {
+   "why": "4…e6 stützt d5 und macht dem Läufer f8 den Weg frei."
+  },
+  "tip": "Läufer nach f5, dann e6, dann c5: Das ist dein Plan.",
+  "mixup": "Nach 4.Ld3 tauschst du: 4…Lxd3."
+ },
+ "55a797425d18": {
+  "move": "c7c6",
+  "parts": {
+   "why": "4…Ld7 blockt das Schach und bietet den Läufertausch an."
+  },
+  "tip": "Mit Ld7 vermeidest du, dass dein Springer auf c6 gefesselt wird.",
+  "mixup": "Nach 4.d4 spielst du 4…Sc6."
+ },
+ "562ad5ebca76": {
+  "move": "c7c6",
+  "parts": {
+   "why": "4…e6 stützt d5 und öffnet dem Läufer f8 die Diagonale."
+  },
+  "tip": "Der Läufer g4 ist schon draußen, jetzt kommt e6 und dann c5.",
+  "mixup": "Nach 4.h3 tauschst du: 4…Lxf3."
+ },
+ "12faded5dbbe": {
+  "move": "c7c6",
+  "parts": {
+   "why": "4…Lxf3 tauscht den Läufer gegen den Springer, der e5 deckt."
+  },
+  "tip": "Fragt h3 den Läufer, nimm den Springer, bevor er gejagt wird.",
+  "mixup": "Nach 4.d4 greift nichts deinen Läufer an, dort spielst du 4…e6."
+ },
+ "7fbc20fcb4f4": {
+  "move": "c7c6",
+  "parts": {
+   "why": "4…Lxd3 tauscht den Läufer, den Weiß dir anbietet."
+  },
+  "tip": "Bietet Weiß auf d3 den Läufertausch an, nimm ihn.",
+  "mixup": "Nach 4.Sf3 oder 4.f4 spielst du 4…e6."
  }
 }

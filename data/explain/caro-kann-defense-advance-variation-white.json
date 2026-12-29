@@ -1262,5 +1262,56 @@
    "gain": "Nach 10…Se7 spielst du 11.c4. Das erhöht den Druck auf d5."
   },
   "tip": "Hol dir die Figur zurück: Nimm den Läufer c5, dann hast du einen Bauern mehr."
+ },
+ "d0dc91f13256": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Sf3 entwickelt den Springer und deckt e5.",
+   "gain": "Schwarz hat den Bauern c5 noch nicht zurück."
+  },
+  "tip": "Hast du einen Bauern mehr, entwickle dich zügig.",
+  "mixup": "Nach 4…Sc6 fesselst du den Springer mit 5.Lb5."
+ },
+ "5b4cef10f0a6": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.c3 stützt d4 gegen den Bauern c5.",
+   "gain": "Nach 5…cxd4 schlägst du mit 6.cxd4 zurück."
+  },
+  "tip": "Greift c5 deine Mitte an, stütz d4 mit c3.",
+  "mixup": "Nach 4…Sd7 oder 4…Se7 spielst du 5.Ld3."
+ },
+ "57e43003304c": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.c3 blockt das Schach und greift den Läufer b4 an."
+  },
+  "tip": "Block das Schach mit dem c-Bauern: Das stützt gleich d4.",
+  "mixup": "Nach 4…Sd7 oder 4…Se7 spielst du 5.Ld3."
+ },
+ "5d7ca2e618db": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Le2 entwickelt den Läufer und macht die Rochade frei.",
+   "caution": "Auf d3 könnte Schwarz ihn sofort mit 5…Lxd3 abtauschen."
+  },
+  "tip": "Keine Eile: erst Le2 und Rochade, dann in der Mitte spielen."
+ },
+ "0ed61df4c822": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Lb5 fesselt den Springer c6, der den Bauern e5 angreift."
+  },
+  "tip": "Fessle den Springer, dann kann er e5 nicht schlagen.",
+  "mixup": "Nach 4…e6 bereitest du mit 5.a3 den Zug b4 vor."
+ },
+ "597a3a206d17": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.a3 bereitet b4 vor und nimmt dem Läufer f8 das Feld b4.",
+   "gain": "Nach 5…Lxc5 greift 6.b4 den Läufer an und gewinnt Zeit."
+  },
+  "tip": "Mit a3 und b4 gewinnst du Raum am Damenflügel.",
+  "mixup": "Nach 4…Sc6 fesselst du den Springer mit 5.Lb5."
  }
 }

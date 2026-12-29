@@ -111,8 +111,52 @@ describe("Orte und Stufen", () => {
     expect(levelTargets([10, 14, 30], 3).map(x => x.at)).toEqual([10, 24, 52]);
     expect(levelTargets([10, 14, 30], 4).map(x => x.level)).toEqual([1, 2, 3, 3]);
   });
+  test("alle Reisen: drei Stufen, und niemand verliert einen Ort", () => {
+    const index = JSON.parse(readFileSync(resolve(process.cwd(), "public/packs/index.json"), "utf8")) as { entries: { slug: string }[] };
+    for (const { slug } of index.entries) {
+      const places = (JSON.parse(readFileSync(resolve(process.cwd(), "src/journeys", `${slug}.json`), "utf8")) as { places: unknown[] }).places.length;
+      const now = pack(slug), s: Settings = { ...S, entries: [slug], types: [...new Set(now.map(c => c.type))] };
+      const first = buildStations(now, slug, s)[0];
+      expect(first.name, slug).toBe("Grundzüge");
+      expect(first.baseIds.length, slug).toBeLessThanOrEqual(25);
+      expect(buildSession(NOW, now, new Map(), s).every(c => c.level === 1), slug).toBe(true);
+      const shortest = Math.min(...now.filter(c => c.type === "line").map(c => c.solution.length));
+      const isStart = (c: Card) => c.type === "line" && c.level === 1 && now.some(l => l.type === "line" && l.level !== 1 && l.setupMove === c.setupMove && c.solution.every((m, i) => l.solution[i] === m));
+      const before = now.filter(c => !isStart(c)).map(({ level: _, ...c }) => c as Card);
+      const order = journeyProgress(before, new Map(), s, slug, places).order;
+      expect(shortest, slug).toBeGreaterThan(2);
+      for (let k = 0; k <= order.length; k++) {
+        const seen = new Map(order.slice(0, k).map(id => [id, state()]));
+        expect(journeyProgress(now, seen, s, slug, places).reached, `${slug}, ${k} Karten`).toBeGreaterThanOrEqual(journeyProgress(before, seen, s, slug, places).reached);
+      }
+    }
+  });
+
+  test("alle Reisen, auch mit Schwarz: bekannter Anfang läuft vor, der Rest ist spielbar", () => {
+    const index = JSON.parse(readFileSync(resolve(process.cwd(), "public/packs/index.json"), "utf8")) as { entries: { slug: string }[] };
+    for (const { slug } of index.entries) {
+      const cards = pack(slug), lines = cards.filter(c => c.type === "line");
+      const known = new Map(lines.filter(c => c.level === 1).map(c => [c.id, state()]));
+      let shortened = 0;
+      for (const c of lines.filter(l => l.level !== 1)) {
+        const k = withKnownStart(c, cards, known);
+        if (k === c) continue;
+        shortened++;
+        expect(k.id).toBe(c.id);
+        expect(k.solution.length % 2, c.id).toBe(1); // beginnt und endet mit einem eigenen Zug
+        expect(k.solution.length, c.id).toBeGreaterThanOrEqual(3);
+        expect([...k.history, k.setupMove, ...k.solution], c.id).toEqual([...(c.setupMove ? [c.setupMove] : []), ...c.solution]);
+        const game = new Chess(k.fen);
+        applyUci(game, k.setupMove!);
+        expect(game.turn(), c.id).toBe(slug.endsWith("-black") ? "b" : "w");
+        for (const m of k.solution) applyUci(game, m);
+      }
+      expect(shortened, slug).toBeGreaterThan(0);
+    }
+  });
+
   test("Eröffnungen ohne Stufen bleiben, wie sie sind", () => {
-    const slug = "london-system-white", other = pack(slug);
+    const slug = "london-system-white", other = pack(slug).map(({ level: _, ...c }) => c as Card);
     const p = journeyProgress(other, new Map(), { ...S, entries: [slug] }, slug, 3);
     expect(p.places.map(x => x.at)).toEqual(placeTargets(p.total, 3));
     expect(p.places.every(x => x.level === undefined)).toBe(true);

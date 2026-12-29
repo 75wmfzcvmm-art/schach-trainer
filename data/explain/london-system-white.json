@@ -466,5 +466,134 @@
    "gain": "Nach 4…Txb8 entwickelt 5.Lb5+ deinen Läufer."
   },
   "tip": "Nach Lxb8 Txb8 kommt Lb5+: Läufer tauschen, dann holt die Dame d4 zurück."
+ },
+ "504bc54f4d8a": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.Sf3 entwickelt den Springer und kontrolliert e5."
+  },
+  "tip": "Läufer f4, Bauer e3, Springer f3: Das ist dein Grundaufbau.",
+  "mixup": "Steht der schwarze Springer auf f6 statt auf c6, spielst du 4.c4."
+ },
+ "9509739c24e5": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.Sf3 entwickelt den Springer und hält e5 unter Kontrolle.",
+   "gain": "Nach 4…e5 5.dxe5 fxe5 holt dein Springer mit 6.Sxe5 einen Bauern."
+  },
+  "tip": "Will Schwarz mit f6 den Zug e5 vorbereiten, halt mit Sf3 dagegen."
+ },
+ "4ea078887fe7": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.Sf3 entwickelt den Springer, denn 3…a6 greift nichts an."
+  },
+  "tip": "Macht Schwarz einen Randzug, bring einfach die nächste Figur ins Spiel."
+ },
+ "cc3836732fcd": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.Sf3 entwickelt den Springer und hält e5 im Griff."
+  },
+  "tip": "Droht nichts, kommt der Springer nach f3.",
+  "mixup": "Nach 3…c5 stützt du zuerst d4 mit 4.c3."
+ },
+ "a7833550a65f": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.c4 greift d5 an, während b7 ohne den Läufer c8 ungedeckt ist.",
+   "gain": "Db3 kann danach den Bauern b7 angreifen."
+  },
+  "tip": "Geht der Läufer früh nach f5, greif mit c4 am Damenflügel an.",
+  "mixup": "Steht der schwarze Springer auf c6 statt auf f6, spielst du 4.Sf3."
+ },
+ "7998ad9a8665": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.c3 stützt d4: Nach 4…cxd4 kannst du mit einem Bauern zurückschlagen."
+  },
+  "tip": "Greift Schwarz d4 mit c5 an, stütz den Bauern mit c3.",
+  "mixup": "Nach 3…e6 ist d4 nicht angegriffen, dort spielst du 4.Sf3."
+ },
+ "e6f51976c064": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.Lg3 bringt den Läufer aus dem Angriff und lässt ihn auf seiner Diagonale.",
+   "gain": "Tauscht Schwarz auf g3, öffnet 5.hxg3 deinem Turm die h-Linie."
+  },
+  "tip": "Bietet Schwarz den Läufertausch an, geh nach g3 und lass ihn kommen.",
+  "mixup": "Nach 3…Sf6 ist der Läufer nicht angegriffen, dort spielst du 4.Sf3."
+ },
+ "c1939977a382": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.Sf3 entwickelt den Springer und kontrolliert e5."
+  },
+  "tip": "Erst Läufer f4, dann e3, dann Springer f3: immer dieselbe Reihenfolge.",
+  "mixup": "Nach 3…Ld6 ist dein Läufer f4 angegriffen, dort spielst du 4.Lg3."
+ },
+ "7115dff9f371": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.c3 stützt d4 gegen den Bauern c5.",
+   "gain": "Nach 4…cxd4 schlägst du mit einem Bauern zurück und behältst die Mitte."
+  },
+  "tip": "c3, d4 und e3 stützen sich gegenseitig: So hält deine Mitte.",
+  "mixup": "Nach 3…Ld6 ist dein Läufer angegriffen, dort spielst du 4.Lg3."
+ },
+ "336413fd84a1": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.Sf3 entwickelt den Springer und kontrolliert e5."
+  },
+  "tip": "Bau in Ruhe auf, solange Schwarz nichts angreift.",
+  "mixup": "Nach 3…Ld6 ist dein Läufer f4 angegriffen, dort spielst du 4.Lg3."
+ },
+ "28ead8d812b8": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.Sf3 entwickelt den Springer und kontrolliert e5.",
+   "gain": "Danach bietest du mit 5.Ld3 den Tausch gegen den Läufer f5 an."
+  },
+  "tip": "Steht ein starker Läufer auf f5, stell ihm deinen auf d3 entgegen.",
+  "mixup": "Nach 3…Sf6 greifst du mit 4.c4 an."
+ },
+ "f6b7cd4be2eb": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.Sf3 kontrolliert e5 und bringt dich der kurzen Rochade näher."
+  },
+  "tip": "Springer f3 und Läufer f4 halten zusammen das Feld e5."
+ },
+ "80d7e3d56dce": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.Sf3 kontrolliert e5, damit Schwarz dort nicht leicht durchbricht."
+  },
+  "tip": "Der Springer c6 zielt auf e5: Halt das Feld mit Sf3."
+ },
+ "3f524c37b9fc": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.Sf3 entwickelt den Springer und deckt d4 zusätzlich."
+  },
+  "tip": "Greift der Springer c6 deine Mitte an, hilf ihr mit Sf3.",
+  "mixup": "Nach 3…Lf5 spielst du 4.c4, nach 3…c5 den Zug 4.c3."
+ },
+ "ca902152fd7f": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.Sf3 entwickelt den Springer und kontrolliert e5."
+  },
+  "tip": "Auch gegen g6 bleibt dein Aufbau gleich: Lf4, e3, Sf3.",
+  "mixup": "Nach 3…c5 stützt du zuerst d4 mit 4.c3."
+ },
+ "e054b70d7b07": {
+  "move": "d2d4",
+  "parts": {
+   "why": "4.c4 greift d5 an, während b7 ohne den Läufer c8 ungedeckt ist."
+  },
+  "tip": "Läufer auf f5 und Springer auf f6: Dann greif mit c4 an.",
+  "mixup": "Nach 3…e6 ist d5 gestützt, dort spielst du 4.Sf3."
  }
 }

@@ -12,7 +12,7 @@
     "key_move": 46
    },
    "generated": "2026-12-07T19:01:45+00:00",
-   "hash": "979b12013b64b79bf38d8b0f4c46b42d416169b559ed63ff919e842c8d00880f",
+   "hash": "029eb1a9fe43c8773d6a609e764cd822199efeb31e48d45d51c7c55181179ac2",
    "moves": [
     "e2e4",
     "e7e5",
@@ -27,13 +27,13 @@
    "name": "Sicilian Defense: Alapin Variation",
    "color": "white",
    "counts": {
+    "line": 55,
     "trap_punish": 6,
     "trap_avoid": 22,
-    "key_move": 44,
-    "line": 45
+    "key_move": 44
    },
    "generated": "2026-12-07T19:01:46+00:00",
-   "hash": "a6f14e1ad4bcd0155c125a934e2a8c8e51349dc6f61af7e8c818ea542af5ee37",
+   "hash": "f39a56a975c82e0121db544a78af2af54ce0f24595d489ee7025abcd41bc45cc",
    "moves": [
     "e2e4",
     "c7c5",
@@ -46,12 +46,12 @@
    "name": "French Defense: Advance Variation",
    "color": "white",
    "counts": {
+    "line": 47,
     "trap_avoid": 21,
-    "key_move": 27,
-    "line": 37
+    "key_move": 27
    },
    "generated": "2026-12-07T19:01:47+00:00",
-   "hash": "32639544c814ef4f9f18f2911e4c8f4e9c657de2023a481b75c0addbba0e665a",
+   "hash": "ba7b3b52a96fc6c4c60c28a8d8810425e43ed9956bdffa598b893bbc4b8128fb",
    "moves": [
     "e2e4",
     "e7e6",
@@ -66,13 +66,13 @@
    "name": "Caro-Kann Defense: Advance Variation",
    "color": "white",
    "counts": {
+    "line": 54,
     "trap_punish": 5,
     "trap_avoid": 42,
-    "key_move": 51,
-    "line": 48
+    "key_move": 51
    },
    "generated": "2026-12-08T05:50:07+00:00",
-   "hash": "3be5cb002b13a136514dc354178c3a75ca338518ebb052482fc65775a99138aa",
+   "hash": "dd383b99991b545d1c9e8a175ef1ae503a0b6ee857dafbb7a3529dff34da4842",
    "moves": [
     "e2e4",
     "c7c6",
@@ -87,12 +87,12 @@
    "name": "London System",
    "color": "white",
    "counts": {
+    "line": 55,
     "trap_avoid": 2,
-    "key_move": 14,
-    "line": 39
+    "key_move": 14
    },
    "generated": "2026-12-08T06:09:16+00:00",
-   "hash": "cdbd5b8d22dc196a8adccb8366790347eec89f5c9bd45a2a259a3697c0cc21bb",
+   "hash": "4f3ff18f0b936faaf45f1ec1aed35fbbfe57049f0eee3e26de07b1224c9bab4a",
    "moves": [
     "d2d4",
     "d7d5",
@@ -105,13 +105,13 @@
    "name": "Queen's Gambit",
    "color": "white",
    "counts": {
+    "line": 65,
     "trap_punish": 5,
     "trap_avoid": 16,
-    "key_move": 42,
-    "line": 48
+    "key_move": 42
    },
    "generated": "2026-12-08T18:40:04+00:00",
-   "hash": "15da1d63905a8482d70bb900f84369a9940d28784ff36c8ee48328355d98086c",
+   "hash": "814531891f428558b9567da3a152bf846d10c8dbe87a19beebbe1f14a7243de3",
    "moves": [
     "d2d4",
     "d7d5",
@@ -124,13 +124,13 @@
    "name": "Scotch Game",
    "color": "white",
    "counts": {
+    "line": 52,
     "trap_punish": 8,
     "trap_avoid": 46,
-    "key_move": 31,
-    "line": 45
+    "key_move": 31
    },
    "generated": "2026-12-09T16:51:16+00:00",
-   "hash": "6afb4a7ba9d0da6bd64137473c694acbe083426c6ad217cc244e0bc2648fbd09",
+   "hash": "aa385e1cdc7ebea4f50010c7579be8f29f16fb94309f446f2783d035a5cdaf4f",
    "moves": [
     "e2e4",
     "e7e5",
@@ -145,13 +145,13 @@
    "name": "Vienna Game",
    "color": "white",
    "counts": {
+    "line": 53,
     "trap_punish": 3,
     "trap_avoid": 11,
-    "key_move": 43,
-    "line": 42
+    "key_move": 43
    },
    "generated": "2026-12-09T18:30:18+00:00",
-   "hash": "7acd10f5c985e0e7b9763616d78b3a576c2741ee32e62d1429b776a4f87c8c26",
+   "hash": "df0830749240ace86d93596ac19dd7c7a96842110ae2969d82ec9f7102e35220",
    "moves": [
     "e2e4",
     "e7e5",
@@ -164,12 +164,12 @@
    "name": "Caro-Kann Defense",
    "color": "black",
    "counts": {
+    "line": 52,
     "trap_avoid": 3,
-    "key_move": 28,
-    "line": 39
+    "key_move": 28
    },
    "generated": "2026-12-07T19:01:47+00:00",
-   "hash": "64641066b1d3f05f649ce0299b74720a231097e614db8135e064a33bf461599d",
+   "hash": "95f6f258b335717d539130ff948bc146bdc45d5e18fcf0ac6036a78124615c1b",
    "moves": [
     "e2e4",
     "c7c6"
@@ -181,13 +181,13 @@
    "name": "Slav Defense",
    "color": "black",
    "counts": {
+    "line": 65,
     "trap_punish": 4,
     "trap_avoid": 10,
-    "key_move": 29,
-    "line": 50
+    "key_move": 29
    },
    "generated": "2026-12-07T19:01:49+00:00",
-   "hash": "adda7ba0efcd25165a9d76f96bd6676bdea497fbed60a8a2627588bc74960fad",
+   "hash": "8d132cd12595d0d71b99ce7b3970163c0b5aa3291446b1727f79949b470439c3",
    "moves": [
     "d2d4",
     "d7d5",
@@ -201,12 +201,12 @@
    "name": "Sicilian Defense",
    "color": "black",
    "counts": {
+    "line": 57,
     "trap_avoid": 3,
-    "key_move": 16,
-    "line": 45
+    "key_move": 16
    },
    "generated": "2026-12-09T18:50:07+00:00",
-   "hash": "283c6dba1c6c9b20346acbf1bb790cee022a97febb2ce5174de9b0c8895c46d8",
+   "hash": "18a3b6ba8ad6413ae4afa0147dba036617278baed383cf1483222db6616941d3",
    "moves": [
     "e2e4",
     "c7c5"
@@ -218,12 +218,12 @@
    "name": "French Defense",
    "color": "black",
    "counts": {
+    "line": 58,
     "trap_avoid": 5,
-    "key_move": 31,
-    "line": 48
+    "key_move": 31
    },
    "generated": "2026-12-09T19:12:46+00:00",
-   "hash": "0e4d9e3d3cf9f7a8dbfd3ac533964ab039904d5268c9bf105108d652b4c9802b",
+   "hash": "551d641e000f9811b4a1a2e99ef1a05da7174667dcb560dd7fd9def9bd708ce9",
    "moves": [
     "e2e4",
     "e7e6"
@@ -235,12 +235,12 @@
    "name": "Scandinavian Defense",
    "color": "black",
    "counts": {
+    "line": 53,
     "trap_avoid": 12,
-    "key_move": 26,
-    "line": 42
+    "key_move": 26
    },
    "generated": "2026-12-09T19:46:51+00:00",
-   "hash": "5a719305bf01648c872b50aba8405ca79237bf8c69b884e186a1dd15590e86f2",
+   "hash": "40e1d1fa0661fc28f4b1f6bee1bb5b3b9a96a5b954e798c1691e587d4e672b99",
    "moves": [
     "e2e4",
     "d7d5"
@@ -252,13 +252,13 @@
    "name": "Italian Game",
    "color": "black",
    "counts": {
+    "line": 67,
     "trap_punish": 5,
     "trap_avoid": 26,
-    "key_move": 63,
-    "line": 51
+    "key_move": 63
    },
    "generated": "2026-12-09T20:27:17+00:00",
-   "hash": "db40531987a248ea5f9dcead0e0570a996dd0edf94b29c441632a019c94a4f41",
+   "hash": "4babdb534c6e95fbce52998312efe9e32d0f402dac05aaaebc37dcdf42ee8f06",
    "moves": [
     "e2e4",
     "e7e5",
@@ -273,12 +273,12 @@
    "name": "Queen's Gambit Declined",
    "color": "black",
    "counts": {
+    "line": 46,
     "trap_avoid": 2,
-    "key_move": 12,
-    "line": 35
+    "key_move": 12
    },
    "generated": "2026-12-09T20:41:56+00:00",
-   "hash": "73e80848d24e9a5d4607977ab7d6bd6b9a862ed0a83b7b44c1e4d215f495cdd1",
+   "hash": "082db49267bbcc88a49477b14defe9dc35fa8876484a5290bc942d7a9b0137a3",
    "moves": [
     "d2d4",
     "d7d5",
@@ -292,12 +292,12 @@
    "name": "King's Indian Defense",
    "color": "black",
    "counts": {
+    "line": 57,
     "trap_avoid": 4,
-    "key_move": 15,
-    "line": 43
+    "key_move": 15
    },
    "generated": "2026-12-07T19:01:48+00:00",
-   "hash": "ef3786992e1b06bd22e9b8697b87d4ad266fb911efc98d76762931f47e4bcb45",
+   "hash": "bcc62fb4160e93e34bc741ef18dadacf2b7bd7a23c4471cb9ed21cf7c3358d98",
    "moves": [
     "d2d4",
     "g8f6",

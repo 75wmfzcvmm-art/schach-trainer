@@ -96,7 +96,7 @@ export function JourneyScreen() {
           if (!level || level === p.places[i - 1]?.level) return null;
           // Schild: ganz oben in der Mitte, sonst unter dem Schild des letzten Orts der Stufe davor
           const side = !before ? { left: "50%", transform: "translateX(-50%)" } : before.chip[0] > 200 ? { right: "12px" } : { left: pc(before.chip[0], 390) };
-          return <p key={`stufe-${level}`} class={`jlevel${i > p.reached ? " jlevel--later" : ""}`} style={{ top: pc(before ? before.chip[1] + 64 : 8, journey.height), ...side }}>{levelText(level)}</p>;
+          return <p key={`stufe-${level}`} class={`jlevel${i > p.reached ? " jlevel--later" : ""}`} style={{ top: pc(before ? before.chip[1] + 55 : 8, journey.height), ...side }}>{levelText(level)}</p>;
         })}
         {journey.places.map((place, i) => {
           const [x, y, w] = place.art, left = Math.min(x, place.chip[0]), right = Math.max(x + w, place.chip[0] + 150), bottom = place.chip[1] + 50;

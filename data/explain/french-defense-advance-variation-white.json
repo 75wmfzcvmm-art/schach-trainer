@@ -734,5 +734,87 @@
   },
   "mixup": "Steht der schwarze Läufer auf d7 und der Springer noch auf g8, ist 8.cxd4 richtig, nicht 8.b5.",
   "tip": "Erst die Figur angreifen, dann zurückschlagen: So gewinnst du Zeit."
+ },
+ "e553b4446679": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Sf3 deckt d4 zusätzlich, denn Schwarz drückt mit Bauer c5 und Dame b6 darauf."
+  },
+  "tip": "Alles dreht sich um d4: Deck ihn mit c3 und Sf3.",
+  "mixup": "Nach 4…cxd4 schlägst du zuerst zurück: 5.cxd4."
+ },
+ "298663eee7b2": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Sf3 entwickelt den Springer. Nach 4…c4 drückt kein Bauer mehr auf d4.",
+   "gain": "Nach 5…Sc6 greifst du mit 6.b3 den Bauern c4 an."
+  },
+  "tip": "Macht Schwarz mit c4 zu, steht d4 fest: Entwickle in Ruhe.",
+  "mixup": "Nach 4…cxd4 schlägst du zuerst zurück: 5.cxd4."
+ },
+ "279a174f4618": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Lb5 fesselt den Springer c6, der auf e5 drückt."
+  },
+  "tip": "Greift Schwarz e5 an, fessle den Springer, der mithilft.",
+  "mixup": "Nach 4…Lb4+ blockst du zuerst mit 5.c3."
+ },
+ "ba1b31a9ac03": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.c3 blockt das Schach und greift den Läufer b4 an."
+  },
+  "tip": "Block ein Läuferschach mit c3, dann verliert Schwarz Zeit.",
+  "mixup": "Nach 4…f6 fesselst du den Springer mit 5.Lb5."
+ },
+ "b735f9398dbd": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Dh5+ gibt Schach auf der Diagonale, die der f-Bauer geöffnet hat.",
+   "gain": "Nach 5…g6 schlägst du 6.Lxg6+, denn nach 6…hxg6 hängt der Turm h8."
+  },
+  "tip": "Zieht Schwarz den f-Bauern, schau sofort nach dem Damenschach auf h5."
+ },
+ "54e6c489f8e3": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Dh5+ greift den König an, weil der Bauer f7 ihn nicht mehr schützt.",
+   "gain": "Nach 5…g6 kommt 6.Lxg6+, denn nach 6…hxg6 hängt der Turm h8."
+  },
+  "tip": "Dame h5 und Läufer d3 zielen zusammen auf g6."
+ },
+ "d78ad72edfcd": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Dh5+ nutzt die offene Diagonale von h5 nach e8.",
+   "gain": "Nach 5…g6 kommt 6.Lxg6+, denn nach 6…hxg6 hängt der Turm h8."
+  },
+  "tip": "Auch wenn c5 deine Mitte angreift: Das Schach auf h5 ist stärker."
+ },
+ "9ff67440206d": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Sf3 deckt d4, den jetzt Bauer c5 und Springer c6 angreifen."
+  },
+  "tip": "Kommt ein Angreifer auf d4 dazu, hol einen Verteidiger dazu.",
+  "mixup": "Nach 4…cxd4 schlägst du zuerst zurück: 5.cxd4."
+ },
+ "74bbfdeeef28": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.cxd4 schlägt zurück und hält die Kette aus d4 und e5.",
+   "caution": "Nach 5.Dxd4 würde 5…Sc6 deine Dame angreifen."
+  },
+  "tip": "Schlag auf d4 mit dem Bauern zurück, dann bleibt e5 gestützt.",
+  "mixup": "Schlägt Schwarz nicht und spielt 4…Sc6, kommt 5.Sf3."
+ },
+ "b57c85385639": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.c3 stützt d4, bevor Schwarz mit Sf5 darauf drückt."
+  },
+  "tip": "Stütz d4 früh, dann kann der Läufer in Ruhe nach d3.",
+  "mixup": "Nach 4…f6 spielst du 5.Lb5, nach 4…Le7 den Zug 5.Ld3."
  }
 }

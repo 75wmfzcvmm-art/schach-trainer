@@ -420,5 +420,95 @@
    "gain": "Nach 9.Ld3 erhöhst du mit 9…c5 den Druck auf d4."
   },
   "tip": "Jag den Läufer c4 mit b5 weg – danach greift c5 die weiße Mitte an."
+ },
+ "0ca99847e6e6": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Le7 löst die Fesselung des Springers f6."
+  },
+  "tip": "Fesselt ein Läufer deinen Springer, stell deinen Läufer nach e7.",
+  "mixup": "Nach 4.cxd5 schlägst du zuerst zurück: 4…exd5."
+ },
+ "53b3f18016cb": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Le7 entwickelt den Läufer und macht die Rochade frei."
+  },
+  "tip": "Springer f6, Läufer e7, Rochade: So steht dein König schnell sicher.",
+  "mixup": "Nach 4.cxd5 schlägst du zuerst zurück: 4…exd5."
+ },
+ "f2e6a01bbb80": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Le7 entwickelt den Läufer, danach kannst du rochieren."
+  },
+  "tip": "Spielt Weiß ruhig mit e3, mach deinen Aufbau fertig.",
+  "mixup": "Nach 4.cxd5 schlägst du zuerst zurück: 4…exd5."
+ },
+ "87a862602515": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…exd5 schlägt zurück und gibt dem Läufer c8 freie Bahn."
+  },
+  "tip": "Schlag mit dem e-Bauern: Dein eingesperrter Läufer c8 wird frei.",
+  "mixup": "Tauscht Weiß nicht, spielst du 4…Le7."
+ },
+ "3670727945f3": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Le7 entwickelt den Läufer, denn 4.a3 nimmt ihm das Feld b4."
+  },
+  "tip": "Weiß verbraucht mit a3 einen Zug: Nutz ihn für deine Entwicklung.",
+  "mixup": "Nach 4.cxd5 schlägst du zuerst zurück: 4…exd5."
+ },
+ "9c33d126d036": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Le7 hebt die Fesselung auf und bereitet die Rochade vor."
+  },
+  "tip": "Kommt der weiße Läufer nach g5, gehört deiner nach e7.",
+  "mixup": "Nach 4.g3 gibst du mit 4…Lb4+ Schach."
+ },
+ "fe581853a8b9": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…b6 greift den vorgerückten Bauern c5 an.",
+   "gain": "Stützt Weiß ihn mit 5.b4, greifst du mit 5…a5 weiter an."
+  },
+  "tip": "Rückt ein Bauer weit vor, greif ihn mit einem Bauern an.",
+  "mixup": "Nach 4.cxd5 schlägst du zurück: 4…exd5."
+ },
+ "b8dab67db4f9": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…exd5 holt den Bauern zurück und öffnet dem Läufer c8 den Weg."
+  },
+  "tip": "Nach cxd5 schlägst du mit dem e-Bauern zurück.",
+  "mixup": "Nach 4.c5 greifst du den Bauern mit 4…b6 an."
+ },
+ "45874b85aa49": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…c6 stützt den Bauern d5, den der Springer c3 angreift."
+  },
+  "tip": "Ein Bauer deckt d5 am besten: Dann sind deine Figuren frei.",
+  "mixup": "Nach 4.e3 entwickelst du 4…Sf6, nach 4.Lf4 spielst du 4…Ld6."
+ },
+ "11f88658f50d": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Le7 entwickelt den Läufer und bereitet die Rochade vor."
+  },
+  "tip": "Auch gegen Lf4 bleibt dein Plan gleich: Le7 und Rochade.",
+  "mixup": "Nach 4.cxd5 schlägst du zuerst zurück: 4…exd5."
+ },
+ "7fcef3a39357": {
+  "move": "d7d5",
+  "parts": {
+   "why": "4…Lb4+ gibt Schach und stört Weiß beim Aufbau.",
+   "gain": "Nach 5.Ld2 gehst du mit 5…Le7 zurück, und der Läufer d2 steht dort nicht ideal."
+  },
+  "tip": "Ein Schach kann den Gegner zu einem Zug zwingen, den er nicht will.",
+  "mixup": "Nach 4.Lg5 spielst du 4…Le7."
  }
 }

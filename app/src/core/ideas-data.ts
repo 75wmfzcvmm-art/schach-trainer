@@ -58,6 +58,7 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "Queen's Gambit Declined: Albin Countergambit": "Schwarz opfert einen Bauern für den Vorstoß …e5. Halte den Mehrbauern nur, wenn du die Entwicklung abschließt und den König sicherst."
   } },
   "scotch-game-white": { plan: "Mit d4 öffnest du die Mitte früh. Nach dem Tausch steht dein Springer stark auf d4, die Läufer kommen schnell heraus, und nach der Rochade gehören die Türme auf die offenen Linien.", variations: {
+    "Scotch Game: Schmidt Variation": "Schwarz greift mit …Sf6 deinen Bauern e4 an. Tausche auf c6: Nach …bxc6 jagst du den Springer mit e5, nach …dxc6 tauschst du die Damen.",
     "Scotch Game: Lolli Variation": "Schwarz lässt ein scharfes Zentrum zu und kann mit …Dh4 Druck auf f2 machen. Sichere den König und entwickle, bevor du weitere Bauern nimmst.",
     "Ruy Lopez: Steinitz Defense": "Schwarz stützt e5 mit …d6 und nimmt eine enge Stellung in Kauf. Nutze den Raum mit d4 und halte den Druck auf e5.",
     "Scotch Game: Classical Variation": "Schwarz greift deinen Springer d4 mit …Lc5 an. Decke ihn mit Le3 oder tausche auf c6, dann entwickelst du weiter und rochierst.",
@@ -93,6 +94,8 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "Semi-Slav Defense: Normal Variation": "Weiß entwickelt den Läufer nach g5 und erhöht den Druck auf d5. Bereite …dxc4 vor oder löse die Fesselung mit …Le7."
   } },
   "sicilian-defense-black": { plan: "…c5 kämpft um d4, ohne das Spiegelzentrum mit …e5. Das Ungleichgewicht gibt dir Gegenspiel: Entwickle zügig und greif die weiße Mitte mit …d5 oder …d6 und …Sf6 an.", variations: {
+    "Sicilian Defense: Closed, Anti-Sveshnikov Variation": "Mit …e5 bekommst du das Feld d4 unter Kontrolle. Danach stützt du e5 mit …d6 und entwickelst in Ruhe.",
+    "Sicilian Defense: Closed, Traditional": "Weiß bringt den Läufer früh heraus. Gegen Lc4 stellst du den Bauern nach e6, gegen Lb5 springst du mit …Sd4 vor.",
     "Sicilian Defense: Modern Variations": "Weiß entwickelt den Springer nach f3 und stützt d4. Entwickle zügig und suche …d5, bevor Weiß das Zentrum festigt.",
     "Sicilian Defense: Bowdler Attack": "Weiß bringt den Läufer früh nach c4 und zielt auf f7. Spiele …e6 oder …e5, entwickle Sf6 und achte auf Sg5.",
     "Sicilian Defense: Delayed Alapin Variation, with d6": "Weiß spielt c3 und bereitet d4 vor. Setze d4 unter Druck und prüfe, ob …Sf6 den Bauern e4 angreifen kann.",
@@ -136,6 +139,7 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "Italian Game: Giuoco Pianissimo": "Weiß baut langsam auf und gibt dir Zeit für …d5. Entwickle vollständig und nutze den Befreiungsschub, bevor Weiß den Raumvorteil festigt."
   } },
   "queens-gambit-declined-black": { plan: "…d5 und …e6 halten das Zentrum, während …Sf6 und …Le7 den König sichern. Der Läufer c8 braucht …b6 oder …Ld7; …c5 greift d4 an und befreit deine Stellung.", variations: {
+    "Queen's Gambit Declined: Traditional Variation": "Weiß fesselt deinen Springer mit Lg5. Löse die Fesselung mit …Le7 und rochiere.",
     "Queen's Gambit Declined": "Weiß entwickelt Sc3 und Lg5 oder f4. Halte d5 gedeckt und suche …c5, bevor Weiß e4 durchsetzt.",
     "Queen's Gambit Declined: Three Knights Variation": "Weiß entwickelt den Springer nach f3 und erhöht den Druck auf d5. Entwickle den Läufer c8 und bereite …c5 vor.",
     "Queen's Gambit Declined: Tartakower Defense": "Weiß entwickelt ruhig und lässt dir Raum, den Läufer c8 über b7 zu entwickeln. Spiele …c5 gegen d4, sobald die Figuren bereit sind.",
@@ -144,6 +148,7 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "Queen's Gambit Declined: Exchange Variation": "Weiß tauscht auf d5 – jetzt ist dein Läufer c8 frei. Entwickle ihn nach f5 oder g4 und rechne mit dem Minoritätsangriff b4-b5."
   } },
   "kings-indian-defense-black": { plan: "…g6 und …Lg7 lassen Weiß das Zentrum zunächst besetzen. Rochiere kurz und spiele dann …e5 oder …c5; der Läufer g7 zielt auf d4 und trägt den Gegenangriff am Königsflügel.", variations: {
+    "King's Indian Defense: Accelerated Averbakh Variation": "Weiß bringt den Läufer früh nach g5. Rochiere zuerst, dann greifst du die Mitte mit …c5 oder den Läufer mit …h6 an.",
     "King's Indian Defense": "Weiß besetzt das Zentrum mit d4 und c4. Spiele …e5 oder …c5 zum richtigen Zeitpunkt und nutze den Läufer g7 gegen d4.",
     "King's Indian Defense: Normal Variation, Rare Defenses": "Weiß wählt einen ungewöhnlichen Aufbau und hält das Zentrum flexibel. Entwickle normal, rochiere und bereite …e5 vor.",
     "King's Indian Defense: Normal Variation": "Weiß entwickelt Sf3 und Le2 und stützt d4. Bereite …e5 vor und starte den Königsflügelangriff, solange das Zentrum geschlossen ist.",

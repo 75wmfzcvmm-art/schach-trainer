@@ -533,5 +533,114 @@
    "gain": "Nach 9.Lg5 greift 9…Sc6 den Bauern d4 an."
   },
   "tip": "Mit e6 deckst du d5: Springt ein weißer Springer dorthin, kannst du ihn schlagen."
+ },
+ "6f4e2ae87a40": {
+  "move": "g8f6",
+  "parts": {
+   "why": "5…0-0 bringt den König in Sicherheit und den Turm ins Spiel."
+  },
+  "tip": "Lass Weiß die Mitte bauen: Rochier, dann greif sie an."
+ },
+ "834e3b915f57": {
+  "move": "g8f6",
+  "parts": {
+   "why": "5…0-0 bringt den König in Sicherheit, bevor du d4 angreifst.",
+   "gain": "Der Läufer d3 steht im Weg: Die Dame d1 deckt d4 nicht mehr."
+  },
+  "tip": "Steht ein Läufer auf d3, ist d4 schwächer: Greif bald mit Sc6 an."
+ },
+ "4b3fa7f35b7f": {
+  "move": "g8f6",
+  "parts": {
+   "why": "5…0-0 sichert den König, bevor der Kampf um d4 beginnt.",
+   "gain": "Danach greifst du die Mitte mit c5 oder e5 an."
+  },
+  "tip": "Dein Aufbau ist immer gleich: Sf6, g6, Lg7, d6, Rochade."
+ },
+ "a0cda107fe89": {
+  "move": "g8f6",
+  "parts": {
+   "why": "5…d6 kontrolliert e5 und macht dem Läufer c8 den Weg frei."
+  },
+  "tip": "Zielt der Läufer f4 auf e5, halt das Feld mit d6."
+ },
+ "022dba05e609": {
+  "move": "g8f6",
+  "parts": {
+   "why": "5…d6 bereitet den Vorstoß e5 vor und öffnet dem Läufer c8 den Weg."
+  },
+  "tip": "Erst d6, dann kommt dein Vorstoß e5.",
+  "mixup": "Nach 5.Dd2 greifst du mit 5…c5 an."
+ },
+ "dbf37c4d6735": {
+  "move": "g8f6",
+  "parts": {
+   "why": "5…c5 greift den Bauern d4 an.",
+   "gain": "Der Läufer g7 drückt mit, sobald der Springer f6 zieht."
+  },
+  "tip": "Steht der Läufer d3 vor der Dame, greif d4 gleich mit c5 an.",
+  "mixup": "Nach 5.Sf3 ist d4 besser gedeckt, dort spielst du 5…d6."
+ },
+ "121ac4fa9f84": {
+  "move": "g8f6",
+  "parts": {
+   "why": "5…d6 nimmt dem Läufer f4 das Feld e5."
+  },
+  "tip": "Der Bauer d6 macht die Diagonale des Läufers f4 kürzer."
+ },
+ "5411fa8bf594": {
+  "move": "g8f6",
+  "parts": {
+   "why": "5…0-0 bringt den König in Sicherheit.",
+   "gain": "Nach 6.Le2 greifst du die Mitte mit 6…e5 an."
+  },
+  "tip": "Rochier zuerst, dann stoß mit e5 gegen d4."
+ },
+ "32da6b751571": {
+  "move": "g8f6",
+  "parts": {
+   "why": "5…0-0 sichert den König, bevor Weiß mit den Bauern vorrückt.",
+   "gain": "Nach 6.Sf3 greifst du die große Mitte mit 6…c5 an."
+  },
+  "tip": "Vier weiße Bauern in der Mitte: Rochier und greif sie mit c5 an."
+ },
+ "a66ded5d7674": {
+  "move": "g8f6",
+  "parts": {
+   "why": "5…d6 bremst den Vorstoß e5.",
+   "gain": "Nach 6.Le2 spielst du selbst 6…e5."
+  },
+  "tip": "Steht Weiß auf e4, darf dein Bauer d6 nicht fehlen."
+ },
+ "2fb3ea5eebd0": {
+  "move": "g8f6",
+  "parts": {
+   "why": "5…d6 kontrolliert e5 und gibt dem Läufer c8 freie Bahn.",
+   "gain": "Nach 6.e4 greifst du den Läufer mit 6…h6 an."
+  },
+  "tip": "Mit d6 stützt du später den Vorstoß e5."
+ },
+ "0b53916057d1": {
+  "move": "g8f6",
+  "parts": {
+   "why": "5…d6 bereitet e5 vor und öffnet dem Läufer c8 den Weg."
+  },
+  "tip": "Spielt Weiß ruhig mit e3, bereite in Ruhe e5 vor."
+ },
+ "40d76b7ff595": {
+  "move": "g8f6",
+  "parts": {
+   "why": "5…d6 kontrolliert e5 und bereitet deinen Vorstoß dort vor."
+  },
+  "tip": "Erst d6, dann Sbd7, dann e5.",
+  "mixup": "Nach 5.Ld3 greifst du sofort mit 5…c5 an."
+ },
+ "2294e32d1703": {
+  "move": "g8f6",
+  "parts": {
+   "why": "5…d6 nimmt dem Springer f3 das Feld e5."
+  },
+  "tip": "Der Bauer d6 hält weiße Figuren von e5 fern.",
+  "mixup": "Nach 5.Dd2 greifst du mit 5…c5 an."
  }
 }

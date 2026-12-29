@@ -1014,5 +1014,88 @@
    "gain": "Nach 7…Dxg5 schlägt 8.Lxd5 den Springer d5."
   },
   "tip": "Die Dame f3 greift f7 und den Springer d5 zugleich an."
+ },
+ "de959e420ce5": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.Le3 entwickelt den Läufer und deckt d4 zusätzlich.",
+   "gain": "Nach 4…cxd4 schlägst du mit 5.cxd4 zurück."
+  },
+  "tip": "Greifen Bauer c5 und Springer c6 d4 an, deck den Bauern noch einmal.",
+  "mixup": "Nach 3…e6 stößt du mit 4.d5 vor."
+ },
+ "6a41131b42f2": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.cxd4 schlägt zurück, und deine Bauern d4 und e4 beherrschen die Mitte."
+  },
+  "tip": "Genau dafür war c3 da: Schlag auf d4 mit dem Bauern zurück.",
+  "mixup": "Nach 3…Sf6 ist e4 angegriffen, dort spielst du 4.Ld3."
+ },
+ "e00b4fb444a1": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.dxc5 öffnet deiner Dame die d-Linie.",
+   "gain": "Nach 4…bxc5 greift 5.Dd5 den Turm a8 und f7 zugleich an."
+  },
+  "tip": "Hat Schwarz b6 gespielt, ist die Diagonale nach a8 schwach.",
+  "mixup": "Nach 3…cxd4 schlägst du mit 4.cxd4 zurück."
+ },
+ "9ee1f011c1e3": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.cxd4 schlägt zurück und gibt dir zwei Bauern in der Mitte."
+  },
+  "tip": "Zwei Bauern nebeneinander auf d4 und e4 sind dein Ziel.",
+  "mixup": "Nach 3…Sf6 ziehst du dagegen mit 4.e5 vor."
+ },
+ "392af1188c43": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.e5 greift den Springer f6 an und gewinnt Raum."
+  },
+  "tip": "Steht ein Springer auf f6 und e5 ist frei, jag ihn mit dem e-Bauern.",
+  "mixup": "Nach 3…d5 schlägst du mit 4.exd5."
+ },
+ "88f4f88ba5cc": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.d4 besetzt die Mitte und greift den Bauern c5 an.",
+   "gain": "Der Bauer c3 stützt d4: Nach 4…cxd4 schlägst du mit 5.cxd4 zurück."
+  },
+  "tip": "Steht die Dame früh auf d5, besetz mit d4 die Mitte."
+ },
+ "c3183ccd004c": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.Lc4 entwickelt den Läufer und zielt auf f7."
+  },
+  "tip": "Stehen schwarze Bauern auf c5 und e5, gehört dein Läufer nach c4."
+ },
+ "e3a763b78d7d": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.cxd4 schlägt zurück und baut deine Mitte aus d4 und e4 auf."
+  },
+  "tip": "Schlag mit dem Bauern zurück, nicht mit der Dame.",
+  "mixup": "Nach 3…d6 deckst du mit 4.Le3, nach 3…e6 ziehst du 4.d5."
+ },
+ "67f0fa19a4bb": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.d5 greift den Springer c6 an und gewinnt Raum.",
+   "gain": "Auch nach 4…exd5 5.exd5 muss der Springer ziehen."
+  },
+  "tip": "Kann dein Bauer einen Springer angreifen, gewinnst du Zeit.",
+  "mixup": "Nach 3…cxd4 schlägst du zuerst zurück: 4.cxd4."
+ },
+ "7a1e6c90999c": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.exd5 löst die Spannung in der Mitte auf.",
+   "gain": "Nach 4…exd5 entwickelst du mit 5.Sf3 bequem weiter."
+  },
+  "tip": "Stehen sich e4 und d5 gegenüber, schlag und entwickle dich dann.",
+  "mixup": "Nach 3…Sf6 ziehst du mit 4.e5 vor."
  }
 }
