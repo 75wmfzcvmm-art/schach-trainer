@@ -13,6 +13,7 @@ import { reportCard } from "../core/quests";
 import { loadSkins } from "../core/skins";
 import { checkIn, flushCheckIns, reportCombo } from "../core/leaderboard";
 import { dayKey, dailyProgress } from "../core/progress";
+import { withKnownStart } from "../core/levels";
 import { loadTempo } from "../core/tempo";
 import { planSession, safeCards, type SessionPlan } from "../core/sessionPlan";
 import { daysBetween, logCard, logSession } from "../core/practiceLog";
@@ -121,7 +122,8 @@ export async function trainDeps(): Promise<TrainDeps> {
   const noteSession = (finished: boolean) => {
     if (solved > 0) void logSession({ at: sessionStarted.toISOString(), ms: Date.now() - sessionStarted.getTime(), solved, finished, afterGoal });
   };
-  const ids = new Set((await getCards()).map(c => c.id));
+  const allCards = await getCards();
+  const ids = new Set(allCards.map(c => c.id));
   // Spielstärke zählt nur den ersten Versuch je Puzzle und Sitzung (nicht die Wiederholungen nach einem Fehler).
   const rated = new Set<string>();
   const streakBefore = await currentStreak();
@@ -140,6 +142,7 @@ export async function trainDeps(): Promise<TrainDeps> {
     beginner: settings.experience === "beginner",
     tempo,
     isNew: id => !states.has(id),
+    knownStart: card => withKnownStart(card, allCards, states),
     plan: startPlan,
     comfort: tempo === "calm" ? rest => safeCards(rest, states, sessionStarted)[0] : undefined,
     idea: card => ideaFor(IDEAS, card.entry, card.variation),

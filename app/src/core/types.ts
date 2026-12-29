@@ -38,6 +38,8 @@ export interface Card {
   source: string;
   gameUrl?: string | null;
   mistake?: { occurrences: MistakeOccurrence[] };
+  /** Stufe der Reise (Namen in levels.ts); fehlt bei Eröffnungen ohne Stufen. */
+  level?: 1 | 2 | 3;
   /** Lichess-Puzzle-Themen, nur bei Motiv-Karten. */
   themes?: string[];
   /** Lichess-Puzzle-Wertung, nur bei Motiv-Karten. */

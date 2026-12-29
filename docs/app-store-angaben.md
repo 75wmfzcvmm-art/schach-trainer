@@ -1,7 +1,7 @@
 # App Store: Texte und Angaben zum Einfügen
 
 Stand 26.12.2026, Version 2.0.0. Keine Rechtsberatung. Gilt mit eingeschaltetem Konto ([Anleitung](anmeldung-einrichten.md)). Ohne Konto: Zeilen mit „Konto“ weglassen.
-Gezählt am 25.12.2026 aus `app/public/packs/index.json`: 16 Eröffnungen, 1.527 Karten. Vor jeder neuen Version neu zählen.
+Gezählt am 29.12.2026 aus `app/public/packs/index.json`: 16 Eröffnungen, 1.541 Karten. Vor jeder neuen Version neu zählen.
 
 ## Texte (Deutsch)
 

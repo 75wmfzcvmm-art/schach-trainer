@@ -1192,5 +1192,123 @@
    "gain": "Nach 9…d6 bringt 10.Dc4 die Dame in Sicherheit."
   },
   "tip": "Zähl nach dem Opfer nach: Die Figur kommt zurück, der König bleibt nackt."
+ },
+ "81f4b8f5c4ca": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.0-0 bringt deinen König in Sicherheit, denn der Bauer d4 greift keine deiner Figuren an.",
+   "caution": "4.Sxe5? wäre die Falle: 4…Dg5! greift den Springer e5 und den Bauern g2 an."
+  },
+  "mixup": "Nach 3…Lc5 oder 3…Sf6 rochierst du noch nicht, dort spielst du 4.c3 oder 4.d3.",
+  "tip": "Springt der Springer nach d4, tausch ihn ab, statt auf e5 zu schlagen."
+ },
+ "0252b5bc9956": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.c3 deckt den Bauern d4, nachdem 4…Lg4 den Springer f3 an die Dame d1 gefesselt hat."
+  },
+  "mixup": "Nach 4…exd4 spielst du stattdessen 5.Sxd4.",
+  "tip": "Wird dein Mittelbauer angegriffen, stütze ihn mit einem anderen Bauern."
+ },
+ "fa31bbbc6362": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Sxd4 holt den Bauern zurück und stellt deinen Springer in die Mitte."
+  },
+  "mixup": "Spielt Schwarz stattdessen 4…Lg4, ist 5.c3 richtig.",
+  "tip": "Schlag mit dem Springer zurück: In der Mitte erreicht er die meisten Felder."
+ },
+ "215de2c633b5": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.d4 besetzt die Mitte und greift den Läufer c5 an.",
+   "gain": "Der Bauer c3 stützt d4: Nach 5…exd4 schlägst du mit 6.cxd4 zurück."
+  },
+  "mixup": "Nach 4…Sf6 ist dein Bauer e4 angegriffen, dort spielst du 5.d3.",
+  "tip": "Erst c3, dann d4: So stehen zwei deiner Bauern in der Mitte."
+ },
+ "2457dc936947": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.d3 deckt den Bauern e4, den 4…Sf6 angreift.",
+   "gain": "Der Läufer c1 bekommt freie Bahn."
+  },
+  "mixup": "Nach 4…d6 ist e4 nicht angegriffen, dort spielst du gleich 5.d4.",
+  "tip": "Wird e4 angegriffen, deck ihn mit d3 und entwickle in Ruhe weiter."
+ },
+ "2157979dd3b0": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.b4 greift den Läufer c5 an, und der muss gleich wieder ziehen."
+  },
+  "mixup": "Nach 4…Sf6 ist dein Bauer e4 angegriffen, dort spielst du 5.d3.",
+  "tip": "Greif eine Figur mit einem Bauern an: Sie muss weg, und du gewinnst Zeit."
+ },
+ "168569541a1a": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.exd5 schlägt den Bauern d5, der deinen Läufer c4 angreift.",
+   "gain": "Nach 5…Sxd5 rochierst du, und dein Turm kommt nach e1 gegen den Bauern e5."
+  },
+  "mixup": "Nach 4…d6 greift nichts deinen Läufer an, dort spielst du 5.Sg5.",
+  "tip": "Greift ein Bauer deinen Läufer an, schlag ihn einfach weg."
+ },
+ "3b3a0c70e825": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Sg5 greift zusammen mit dem Läufer c4 den Punkt f7 an."
+  },
+  "mixup": "Nach 4…h6 geht das nicht, denn der Bauer h6 deckt g5. Dort rochierst du.",
+  "tip": "Springer g5 und Läufer c4 zielen auf f7: Dort deckt nur der König."
+ },
+ "e3b8eb651aad": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.c3 blockt das Schach und greift zugleich den Läufer b4 an."
+  },
+  "tip": "Block ein Läuferschach mit dem c-Bauern: Dann muss der Läufer wieder ziehen."
+ },
+ "0161cc5b1f45": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.c3 nimmt dem Springer c6 das Feld d4 und bereitet d4 vor."
+  },
+  "mixup": "Nach 4…h6 zielt kein Läufer auf f2, dort rochierst du gleich.",
+  "tip": "Mit c3 stützt du d4 und hältst den Springer c6 von dort fern."
+ },
+ "f985bef32e65": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.0-0 bringt deinen König in Sicherheit, denn 4…h6 greift nichts an.",
+   "gain": "Der Turm kann danach nach e1."
+  },
+  "mixup": "Nach 4…Lc5 spielst du stattdessen 5.c3.",
+  "tip": "Droht der Gegner nichts, bring zuerst deinen König in Sicherheit."
+ },
+ "e3520a4cd971": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.dxe5 öffnet die Mitte, solange Schwarz erst eine Figur entwickelt hat.",
+   "gain": "Nach 5…dxe5 tauschst du mit 6.Dxd8+ die Damen und gewinnst danach e5 oder f7."
+  },
+  "mixup": "Nach 4…exd4 rochierst du stattdessen mit 5.0-0.",
+  "tip": "Hat Schwarz mit h6 Zeit verloren, öffne die Mitte."
+ },
+ "710699d317ea": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.0-0 bringt zuerst den König in Sicherheit, der Bauer d4 läuft nicht weg."
+  },
+  "mixup": "Nach 4…d6 rochierst du nicht, dort spielst du 5.dxe5.",
+  "tip": "Einen Bauern zurückholen kann warten: Erst rochieren, dann angreifen."
+ },
+ "d7073820d8ab": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Sxe5 schlägt den Bauern e5, denn nur der Springer c6 deckt ihn.",
+   "gain": "Nach 5…Sxe5 holt 6.dxe5 die Figur zurück und greift den Springer f6 an."
+  },
+  "mixup": "Nach 4…exd4 rochierst du stattdessen mit 5.0-0.",
+  "tip": "Zähl mit: Zwei Angreifer gegen einen Verteidiger, dann darfst du schlagen."
  }
 }

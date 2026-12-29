@@ -1,5 +1,6 @@
 /** Der Weg je Eröffnung: Varianten als Stationen, häufigste zuerst (Design 2026-12-11-pfad). */
 import { shorterNames } from "./ideas";
+import { LEVEL_NAMES, LEVEL_RIGHT_SHARE, levelCompare, withCovered, type Level } from "./levels";
 import type { Settings } from "./settings";
 import { stageOf } from "./stage";
 import type { CardState } from "./state";
@@ -17,10 +18,12 @@ export interface Station {
   baseIds: string[];
   /** Alle Karten inklusive ähnlicher Stellungen: entscheiden über „sitzt“ und „gemeistert“. */
   cardIds: string[];
+  /** Bei Eröffnungen mit Stufen ist jede Stufe eine Station. */
+  level?: Level;
 }
 export type StationStage = "open" | "learned" | "solid" | "mastered";
 export type PathBadge = "bronze" | "silver" | "gold" | null;
-/** needSolid: so viele Karten der Station davor müssen noch sitzen. */
+/** needSolid: so viele Karten der Station davor müssen noch sitzen (bei Stufen: noch gesehen oder richtig gelöst werden). */
 export interface StationView { name: string; stage: StationStage; solid: number; mastered: number; total: number; locked: boolean; needSolid?: number }
 export interface PathView { stations: StationView[]; current: number | null; badge: PathBadge }
 
@@ -36,7 +39,8 @@ export function matchesSelection(c: Card, s: Settings): boolean {
 }
 
 /** Auswählbare Karten und davon die neuen (Grundkarte vor ihren ähnlichen Stellungen) – für Scheduler und Weg. */
-export function selectable(cards: Card[], states: Map<string, CardState>, s: Settings) {
+export function selectable(cards: Card[], real: Map<string, CardState>, s: Settings) {
+  const states = withCovered(cards, real);
   const unique = new Map<string, Card>();
   for (const c of cards) if (matchesSelection(c, s) && !unique.has(c.id)) unique.set(c.id, c);
   const pool = [...unique.values()];
@@ -50,6 +54,11 @@ const sits = (id: string, states: Map<string, CardState>) => ["solid", "mastered
 
 /** Wie viele sitzende Karten einer Station noch fehlen, bis die nächste aufgeht. */
 export function stillNeeded(station: Station, states: Map<string, CardState>): number {
+  if (station.level) {
+    const seen = station.baseIds.filter(id => states.has(id));
+    const right = seen.filter(id => states.get(id)!.lastResult !== "wrong").length;
+    return Math.max(station.baseIds.length - seen.length, Math.ceil(station.baseIds.length * LEVEL_RIGHT_SHARE) - right, 0);
+  }
   const need = Math.max(1, Math.ceil(station.cardIds.length * UNLOCK_SHARE));
   return Math.max(0, need - station.cardIds.filter(id => sits(id, states)).length);
 }
@@ -71,16 +80,17 @@ function openCounts(cards: Card[], states: Map<string, CardState>, s: Settings):
 /**
  * Welche Stationen für neue Karten offen sind – gemeinsame Regel für Scheduler und Weg; fresh ist dessen frischer Kartenpool.
  * Gibt es in den offenen Stationen nichts Neues mehr, geht die nächste auf (bonus), damit niemand wartet.
+ * Nicht bei Stufen: Dort kommen erst die falschen Karten noch einmal (spätestens am nächsten Tag).
  */
 export function stationUnlock(cards: Card[], states: Map<string, CardState>, fresh: Card[], s: Settings, ranks: Map<string, number>) {
-  const counts = openCounts(cards, states, s);
+  const counts = openCounts(cards, withCovered(cards, states), s);
   const rankOf = (c: Card) => ranks.get(c.id) ?? Number.MAX_SAFE_INTEGER;
   const chosen = (c: Card) => (s.variations[c.entry] ?? []).length > 0;
   let bonus = 0;
-  const isOpen = (c: Card) => rankOf(c) < (counts.get(c.entry) ?? 0) + bonus;
+  const isOpen = (c: Card) => rankOf(c) < (counts.get(c.entry) ?? 0) + (c.level ? 0 : bonus);
   const canIntroduce = (c: Card) => c.type === "motif" ? motifInRange(c, s.strength) : chosen(c) || isOpen(c);
   const deepest = Math.max(0, ...[...ranks.values()]);
-  while (bonus <= deepest && !fresh.some(canIntroduce) && fresh.some(c => c.type !== "motif" && !chosen(c) && !isOpen(c))) bonus++;
+  while (bonus <= deepest && !fresh.some(canIntroduce) && fresh.some(c => c.type !== "motif" && !c.level && !chosen(c) && !isOpen(c))) bonus++;
   return { counts, bonus, isOpen, canIntroduce };
 }
 
@@ -90,6 +100,7 @@ export function buildStations(cards: Card[], entry: string, s: Settings): Statio
   for (const c of cards) if (c.entry === entry && c.type !== "motif" && matchesSelection(c, s) && !selected.has(c.id)) selected.set(c.id, c);
   // Wie der Scheduler: jede Karte mit baseId ist eine ähnliche Stellung, auch wenn ihre Grundkarte abgewählt ist
   const bases = [...selected.values()].filter(c => !c.baseId);
+  if (bases.some(c => c.level)) return levelStations(bases, [...selected.values()]);
   const count = new Map<string, number>();
   for (const c of bases) count.set(c.variation, (count.get(c.variation) ?? 0) + 1);
   const nameOf = (variation: string) => shorterNames(variation).find(n => (count.get(n) ?? 0) >= MIN_STATION_CARDS) ?? RARE;
@@ -116,6 +127,17 @@ export function buildStations(cards: Card[], entry: string, s: Settings): Statio
     Number(a.name === RARE) - Number(b.name === RARE) || b.baseIds.length - a.baseIds.length || a.name.localeCompare(b.name));
 }
 
+/** Je Stufe eine Station, die Karten darin in der Reihenfolge, in der sie drankommen. */
+function levelStations(bases: Card[], all: Card[]): Station[] {
+  const compare = levelCompare(all);
+  const levelOf = (c: Card): Level => c.level ?? 3;
+  return ([1, 2, 3] as const).flatMap(level => {
+    const mine = bases.filter(c => levelOf(c) === level).sort(compare);
+    const similar = all.filter(c => c.baseId && levelOf(c) === level);
+    return mine.length ? [{ name: LEVEL_NAMES[level], level, baseIds: mine.map(c => c.id), cardIds: [...mine, ...similar].map(c => c.id) }] : [];
+  });
+}
+
 export function stationStage(station: Station, states: Map<string, CardState>): StationStage {
   if (station.baseIds.some(id => !states.has(id))) return "open";
   const stages = station.cardIds.map(id => stageOf(states.get(id)));
@@ -131,7 +153,8 @@ export function badgeOf(stages: StationStage[]): PathBadge {
   return ([null, "bronze", "silver", "gold"] as const)[weakest];
 }
 
-export function pathView(cards: Card[], states: Map<string, CardState>, s: Settings, entry: string): PathView {
+export function pathView(cards: Card[], real: Map<string, CardState>, s: Settings, entry: string): PathView {
+  const states = withCovered(cards, real);
   const { fresh } = selectable(cards, states, s);
   const ranks = stationRanks(cards, s);
   const { counts, bonus } = stationUnlock(cards, states, fresh, s, ranks);
@@ -140,7 +163,7 @@ export function pathView(cards: Card[], states: Map<string, CardState>, s: Setti
   const stations = built.map((st, i) => {
     const stages = st.cardIds.map(id => stageOf(states.get(id)));
     const begun = st.cardIds.some(id => states.has(id));
-    const locked = !begun && !chosen && i >= (counts.get(entry) ?? 0) + bonus;
+    const locked = !begun && !chosen && i >= (counts.get(entry) ?? 0) + (st.level ? 0 : bonus);
     return {
       name: st.name,
       stage: stationStage(st, states),

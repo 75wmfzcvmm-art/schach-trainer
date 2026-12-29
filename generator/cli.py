@@ -14,6 +14,7 @@ from .engine import StockfishEngine, find_stockfish
 from .explorer import Explorer, load_token
 from .invariants import Entry, check_pack, load_catalog
 from .keymoves import find_key_moves
+from .levels import add_levels
 from .lines import find_lines
 from .model import Card
 from .motifs import fetch_histories, motif_cards, opening_tag, select_puzzles
@@ -83,6 +84,7 @@ def run_generate(entries: list[Entry], out_dir: Path, openings, explorer, engine
             print(f"FEHLER bei {entry.name}: keine gültigen Karten – Paket wird nicht veröffentlicht.", file=sys.stderr)
             failed.append(entry.slug)
             continue
+        pack = add_levels(pack, openings)
         if engine:
             pack, _ = explain_pack(pack, engine, load_handwritten(entry.slug))
         write_pack(out_dir, pack)
@@ -101,14 +103,14 @@ def load_handwritten(slug: str, folder: Path = HANDWRITTEN) -> dict[str, dict]:
 
 def run_explain(entries: list[Entry], packs_dir: Path, openings, engine, catalog: list[Entry],
                 handwritten: Path = HANDWRITTEN) -> int:
-    """Nur die Erklärtexte fertiger Pakete erneuern; Karten, Lösungen und IDs bleiben gleich."""
+    """Erklärtexte und Stufen fertiger Pakete erneuern; vorhandene Karten, Lösungen und IDs bleiben gleich."""
     failed = False
     for e in entries:
         path = packs_dir / f"{e.slug}.json"
         if not path.exists():
             print(f"{e.slug}: kein Paket – übersprungen", flush=True)
             continue
-        pack = json.loads(path.read_text())
+        pack = add_levels(json.loads(path.read_text()), openings)
         new, weak = explain_pack(pack, engine, load_handwritten(e.slug, handwritten))
         errors = check_pack(new)
         if errors:

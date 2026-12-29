@@ -5,15 +5,17 @@ Stand: 2026-12-13, Verhältnis zum Weg, Stil und Orte von Tobias freigegeben. En
 ## Idee
 Jede Eröffnung ist eine Reise. Die Landkarte ist am Anfang nur eine blaue Skizze. Mit jeder gelernten Karte fährt deine Schachfigur ein Stück weiter, und wo sie ankommt, wird der Ort farbig. Wer Italienisch gelernt hat, hat sich seine Italienkarte selbst ausgemalt.
 
-## Italienisch (Weiß, 100 Grundkarten)
-| Ort | erreicht nach | Etappe |
-|---|---:|---:|
-| Venedig | 8 Karten | 8 |
-| Portofino | 20 | 12 |
-| Cinque Terre | 36 | 16 |
-| Pisa | 54 | 18 |
-| Elba | 74 | 20 |
-| Rom | 95 | 21 |
+## Italienisch (Weiß, 114 Grundkarten, drei Stufen)
+| Stufe | Ort | erreicht nach |
+|---|---|---:|
+| 1 Grundzüge (18 Karten, je 5 Züge) | Venedig | 9 Karten |
+| | Portofino | 18 |
+| 2 Varianten (34 Karten, 2–3 Züge weiter) | Cinque Terre | 35 |
+| | Pisa | 52 |
+| 3 Tiefe (62 Karten, ganze Linien) | Elba | 81 |
+| | Rom | 109 |
+
+**Stufen (Tobias, 2026-12-29, zuerst nur hier):** Erst kurze Linien, dann dieselben tiefer. Jede Stufe endet an einem Ort. Die nächste öffnet, wenn alle Karten der Stufe gesehen und 80 % zuletzt richtig waren. Bei neuen Linien spielt das Brett den bekannten Anfang vor; beim Wiederholen kommt die ganze Linie. Erreichte Orte bleiben.
 
 Venedig ist bei 10 neuen Karten am Tag schon am ersten Tag erreichbar. Die Karte ist frei gezeichnet: Venedig liegt in Wirklichkeit am anderen Meer, deine Reihenfolge war wichtiger.
 

@@ -29,7 +29,7 @@ Einzelheiten und Gründe je Funktion: `docs/oberflaeche-verlauf.md` – **vor de
 - Kein Spielerrang. Spielstärke ist nicht einstellbar, sie passt sich an.
 - Blitze und Rangliste (Blitze, In Folge, Liga) sind immer an. Menü: Heute, Eröffnungen, Meine Partien, Rangliste.
 - Serienschutz der **Tage** ist mit `extras.on = false` aus, der Serienschutz der **Karten** (×N, Schild, Video) bleibt, aber nur im Training.
-- Reise: Varianten an den Orten, immer mit Brett, wenig Text.
+- Reise: Varianten an den Orten, immer mit Brett, wenig Text. Stufen als Schild auf der Karte und eine Zeile unten, nie extra Bildschirme.
 - Trainingskopf: nur Titel und Aufgabe, kein Balken. Trainingskarte auf Heute mittig.
 - Erklärung in kurzen Schritten: ein Gedanke je Klick, das Brett spielt mit, danach höchstens zwei ähnlich gute Züge. Gambis Text muss dabei ganz zu sehen sein.
 - Warum-Blatt: oben nur das Wesentliche, Einzelheiten zum Aufklappen, nie leere Abschnitte.

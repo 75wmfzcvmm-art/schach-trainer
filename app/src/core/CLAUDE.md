@@ -20,6 +20,7 @@ Stand: 2026-12-26. Tests: `app/test/<name>.test.ts`.
 ## Regeln
 - Tagesziel: am ersten Übungstag höchstens `newPerDay` (`dailyProgress` in `progress.ts`).
 - Stationen öffnen je Eröffnung der Reihe nach: die nächste, wenn ein Viertel der letzten „sitzt“ (`UNLOCK_SHARE`, `stationUnlock` in `path.ts`); gibt es nichts Neues mehr, geht sie trotzdem auf. Die Spielstärke steuert nur noch die Puzzle-Auswahl (`strength.ts`).
+- Stufen (`level` an der Karte, `levels.ts`; bisher nur Italienisch mit Weiß): je Stufe eine Station. Die nächste öffnet, wenn alle Grundkarten gesehen und 80 % zuletzt richtig waren; „nichts Neues mehr“ öffnet sie nicht. `withCovered` (lange Linie zählt für die kurze) und `withKnownStart` (Brett spielt den bekannten Anfang) nie speichern.
 - Neue Karten: erst Station (`path.ts`), darin kürzeste zuerst (`byLength` in `sessionPlan.ts`).
 - `ids.ts` muss zu `generator/ids.py` passen; Format-Änderungen auch in `generator/model.py` und `schema/`.
 - Speicher-Schlüssel und Datenbanknamen nicht umbenennen (vorhandener Lernstand).

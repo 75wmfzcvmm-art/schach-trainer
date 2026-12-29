@@ -1,4 +1,5 @@
 // Reisen: macht aus den Stationen einer Eröffnung eine Reise mit festen Orten (Entwurf: docs/produkt/reisen/konzept.md).
+import { withCovered, type Level } from "./levels";
 import { buildStations, pathView, RARE } from "./path";
 import { germanVariant } from "./names";
 import { stageOf } from "./stage";
@@ -17,7 +18,7 @@ export const PLACE_SHARES: Record<number, number[]> = {
 
 export type PlaceStatus = "learned" | "solid" | "mastered" | "next" | "later" | "locked";
 /** needSolid: so viele Karten der Station davor müssen noch sitzen, bevor der Ort aufgeht. */
-export interface JourneyPlace { at: number; status: PlaceStatus; learn: string[]; needSolid?: number }
+export interface JourneyPlace { at: number; status: PlaceStatus; learn: string[]; needSolid?: number; /** Stufe, zu der der Ort gehört (nur bei Eröffnungen mit Stufen). */ level?: Level }
 export interface JourneyProgress {
   total: number;
   seen: number;
@@ -39,7 +40,22 @@ export function placeTargets(total: number, count: number): number[] {
   return out;
 }
 
-export function journeyProgress(cards: Card[], states: Map<string, CardState>, s: Settings, entry: string, placeCount: number, remembered = 0): JourneyProgress {
+/** So viele Orte gehören zu den drei Stufen; mit dem letzten Ort einer Stufe ist sie ganz gesehen. */
+export const LEVEL_PLACES: Record<number, [number, number, number]> = { 3: [1, 1, 1], 4: [1, 1, 2], 5: [1, 2, 2], 6: [2, 2, 2] };
+
+/** Wie placeTargets, aber die Stufen enden genau an einem Ort; der letzte Ort liegt wie immer bei 95 %. */
+export function levelTargets(sizes: number[], count: number): { at: number; level: Level }[] {
+  const total = sizes.reduce((a, b) => a + b, 0), end = Math.ceil(total * 0.95);
+  let start = 0;
+  return LEVEL_PLACES[count].flatMap((places, i) => {
+    const from = start, size = (i === 2 ? Math.max(end, from + 1) : from + sizes[i]) - from;
+    start += sizes[i];
+    return Array.from({ length: places }, (_, k) => ({ at: from + Math.ceil(size * (k + 1) / places), level: (i + 1) as Level }));
+  });
+}
+
+export function journeyProgress(cards: Card[], real: Map<string, CardState>, s: Settings, entry: string, placeCount: number, remembered = 0): JourneyProgress {
+  const states = withCovered(cards, real);
   const stations = buildStations(cards, entry, s);
   const views = pathView(cards, states, s, entry).stations;
   const route = stations.map((st, i) => ({ st, view: views[i] })).filter(x => x.st.name !== RARE);
@@ -47,18 +63,31 @@ export function journeyProgress(cards: Card[], states: Map<string, CardState>, s
   const stationOf = new Map(route.flatMap(x => x.st.baseIds.map(id => [id, x] as const)));
   const total = order.length;
   const seen = order.filter(id => states.has(id)).length;
-  const targets = placeTargets(total, placeCount);
-  const reached = Math.max(Math.min(remembered, placeCount), targets.filter(t => seen >= t).length);
+  const byLevel = route.length === 3 && route.every(x => x.st.level && x.st.baseIds.length > 1) ? levelTargets(route.map(x => x.st.baseIds.length), placeCount) : null;
+  const targets = byLevel?.map(x => x.at) ?? placeTargets(total, placeCount);
+  const reached = Math.max(Math.min(remembered, placeCount), targets.filter(t => seen >= t).length, byLevel ? reachedBefore(route[0].st.baseIds, order, real, placeCount) : 0);
+  const variationOf = new Map(cards.map(c => [c.id, c.variation]));
 
   const places = targets.map((at, i): JourneyPlace => {
     const ids = order.slice(i ? targets[i - 1] : 0, at);
     const legs = [...new Set(ids.map(id => stationOf.get(id)!))];
-    const learn = [...new Set(legs.map(x => germanVariant(x.st.name)))];
+    const learn = [...new Set(byLevel ? ids.map(id => germanVariant(variationOf.get(id)!)) : legs.map(x => germanVariant(x.st.name)))];
     const lockedLegs = legs.filter(x => x.view.locked);
     const needSolid = lockedLegs.length ? Math.max(...lockedLegs.map(x => x.view.needSolid ?? 0)) : undefined;
-    return { at, learn, ...(needSolid === undefined ? {} : { needSolid }), status: statusOf(i, ids, states, reached, lockedLegs.length > 0) };
+    return { at, learn, ...(byLevel ? { level: byLevel[i].level } : {}), ...(needSolid === undefined ? {} : { needSolid }), status: statusOf(i, ids, states, reached, lockedLegs.length > 0) };
   });
   return { total, seen, reached, toNext: reached < placeCount ? Math.max(0, targets[reached] - seen) : 0, places, order };
+}
+
+/**
+ * Wer schon vor den Stufen gelernt hat, behält seine Orte: Zählung wie früher, ohne die kurzen Linien.
+ * Zu erkennen an geübten Karten späterer Stufen, obwohl in Stufe 1 noch welche fehlen.
+ */
+function reachedBefore(first: string[], order: string[], real: Map<string, CardState>, placeCount: number): number {
+  const missing = new Set(first.filter(id => !real.has(id)));
+  const old = order.filter(id => !missing.has(id));
+  const seen = old.filter(id => real.has(id)).length;
+  return missing.size && seen > first.length - missing.size ? placeTargets(old.length, placeCount).filter(t => seen >= t).length : 0;
 }
 
 function statusOf(i: number, ids: string[], states: Map<string, CardState>, reached: number, locked: boolean): PlaceStatus {

@@ -5,6 +5,7 @@ import type { CardState, Result } from "./state";
 import type { Card } from "./types";
 import { selectable, stationRanks, stationUnlock } from "./path";
 import { DUE_LIMIT, newCardsPerDay, trickShare, type Tempo } from "./adapt";
+import { levelCompare } from "./levels";
 import { byLength } from "./sessionPlan";
 
 export { matchesSelection } from "./path";
@@ -23,9 +24,12 @@ function interleave(list: Card[]): Card[] {
   return out;
 }
 
-/** Wie viele gewählte Karten noch nie geübt wurden (auch über das Tageslimit hinaus). */
+/** Wie viele gewählte Karten noch nie geübt wurden (auch über das Tageslimit hinaus); bei Stufen nur, was schon offen ist. */
 export function unseenCount(cards: Card[], states: Map<string, CardState>, s: Settings): number {
-  return selectable(cards, states, s).fresh.length;
+  const { fresh } = selectable(cards, states, s);
+  if (!fresh.some(c => c.level)) return fresh.length;
+  const { canIntroduce } = stationUnlock(cards, states, fresh, s, stationRanks(cards, s));
+  return fresh.filter(c => !c.level || canIntroduce(c)).length;
 }
 
 /** Fällige zuerst (nach Fälligkeit), dann neue bis newPerDay (+ extraNew); ähnliche Stellungen erst nach ihrer Grundkarte, eine je Muster und Tag. */
@@ -53,10 +57,11 @@ export function buildSession(now: Date, cards: Card[], states: Map<string, CardS
   const ranks = stationRanks(cards, s);
   const rank = (c: Card) => ranks.get(c.id) ?? Number.MAX_SAFE_INTEGER;
   const { canIntroduce } = stationUnlock(cards, states, fresh, s, ranks);
+  const compare = levelCompare(cards);
   const ordered = [...fresh].filter(canIntroduce).sort((a, b) => {
     if (a.type === "motif" && b.type === "motif" && a.rating !== undefined && b.rating !== undefined)
       return Math.abs(a.rating - (s.strength + 50)) - Math.abs(b.rating - (s.strength + 50));
-    return rank(a) - rank(b) || byLength(a, b);
+    return rank(a) - rank(b) || compare(a, b);
   });
   const bases = interleave(ordered.filter(c => !c.baseId));
   const works = interleave(ordered.filter(c => c.baseId && c.works));

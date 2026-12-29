@@ -1,6 +1,7 @@
 import { ChevronLeft, Map as MapIcon, Play } from "lucide-preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
-import { journeyProgress, loadJourneyMemory, rememberJourney, type JourneyProgress, type PlaceStatus } from "../../core/journey";
+import { journeyProgress, loadJourneyMemory, rememberJourney, type JourneyPlace, type JourneyProgress, type PlaceStatus } from "../../core/journey";
+import { levelText } from "../../core/levels";
 import { loadSettings } from "../../core/settings";
 import { getCards, getStates } from "../../data/db";
 import type { Card, Side } from "../../core/types";
@@ -37,9 +38,24 @@ async function load(slug: string): Promise<Loaded | null> {
   return { journey, progress, arrivedAt, cards };
 }
 
+/** Warum ein Ort noch zu ist. Bei Stufen fehlen neue oder richtig gelöste Karten der Stufe davor. */
+const lockedText = (place: JourneyPlace) => place.level
+  ? `Löse noch ${cardsText(place.needSolid || 1)} aus Stufe ${place.level - 1} richtig, dann geht es hier weiter.`
+  : "Öffnet sich, sobald genug Karten der Orte davor sitzen.";
+
 function subtitle(p: JourneyProgress, i: number): string {
   const place = p.places[i];
   return STAGE[place.status] ?? (place.status === "locked" ? "noch gesperrt" : `noch ${cardsText(Math.max(0, place.at - p.seen))}`);
+}
+
+/** Satz nach der Ankunft: nächstes Ziel, am Ende einer Stufe die nächste Stufe. */
+function afterArrival(journey: JourneyData, p: JourneyProgress, arrived: number): string {
+  const next = p.places[p.reached];
+  if (!next) return "Du hast die ganze Reise geschafft.";
+  const from = p.places[arrived].level;
+  if (!from || !next.level || from === next.level) return `Nächstes Ziel: ${journey.places[p.reached].name}, noch ${cardsText(p.toNext)}.`;
+  return next.status === "locked" ? `Stufe ${from} gesehen. Löse noch ${cardsText(next.needSolid ?? 1)} richtig, dann öffnet sich Stufe ${next.level}.`
+    : `Stufe ${from} geschafft. Jetzt kommt ${levelText(next.level)}.`;
 }
 
 export function JourneyScreen() {
@@ -57,7 +73,8 @@ export function JourneyScreen() {
   if (!data) return <main class="screen stack"><EmptyState icon={<MapIcon />} title="Diese Reise gibt es nicht" text="Wähle eine Eröffnung auf „Heute“." action={<Button variant="primary" onClick={() => navigate("home")}>Zurück zu Heute</Button>} /></main>;
 
   const { journey, progress: p } = data;
-  const n = journey.places.length, next = journey.places[p.reached];
+  const n = journey.places.length, next = journey.places[p.reached], ahead = p.places[p.reached];
+  const waiting = ahead?.status === "locked" && ahead.level ? ahead : null;
   const centre = (y: number) => {
     const s = scroller.current;
     if (!s) return;
@@ -74,6 +91,13 @@ export function JourneyScreen() {
     <div class="journey__scroll" ref={scroller}>
       <div class="journey__map">
         <JourneyMap journey={journey} progress={p} view={`0 0 390 ${journey.height}`} id="m" arrivedAt={arrived} onPosition={y => centre(arrived >= 0 ? journey.places[arrived].pier[1] - 70 : y)} />
+        {journey.places.map((_, i) => {
+          const level = p.places[i].level, before = journey.places[i - 1];
+          if (!level || level === p.places[i - 1]?.level) return null;
+          // Schild: ganz oben in der Mitte, sonst unter dem Schild des letzten Orts der Stufe davor
+          const side = !before ? { left: "50%", transform: "translateX(-50%)" } : before.chip[0] > 200 ? { right: "12px" } : { left: pc(before.chip[0], 390) };
+          return <p key={`stufe-${level}`} class={`jlevel${i > p.reached ? " jlevel--later" : ""}`} style={{ top: pc(before ? before.chip[1] + 64 : 8, journey.height), ...side }}>{levelText(level)}</p>;
+        })}
         {journey.places.map((place, i) => {
           const [x, y, w] = place.art, left = Math.min(x, place.chip[0]), right = Math.max(x + w, place.chip[0] + 150), bottom = place.chip[1] + 50;
           const st = p.places[i].status;
@@ -91,14 +115,16 @@ export function JourneyScreen() {
     <section class={`journey__next${arrived >= 0 ? " journey__next--arrived" : ""}`} aria-label="Nächstes Ziel" aria-live="polite">
       {arrived >= 0 ? <>
         <p class="journey__headline">{welcome(journey.places[arrived])}</p>
-        <p class="journey__note">{next ? `Nächstes Ziel: ${next.name}, noch ${cardsText(p.toNext)}.` : "Du hast die ganze Reise geschafft."}</p>
+        <p class="journey__note">{afterArrival(journey, p, arrived)}</p>
         <Button variant="primary" size="lg" block onClick={() => setArrived(-1)}>Weiterreisen</Button>
       </> : !next ? <>
         <p class="journey__headline">Reise geschafft</p>
         <p class="journey__note">Alle Orte sind erreicht. Wiederholen hält sie frisch.</p>
         <Button variant="secondary" size="lg" block onClick={() => navigate("home")}>Zurück zu Heute</Button>
       </> : <>
-        <div class="journey__row"><p class="journey__headline">Nächstes Ziel: {next.name}</p><p class="journey__count">noch {cardsText(p.toNext)}</p></div>
+        {ahead.level && <p class="journey__level">{levelText(ahead.level)}</p>}
+        <div class="journey__row"><p class="journey__headline">Nächstes Ziel: {next.name}</p>{!waiting && <p class="journey__count">noch {cardsText(p.toNext)}</p>}</div>
+        {waiting && <p class="journey__note">{lockedText(waiting)}</p>}
         <span class="jbar" aria-hidden="true"><i style={{ transform: `scaleX(${legPart(p)})` }} /></span>
         <Button variant="primary" size="lg" block icon={<Play />} onClick={() => void startTraining(slug)}>Training starten</Button>
       </>}
@@ -116,12 +142,12 @@ function PlaceSheet({ journey, progress: p, index, variants, orientation, onClos
     learned: "Erreicht: Alle Karten dieser Etappe kennst du.", solid: "Sitzt: Du kannst die Karten dieser Etappe sicher.",
     mastered: "Gemeistert: Diese Etappe vergisst du nicht mehr.", next: `Dein nächstes Ziel: noch ${cardsText(Math.max(0, info.at - p.seen))}.`,
     later: `Kommt später: noch ${cardsText(Math.max(0, info.at - p.seen))}.`,
-    locked: "Öffnet sich, sobald genug Karten der Orte davor sitzen.",
+    locked: lockedText(info),
   };
   return <Sheet open onClose={onClose} title={place.name}>
     <div class={`jsheet jmap${variants.length ? " jsheet--compact" : ""}`} data-journey={journey.theme ?? ""}>
       <div class="jsheet__frame" dangerouslySetInnerHTML={{ __html: placeArt(journey, index, done) }} />
-      <p class="jsheet__state">{text[info.status]}</p>
+      <p class="jsheet__state">{info.level ? `${levelText(info.level)}. ` : ""}{text[info.status]}</p>
       <h3>{done ? "Hier hast du gelernt" : "Auf dem Weg lernst du"}</h3>
       {variants.length ? <PlaceVariants items={variants} orientation={orientation} /> : <ul>{info.learn.map(l => <li key={l}>{l}</li>)}</ul>}
       {done && <p>{place.fact}</p>}

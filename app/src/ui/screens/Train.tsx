@@ -139,8 +139,10 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setTaskFen(r.taskFen);
     setPhase("replay");
     setBadge(null); setArrows([]);
-    if (r.replay.length > 2) void speak("So entsteht die Stellung …");
-    setCoach({ mood: "neutral", text: r.replay.length > 2 ? "So entsteht die Stellung …" : teach.current ? "Schau genau hin:" : pickPhrase("neutral") });
+    // Nur neue Linien mit bekanntem Anfang haben ein Vorspiel
+    const vorspiel = s.card.type === "line" && s.card.history.length ? "Den Anfang kennst du schon." : "So entsteht die Stellung …";
+    if (r.replay.length > 2) void speak(vorspiel);
+    setCoach({ mood: "neutral", text: r.replay.length > 2 ? vorspiel : teach.current ? "Schau genau hin:" : pickPhrase("neutral") });
     let f = r.startFen;
     show(f);
     const steps = replaySteps(r.replay.length, replayMs, deps.replayTotalMs ?? REPLAY_MS);
@@ -200,8 +202,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setWhy(null);
     setFalle(null);
     setGleitMs(undefined);
-    const c = queue.current.next(deps.exists);
-    if (!c) {
+    const full = queue.current.next(deps.exists);
+    if (!full) {
       const t = token.current;
       if (grading.current) await grading.current.catch(() => undefined);
       if (t !== token.current || finished.current) return;
@@ -209,6 +211,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       deps.onFinish({ total: graded.current.size, correct: stats.current.correct, ms: Date.now() - stats.current.started, newlyMastered: stats.current.mastered });
       return;
     }
+    const c = deps.knownStart?.(full) ?? full;
     setVoiceAccent(accentOf(c.entry));
     const s = new CardSession(c);
     setNav(null);

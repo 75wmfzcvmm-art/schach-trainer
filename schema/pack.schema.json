@@ -221,6 +221,9 @@
           "type": "string",
           "maxLength": 90
         },
+        "level": {
+          "enum": [1, 2, 3]
+        },
         "themes": {
           "type": "array",
           "items": { "type": "string" }

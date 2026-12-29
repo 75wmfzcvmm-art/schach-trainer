@@ -55,6 +55,8 @@ export interface TrainDeps {
   tempo?: Tempo;
   /** Noch nie geübt (Stand zu Beginn der Einheit). */
   isNew?(id: string): boolean;
+  /** Neue Linie mit bekanntem Anfang: Das Brett spielt ihn vor (fehlt: immer die ganze Linie). */
+  knownStart?(card: Card): Card;
   /** Leichter Anfang und sicherer Schluss der Einheit. */
   plan?: Pick<SessionPlan, "openingId" | "closing" | "encore">;
   /** Leichte Karte, die nach einem Fehler zuerst kommt. */

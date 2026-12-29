@@ -5,7 +5,7 @@ PACK_VERSION = 4
 
 _CAMEL = {"opening_name": "openingName", "setup_move": "setupMove", "base_id": "baseId", "game_url": "gameUrl", "explain_parts": "explainParts"}
 _SNAKE = {v: k for k, v in _CAMEL.items()}
-_OPTIONAL = ("pattern", "game_url", "mistake", "explain", "themes", "rating", "explain_parts", "mixup", "tip")
+_OPTIONAL = ("pattern", "game_url", "mistake", "explain", "themes", "rating", "explain_parts", "mixup", "tip", "level")
 
 
 @dataclass
@@ -33,6 +33,7 @@ class Card:
     explain_parts: dict | None = None   # Teile der Erklärung: why, threat, caution, gain
     mixup: str | None = None            # Vergleich mit einer ähnlichen Karte („Nicht verwechseln“)
     tip: str | None = None              # Merksatz wie von einem Trainer (Gambis Blase nach dem Lösen)
+    level: int | None = None            # Stufe der Reise (1–3); fehlt bei Eröffnungen ohne Stufen
 
 
 def card_to_json(card: Card) -> dict:
