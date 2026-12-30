@@ -445,34 +445,6 @@
       ]
     },
     {
-      "id": "endspiel-mehrbauer",
-      "titel": "Mehrbauer ohne Damen",
-      "merksatz": "Ein Bauer mehr ohne Damen: Entwickle ruhig, dann zählt er.",
-      "text": "Lf5 kommt ins Spiel und greift dabei gleich den Bauern c2 an.",
-      "zuege": [
-        "e2e4",
-        "d7d5",
-        "e4d5",
-        "d8d5",
-        "d2d4",
-        "b8c6",
-        "b1c3",
-        "d5d4",
-        "c1e3",
-        "d4d1",
-        "a1d1"
-      ],
-      "pfeile": [
-        "c8f5"
-      ],
-      "ringe": [
-        "c2"
-      ],
-      "varianten": [
-        "tausch-d5"
-      ]
-    },
-    {
       "id": "db6-druck",
       "titel": "Die Dame nach b6",
       "merksatz": "Bring die Dame nach b6: Dort greift sie b2 an und hilft gegen d4.",

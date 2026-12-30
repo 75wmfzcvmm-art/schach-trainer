@@ -8,11 +8,11 @@
    "counts": {
     "line": 67,
     "trap_punish": 6,
-    "trap_avoid": 32,
-    "key_move": 46
+    "trap_avoid": 31,
+    "key_move": 33
    },
    "generated": "2026-12-07T19:01:45+00:00",
-   "hash": "029eb1a9fe43c8773d6a609e764cd822199efeb31e48d45d51c7c55181179ac2",
+   "hash": "836bebcd79716a17b3575f5ac7cd3bb4171c165c9eb65513804cb9b56a07ba95",
    "moves": [
     "e2e4",
     "e7e5",
@@ -20,7 +20,7 @@
     "b8c6",
     "f1c4"
    ],
-   "notes": "3a8324d18b2313ea5cdc45223e67bd51744358334e96b75695acb01ab6dc53e5"
+   "notes": "372adfcd75ee4007c4daa1f1f60eb3a73e0ddfe4f7559dfcfe21acac7dae8088"
   },
   {
    "slug": "sicilian-defense-alapin-variation-white",
@@ -30,28 +30,28 @@
     "line": 55,
     "trap_punish": 6,
     "trap_avoid": 22,
-    "key_move": 44
+    "key_move": 31
    },
    "generated": "2026-12-07T19:01:46+00:00",
-   "hash": "f39a56a975c82e0121db544a78af2af54ce0f24595d489ee7025abcd41bc45cc",
+   "hash": "c803c5b871e8f3071780d1c028ccccc3a1e95dd30c8e64128b2c972cd0441f70",
    "moves": [
     "e2e4",
     "c7c5",
     "c2c3"
    ],
-   "notes": "9ccea2bffb5937e426df54f8f4a71af9cc7bbb724f86f847814f9e4ced0866c6"
+   "notes": "a7d9482c2c09217c55f3233e4f931d426772f2f887798518d219efb3546c4c23"
   },
   {
    "slug": "french-defense-advance-variation-white",
    "name": "French Defense: Advance Variation",
    "color": "white",
    "counts": {
-    "line": 47,
+    "line": 46,
     "trap_avoid": 21,
-    "key_move": 27
+    "key_move": 14
    },
    "generated": "2026-12-07T19:01:47+00:00",
-   "hash": "ba7b3b52a96fc6c4c60c28a8d8810425e43ed9956bdffa598b893bbc4b8128fb",
+   "hash": "61b11dc3f7b7d7eea253b1ab2a5a00d21b2d234cf959024428d9dae6ed7139c1",
    "moves": [
     "e2e4",
     "e7e6",
@@ -59,20 +59,20 @@
     "d7d5",
     "e4e5"
    ],
-   "notes": "3cecf8fa7b95d3d3e069d85bbebd20be3b940e466fc61ac67892ef5ad02cbd3a"
+   "notes": "9ba8b4e7638ee290aec2184e11d66f4f0a9f3a5e901e9dd401e9fa7ba14c6686"
   },
   {
    "slug": "caro-kann-defense-advance-variation-white",
    "name": "Caro-Kann Defense: Advance Variation",
    "color": "white",
    "counts": {
-    "line": 54,
+    "line": 53,
     "trap_punish": 5,
-    "trap_avoid": 42,
-    "key_move": 51
+    "trap_avoid": 38,
+    "key_move": 32
    },
    "generated": "2026-12-08T05:50:07+00:00",
-   "hash": "dd383b99991b545d1c9e8a175ef1ae503a0b6ee857dafbb7a3529dff34da4842",
+   "hash": "06c1530148f86e32c152015aa0375aa946dc52261f6eac35ca20a21d4a9919a4",
    "moves": [
     "e2e4",
     "c7c6",
@@ -80,7 +80,7 @@
     "d7d5",
     "e4e5"
    ],
-   "notes": "90de88c87a281ca5427dfef8ed89e209fc19f4d546b0134959b8fb97ad85e80b"
+   "notes": "7c803a323aaab596cc98d5167fc0d8ae92a93d7daccb579fa355e8bd4a01ba16"
   },
   {
    "slug": "london-system-white",
@@ -88,11 +88,11 @@
    "color": "white",
    "counts": {
     "line": 55,
-    "trap_avoid": 2,
-    "key_move": 14
+    "trap_avoid": 1,
+    "key_move": 5
    },
    "generated": "2026-12-08T06:09:16+00:00",
-   "hash": "4f3ff18f0b936faaf45f1ec1aed35fbbfe57049f0eee3e26de07b1224c9bab4a",
+   "hash": "1994dee7ecfc63e5399353d94e8c0ee6315f7a83156244b9b061c1da8ffc3755",
    "moves": [
     "d2d4",
     "d7d5",
@@ -107,30 +107,30 @@
    "counts": {
     "line": 65,
     "trap_punish": 5,
-    "trap_avoid": 16,
-    "key_move": 42
+    "trap_avoid": 14,
+    "key_move": 22
    },
    "generated": "2026-12-08T18:40:04+00:00",
-   "hash": "814531891f428558b9567da3a152bf846d10c8dbe87a19beebbe1f14a7243de3",
+   "hash": "1e86b68391da13676d9a19dec4d5e3f496e1967a2a9dcad85767b40dcc2b9038",
    "moves": [
     "d2d4",
     "d7d5",
     "c2c4"
    ],
-   "notes": "38232af88c71ce4d927b125ee5e0dee09671faf19f5c2c478045dca874f277b5"
+   "notes": "7abbbf18cb92013ba80548bd47de330cd7cb79173068fa86b47e963e9e205e72"
   },
   {
    "slug": "scotch-game-white",
    "name": "Scotch Game",
    "color": "white",
    "counts": {
-    "line": 52,
+    "line": 44,
     "trap_punish": 8,
-    "trap_avoid": 46,
-    "key_move": 31
+    "trap_avoid": 45,
+    "key_move": 22
    },
    "generated": "2026-12-09T16:51:16+00:00",
-   "hash": "aa385e1cdc7ebea4f50010c7579be8f29f16fb94309f446f2783d035a5cdaf4f",
+   "hash": "74b0ab0d584e76b73d1451100a3ef8ecdc0d55cd11f6619f47f47c94ed6f60f3",
    "moves": [
     "e2e4",
     "e7e5",
@@ -138,7 +138,7 @@
     "b8c6",
     "d2d4"
    ],
-   "notes": "ae0d3ab52ea4225299c648b25097dd379be4634cde0baa16c2dc0dcca3fff048"
+   "notes": "9d2197388912caf1a548b814b19f67e5d8b10f02d3b66fbbe7afc41284f82ea2"
   },
   {
    "slug": "vienna-game-white",
@@ -148,16 +148,16 @@
     "line": 53,
     "trap_punish": 3,
     "trap_avoid": 11,
-    "key_move": 43
+    "key_move": 24
    },
    "generated": "2026-12-09T18:30:18+00:00",
-   "hash": "df0830749240ace86d93596ac19dd7c7a96842110ae2969d82ec9f7102e35220",
+   "hash": "1aca9a8dc9b039e9e6cd7f8eb0a46008cb1549d9d22aa688da89c85443098cbe",
    "moves": [
     "e2e4",
     "e7e5",
     "b1c3"
    ],
-   "notes": "191b71bd8d092592ba1eef0b739f7a5f356bdb63a951cc4a54a0a8d8a42d8497"
+   "notes": "27b0de622f17d83ad55526d19a685336c74a6dae70126451616b0475b9245cfe"
   },
   {
    "slug": "caro-kann-defense-black",
@@ -166,10 +166,10 @@
    "counts": {
     "line": 52,
     "trap_avoid": 3,
-    "key_move": 28
+    "key_move": 18
    },
    "generated": "2026-12-07T19:01:47+00:00",
-   "hash": "95f6f258b335717d539130ff948bc146bdc45d5e18fcf0ac6036a78124615c1b",
+   "hash": "09946f214a975a20949d583666ba236763b1163a7696e0c8ae15f8cde557d722",
    "moves": [
     "e2e4",
     "c7c6"
@@ -184,17 +184,17 @@
     "line": 65,
     "trap_punish": 4,
     "trap_avoid": 10,
-    "key_move": 29
+    "key_move": 20
    },
    "generated": "2026-12-07T19:01:49+00:00",
-   "hash": "8d132cd12595d0d71b99ce7b3970163c0b5aa3291446b1727f79949b470439c3",
+   "hash": "c7ac0105fc74252b2c412d16dd91a9cf591badf8cd72ad1a177aea2cd8e75870",
    "moves": [
     "d2d4",
     "d7d5",
     "c2c4",
     "c7c6"
    ],
-   "notes": "56dbecb7c8645ae03df54c50ec293e30a537ea50b9f5e3fdfab8c0a295966442"
+   "notes": "bdcd8b07da9f511449b56093a5a5005bae221a78fc666114505f35c4c335f7e6"
   },
   {
    "slug": "sicilian-defense-black",
@@ -203,10 +203,10 @@
    "counts": {
     "line": 57,
     "trap_avoid": 3,
-    "key_move": 16
+    "key_move": 11
    },
    "generated": "2026-12-09T18:50:07+00:00",
-   "hash": "18a3b6ba8ad6413ae4afa0147dba036617278baed383cf1483222db6616941d3",
+   "hash": "8665abc63288cb65575fd0cbd39219bb3efe5b07c6340fca9ba6f0021ff83228",
    "moves": [
     "e2e4",
     "c7c5"
@@ -219,16 +219,16 @@
    "color": "black",
    "counts": {
     "line": 58,
-    "trap_avoid": 5,
-    "key_move": 31
+    "trap_avoid": 4,
+    "key_move": 13
    },
    "generated": "2026-12-09T19:12:46+00:00",
-   "hash": "551d641e000f9811b4a1a2e99ef1a05da7174667dcb560dd7fd9def9bd708ce9",
+   "hash": "9a5a9e5ca650b5531f587d168b35fed180a1425c44893534c9f9b247bbc8c60b",
    "moves": [
     "e2e4",
     "e7e6"
    ],
-   "notes": "481d5b3203b560085b7639e6db562e882e801f18b1aeb21cc7ca2d8976db1286"
+   "notes": "6eb7f87331007891c12714e3e036be5bf763a24135974dd434f8ebb0bcb7d7ee"
   },
   {
    "slug": "scandinavian-defense-black",
@@ -236,16 +236,16 @@
    "color": "black",
    "counts": {
     "line": 53,
-    "trap_avoid": 12,
-    "key_move": 26
+    "trap_avoid": 7,
+    "key_move": 12
    },
    "generated": "2026-12-09T19:46:51+00:00",
-   "hash": "40e1d1fa0661fc28f4b1f6bee1bb5b3b9a96a5b954e798c1691e587d4e672b99",
+   "hash": "25a0714268c326d291b8482e41b9dca8439b465c80a4e4d38541f92983d8de35",
    "moves": [
     "e2e4",
     "d7d5"
    ],
-   "notes": "a1afc3e768f31fd0ae101e3407d3a5c3dcd7f5eef98d59543e37bfc10b50c878"
+   "notes": "ecff947cb85e2f6e35ef9bd3f1d686c45c36a0dda3135e02cbda92343eb4acd3"
   },
   {
    "slug": "italian-game-black",
@@ -254,11 +254,11 @@
    "counts": {
     "line": 67,
     "trap_punish": 5,
-    "trap_avoid": 26,
-    "key_move": 63
+    "trap_avoid": 25,
+    "key_move": 29
    },
    "generated": "2026-12-09T20:27:17+00:00",
-   "hash": "4babdb534c6e95fbce52998312efe9e32d0f402dac05aaaebc37dcdf42ee8f06",
+   "hash": "eeacf5dd9075316dce82cf148da1ec7420d7da3770b8fd31f0f762c66510511d",
    "moves": [
     "e2e4",
     "e7e5",
@@ -275,10 +275,10 @@
    "counts": {
     "line": 46,
     "trap_avoid": 2,
-    "key_move": 12
+    "key_move": 6
    },
    "generated": "2026-12-09T20:41:56+00:00",
-   "hash": "082db49267bbcc88a49477b14defe9dc35fa8876484a5290bc942d7a9b0137a3",
+   "hash": "6edb0311606f1f600df1acc7ff93fb0928864c98023b18546acfe8084eae7161",
    "moves": [
     "d2d4",
     "d7d5",
@@ -294,10 +294,10 @@
    "counts": {
     "line": 57,
     "trap_avoid": 4,
-    "key_move": 15
+    "key_move": 8
    },
    "generated": "2026-12-07T19:01:48+00:00",
-   "hash": "bcc62fb4160e93e34bc741ef18dadacf2b7bd7a23c4471cb9ed21cf7c3358d98",
+   "hash": "5864a1a1c120144c6c5048cc307b9468c9eee9196ab8365732568cc2941647d9",
    "moves": [
     "d2d4",
     "g8f6",

@@ -105,5 +105,5 @@ def update_index(out_dir: Path | str, catalog: list[Entry], openings: list[Openi
                 item["notes"] = hashlib.sha256(note_file.read_bytes()).hexdigest()
         entries.append(item)
     path = out / "index.json"
-    path.write_text(json.dumps({"version": INDEX_VERSION, "entries": entries}, ensure_ascii=False, indent=1))
+    path.write_text(json.dumps({"version": INDEX_VERSION, "entries": entries}, ensure_ascii=False, indent=1) + "\n")
     return path

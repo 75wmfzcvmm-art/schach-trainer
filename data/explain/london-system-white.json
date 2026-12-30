@@ -1,13 +1,4 @@
 {
- "616a1bb69e38": {
-  "move": "f1b5",
-  "parts": {
-   "why": "5.Lb5+ entwickelt den Läufer und macht den Weg zur kurzen Rochade (0-0) frei.",
-   "threat": "Sonst droht Schwarz 5…Sxc2+ als Doppelangriff auf König e1 und Turm a1.",
-   "caution": "5.c3? sieht gut aus, aber dann kommt 5…Sc2+ mit Doppelangriff auf König und Turm."
-  },
-  "tip": "Gib mit Lb5+ Schach und weich nach a4: Von dort deckt der Läufer c2."
- },
  "aa1266d45f90": {
   "move": "f3e5",
   "parts": {
@@ -376,23 +367,6 @@
   "mixup": "Nach 4…Sf6 spielst du dagegen 5.Lb5.",
   "tip": "Bring den Springer mit Sa3 ins Spiel und deck den Bauern c2."
  },
- "8aa3f8ff8b56": {
-  "move": "f1e2",
-  "parts": {
-   "why": "5.Le2 entwickelt den Läufer – nach 5…dxc4 schlägst du mit 6.Lxc4 zurück.",
-   "gain": "Nach 5…dxc4 schlägst du mit 6.Lxc4 zurück."
-  },
-  "mixup": "Steht dein Bauer noch auf c2 und der schwarze Springer auf g8, ist Lg3 richtig. Hier wäre Lg3 schlecht: Nach …Lb4+ hat Schwarz das bessere Spiel.",
-  "tip": "Entwickle mit Le2; schlägt Schwarz auf c4, nimm mit dem Läufer zurück."
- },
- "2c646de25316": {
-  "move": "f1e2",
-  "parts": {
-   "why": "5.Le2 entwickelt den Läufer und macht den Weg zur kurzen Rochade (0-0) frei.",
-   "gain": "Nach 5…Lxf4 schlägst du mit 6.exf4 zurück."
-  },
-  "tip": "Zieh Le2 und rochiere: Tauscht Schwarz auf f4, nimmst du mit exf4 zurück."
- },
  "bb7968f4514d": {
   "move": "f1e2",
   "parts": {
@@ -400,64 +374,6 @@
    "gain": "Tauscht Schwarz mit 4…cxd4, schlägst du mit 5.exd4 zurück und behältst deinen Bauern im Zentrum."
   },
   "tip": "Entwickle mit Le2; tauscht Schwarz auf d4, nimm mit exd4 zurück."
- },
- "a4ce5b0c4ff5": {
-  "move": "f1e2",
-  "parts": {
-   "why": "5.Le2 entwickelt den Läufer und macht den Weg zur kurzen Rochade (0-0) frei.",
-   "gain": "Nach 5…Lxf4 schlägst du mit 6.exf4 zurück."
-  },
-  "tip": "Zieh Le2 und rochiere: Tauscht Schwarz auf f4, nimmst du mit exf4 zurück."
- },
- "52ef916df993": {
-  "move": "f1e2",
-  "parts": {
-   "why": "5.Le2 entwickelt den Läufer und macht den Weg zur kurzen Rochade (0-0) frei.",
-   "gain": "Nach 5…Lxf4 schlägst du mit 6.exf4 zurück."
-  },
-  "tip": "Zieh Le2 und rochiere: Tauscht Schwarz auf f4, nimmst du mit exf4 zurück."
- },
- "4b97b8740e17": {
-  "move": "f4g3",
-  "parts": {
-   "why": "3.Lg3 kontrolliert das Feld e5 und schaut von dort auf d6.",
-   "gain": "Nach 3…c5 schlägst du mit 4.dxc5 den Bauern."
-  },
-  "tip": "Zieh Lg3: Von dort beobachtet der Läufer das Feld e5."
- },
- "ba6646ea1929": {
-  "move": "f4g3",
-  "parts": {
-   "why": "3.Lg3 kontrolliert das Feld e5.",
-   "gain": "Nach 3…c5 deckt 4.c3 den Bauern d4."
-  },
-  "tip": "Zieh Lg3: Von dort beobachtet der Läufer das Feld e5."
- },
- "1e8fea9e1a9b": {
-  "move": "f4g3",
-  "parts": {
-   "why": "4.Lg3 kontrolliert das Feld e5.",
-   "gain": "Nach 4…h5 deckt 5.Sf3 den Bauern d4 zusätzlich."
-  },
-  "mixup": "Steht dein Springer auf f3 statt auf g1 und der schwarze Bauer auf c5 statt auf c7, ist 5.Lxb8 richtig, nicht 5.Lg3.",
-  "tip": "Zieh Lg3: Von dort beobachtet der Läufer das Feld e5."
- },
- "dd416451930b": {
-  "move": "f4g3",
-  "parts": {
-   "why": "4.Lg3 kontrolliert das Feld e5.",
-   "gain": "Nach 4…h5 deckt 5.Sf3 den Bauern d4."
-  },
-  "tip": "Zieh Lg3: Von dort beobachtet der Läufer das Feld e5."
- },
- "9085ce49c6ad": {
-  "move": "f4g3",
-  "parts": {
-   "why": "4.Lg3 kontrolliert das Feld e5.",
-   "gain": "Nach 4…Db6 bringt 5.b3 den Bauern in Sicherheit."
-  },
-  "mixup": "Steht dein Springer auf f3 statt auf g1 und der schwarze Läufer auf f5 statt auf c8, ist 5.Lxb8 richtig, nicht 5.Lg3.",
-  "tip": "Zieh Lg3: Von dort beobachtet der Läufer das Feld e5."
  },
  "235183497680": {
   "move": "f4b8",

@@ -22,7 +22,9 @@ export function tomorrowPreview(now: Date, cards: Card[], states: Map<string, Ca
   tomorrow9am.setHours(9, 0, 0, 0);
 
   // Karten mit Lernstand, die morgen fällig werden (zwischen jetzt und Tagesende morgen)
-  const due = [...states.values()].filter(st => {
+  const known = new Set(cards.map(c => c.id));   // Lernstände entfernter Karten bleiben gespeichert, zählen aber nicht
+  const due = [...states].filter(([id, st]) => {
+    if (!known.has(id)) return false;
     const d = new Date(st.due).getTime();
     return d > now.getTime() && d <= endOfTomorrow.getTime();
   }).length;

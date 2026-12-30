@@ -24,6 +24,7 @@ from .packs import build_pack, update_index, write_pack, update_motifs_index, wr
 from .similar import find_similar
 from .traps import find_trap_avoid, find_trap_punish
 from .tree import walk_tree
+from .unique import unique_pack
 from .why import explain_pack
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,7 +85,8 @@ def run_generate(entries: list[Entry], out_dir: Path, openings, explorer, engine
             print(f"FEHLER bei {entry.name}: keine gültigen Karten – Paket wird nicht veröffentlicht.", file=sys.stderr)
             failed.append(entry.slug)
             continue
-        pack = add_levels(pack, openings)
+        pack, changed = unique_pack(add_levels(pack, openings))
+        report += changed
         if engine:
             pack, _ = explain_pack(pack, engine, load_handwritten(entry.slug))
         write_pack(out_dir, pack)
@@ -103,14 +105,16 @@ def load_handwritten(slug: str, folder: Path = HANDWRITTEN) -> dict[str, dict]:
 
 def run_explain(entries: list[Entry], packs_dir: Path, openings, engine, catalog: list[Entry],
                 handwritten: Path = HANDWRITTEN) -> int:
-    """Erklärtexte und Stufen fertiger Pakete erneuern; vorhandene Karten, Lösungen und IDs bleiben gleich."""
+    """Erklärtexte und Stufen fertiger Pakete erneuern und Widersprüche auflösen (unique.py); sonst bleiben Karten gleich."""
     failed = False
     for e in entries:
         path = packs_dir / f"{e.slug}.json"
         if not path.exists():
             print(f"{e.slug}: kein Paket – übersprungen", flush=True)
             continue
-        pack = add_levels(json.loads(path.read_text()), openings)
+        pack, changed = unique_pack(add_levels(json.loads(path.read_text()), openings))
+        for line in changed:
+            print(f"  {line}", flush=True)
         new, weak = explain_pack(pack, engine, load_handwritten(e.slug, handwritten))
         errors = check_pack(new)
         if errors:

@@ -36,6 +36,11 @@ describe("tomorrowPreview", () => {
     expect(opening).toBe("Italienische Partie");
   });
 
+  test("Lernstände von Karten, die es nicht mehr gibt, zählen nicht", () => {
+    const tomorrow = new Date("2026-12-06T10:00:00");
+    expect(tomorrowPreview(NOW, cards, new Map([["weg", st(tomorrow)]]), S).due).toBe(0);
+  });
+
   test("Fälligkeit übermorgen zählt nicht", () => {
     const dayAfter = new Date("2026-12-07T10:00:00");
     const states = new Map([[cards[0].id, st(dayAfter)]]);

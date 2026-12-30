@@ -329,37 +329,6 @@
   ],
   "mittelspiel": [
     {
-      "id": "lasker-tausch",
-      "titel": "Tauschen schafft Platz",
-      "merksatz": "Sf6 nach e4: Jetzt greift dein Läufer e7 den Läufer h4 an.",
-      "text": "Nach den Tauschen hast du mehr Raum für deine übrigen Figuren.",
-      "zuege": [
-        "d2d4",
-        "d7d5",
-        "c2c4",
-        "e7e6",
-        "b1c3",
-        "g8f6",
-        "c1g5",
-        "f8e7",
-        "e2e3",
-        "e8g8",
-        "g1f3",
-        "h7h6",
-        "g5h4"
-      ],
-      "pfeile": [
-        "f6e4"
-      ],
-      "ringe": [
-        "e4",
-        "h4"
-      ],
-      "varianten": [
-        "laeufer-g5"
-      ]
-    },
-    {
       "id": "laeuferpaar-c5",
       "titel": "Zwei Läufer, offene Mitte",
       "merksatz": "Nach Lxf6 hast du zwei Läufer: Öffne mit c5 die Mitte für sie.",
@@ -636,7 +605,7 @@
       "id": "b5-lb7",
       "titel": "Läufer auf die lange Diagonale",
       "merksatz": "Nach b5 gehört dein Läufer nach b7.",
-      "text": "Dort schaut er über d5 und e4 bis zum Springer f3. Danach kommen Sbd7 und c5.",
+      "text": "Dort schaut er über d5 und e4 bis zum Springer f3. Danach kommt Sbd7.",
       "zuege": [
         "d2d4",
         "d7d5",
@@ -654,7 +623,11 @@
         "a7a6",
         "e1g1",
         "b7b5",
-        "c4d3"
+        "c4d3",
+        "c7c5",
+        "d4c5",
+        "e7c5",
+        "a2a3"
       ],
       "pfeile": [
         "c8b7"
@@ -768,37 +741,6 @@
         "c3"
       ],
       "varianten": [
-        "ruhige-systeme"
-      ]
-    },
-    {
-      "id": "dxc4-c5",
-      "titel": "Erst nehmen, dann c5",
-      "merksatz": "Der Läufer hat zweimal gezogen – jetzt greift c5 die Mitte an.",
-      "text": "Tauscht Weiß auf c5, nimmt dein Läufer e7 zurück und steht aktiv.",
-      "zuege": [
-        "d2d4",
-        "d7d5",
-        "c2c4",
-        "e7e6",
-        "b1c3",
-        "g8f6",
-        "g1f3",
-        "f8e7",
-        "e2e3",
-        "e8g8",
-        "f1d3",
-        "d5c4",
-        "d3c4"
-      ],
-      "pfeile": [
-        "c7c5"
-      ],
-      "ringe": [
-        "d4"
-      ],
-      "varianten": [
-        "springer-zuerst",
         "ruhige-systeme"
       ]
     },

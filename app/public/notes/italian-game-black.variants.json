@@ -831,49 +831,6 @@
       ]
     },
     {
-      "id": "moller-rochade",
-      "titel": "Rochade gegen den Angriff",
-      "merksatz": "Der Springer g5 zielt auf f7 und h7: Rochiere sofort.",
-      "text": "Dann deckt der Turm f7, und dein Mehrbauer bleibt.",
-      "zuege": [
-        "e2e4",
-        "e7e5",
-        "g1f3",
-        "b8c6",
-        "f1c4",
-        "f8c5",
-        "c2c3",
-        "g8f6",
-        "d2d4",
-        "e5d4",
-        "c3d4",
-        "c5b4",
-        "b1c3",
-        "f6e4",
-        "e1g1",
-        "b4c3",
-        "d4d5",
-        "c3f6",
-        "f1e1",
-        "c6e7",
-        "e1e4",
-        "d7d6",
-        "c1g5",
-        "f6g5",
-        "f3g5"
-      ],
-      "pfeile": [
-        "e8g8"
-      ],
-      "ringe": [
-        "f7",
-        "h7"
-      ],
-      "varianten": [
-        "mitte-c3-d4"
-      ]
-    },
-    {
       "id": "sb6-isolani",
       "titel": "Gegen den einzelnen Bauern",
       "merksatz": "Greif den Läufer c4 mit Sb6 an.",

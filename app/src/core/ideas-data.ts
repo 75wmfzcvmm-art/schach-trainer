@@ -11,7 +11,6 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "Italian Game: Blackburne-Kostić Gambit": "Schwarz stellt mit 3…Sd4 eine Falle: Nach Sxe5? kommt …Dg5 mit Doppelangriff. Tausch lieber auf d4 und entwickle in Ruhe weiter.",
     "Italian Game: Classical Variation, with d5": "Schwarz stößt früh …d5 vor und öffnet das Zentrum. Reagiere auf den Angriff gegen c4 und e4, statt automatisch d4 zu spielen.",
     "Italian Game: Paris Defense": "Schwarz wählt eine seltene Entwicklung und gibt dir Raum im Zentrum. Entwickle S und L zügig und prüfe vor d4, ob e4 gedeckt ist.",
-    "Italian Game: Two Knights Defense": "Schwarz greift e4 mit …Sf6 an und sucht Gegenspiel statt passiver Entwicklung. Decke e4 oder nutze Sg5 nur, wenn f7 wirklich taktisch verwundbar ist."
   } },
   "sicilian-defense-alapin-variation-white": { plan: "Mit c3 bereitest du d4 vor und baust ein breites Bauernzentrum auf. Sf3 und Ld3 gehören auf aktive Felder; dein Zentrum soll Raum geben und den schwarzen c-Bauern bremsen.", variations: {
     "Sicilian Defense: Alapin Variation": "Schwarz entwickelt meist …Sf6 oder …d5 und greift dein Zentrum an. Halte e4 gedeckt und öffne mit d4 nur, wenn du den Tausch gut beantworten kannst.",
@@ -44,7 +43,6 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "Queen's Gambit Declined: Exchange Variation, Positional Variation": "Nach cxd5 exd5 ist die Struktur fest. Der typische Plan ist der Minoritätsangriff: b4 und b5 greifen c6 an und lassen Schwarz einen schwachen Bauern zurück.",
     "Queen's Gambit Declined: Exchange Variation": "Nach dem Tausch auf d5 erhältst du eine offene c-Linie. Entwickle Sc3 und Ld3 und richte den Angriff auf den Königsflügel.",
     "Semi-Slav Defense: Accelerated Move Order": "Schwarz spielt …c6 und …e6 und kann jederzeit …dxc4 nehmen. Halte e3 und Lxc4 bereit und vergiss die Entwicklung nicht.",
-    "Queen's Gambit Accepted": "Schwarz nimmt den Bauern und lässt das Zentrum vorübergehend los. Entwickle schnell und bereite e4 vor, um Raum und den Bauern zurückzugewinnen.",
     "Queen's Gambit Accepted: Winawer Defense": "Schwarz versucht, den Bauern mit …a6 und …b5 zu halten. Öffne das Zentrum mit e4 und nutze die Zeit, die Schwarz am Damenflügel verliert.",
     "Queen's Gambit Declined: Ragozin Defense": "Schwarz entwickelt den Läufer nach b4 und bindet deinen Springer c3. Löse die Fesselung und sichere d4, bevor du e4 vorbereitest.",
     "Queen's Gambit Declined: Baltic Defense, Pseudo-Slav": "Schwarz bringt den Läufer früh nach f5, bevor er hinter e6 eingesperrt wird. Dafür ist b7 ungedeckt – Db3 prüft das sofort.",
@@ -53,7 +51,6 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "Tarrasch Defense: Two Knights Variation": "Schwarz löst die Spannung mit …c5 und kann einen isolierten d-Bauern bekommen. Blockiere ihn und nutze d4 als Vorposten.",
     "Semi-Slav Defense": "Schwarz stützt d5 mit …c6 und …e6. Entwickle die Springer und bereite e4 vor, bevor Schwarz selbst …c5 durchsetzt.",
     "Queen's Gambit Declined: Chigorin Defense": "Schwarz bringt den Springer nach c6 und gibt den Läufer c8 frei. Greife d5 mit Sc3 und Lg5 an und kontrolliere e4.",
-    "Slav Defense": "Schwarz schützt d5 mit …c6 und entwickelt den Läufer aktiv. Entwickle schnell und bereite e4 vor, um das Zentrum zu öffnen.",
     "Tarrasch Defense": "Schwarz spielt …c5 und nimmt einen isolierten d-Bauern in Kauf – einen Bauern ohne Nachbarn. Blockiere das Feld davor, d4, und greife ihn mit Figuren an.",
     "Queen's Gambit Declined: Albin Countergambit": "Schwarz opfert einen Bauern für den Vorstoß …e5. Halte den Mehrbauern nur, wenn du die Entwicklung abschließt und den König sicherst."
   } },

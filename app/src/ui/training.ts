@@ -19,6 +19,7 @@ import { planSession, safeCards, type SessionPlan } from "../core/sessionPlan";
 import { daysBetween, logCard, logSession } from "../core/practiceLog";
 import { loadNotes, noteKey, type MoveNote } from "../data/notes";
 import { currentStreak, isMastered, recordSolved, type Progress } from "../core/progress";
+import { agreeWithPacks } from "../core/mistakes";
 import { buildSession, grade, unseenCount } from "../core/scheduler";
 import { loadSettings, saveSettings } from "../core/settings";
 import { updateStrength } from "../core/strength";
@@ -77,10 +78,13 @@ export async function extraToday(): Promise<number> {
   return extra?.day === today() ? extra.count : 0;
 }
 
+/** Alle Karten zum Üben; eigene Fehler widersprechen den Paketen nie. */
+export const trainingCards = async (): Promise<Card[]> => agreeWithPacks(await getCards());
+
 /** Karten der nächsten Runde; mit `entry` nur aus dieser Eröffnung (Welt). */
 export async function sessionCards(entry?: string): Promise<Card[]> {
   const now = new Date();
-  const [allCards, states, settings, extraMeta, tempo] = await Promise.all([getCards(), getStates(), loadSettings(), getMeta<ExtraNew>("extraNew"), loadTempo(now)]);
+  const [allCards, states, settings, extraMeta, tempo] = await Promise.all([trainingCards(), getStates(), loadSettings(), getMeta<ExtraNew>("extraNew"), loadTempo(now)]);
   const extra = extraMeta?.day === today() ? extraMeta.count : 0;
   const before = extraMeta?.day === today() ? extraMeta.before : undefined;
   const cards = entry ? allCards.filter(c => c.entry === entry) : allCards;

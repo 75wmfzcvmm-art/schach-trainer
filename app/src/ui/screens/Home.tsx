@@ -16,7 +16,7 @@ import { currentStreak, dailyProgress, freezeCount, useFreezes, type Progress } 
 import { chestStatus, type ChestStatus } from "../../core/chest";
 import type { Side } from "../../core/types";
 import { loadSettings } from "../../core/settings";
-import { getCards, getMeta, getStates } from "../../data/db";
+import { getMeta, getStates } from "../../data/db";
 import { refreshPacks } from "../../data/packs";
 import { downloadBackup } from "../backupActions";
 import { Button } from "../components/Button";
@@ -35,7 +35,7 @@ import { Truhe } from "../components/Truhe";
 import { guideArt, guideJourney, guideOpen, guideRequested, guideTrained, shouldGuide, type GuideArt } from "../guide";
 import { heuteDran } from "../components/heuteDran";
 import { navigate, openJourney } from "../router";
-import { extraToday, learnMore, moreCount, startTraining } from "../training";
+import { extraToday, learnMore, moreCount, startTraining, trainingCards } from "../training";
 import { buildSession, unseenCount } from "../../core/scheduler";
 import { loadTempo } from "../../core/tempo";
 import { entryStats } from "../useCatalog";
@@ -245,7 +245,7 @@ async function loadHome(): Promise<HomeData> {
   const saved = extras.on ? await useFreezes(new Date()) : 0;
   if (saved) toast(saved === 1 ? "Dein Serienschutz hat deine Serie gerettet." : `${saved} Serienschutz haben deine Serie gerettet.`);
   const [cards, states, settings, extra, streak, lastBackup, progress, daily, freezes, shields, combo, lessonsDone, tempo, quests] = await Promise.all([
-    getCards(), getStates(), loadSettings(), extraToday(), currentStreak(), getMeta<string>("lastBackup"), getMeta<Progress>("progress"),
+    trainingCards(), getStates(), loadSettings(), extraToday(), currentStreak(), getMeta<string>("lastBackup"), getMeta<Progress>("progress"),
     dailyProgress(new Date()), extras.on ? freezeCount() : Promise.resolve(0), loadShields(), loadCombo(), loadLessonsDone(),
     loadTempo(), loadQuests(new Date()).catch(() => null),
   ]);

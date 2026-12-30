@@ -357,22 +357,6 @@
   "mixup": "Nach 5.Lg5 spielst du dagegen 5…h6.",
   "tip": "Kommt kein früher Angriff, rochiere: Dein König steht sicher, bevor es losgeht."
  },
- "24c62576beae": {
-  "move": "a7a5",
-  "parts": {
-   "why": "Mit 4…a5 kontrolliert dein a-Bauer das Feld b4.",
-   "gain": "Nach 5.Lg5 deckst du mit 5…Le7 den Springer f6."
-  },
-  "tip": "Mit a5 hältst du das Feld b4: Weiß kommt am Damenflügel schwerer voran."
- },
- "66b55795fcfa": {
-  "move": "a7a5",
-  "parts": {
-   "why": "Mit 4…a5 kontrolliert dein a-Bauer das Feld b4.",
-   "gain": "Nach 5.Sc3 deckst du mit 5…Le7 den Springer f6."
-  },
-  "tip": "Mit a5 hältst du das Feld b4: Weiß kommt am Damenflügel schwerer voran."
- },
  "0678a653628c": {
   "move": "a7a5",
   "parts": {
@@ -380,38 +364,6 @@
    "gain": "Am Ende gewinnst du einen Bauern."
   },
   "tip": "Ein Bauer auf c5 lebt von seiner Stütze b4: Greif sie mit a5 an."
- },
- "34be9a5e039d": {
-  "move": "a7a5",
-  "parts": {
-   "why": "Mit 6…a5 kontrolliert dein a-Bauer das Feld b4.",
-   "gain": "Nach 7.Ld3 schlägst du mit 7…Lxd3 den Läufer d3."
-  },
-  "tip": "Mit a5 hältst du das Feld b4: Weiß kommt am Damenflügel schwerer voran."
- },
- "59aee43eb3bb": {
-  "move": "a7a5",
-  "parts": {
-   "why": "Mit 9…a5 kontrolliert dein a-Bauer das Feld b4.",
-   "gain": "Nach 10.Lxf6 schlägst du mit 10…Lxf6 zurück."
-  },
-  "tip": "Mit a5 hältst du das Feld b4: Weiß kommt am Damenflügel schwerer voran."
- },
- "121c47d1bb2b": {
-  "move": "f6d5",
-  "parts": {
-   "why": "Nach 4.cxd5 schlägst du mit 4…Sxd5 den Bauern zurück.",
-   "gain": "Nach 5.e4 tauschst du mit 5…Sxc3 auf c3 ab."
-  },
-  "tip": "Nimm mit dem Springer zurück: Er steht in der Mitte, kommt e4, tauschst du auf c3."
- },
- "4295aa3c9d80": {
-  "move": "f6d5",
-  "parts": {
-   "why": "5…Sxd5 schlägt den Bauern und gibt deinem Läufer e7 den Weg zum Läufer g5 frei.",
-   "threat": "Danach drohst du 6…Lxg5 und gewinnst eine Figur."
-  },
-  "tip": "Zieht der Springer f6 weg, greift dein Läufer e7 den weißen Läufer an."
  },
  "b10232d72d40": {
   "move": "b7b5",

@@ -816,40 +816,6 @@
       ]
     },
     {
-      "id": "a4-laeufer",
-      "titel": "Den Läufer jagen",
-      "merksatz": "Steht ein Läufer auf b6, jag ihn mit a4 und a5.",
-      "text": "Am Damenflügel wird es eng für ihn, und Lxh7+ bleibt eine Drohung.",
-      "zuege": [
-        "e2e4",
-        "e7e6",
-        "d2d4",
-        "d7d5",
-        "e4e5",
-        "b8c6",
-        "g1f3",
-        "f8b4",
-        "c2c3",
-        "b4a5",
-        "f1d3",
-        "g8e7",
-        "e1g1",
-        "e8g8",
-        "b2b4",
-        "a5b6"
-      ],
-      "pfeile": [
-        "a2a4"
-      ],
-      "ringe": [
-        "b6",
-        "h7"
-      ],
-      "varianten": [
-        "springer-c6"
-      ]
-    },
-    {
       "id": "te1-e5",
       "titel": "Turm hinter e5",
       "merksatz": "Greift Schwarz e5 an, stell den Turm nach e1 dahinter.",

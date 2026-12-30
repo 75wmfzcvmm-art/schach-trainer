@@ -1,5 +1,5 @@
 # Bereich: App-Logik (ohne Oberfläche)
-Stand: 2026-12-26. Tests: `app/test/<name>.test.ts`.
+Stand: 2026-12-30. Tests: `app/test/<name>.test.ts`.
 
 | Thema | Dateien |
 |---|---|
@@ -18,6 +18,7 @@ Stand: 2026-12-26. Tests: `app/test/<name>.test.ts`.
 | Eingabe, Links, Hilfe | `moveInput.ts` (Zug per Tastatur), `links.ts` (nur chess.com/lichess), `problem.ts` (Fehler melden) |
 
 ## Regeln
+- Eine Stellung, eine Lösung (2026-12-30): Kein Paket verlangt in derselben Stellung verschiedene Züge (Generator und `public-packs.test.ts` prüfen es). Auch „auch gut“ (`playable`) ist je Stellung auf jeder Karte gleich, samt Linien und „Meine Fehler“. „Meine Fehler“ richten sich beim Laden nach den Paketen: `agreeWithPacks` in `mistakes.ts`, genutzt über `trainingCards()` in `../ui/training.ts`; nie gespeichert. Zwischen Eröffnungen darf nur die Wahl der Eröffnung abweichen (1.e4 oder 1.d4).
 - Tagesziel: am ersten Übungstag höchstens `newPerDay` (`dailyProgress` in `progress.ts`).
 - Stationen öffnen je Eröffnung der Reihe nach: die nächste, wenn ein Viertel der letzten „sitzt“ (`UNLOCK_SHARE`, `stationUnlock` in `path.ts`); gibt es nichts Neues mehr, geht sie trotzdem auf. Die Spielstärke steuert nur noch die Puzzle-Auswahl (`strength.ts`).
 - Stufen (`level` an der Karte, `levels.ts`; alle 16 Eröffnungen): je Stufe eine Station. Die nächste öffnet, wenn alle Grundkarten gesehen und 80 % zuletzt richtig waren; „nichts Neues mehr“ öffnet sie nicht. `withCovered` (lange Linie zählt für die kurze) und `withKnownStart` (Brett spielt den bekannten Anfang) nie speichern.

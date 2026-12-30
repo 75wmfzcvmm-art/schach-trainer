@@ -374,9 +374,9 @@
     },
     {
       "id": "zentrum-vor",
-      "titel": "Zwei Bauern in der Mitte",
-      "merksatz": "Zwei Bauern in der Mitte wollen nach vorn – mit dem Turm dahinter.",
-      "text": "Turm e1 und Läufer g5 holen erst alle Figuren dazu, dann kommt e5 oder d5.",
+      "titel": "Der Springer in der Mitte",
+      "merksatz": "Steht der Läufer auf b4, spring mit dem Springer nach d5.",
+      "text": "Dort greift er den Läufer b4 und den Springer f6 zugleich an.",
       "zuege": [
         "e2e4",
         "e7e5",
@@ -396,10 +396,10 @@
         "e8g8"
       ],
       "pfeile": [
-        "f1e1",
-        "c1g5"
+        "c3d5"
       ],
       "ringe": [
+        "b4",
         "f6"
       ],
       "varianten": [

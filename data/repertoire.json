@@ -1,0 +1,44 @@
+{
+ "caro-kann-defense-advance-variation-white": {
+  "r2qkbnr/4pppp/p1p5/2PpPb2/8/2P5/PP3PPP/RNBQK1NR w KQkq -": "g1f3",
+  "rn1qkbnr/pp3ppp/4p3/2PpPb2/8/5N2/PPP2PPP/RNBQKB1R w KQkq -": "f1b5"
+ },
+ "french-defense-advance-variation-white": {
+  "r1b1kb1r/pp2nppp/1qn1p3/3pP3/3P4/P4N2/1P3PPP/RNBQKB1R w KQkq -": "b1c3",
+  "r1bq1rk1/ppp1nppp/2n1p3/b2pP3/3P4/2PB1N2/PP3PPP/RNBQ1RK1 w - -": "b2b4",
+  "r1b1kb1r/pp3ppp/1qn1p2n/3pP3/1P1p4/P1P2N2/5PPP/RNBQKB1R w KQkq -": "c3d4"
+ },
+ "french-defense-black": {
+  "rnbqkbnr/ppp2ppp/3pp3/4P3/5P2/8/PPPP2PP/RNBQKBNR b KQkq -": "d6e5"
+ },
+ "italian-game-black": {
+  "r1bqk1nr/pppp1ppp/2n5/2b1p3/2BPP3/5N2/PPP2PPP/RNBQK2R b KQkq -": "c5d4"
+ },
+ "italian-game-white": {
+  "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/3P4/PPP2PPP/RNBQK2R w KQkq -": "e1g1",
+  "r1bqk2r/ppp2ppp/2n5/2bnp3/2B5/2PP1N2/PP3PPP/RNBQK2R w KQkq -": "d1b3"
+ },
+ "queens-gambit-white": {
+  "rnbq1rk1/ppp2ppp/4pn2/8/1b1PP3/2NB1N2/PP3PPP/R1BQK2R w KQ -": "e4e5",
+  "rn1qkbnr/pp2pppp/2p5/3pNb2/2PP4/8/PP2PPPP/RNBQKB1R w KQkq -": "c4d5",
+  "r1bqkb1r/ppp1pppp/2n2n2/8/3PP3/2N5/PP3PPP/R1BQKBNR w KQkq -": "d4d5"
+ },
+ "scandinavian-defense-black": {
+  "rnbqkbnr/ppp3pp/8/4pp2/8/6N1/PPPP1PPP/RNBQKB1R b KQkq -": "b8c6",
+  "2kr1bnr/ppp1pppp/2n5/3q4/6b1/5N1P/PPPPBPP1/RNBQ1RK1 b - -": "g4h5"
+ },
+ "scotch-game-white": {
+  "r1bqk1nr/pp1pbppp/8/2p1Q3/4P3/8/PPP2PPP/RNB1KB1R w KQkq -": "e5g7",
+  "r1bqkb1r/pppp1ppp/5n2/8/3QP3/8/PPP2PPP/RNB1KB1R w KQkq -": "e4e5",
+  "r1bqkbnr/p1pp1ppp/1p6/8/3QP3/8/PPP2PPP/RNB1KB1R w KQkq -": "b1c3"
+ },
+ "sicilian-defense-alapin-variation-white": {
+  "r1bqkbnr/pp1p1ppp/4p1n1/2pP4/4PP2/2P5/PP4PP/RNBQKBNR w KQkq -": "d5d6"
+ },
+ "slav-defense-black": {
+  "rnbqkb1r/p3pppp/2p5/8/PppPnB2/4P3/NP3PPP/R2QKBNR b KQkq -": "d8a5"
+ },
+ "vienna-game-white": {
+  "rnbqk2r/pppp1ppp/5n2/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq -": "f3e5"
+ }
+}

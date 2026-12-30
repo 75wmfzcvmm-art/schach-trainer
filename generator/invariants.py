@@ -10,6 +10,7 @@ import jsonschema
 from . import config
 from .ids import card_id, line_id, mistake_id, task_epd
 from .model import Card, card_from_json
+from .unique import conflicts, playable_conflicts
 
 SCHEMA = json.loads((Path(__file__).resolve().parents[1] / "schema/pack.schema.json").read_text())
 
@@ -101,6 +102,11 @@ def check_pack(pack: dict) -> list[str]:
         if d["entry"] != pack["entry"]["slug"]:
             errors.append(f"{d['id']}: gehört zu anderem Eintrag")
         errors.extend(check_card(card_from_json(d)))
+    if not errors:
+        for epd, moves in conflicts([card_from_json(d) for d in pack["cards"]]).items():
+            errors.append(f"{epd}: gleiche Stellung, verschiedene Lösungen {moves}")
+        for epd, sets in playable_conflicts([card_from_json(d) for d in pack["cards"]]).items():
+            errors.append(f"{epd}: gleiche Stellung, verschiedene Zweitzüge {sets}")
     return errors
 
 

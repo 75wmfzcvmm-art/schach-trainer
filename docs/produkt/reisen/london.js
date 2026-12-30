@@ -1,10 +1,10 @@
 /* Reise „London-System“: Daten. Zeichnungen: orte-london.js, Ablauf: reise.js */
 REISEN["london-weiss"] = {
   title: "London-System", side: "mit Weiß", from: "Die Themse entlang",
-  total: 60, strength: 1050, height: 1090, start: [60, 40],
+  total: 59, strength: 1050, height: 1090, start: [60, 40],
   places: [
     { id: "greenwich", name: "Greenwich", at: 17, art: [174, 56, 208], pier: [118, 236], chip: [12, 250], learn: ["Accelerated London System"], fact: "Durch die Sternwarte läuft der Nullmeridian." },
-    { id: "towerbridge", name: "Tower Bridge", greet: "an der Tower Bridge", at: 38, art: [84, 352, 300], pier: [62, 560], chip: [214, 606], learn: ["Accelerated London System"], fact: "Die Fahrbahn klappt hoch, wenn große Schiffe kommen." },
+    { id: "towerbridge", name: "Tower Bridge", greet: "an der Tower Bridge", at: 37, art: [84, 352, 300], pier: [62, 560], chip: [214, 606], learn: ["Accelerated London System"], fact: "Die Fahrbahn klappt hoch, wenn große Schiffe kommen." },
     { id: "bigben", name: "Big Ben", greet: "am Big Ben", at: 57, art: [104, 740, 282], pier: [96, 880], chip: [112, 970], learn: ["Accelerated London System"], fact: "Big Ben heißt eigentlich die große Glocke im Turm." },
   ],
   legs: [

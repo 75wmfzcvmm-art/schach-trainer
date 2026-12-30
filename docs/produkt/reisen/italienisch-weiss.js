@@ -1,14 +1,14 @@
 /* Reise „Italienisch mit Weiß“: Daten. Zeichnungen: zeichnungen.js, Ablauf: reise.js */
 REISEN["italienisch-weiss"] = {
   title: "Italienische Partie", side: "mit Weiß", from: "Von Venedig nach Rom",
-  total: 114, strength: 1050, width: 390, height: 1600,
+  total: 112, strength: 1050, width: 390, height: 1600,
   places: [
   { id: "venedig", name: "Venedig", at: 9, art: [178, 34, 206], pier: [128, 214], chip: [12, 226], learn: ["Anti-Fried Liver Verteidigung"], fact: "Die Stadt steht auf über hundert kleinen Inseln." },
   { id: "portofino", name: "Portofino", at: 18, art: [172, 304, 214], pier: [120, 480], chip: [14, 500], learn: ["Anti-Fried Liver Verteidigung"], fact: "Ein kleiner Fischerhafen mit bunten Häusern." },
-  { id: "cinqueterre", name: "Cinque Terre", greet: "in den Cinque Terre", at: 35, art: [158, 552, 232], pier: [112, 746], chip: [14, 764], learn: ["Anti-Fried Liver Verteidigung", "Klassische Variante, Giuoco Pianissimo"], fact: "Der Name bedeutet „fünf Länder“: fünf Dörfer an der Steilküste." },
-  { id: "pisa", name: "Pisa", at: 52, art: [168, 818, 218], pier: [120, 998], chip: [14, 1018], learn: ["Klassische Variante, Giuoco Pianissimo", "Zweispringerspiel im Nachzug, Modern Bishop's Opening"], unlock: 1000, fact: "Der Turm neigte sich schon während des Baus." },
+  { id: "cinqueterre", name: "Cinque Terre", greet: "in den Cinque Terre", at: 36, art: [158, 552, 232], pier: [112, 746], chip: [14, 764], learn: ["Anti-Fried Liver Verteidigung", "Klassische Variante, Giuoco Pianissimo"], fact: "Der Name bedeutet „fünf Länder“: fünf Dörfer an der Steilküste." },
+  { id: "pisa", name: "Pisa", at: 54, art: [168, 818, 218], pier: [120, 998], chip: [14, 1018], learn: ["Klassische Variante, Giuoco Pianissimo", "Zweispringerspiel im Nachzug, Modern Bishop's Opening"], unlock: 1000, fact: "Der Turm neigte sich schon während des Baus." },
   { id: "elba", name: "Elba", greet: "auf Elba", at: 81, art: [8, 1052, 206], pier: [262, 1196], chip: [236, 1226], learn: ["Zweispringerspiel im Nachzug, Modern Bishop's Opening", "Klassische Variante"], unlock: 1000, fact: "Die größte Insel der Toskana." },
-  { id: "rom", name: "Rom", at: 109, art: [132, 1298, 252], pier: [106, 1474], chip: [12, 1496], learn: ["Klassische Variante", "Blackburne-Kostić-Gambit", "Paris-Verteidigung"], unlock: 1200, fact: "Das Kolosseum ist fast 2000 Jahre alt." },
+  { id: "rom", name: "Rom", at: 107, art: [132, 1298, 252], pier: [106, 1474], chip: [12, 1496], learn: ["Klassische Variante", "Blackburne-Kostić-Gambit", "Paris-Verteidigung"], unlock: 1200, fact: "Das Kolosseum ist fast 2000 Jahre alt." },
 ],
   legs: [{ traveller: "laeuferBoot", d: "C30 130 60 200 128 214" },
     { traveller: "laeuferBoot", d: "C210 250 250 290 190 340C140 380 60 400 120 480" },

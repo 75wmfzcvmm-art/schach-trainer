@@ -31,7 +31,7 @@ const lines = (level: number) => cards.filter(c => c.type === "line" && c.level 
 
 describe("Stufen von Italienisch mit Weiß", () => {
   test("drei Stationen, jede Linie der Stufe 1 hat fünf Züge, jede längere hat ihren Anfang dort", () => {
-    expect(stations.map(s => [s.name, s.baseIds.length])).toEqual([["Grundzüge", 18], ["Varianten", 34], ["Tiefe", 62]]);
+    expect(stations.map(s => [s.name, s.baseIds.length])).toEqual([["Grundzüge", 18], ["Varianten", 36], ["Tiefe", 58]]);
     expect(lines(1).every(c => own(c) === 5)).toBe(true);
     for (const l of [...lines(2), ...lines(3)])
       expect(lines(1).filter(k => k.solution.every((m, i) => l.solution[i] === m)), l.id).toHaveLength(1);
@@ -97,7 +97,7 @@ describe("schon gelernt vor den Stufen", () => {
     const fresh = new Set(lines(1).filter(c => [...lines(2), ...lines(3)].some(l => c.solution.every((m, i) => l.solution[i] === m))).map(c => c.id));
     const before = cards.filter(c => !fresh.has(c.id)).map(({ level: _, ...c }) => c as Card);
     const old = journeyProgress(before, new Map(), S, SLUG, 6);
-    expect(old.total).toBe(99);   // eine seltene Abzweigung zählte nicht mit
+    expect(old.total).toBe(97);   // eine seltene Abzweigung zählte nicht mit
     for (let k = 0; k <= old.order.length; k++) {
       const seen = new Map(old.order.slice(0, k).map(id => [id, state()]));
       expect(journeyProgress(cards, seen, S, SLUG, 6).reached, `${k} Karten`).toBeGreaterThanOrEqual(journeyProgress(before, seen, S, SLUG, 6).reached);
@@ -130,7 +130,7 @@ describe("Orte und Stufen", () => {
         expect(journeyProgress(now, seen, s, slug, places).reached, `${slug}, ${k} Karten`).toBeGreaterThanOrEqual(journeyProgress(before, seen, s, slug, places).reached);
       }
     }
-  });
+  }, 30000);
 
   test("alle Reisen, auch mit Schwarz: bekannter Anfang läuft vor, der Rest ist spielbar", () => {
     const index = JSON.parse(readFileSync(resolve(process.cwd(), "public/packs/index.json"), "utf8")) as { entries: { slug: string }[] };

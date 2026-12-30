@@ -16,6 +16,29 @@ test("every published pack loads in the app and matches the index", () => {
   }
 }, 30000);
 
+test("eine Stellung, eine Lösung: Kein Paket verlangt in derselben Stellung verschiedene Züge oder nimmt verschiedene Zweitzüge an", async () => {
+  const { Chess } = await import("chess.js");
+  const { applyUci, epdOf } = await import("../src/core/ids");
+  const wrong: string[] = [];
+  for (const e of index.entries.filter(e => e.hash)) {
+    const seen = new Map<string, { move: string; id: string; also: string }>();
+    for (const c of validatePack(JSON.parse(readFileSync(resolve(process.cwd(), "public/packs", `${e.slug}.json`), "utf8"))).cards) {
+      const g = new Chess(c.fen);
+      if (c.setupMove) applyUci(g, c.setupMove);
+      c.solution.forEach((move, i) => {
+        if (i % 2 === 0) {
+          const epd = epdOf(g.fen()), other = seen.get(epd), also = [...(c.playable[i / 2] ?? [])].sort().join(" ");
+          if (other && other.move !== move) wrong.push(`${e.slug} ${epd}: ${other.id} ${other.move}, ${c.id} ${move}`);
+          else if (other && other.also !== also) wrong.push(`${e.slug} ${epd}: ${other.id} auch ${other.also}, ${c.id} auch ${also}`);
+          else seen.set(epd, { move, id: c.id, also });
+        }
+        applyUci(g, move);
+      });
+    }
+  }
+  expect(wrong).toEqual([]);
+}, 30000);
+
 test("every published explanation file matches its check value and covers every move of every variation", async () => {
   const { createHash } = await import("node:crypto");
   const { Chess } = await import("chess.js");

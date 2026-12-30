@@ -42,13 +42,13 @@ REISEN["franzoesisch-vorstoss-weiss"] = buildJourney({
   terrain: "fluss",
   sides: ["r", "l", "r", "l", "r"],
   traveller: "bauerHausboot",
-  total: 76,
+  total: 75,
   places: [
     {"id": "lyon", "name": "Lyon", "at": 12, "learn": ["Vorstoßvariante"], "fact": "In Lyon fließen Rhône und Saône zusammen."},
     {"id": "avignon", "name": "Avignon", "at": 25, "learn": ["Vorstoßvariante"], "fact": "Die berühmte Brücke endet mitten im Fluss."},
     {"id": "arles", "name": "Arles", "at": 37, "learn": ["Vorstoßvariante"], "fact": "Die römische Arena steht seit fast 2000 Jahren."},
     {"id": "marseille", "name": "Marseille", "at": 55, "learn": ["Vorstoßvariante, Hauptvariante"], "fact": "Der alte Hafen ist das Herz der Stadt."},
-    {"id": "nizza", "name": "Nizza", "at": 73, "unlock": 1000, "learn": ["Vorstoßvariante, Hauptvariante", "Vorstoßvariante, Paulsen Attack"], "fact": "Die Promenade führt kilometerlang am Meer entlang."},
+    {"id": "nizza", "name": "Nizza", "at": 72, "unlock": 1000, "learn": ["Vorstoßvariante, Hauptvariante", "Vorstoßvariante, Paulsen Attack"], "fact": "Die Promenade führt kilometerlang am Meer entlang."},
   ],
 });
 
@@ -60,13 +60,13 @@ REISEN["franzoesisch-schwarz"] = buildJourney({
   terrain: "strand",
   sides: ["r", "l", "r", "l", "r"],
   traveller: "bauerRad",
-  total: 70,
+  total: 69,
   places: [
-    {"id": "paris", "name": "Paris", "at": 15, "learn": ["Grundstellung"], "fact": "Der Eiffelturm war zuerst nur für eine Ausstellung gedacht."},
-    {"id": "rouen", "name": "Rouen", "at": 32, "learn": ["Grundstellung", "Abtauschvariante"], "fact": "Die große Uhr hängt in einem Torbogen über der Straße."},
-    {"id": "etretat", "name": "Étretat", "at": 48, "unlock": 1000, "learn": ["Abtauschvariante", "Vorstoßvariante, Euwe-Variante"], "fact": "Der Felsbogen sieht aus wie ein trinkender Elefant."},
-    {"id": "montsaintmichel", "name": "Mont-Saint-Michel", "greet": "am Mont-Saint-Michel", "at": 58, "unlock": 1000, "learn": ["Vorstoßvariante, Euwe-Variante", "Knight-Variante"], "fact": "Bei Flut ist der Berg fast eine Insel."},
-    {"id": "saintmalo", "name": "Saint-Malo", "at": 67, "unlock": 1200, "learn": ["Knight-Variante", "Vorstoßvariante, Nimzowitsch System", "Steinitz Attack"], "fact": "Auf der Stadtmauer kann man rund um die Altstadt gehen."},
+    {"id": "paris", "name": "Paris", "at": 14, "learn": ["Grundstellung"], "fact": "Der Eiffelturm war zuerst nur für eine Ausstellung gedacht."},
+    {"id": "rouen", "name": "Rouen", "at": 31, "learn": ["Grundstellung", "Abtauschvariante"], "fact": "Die große Uhr hängt in einem Torbogen über der Straße."},
+    {"id": "etretat", "name": "Étretat", "at": 47, "unlock": 1000, "learn": ["Abtauschvariante", "Vorstoßvariante, Euwe-Variante"], "fact": "Der Felsbogen sieht aus wie ein trinkender Elefant."},
+    {"id": "montsaintmichel", "name": "Mont-Saint-Michel", "greet": "am Mont-Saint-Michel", "at": 57, "unlock": 1000, "learn": ["Vorstoßvariante, Euwe-Variante", "Knight-Variante"], "fact": "Bei Flut ist der Berg fast eine Insel."},
+    {"id": "saintmalo", "name": "Saint-Malo", "at": 66, "unlock": 1200, "learn": ["Knight-Variante", "Vorstoßvariante, Nimzowitsch System", "Steinitz Attack"], "fact": "Auf der Stadtmauer kann man rund um die Altstadt gehen."},
   ],
 });
 
@@ -79,14 +79,14 @@ REISEN["carokann-vorstoss-weiss"] = buildJourney({
   terrain: "land",
   sides: ["r", "l", "r", "l", "r", "l"],
   traveller: "bauerPferd",
-  total: 112,
+  total: 107,
   places: [
     {"id": "dorf", "name": "Bauerndorf", "greet": "im Bauerndorf", "at": 5, "learn": ["Vorstoßvariante, Short-Variante"], "fact": "Jede große Reise beginnt mit einem kleinen Bauern."},
     {"id": "muehle", "name": "Alte Mühle", "greet": "an der alten Mühle", "at": 10, "learn": ["Vorstoßvariante, Short-Variante"], "fact": "Wassermühlen mahlten im Mittelalter das Korn."},
-    {"id": "markt", "name": "Marktstadt", "greet": "in der Marktstadt", "at": 27, "learn": ["Vorstoßvariante, Short-Variante"], "fact": "Auf Märkten trafen sich Händler aus vielen Ländern."},
-    {"id": "turnier", "name": "Turnierplatz", "greet": "auf dem Turnierplatz", "at": 43, "learn": ["Vorstoßvariante, Short-Variante", "Vorstoßvariante, Botvinnik-Carls Verteidigung"], "fact": "Ritter übten im Turnier mit stumpfen Lanzen."},
-    {"id": "kloster", "name": "Klosterbibliothek", "greet": "in der Klosterbibliothek", "at": 75, "learn": ["Vorstoßvariante, Botvinnik-Carls Verteidigung"], "fact": "Bücher wurden früher von Hand abgeschrieben."},
-    {"id": "burg", "name": "Königsburg", "greet": "auf der Königsburg", "at": 107, "unlock": 1000, "learn": ["Vorstoßvariante, Botvinnik-Carls Verteidigung", "Vorstoßvariante"], "fact": "Hier wird aus dem Bauern ein Ritter."},
+    {"id": "markt", "name": "Marktstadt", "greet": "in der Marktstadt", "at": 28, "learn": ["Vorstoßvariante, Short-Variante"], "fact": "Auf Märkten trafen sich Händler aus vielen Ländern."},
+    {"id": "turnier", "name": "Turnierplatz", "greet": "auf dem Turnierplatz", "at": 46, "learn": ["Vorstoßvariante, Short-Variante", "Vorstoßvariante, Botvinnik-Carls Verteidigung"], "fact": "Ritter übten im Turnier mit stumpfen Lanzen."},
+    {"id": "kloster", "name": "Klosterbibliothek", "greet": "in der Klosterbibliothek", "at": 74, "learn": ["Vorstoßvariante, Botvinnik-Carls Verteidigung"], "fact": "Bücher wurden früher von Hand abgeschrieben."},
+    {"id": "burg", "name": "Königsburg", "greet": "auf der Königsburg", "at": 102, "unlock": 1000, "learn": ["Vorstoßvariante, Botvinnik-Carls Verteidigung", "Vorstoßvariante"], "fact": "Hier wird aus dem Bauern ein Ritter."},
   ],
 });
 
@@ -102,7 +102,7 @@ REISEN["carokann-schwarz"] = buildJourney({
   total: 66,
   places: [
     {"id": "pilzdorf", "name": "Pilzdorf", "greet": "im Pilzdorf", "at": 23, "learn": ["Abtauschvariante"], "fact": "Hier wohnen die Wichtel unter roten Hüten."},
-    {"id": "zauberwald", "name": "Zauberwald", "greet": "im Zauberwald", "at": 36, "learn": ["Abtauschvariante", "Grundstellung"], "fact": "Nachts leuchten hier die Bäume."},
+    {"id": "zauberwald", "name": "Zauberwald", "greet": "im Zauberwald", "at": 37, "learn": ["Abtauschvariante", "Grundstellung"], "fact": "Nachts leuchten hier die Bäume."},
     {"id": "drachenberg", "name": "Drachenberg", "greet": "am Drachenberg", "at": 50, "unlock": 1000, "learn": ["Grundstellung", "Klassische Variante", "Hillbilly Attack"], "fact": "Der Drache bewacht seinen Schatz, aber er mag Besuch."},
     {"id": "wolkenschloss", "name": "Wolkenschloss", "greet": "im Wolkenschloss", "at": 63, "unlock": 1400, "learn": ["Hillbilly Attack", "Vorstoßvariante", "Two Knights Attack, Mindeno-Variante", "Vorstoßvariante, Short-Variante"], "fact": "Von hier oben sieht man das ganze Drachenland."},
   ],
@@ -117,13 +117,13 @@ REISEN["damengambit-weiss"] = buildJourney({
   terrain: "land",
   sides: ["r", "l", "r", "l", "r"],
   traveller: "dameKutsche",
-  total: 94,
+  total: 92,
   places: [
     {"id": "rosentor", "name": "Rosentor", "greet": "am Rosentor", "at": 21, "learn": ["Marshall Verteidigung"], "fact": "Wer hier eintritt, ist Gast der Königin."},
     {"id": "seerosen", "name": "Seerosensee", "greet": "am Seerosensee", "at": 33, "learn": ["Marshall Verteidigung"], "fact": "Die Blätter tragen sogar eine Schachfigur."},
     {"id": "spiegelgarten", "name": "Heckenlabyrinth", "greet": "im Heckenlabyrinth", "at": 45, "learn": ["Marshall Verteidigung", "Normal-Variante"], "fact": "Wer einen Plan hat, findet den Weg."},
-    {"id": "kristall", "name": "Kristallgrotte", "greet": "in der Kristallgrotte", "at": 68, "unlock": 1000, "learn": ["Normal-Variante", "Queen's Knight-Variante"], "fact": "Jeder Kristall funkelt in einer anderen Farbe."},
-    {"id": "damenschloss", "name": "Damenschloss", "greet": "im Damenschloss", "at": 90, "unlock": 1200, "learn": ["Queen's Knight-Variante", "Abtauschvariante, Positional-Variante", "Modern Line", "Rosenthal-Variante"], "fact": "Die Königin hat dich schon erwartet."},
+    {"id": "kristall", "name": "Kristallgrotte", "greet": "in der Kristallgrotte", "at": 67, "unlock": 1000, "learn": ["Normal-Variante", "Queen's Knight-Variante"], "fact": "Jeder Kristall funkelt in einer anderen Farbe."},
+    {"id": "damenschloss", "name": "Damenschloss", "greet": "im Damenschloss", "at": 88, "unlock": 1200, "learn": ["Queen's Knight-Variante", "Abtauschvariante, Positional-Variante", "Modern Line", "Rosenthal-Variante"], "fact": "Die Königin hat dich schon erwartet."},
   ],
 });
 
@@ -153,14 +153,14 @@ REISEN["schottisch-weiss"] = buildJourney({
   terrain: "land",
   sides: ["r", "l", "r", "l", "r", "l"],
   traveller: "springerLok",
-  total: 113,
+  total: 104,
   places: [
     {"id": "edinburgh", "name": "Edinburgh", "at": 6, "learn": ["Lolli-Variante"], "fact": "Die Burg steht auf einem erloschenen Vulkan."},
     {"id": "stirling", "name": "Stirling", "at": 12, "learn": ["Lolli-Variante"], "fact": "Die Burg bewachte den Weg in die Highlands."},
-    {"id": "glencoe", "name": "Glencoe", "greet": "im Tal von Glencoe", "at": 30, "learn": ["Lolli-Variante"], "fact": "Das Tal wurde von Vulkanen und Gletschern geformt."},
-    {"id": "glenfinnan", "name": "Glenfinnan", "at": 47, "learn": ["Lolli-Variante", "Steinitz Verteidigung"], "fact": "Über das Viadukt mit 21 Bögen fahren noch Dampfzüge."},
-    {"id": "eileandonan", "name": "Eilean Donan", "greet": "auf Eilean Donan", "at": 78, "unlock": 1000, "learn": ["Steinitz Verteidigung", "Klassische Variante"], "fact": "Die Burg steht auf einer kleinen Insel."},
-    {"id": "skye", "name": "Isle of Skye", "greet": "auf der Isle of Skye", "at": 108, "unlock": 1000, "learn": ["Klassische Variante", "Grundstellung"], "fact": "Die Felsnadel heißt Old Man of Storr."},
+    {"id": "glencoe", "name": "Glencoe", "greet": "im Tal von Glencoe", "at": 31, "learn": ["Lolli-Variante"], "fact": "Das Tal wurde von Vulkanen und Gletschern geformt."},
+    {"id": "glenfinnan", "name": "Glenfinnan", "at": 50, "learn": ["Lolli-Variante", "Steinitz Verteidigung"], "fact": "Über das Viadukt mit 21 Bögen fahren noch Dampfzüge."},
+    {"id": "eileandonan", "name": "Eilean Donan", "greet": "auf Eilean Donan", "at": 75, "unlock": 1000, "learn": ["Steinitz Verteidigung", "Klassische Variante"], "fact": "Die Burg steht auf einer kleinen Insel."},
+    {"id": "skye", "name": "Isle of Skye", "greet": "auf der Isle of Skye", "at": 99, "unlock": 1000, "learn": ["Klassische Variante", "Grundstellung"], "fact": "Die Felsnadel heißt Old Man of Storr."},
   ],
 });
 
@@ -192,8 +192,8 @@ REISEN["slawisch-schwarz"] = buildJourney({
   traveller: "bauerBus",
   total: 89,
   places: [
-    {"id": "prag", "name": "Prag", "at": 22, "learn": ["Grundstellung"], "fact": "Auf der Karlsbrücke stehen 30 Figuren."},
-    {"id": "krakau", "name": "Krakau", "at": 42, "learn": ["Grundstellung"], "fact": "In den Tuchhallen wurde früher mit Stoffen gehandelt."},
+    {"id": "prag", "name": "Prag", "at": 23, "learn": ["Grundstellung"], "fact": "Auf der Karlsbrücke stehen 30 Figuren."},
+    {"id": "krakau", "name": "Krakau", "at": 43, "learn": ["Grundstellung"], "fact": "In den Tuchhallen wurde früher mit Stoffen gehandelt."},
     {"id": "tatra", "name": "Hohe Tatra", "greet": "in der Hohen Tatra", "at": 62, "learn": ["Grundstellung"], "fact": "Es ist das höchste Gebirge der Karpaten."},
     {"id": "ljubljana", "name": "Ljubljana", "at": 74, "unlock": 1000, "learn": ["Abtauschvariante", "Grundstellung"], "fact": "Vier grüne Drachen bewachen die Brücke."},
     {"id": "bled", "name": "Bled", "at": 85, "unlock": 1200, "learn": ["Grundstellung", "Anti-Moscow Gambit", "Normal-Variante", "Modern Line"], "fact": "Mitten im See steht eine Kirche auf einer Insel."},
@@ -209,11 +209,11 @@ REISEN["koenigsindisch-schwarz"] = buildJourney({
   terrain: "land",
   sides: ["r", "l", "r", "l"],
   traveller: "koenigZug",
-  total: 69,
+  total: 68,
   places: [
     {"id": "udaipur", "name": "Udaipur", "at": 17, "learn": ["Grundstellung"], "fact": "Der weiße Palast scheint auf dem See zu schwimmen."},
-    {"id": "jodhpur", "name": "Jodhpur", "at": 46, "learn": ["Grundstellung"], "fact": "Viele Häuser der Altstadt sind blau gestrichen."},
-    {"id": "jaipur", "name": "Jaipur", "at": 56, "unlock": 1000, "learn": ["Grundstellung", "Normal-Variante, Rare Defenses", "Normal-Variante"], "fact": "Der Palast der Winde hat fast tausend kleine Fenster."},
-    {"id": "agra", "name": "Agra", "at": 66, "unlock": 1200, "learn": ["Normal-Variante", "Zinnowitz-Variante", "Four Pawns Attack", "Petrosian-Variante, Stein Verteidigung"], "fact": "Das Taj Mahal ist aus weißem Marmor gebaut."},
+    {"id": "jodhpur", "name": "Jodhpur", "at": 45, "learn": ["Grundstellung"], "fact": "Viele Häuser der Altstadt sind blau gestrichen."},
+    {"id": "jaipur", "name": "Jaipur", "at": 55, "unlock": 1000, "learn": ["Grundstellung", "Normal-Variante, Rare Defenses", "Normal-Variante"], "fact": "Der Palast der Winde hat fast tausend kleine Fenster."},
+    {"id": "agra", "name": "Agra", "at": 65, "unlock": 1200, "learn": ["Normal-Variante", "Zinnowitz-Variante", "Four Pawns Attack", "Petrosian-Variante, Stein Verteidigung"], "fact": "Das Taj Mahal ist aus weißem Marmor gebaut."},
   ],
 });

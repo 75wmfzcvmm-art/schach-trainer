@@ -434,40 +434,6 @@
       ]
     },
     {
-      "id": "bauernsturm",
-      "titel": "Bauernsturm gegen den König",
-      "merksatz": "Stehen die Könige auf verschiedenen Seiten, stürm mit den Bauern los.",
-      "text": "h4 und g4 rollen gegen g8. Dein König bleibt hinter a2, b2 und c2.",
-      "zuege": [
-        "e2e4",
-        "e7e5",
-        "g1f3",
-        "b8c6",
-        "d2d4",
-        "e5d4",
-        "f3d4",
-        "c6d4",
-        "d1d4",
-        "d7d6",
-        "b1c3",
-        "g8f6",
-        "c1g5",
-        "f8e7",
-        "e1c1",
-        "e8g8"
-      ],
-      "pfeile": [
-        "h2h4"
-      ],
-      "ringe": [
-        "g7",
-        "h7"
-      ],
-      "varianten": [
-        "springertausch-d4"
-      ]
-    },
-    {
       "id": "springer-e4",
       "titel": "Der Springer nach e4",
       "merksatz": "Bring den Springer nach e4 – dort greift er mit Tempo an.",

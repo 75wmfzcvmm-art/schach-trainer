@@ -580,15 +580,6 @@
   "mixup": "Nach 6.cxd5 spielst du dagegen 6…exd5.",
   "tip": "Steht der Läufer f1 schon auf d3, nimm auf c4: Er braucht dann einen zweiten Zug."
  },
- "f0b26bae1462": {
-  "move": "d7d5",
-  "parts": {
-   "why": "Nach 7.Sa2 greift 7…Se4 den Läufer g5 an und zielt auf f2.",
-   "gain": "Nach 8.Lf4 greifst du mit 8…b3 den Springer a2 an."
-  },
-  "mixup": "Nach 7.Sb1 spielst du dagegen 7…La6.",
-  "tip": "Ein Springer auf e4 greift den Läufer g5 an und schaut auf f2."
- },
  "9113130f116e": {
   "move": "d7d5",
   "parts": {
@@ -661,30 +652,12 @@
   },
   "tip": "Fehlt dem Bauern e4 der Schutz, schlag ihn – am besten mit Angriff auf eine Figur."
  },
- "193609b02e97": {
-  "move": "d5c4",
-  "parts": {
-   "why": "3…dxc4! Nimm den Bauern: Nach 4.e3 hält …b5 ihn fest.",
-   "gain": "Nach 4.e3 deckst du mit 4…b5 den Bauern c4."
-  },
-  "mixup": "Steht der weiße Bauer auf g3 und dein Springer schon auf f6, ist b5 richtig. Spielst du hier b5, steht nach 4.cxd5 Weiß klar besser.",
-  "tip": "Schlag auf c4, wenn du den Bauern danach mit b5 festhalten kannst."
- },
  "638c01ccb819": {
   "move": "d5c4",
   "parts": {
    "why": "4…dxc4! Nimm den Bauern: Mit …b5 kannst du ihn danach festhalten.",
    "gain": "Nach 5.e3 deckst du mit 5…b5 den Bauern c4."
   },
-  "tip": "Schlag auf c4, wenn du den Bauern danach mit b5 festhalten kannst."
- },
- "ec6fb282c295": {
-  "move": "d5c4",
-  "parts": {
-   "why": "5…dxc4! Die scharfe Variante: Du nimmst c4 und stützt ihn gleich mit …b5.",
-   "gain": "Nach 6.e4 deckst du mit 6…b5 den Bauern c4."
-  },
-  "mixup": "Steht der weiße Läufer auf h4 und dein Bauer auf h6, ist b5 richtig. Spielst du hier b5, hat nach 6.c5 Weiß das bessere Spiel.",
   "tip": "Schlag auf c4, wenn du den Bauern danach mit b5 festhalten kannst."
  },
  "ee61c54ef13e": {
@@ -695,38 +668,13 @@
   },
   "tip": "Schlag auf c4, wenn du den Bauern danach mit b5 festhalten kannst."
  },
- "bb6bde502170": {
-  "move": "d5c4",
-  "parts": {
-   "why": "5…dxc4! Dein Läufer f5 ist draußen: Tausch auf c4 und spiel danach …e6.",
-   "gain": "Nach 6.Lxc4 nimmst du mit 6…e6 dem Springer c3 das Feld d5."
-  },
-  "tip": "Ist dein Läufer f5 draußen, tausch auf c4 und spiel danach ruhig e6."
- },
- "28efd3110ae8": {
-  "move": "b7b5",
-  "parts": {
-   "why": "6…b5 greift den Bauern c4 an.",
-   "gain": "Nach 7.Lxf6 schlägst du mit 7…gxf6 zurück."
-  },
-  "mixup": "Steht der weiße Läufer auf g5 und dein Bauer auf h7, ist dxc4 richtig, nicht b5.",
-  "tip": "Greif den Bauern c4 mit b5 an und gewinn Platz am Damenflügel."
- },
  "e6c9d22f2873": {
   "move": "b7b5",
   "parts": {
    "why": "5…b5! Halt fest, was du hast: Der b-Bauer deckt c4.",
-   "gain": "Nach 6.a4 deckst du mit 6…Db6 den Bauern b5."
+   "gain": "Nach 6.a4 greifst du mit 6…b4 den Springer c3 an."
   },
   "tip": "Nach dxc4 deckt b5 den Bauern: Schlägt der Läufer auf c4, nimmst du ihn."
- },
- "977c71b2604a": {
-  "move": "b7b5",
-  "parts": {
-   "why": "7…b5! Auch gegen e4 hält der b-Bauer deinen Mehrbauern c4 fest.",
-   "gain": "Nach 8.e5 greifst du mit 8…g5 den Läufer h4 an."
-  },
-  "tip": "Auch wenn Weiß mit e4 die Mitte besetzt: Halte c4 mit b5 fest."
  },
  "2f7620746810": {
   "move": "b7b5",
@@ -753,39 +701,6 @@
    "gain": "Am Ende gewinnst du einen Bauern."
   },
   "tip": "Fehlt dem Bauern e4 der Schutz, schlag ihn – am besten mit Angriff auf eine Figur."
- },
- "0c6825af1e18": {
-  "move": "g7g5",
-  "parts": {
-   "why": "6…g5 greift den Läufer h4 an und macht g7 für deinen Läufer frei.",
-   "gain": "Nach 7.Lg3 deckst du mit 7…Se4 den Bauern g5."
-  },
-  "tip": "Greif den Läufer h4 mit g5 an: Dann endet seine Fesselung des Springers f6."
- },
- "377200cb214d": {
-  "move": "g7g5",
-  "parts": {
-   "why": "7…g5 macht das Feld g7 für deinen Läufer frei.",
-   "gain": "Nach 8.Dc2 kontrollierst du mit 8…Sd7 das Feld e5."
-  },
-  "tip": "Mit g5 gewinnst du Platz am Königsflügel, und dein Läufer kann nach g7."
- },
- "4a7cae460246": {
-  "move": "b7b5",
-  "parts": {
-   "why": "4…b5 greift den Bauern c4 an.",
-   "gain": "Nach 5.cxd5 schlägst du mit 5…cxd5 zurück."
-  },
-  "mixup": "Steht der weiße Bauer auf g2 und dein Springer noch auf g8, ist dxc4 richtig, nicht b5.",
-  "tip": "Greif den Bauern c4 mit b5 an und gewinn Platz am Damenflügel."
- },
- "9a812dbedf99": {
-  "move": "b5b4",
-  "parts": {
-   "why": "8…b4 greift den Springer c3 an.",
-   "gain": "Nach 9.Se4 schlägst du mit 9…Sxe4 den Springer e4."
-  },
-  "tip": "Im Meraner jagt b4 den Springer c3 weg: Springt er nach e4, tauschst du ihn ab."
  },
  "83f48f1b13fa": {
   "move": "b5b4",
@@ -921,5 +836,14 @@
   },
   "tip": "Lässt Weiß dir Zeit, bring zuerst den Läufer c8 heraus.",
   "mixup": "Nach 4.Lg5 oder 4.Lf4 nimmst du mit 4…dxc4 den Bauern."
+ },
+ "cc6dd441a9d8": {
+  "move": "d7d5",
+  "parts": {
+   "why": "8…Da5 deckt deinen Bauern b4.",
+   "caution": "8…c3? sieht gut aus, aber nach 9.bxc3 hat Weiß das bessere Spiel.",
+   "gain": "Am Ende gewinnst du eine Figur."
+  },
+  "tip": "Deck den Bauern b4 mit Da5: Die Dame kommt dabei aktiv ins Spiel."
  }
 }

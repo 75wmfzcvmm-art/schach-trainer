@@ -1,7 +1,8 @@
 import { describe, expect, test, vi } from "vitest";
 import { Chess } from "chess.js";
-import { mistakeCard, mergeMistake, toCp } from "../src/core/mistakes";
+import { agreeWithPacks, mistakeCard, mergeMistake, toCp } from "../src/core/mistakes";
 import { epdOf, mistakeId } from "../src/core/ids";
+import type { Card } from "../src/core/types";
 import type { EngineLine } from "../src/core/uci";
 
 const fenAfter = (...m: string[]) => { const g = new Chess(); for (const x of m) g.move({ from: x.slice(0, 2), to: x.slice(2, 4) }); return g.fen(); };
@@ -50,7 +51,6 @@ describe("mistakeCard", () => {
 
 import { findRepeatedMistakes, summaryText } from "../src/core/mistakes";
 import type { GameSummary } from "../src/core/chesscom";
-import type { Card } from "../src/core/types";
 
 describe("findRepeatedMistakes", () => {
   const g = (url: string, pgn: string): GameSummary => ({ url, pgn, myColor: "black", opponent: "x", result: "loss", timeClass: "blitz", endTime: 1, date: "2026-12-01T10:00:00Z" });
@@ -113,5 +113,35 @@ describe("mistakeSummary", () => {
   });
   test("is empty for other cards", () => {
     expect(mistakeSummary({ type: "trap_punish" } as Card)).toBe("");
+  });
+});
+
+describe("agreeWithPacks: eine Stellung, eine Lösung", () => {
+  const base = { entry: "", openingName: "", variation: "", fen: new Chess().fen(), side: "white", history: [], setupMove: null, playable: [], baseId: null, works: true, source: "" } as const;
+  const line = { ...base, id: "line", type: "line", entry: "italian-game-white", solution: ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"] } as unknown as Card;
+  const mine = (solution: string[], ...played: string[]) => ({ ...base, id: "mine", type: "my_mistake", fen: fenAfter("e2e4", "e7e5"), solution,
+    mistake: { occurrences: played.map((p, i) => ({ gameUrl: `g${i}`, played: p, san: p })) } }) as unknown as Card;
+
+  test("der Zug aus dem Paket gilt, auch bei einem späteren Schritt", () => {
+    expect(agreeWithPacks([line, mine(["b1c3", "g8f6"], "f1c4")])[1].solution).toEqual(["g1f3"]);
+    expect(agreeWithPacks([line, mine(["g1f3", "b8c6", "d2d4"], "f1c4")])[1].solution).toEqual(["g1f3", "b8c6", "f1c4"]);
+  });
+
+  test("wer den Zug aus dem Paket gespielt hat, hat keinen Fehler gemacht", () => {
+    expect(agreeWithPacks([line, mine(["b1c3"], "g1f3")])).toEqual([line]);
+    expect(agreeWithPacks([line, mine(["b1c3"], "g1f3", "f1c4")])[1].mistake!.occurrences.map(o => o.played)).toEqual(["f1c4"]);
+  });
+
+  test("„auch gut“ gilt wie im Paket, und so ein Zug ist kein Fehler", () => {
+    const also = { ...line, playable: [[], ["f1c4"]] } as Card;
+    expect(agreeWithPacks([also, mine(["g1f3"], "d1h5")])[1].playable).toEqual([["f1c4"]]);
+    expect(agreeWithPacks([also, mine(["g1f3"], "d1h5", "f1c4")])[1].mistake!.occurrences.map(o => o.played)).toEqual(["d1h5"]);
+    expect(agreeWithPacks([also, mine(["g1f3"], "f1c4")])).toEqual([also]);
+  });
+
+  test("was in keinem Paket steht, bleibt unverändert", () => {
+    const own = { ...mine(["c2c4"], "f1c4"), fen: fenAfter("e2e4", "a7a6") } as Card;
+    expect(agreeWithPacks([line, own])[1]).toBe(own);
+    expect(agreeWithPacks([line])).toEqual([line]);
   });
 });

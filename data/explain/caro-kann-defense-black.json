@@ -40,7 +40,6 @@
    "why": "4…e6 deckt den Bauern d5 und öffnet dem Läufer f8 den Weg.",
    "gain": "Nach 5.g4 bringst du den Läufer mit 5…Lg6 in Sicherheit."
   },
-  "mixup": "Steht der weiße Springer noch auf b1 und der Bauer auf g4, ist 4…Lg6 richtig. Spielst du das hier, steht nach 5.h4 Weiß klar besser.",
   "tip": "Erst den Läufer raus, dann e6: So stützt du d5, und der Läufer f8 kommt frei."
  },
  "d4f19dc5bcc7": {
@@ -477,15 +476,6 @@
   },
   "tip": "Erst c6, dann d5: So greifst du e4 an und hast einen festen Bauern in der Mitte."
  },
- "d27320ac3949": {
-  "move": "e7e6",
-  "parts": {
-   "why": "6…e6 öffnet dem Läufer f8 den Weg und kontrolliert das Feld d5.",
-   "gain": "Nach 7.h4 nimmst du mit 7…h6 dem Läufer c1 das Feld g5."
-  },
-  "mixup": "Steht der weiße Springer noch auf g1 und dein Läufer auf f5, ist 5…Lg6 richtig, nicht 5…e6.",
-  "tip": "Erst den Läufer raus, dann e6: So stützt du d5, und der Läufer f8 kommt frei."
- },
  "2403649c7cc5": {
   "move": "e7e6",
   "parts": {
@@ -495,23 +485,6 @@
   "mixup": "Steht der weiße Läufer noch auf f1 und der Bauer auf h3, ist 6…Lxf3 richtig, nicht 6…e6.",
   "tip": "Erst den Läufer raus, dann e6: So stützt du d5, und der Läufer f8 kommt frei."
  },
- "2ed75aa235d3": {
-  "move": "e7e6",
-  "parts": {
-   "why": "6…e6 öffnet dem Läufer f8 den Weg.",
-   "gain": "Nach 7.Se5 greifst du mit 7…Dc7 den Springer e5 an."
-  },
-  "tip": "Ist dein heller Läufer getauscht, spiel ruhig e6 – der Bauer sperrt ihn nicht mehr ein."
- },
- "5163e15b2029": {
-  "move": "e7e6",
-  "parts": {
-   "why": "3…e6 deckt den Bauern d5 und öffnet dem Läufer f8 den Weg.",
-   "gain": "Nach 4.d4 greifst du mit 4…c5 den Bauern d4 an."
-  },
-  "mixup": "Steht der weiße Bauer schon auf d4 und dein Läufer auf f5, ist 4…Sd7 richtig. Spielst du Sd7 schon hier, hat Weiß nach 4.d4 das bessere Spiel.",
-  "tip": "Gegen e5 stütz d5 mit e6 – kommt dann d4, greifst du es mit c5 an."
- },
  "40ec150e1a5f": {
   "move": "c8d7",
   "parts": {
@@ -520,72 +493,13 @@
   },
   "tip": "Wird dein gefesselter Springer c6 doppelt angegriffen, deck ihn mit Ld7 nach."
  },
- "ed740daf3a6e": {
-  "move": "g4f3",
-  "parts": {
-   "why": "4…Lxf3: Du nimmst den Springer, der d4 und e5 deckt. Danach stützt e6 deinen Bauern d5.",
-   "gain": "Nach 5.Dxf3 deckst du mit 5…e6 den Bauern d5."
-  },
-  "tip": "Nimm den Springer f3 oder stütz d5 sofort mit e6 – Stockfish mag e6 sogar etwas lieber."
- },
- "3b642ac4d988": {
-  "move": "g4f3",
-  "parts": {
-   "why": "4…Lxf3: Erst tauschen, nach 5.Lxf3 greift dein Bauer mit 5…d4 den Springer c3 an.",
-   "gain": "Nach 5.Lxf3 greifst du mit 5…d4 den Springer c3 an."
-  },
-  "tip": "Gib den Läufer g4 für den Springer f3: Danach greift d4 den Springer c3 an."
- },
- "083da16a6eda": {
-  "move": "g4f3",
-  "parts": {
-   "why": "6…Lxf3: Weg mit dem Springer, bevor er nach e5 springt und den gefesselten Sc6 angreift.",
-   "gain": "Nach 7.Dxf3 deckst du mit 7…e6 den Bauern d5."
-  },
-  "tip": "Fesselt Lb5 deinen Springer c6, tausch auf f3 – dann kann Se5 ihn nicht angreifen."
- },
  "54d17e1a219d": {
   "move": "f5g6",
   "parts": {
    "why": "4…Lg6 bringt den Läufer in Sicherheit und kontrolliert e4.",
    "gain": "Nach 5.Se2 öffnest du mit 5…e6 dem Läufer f8 den Weg."
   },
-  "mixup": "Steht der weiße Bauer noch auf g2 und der Springer auf f3, ist 4…Sd7 richtig. Spielst du das hier, kommt 5.gxf5! und du verlierst eine Figur.",
   "tip": "Jagt g4 deinen Läufer, weich nach g6 aus – 4…Le4 ist sogar etwas genauer."
- },
- "1f73bfb22b89": {
-  "move": "b8d7",
-  "parts": {
-   "why": "4…Sd7: Der Springer greift e5 an und deckt das Feld c5 für deinen Gegenschlag.",
-   "gain": "Nach 5.Sh4 bringst du den Läufer mit 5…Le4 in Sicherheit."
-  },
-  "mixup": "Steht der weiße Springer noch auf g1 und der Bauer auf g4, ist 4…Lg6 richtig. Spielst du das hier, steht nach 5.e6 Weiß klar besser.",
-  "tip": "Genauer ist hier 4…e6: Es stützt d5 und nimmt Weiß den Vorstoß e6."
- },
- "e3a0454401b5": {
-  "move": "b8d7",
-  "parts": {
-   "why": "4…Sd7 entwickelt den Springer und kontrolliert e5.",
-   "gain": "Nach 5.Ld3 kontrollierst du mit 5…Sgf6 das Feld d5."
-  },
-  "mixup": "Steht der weiße Läufer schon auf d3 und dein Läufer auf f5, ist 5…Dxd4 richtig. Hier verlierst du damit die Dame.",
-  "tip": "Erst Sd7, dann Sf6: Tauscht Weiß auf f6, nimmst du mit dem Springer zurück."
- },
- "c5591ab680a9": {
-  "move": "b8d7",
-  "parts": {
-   "why": "5…Sd7: Der Springer greift e5 an und deckt das Feld c5 für deinen Gegenschlag.",
-   "gain": "Nach 6.e6 schlägst du mit 6…fxe6 den Bauern e6."
-  },
-  "tip": "Genauer ist hier 5…e6: Es stützt d5 und nimmt Weiß den Vorstoß e6."
- },
- "2cb96b0f1710": {
-  "move": "b8d7",
-  "parts": {
-   "why": "4…Sd7: Der Springer greift e5 an und deckt das Feld c5 für deinen Gegenschlag."
-  },
-  "mixup": "Steht der weiße Bauer noch auf d2 und dein Läufer auf c8, ist 3…e6 richtig, nicht 3…Sd7.",
-  "tip": "Sd7 greift e5 an. Etwas genauer ist hier 4…e6: Es stützt d5 sofort."
  },
  "2b6ee1257fa0": {
   "move": "b8d7",

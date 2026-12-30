@@ -16,7 +16,7 @@ export function useAlts(card: Card | null | undefined): WalkStep[] {
   const [steps, setSteps] = useState<WalkStep[]>([]);
   useEffect(() => {
     setSteps([]);
-    if (!card || !card.playable?.some(p => p.length)) return;
+    if (!card?.entry || !card.playable?.some(p => p.length)) return;
     let live = true;
     void altsOf(card.entry).then(a => { if (live) setSteps(altWalk(card, a.get(card.id) ?? [])); });
     return () => { live = false; };

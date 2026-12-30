@@ -86,15 +86,12 @@ test("Zweispringer: scharfe Karten bekommen ihre eigenen Pläne statt der ruhige
   const { readFileSync } = await import("node:fs");
   const read = (p: string) => JSON.parse(readFileSync(`${process.cwd()}/public/${p}`, "utf8"));
   const v = parseVariants(read("notes/italian-game-white.variants.json"))!;
-  const cards = read("packs/italian-game-white.json").cards as { id: string; history: string[]; setupMove: string | null; solution: string[] }[];
-  const of = (id: string) => {
-    const c = cards.find(x => x.id === id)!;
-    return [...c.history, ...(c.setupMove ? [c.setupMove] : []), ...c.solution];
-  };
+  const START = "e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 ";
+  const of = (rest: string) => (START + rest).split(" ");
   const quiet = new Set(["hebel-d4", "springerweg", "laeufer-b3"]);
-  for (const [id, variant] of [["ac455d0720f1", "springer-g5"], ["133646a3e78f", "springer-g5"], ["4aa4618f4b2f", "springer-e4"], ["0aef6046f24d", "springer-e4"], ["96c8549348d3", "springer-f6"]]) {
+  for (const [id, variant] of [["f3g5 d7d5 e4d5", "springer-g5"], ["d2d4 e5d4 e1g1 f6e4 f1e1", "springer-e4"], ["d2d3 f8e7 e1g1", "springer-f6"]]) {
     expect(variantOf(v, of(id))?.id, id).toBe(variant);
   }
-  expect(plansFor(v, of("ac455d0720f1")).some(p => quiet.has(p.id))).toBe(false);
-  expect(plansFor(v, of("4aa4618f4b2f")).some(p => quiet.has(p.id))).toBe(false);
+  expect(plansFor(v, of("f3g5 d7d5 e4d5")).some(p => quiet.has(p.id))).toBe(false);
+  expect(plansFor(v, of("d2d4 e5d4 e1g1 f6e4 f1e1")).some(p => quiet.has(p.id))).toBe(false);
 });

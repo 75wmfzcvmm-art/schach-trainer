@@ -71,6 +71,55 @@ export function mergeMistake(existing: Card, incoming: Card): Card {
 }
 
 
+interface Spec { move: string; also: string[] }
+/** Stellungen aus den Paketen: der verlangte Zug und die Züge, die dort „auch gut“ sind. Motive sind Puzzle aus fremden Partien und zählen nicht. */
+function packMoves(cards: Card[]): Map<string, Spec> {
+  const out = new Map<string, Spec>();
+  for (const c of cards) {
+    if (c.type === "my_mistake" || c.type === "motif") continue;
+    const game = new Chess(c.fen);
+    if (c.setupMove) applyUci(game, c.setupMove);
+    c.solution.forEach((m, i) => {
+      if (i % 2 === 0) {
+        const epd = epdOf(game.fen()), also = c.playable[i / 2] ?? [];
+        if (!out.has(epd)) out.set(epd, { move: m, also });
+      }
+      applyUci(game, m);
+    });
+  }
+  return out;
+}
+
+/**
+ * Eine Stellung, eine Lösung – auch bei eigenen Fehlern: Verlangt ein Paket in derselben Stellung einen anderen Zug
+ * als die Engine, gilt der Zug aus dem Paket, und die Karte endet dort. „Auch gut“ ist, was im Paket auch gut ist. Hat man so einen Zug
+ * gespielt, war es kein Fehler: Die Karte fällt weg. Nur berechnet, nie gespeichert.
+ */
+export function agreeWithPacks(cards: Card[]): Card[] {
+  if (!cards.some(c => c.type === "my_mistake")) return cards;
+  const moves = packMoves(cards);
+  return cards.flatMap(c => {
+    if (c.type !== "my_mistake") return [c];
+    const game = new Chess(c.fen);
+    if (c.setupMove) applyUci(game, c.setupMove);
+    let solution = c.solution, known = false;
+    const playable: string[][] = [];
+    for (let i = 0; i < c.solution.length; i++) {
+      if (i % 2 === 0) {
+        const pack = moves.get(epdOf(game.fen()));
+        playable.push(pack?.also ?? c.playable[i / 2] ?? []);
+        known ||= !!pack;
+        if (pack && pack.move !== c.solution[i]) { solution = [...c.solution.slice(0, i), pack.move]; break; }
+      }
+      applyUci(game, c.solution[i]);
+    }
+    if (!known) return [c];
+    const fine = [solution[0], ...playable[0]];
+    const occurrences = (c.mistake?.occurrences ?? []).filter(o => !fine.includes(o.played));
+    return occurrences.length ? [{ ...c, solution, playable, mistake: { occurrences } }] : [];
+  });
+}
+
 interface Spot { fen: string; history: string[]; side: Side; plays: Played[] }
 const stmWin = (lines: EngineLine[], game: Chess) => (lines.length ? winChance(lines[0].cp, lines[0].mate) : game.isCheckmate() ? 0 : 0.5);
 

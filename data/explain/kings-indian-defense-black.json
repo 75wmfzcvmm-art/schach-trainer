@@ -41,7 +41,6 @@
    "why": "5…dxe5 schlägt den Bauern e5, der deinen Springer f6 angreift.",
    "gain": "Nach 6.dxe5 tauschst du mit 6…Dxd1+ die Damen."
   },
-  "mixup": "Stünde der weiße Bauer auf e3 statt auf e5 und dein Bauer auf d7 statt auf d6, wäre 4…e6 richtig. Spielst du e6 hier, kommt 6.exf6! und du verlierst eine Figur.",
   "tip": "Greift ein Bauer deinen Springer an, schlag ihn einfach weg."
  },
  "2fccee24f505": {
@@ -66,7 +65,7 @@
   "move": "d8d1",
   "parts": {
    "why": "6…Dxd1+ schlägt die weiße Dame auf d1 und tauscht so die Damen.",
-   "gain": "Nach 7.Sxd1 bringst du den Springer mit 7…Se4 in Sicherheit."
+   "gain": "Nach 7.Sxd1 bringst du den Springer mit 7…Sh5 in Sicherheit."
   },
   "tip": "Schlag die Dame zuerst: Sonst nimmt Weiß mit Schach, und du verlierst die Rochade."
  },
@@ -93,15 +92,6 @@
    "gain": "Nach 8.Le2 schlägst du mit 8…exd5 den Bauern d5."
   },
   "tip": "Steht ein Bauer auf d5, greif ihn mit e6 an und öffne dir die e-Linie."
- },
- "2339a1f10fd6": {
-  "move": "f6e4",
-  "parts": {
-   "why": "7…Se4 bringt den angegriffenen Springer f6 in Sicherheit.",
-   "threat": "Du drohst 8…Lxe5 und gewinnst einen Bauern.",
-   "gain": "So entgehst du 8.exf6, mit dem Weiß sonst eine Figur gewinnt."
-  },
-  "tip": "Wird dein Springer angegriffen, zieh ihn nach vorn in die Mitte statt zurück."
  },
  "e443ef6899ae": {
   "move": "g8f6",
@@ -475,23 +465,6 @@
   "mixup": "Nach 6.Le3 spielst du dagegen 6…e5.",
   "tip": "Stell den Läufer nach g4 und fessle den Springer f3 an die Dame."
  },
- "6654f0dee0db": {
-  "move": "d6e5",
-  "parts": {
-   "why": "6…dxe5 schlägt den Bauern e5, der deinen Springer f6 angreift.",
-   "gain": "Nach 7.dxe5 tauscht 7…Dxd1+ die Damen."
-  },
-  "mixup": "Steht der weiße Springer auf f3 statt auf g1 und dein Springer auf d7 statt auf f6, ist 7…c5 richtig. Spielst du hier gleich c5, kommt 7.exf6! und du verlierst eine Figur.",
-  "tip": "Schlag den Angreifer; nimmt Weiß mit dem d-Bauern zurück, tausch die Damen."
- },
- "d07bfabefd39": {
-  "move": "d6e5",
-  "parts": {
-   "why": "7…dxe5 schlägt den Bauern e5 und tauscht so auf e5 ab.",
-   "gain": "Nach 8.dxe5 erhöht 8…f6 den Druck auf e5."
-  },
-  "tip": "Steht ein weißer Bauer weit vorn auf e5, tausch ihn ab, bevor er dich einengt."
- },
  "71e952fd403a": {
   "move": "d8d1",
   "parts": {
@@ -499,40 +472,6 @@
    "gain": "Nach 8.Sxd1 erhöht 8…Sg4 den Druck auf e5."
   },
   "tip": "Erst mit Schach die Damen tauschen, dann den Springer retten."
- },
- "94a1d4ada49d": {
-  "move": "e7e6",
-  "parts": {
-   "why": "Nach 4.e3 nimmt 4…e6 dem Springer c3 das Feld d5.",
-   "gain": "Nach 5.e4 kontrolliert 5…d6 das Feld e5."
-  },
-  "mixup": "Steht der weiße Bauer auf e5 statt auf e3 und dein Bauer auf d6 statt auf d7, ist 5…dxe5 richtig, nicht 5…e6.",
-  "tip": "Mit e6 deckst du d5: Springt ein weißer Springer dorthin, kannst du ihn schlagen."
- },
- "e83317d7afdf": {
-  "move": "e7e6",
-  "parts": {
-   "why": "Nach 5.Sf3 nimmt 5…e6 dem Springer c3 das Feld d5.",
-   "gain": "Nach 6.e4 nimmt 6…d6 dem Springer f3 das Feld e5."
-  },
-  "mixup": "Steht der weiße Bauer auf e5 statt auf e3 und dein Bauer auf d6 statt auf d7, ist 6…dxe5 richtig, nicht 6…e6.",
-  "tip": "Mit e6 deckst du d5: Springt ein weißer Springer dorthin, kannst du ihn schlagen."
- },
- "c1d2102ce8ec": {
-  "move": "e7e6",
-  "parts": {
-   "why": "Nach 5.Ld3 nimmt 5…e6 dem Springer c3 das Feld d5.",
-   "gain": "Nach 6.e4 kontrolliert 6…d6 das Feld e5."
-  },
-  "tip": "Mit e6 deckst du d5: Springt ein weißer Springer dorthin, kannst du ihn schlagen."
- },
- "e8da7af450fc": {
-  "move": "e7e6",
-  "parts": {
-   "why": "Nach 8.Dxf3 nimmt 8…e6 dem Springer c3 das Feld d5.",
-   "gain": "Nach 9.Lg5 greift 9…Sc6 den Bauern d4 an."
-  },
-  "tip": "Mit e6 deckst du d5: Springt ein weißer Springer dorthin, kannst du ihn schlagen."
  },
  "6f4e2ae87a40": {
   "move": "g8f6",

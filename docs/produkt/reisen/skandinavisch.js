@@ -2,14 +2,14 @@
 REISEN["skandinavisch-schwarz"] = {
   title: "Skandinavische Verteidigung", side: "mit Schwarz", from: "Von Stockholm zum Nordkap",
   theme: "schnee",
-  total: 74,          // Grundkarten ohne „Seltene Abzweigungen“
+  total: 70,          // Grundkarten ohne „Seltene Abzweigungen“
   strength: 1050, height: 1400, start: [60, 46],
   places: [
-    { id: "stockholm", name: "Stockholm", at: 22, art: [176, 52, 208], pier: [118, 232], chip: [12, 248], learn: ["Hauptvariante"], fact: "Die Stadt verteilt sich auf 14 Inseln." },
+    { id: "stockholm", name: "Stockholm", at: 23, art: [176, 52, 208], pier: [118, 232], chip: [12, 248], learn: ["Hauptvariante"], fact: "Die Stadt verteilt sich auf 14 Inseln." },
     { id: "bergen", name: "Bergen", at: 36, art: [6, 310, 212], pier: [258, 480], chip: [236, 498], learn: ["Hauptvariante"], fact: "Die bunten Holzhäuser am Hafen heißen Bryggen." },
-    { id: "geiranger", name: "Geirangerfjord", greet: "im Geirangerfjord", at: 49, art: [168, 556, 216], pier: [116, 738], chip: [12, 756], learn: ["Hauptvariante", "Skandinavische Verteidigung"], fact: "Ein Wasserfall dort heißt „Die sieben Schwestern“." },
-    { id: "lofoten", name: "Lofoten", greet: "auf den Lofoten", at: 60, art: [6, 816, 214], pier: [260, 988], chip: [222, 1006], learn: ["Skandinavische Verteidigung", "Tennison Gambit"], unlock: 1000, fact: "Die roten Fischerhütten heißen Rorbuer." },
-    { id: "nordkap", name: "Nordkap", greet: "am Nordkap", at: 71, art: [140, 1068, 244], pier: [104, 1262], chip: [12, 1290], learn: ["Tennison Gambit", "Hauptvariante, Mieses-Variante", "Mieses-Kotrč-Variante"], unlock: 1200, fact: "Im Sommer geht die Sonne hier wochenlang nicht unter." },
+    { id: "geiranger", name: "Geirangerfjord", greet: "im Geirangerfjord", at: 48, art: [168, 556, 216], pier: [116, 738], chip: [12, 756], learn: ["Hauptvariante", "Skandinavische Verteidigung"], fact: "Ein Wasserfall dort heißt „Die sieben Schwestern“." },
+    { id: "lofoten", name: "Lofoten", greet: "auf den Lofoten", at: 58, art: [6, 816, 214], pier: [260, 988], chip: [222, 1006], learn: ["Skandinavische Verteidigung", "Tennison Gambit"], unlock: 1000, fact: "Die roten Fischerhütten heißen Rorbuer." },
+    { id: "nordkap", name: "Nordkap", greet: "am Nordkap", at: 67, art: [140, 1068, 244], pier: [104, 1262], chip: [12, 1290], learn: ["Tennison Gambit", "Hauptvariante, Mieses-Variante", "Mieses-Kotrč-Variante"], unlock: 1200, fact: "Im Sommer geht die Sonne hier wochenlang nicht unter." },
   ],
   legs: [
     { traveller: "dameLangschiff", d: "C30 110 56 196 118 232" },

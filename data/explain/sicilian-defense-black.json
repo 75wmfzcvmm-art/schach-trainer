@@ -51,7 +51,6 @@
    "why": "4…dxe5 schlägt den Bauern e5 und besetzt das Zentrum.",
    "gain": "Auf 5.Sxe5 spielst du 5…e6, und dein Läufer f8 hat freie Bahn."
   },
-  "mixup": "Steht der weiße Springer auf c3 statt auf b1 und der Bauer auf e4 statt auf e5, ist 4…Ld7 richtig. Spielst du hier 4…Ld7, kommt 5.exf6! und du verlierst eine Figur.",
   "tip": "Rückt ein Bauer gegen deinen Springer vor, schlag ihn, wenn du kannst."
  },
  "d53ca7b4c943": {
@@ -480,16 +479,7 @@
    "why": "4…Sxe4 schlägt den Bauern e4 mit dem Springer von f6.",
    "gain": "Nach 5.Te1 bringt 5…Sf6 den Springer in Sicherheit."
   },
-  "mixup": "Steht der weiße Springer auf c3 statt auf b1 und dein Bauer auf e6 statt auf e7, ist dort 5…Ld7 richtig.",
   "tip": "Rochiert Weiß, statt e4 zu decken, nimm den Bauern mit dem Springer."
- },
- "a5090b6c5895": {
-  "move": "f6e4",
-  "parts": {
-   "why": "4…Sxe4 schlägt den Bauern e4 und zielt mit dem Springer auf f2.",
-   "gain": "Nach 5.Ld3 bringt 5…Sf6 den Springer in Sicherheit."
-  },
-  "tip": "Steht der Bauer e4 ohne Schutz, nimm ihn mit dem Springer f6."
  },
  "a9fd7d0f4fe8": {
   "move": "f6e4",
@@ -497,25 +487,7 @@
    "why": "4…Sxe4 schlägt den Bauern e4 und zielt mit dem Springer auf f2.",
    "gain": "Am Ende gewinnst du einen Bauern."
   },
-  "mixup": "Steht der weiße Bauer auf d2 statt auf d4 und der weiße Springer auf c3 statt auf b1, ist 4…Ld7 richtig. Spielst du hier 4…Ld7, hat Weiß nach 5.dxc5 das bessere Spiel.",
   "tip": "Steht der Bauer e4 ohne Schutz, nimm ihn mit dem Springer f6."
- },
- "153f71714a05": {
-  "move": "c8d7",
-  "parts": {
-   "why": "3…Ld7 bringt den Läufer ins Spiel und deckt b5: Ein Läuferschach dort gibt es nicht mehr.",
-   "gain": "Auf 4.d4 schlägst du mit 4…cxd4 den Bauern."
-  },
-  "tip": "Stell den Läufer nach d7: Von dort hält er die Felder c6 und b5 im Blick."
- },
- "739fb3b61e2d": {
-  "move": "c8d7",
-  "parts": {
-   "why": "4…Ld7 entwickelt den Läufer und hält die Felder c6 und b5 im Blick.",
-   "gain": "Auf 5.d4 schlägst du mit 5…cxd4 den Bauern."
-  },
-  "mixup": "Steht der weiße Springer auf b1 statt auf c3 und der weiße Bauer auf d4 statt auf d2, ist 4…Sxe4 richtig. Spielst du hier 4…Sxe4, kommt 5.Sxe4! und du verlierst eine Figur.",
-  "tip": "Stell den Läufer nach d7: Von dort hält er die Felder c6 und b5 im Blick."
  },
  "7ba7e218bbf9": {
   "move": "c8d7",
@@ -525,30 +497,12 @@
   },
   "tip": "Gegen Lb5+ biete mit Ld7 den Tausch an: Dann ist das Schach erledigt."
  },
- "08c405a594ee": {
-  "move": "c8d7",
-  "parts": {
-   "why": "5…Ld7 entwickelt den Läufer und hält die Felder c6 und b5 im Blick.",
-   "gain": "Auf 6.d4 schlägst du mit 6…cxd4 den Bauern."
-  },
-  "mixup": "Steht der weiße Springer auf b1 statt auf c3 und dein Bauer auf e7 statt auf e6, ist dort ein Schlagen auf e4 richtig. Schlägst du hier mit dem Springer auf e4, kommt 6.Lb5+! und du verlierst eine Figur.",
-  "tip": "Stell den Läufer nach d7: Von dort hält er die Felder c6 und b5 im Blick."
- },
- "9230dedd0712": {
-  "move": "c8d7",
-  "parts": {
-   "why": "6…Ld7 entwickelt den Läufer; zusammen mit a6 hast du b5 und c6 im Blick.",
-   "gain": "Nach 7.g4 nimmt 7…h6 dem Läufer c1 das Feld g5."
-  },
-  "tip": "Mit a6 und Ld7 hast du b5 und c6 im Blick – und der Läufer ist entwickelt."
- },
  "a4d96c61d1f8": {
   "move": "f6e4",
   "parts": {
    "why": "6…Sxe4! Der Springer g5 ist vertrieben, und der Bauer e4 hat keinen Schutz mehr.",
    "gain": "Am Ende gewinnst du einen Bauern."
   },
-  "mixup": "Steht der weiße Springer auf c3 statt auf b1 und dein Bauer auf h7 statt auf h6, ist dort 5…Ld7 richtig. Spielst du hier statt 6…Sxe4 den Läuferzug nach d7, ist nach 7.Te1 dein Vorteil weg.",
   "tip": "Ist der Springer g5 vertrieben, steht e4 ohne Schutz: Nimm ihn."
  },
  "e4f7421b2496": {

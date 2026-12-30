@@ -6,12 +6,12 @@ import { logView } from "../../core/practiceLog";
 import { mistakeRows, mistakeStats, mistakeSummary, type MistakeRow } from "../../core/mistakes";
 import { STAGE_LABEL, type Stage } from "../../core/stage";
 import type { Card } from "../../core/types";
-import { getCards, getStates } from "../../data/db";
+import { getStates } from "../../data/db";
 import { Button } from "../components/Button";
 import { EmptyState } from "../components/Feedback";
 import { MiniBoard } from "../components/MiniBoard";
 import { navigate } from "../router";
-import { trainCards } from "../training";
+import { trainCards, trainingCards } from "../training";
 
 const STAGE_CHIP: Record<Stage, string> = { new: "chip--sky", learning: "chip--coral", solid: "chip--brass", mastered: "chip--mint" };
 
@@ -60,7 +60,7 @@ export function MyMistakes({ onBack }: { onBack: () => void }) {
   useEffect(() => { void logView("mistakes").catch(() => undefined); }, []);
   const [rows, setRows] = useState<MistakeRow[] | null>(null);
   useEffect(() => {
-    void Promise.all([getCards(), getStates()]).then(([cards, states]) => setRows(mistakeRows(cards, states)));
+    void Promise.all([trainingCards(), getStates()]).then(([cards, states]) => setRows(mistakeRows(cards, states)));
   }, []);
   if (!rows) return null;
   return <MyMistakesView rows={rows} onBack={onBack} onTrain={cards => { trainCards.value = cards; navigate("train"); }} />;

@@ -310,9 +310,9 @@
   "mittelspiel": [
     {
       "id": "springer-tausch",
-      "titel": "Weg mit dem Läufer c5",
-      "merksatz": "Zielt der Läufer c5 auf deinen König, tausch ihn mit Sa4 ab.",
-      "text": "Ohne ihn rochierst du in Ruhe, und der Vorstoß f5 bleibt dir.",
+      "titel": "Den Springer fesseln",
+      "merksatz": "Nach f5 ist dein Läufer c1 frei: Fessle mit Lg5 den Springer f6.",
+      "text": "Er steht vor der Dame d8 und darf kaum weg. Danach greift ihn Sd5 ein zweites Mal an.",
       "zuege": [
         "e2e4",
         "e7e5",
@@ -325,13 +325,15 @@
         "f2f4",
         "d7d6",
         "g1f3",
-        "e8g8"
+        "e8g8",
+        "f4f5",
+        "a7a6"
       ],
       "pfeile": [
-        "c3a4"
+        "c1g5"
       ],
       "ringe": [
-        "c5"
+        "f6"
       ],
       "varianten": [
         "springer-c6-ruhig"
