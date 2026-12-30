@@ -1,9 +1,12 @@
 import { ArrowDown, ArrowUp, RotateCw } from "lucide-preact";
 import { useEffect, useState } from "preact/hooks";
+import { pruefeErfolge } from "../../core/erfolge";
 import { errorText } from "../../core/leaderboard";
 import { LEAGUE_TIERS, leagueStandings, leagueStatus, type LeagueRow, type LeagueStatus } from "../../core/league";
+import { sammlung } from "../features";
 import { BlitzIcon, zahl } from "./Blitz";
 import { Button } from "./Button";
+import { zeigeErfolge } from "./ErfolgFeier";
 import { Skeleton } from "./Feedback";
 import { istBlockiert } from "../../core/melden";
 import { RowMain, RowName } from "./Leaderboard";
@@ -63,6 +66,7 @@ export function LeagueView({ onOpen }: { onOpen?: (r: LeagueRow) => void } = {})
       const s = await leagueStatus();
       setRows(s?.joined ? await leagueStandings() : []);
       setStatus(s);
+      if (sammlung.on) void pruefeErfolge().then(zeigeErfolge).catch(() => undefined);   // Abzeichen für den Aufstieg
     } catch (e) {
       setError(errorText(e));
     }

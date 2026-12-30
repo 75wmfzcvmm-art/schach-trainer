@@ -56,7 +56,7 @@ export function ProfilInhalt({ profil }: { profil: Profil }) {
             return (
               <div key={def.id} class={`erfolg ${ok ? "" : "erfolg--gesperrt"}`} role="img"
                 aria-label={ok ? `${def.name}, erreicht – ${def.text}` : `Noch nicht erreicht: ${def.name} – ${def.text}`}>
-                <ErfolgWappen familie={def.familie} stufe={def.stufe} gesperrt={!ok} />
+                <ErfolgWappen familie={def.familie} stufe={def.stufe} ziel={def.ziel} gesperrt={!ok} />
                 <span class="erfolg__name" aria-hidden="true">{def.name}</span>
               </div>
             );

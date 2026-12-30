@@ -1,13 +1,13 @@
-/** Errungenschaften: acht Familien zu je bis zu drei Stufen (Bronze, Silber, Gold).
+/** Errungenschaften: neun Familien mit Stufen (Bronze, Silber, Gold); die Liga hat vier Abzeichen.
  *  Alles wird aus vorhandenen Daten berechnet; gespeichert wird nur, wann etwas erreicht wurde ("erfolge")
- *  und die beste Serie ("besteSerie"), weil die aktuelle Serie bei einem Fehler zurückfällt. */
+ *  die beste Serie ("besteSerie"), weil die aktuelle Serie bei einem Fehler zurückfällt, und die höchste Liga ("ligaBest"). */
 import { getCards, getMeta, getStates, putMeta } from "../data/db";
 import { loadBlitze } from "./blitze";
 import { LESSONS, loadLessonsDone } from "./lessons";
 import { dayKey, isMastered, type Progress } from "./progress";
 import { loadSettings } from "./settings";
 
-export type Familie = "tage" | "serie" | "fallen" | "gemeistert" | "blitze" | "treue" | "eroeffnungen" | "grundlagen";
+export type Familie = "tage" | "serie" | "fallen" | "gemeistert" | "blitze" | "treue" | "eroeffnungen" | "grundlagen" | "liga";
 export type Stufe = 0 | 1 | 2;
 
 export interface ErfolgStand {
@@ -19,6 +19,7 @@ export interface ErfolgStand {
   tageTrainiert: number;
   eroeffnungen: number;   // gewählte Eröffnungen
   grundlagen: number;     // erledigte Grundlagen-Lektionen
+  liga: number;           // höchste erreichte Liga: 0 Holz bis 4 Diamant
 }
 
 export interface ErfolgDef { id: string; familie: Familie; stufe: Stufe; name: string; text: string; ziel: number; wert: keyof ErfolgStand }
@@ -67,6 +68,12 @@ export const ERFOLGE: ErfolgDef[] = [
   ]),
 ];
 
+/** Ein Abzeichen je Aufstieg; bleibt auch nach einem Abstieg. */
+const LIGA: [string, Stufe][] = [["Bronze", 0], ["Silber", 1], ["Gold", 2], ["Diamant", 2]];
+ERFOLGE.push(...LIGA.map(([liga, stufe], i): ErfolgDef => ({
+  id: `liga-${i + 1}`, familie: "liga", stufe, name: `${liga}-Liga`, text: "In der Liga aufgestiegen", ziel: i + 1, wert: "liga",
+})));
+
 export const erreicht = (d: ErfolgDef, s: ErfolgStand) => s[d.wert] >= d.ziel;
 
 /** Längste Folge aufeinanderfolgender Tage ("JJJJ-MM-TT"), ausgelassene Tage mit Serienschutz zählen mit. */
@@ -86,10 +93,18 @@ export async function merkeSerie(combo: number): Promise<void> {
   if (combo > ((await getMeta<number>("besteSerie")) ?? 0)) await putMeta("besteSerie", combo);
 }
 
+/** Höchste Liga je merken (Stand vom Server, siehe league.ts); true, wenn sie gestiegen ist. */
+export async function merkeLiga(tier: number): Promise<boolean> {
+  if (tier <= ((await getMeta<number>("ligaBest")) ?? 0)) return false;
+  await putMeta("ligaBest", tier);
+  return true;
+}
+
 export async function ladeStand(): Promise<ErfolgStand> {
-  const [cards, states, progress, best, blitze, settings, lessons] = await Promise.all([
+  const [cards, states, progress, best, blitze, settings, lessons, liga] = await Promise.all([
     getCards(), getStates(), getMeta<Progress>("progress"), getMeta<number>("besteSerie"),
     loadBlitze().catch(() => null), loadSettings(), loadLessonsDone(),
+    getMeta<number>("ligaBest"),
   ]);
   let fallen = 0, gemeistert = 0;
   for (const c of cards) {
@@ -106,6 +121,7 @@ export async function ladeStand(): Promise<ErfolgStand> {
     tageTrainiert: progress?.days.length ?? 0,
     eroeffnungen: settings.entries.length,
     grundlagen: LESSONS.filter(l => done.has(l.id)).length,
+    liga: liga ?? 0,
   };
 }
 
@@ -113,7 +129,16 @@ type Gespeichert = Record<string, string>;   // id → Tag, an dem erreicht
 
 /** Prüft und speichert; gibt die neu erreichten zurück (für die Feier).
  *  Beim allerersten Lauf werden schon erreichte still eingetragen, damit niemand zehn Feiern auf einmal bekommt. */
-export async function pruefeErfolge(now = new Date()): Promise<ErfolgDef[]> {
+export function pruefeErfolge(now = new Date()): Promise<ErfolgDef[]> {
+  // Nacheinander: „Heute“ und die Liga prüfen manchmal gleichzeitig, sonst käme dieselbe Feier zweimal
+  const lauf = reihe.then(() => pruefe(now));
+  reihe = lauf.catch(() => undefined);
+  return lauf;
+}
+
+let reihe: Promise<unknown> = Promise.resolve();
+
+async function pruefe(now: Date): Promise<ErfolgDef[]> {
   const [stand, alt] = await Promise.all([ladeStand(), getMeta<Gespeichert>("erfolge")]);
   const heute = dayKey(now);
   const neu = ERFOLGE.filter(d => erreicht(d, stand) && !alt?.[d.id]);

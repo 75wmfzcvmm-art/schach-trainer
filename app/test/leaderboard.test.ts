@@ -192,6 +192,18 @@ test("the profile is reported with the other numbers, only when it changed, and 
   expect(await ladeProfil("gibt-es-nicht")).toBeNull();
 });
 
+test("league badges never go to the server, but the profile shows them", async () => {
+  const { putMeta } = await import("../src/data/db");
+  await registerName("Tobias");
+  await putMeta("ligaBest", 2);
+  await putMeta("progress", { days: ["2026-12-01", "2026-12-02", "2026-12-03"], frozen: [] });
+  await flushCheckIns();
+  expect((server.players.get("id-1")!.profil as { achievements: string[] }).achievements).toEqual(["tage-3"]);   // sonst lehnt der Server die ganze Meldung ab
+  expect((await ladeProfil("id-1"))!.achievements).toEqual(["tage-3", "liga-1", "liga-2"]);                      // eigenes Profil: höchste Liga je
+  server.players.set("id-7", { secret: "x", name: "Fremde", days: new Set(), profil: { days: 1, longest: 1, mastered: 0, traps: 0, achievements: [], tier: 1 } });
+  expect((await ladeProfil("id-7"))!.achievements).toEqual(["liga-1"]);
+});
+
 test("after removing the name, a new name sends the profile again", async () => {
   await registerName("Tobias");
   await removeMe();

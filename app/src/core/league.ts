@@ -1,6 +1,7 @@
 /** Wochenliga (Supabase, siehe supabase/liga.sql): automatisch dabei mit Ranglisten-Namen und Blitzen in der Woche. */
 import { getMeta, putMeta } from "../data/db";
 import { loadBlitze, type Blitze } from "./blitze";
+import { merkeLiga } from "./erfolge";
 import { getPlayer, leaderboardEnabled, rpc, type Player } from "./leaderboard";
 
 /** Stufe 0 bis 4, wie auf dem Server. */
@@ -55,7 +56,22 @@ export async function flushLeague(me: Player, now = new Date()): Promise<void> {
 export async function leagueStatus(): Promise<LeagueStatus | null> {
   const me = await getPlayer();
   if (!leaderboardEnabled() || !me) return null;
-  return rpc<LeagueStatus>("league_status", { p_id: me.id, p_secret: me.secret });
+  const s = await rpc<LeagueStatus>("league_status", { p_id: me.id, p_secret: me.secret });
+  // Man startet in Holz: Wer höher steht oder letzte Woche höher stand, ist einmal aufgestiegen
+  await merkeLiga(Math.max(s.tier, s.last_tier ?? 0));
+  return s;
+}
+
+/** Einmal je Woche und Spieler nachsehen, ob man aufgestiegen ist (für das Abzeichen); Fehler still. */
+export async function pruefeLiga(now = new Date()): Promise<void> {
+  try {
+    const me = await getPlayer();
+    if (!leaderboardEnabled() || !me) return;
+    const key = `${me.id} ${leagueWeek(now)}`;
+    if ((await getMeta<string>("ligaGeprueft")) === key) return;
+    await leagueStatus();
+    await putMeta("ligaGeprueft", key);
+  } catch { /* offline: beim nächsten Mal */ }
 }
 
 /** Die eigene Gruppe dieser Woche, nach Platz; leer, wenn man noch nicht dabei ist. */

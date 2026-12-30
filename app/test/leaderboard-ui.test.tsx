@@ -186,7 +186,7 @@ test("without a name you still see the lists and can open a profile with statist
   expect(sheet.textContent).toContain("140");
   expect(screen.getByRole("img", { name: /^Drei am Stück, erreicht/ })).toBeTruthy();
   expect(screen.getByRole("img", { name: /^Noch nicht erreicht: Ein Monat am Stück/ })).toBeTruthy();
-  expect(sheet.textContent).toContain("4 / ");   // unbekannte Kennung zählt nicht
+  expect(sheet.textContent).toContain("6 / ");   // 4 gemeldete und 2 aus der Liga Silber; unbekannte Kennung zählt nicht
 });
 
 test("a profile that is gone shows a clear message", async () => {

@@ -1,7 +1,7 @@
 /** Spielerprofile der Rangliste (Supabase, siehe supabase/profil.sql).
  *  An den Server gehen nur wenige Summen aus erfolge.ts und die Kennungen der erreichten Errungenschaften. */
 import { getMeta, putMeta } from "../data/db";
-import { erfolgeListe, ladeStand } from "./erfolge";
+import { ERFOLGE, erfolgeListe, ladeStand } from "./erfolge";
 import { getPlayer, leaderboardEnabled, rpc, type Player } from "./leaderboard";
 
 /** Was die App meldet (Blitze, beste Serie und Liga-Stufe kennt der Server schon). */
@@ -47,6 +47,7 @@ export async function bestaetigeProfilHinweis(): Promise<void> {
   if (leaderboardEnabled()) await flushProfil(me);
 }
 
+/** Ohne Liga-Abzeichen: profil.sql nimmt diese Kennungen nicht an, sie folgen aus der Liga (ladeProfil). */
 export async function eigeneMeldung(): Promise<ProfilMeldung> {
   const [stand, liste] = await Promise.all([ladeStand(), erfolgeListe()]);
   return {
@@ -54,7 +55,7 @@ export async function eigeneMeldung(): Promise<ProfilMeldung> {
     longest: stand.tageAmStueck,
     mastered: stand.gemeistert,
     traps: Math.min(stand.fallen, stand.gemeistert),
-    achievements: liste.filter(e => e.am !== undefined).map(e => e.def.id).sort(),
+    achievements: liste.filter(e => e.am !== undefined && e.def.familie !== "liga").map(e => e.def.id).sort(),
   };
 }
 
@@ -77,5 +78,9 @@ export async function flushProfil(me: Player): Promise<void> {
 export async function ladeProfil(id: string): Promise<Profil | null> {
   if (!leaderboardEnabled()) return null;
   const me = await getPlayer();
-  return rpc<Profil | null>("lb_profile", { p_player: id, p_id: me?.id ?? null, p_secret: me?.secret ?? null });
+  const p = await rpc<Profil | null>("lb_profile", { p_player: id, p_id: me?.id ?? null, p_secret: me?.secret ?? null });
+  if (!p?.achievements) return p;
+  // Liga-Abzeichen: bei anderen nach der heutigen Liga, im eigenen Profil nach der höchsten je
+  const liga = p.me ? Math.max(p.tier, (await getMeta<number>("ligaBest")) ?? 0) : p.tier;
+  return { ...p, achievements: [...p.achievements, ...ERFOLGE.filter(d => d.familie === "liga" && d.ziel <= liga).map(d => d.id)] };
 }

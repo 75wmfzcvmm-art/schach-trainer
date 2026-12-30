@@ -62,7 +62,7 @@ export function AlbumScreen() {
             {e.zeigen.map(({ def, am, wert }) => {
               const da = am !== undefined;
               const inhalt = <>
-                <ErfolgWappen familie={def.familie} stufe={def.stufe} gesperrt={!da} />
+                <ErfolgWappen familie={def.familie} stufe={def.stufe} ziel={def.ziel} gesperrt={!da} />
                 <span class="erfolg__name" aria-hidden="true">{def.name}</span>
                 <span class="erfolg__stand num" aria-hidden="true">{da ? def.text : `${zahl(Math.min(wert, def.ziel))} / ${zahl(def.ziel)}`}</span>
               </>;

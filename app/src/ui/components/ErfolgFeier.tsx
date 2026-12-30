@@ -37,11 +37,11 @@ export function ErfolgFeier() {
           <span class="erfolg-feier__strahlen" />
           <span class="erfolg-feier__ring" />
           <span class="erfolg-feier__wappen">
-            <ErfolgWappen familie={d.familie} stufe={d.stufe} size={176} />
+            <ErfolgWappen familie={d.familie} stufe={d.stufe} ziel={d.ziel} size={176} />
             <span class="erfolg-feier__glanz" />
           </span>
         </div>
-        <span class="erfolg-feier__anlass">Neue Errungenschaft in {STUFE[d.stufe]}</span>
+        <span class="erfolg-feier__anlass">{d.familie === "liga" ? "Aufgestiegen!" : `Neue Errungenschaft in ${STUFE[d.stufe]}`}</span>
         <h2 id="erfolg-name" class="title-xl erfolg-feier__name">{d.name}</h2>
         <p id="erfolg-text" class="muted erfolg-feier__text">{d.text}</p>
         <div class="erfolg-feier__knopf">

@@ -3,6 +3,8 @@ import { beforeEach, expect, test, vi } from "vitest";
 import { putMeta, resetDb } from "../src/data/db";
 import { setLeaderboardConfig, setLeaderboardFetcher } from "../src/core/leaderboard";
 import { lastWeekText, LeagueView, timeLeft } from "../src/ui/components/League";
+import { pruefeErfolge } from "../src/core/erfolge";
+import { ErfolgFeier, neueErfolge } from "../src/ui/components/ErfolgFeier";
 import { RankingScreen } from "../src/ui/screens/Ranking";
 
 const NOW = new Date("2026-12-19T10:00:00+01:00");   // Samstag
@@ -12,8 +14,10 @@ let status: Record<string, unknown>;
 let standings: unknown[];
 let failing = false;
 beforeEach(async () => {
+  await pruefeErfolge();   // Prüfung aus dem Test davor zu Ende laufen lassen
   await resetDb();
   failing = false;
+  neueErfolge.value = [];
   status = { tier: 2, week: "2026-12-14", week_end: END, joined: true, last_tier: 1, last_result: 1 };
   standings = [
     { rank: 1, name: "Lena-K", points: 820, me: false, zone: "up" },
@@ -93,4 +97,12 @@ test("tapping a league row opens that player's profile; rows without id stay pla
   fireEvent.click(await screen.findByRole("button", { name: /Lena-K/ }));
   expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ id: "p-7", name: "Lena-K" }));
   expect(screen.queryByRole("button", { name: /Alt/ })).toBeNull();
+});
+
+test("opening the league after a promotion celebrates the new badges", async () => {
+  await pruefeErfolge();
+  render(<ErfolgFeier />);
+  render(<LeagueView />);
+  expect(await screen.findByRole("dialog", { name: "Bronze-Liga" })).toBeTruthy();
+  expect(neueErfolge.value.map(d => d.id)).toEqual(["liga-1", "liga-2"]);
 });

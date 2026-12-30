@@ -2,6 +2,7 @@ import { BookOpen, Check, Download, GraduationCap, Play, Plus, ChartNoAxesColumn
 import type { ComponentChildren } from "preact";
 import { extras, sammlung } from "../features";
 import { pruefeErfolge } from "../../core/erfolge";
+import { pruefeLiga } from "../../core/league";
 import { zeigeErfolge } from "../components/ErfolgFeier";
 import { useEffect, useState } from "preact/hooks";
 import { useRefreshOnReturn } from "../refreshOnReturn";
@@ -278,7 +279,11 @@ async function loadHome(): Promise<HomeData> {
 export function HomeScreen() {
   const [data, setData] = useState<HomeData | null>(null);
   // z. B. nach Grundlagen oder neuer Eröffnung
-  const feiern = () => { if (sammlung.on) void pruefeErfolge().then(zeigeErfolge).catch(() => undefined); };
+  const feiern = () => {
+    if (!sammlung.on) return;
+    const neu = () => pruefeErfolge().then(zeigeErfolge);
+    void neu().then(() => pruefeLiga()).then(neu).catch(() => undefined);   // Aufstieg in der Liga kommt vom Server: danach nochmal
+  };
   useEffect(() => {
     // Anleitung erst, wenn „Heute“ steht (sie misst die Stellen); die Feier danach, sonst liegen beide übereinander
     loadHome().then(d => {

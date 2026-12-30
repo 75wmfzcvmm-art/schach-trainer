@@ -24,7 +24,7 @@ export function Kit() {
     <main class="screen stack">
       <h1 class="title-xl">Bausteine</h1>
       <div class="row" style={{ flexWrap: "wrap", gap: "8px" }}>
-        {ERFOLGE.map(d => <button type="button" class="erfolg" aria-label={`Feier zeigen: ${d.name}`} onClick={() => zeigeErfolge([d])}><ErfolgWappen familie={d.familie} stufe={d.stufe} size={56} /></button>)}
+        {ERFOLGE.map(d => <button type="button" class="erfolg" aria-label={`Feier zeigen: ${d.name}`} onClick={() => zeigeErfolge([d])}><ErfolgWappen familie={d.familie} stufe={d.stufe} ziel={d.ziel} size={56} /></button>)}
       </div>
       <ProfilHinweis onOk={() => undefined} onDelete={() => undefined} />
       <Button onClick={() => setProfilOffen(true)}>Profilblatt zeigen</Button>

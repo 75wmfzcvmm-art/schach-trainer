@@ -49,16 +49,16 @@ function Zeichen({ tier, ink }: { tier: number; ink: string }) {
 }
 
 /** Wappen einer Liga-Stufe 0–4 (Holz, Bronze, Silber, Gold, Diamant). */
-export function LigaWappen({ tier, size = 48, class: cls }: { tier: number; size?: number; class?: string }) {
+export function LigaWappen({ tier, size = 48, class: cls, gesperrt = false, abzeichen = false }: { tier: number; size?: number; class?: string; gesperrt?: boolean; /** als Errungenschaft: Rand wie die Medaillen, Name steht daneben */ abzeichen?: boolean }) {
   const t = Math.max(0, Math.min(TIERS.length - 1, Math.round(tier)));
-  const c = TIERS[t];
-  const id = `lw${t}`;
+  const c = gesperrt ? { ...GESPERRT, name: TIERS[t].name, glow: "#2f3540" } : TIERS[t];
+  const id = gesperrt ? "lwx" : `lw${t}`;
   return (
-    <svg viewBox="0 0 100 100" width={size} height={size} class={cls} role="img" aria-label={`Wappen ${c.name}`}>
+    <svg viewBox={abzeichen ? "-8 -8 116 116" : "0 0 100 100"} width={size} height={size} class={cls} {...(abzeichen ? { "aria-hidden": "true" as const } : { role: "img" as const, "aria-label": `Wappen ${c.name}` })}>
       <defs>
         <linearGradient id={`${id}r`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color={c.rim[0]} /><stop offset="1" stop-color={c.rim[1]} /></linearGradient>
         <linearGradient id={`${id}f`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color={c.face[0]} /><stop offset="1" stop-color={c.face[1]} /></linearGradient>
-        <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+        <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity={gesperrt ? 0.12 : 0.45} /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
         <clipPath id={`${id}c`}><path d={SCHILD} transform={INNEN} /></clipPath>
       </defs>
       <path d={SCHILD} fill={`url(#${id}r)`} />
@@ -132,7 +132,7 @@ const METALL: Record<Stufe, { rim: [string, string]; kante: string }> = {
 };
 const GESPERRT = { rim: ["#6b7483", "#3c4350"] as [string, string], kante: "#2e343e", face: ["#4b5361", "#2f3540"] as [string, string], ink: "#8a92a0" };
 
-const FARBE: Record<Familie, [string, string]> = {
+const FARBE: Record<Exclude<Familie, "liga">, [string, string]> = {
   tage: ["#ff8a52", "#c2381a"],
   serie: ["#8d7dff", "#4232bd"],
   fallen: ["#36c99a", "#127255"],
@@ -175,8 +175,9 @@ function Symbol({ familie, ink, face }: { familie: Familie; ink: string; face: s
   }
 }
 
-/** Medaille einer Errungenschaft: Metall-Rand nach Stufe (Bronze, Silber, Gold), Farbe nach Familie, Gold mit Lorbeer. */
-export function ErfolgWappen({ familie, stufe, gesperrt = false, size = 72, class: cls }: { familie: Familie; stufe: Stufe; gesperrt?: boolean; size?: number; class?: string }) {
+/** Medaille einer Errungenschaft: Metall-Rand nach Stufe (Bronze, Silber, Gold), Farbe nach Familie, Gold mit Lorbeer. Die Liga zeigt ihr Wappen (`ziel` = Liga). */
+export function ErfolgWappen({ familie, stufe, ziel = 1, gesperrt = false, size = 72, class: cls }: { familie: Familie; stufe: Stufe; ziel?: number; gesperrt?: boolean; size?: number; class?: string }) {
+  if (familie === "liga") return <LigaWappen tier={ziel} gesperrt={gesperrt} abzeichen size={size} class={cls} />;
   const m = gesperrt ? GESPERRT : METALL[stufe];
   const face = gesperrt ? GESPERRT.face : FARBE[familie];
   const ink = gesperrt ? GESPERRT.ink : "#ffffff";

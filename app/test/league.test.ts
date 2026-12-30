@@ -1,8 +1,8 @@
 import { beforeEach, expect, test, vi } from "vitest";
-import { putMeta, resetDb } from "../src/data/db";
+import { getMeta, putMeta, resetDb } from "../src/data/db";
 import { START_STAND } from "../src/core/blitze";
 import { registerName, setLeaderboardConfig, setLeaderboardFetcher } from "../src/core/leaderboard";
-import { flushLeague, leagueStandings, leagueStatus, leagueWeek, weekPoints } from "../src/core/league";
+import { flushLeague, leagueStandings, leagueStatus, leagueWeek, pruefeLiga, weekPoints } from "../src/core/league";
 
 /** Nachbildung von supabase/liga.sql (nur was der Client braucht). */
 function fakeServer() {
@@ -74,4 +74,29 @@ test("status and standings need a leaderboard name", async () => {
   await registerName("Tobias");
   expect((await leagueStatus())?.tier).toBe(2);
   expect((await leagueStandings())[0]).toMatchObject({ me: true, zone: "up" });
+});
+
+test("the promotion check asks the server once a week and remembers the best league", async () => {
+  const calls = () => server.fetcher.mock.calls.filter(c => String(c[0]).endsWith("/league_status")).length;
+  const now = new Date("2026-12-16T12:00:00Z");
+  await pruefeLiga(now);
+  expect(calls()).toBe(0);                                             // ohne Namen keine Anfrage
+  await registerName("Tobias");
+  await pruefeLiga(now);
+  await pruefeLiga(now);
+  expect(calls()).toBe(1);
+  expect(await getMeta("ligaBest")).toBe(2);
+  await pruefeLiga(new Date("2026-12-22T12:00:00Z"));
+  expect(calls()).toBe(2);
+});
+
+test("a failed promotion check is repeated next time", async () => {
+  const now = new Date("2026-12-16T12:00:00Z");
+  await registerName("Tobias");
+  setLeaderboardFetcher(vi.fn(async () => { throw new Error("offline"); }));
+  await expect(pruefeLiga(now)).resolves.toBeUndefined();
+  expect(await getMeta("ligaBest")).toBeUndefined();
+  setLeaderboardFetcher(server.fetcher);
+  await pruefeLiga(now);
+  expect(await getMeta("ligaBest")).toBe(2);
 });
