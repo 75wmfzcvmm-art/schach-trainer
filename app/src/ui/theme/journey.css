@@ -60,7 +60,7 @@
 @keyframes jarrive { from { transform: translateY(14px); opacity: .4; } }
 
 /* Blatt zum Ort */
-.jsheet { display: grid; gap: 10px; }
+.jsheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .jsheet__frame { overflow: hidden; border-radius: var(--r-md); background: var(--sea); }
 .jsheet__art { display: block; width: 100%; overflow: visible; }
 /* Mit Varianten ist das Ortsbild nur ein flaches Band, damit das Brett gleich zu sehen ist */
@@ -76,12 +76,12 @@
 }
 
 /* Varianten am Ort: Knöpfe zum Umschalten, Brett mit Zügen, ein Satz zum Plan, Falle hinter Knopf */
-.pvar { display: grid; gap: 10px; }
+.pvar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .pvar__chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .pvar__chip { min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface-2); color: inherit; font: inherit; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: pointer; }
 .pvar__chip[aria-pressed="true"] { border-color: var(--brass); background: var(--brass-soft); color: var(--text); box-shadow: inset 0 0 0 1px var(--brass); }
 .pvar__board { justify-self: center; width: min(100%, 280px); }
-.pvar__nav { display: flex; align-items: center; gap: 6px; }
+.pvar__nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .pvar__nav .icon-btn:disabled { opacity: 0.35; }
 .pvar__move { min-width: 6.5em; text-align: center; font-weight: 800; white-space: nowrap; }
 .pvar__nav .btn { margin-left: auto; }

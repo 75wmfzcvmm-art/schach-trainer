@@ -22,10 +22,23 @@ export function moveNames(uci: string[]): string[] {
   return out;
 }
 
-/** Knopfnamen: der Zug, mit dem die Variante beginnt; doppelte bekommen eine Nummer. */
-function chipNames(items: PlaceVariant[]): string[] {
-  const names = items.map(x => moveNames(x.line).at(-1) ?? x.variant.name);
-  return names.map((n, i) => names.indexOf(n) === i ? n : `${n} (${names.slice(0, i + 1).filter(m => m === n).length})`);
+/** Knopfnamen: der erste Zug, an dem sich die Linie von allen anderen am Ort unterscheidet; bei Gleichheit mit dem Zug davor. */
+export function chipNames(items: PlaceVariant[]): string[] {
+  const parts = items.map(x => {
+    let k = 1;
+    while (k < x.line.length && items.some(o => o !== x && x.line.slice(0, k).every((m, i) => o.line[i] === m))) k++;
+    return moveNames(x.line.slice(0, k));
+  });
+  const names = parts.map(p => p.at(-1) ?? "");
+  const long = names.map((n, i) => {
+    const same = parts.filter((_, k) => names[k] === n);
+    if (same.length < 2) return n;
+    // Gleicher letzter Zug: den Zug davorstellen, an dem sich diese Linien trennen.
+    let d = 0;
+    while (d < parts[i].length - 1 && same.every(p => p[d] === parts[i][d])) d++;
+    return `${parts[i][d]} ${n}`;
+  });
+  return long.map((n, i) => long.filter(m => m === n).length > 1 ? `${n} (${long.slice(0, i + 1).filter(m => m === n).length})` : n);
 }
 
 /** Varianten eines Orts: Knöpfe zum Umschalten, darunter das Brett der gewählten Variante. */
@@ -35,14 +48,14 @@ export function PlaceVariants({ items, orientation }: { items: PlaceVariant[]; o
   const chips = chipNames(items);
   return <div class="pvar">
     {items.length > 1 && <div class="pvar__chips" role="group" aria-label="Varianten an diesem Ort">
-      {items.map((x, i) => <button type="button" key={x.variant.id} class="pvar__chip" aria-pressed={x === cur} onClick={() => setPick(i)}>{chips[i]}</button>)}
+      {items.map((x, i) => <button type="button" key={x.id} class="pvar__chip" aria-pressed={x === cur} onClick={() => setPick(i)}>{chips[i]}</button>)}
     </div>}
-    <VariantBoard key={cur.variant.id} item={cur} orientation={orientation} />
+    <VariantBoard key={cur.id} item={cur} orientation={orientation} />
   </div>;
 }
 
-/** Brett mit den Zügen zum Durchblättern oder Abspielen, ein Satz zum Plan, Falle hinter einem Knopf. */
-function VariantBoard({ item: { variant, line }, orientation }: { item: PlaceVariant; orientation: Side }) {
+/** Brett mit den Zügen zum Durchblättern oder Abspielen, der Satz der Karte zur Linie, Falle hinter einem Knopf. */
+function VariantBoard({ item: { variant, line, text }, orientation }: { item: PlaceVariant; orientation: Side }) {
   const names = moveNames(line);
   const [step, setStep] = useState(line.length);
   const [auto, setAuto] = useState(false);
@@ -73,7 +86,7 @@ function VariantBoard({ item: { variant, line }, orientation }: { item: PlaceVar
       }}>{auto ? "Pause" : "Abspielen"}</Button>
     </div>
     <h4 class="pvar__name">{variant.name}</h4>
-    <p class="pvar__plan"><b>Dein Plan:</b> {variant.ziel}</p>
+    <p class="pvar__plan">{text}</p>
     {trap
       ? <p class="pvar__trap" role="note"><b>Achtung, Falle:</b> {variant.falle}</p>
       : <button type="button" class="pvar__more" onClick={() => setTrap(true)}><AlertTriangle aria-hidden="true" />Achtung, Falle</button>}

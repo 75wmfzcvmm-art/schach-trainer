@@ -5,14 +5,14 @@ import { parseVariants, type PlaceVariant } from "../src/ui/variants";
 import fixture from "./fixtures/variants-italian.json";
 
 const v = parseVariants(fixture)!;
-const items: PlaceVariant[] = v.variants.map(x => ({ variant: x, line: x.match[0] }));
+const items: PlaceVariant[] = v.variants.map(x => ({ id: x.id, variant: x, line: x.match[0], text: x.ziel }));
 afterEach(() => vi.useRealTimers());
 
 test("Zugnamen mit Nummer und deutschen Figuren", () => {
   expect(moveNames(["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"])).toEqual(["1.e4", "1…e5", "2.Sf3", "2…Sc6", "3.Lc4"]);
 });
 
-test("Brett zeigt die Variante, ein Satz zum Plan, Falle erst auf Knopfdruck", () => {
+test("Brett zeigt die Variante, der Satz zur Linie, Falle erst auf Knopfdruck", () => {
   render(<PlaceVariants items={items} orientation="white" />);
   expect(screen.getByRole("img", { name: "Stellung nach 3…Lc5" })).toBeTruthy();
   expect(screen.getByText("Ruhige Italienische")).toBeTruthy();

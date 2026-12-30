@@ -85,30 +85,54 @@ export function plansFor(v: Variants, moves: string[]): Plan[] {
     .sort((a, b) => undoCount(moves, a.zuege) - undoCount(moves, b.zuege)).slice(0, MAX_PLANS);
 }
 
-/** Eine Variante an einem Ort der Reise, mit der Zugfolge, die das Brett zeigt. */
-export interface PlaceVariant { variant: Variant; line: string[] }
-interface CardMoves { id: string; history: string[]; setupMove: string | null; solution: string[] }
+/** Eine Linie, die man an einem Ort der Reise lernt, mit ihrer Variante und dem Satz der Karte. */
+export interface PlaceVariant { id: string; variant: Variant; line: string[]; text: string }
+interface CardMoves { id: string; type?: string; history: string[]; setupMove: string | null; solution: string[]; explain?: string | null }
+/** So viele Knöpfe je Ort höchstens, wenn eine Variante in mehrere Linien geteilt wird. */
+export const MAX_LINES = 6;
+
+/** Teilt Gruppen dort, wo ihre Linien zum ersten Mal auseinandergehen, die größte zuerst, solange die Knöpfe reichen. */
+function branches(groups: PlaceVariant[][]): PlaceVariant[][] {
+  const out = [...groups];
+  for (;;) {
+    const bySize = [...out].sort((a, b) => b.length - a.length);
+    let split = false;
+    for (const g of bySize) {
+      if (g.length < 2) break;
+      let k = 0;
+      while (g.every(x => k < x.line.length && x.line[k] === g[0].line[k])) k++;
+      const parts = new Map<string, PlaceVariant[]>();
+      for (const x of g) parts.set(x.line[k] ?? "", [...(parts.get(x.line[k] ?? "") ?? []), x]);
+      if (parts.size < 2 || out.length - 1 + parts.size > MAX_LINES) continue;
+      out.splice(out.indexOf(g), 1, ...parts.values());
+      split = true;
+      break;
+    }
+    if (!split) return out;
+  }
+}
 
 /**
- * Welche Varianten man an jedem Ort lernt: aus den Karten der Etappe (`order` bis `at`)
- * und ihren Zügen. Jede Variante je Ort nur einmal; was an diesem Ort neu ist, kommt zuerst.
+ * Was man an jedem Ort lernt: die Linien aus den Karten der Etappe (`order` bis `at`), nach Varianten geordnet,
+ * neue Varianten zuerst. Hat eine Variante dort mehrere Linien, steht je Abzweigung eine da.
  */
 export function placeVariants(v: Variants, cards: CardMoves[], order: string[], places: { at: number }[]): PlaceVariant[][] {
   const byId = new Map(cards.map(c => [c.id, c]));
   const earlier = new Set<string>();
   return places.map((p, i) => {
-    const out = new Map<string, PlaceVariant>();
-    for (const id of order.slice(i ? places[i - 1].at : 0, p.at)) {
-      const c = byId.get(id);
-      if (!c) continue;
-      const moves = [...c.history, ...(c.setupMove ? [c.setupMove] : []), ...c.solution];
-      let best: PlaceVariant | undefined;
-      for (const x of v.variants) for (const m of x.match) if (startsWith(moves, m) && m.length > (best?.line.length ?? -1)) best = { variant: x, line: m };
-      if (best && !out.has(best.variant.id)) out.set(best.variant.id, best);
+    const slice = order.slice(i ? places[i - 1].at : 0, p.at).map(id => byId.get(id)).filter((c): c is CardMoves => !!c);
+    const all: PlaceVariant[] = [];
+    // Erst die Linienkarten; Fallen und Schlüsselzüge nur, wenn sie etwas Eigenes zeigen.
+    for (const c of [...slice.filter(c => !c.type || c.type === "line"), ...slice.filter(c => c.type && c.type !== "line")]) {
+      const line = [...c.history, ...(c.setupMove ? [c.setupMove] : []), ...c.solution];
+      let variant: Variant | undefined, len = -1;
+      for (const x of v.variants) for (const m of x.match) if (m.length > len && startsWith(line, m)) { variant = x; len = m.length; }
+      if (variant && !all.some(x => startsWith(x.line, line))) all.push({ id: c.id, variant, line, text: c.explain || variant.ziel });
     }
-    const all = [...out.values()];
-    const sorted = [...all.filter(x => !earlier.has(x.variant.id)), ...all.filter(x => earlier.has(x.variant.id))];
-    for (const x of all) earlier.add(x.variant.id);
-    return sorted;
+    const groups = new Map<string, PlaceVariant[]>();
+    for (const x of all) groups.set(x.variant.id, [...(groups.get(x.variant.id) ?? []), x]);
+    const sorted = [...groups].sort(([a], [b]) => Number(earlier.has(a)) - Number(earlier.has(b)));
+    for (const [id] of sorted) earlier.add(id);
+    return branches(sorted.map(([, g]) => g)).map(g => g[0]);
   });
 }

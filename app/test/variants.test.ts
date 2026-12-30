@@ -1,5 +1,6 @@
 import { afterEach, expect, test } from "vitest";
 import { setFetcher } from "../src/data/packs";
+import { chipNames } from "../src/ui/components/PlaceVariants";
 import { loadVariants, parseVariants, placeVariants, plansFor, variantOf } from "../src/ui/variants";
 import fixture from "./fixtures/variants-italian.json";
 
@@ -49,7 +50,19 @@ test("Orte zeigen die Varianten ihrer Karten, neue zuerst", () => {
   expect(pv[0].map(x => x.variant.id)).toEqual(["giuoco-piano"]);
   // Zweispringer ist am zweiten Ort neu und steht vorn; Aufbauzug zählt mit
   expect(pv[1].map(x => x.variant.id)).toEqual(["zwei-springer", "giuoco-piano"]);
-  expect(pv[1][0].line).toEqual(["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "g8f6"]);
+  expect(pv[1][0].line).toEqual(["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "g8f6", "d2d3"]);
+  // Ohne Satz an der Karte steht der Plan der Variante da
+  expect(pv[1][0].text).toBe(pv[1][0].variant.ziel);
+});
+
+test("Mehrere Linien einer Variante: je Abzweigung eine, mit dem Satz der Karte", () => {
+  const v = parseVariants(fixture)!;
+  const start = ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5"];
+  const card = (id: string, rest: string[]) => ({ id, type: "line", history: [], setupMove: null, solution: [...start, ...rest], explain: `Satz ${id}` });
+  const cards = [card("a", ["c2c3", "g8f6", "d2d3"]), card("b", ["c2c3", "d7d6", "d2d4"]), card("c", ["d2d3"])];
+  const [pv] = placeVariants(v, cards, ["a", "b", "c"], [{ at: 3 }]);
+  expect(pv.map(x => x.text)).toEqual(["Satz a", "Satz b", "Satz c"]);
+  expect(chipNames(pv)).toEqual(["4…Sf6", "4…d6", "4.d3"]);
 });
 
 test("Mittelspiel-Pläne: kaputte fallen weg, zur Karte gehören die ihrer Variante", async () => {
