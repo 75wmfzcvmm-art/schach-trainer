@@ -1,5 +1,5 @@
 import { MASTERED_STABILITY_DAYS } from './config';
-import type { CardState } from './state';
+import type { CardState, Result } from './state';
 
 export const SOLID_STABILITY_DAYS = 7;
 
@@ -18,6 +18,35 @@ export function stageOf(s?: CardState): Stage {
   if (s.stability >= MASTERED_STABILITY_DAYS) return 'mastered';
   if (s.stability >= SOLID_STABILITY_DAYS) return 'solid';
   return 'learning';
+}
+
+/** So oft hintereinander richtig, bis eine Karte als gelernt gefeiert wird. */
+export const LEARNED_IN_ROW = 2;
+
+/** Stufe, die im Training gefeiert wird. */
+export type Milestone = 'learned' | 'solid' | 'mastered';
+
+export const MILESTONE_LABEL: Record<Milestone, string> = { learned: 'Gelernt', solid: STAGE_LABEL.solid, mastered: STAGE_LABEL.mastered };
+
+/** Wie oft hintereinander richtig. Ältere Lernstände ohne Zähler: Was schon sitzt, wurde sicher zweimal gelöst. */
+export function rowOf(s?: CardState): number {
+  if (!s) return 0;
+  if (s.inRow !== undefined) return s.inRow;
+  if (s.lastResult !== 'correct') return 0;
+  return stageOf(s) === 'learning' ? 1 : LEARNED_IN_ROW;
+}
+
+/**
+ * Was es nach einer gewerteten Lösung zu feiern gibt: beim zweiten Mal hintereinander richtig die erreichte Stufe,
+ * danach jeder Aufstieg. Nie nach nur einer richtigen Lösung.
+ */
+export function milestone(before: CardState | undefined, next: CardState, result: Result): Milestone | null {
+  const row = rowOf(next);
+  if (result !== 'correct' || row < LEARNED_IN_ROW) return null;
+  const stage = stageOf(next);
+  if (row !== LEARNED_IN_ROW && stage === stageOf(before)) return null;
+  if (stage === 'mastered' || stage === 'solid') return stage;
+  return row === LEARNED_IN_ROW ? 'learned' : null;
 }
 
 /** Zählt eindeutige Karten-IDs je Lernstufe. */

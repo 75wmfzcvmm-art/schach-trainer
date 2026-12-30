@@ -41,6 +41,7 @@ Einzelheiten und Gründe je Funktion: `docs/oberflaeche-verlauf.md` – **vor de
 - Training: „Weiter“ läuft genau einmal über `next()`; aus `shown` zählt die Karte als falsch. Bei `works: false` nie die Lösung verraten.
 - Nichts darf „Weiter“ auf dem iPhone unter den Rand schieben: neue Hinweise ohne eigene Höhe einbauen.
 - „Letzte Karte“ (`LastCard.tsx`) ist nur Ansicht: Wertung und Zeit stehen, `Train` bleibt eingehängt. Der Knopf fehlt, wenn dieselbe Karte wiederkommt.
+- Karte gelernt, sitzt, gemeistert (`StufenStempel.tsx`): Auslöser nur `milestone()` in `core/stage.ts` und die zweite richtige Lösung nach einem Fehler. Wartet auf Falle und Serien-Feier, sperrt keine Klicks.
 - Brett: `will-change` auf den Figuren bleibt an, Brettbreite ist ein Vielfaches von `--board-step`, Figuren gleiten mit `--ease-piece`. Sonst ruckt es am Zugende.
 - Skin bleibt bei seiner Figur; geschlagen heißt weg (`assignSkins`).
 - Gambis feste Sätze stehen in `src/data/spoken-lines.json` und im Code: gleich halten.

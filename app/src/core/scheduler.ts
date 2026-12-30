@@ -2,6 +2,7 @@
 import { createEmptyCard, fsrs, generatorParameters, Rating, type Card as FsrsCard } from "ts-fsrs";
 import type { Settings } from "./settings";
 import type { CardState, Result } from "./state";
+import { rowOf } from "./stage";
 import type { Card } from "./types";
 import { selectable, stationRanks, stationUnlock } from "./path";
 import { DUE_LIMIT, newCardsPerDay, trickShare, type Tempo } from "./adapt";
@@ -104,7 +105,7 @@ export function grade(state: CardState | undefined, result: Result, elapsedMs: n
   if (result === "correct" && s.timeMode && elapsedMs > s.timeLimitSec * 1000) r = Rating.Hard;
   const prev: FsrsCard = state ?? createEmptyCard(now);
   const next = f.next(prev, now, r as Rating.Again | Rating.Hard | Rating.Good).card;
-  return { ...next, lastResult: result, introduced: state?.introduced ?? now };
+  return { ...next, lastResult: result, introduced: state?.introduced ?? now, inRow: result === "correct" ? rowOf(state) + 1 : 0 };
 }
 
 /**

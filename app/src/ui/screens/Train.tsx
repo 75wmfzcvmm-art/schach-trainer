@@ -26,12 +26,13 @@ import { StorageNotice } from "../components/StorageNotice";
 import { EvalBar } from "../components/EvalBar";
 import type { Evaluation } from "../../core/evaluate";
 import { noteSentence } from "../../data/notes";
-import { nextReviewText, STAGE_LABEL, type Stage } from "../../core/stage";
+import { LEARNED_IN_ROW, MILESTONE_LABEL, nextReviewText, STAGE_LABEL, type Milestone } from "../../core/stage";
 import { VideoPause } from "../components/VideoPause";
 import { BlitzPlus, SerieRahmen, zahl } from "../components/Blitz";
 import { BlitzFlug } from "../components/BlitzFlug";
 import { RichtigRing, SerieFeier } from "../components/Effekte";
-import { FalleMoment } from "../components/FalleMoment";
+import { FALLE_MS, FalleMoment } from "../components/FalleMoment";
+import { StufenStempel } from "../components/StufenStempel";
 import { cell } from "../components/boardModel";
 import { after, brettMitte, freeDests, marksFromText, replaySteps, sleep } from "./train/helpers";
 import { LastCard } from "./train/LastCard";
@@ -47,11 +48,15 @@ import { useWalk } from "./train/useWalk";
 import { useBlitzFlug } from "./train/useBlitzFlug";
 import { useRescue } from "./train/useRescue";
 import { useWackeln } from "./train/useWackeln";
-import type { Phase, TrainDeps } from "./train/types";
+import type { Graded, Phase, TrainDeps } from "./train/types";
 
 export { NO_HELP, challengeResult, shareChallenge } from "./train/types";
 export type { TrainSummary, Attempt, TrainDeps } from "./train/types";
 export { replayStepMs, replaySteps } from "./train/helpers";
+
+/** Dauer der Serien-Feier und kleinste Pause vor dem Stufen-Stempel (goldener Ring zuerst). */
+const SERIE_MS = 1400;
+const STEMPEL_MS = 250;
 
 export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const Board = deps.Board ?? RealBoard;
@@ -59,7 +64,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const graded = useRef(new Map<string, Result>());
   const stats = useRef({ correct: 0, mastered: 0, started: Date.now() });
   const token = useRef(0);
-  const grading = useRef<Promise<{ mastered: boolean; due?: Date; stage?: Stage }> | null>(null);
+  const grading = useRef<Promise<Graded> | null>(null);
   const finished = useRef(false);
   const [card, setCard] = useState<Card | null>(null);
   /** Vorige Karte der Runde, zum Nachsehen; `lookingBack`: seit wann sie offen ist. */
@@ -93,6 +98,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   const [ring, setRing] = useState<{ square: string; key: number } | null>(null);
   /** Falle schnappt zu: Fangfeld; gleitMs nur für den lösenden Zug. */
   const [falle, setFalle] = useState<{ square: string; key: number } | null>(null);
+  /** Karte zweimal hintereinander richtig oder eine Stufe höher: kurzer Stempel über dem Brett. */
+  const [stufe, setStufe] = useState<{ art: Milestone; key: number; delay: number } | null>(null);
   const [gleitMs, setGleitMs] = useState<number | undefined>(undefined);
   const [done, setDone] = useState(0);
   const [cardStart, setCardStart] = useState(Date.now());
@@ -244,7 +251,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   }, [combo]);
   useEffect(() => {
     if (!feier) return;
-    const id = setTimeout(() => setFeier(f => (f && f.key === feier.key ? null : f)), 1400);
+    const id = setTimeout(() => setFeier(f => (f && f.key === feier.key ? null : f)), SERIE_MS);
     return () => clearTimeout(id);
   }, [feier?.key]);
   useEffect(() => {
@@ -428,6 +435,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     // Wie Karteikarten: nach einem Fehler erst fertig, wenn sie mehrmals hintereinander sitzt (REPEATS_AFTER_MISTAKE).
     // Vor jedem Warten verbuchen: „Weiter“ ist schon klickbar, und die nächste Karte muss den Stand kennen.
     const clean = !practice && !session.revealed && session.mistakes === 0;
+    const nochmalRichtig = !first && clean && !tipped.current && !queue.current.isEncore && queue.current.streakOf(card.id) === LEARNED_IN_ROW - 1;
     queue.current.record(card, clean);
     recent.current = [...recent.current, clean].slice(-3);
     setDone(d => d + 1);
@@ -460,6 +468,11 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         setIdeaNew(true);
       }
     }
+    // Der Stempel wartet, bis Falle oder Serien-Feier (Brettmitte) vorbei sind.
+    const serienFeier = first && result === "correct" && (combo + 1) % 5 === 0;
+    const stempel = (art: Milestone) => setStufe({ art, key: ++ringKey.current,
+      delay: serienFeier ? SERIE_MS : istFalleMoment(card.type, practice, session.revealed) ? FALLE_MS : STEMPEL_MS });
+    if (nochmalRichtig) stempel("learned");
     if (first) {
       const pending = deps.grade(card, result, Date.now() - cardStart, {
         mistakes: session.mistakes,
@@ -471,7 +484,8 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       grading.current = pending;
       const g = await pending;
       if (g.mastered) stats.current.mastered++;
-      if (g.due && g.stage && t === token.current) setReview(`${STAGE_LABEL[g.stage]}, kommt ${nextReviewText(g.due, new Date())} wieder`);
+      if (g.due && g.stage && t === token.current) setReview(`${g.milestone ? MILESTONE_LABEL[g.milestone] : STAGE_LABEL[g.stage]}, kommt ${nextReviewText(g.due, new Date())} wieder`);
+      if (g.milestone && t === token.current) stempel(g.milestone);
       // Nur gewertete Lösungen zählen fürs Tagesziel (siehe recordSolved); die Prüfung hält nichts auf.
       if (result !== "wrong") void celebrateDailyGoal(t);
       if (grading.current === pending) grading.current = null;
@@ -614,6 +628,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     setPhase("busy");
     token.current++;
     setReview(null);
+    setStufe(null);
     setLastCard(card);
     void load();
   }
@@ -777,6 +792,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
           <SerieRahmen serie={combo} />
           {ring && ringPos && <RichtigRing key={ring.key} col={ringPos.col} row={ringPos.row} />}
           {falle && <FalleMoment key={falle.key} {...cell(falle.square, card.side)} onDone={() => setFalle(null)} />}
+          {stufe && <StufenStempel key={stufe.key} art={stufe.art} delay={stufe.delay} onDone={() => setStufe(null)} />}
           {gain?.square && <BlitzPlus key={gain.key} n={gain.n} {...cell(gain.square, card.side)} />}
         </div>
         {rating && evaluation && evaluation !== "error" && (

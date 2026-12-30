@@ -1,4 +1,4 @@
-import { stageOf } from "../core/stage";
+import { milestone, stageOf } from "../core/stage";
 /** Verbindet Training mit Speicher, Engine und Fortschritt. */
 import { signal } from "@preact/signals";
 import type { JourneyProgress } from "../core/journey";
@@ -170,7 +170,7 @@ export async function trainDeps(): Promise<TrainDeps> {
         // Tagesaufgaben: Fehler hier nie das Training aufhalten.
         await reportCard(now, { clean: attempt.mistakes === 0 && !attempt.revealed, combo: comboNow, fresh: !before }).catch(() => undefined);
       }
-      return { mastered: !isMastered(before) && isMastered(next), due: new Date(next.due), stage: stageOf(next) };
+      return { mastered: !isMastered(before) && isMastered(next), due: new Date(next.due), stage: stageOf(next), milestone: milestone(before, next, result) };
     },
     async threat(fen) {
       return describeThreat(fen, await engine.analyse(fen, { multipv: 1 }));

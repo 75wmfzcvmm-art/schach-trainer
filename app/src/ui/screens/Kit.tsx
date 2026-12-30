@@ -12,6 +12,7 @@ import { Gambi, MOODS } from "../components/Gambi";
 import { OpeningCharacter, PERSONA_OF } from "../components/OpeningCharacter";
 import { ProgressRing } from "../components/ProgressRing";
 import { StreakFlame } from "../components/StreakFlame";
+import { StufenStempel } from "../components/StufenStempel";
 
 /** Nur im Entwicklungs-Build: alle Bausteine auf einen Blick (#/kit). */
 const KIT_PROFIL = { name: "Lena-K", blitze: 12480, combo: 37, tier: 3, streak: 12, days: 64, longest: 21, mastered: 182, traps: 14,
@@ -61,6 +62,7 @@ export function Kit() {
         {(Object.keys(BADGES) as BadgeKind[]).map(k => <Badge kind={k} large />)}
       </div>
       <div class="row"><span class="chip">neutral</span><span class="chip chip--brass">Messing</span><span class="chip chip--mint">gemeistert</span><span class="chip chip--coral">fällig</span><span class="chip chip--sky">neu</span></div>
+      <div class="row" style={{ flexWrap: "wrap" }}><StufenStempel art="learned" still /><StufenStempel art="solid" still /><StufenStempel art="mastered" still /></div>
       <div class="panel stack--sm stack"><Skeleton h={22} w="60%" /><Skeleton /><Skeleton w="80%" /></div>
       <div class="panel"><EmptyState icon={<Download />} title="Noch nichts hier" text="Wähle zuerst eine Eröffnung." action={<Button variant="primary">Eröffnung wählen</Button>} /></div>
     </main>

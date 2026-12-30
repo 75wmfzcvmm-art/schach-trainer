@@ -7,7 +7,7 @@ import type { Evaluation } from "../../../core/evaluate";
 import type { Idea } from "../../../core/ideas";
 import type { SessionPlan } from "../../../core/sessionPlan";
 import type { Result } from "../../../core/state";
-import type { Stage } from "../../../core/stage";
+import type { Milestone, Stage } from "../../../core/stage";
 import type { Card } from "../../../core/types";
 import type { MoveNote } from "../../../data/notes";
 import type { BoardProps } from "../../components/Board";
@@ -47,10 +47,13 @@ export async function shareChallenge(cardId: string, result: ChallengeResult): P
   } catch { /* Teilen ist freiwillig: Abbruch oder verweigerte Freigabe nicht melden */ }
 }
 
+/** Ergebnis der Wertung; `milestone`: Stufe, die jetzt gefeiert wird. */
+export interface Graded { mastered: boolean; due?: Date; stage?: Stage; milestone?: Milestone | null }
+
 export interface TrainDeps {
   /** Aktiviert Erklärungen zu Schachbegriffen für Anfänger. */
   beginner?: boolean;
-  grade(card: Card, result: Result, elapsedMs: number, attempt?: Attempt): Promise<{ mastered: boolean; due?: Date; stage?: Stage }>;
+  grade(card: Card, result: Result, elapsedMs: number, attempt?: Attempt): Promise<Graded>;
   /** Lerntempo: steuert die unauffällige Hilfe (Standard: medium). */
   tempo?: Tempo;
   /** Noch nie geübt (Stand zu Beginn der Einheit). */

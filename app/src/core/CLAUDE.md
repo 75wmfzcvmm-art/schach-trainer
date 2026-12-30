@@ -32,4 +32,5 @@ Die 30-Tage-Simulation für Lerntempo und fällige Karten steht in `app/test/ada
 - Ton `trap` (Fallenschlag, `core/audio.ts`): Holzschlag stärker und tiefer, danach die Erfolgstöne; ersetzt bei gelöster Falle `correct`.
 - Vorstellungsvideo und Einstieg haben getrennte Versionen (`core/tour.ts`): `INTRO_VERSION` (3 = Video vom 23.12.2026) zeigt ein neues Video jedem einmal, ohne den Einstieg zu wiederholen; `TOUR_VERSION` (2) gilt nur für den Einstieg, `GUIDE_VERSION` (2) für die Klick-Anleitung durch die App (Meta `guideSeen`; ohne Eintrag sehen sie alle, auch bisherige Nutzer).
 - Neue Linien zuerst zeigen (2026-12-27): `showFirst` in `adapt.ts`; die `SessionQueue` (Option `intro`) reiht sie nach `INTRO_GAP` = 2 Karten ohne Bewertung wieder ein (`needsIntro`, `recordIntro`, `skipIntro`).
+- Gefeiert wird (`milestone` in `stage.ts`) beim zweiten Mal hintereinander richtig, danach je Aufstieg. Zähler `inRow` am Lernstand (fehlt in alten, `rowOf` schätzt ihn); er ändert weder Stufen noch Abstände.
 - `activityGrid`: Zustand `before` für Tage vor dem ersten Training. `albumStand` und `naechste` in `album.ts`.
