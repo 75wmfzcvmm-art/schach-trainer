@@ -60,18 +60,6 @@ export function blitzPunkte(square: string | undefined, seite: Card["side"]): { 
   return { from, to };
 }
 
-/** Mitte des Bretts für die Serien-Feier; ohne Layout die Mitte des Fensters. */
-export function brettMitte(): { x: number; y: number } {
-  if (typeof document !== "undefined") {
-    const brett = document.querySelector<HTMLElement>(".train__brett");
-    const r = brett?.getBoundingClientRect();
-    if (r && r.width && r.height) return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-  }
-  const x = (typeof window !== "undefined" ? window.innerWidth : 0) || 195;
-  const y = (typeof window !== "undefined" ? window.innerHeight : 0) || 300;
-  return { x, y };
-}
-
 /** Pfeile und Felder aus einem Erklärtext: Züge erst in der aktuellen Stellung, sonst in der Aufgabe. */
 export function marksFromText(text: string, currentFen: string, taskFen: string): { arrows: Arrow[]; focus: string[] } | null {
   const here = movesInText(currentFen, text);

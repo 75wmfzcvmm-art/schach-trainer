@@ -240,7 +240,7 @@ cg-board square.focus.r-br, .mini-sq--focus.r-br::after { border-bottom-right-ra
   width: round(down, min(100%, calc(100dvh - 345px - var(--safe-top) - var(--safe-bottom))), var(--board-step));
 }
 .train__board .train__brett .board-wrap { width: 100%; }
-.serie-rahmen, .serie-puls, .serie-ruf { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1; pointer-events: none; z-index: 6; }
+.serie-rahmen, .serie-puls { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1; pointer-events: none; z-index: 6; }
 .serie-rahmen { overflow: visible; }
 .serie-rahmen__glut {
   fill: none; stroke: var(--brass); stroke-width: 6px; vector-effect: non-scaling-stroke; stroke-linecap: round;
@@ -249,11 +249,6 @@ cg-board square.focus.r-br, .mini-sq--focus.r-br::after { border-bottom-right-ra
 .serie-rahmen__kern { stroke: color-mix(in srgb, var(--brass) 25%, white); stroke-width: 2px; }
 .serie-rahmen--leer .serie-rahmen__glut { opacity: 0; }
 .serie-puls { opacity: 0; box-shadow: inset 0 0 0 6px var(--brass), inset 0 0 46px 12px color-mix(in srgb, var(--brass) 80%, transparent); }
-.serie-ruf { display: grid; place-items: start center; padding-top: 14%; opacity: 0; }
-.serie-ruf div {
-  background: var(--surface-2); color: var(--text); border: 3px solid var(--brass); border-radius: var(--r-md);
-  padding: 8px 18px; font-size: 24px; font-weight: 900; box-shadow: var(--shadow-2);
-}
 .blitz-plus {
   position: absolute; z-index: 7; display: inline-flex; align-items: center; gap: 3px; pointer-events: none;
   padding: 3px 11px 3px 6px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--brass-text);
@@ -321,40 +316,6 @@ cg-board piece.skin.dragging > .skin-art { transform: translateY(-55%) scale(1.7
   8% { opacity: 1; }
   85% { opacity: 1; }
   100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
-}
-
-.serie-feier {
-  position: fixed; z-index: 38; width: min(86vw, 360px); aspect-ratio: 1;
-  display: grid; place-items: center; transform: translate(-50%, -50%);
-  pointer-events: none; user-select: none;
-}
-.serie-feier__kranz {
-  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
-  background: repeating-conic-gradient(from 0deg, var(--brass) 0deg 5deg, color-mix(in srgb, var(--brass) 45%, transparent) 5deg 10deg, transparent 10deg 30deg);
-  -webkit-mask-image: radial-gradient(circle, transparent 20%, var(--text) 38%, transparent 72%);
-  mask-image: radial-gradient(circle, transparent 20%, var(--text) 38%, transparent 72%);
-  animation: serie-kranz 1350ms linear both;
-}
-@keyframes serie-kranz {
-  0% { opacity: 0; transform: rotate(0deg) scale(0.8); }
-  10% { opacity: 0.9; }
-  81% { opacity: 0.9; }
-  100% { opacity: 0; transform: rotate(210deg) scale(1.04); }
-}
-.serie-feier__text {
-  position: relative; z-index: 1; white-space: nowrap;
-  font-size: clamp(34px, 10vw, 48px); font-weight: 900; letter-spacing: -0.01em;
-  color: var(--brass-text); -webkit-text-stroke: 2px var(--surface-1); paint-order: stroke fill;
-  text-shadow: 0 3px 0 var(--brass-deep), 0 10px 28px color-mix(in srgb, var(--surface-1) 75%, transparent);
-  animation: serie-text 1350ms var(--ease-out) both;
-}
-@keyframes serie-text {
-  0% { opacity: 0; transform: scale(.4); }
-  10% { opacity: 1; }
-  18% { transform: scale(1.15); }
-  37% { transform: scale(1); }
-  81% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1); }
 }
 
 .train__brett--falsch { animation: brett-wackeln 350ms linear both; }
@@ -439,11 +400,6 @@ cg-board piece.skin.dragging > .skin-art { transform: translateY(-55%) scale(1.7
   100% { opacity: 1; transform: scale(1); }
 }
 
-@keyframes serie-feier-fade {
-  0% { opacity: 0; }
-  10%, 81% { opacity: 1; }
-  100% { opacity: 0; }
-}
 @keyframes richtig-ring-ruhig {
   0% { opacity: 0; }
   35% { opacity: 0.9; }
@@ -456,31 +412,96 @@ cg-board piece.skin.dragging > .skin-art { transform: translateY(-55%) scale(1.7
 
 @media (prefers-reduced-motion: reduce) {
   .konfetti { display: none; }
-  .serie-feier__kranz, .serie-feier__text { animation: serie-feier-fade 1350ms linear both; }
-  .serie-feier__kranz { transform: none; }
   .train__brett--falsch { animation: none; }
   .richtig-ring { animation: richtig-ring-ruhig 500ms linear both; transform: translate(-50%, -50%); }
   .richtig-welle { display: none; }
   .done .done__title--pop { animation: done-titel-ruhig 150ms linear both; animation-delay: 0s; }
 }
 
-/* ---------- Karte gelernt, sitzt, gemeistert (StufenStempel): wie die Serien-Feier, in der Farbe der Stufe ---------- */
-.stufe {
-  --stufe: var(--sky); --stufe-text: var(--sky-text); --stufe-tief: var(--sky-deep);
-  position: absolute; inset: 0; z-index: 9; pointer-events: none; user-select: none;
+/* ---------- Feiern auf dem Brett: Sterne je Karte (StufenStempel) und Serie (SerieFeier) ----------
+   Ein Ablauf für beide: Brett dunkelt ab, Teile schlagen ein (Aufschlag bei 40 %), kurz stehen, gehen.
+   Zeiten kommen als --ab, --ende und --dauer aus den Bauteilen, damit Ton und Bild zusammenpassen. */
+.feier { position: absolute; inset: 0; z-index: 9; pointer-events: none; user-select: none; }
+.feier svg { display: block; width: 100%; height: auto; overflow: visible; }
+.feier__alles { position: absolute; inset: 0; }
+.feier__dunkel {
+  position: absolute; inset: 0; background: var(--feier-dunkel);
+  animation: feier-dunkel var(--dauer) linear both;
 }
-.stufe--solid { --stufe: var(--brass); --stufe-text: var(--brass-text); --stufe-tief: var(--brass-deep); }
-.stufe--mastered { --stufe: var(--mint); --stufe-text: var(--mint-text); --stufe-tief: var(--mint-deep); }
-/* Mittig auch dann, wenn der Kranz breiter ist als ein kleines Brett */
-.stufe__mitte { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: min(86vw, 360px); aspect-ratio: 1; }
-.stufe .serie-feier__kranz {
-  background: repeating-conic-gradient(from 0deg, var(--stufe) 0deg 5deg, color-mix(in srgb, var(--stufe) 45%, transparent) 5deg 10deg, transparent 10deg 30deg);
+.feier__buehne { position: absolute; left: 50%; top: 50%; translate: -50% -50%; transition: translate var(--t-mid) var(--ease-out), scale var(--t-mid) var(--ease-out); }
+.feier--oben .feier__buehne { translate: -50% -100%; scale: 0.84; }
+.feier--unten .feier__buehne { translate: -50% 2%; scale: 0.84; }
+.feier__schlag { display: block; animation: feier-schlag 420ms both; animation-delay: var(--ab); }
+@keyframes feier-schlag {
+  0% { opacity: 0; transform: scale(1.9) rotate(-24deg); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  12% { opacity: 1; }
+  40% { opacity: 1; transform: scale(1.12, 0.84) rotate(0deg); animation-timing-function: ease-out; }
+  64% { transform: scale(0.95, 1.09); animation-timing-function: ease-in-out; }
+  82% { transform: scale(1.02, 0.98); animation-timing-function: ease-in-out; }
+  100% { opacity: 1; transform: none; }
 }
-.stufe .serie-feier__text {
-  color: var(--stufe-text);
-  text-shadow: 0 3px 0 var(--stufe-tief), 0 10px 28px color-mix(in srgb, var(--surface-1) 75%, transparent);
+.feier__band { position: absolute; left: 50%; animation: feier-band 340ms var(--ease-bounce) both; animation-delay: var(--ab); }
+@keyframes feier-band { 0% { opacity: 0; transform: translateX(-50%) scale(0.55, 0.8); } 35% { opacity: 1; } 100% { opacity: 1; transform: translateX(-50%); } }
+.feier-wort { font: 900 27px var(--font); fill: var(--feier-glanz); stroke: var(--band-falte); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke fill; }
+.feier-zahl { font-family: var(--font); font-weight: 900; letter-spacing: -0.03em; }
+.feier-zahl__rand { fill: var(--feier-gold-rand); stroke: var(--feier-gold-rand); stroke-width: 15px; stroke-linejoin: round; }
+/* Oben läuft noch die Serie: Sie dunkelt schon ab */
+.feier--unten .feier__dunkel { display: none; }
+/* Licht: weicher Schein hinter dem Bild, blitzt beim Aufschlag auf */
+.feier__licht { position: absolute; left: 50%; top: 42%; width: 150%; aspect-ratio: 1; translate: -50% -50%; animation: feier-licht 700ms var(--ease-out) both; animation-delay: var(--ab); }
+.feier__schein { display: block; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--feier-schein) 85%, transparent) 0%, color-mix(in srgb, var(--feier-schein) 38%, transparent) 36%, transparent 68%); }
+.feier__schein svg { animation: feier-dreh 2400ms linear both; animation-delay: var(--ab); }
+@keyframes feier-licht { 0% { opacity: 0; transform: scale(0.6); } 22% { opacity: 1; transform: scale(1.06); } 100% { opacity: 0.75; transform: scale(1); } }
+@keyframes feier-dreh { from { transform: rotate(-8deg); } to { transform: rotate(14deg); } }
+.feier__funke { position: absolute; inset: 0; opacity: 0; animation: feier-funke var(--dauer) cubic-bezier(0.12, 0.75, 0.3, 1) both; animation-delay: var(--ab); }
+.feier__funke svg { position: absolute; left: 50%; top: 50%; translate: -50% -50%; animation: feier-funke-klein var(--dauer) cubic-bezier(0.6, 0, 0.9, 0.6) both; animation-delay: var(--ab); }
+@keyframes feier-funke { 0% { opacity: 0; transform: none; } 1%, 99% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)); } }
+@keyframes feier-funke-klein { from { transform: scale(1.2) rotate(0deg); } to { transform: scale(0) rotate(120deg); } }
+@keyframes feier-dunkel { 0% { opacity: 0; } 12%, 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Sterne: Blau, Orange, Grün wie die Lernstufen */
+.stufe { --band: var(--feier-blau); --band-tief: var(--feier-blau-tief); --band-falte: var(--feier-blau-falte); }
+.stufe--solid { --band: var(--feier-orange); --band-tief: var(--feier-orange-tief); --band-falte: var(--feier-orange-falte); }
+.stufe--mastered { --band: var(--feier-gruen); --band-tief: var(--feier-gruen-tief); --band-falte: var(--feier-gruen-falte); }
+.stufe__buehne { width: 66%; aspect-ratio: 1.42; animation: feier-ab 240ms both; animation-delay: var(--ende); }
+.stufe__platz { position: absolute; width: 38%; aspect-ratio: 1; }
+.stufe__platz--0 { left: -5%; top: 9%; rotate: -12deg; }
+.stufe__platz--1 { left: 29%; top: -5%; width: 42%; }
+.stufe__platz--2 { right: -5%; top: 9%; rotate: 12deg; }
+.stufe__platz > span { position: absolute; inset: 0; }
+.stufe__mulde { animation: feier-mulde 260ms var(--ease-bounce) both; }
+.stufe__platz--1 .stufe__mulde { animation-delay: 40ms; }
+.stufe__platz--2 .stufe__mulde { animation-delay: 80ms; }
+@keyframes feier-mulde { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: none; } }
+/* Bei einem Stern sitzt das Licht bei ihm, nicht in der leeren Mitte */
+.stufe--learned .feier__licht { left: 14%; top: 36%; width: 110%; }
+.stufe.feier--unten .feier__licht { width: 100%; }
+.stufe .feier__band { width: 92%; top: 62%; }
+/* Abgang: kurz ausholen, dann weg */
+@keyframes feier-ab { 0% { opacity: 1; transform: none; } 35% { opacity: 1; transform: scale(1.06); animation-timing-function: ease-in; } 100% { opacity: 0; transform: scale(0.55); } }
+
+/* Serie: Siegel und Zahl, am Ende im Flug zum Zähler oben */
+.serie-feier { --band: var(--feier-serie-1); --band-tief: var(--feier-serie-2); --band-falte: var(--feier-serie-falte); }
+.serie-feier__buehne { width: 46%; aspect-ratio: 1; }
+.serie-feier .feier__licht { width: 215%; top: 50%; }
+/* Kleiner, damit der Schein nicht über den Kartentitel läuft */
+.serie-feier.feier--oben .feier__licht { width: 150%; }
+.serie-feier__flug { position: absolute; inset: 0; animation: serie-flug var(--flug) both; animation-delay: var(--ende); }
+@keyframes serie-flug {
+  0% { opacity: 1; transform: none; animation-timing-function: ease-out; }
+  22% { opacity: 1; transform: translateY(5%) scale(1.07); animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.4); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--zu-x, 0), var(--zu-y, -60%)) scale(0.18); }
 }
-/* transform: Bezugspunkt für die Teilchen, die sonst am Fenster hängen */
-.stufe__konfetti { position: absolute; left: 50%; top: 50%; transform: translate(0, 0); }
-.stufe--still { position: relative; inset: auto; width: min(86vw, 360px); aspect-ratio: 1; }
-.stufe--still * { animation: none !important; }
+.serie-feier__siegel { position: absolute; inset: 0; animation: serie-siegel 380ms both; }
+@keyframes serie-siegel { 0% { opacity: 0; transform: scale(0.55) rotate(-70deg); animation-timing-function: var(--ease-out); } 60% { opacity: 1; transform: scale(1.1) rotate(6deg); } 100% { opacity: 1; transform: none; } }
+.serie-feier__zahl { position: absolute; left: -12%; width: 124%; top: 9%; }
+.serie-feier .feier__band { width: 104%; top: 74%; }
+/* Schein und Band fliegen nicht mit */
+.serie-feier__bleibt { position: absolute; inset: 0; animation: feier-ab 200ms both; animation-delay: var(--ende); }
+
+@media (prefers-reduced-motion: reduce) {
+  .feier *, .feier__schein svg { animation: none; transition: none; }
+  .feier .feier__band { transform: translateX(-50%); }
+  .feier .feier__alles { animation: feier-dunkel var(--dauer) linear both; }
+}

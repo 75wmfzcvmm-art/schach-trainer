@@ -20,26 +20,17 @@ export const ruhig = () => typeof matchMedia === "function" && matchMedia("(pref
 
 /**
  * Serien-Rahmen um das Brett (Entwurf animation.html): lädt sich mit jeder richtigen Karte auf, 10 Karten sind eine volle Runde.
- * Bei 5 und jeder vollen Zehn kurzer Puls und Ruf „N in Folge!“.
+ * Bei 5, 10, 15 … leuchtet er auf, `pulsMs` nach dem Lösen (Aufschlag der Zahl in `SerieFeier`).
  */
-export function SerieRahmen({ serie }: { serie: number }) {
-  const ruf = useRef<HTMLDivElement>(null);
+export function SerieRahmen({ serie, pulsMs = 0 }: { serie: number; pulsMs?: number }) {
   const puls = useRef<HTMLDivElement>(null);
   const vorher = useRef(serie);
   useEffect(() => {
     const alt = vorher.current;
     vorher.current = serie;
-    if (serie <= alt || !(serie === 5 || (serie > 0 && serie % 10 === 0))) return;
-    const r = ruf.current, p = puls.current;
-    if (!r || !p || typeof r.animate !== "function") return;
-    const still = ruhig();
-    r.animate([
-      { opacity: 0, transform: still ? "none" : "scale(.9)", easing: "cubic-bezier(.34,1.56,.64,1)" },
-      { opacity: 1, transform: "none", offset: 0.2 },
-      { opacity: 1, transform: "none", offset: 0.8 },
-      { opacity: 0, transform: still ? "none" : "scale(.97)" },
-    ], { duration: 1100 });
-    p.animate([{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], { duration: 800 });
+    const p = puls.current;
+    if (serie <= alt || serie % 5 !== 0 || !p || typeof p.animate !== "function") return;
+    p.animate([{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 0 }], { duration: 700, delay: pulsMs, easing: "ease-out" });
   }, [serie]);
   const rest = serie ? 100 - Math.min(serie, 10) * 10 : 101;
   return (
@@ -49,7 +40,6 @@ export function SerieRahmen({ serie }: { serie: number }) {
         <rect class="serie-rahmen__glut serie-rahmen__kern" x="0.9" y="0.9" width="98.2" height="98.2" pathLength="100" style={{ strokeDashoffset: rest }} />
       </svg>
       <div class="serie-puls" ref={puls} aria-hidden="true" />
-      <div class="serie-ruf" ref={ruf} aria-hidden="true"><div>{serie} in Folge!</div></div>
     </>
   );
 }

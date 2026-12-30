@@ -1,4 +1,4 @@
-/** Spieleffekte im Stil Candy Crush / Block Blast: Konfetti, Serien-Feier und goldener Ring. */
+/** Spieleffekte im Stil Candy Crush / Block Blast: Konfetti und goldener Ring. Feiern auf dem Brett: SerieFeier.tsx, StufenStempel.tsx. */
 import { useMemo } from "preact/hooks";
 
 const ruhig = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -108,19 +108,6 @@ export function Konfetti({ count, originX, originY, regen = false, streuung }: K
         />
       ))}
     </div>
-  );
-}
-
-/** Großer Schriftzug „×N Serie!“ mit goldenem Strahlenkranz und Konfetti-Stoß aus der Brettmitte. */
-export function SerieFeier({ serie, originX, originY }: { serie: number; originX: number; originY: number }) {
-  return (
-    <>
-      <div class="serie-feier" style={{ left: `${originX}px`, top: `${originY}px` }} aria-hidden="true">
-        <span class="serie-feier__kranz" />
-        <span class="serie-feier__text">×{serie} Serie!</span>
-      </div>
-      <Konfetti count={24} originX={originX} originY={originY} />
-    </>
   );
 }
 

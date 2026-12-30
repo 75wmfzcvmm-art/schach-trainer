@@ -12,17 +12,41 @@ import { Gambi, MOODS } from "../components/Gambi";
 import { OpeningCharacter, PERSONA_OF } from "../components/OpeningCharacter";
 import { ProgressRing } from "../components/ProgressRing";
 import { StreakFlame } from "../components/StreakFlame";
+import { MiniBoard } from "../components/MiniBoard";
+import { SERIE_SCHLAG_MS, SerieFeier } from "../components/SerieFeier";
 import { StufenStempel } from "../components/StufenStempel";
+import type { Milestone } from "../../core/stage";
 
 /** Nur im Entwicklungs-Build: alle Bausteine auf einen Blick (#/kit). */
 const KIT_PROFIL = { name: "Lena-K", blitze: 12480, combo: 37, tier: 3, streak: 12, days: 64, longest: 21, mastered: 182, traps: 14,
   achievements: ["tage-3", "tage-7", "serie-10", "fallen-1", "blitze-500", "treue-10"], me: false };
+
+/** Feiern auf einem Brett abspielen, wie im Training. */
+function FeierProbe() {
+  const [f, setF] = useState<{ n: number; serie?: number; art?: Milestone } | null>(null);
+  const los = (serie?: number, art?: Milestone) => setF({ n: (f?.n ?? 0) + 1, serie, art });
+  return (
+    <div class="stack stack--sm">
+      <div class="train__top"><span style={{ flex: 1 }} /><span class="combo combo--on">×{f?.serie ?? 4}</span></div>
+      <div class="train__brett" id="feier-probe" style={{ width: "100%" }}>
+        <MiniBoard moves={[]} orientation="white" label="Probebrett" fen="r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 1" />
+        {f?.serie && <SerieFeier key={`s${f.n}`} serie={f.serie} oben={!!f.art} />}
+        {f?.art && <StufenStempel key={`k${f.n}`} art={f.art} delay={f.serie ? SERIE_SCHLAG_MS + 180 : 0} unten={!!f.serie} />}
+      </div>
+      <div class="row" style={{ flexWrap: "wrap", gap: "8px" }}>
+        <Button onClick={() => los(undefined, "learned")}>Gelernt</Button><Button onClick={() => los(undefined, "solid")}>Sitzt</Button><Button onClick={() => los(undefined, "mastered")}>Gemeistert</Button>
+        <Button onClick={() => los(5)}>×5</Button><Button onClick={() => los(10)}>×10</Button><Button onClick={() => los(100)}>×100</Button><Button onClick={() => los(5, "learned")}>×5 und Gelernt</Button>
+      </div>
+    </div>
+  );
+}
 
 export function Kit() {
   const [profilOffen, setProfilOffen] = useState(false);
   return (
     <main class="screen stack">
       <h1 class="title-xl">Bausteine</h1>
+      <FeierProbe />
       <div class="row" style={{ flexWrap: "wrap", gap: "8px" }}>
         {ERFOLGE.map(d => <button type="button" class="erfolg" aria-label={`Feier zeigen: ${d.name}`} onClick={() => zeigeErfolge([d])}><ErfolgWappen familie={d.familie} stufe={d.stufe} ziel={d.ziel} size={56} /></button>)}
       </div>
@@ -62,7 +86,6 @@ export function Kit() {
         {(Object.keys(BADGES) as BadgeKind[]).map(k => <Badge kind={k} large />)}
       </div>
       <div class="row"><span class="chip">neutral</span><span class="chip chip--brass">Messing</span><span class="chip chip--mint">gemeistert</span><span class="chip chip--coral">fällig</span><span class="chip chip--sky">neu</span></div>
-      <div class="row" style={{ flexWrap: "wrap" }}><StufenStempel art="learned" still /><StufenStempel art="solid" still /><StufenStempel art="mastered" still /></div>
       <div class="panel stack--sm stack"><Skeleton h={22} w="60%" /><Skeleton /><Skeleton w="80%" /></div>
       <div class="panel"><EmptyState icon={<Download />} title="Noch nichts hier" text="Wähle zuerst eine Eröffnung." action={<Button variant="primary">Eröffnung wählen</Button>} /></div>
     </main>

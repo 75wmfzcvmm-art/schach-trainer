@@ -58,8 +58,12 @@ test("screen-in only fades and uses the fast duration", () => {
   expect(themeCss.match(/@keyframes\s+screen-in\s*\{[^}]*\}/)?.[0]).not.toMatch(/transform/i);
 });
 
+// Ausgenommen sind zwei Abgänge: Funken verglühen, das Serien-Siegel fliegt in den kleinen Zähler.
 test("keyframes avoid tiny scale pops", () => {
-  const keyframes = themeCss.match(/@keyframes[^{]+\{[^]*?\n\}/g)?.join("\n") ?? "";
+  const css = themeCss.replace(/@keyframes (feier-funke-klein|serie-flug) \{(?:[^{}]*\{[^{}]*\})*\s*\}/g, "");
+  expect(css.length).toBeLessThan(themeCss.length);
+  expect(css).toContain("@keyframes feier-schlag");
+  const keyframes = css.match(/@keyframes[^{]+\{[^]*?\n\}/g)?.join("\n") ?? "";
   expect(keyframes).not.toMatch(/scale\(0\)/);
   expect(keyframes).not.toMatch(/scale\(0\.[0-4]\d*\)/);
 });

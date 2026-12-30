@@ -1,5 +1,5 @@
 /** Kurze, selbst erzeugte Töne per Web Audio (keine Audiodateien). */
-export type SoundKind = "move" | "capture" | "correct" | "wrong" | "done" | "trap";
+export type SoundKind = "move" | "capture" | "correct" | "wrong" | "done" | "trap" | "serie" | "stern1" | "stern2" | "stern3";
 
 type Ctx = Pick<AudioContext, "currentTime" | "destination" | "createOscillator" | "createGain" | "resume" | "state"
   | "sampleRate" | "createBuffer" | "createBufferSource" | "createBiquadFilter">;
@@ -15,6 +15,11 @@ export const setAudioFactory = (f: () => Ctx) => { factory = f; ctx = null; nois
 const NOTES: Record<Exclude<SoundKind, "move" | "capture" | "trap">, [number, number, number, OscillatorType][]> = {
   correct: [[660, 0.12, 0, "sine"], [880, 0.16, 0.09, "sine"]],
   wrong: [[220, 0.18, 0, "sawtooth"], [180, 0.2, 0.08, "sawtooth"]],
+  // Sterne führen den Zweiklang von „correct“ (E, A) nach oben weiter; jeder Stern klingt höher.
+  stern1: [[1109, 0.34, 0, "sine"], [2218, 0.12, 0, "sine"]],
+  stern2: [[1319, 0.34, 0, "sine"], [2637, 0.12, 0, "sine"]],
+  stern3: [[1760, 0.5, 0, "sine"], [1109, 0.5, 0, "sine"], [2637, 0.3, 0.07, "sine"]],
+  serie: [[440, 0.5, 0, "triangle"], [1109, 0.4, 0, "sine"], [1319, 0.4, 0.07, "sine"], [1760, 0.5, 0.14, "sine"]],
   done: [[523, 0.14, 0, "sine"], [659, 0.14, 0.11, "sine"], [784, 0.14, 0.22, "sine"], [1046, 0.3, 0.33, "sine"]],
 };
 
@@ -101,6 +106,7 @@ export function playSound(kind: SoundKind): void {
       playNotes(ctx, t0 + TRAP_KNOCK_S, NOTES.done);
       return;
     }
+    if (kind === "serie") knock(ctx, t0, 1.1, 0.8);
     playNotes(ctx, t0, NOTES[kind], kind === "wrong");
   } catch {
     /* Ton ist Beiwerk – nie die App stören */

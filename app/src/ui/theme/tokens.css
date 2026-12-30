@@ -57,6 +57,14 @@
   --board-dest: rgba(13, 24, 41, 0.32);
   --board-check: radial-gradient(circle, rgba(255, 82, 82, 0.95) 0%, rgba(255, 82, 82, 0) 72%);
 
+  /* Feiern auf dem Brett (FeierBild.tsx): in beiden Designs gleich, der Grund ist immer das Holzbrett */
+  --feier-gold-1: #ffe27a; --feier-gold-2: #f7a81b; --feier-gold-3: #d97f0a; --feier-gold-rand: #7a3f06; --feier-glanz: #fffbe6;
+  --feier-mulde: rgba(20, 10, 4, 0.55); --feier-mulde-rand: rgba(255, 226, 170, 0.5); --feier-dunkel: rgba(24, 12, 4, 0.58); --feier-schein: #ff9d1f;
+  --feier-serie-1: #8d7dff; --feier-serie-2: #4232bd; --feier-serie-falte: #251a78;
+  --feier-blau: #2f7fd6; --feier-blau-tief: #1b4f8c; --feier-blau-falte: #10325c;
+  --feier-orange: #d2691e; --feier-orange-tief: #8a3d0c; --feier-orange-falte: #572406;
+  --feier-gruen: #15936a; --feier-gruen-tief: #0b5f43; --feier-gruen-falte: #053a28;
+
   --r-xs: 8px;
   --r-sm: 12px;
   --r-md: 18px;

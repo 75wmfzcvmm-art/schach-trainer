@@ -51,12 +51,14 @@ const solve = async () => {
 };
 
 describe("Serien-Feier", () => {
-  test("erscheint bei combo 5 mit „×5 Serie!“", async () => {
+  test("erscheint bei combo 5 mit Siegel, Zahl und Band, ohne zweiten Ruf", async () => {
     setReducedMotion(false);
     const { container } = render(<Train cards={[trap]} deps={deps({ initialCombo: 4 })} />);
     await solve();
-    expect(await screen.findByText("×5 Serie!")).toBeTruthy();
-    expect(container.querySelectorAll(".konfetti__teil")).toHaveLength(24);
+    await waitFor(() => expect(container.querySelector(".serie-feier__zahl")?.textContent).toContain("×5"), { timeout: 3000 });
+    expect(container.querySelector(".serie-feier .feier__band")!.textContent).toBe("Serie");
+    expect(container.querySelectorAll(".feier__funke")).toHaveLength(12);
+    expect(container.textContent).not.toContain("in Folge!");
   });
 
   test("erscheint nicht bei combo 4", async () => {
