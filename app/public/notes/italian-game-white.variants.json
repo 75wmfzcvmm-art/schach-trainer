@@ -203,6 +203,76 @@
       "ziel": "Hol dir das Material zurück und öffne schnell die Linien: Turm nach e1, alle Figuren ins Spiel.",
       "gegner": "Schwarz will den Springer mit d5 stützen und Figuren tauschen, bis sein König sicher steht.",
       "falle": "Nach 4.d4 exd4 5.0-0 Sxe4 6.Te1 d5 schlag mit dem Läufer auf d5. Nimmt die Dame, kommt Sc3 mit Angriff auf sie."
+    },
+    {
+      "id": "laeufer-e7",
+      "name": "Schwarz spielt vorsichtig mit dem Läufer nach e7",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8e7"
+        ]
+      ],
+      "worum": "Der Läufer auf e7 verhindert nur den Springerzug nach g5. Auf dein Zentrum drückt er nicht.",
+      "ziel": "Spiel sofort d4. Nach dem Tausch hast du mehr Raum und entwickelst Springer, Rochade und Läufer.",
+      "gegner": "Schwarz will fest stehen, schnell rochieren und dich dann im Zentrum angreifen.",
+      "falle": "Nach 4…exd4 5.Sxd4 Sf6 zieh nicht den Bauern nach e5. Schwarz schlägt ihn einfach mit dem Springer."
+    },
+    {
+      "id": "bauer-f5",
+      "name": "Schwarz greift mit dem f-Bauern an",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f7f5"
+        ]
+      ],
+      "worum": "Schwarz greift e4 sofort an. Dafür öffnet er die Diagonale zu seinem eigenen König.",
+      "ziel": "Antworte mit d4. Schlägt Schwarz auf e4, nimm den Bauern e5. Schlägt er auf d4, zieh deinen Bauern nach e5.",
+      "gegner": "Schwarz will deinen Bauern e4 beseitigen und über die f-Linie angreifen.",
+      "falle": "Zieh nach 4…fxe4 den Springer nicht nach g5. Dann greift der d-Bauer deinen Läufer an, und Schwarz steht besser."
+    },
+    {
+      "id": "seltene-zuege",
+      "name": "Schwarz zieht etwas Seltenes",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "g7g6"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "c6a5"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "d8f6"
+        ]
+      ],
+      "worum": "Ein früher Damenzug, ein Springer am Rand oder der Läufer auf g7: Schwarz verliert Zeit.",
+      "ziel": "Nutz die Zeit: Nimm e5, wenn der Springer wegzieht, sonst öffne die Mitte. Gegen die Dame auf f6 hilft dein Springer über c3.",
+      "gegner": "Schwarz hofft, dass du ihn nicht bestrafst und er die Entwicklung nachholen kann.",
+      "falle": "Steht die Dame auf f6 und der Springer auf e7, spring nicht nach d5, sondern nach b5. Dort greift er c7 an."
     }
   ],
   "landkarte": [
@@ -239,6 +309,31 @@
           "zug": "d7d6",
           "san": "3…d6",
           "variante": "bauer-d6"
+        },
+        {
+          "zug": "f8e7",
+          "san": "3…Le7",
+          "variante": "laeufer-e7"
+        },
+        {
+          "zug": "f7f5",
+          "san": "3…f5",
+          "variante": "bauer-f5"
+        },
+        {
+          "zug": "g7g6",
+          "san": "3…g6",
+          "variante": "seltene-zuege"
+        },
+        {
+          "zug": "d8f6",
+          "san": "3…Df6",
+          "variante": "seltene-zuege"
+        },
+        {
+          "zug": "c6a5",
+          "san": "3…Sa5",
+          "variante": "seltene-zuege"
         }
       ]
     },
@@ -816,6 +911,179 @@
       ],
       "varianten": [
         "springer-e4"
+      ]
+    },
+    {
+      "id": "e7-doppelangriff",
+      "titel": "Die Dame greift zweimal an",
+      "merksatz": "Steht f7 offen, schau auf das Feld h5.",
+      "text": "Dort droht die Dame Matt auf f7 und greift den Bauern e5 an.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8e7",
+        "d2d4",
+        "d7d6",
+        "d4e5",
+        "c6e5",
+        "f3e5",
+        "d6e5"
+      ],
+      "pfeile": [
+        "d1h5"
+      ],
+      "ringe": [
+        "f7",
+        "e5"
+      ],
+      "varianten": [
+        "laeufer-e7"
+      ]
+    },
+    {
+      "id": "e7-turm-e1",
+      "titel": "Raum und Türme",
+      "merksatz": "Hast du mehr Raum, stell die Figuren in Ruhe auf.",
+      "text": "Nach h3 kommt kein Läufer nach g4. Danach gehört der Turm nach e1.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8e7",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "g8f6",
+        "b1c3",
+        "e8g8",
+        "e1g1",
+        "d7d6"
+      ],
+      "pfeile": [
+        "h2h3",
+        "f1e1"
+      ],
+      "ringe": [
+        "g4"
+      ],
+      "varianten": [
+        "laeufer-e7"
+      ]
+    },
+    {
+      "id": "f5-springer-e5",
+      "titel": "Der Springer schlägt zu",
+      "merksatz": "Ist dein Springer angegriffen, schau, was er schlagen kann.",
+      "text": "Auf e5 steht er stark, und die Dame kann nach h5.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f7f5",
+        "d2d4",
+        "f5e4"
+      ],
+      "pfeile": [
+        "f3e5"
+      ],
+      "ringe": [
+        "e5",
+        "h5"
+      ],
+      "varianten": [
+        "bauer-f5"
+      ]
+    },
+    {
+      "id": "f5-rochade",
+      "titel": "Erst der König, dann der Angriff",
+      "merksatz": "Ist die Stellung offen, rochiere zuerst.",
+      "text": "Danach kommt der Turm nach e1 und zielt auf den König in der Mitte.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f7f5",
+        "d2d4",
+        "e5d4",
+        "e4e5",
+        "d7d5",
+        "e5d6",
+        "d8d6"
+      ],
+      "pfeile": [
+        "e1g1"
+      ],
+      "ringe": [
+        "e1",
+        "e8"
+      ],
+      "varianten": [
+        "bauer-f5"
+      ]
+    },
+    {
+      "id": "selten-mitte",
+      "titel": "Die Mitte öffnen",
+      "merksatz": "Hat der König die Rochade verloren, öffne die Mitte.",
+      "text": "Mit d4 bekommen deine Läufer und der Turm freie Linien.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "d8f6",
+        "b1c3",
+        "g8e7",
+        "c3b5",
+        "e8d8"
+      ],
+      "pfeile": [
+        "d2d4"
+      ],
+      "ringe": [
+        "d8"
+      ],
+      "varianten": [
+        "seltene-zuege"
+      ]
+    },
+    {
+      "id": "selten-tausch",
+      "titel": "Tauschen mit Gewinn",
+      "merksatz": "Tausch, wenn der Gegner danach schwache Bauern hat.",
+      "text": "Schwarz muss mit dem b-Bauern schlagen und hat zwei Bauern auf der c-Linie.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "g7g6",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "f8g7"
+      ],
+      "pfeile": [
+        "d4c6"
+      ],
+      "ringe": [
+        "c6",
+        "c7"
+      ],
+      "varianten": [
+        "seltene-zuege"
       ]
     }
   ]

@@ -6,13 +6,13 @@
    "name": "Italian Game",
    "color": "white",
    "counts": {
-    "line": 67,
-    "trap_punish": 6,
+    "line": 78,
+    "trap_punish": 7,
     "trap_avoid": 31,
-    "key_move": 33
+    "key_move": 35
    },
    "generated": "2026-12-07T19:01:45+00:00",
-   "hash": "db676039b349773a02fdbcc099fc19d5152e25a210228f3c0773912582defa29",
+   "hash": "cf5a16fb7ef9e8ad0a829a9b917668c82ba24798894606ea47420aa40ca8f356",
    "moves": [
     "e2e4",
     "e7e5",
@@ -20,7 +20,7 @@
     "b8c6",
     "f1c4"
    ],
-   "notes": "372adfcd75ee4007c4daa1f1f60eb3a73e0ddfe4f7559dfcfe21acac7dae8088"
+   "notes": "fd6355a7010ca48464d3ad559b774a4c5a218480d4e17cd1125f1e8e80b076ab"
   },
   {
    "slug": "sicilian-defense-alapin-variation-white",

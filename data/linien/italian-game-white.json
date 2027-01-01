@@ -1,0 +1,48 @@
+{
+ "quelle": "zusatz",
+ "linien": [
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Le7 4.d4 exd4 5.Sxd4 Sf6 6.Sc3 0-0 7.0-0 d6 8.h3",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Le7 4.d4 d6 5.dxe5 dxe5 6.Dxd8+ Lxd8 7.Sc3 Sf6 8.Le3",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Le7 4.d4 d6 5.dxe5 Sxe5 6.Sxe5 dxe5 7.Dh5 g6 8.Dxe5",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.d3 Le7 5.0-0 0-0 6.c3 d6 7.Te1 Lg4 8.h3 Lh5 9.Sbd2",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.d3 Le7 5.0-0 0-0 6.c3 d6 7.Te1 Sa5 8.Lb5 a6 9.La4 b5 10.Lc2",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 f5 4.d4 exd4 5.e5 d5 6.exd6 Dxd6 7.0-0",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 g6 4.d4 exd4 5.Sxd4 Lg7 6.Sxc6 bxc6 7.0-0",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.c3 Lb6 5.d4 exd4 6.cxd4 d6 7.h3 Sf6 8.0-0",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.c3 De7 5.0-0 d6 6.d4 Lb6 7.h3 Sf6 8.Te1",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Sa5 4.Sxe5 Sxc4 5.Sxc4 d5 6.exd5 Dxd5 7.Se3",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Df6 4.Sc3 Sge7 5.Sb5 Kd8 6.d4"
+ ],
+ "karten": [
+  {
+   "type": "key_move",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lc4 Df6 4.Sc3 Lc5",
+   "loesung": "5.Sd5 Dg6 6.Sxc7+ Kd8 7.Sxa8"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lc4 Le7 4.d4 d6 5.dxe5 Sxe5",
+   "loesung": "6.Sxe5 dxe5 7.Dh5 g6 8.Dxe5"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lc4 f5 4.d4 fxe4",
+   "loesung": "5.Sxe5 Sxe5 6.dxe5"
+  }
+ ],
+ "gruende": {
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Le7": "ist vorsichtig und verzichtet auf …Lc5",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.d3 Le7 5.0-0 0-0 6.c3 d6 7.Te1 Sa5": "greift den Läufer c4 an",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Sf6 4.d3 Le7 5.0-0 0-0 6.c3 d6 7.Te1 Sa5 8.Lb5": "rettet den Läufer vor dem Springer a5",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 f5 4.d4 exd4 5.e5 d5 6.exd6": "schlägt im Vorbeigehen und hält den Läufer c4 offen",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 g6": "bereitet den Läufer auf g7 vor",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.c3 Lb6": "weicht dem Bauern d4 schon im Voraus aus",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.c3 De7": "deckt den Bauern e5",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Sa5": "greift den Läufer c4 an, lässt aber e5 ungedeckt",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Df6": "bringt die Dame zu früh ins Spiel",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Df6 4.Sc3": "entwickelt den Springer und bereitet den Sprung nach d5 vor",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Df6 4.Sc3 Sge7": "deckt das Feld d5",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Df6 4.Sc3 Sge7 5.Sb5": "greift den Bauern c7 an",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Df6 4.Sc3 Sge7 5.Sb5 Kd8": "deckt c7, verliert aber die Rochade"
+ }
+}

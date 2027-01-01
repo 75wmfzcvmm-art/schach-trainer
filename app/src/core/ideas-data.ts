@@ -11,6 +11,8 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "Italian Game: Blackburne-Kostić Gambit": "Schwarz stellt mit 3…Sd4 eine Falle: Nach Sxe5? kommt …Dg5 mit Doppelangriff. Tausch lieber auf d4 und entwickle in Ruhe weiter.",
     "Italian Game: Classical Variation, with d5": "Schwarz stößt früh …d5 vor und öffnet das Zentrum. Reagiere auf den Angriff gegen c4 und e4, statt automatisch d4 zu spielen.",
     "Italian Game: Paris Defense": "Schwarz wählt eine seltene Entwicklung und gibt dir Raum im Zentrum. Entwickle S und L zügig und prüfe vor d4, ob e4 gedeckt ist.",
+    "Italian Game: Hungarian Defense": "Schwarz stellt den Läufer vorsichtig nach e7. Er drückt nicht auf d4 – darum öffnest du sofort mit d4 die Mitte und bekommst mehr Raum.",
+    "Italian Game": "Schwarz weicht früh von den üblichen Zügen ab. Schau zuerst, was sein Zug nicht mehr deckt, und öffne dann mit d4 die Mitte.",,
   } },
   "sicilian-defense-alapin-variation-white": { plan: "Mit c3 bereitest du d4 vor und baust ein breites Bauernzentrum auf. Sf3 und Ld3 gehören auf aktive Felder; dein Zentrum soll Raum geben und den schwarzen c-Bauern bremsen.", variations: {
     "Sicilian Defense: Alapin Variation": "Schwarz entwickelt meist …Sf6 oder …d5 und greift dein Zentrum an. Halte e4 gedeckt und öffne mit d4 nur, wenn du den Tausch gut beantworten kannst.",
