@@ -41,6 +41,12 @@ Bereiche und ihre Prüfungen:
 Am Ende: Beschreibe kurz, was du geändert und was du geprüft hast. Erst dann „fertig“ sagen, und zwar nur, wenn alle Prüfungen des Bereichs grün sind. Nenne die Zahlen dazu.
 ```
 
+## Aktueller Auftrag
+
+Erklärungen verbessern: `docs/auftrag-erklaerungen/AUFTRAG.md`.
+
+Für Mitarbeiter gilt statt der Commit- und Push-Regeln in `CLAUDE.md`: Auf dem eigenen Branch im eigenen Fork darfst du committen und pushen. Die vorhandene `CLAUDE.md` nicht überschreiben.
+
 ## Ablauf für Menschen
 
 1. Repo auf GitHub forken (Button „Fork“) und die Kopie lokal klonen.

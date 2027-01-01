@@ -148,7 +148,7 @@
   "parts": {
    "why": "7.Ld3 deckt den Bauern e4 und entwickelt den Läufer.",
    "threat": "Sonst gewinnt Schwarz mit 7…Sxe4 einen Bauern.",
-   "caution": "7.Ld2 sieht verlockend aus, doch dann kommt 7…Lxc3! und dein Läufer d2 ist gefesselt."
+   "caution": "7.Ld2 sieht verlockend aus, doch nach 7…Lxc3 8.bxc3 Sxe4 fehlt dir der Bauer e4."
   },
   "tip": "Ein gefesselter Springer c3 kann auf e4 nicht zurückschlagen – deck e4 mit Ld3."
  },

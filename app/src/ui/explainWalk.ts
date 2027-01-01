@@ -16,7 +16,8 @@ export type Line = { start: string; moves: string[] };
 /** Ein Bild auf dem Weg zur Plan-Stellung: Stellung, letzter Zug und die Züge bis hierher. */
 export type WayFrame = { fen: string; last?: string; moves: string[]; back: boolean; capture: boolean };
 
-const PARTS = [["why", "Warum", "green"], ["threat", "Was droht", "red"], ["caution", "Vorsicht", "red"], ["gain", "Was du davon hast", "green"]] as const;
+// „Und sonst?“ kommt gleich nach dem Warum: der andere Zug, den man spielen könnte, und woran er scheitert.
+const PARTS = [["why", "Warum", "green"], ["caution", "Und sonst?", "red"], ["threat", "Was droht", "red"], ["gain", "Was du davon hast", "green"]] as const;
 
 /** Stellungen vor und nach den Zügen `play`, gespielt nach `line` ab Grundstellung; null bei einem unmöglichen Zug. */
 export function playOut(line: string[], play: string[]): string[] | null {

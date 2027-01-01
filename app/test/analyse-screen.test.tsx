@@ -12,6 +12,8 @@ const ARCH = "https://api.chess.com/pub/player/organicnapkin/games/archives";
 let calls: string[];
 
 beforeEach(async () => {
+  // Die Testpartien sind aus Dezember 2026: Der Monat muss noch laufen, sonst wird er aus dem Zwischenspeicher gelesen.
+  vi.setSystemTime(new Date("2026-12-31T12:00:00Z"));
   await resetDb();
   calls = [];
   vi.stubGlobal("fetch", vi.fn(async (u: string) => {
@@ -20,7 +22,7 @@ beforeEach(async () => {
     return new Response(JSON.stringify(month));
   }));
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 test("asks for the chess.com name first, saves it normalised, loads games and lists them", async () => {
   render(<AnalyseScreen />);

@@ -105,7 +105,8 @@ describe("im Training", () => {
     const oo = new Chess(before.fen()); oo.move("O-O");
     await waitFor(() => expect(place(board.fen)).toBe(place(oo.fen())));
     fireEvent.click(screen.getByRole("button", { name: "Alles lesen" }));
-    expect(screen.getByText("Auch gut", { selector: "summary" })).toBeTruthy();
+    expect(screen.getByText("Andere Züge", { selector: "summary" })).toBeTruthy();
+    expect(screen.getAllByText("Auch gut:").length).toBeGreaterThan(0);
   });
 
   test("selbst weiterziehen beendet die Erklärung und beginnt in der gezeigten Stellung", async () => {

@@ -196,7 +196,7 @@ cg-board piece { cursor: pointer; }
 .eval-hbar--flip .eval-hbar__text--dunkel { inset: 0 auto 0 8px; }
 
 /* Unmerkliche Hilfe: nur ein Hauch dunkler – soll nicht bewusst auffallen */
-cg-board square.hint { background: rgba(0, 0, 0, 0.07); }
+cg-board square.hint { background: rgba(0, 0, 0, 0.04); }
 
 /* Fortschritt der aktuellen Karte: 3 Punkte neben dem Sitzungsbalken */
 .train__streak { display: inline-flex; gap: 4px; flex: none; }

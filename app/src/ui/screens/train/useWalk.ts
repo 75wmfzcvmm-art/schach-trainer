@@ -7,6 +7,9 @@ import { fenOf, lastTick, stepView, wayText, wayTo, type Arrow, type Line, type 
 import { reducedMotion, wayTimes } from "./helpers";
 import { hush, speak, voiceTurn } from "../../../core/voice";
 
+/** Titel vor Gambis Text; „Und sonst?“ braucht kein zweites Satzzeichen. */
+const heading = (title: string, mark: string) => (/[?!]$/.test(title) ? title : `${title}${mark}`);
+
 /** Schritt i der Erklärung, `shown` = wie weit er gezeigt ist (`stepView`). `way`: Das Brett zieht noch dorthin (`at` = gezeigtes Bild, -1 = noch am Anfang). */
 export interface Walk { steps: WalkStep[]; i: number; shown: number; way?: { start: string; last?: string; frames: WayFrame[]; times: number[]; at: number } }
 
@@ -39,7 +42,7 @@ export function useWalk(stepMs: number | undefined, replayMs: number | undefined
     const text = wayText(frames);
     void speak(text);
     walkTurn.current = voiceTurn();
-    setCoach({ mood: "neutral", text: `${st.title}. ${text}` });
+    setCoach({ mood: "neutral", text: `${heading(st.title, ".")} ${text}` });
     setWalk({ steps, i, shown: 0, way: { start: fenOf(from!), last: from!.moves.at(-1), frames, times: wayTimes(frames, replayMs ?? REPLAY_MS), at: -1 } });
   }
   /** Die Stellung steht: Gambi liest den Teil vor, die Pfeile kommen nacheinander. */
@@ -48,7 +51,7 @@ export function useWalk(stepMs: number | undefined, replayMs: number | undefined
     setWalk({ steps, i, shown: reducedMotion() ? lastTick(st) : Math.min(1, st.arrows.length) });
     void speak(st.text);
     walkTurn.current = voiceTurn();
-    setCoach({ mood: "neutral", text: `${st.title}: ${st.text}` });
+    setCoach({ mood: "neutral", text: `${heading(st.title, ":")} ${st.text}` });
   }
   function resetWalk() {
     setWalk(null);

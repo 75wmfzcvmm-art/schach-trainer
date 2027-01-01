@@ -114,15 +114,10 @@ describe("Train", () => {
       move("e1g1");
     };
     const weiter = async () => fireEvent.click(await screen.findByRole("button", { name: "Weiter" }));
-    // Zeichencodes: „A“ = 65 (keine Kontrollkarte), „B“ = 66 (durch 3 teilbar: Kontrollkarte)
     const named = (id: string, over: Partial<Card> = {}) => ({ ...trap, id, explain: undefined, ...over }) as Card;
 
-    test("calm marks a new card right away, but not a control card", async () => {
-      const first = render(<Train cards={[named("A")]} deps={deps({ tempo: "calm", isNew: () => true })} />);
-      await ready();
-      expect(board.hint).toEqual(["f3"]);
-      first.unmount();
-      render(<Train cards={[named("B")]} deps={deps({ tempo: "calm", isNew: () => true })} />);
+    test("a new card is not marked before the first miss", async () => {
+      render(<Train cards={[named("A")]} deps={deps({ tempo: "calm", isNew: () => true })} />);
       await ready();
       expect(board.hint).toEqual([]);
     });
@@ -407,7 +402,7 @@ describe("Train", () => {
     move("f3d4");
     await waitFor(() => expect(movable()).toBe(true));
     move("e1g1");
-    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "playable", expect.any(Number), expect.objectContaining({ mistakes: 1, hinted: false, helped: true, revealed: false })));
+    await waitFor(() => expect(d.grade).toHaveBeenCalledWith(trap, "playable", expect.any(Number), expect.objectContaining({ mistakes: 1, hinted: false, helped: false, revealed: false })));
     expect(d.grade).toHaveBeenCalledTimes(1);
   });
 
@@ -643,12 +638,15 @@ describe("Train", () => {
     expect(d.onFinish).not.toHaveBeenCalled();
   });
 
-  test("after a miss the right piece's square gets a barely visible hint", async () => {
+  test("the right piece's square is marked only after the second miss", async () => {
     render(<Train cards={[trap]} deps={deps()} />);
     await waitFor(() => expect(movable()).toBe(true));
-    expect(board.hint ?? []).toEqual([]);                 // ohne Fehler keine Hilfe
     move("d2d3");
     fireEvent.click(await screen.findByRole("button", { name: "Nochmal (2/3)" }));
+    await waitFor(() => expect(movable()).toBe(true));
+    expect(board.hint).toEqual([]);
+    move("d2d3");
+    fireEvent.click(await screen.findByRole("button", { name: "Nochmal (3/3)" }));
     await waitFor(() => expect(movable()).toBe(true));
     expect(board.hint).toEqual(["f3"]);                   // Springer f3 soll ziehen
   });

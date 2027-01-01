@@ -73,8 +73,6 @@ function simulate(cards: Card[], chance: number, seed: number): Simulation {
       const hinted = hintFromStart({
         card,
         tempo,
-        isNew,
-        firstPass: true,
         struggling: false,
       });
       const correct = random() < chance;

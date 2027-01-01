@@ -31,8 +31,9 @@ Einzelheiten und Gründe je Funktion: `docs/oberflaeche-verlauf.md` – **vor de
 - Serienschutz der **Tage** ist mit `extras.on = false` aus, der Serienschutz der **Karten** (×N, Schild, Video) bleibt, aber nur im Training.
 - Reise: Varianten an den Orten, immer mit Brett, wenig Text. Stufen als Schild auf der Karte und eine Zeile unten, nie extra Bildschirme.
 - Trainingskopf: nur Titel und Aufgabe, kein Balken. Trainingskarte auf Heute mittig.
-- Erklärung in kurzen Schritten: ein Gedanke je Klick, das Brett spielt mit, danach höchstens zwei ähnlich gute Züge. Gambis Text muss dabei ganz zu sehen sein.
-- Warum-Blatt: oben nur das Wesentliche, Einzelheiten zum Aufklappen, nie leere Abschnitte.
+- Feld-Hilfe: kaum sichtbar und selten, erst nach Fehlern oder wenn es schwerfällt, nie beim ersten Nachspielen.
+- Erklärung in kurzen Schritten: ein Gedanke je Klick (Warum, „Und sonst?“, Was droht, Was du davon hast), das Brett spielt mit, danach höchstens zwei ähnlich gute Züge. Gambis Text muss dabei ganz zu sehen sein.
+- Warum-Blatt: oben Warum und Merksatz, darunter höchstens zwei Gruppen zum Aufklappen („Andere Züge“, „So geht’s weiter“), nie leere Abschnitte.
 - Zum Mittelspiel-Plan zieht das Brett hin, es springt nicht.
 - Einstieg: erst eine Aufgabe, dann Fragen, kein Video. Neue Linien zeigt Gambi erst, dann ohne Bewertung nachspielen, später abfragen.
 - Einstellungen: oben das Wichtige, der Rest unter „Mehr Einstellungen“.

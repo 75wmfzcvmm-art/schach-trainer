@@ -540,7 +540,8 @@
  "9f2a900f42d2": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…Sxe5 schlägst du mit 5.Sxe5 zurück und zielst auf den schwachen Punkt f7."
+   "why": "5.Sxe5! Du hast eine Figur mehr.",
+   "caution": "5.Lc4? Nach 5…Sxc4 ist dein Läufer weg."
   },
   "mixup": "Nach 4…Sxe4 spielst du dagegen 5.Lc4.",
   "tip": "Tauscht Schwarz auf e5, schlag zurück – du hast dann eine Figur mehr."

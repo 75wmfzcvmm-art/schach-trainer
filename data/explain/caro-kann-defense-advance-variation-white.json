@@ -226,7 +226,7 @@
   "move": "b2b4",
   "parts": {
    "why": "9.b4 ist ein Doppelangriff auf die Dame a5 und den Läufer c5.",
-   "caution": "9.Lxc5 sieht verlockend aus, aber dann hat nach 9…Dxc5 Schwarz das bessere Spiel.",
+   "caution": "9.Lxc5 sieht verlockend aus, aber nach 9…Dxc5 ist dein Vorteil weg.",
    "gain": "Nach 9…Lxb4 spielst du 10.cxb4. Das schlägt zurück."
   },
   "tip": "Stehen Dame a5 und Läufer c5, greift dein Bauer auf b4 beide zugleich an."
@@ -390,7 +390,7 @@
    "why": "7.dxc5 schlägt den Bauern c5.",
    "gain": "Unterm Strich gewinnst du einen Bauern."
   },
-  "mixup": "Steht die schwarze Dame auf b6 statt auf d8 und der schwarze Springer auf b8 statt auf c6, ist 7.Sc3 richtig. Spielst du das hier, dann hat nach 7…Lg4 Schwarz das bessere Spiel.",
+  "mixup": "Steht die schwarze Dame auf b6 statt auf d8 und der schwarze Springer auf b8 statt auf c6, ist 7.Sc3 richtig. Spielst du das hier, dann ist nach 7…Lg4 dein Vorteil weg.",
   "tip": "Steht dein Läufer auf e3, nimm auf c5: Der Läufer deckt den Bauern dann mit."
  },
  "d1ed176a2b97": {
@@ -939,7 +939,7 @@
    "why": "7.Sc3 entwickelt den Springer und kontrolliert e4.",
    "threat": "Schwarz droht sonst 7…Dxb2 und gewinnt einen Bauern."
   },
-  "mixup": "Steht der schwarze Springer auf c6 statt auf b8 und die schwarze Dame auf d8 statt auf b6, ist 7.dxc5 richtig. Spielst du das hier, dann hat nach 7…Lxc5 Schwarz das bessere Spiel.",
+  "mixup": "Steht der schwarze Springer auf c6 statt auf b8 und die schwarze Dame auf d8 statt auf b6, ist 7.dxc5 richtig. Spielst du das hier, dann ist nach 7…Lxc5 dein Vorteil weg.",
   "tip": "Gegen Db6 darfst du b2 hergeben: Schnelle Entwicklung ist hier mehr wert."
  },
  "508771c6a9fc": {

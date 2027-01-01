@@ -229,14 +229,14 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     teach.current = firstPass && queue.current.needsIntro(c);
     tipped.current = false;
     setTips(0);
-    setHints(c, firstPass);
+    setHints(c);
     setSession(s);
     const t = ++token.current;
     void runReplay(s, t);
   }
 
-  function setHints(c: Card, firstPass: boolean) {
-    fromStart.current = teach.current || hintFromStart({ card: c, tempo, isNew: deps.isNew?.(c.id) ?? false, firstPass, struggling: isStruggling() });
+  function setHints(c: Card) {
+    fromStart.current = !teach.current && hintFromStart({ card: c, tempo, struggling: isStruggling() });
     helpedThisCard.current = fromStart.current;
   }
 
@@ -301,7 +301,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     if (!session || !card || phase !== "replay") return;
     token.current++;
     // „Kenn ich schon“: gleich abfragen und werten
-    if (teach.current) { teach.current = false; queue.current.skipIntro(card); setHints(card, true); }
+    if (teach.current) { teach.current = false; queue.current.skipIntro(card); setHints(card); }
     const r = session.start();
     startPlay(session, r.taskFen, r.replay.at(-1));
   }
@@ -679,7 +679,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   // Unmerkliche Hilfe: das Feld der Figur, die ziehen soll (Regeln in core/adapt.ts)
   const expectedMove = phase === "play" ? session.expected() : null;
   const hintSquares = expectedMove
-    ? adaptiveHintSquares(expectedMove, session.stepMistakes, fromStart.current, tempo)
+    ? adaptiveHintSquares(expectedMove, session.stepMistakes, fromStart.current || (teach.current && session.stepMistakes > 0), tempo)
     : [];
   if (hintSquares.length) helpedThisCard.current = true;
   const streakNow = queue.current.streakOf(card.id);

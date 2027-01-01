@@ -57,7 +57,7 @@ for (const { width, scheme } of [{ width: 390, scheme: "light" }, { width: 320, 
     await expect(sheet.getByRole("button", { name: "Am Brett zeigen" })).toBeInViewport({ ratio: 1 });
     await page.waitForTimeout(500);
     await shot(page, `${width}-4-blatt`);
-    await sheet.getByText("Auch gut", { exact: true }).click();
+    await sheet.getByText("Andere Züge", { exact: true }).click();
     await expect(sheet.getByText(alts[card.id][0].text)).toBeVisible();
     await shot(page, `${width}-5-blatt-auf`);
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();

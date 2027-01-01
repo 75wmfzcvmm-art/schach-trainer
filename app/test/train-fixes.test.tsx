@@ -29,7 +29,7 @@ const solve = async () => {
 };
 
 describe("Erklärung mit Überschriften", () => {
-  test("Gambi sagt nach dem Lösen nur den kurzen Teil, das Blatt hinter Warum? zeigt alle Teile", async () => {
+  test("Gambi sagt nach dem Lösen nur den kurzen Teil, das Blatt hinter Warum? klappt den Rest ein", async () => {
     const c = { ...trap, explain: "LANG", explainParts: { why: "Kurz: Sxd4!", threat: "Danach droht Lxf7+.", caution: "Nicht d3 spielen.", gain: "Du gewinnst einen Bauern." }, mixup: "Nicht verwechseln mit Sxe5." } as Card;
     render(<Train cards={[c]} deps={deps({ explainMs: 1 })} />);
     await solve();
@@ -38,16 +38,19 @@ describe("Erklärung mit Überschriften", () => {
     fireEvent.click(await screen.findByRole("button", { name: /^Warum dieser Zug\?/ }));
     // „Alles lesen“ kommt erst am letzten Schritt, damit Gambis Text Platz hat.
     expect(screen.queryByRole("button", { name: "Alles lesen" })).toBeNull();
-    for (let i = 0; i < 3; i++) fireEvent.click(screen.getByRole("button", { name: /Nächster Schritt/ }));
+    for (const name of [/^Und sonst\?/, /^Nächster Schritt/, /^Nächster Schritt/]) fireEvent.click(screen.getByRole("button", { name }));
     fireEvent.click(screen.getByRole("button", { name: "Alles lesen" }));
     const blatt = within(screen.getByRole("dialog"));
-    for (const t of ["Was droht", "Vorsicht"]) expect(blatt.getByRole("heading", { name: t })).toBeTruthy();
-    for (const t of ["Kurz: Sxd4!", "Du gewinnst einen Bauern.", "Danach droht Lxf7+."]) expect(blatt.getByText(t)).toBeTruthy();
-    // Einzelheiten sind zugeklappt, Leeres steht nicht da.
-    const mehr = blatt.getByText("Nicht verwechseln mit Sxe5.").closest("details")!;
-    expect(mehr.open).toBe(false);
-    expect(mehr.querySelector("summary")!.textContent).toBe("Nicht verwechseln");
-    for (const t of ["Der Plan", "Auch gut", "In dieser Stellung"]) expect(blatt.queryByText(t)).toBeNull();
+    expect(blatt.getByText("Kurz: Sxd4!")).toBeTruthy();
+    // Nur zwei zugeklappte Gruppen, darin alle Teile; Leeres steht nicht da.
+    const gruppen = [...screen.getByRole("dialog").querySelectorAll("details")];
+    expect(gruppen.map(g => [g.querySelector("summary")!.textContent, g.open])).toEqual([["Andere Züge", false], ["So geht’s weiter", false]]);
+    expect(gruppen[0].textContent).toContain("Nicht d3 spielen.");
+    expect(gruppen[0].textContent).toContain("Nicht verwechseln: Nicht verwechseln mit Sxe5.");
+    expect(gruppen[1].textContent).toContain("Danach droht Lxf7+.");
+    expect(gruppen[1].textContent).toContain("Du gewinnst einen Bauern.");
+    expect(blatt.queryByText("Auch gut:")).toBeNull();
+    expect(blatt.queryByText("Plan:")).toBeNull();
   });
 });
 
@@ -59,7 +62,8 @@ describe("Erklärung am Brett", () => {
     fireEvent.click(await screen.findByRole("button", { name: /^Warum dieser Zug\?/ }));
     await waitFor(() => expect(board.arrows).toEqual([{ from: "f3", to: "d4", color: "green" }]));
     expect(screen.getByRole("status").textContent).toContain("nimmt den Bauern zurück");
-    fireEvent.click(screen.getByRole("button", { name: /Nächster Schritt/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Und sonst\?/ }));
+    expect(screen.getByRole("status").textContent).toContain("Und sonst? 4.d3?");
     await waitFor(() => expect(board.arrows).toHaveLength(2));
     expect(board.arrows![0]).toEqual({ from: "d2", to: "d3", color: "red" });
     await waitFor(() => expect(board.focus).toEqual(["c5"]));

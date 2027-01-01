@@ -13,7 +13,7 @@ import { challengeResult, shareChallenge, type Phase } from "./types";
 export function nextLabel({ steps, i }: Pick<Walk, "steps" | "i">): string {
   if (steps[i].plan) return "Nächster Plan";
   if (steps[i + 1]?.alt) return steps[i].alt ? "Noch ein Zug" : "Auch gut";
-  return "Nächster Schritt";
+  return steps[i + 1]?.title === "Und sonst?" ? "Und sonst?" : "Nächster Schritt";
 }
 
 /** Aktionsleiste unter dem Brett: Überspringen, Nochmal, Zug zeigen, Weiter und Warum?. */

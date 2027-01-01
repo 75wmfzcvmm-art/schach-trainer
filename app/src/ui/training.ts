@@ -155,7 +155,8 @@ export async function trainDeps(): Promise<TrainDeps> {
       if (card.type === "motif" && card.rating !== undefined && !rated.has(card.id)) {
         rated.add(card.id);
         // Mit Hilfe gelöst sagt nichts über die Spielstärke; falsch trotz Hilfe schon.
-        if (!attempt.helped || result === "wrong") {
+        const assisted = attempt.helped || (tempo !== "fast" && attempt.mistakes > 0);
+        if (!assisted || result === "wrong") {
           const current = await loadSettings();
           await saveSettings({ ...current, strength: updateStrength(current.strength, card.rating, result !== "wrong") });
         }

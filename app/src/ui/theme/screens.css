@@ -941,12 +941,8 @@ a.btn { text-decoration: none; }
 /* ---------- Warum?: Merksatz wie vom Trainer ---------- */
 .why { display: grid; gap: 16px; }
 .why p { margin: 0; }
-.why__tip { font-size: 19px; font-weight: 800; line-height: 1.35; text-wrap: pretty; }
-.why__kern { display: grid; gap: 10px; }
-.why__kern .section-title { margin-bottom: 2px; }
-.why__brett { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
-.why__brett .btn { padding-inline: 10px; }
-@media (max-width: 359px) { .why__brett { grid-auto-flow: row; } }
+.why__kern { font-size: 19px; font-weight: 800; line-height: 1.35; text-wrap: pretty; }
+.why__tip { color: var(--text-2); text-wrap: pretty; }
 /* Einzelheiten: eine Liste aus Zeilen, jede klappt auf */
 .why__liste:empty { display: none; }
 .why__mehr { border-top: 1px solid var(--line); }

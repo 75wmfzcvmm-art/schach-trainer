@@ -63,8 +63,11 @@ test("a mistake while copying neither grades nor breaks the row", async () => {
   const d = deps({ initialCombo: 4, onCombo });
   render(<Train cards={[line]} deps={d} />);
   await ready();
+  expect(board.hint).toEqual([]);                        // Nachspielen ohne Markierung
   act(() => board.onMove!("a2", "a3"));
   fireEvent.click(await screen.findByRole("button", { name: /Nochmal \(/ }));
+  await ready();
+  expect(board.hint).toEqual([own(line)[0].slice(0, 2)]); // erst nach einem Fehler
   await solve(line);
   expect(onCombo).not.toHaveBeenCalled();
   expect(d.grade).not.toHaveBeenCalled();
