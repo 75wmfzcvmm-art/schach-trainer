@@ -16,7 +16,7 @@ from .invariants import Entry, check_pack, load_catalog
 from .keymoves import find_key_moves
 from .levels import add_levels
 from .lines import find_lines
-from .model import Card
+from .model import Card, card_from_json, card_to_json
 from .motifs import fetch_histories, motif_cards, opening_tag, select_puzzles
 from .openings import export_app_openings, find_opening, load_openings
 from .notes import build_notes
@@ -26,6 +26,7 @@ from .traps import find_trap_avoid, find_trap_punish
 from .tree import walk_tree
 from .unique import unique_pack
 from .why import explain_pack
+from .linien import load_spec, merge, merge_notes, spec_cards
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKS = ROOT / "app" / "public" / "packs"
@@ -127,6 +128,35 @@ def run_explain(entries: list[Entry], packs_dir: Path, openings, engine, catalog
         update_index(packs_dir, catalog, openings)
         print(f"{e.slug}: {len(new['cards'])} Karten erklärt, ohne klaren Grund: {len(weak)} {' '.join(weak)}", flush=True)
     return 3 if failed else 0
+
+
+def run_linien(entry: Entry, packs_dir: Path, notes_dir: Path, openings, engine, catalog: list[Entry], specs: Path | None = None,
+               handwritten: Path = HANDWRITTEN) -> int:
+    """Handverlesene Linien aus data/linien/ ergänzen (ohne Lichess); vorhandene Karten und Notizen bleiben gleich."""
+    spec = load_spec(entry.slug, specs) if specs else load_spec(entry.slug)
+    if not spec:
+        print(f"{entry.slug}: keine Datei in data/linien/", file=sys.stderr)
+        return 2
+    path, notes_path = packs_dir / f"{entry.slug}.json", notes_dir / f"{entry.slug}.json"
+    old = json.loads(path.read_text()) if path.exists() else None
+    cards, errors = merge(old, spec_cards(spec, entry, openings), spec, engine)
+    base = old or {**build_pack(entry, [], openings), "cards": []}
+    pack = {**base, "cards": [*base["cards"], *(card_to_json(c) for c in cards)]}
+    pack, changed = unique_pack(add_levels(pack, openings))
+    errors += changed
+    if not errors:
+        pack, weak = explain_pack(pack, engine, load_handwritten(entry.slug, handwritten))
+        errors = check_pack(pack)
+    if errors:
+        print(f"FEHLER bei {entry.slug} – Paket bleibt unverändert:", *errors, sep="\n  ", file=sys.stderr)
+        return 3
+    notes = json.loads(notes_path.read_text()) if notes_path.exists() else None
+    notes = merge_notes(notes, entry.slug, [card_from_json(c) for c in pack["cards"]], spec)
+    notes_path.write_text(json.dumps(notes, ensure_ascii=False, separators=(",", ":")))
+    write_pack(packs_dir, pack)
+    update_index(packs_dir, catalog, openings, notes_dir)
+    print(f"{entry.slug}: {len(cards)} neue Karten, jetzt {len(pack['cards'])}; ohne klaren Grund: {' '.join(weak) or '–'}")
+    return 0
 
 
 def run_alts(entries: list[Entry], packs_dir: Path, out: Path, engine) -> int:
@@ -232,6 +262,10 @@ def main(argv: list[str] | None = None) -> int:
     xwho.add_argument("--entry")
     xwho.add_argument("--all", action="store_true")
     x.add_argument("--packs", type=Path, default=PACKS)
+    li = sub.add_parser("linien", help="Handverlesene Linien aus data/linien/ ergänzen (ohne Lichess)")
+    li.add_argument("--entry", required=True)
+    li.add_argument("--packs", type=Path, default=PACKS)
+    li.add_argument("--notes", type=Path, default=NOTES)
     al = sub.add_parser("alts", help="Auch gute Züge je Karte aus den fertigen Paketen (ohne Lichess)")
     alwho = al.add_mutually_exclusive_group(required=True)
     alwho.add_argument("--entry")
@@ -275,6 +309,13 @@ def main(argv: list[str] | None = None) -> int:
         engine = StockfishEngine(find_stockfish(), CACHE / "alts.sqlite")
         try:
             return run_alts(catalog if args.all else [by_slug[slug]], args.packs, args.out, engine)
+        finally:
+            engine.close()
+    if args.cmd == "linien":
+        CACHE.mkdir(exist_ok=True)
+        engine = StockfishEngine(find_stockfish(), CACHE / "linien.sqlite")
+        try:
+            return run_linien(by_slug[slug], args.packs, args.notes, openings, engine, catalog)
         finally:
             engine.close()
     if args.cmd == "explain":

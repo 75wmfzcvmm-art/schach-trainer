@@ -16,6 +16,7 @@ LEVELS = {
     "queens-gambit-white": (4, 1), "queens-gambit-declined-black": (4, 1), "scotch-game-white": (5, 3),
     "vienna-game-white": (4, 2), "slav-defense-black": (4, 2), "kings-indian-defense-black": (5, 2),
 }
+EXTRA_SOURCE = "zusatz"          # nachgetragene Varianten (data/linien/): frühestens Stufe 2, keine kurzen Linien
 MIN_MISTAKE_OWN_MOVES = 1
 MAX_MISTAKE_OWN_MOVES = 3
 MOVE_SHARE_MIN = 0.03
