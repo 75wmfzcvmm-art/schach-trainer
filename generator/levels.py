@@ -37,6 +37,15 @@ def _level(c: Card, own_moves: int, step: int) -> int:
     return max(level, 2) if c.source == config.EXTRA_SOURCE else level
 
 
+def _trim_first_level(bases: list[Card]) -> None:
+    """Zu viele Karten in Stufe 1: späte Fallen und Kombinationen rücken in Stufe 2, die Linien und eine gewinnbare Falle bleiben."""
+    first = [c for c in bases if c.level == 1]
+    wins = sorted((c for c in first if c.type == "trap_punish"), key=lambda c: (len(c.solution), last_move(c), c.id))
+    movable = sorted((c for c in first if c.type != "line" and c not in wins[:1]), key=lambda c: (last_move(c), c.id), reverse=True)
+    for c in movable[:max(0, len(first) - config.FIRST_LEVEL_MAX)]:
+        c.level = 2
+
+
 def add_levels(pack: dict, openings: list[Opening]) -> dict:
     """Kurze Linien ergänzen und jeder Karte ihre Stufe geben; Eröffnungen ohne Eintrag in LEVELS bleiben gleich."""
     if pack["entry"]["slug"] not in config.LEVELS:
@@ -51,6 +60,7 @@ def add_levels(pack: dict, openings: list[Opening]) -> dict:
     traps = [c for c in bases.values() if c.type == "trap_punish"]
     if traps and all(c.level > 1 for c in traps):
         min(traps, key=lambda c: (len(c.solution), last_move(c), c.id)).level = 1
+    _trim_first_level(list(bases.values()))
     for c in cards:
         if c.base_id:
             c.level = bases[c.base_id].level

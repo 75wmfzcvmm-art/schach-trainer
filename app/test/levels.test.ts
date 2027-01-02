@@ -106,6 +106,15 @@ describe("schon gelernt vor den Stufen", () => {
   });
 });
 
+/** Seit Januar 2027, von Anfang an mit Stufen: Einen Lernstand von vor den Stufen gibt es hier nicht. */
+const NEW_JOURNEYS = new Set([
+  "ruy-lopez-white", "ruy-lopez-black", "kings-gambit-white",
+  "vienna-gambit-white", "catalan-opening-white", "english-opening-white",
+  "kings-indian-attack-white", "petrovs-defense-black", "philidor-defense-black",
+  "pirc-defense-black", "alekhine-defense-black", "nimzo-indian-defense-black",
+  "grunfeld-defense-black", "dutch-defense-black",
+]);
+
 describe("Orte und Stufen", () => {
   test("jede Stufe endet an einem Ort, der letzte liegt bei 95 %", () => {
     expect(levelTargets([18, 34, 62], 6).map(x => [x.at, x.level])).toEqual([[9, 1], [18, 1], [35, 2], [52, 2], [81, 3], [109, 3]]);
@@ -115,7 +124,7 @@ describe("Orte und Stufen", () => {
   test("alle Reisen: drei Stufen, und niemand verliert einen Ort", () => {
     const index = JSON.parse(readFileSync(resolve(process.cwd(), "public/packs/index.json"), "utf8")) as { entries: { slug: string }[] };
     for (const { slug } of index.entries) {
-      // Neue Eröffnungen haben noch keine Landkarte und zeigen Kreise
+      // Eröffnungen ohne Landkarte zeigen Kreise
       if (!existsSync(resolve(process.cwd(), "src/journeys", `${slug}.json`))) continue;
       const places = (JSON.parse(readFileSync(resolve(process.cwd(), "src/journeys", `${slug}.json`), "utf8")) as { places: unknown[] }).places.length;
       const now = pack(slug), s: Settings = { ...S, entries: [slug], types: [...new Set(now.map(c => c.type))] };
@@ -123,6 +132,7 @@ describe("Orte und Stufen", () => {
       expect(first.name, slug).toBe("Grundzüge");
       expect(first.baseIds.length, slug).toBeLessThanOrEqual(25);
       expect(buildSession(NOW, now, new Map(), s).every(c => c.level === 1), slug).toBe(true);
+      if (NEW_JOURNEYS.has(slug)) continue;
       const shortest = Math.min(...now.filter(c => c.type === "line").map(c => c.solution.length));
       const isStart = (c: Card) => c.type === "line" && c.level === 1 && now.some(l => l.type === "line" && l.level !== 1 && l.setupMove === c.setupMove && c.solution.every((m, i) => l.solution[i] === m));
       const before = now.filter(c => !isStart(c)).map(({ level: _, ...c }) => c as Card);

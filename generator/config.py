@@ -30,6 +30,7 @@ LEVELS = {
     "pirc-defense-black": (4, 2),
     "alekhine-defense-black": (4, 2),
 }
+FIRST_LEVEL_MAX = 25            # mehr Karten soll Stufe 1 nicht haben (app/test/levels.test.ts prüft das)
 EXTRA_SOURCE = "zusatz"          # nachgetragene Varianten (data/linien/): frühestens Stufe 2, keine kurzen Linien
 MIN_MISTAKE_OWN_MOVES = 1
 MAX_MISTAKE_OWN_MOVES = 3

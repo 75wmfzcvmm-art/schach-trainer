@@ -5,7 +5,7 @@ Stand: 2026-12-13, Verhältnis zum Weg, Stil und Orte von Tobias freigegeben. En
 ## Idee
 Jede Eröffnung ist eine Reise. Die Landkarte ist am Anfang nur eine blaue Skizze. Mit jeder gelernten Karte fährt deine Schachfigur ein Stück weiter, und wo sie ankommt, wird der Ort farbig. Wer Italienisch gelernt hat, hat sich seine Italienkarte selbst ausgemalt.
 
-## Drei Stufen je Reise (Tobias, 2026-12-29, für alle 16)
+## Drei Stufen je Reise (Tobias, 2026-12-29, für alle)
 Erst kurze Linien, dann dieselben tiefer: Grundzüge, Varianten, Tiefe. Jede Stufe endet an einem Ort. Die nächste öffnet, wenn alle Karten der Stufe gesehen und 80 % zuletzt richtig waren. Bei neuen Linien spielt das Brett den bekannten Anfang vor; beim Wiederholen kommt die ganze Linie. Erreichte Orte bleiben.
 
 Je Stufe: Zahl der Grundkarten, dann die Orte und nach wie vielen Karten sie erreicht sind. Grenzen je Eröffnung: `LEVELS` in `generator/config.py`.
@@ -28,6 +28,20 @@ Je Stufe: Zahl der Grundkarten, dann die Orte und nach wie vielen Karten sie err
 | Italienische Partie (Schwarz) | 21: Neapel 11, Capri 21 | 32: Amalfi 37, Matera 53 | 74: Alberobello 87, Polignano a Mare 121 |
 | Abgelehntes Damengambit (Schwarz) | 16: Eiswald 16 | 17: Frostdorf 33 | 36: Eispalast 66 |
 | Königsindische Verteidigung (Schwarz) | 17: Udaipur 17 | 33: Jodhpur 50 | 34: Jaipur 65, Agra 80 |
+| Spanische Partie (Weiß) | 19: Madrid 19 | 17: Toledo 36 | 17: Sevilla 51 |
+| Spanische Partie (Schwarz) | 16: Córdoba 16 | 14: Ronda 30 | 20: Granada 48 |
+| Königsgambit (Weiß) | 25: Ritterlager 25 | 14: Zugbrücke 39 | 24: Thronsaal 60 |
+| Wiener Gambit (Weiß) | 12: Stephansdom 12 | 10: Graz 22 | 20: Innsbruck 40 |
+| Katalanische Eröffnung (Weiß) | 16: Barcelona 16 | 6: Tossa de Mar 22 | 28: Cadaqués 48 |
+| Englische Eröffnung (Weiß) | 25: Stonehenge 25 | 11: Windsor 36 | 24: Dover 57 |
+| Königsindischer Angriff (Weiß) | 25: Mumbai 25 | 16: Hampi 41 | 13: Kerala 52 |
+| Russische Verteidigung (Schwarz) | 18: Sankt Petersburg 18 | 8: Moskau 26 | 27: Baikalsee 51 |
+| Philidor-Verteidigung (Schwarz) | 20: Dreux 20 | 15: Versailles 35 | 14: Café de la Régence 47 |
+| Pirc-Verteidigung (Schwarz) | 21: Idrija 21 | 16: Burg Predjama 37 | 16: Piran 51 |
+| Aljechin-Verteidigung (Schwarz) | 25: Budapest 25 | 12: Buenos Aires 37 | 16: Lissabon 51 |
+| Nimzowitsch-Indisch (Schwarz) | 25: Riga 25 | 15: Karlsbad 40 | 17: Kopenhagen 55 |
+| Grünfeld-Indisch (Schwarz) | 21: Grünes Feld 21 | 16: Bergsee 37 | 17: Gipfelhütte 52 |
+| Holländische Verteidigung (Schwarz) | 23: Amsterdam 23 | 11: Tulpenfelder 34 | 17: Kinderdijk 49 |
 
 Die Italienkarte ist frei gezeichnet: Venedig liegt in Wirklichkeit am anderen Meer, deine Reihenfolge war wichtiger. Skandinavisch ist die erste Schneelandschaft, im dunklen Modus mit Nordlicht über dem Wasser.
 
@@ -216,3 +230,10 @@ Durch das Land der Könige. Welt: Wüste (warme Sandtöne), Landschaft: Land, Re
 | Jodhpur | 20 Karten | sofort |
 | Jaipur | 35 Karten | 1000 |
 | Agra | 53 Karten | 1200 |
+
+## Die 14 Reisen vom 2027-01-02
+Je drei Orte, einer je Stufe. Daten: `reisen-neu.js`, Bauteile: `orte-neu-bauteile.js`, Bilder: `vorschau/karten-3-*.png` und `karten-4-hell.png`. Zahlen stehen oben in der Tabelle. Freigabe durch Tobias steht aus.
+
+- Reisen mit Namensgeber folgen seinem Leben: Philidor, Aljechin, Nimzowitsch. Bei Pirc beginnt sie in seinem Geburtsort Idrija, Petrow lebte in Sankt Petersburg.
+- Grünfeld spielt mit dem Namen: vom grünen Feld zum Gipfel, der Springer fährt Traktor.
+- Stufe 1 hat höchstens 25 Karten (`FIRST_LEVEL_MAX` in `generator/config.py`): Überzählige späte Fallen und Kombinationen rücken in Stufe 2.

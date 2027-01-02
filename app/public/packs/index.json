@@ -485,7 +485,7 @@
     "key_move": 2
    },
    "generated": "2027-01-02T05:59:06+00:00",
-   "hash": "19ad50fbb0444cb7e35910889d959c48251ab5078941639e77668a8b3e297e95",
+   "hash": "74248d4fcfb7cfff427d73eac265dc0f18fd1924878b08f3f9f97f9436aa2a3c",
    "moves": [
     "g1f3",
     "d7d5",
@@ -504,7 +504,7 @@
     "trap_avoid": 2
    },
    "generated": "2027-01-02T06:01:03+00:00",
-   "hash": "93d4abdae0e50196bd6da95baf9f3e346239a89622680885e461a625bace767a",
+   "hash": "773cbfac584faf7109dfa954b25b300d64f5e6f2ba1082552014ca414f521013",
    "moves": [
     "d2d4",
     "g8f6",
