@@ -1,6 +1,7 @@
 # Gleich gute Züge und offene Punkte
 
 Gesammelt beim Prüfen mit Stockfish 19 (Tiefe 16 bis 20, Werte aus Sicht der lernenden Seite). Kein Kartenzug wurde geändert.
+Die vollständige, neu gerechnete Liste der schwächeren Kartenzüge steht in `zuege-zur-entscheidung.md`.
 Die Kennung ist die Karten-ID im Paket. Für Eröffnungen ohne Abschnitt wurde keine Liste geführt.
 
 ## caro-kann-defense-black
