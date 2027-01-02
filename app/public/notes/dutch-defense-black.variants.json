@@ -1,0 +1,538 @@
+{
+  "slug": "dutch-defense-black",
+  "variants": [
+    {
+      "id": "leningrad-g3",
+      "name": "Weiß stellt den Läufer nach g2",
+      "match": [
+        [
+          "d2d4",
+          "f7f5",
+          "c2c4",
+          "g8f6",
+          "g2g3"
+        ],
+        [
+          "d2d4",
+          "f7f5",
+          "g1f3",
+          "g8f6",
+          "g2g3"
+        ],
+        [
+          "d2d4",
+          "f7f5",
+          "g2g3"
+        ]
+      ],
+      "worum": "Beide Läufer stehen auf den langen Diagonalen. Du bereitest den Vorstoß e5 vor.",
+      "ziel": "Spiel g6, Lg7, 0-0, d6 und De8. Dann e5.",
+      "gegner": "Weiß will mit d5 deinen Vorstoß verhindern.",
+      "falle": "Spielt Weiß d5, spring nach a6 und c5. Erzwing e5 dann nicht."
+    },
+    {
+      "id": "c4-sc3",
+      "name": "Weiß baut sich mit c4 und Sc3 auf",
+      "match": [
+        [
+          "d2d4",
+          "f7f5",
+          "c2c4",
+          "g8f6",
+          "b1c3"
+        ]
+      ],
+      "worum": "Dein Aufbau bleibt gleich. Der Springer c6 hilft beim Vorstoß e5.",
+      "ziel": "Spiel g6, Lg7, 0-0, d6, Sc6 und e5.",
+      "gegner": "Weiß will Platz in der Mitte und am Damenflügel.",
+      "falle": "Kommt d5, geh mit dem Springer in die Mitte nach e5."
+    },
+    {
+      "id": "sf3-ruhig",
+      "name": "Weiß spielt Sf3 mit Lg5 oder e3",
+      "match": [
+        [
+          "d2d4",
+          "f7f5",
+          "g1f3",
+          "g8f6",
+          "c1g5"
+        ],
+        [
+          "d2d4",
+          "f7f5",
+          "g1f3",
+          "g8f6",
+          "e2e3"
+        ],
+        [
+          "d2d4",
+          "f7f5",
+          "e2e3"
+        ]
+      ],
+      "worum": "Weiß baut ruhig auf. Du spielst g6, Lg7 und e5.",
+      "ziel": "Spiel g6, Lg7, 0-0, d6 und e5.",
+      "gegner": "Weiß will den Läufer auf d3 und das Feld e4.",
+      "falle": "Nach Lxf6 schlag mit dem e-Bauern. So öffnest du deinen Läufer f8."
+    },
+    {
+      "id": "sc3-gegen-e4",
+      "name": "Weiß will mit Sc3 e4 spielen",
+      "match": [
+        [
+          "d2d4",
+          "f7f5",
+          "b1c3"
+        ],
+        [
+          "d2d4",
+          "f7f5",
+          "g1f3",
+          "g8f6",
+          "b1c3"
+        ],
+        [
+          "d2d4",
+          "f7f5",
+          "c1f4",
+          "g8f6",
+          "b1c3"
+        ]
+      ],
+      "worum": "Hier passt g6 nicht so gut. Du hältst e4 mit d5 fest.",
+      "ziel": "Spiel d5, e6, Le7 oder Ld6 und 0-0. Der Springer geht nach e4.",
+      "gegner": "Weiß will die Mitte mit e4 öffnen.",
+      "falle": "Lass e4 nicht zu: Deine Stellung wäre dann zu offen."
+    },
+    {
+      "id": "laeufer-frueh",
+      "name": "Weiß spielt früh Lg5 oder Lf4",
+      "match": [
+        [
+          "d2d4",
+          "f7f5",
+          "c1g5"
+        ],
+        [
+          "d2d4",
+          "f7f5",
+          "c1f4",
+          "g8f6",
+          "e2e3"
+        ]
+      ],
+      "worum": "Gegen Lg5 spielst du g6, damit e7 frei bleibt. Danach läuft dein normaler Aufbau.",
+      "ziel": "Spiel g6, Lg7, Sf6, 0-0 und d6.",
+      "gegner": "Weiß will deinen Springer f6 tauschen oder fesseln.",
+      "falle": "Steht der Läufer auf f4, greift e5 ihn mit an."
+    },
+    {
+      "id": "staunton",
+      "name": "Weiß opfert mit e4",
+      "match": [
+        [
+          "d2d4",
+          "f7f5",
+          "e2e4"
+        ]
+      ],
+      "worum": "Nimm den Bauern. Weiß bekommt Linien, du entwickelst dich schnell und gibst den Bauern notfalls zurück.",
+      "ziel": "Spiel fxe4 und Sf6. Gegen f3 spiel d5, gegen Lg5 spiel g6.",
+      "gegner": "Weiß will deinen offenen König angreifen.",
+      "falle": "Kommt die Dame mit Schach nach h5, antworte g6 und dann Sf6."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "d2d4",
+        "f7f5"
+      ],
+      "zweige": [
+        {
+          "zug": "c2c4",
+          "san": "2.c4",
+          "variante": "c4-sc3"
+        },
+        {
+          "zug": "g1f3",
+          "san": "2.Sf3",
+          "variante": "sf3-ruhig"
+        },
+        {
+          "zug": "g2g3",
+          "san": "2.g3",
+          "variante": "leningrad-g3"
+        },
+        {
+          "zug": "b1c3",
+          "san": "2.Sc3",
+          "variante": "sc3-gegen-e4"
+        },
+        {
+          "zug": "c1g5",
+          "san": "2.Lg5",
+          "variante": "laeufer-frueh"
+        },
+        {
+          "zug": "c1f4",
+          "san": "2.Lf4",
+          "variante": "laeufer-frueh"
+        },
+        {
+          "zug": "e2e4",
+          "san": "2.e4",
+          "variante": "staunton"
+        },
+        {
+          "zug": "e2e3",
+          "san": "2.e3",
+          "variante": "sf3-ruhig"
+        }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "de8",
+      "titel": "Die Dame stützt e5",
+      "merksatz": "Bereite deinen wichtigsten Vorstoß gut vor.",
+      "text": "Auf e8 steht die Dame hinter dem e-Bauern.",
+      "zuege": [
+        "d2d4",
+        "f7f5",
+        "c2c4",
+        "g8f6",
+        "g2g3",
+        "g7g6",
+        "f1g2",
+        "f8g7",
+        "g1f3",
+        "e8g8",
+        "e1g1",
+        "d7d6",
+        "b1c3"
+      ],
+      "pfeile": [
+        "d8e8"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "leningrad-g3"
+      ]
+    },
+    {
+      "id": "e5-vorstoss",
+      "titel": "Der Vorstoß e5",
+      "merksatz": "Ist e5 vorbereitet, spiel ihn.",
+      "text": "Bauern auf e5 und f5 geben dir Platz.",
+      "zuege": [
+        "d2d4",
+        "f7f5",
+        "c2c4",
+        "g8f6",
+        "g2g3",
+        "g7g6",
+        "f1g2",
+        "f8g7",
+        "g1f3",
+        "e8g8",
+        "e1g1",
+        "d7d6",
+        "b1c3",
+        "d8e8",
+        "b2b3"
+      ],
+      "pfeile": [
+        "e7e5"
+      ],
+      "ringe": [
+        "e5",
+        "f5"
+      ],
+      "varianten": [
+        "leningrad-g3"
+      ]
+    },
+    {
+      "id": "sa6-c5",
+      "titel": "Der Springer nach c5",
+      "merksatz": "Nimmt Weiß dir e5, nutz ein anderes Feld.",
+      "text": "Nach d5 ist c5 frei für deinen Springer.",
+      "zuege": [
+        "d2d4",
+        "f7f5",
+        "c2c4",
+        "g8f6",
+        "g2g3",
+        "g7g6",
+        "f1g2",
+        "f8g7",
+        "g1f3",
+        "e8g8",
+        "e1g1",
+        "d7d6",
+        "b1c3",
+        "d8e8",
+        "d4d5"
+      ],
+      "pfeile": [
+        "b8a6"
+      ],
+      "ringe": [
+        "c5"
+      ],
+      "varianten": [
+        "leningrad-g3"
+      ]
+    },
+    {
+      "id": "sc6-e5",
+      "titel": "Mit Sc6 und e5",
+      "merksatz": "Greif d4 mit mehreren Figuren an.",
+      "text": "Springer, Läufer und Bauer treffen d4.",
+      "zuege": [
+        "d2d4",
+        "f7f5",
+        "c2c4",
+        "g8f6",
+        "b1c3",
+        "g7g6",
+        "c1g5",
+        "f8g7",
+        "e2e3",
+        "e8g8",
+        "g1f3",
+        "d7d6",
+        "f1e2",
+        "b8c6",
+        "e1g1"
+      ],
+      "pfeile": [
+        "e7e5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "c4-sc3",
+        "laeufer-frueh"
+      ]
+    },
+    {
+      "id": "se5-sprung",
+      "titel": "Nach vorn statt zurück",
+      "merksatz": "Wird dein Springer vertrieben, geh nach vorn.",
+      "text": "Auf e5 steht er stark in der Mitte.",
+      "zuege": [
+        "d2d4",
+        "f7f5",
+        "c2c4",
+        "g8f6",
+        "b1c3",
+        "g7g6",
+        "g1f3",
+        "f8g7",
+        "e2e3",
+        "e8g8",
+        "f1e2",
+        "d7d6",
+        "e1g1",
+        "b8c6",
+        "d4d5"
+      ],
+      "pfeile": [
+        "c6e5"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "c4-sc3"
+      ]
+    },
+    {
+      "id": "e5-gabel",
+      "titel": "e5 droht e4",
+      "merksatz": "Ein Bauer, der zwei Figuren bedroht, ist stark.",
+      "text": "Nach e5 droht e4 gegen Springer und Läufer.",
+      "zuege": [
+        "d2d4",
+        "f7f5",
+        "g1f3",
+        "g8f6",
+        "c1g5",
+        "g7g6",
+        "b1d2",
+        "f8g7",
+        "e2e3",
+        "e8g8",
+        "f1d3",
+        "d7d6",
+        "e1g1",
+        "b8c6",
+        "c2c3"
+      ],
+      "pfeile": [
+        "e7e5"
+      ],
+      "ringe": [
+        "e4",
+        "d3",
+        "f3"
+      ],
+      "varianten": [
+        "sf3-ruhig"
+      ]
+    },
+    {
+      "id": "exf6",
+      "titel": "Mit dem e-Bauern schlagen",
+      "merksatz": "Schlag so, dass deine Figuren frei werden.",
+      "text": "Der Läufer f8 und die Dame bekommen Linien.",
+      "zuege": [
+        "d2d4",
+        "f7f5",
+        "g1f3",
+        "g8f6",
+        "c1g5",
+        "g7g6",
+        "g5f6"
+      ],
+      "pfeile": [
+        "e7f6"
+      ],
+      "ringe": [
+        "f8"
+      ],
+      "varianten": [
+        "sf3-ruhig"
+      ]
+    },
+    {
+      "id": "se4",
+      "titel": "Der Springer auf e4",
+      "merksatz": "Das Feld e4 gehört deinem Springer.",
+      "text": "Bauer d5 und Bauer f5 halten ihn dort.",
+      "zuege": [
+        "d2d4",
+        "f7f5",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "d7d5",
+        "e2e3",
+        "e7e6",
+        "f1d3",
+        "f8e7",
+        "g1f3",
+        "e8g8",
+        "c3e2"
+      ],
+      "pfeile": [
+        "f6e4"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "sc3-gegen-e4"
+      ]
+    },
+    {
+      "id": "d5-sperre",
+      "titel": "Den Vorstoß verhindern",
+      "merksatz": "Will Weiß e4, halte das Feld fest.",
+      "text": "Mit d5 bewachst du e4 doppelt.",
+      "zuege": [
+        "d2d4",
+        "f7f5",
+        "b1c3",
+        "g8f6",
+        "c1g5"
+      ],
+      "pfeile": [
+        "d7d5"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "sc3-gegen-e4"
+      ]
+    },
+    {
+      "id": "g6-lg5",
+      "titel": "Den Bauern e7 frei halten",
+      "merksatz": "Greift ein Läufer e7 an, stell dich anders auf.",
+      "text": "Nach g6 kommt dein Läufer nach g7.",
+      "zuege": [
+        "d2d4",
+        "f7f5",
+        "c1g5"
+      ],
+      "pfeile": [
+        "g7g6"
+      ],
+      "ringe": [
+        "g7",
+        "e7"
+      ],
+      "varianten": [
+        "laeufer-frueh"
+      ]
+    },
+    {
+      "id": "staunton-d5",
+      "titel": "Den Bauern zurückgeben",
+      "merksatz": "Gib einen Bauern für gute Entwicklung zurück.",
+      "text": "Mit d5 stützt du e4 und öffnest den Läufer c8.",
+      "zuege": [
+        "d2d4",
+        "f7f5",
+        "e2e4",
+        "f5e4",
+        "b1c3",
+        "g8f6",
+        "f2f3"
+      ],
+      "pfeile": [
+        "d7d5"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "staunton"
+      ]
+    },
+    {
+      "id": "staunton-sf6",
+      "titel": "Die Dame jagen",
+      "merksatz": "Entwickle dich mit Angriff auf die Dame.",
+      "text": "Der Springer f6 schließt die Diagonale zum Turm h8.",
+      "zuege": [
+        "d2d4",
+        "f7f5",
+        "e2e4",
+        "f5e4",
+        "d1h5",
+        "g7g6",
+        "h5e5"
+      ],
+      "pfeile": [
+        "g8f6"
+      ],
+      "ringe": [
+        "h8",
+        "e5"
+      ],
+      "varianten": [
+        "staunton"
+      ]
+    }
+  ]
+}

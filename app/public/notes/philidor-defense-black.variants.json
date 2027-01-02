@@ -1,0 +1,618 @@
+{
+  "slug": "philidor-defense-black",
+  "variants": [
+    {
+      "id": "lc4-aufbau",
+      "name": "Weiß entwickelt Lc4 gegen f7",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "b1c3",
+          "b8d7",
+          "f1c4"
+        ]
+      ],
+      "worum": "Weiß zielt auf f7. Deine Stellung hält, wenn du Le7 und 0-0 spielst.",
+      "ziel": "Spiel Le7, 0-0, c6 und b6 mit Lb7.",
+      "gegner": "Weiß will auf f7 opfern oder dich einengen.",
+      "falle": "Opfert Weiß auf f7, nimm und geh mit dem König nach g8, nicht nach e8."
+    },
+    {
+      "id": "andere-aufbauten",
+      "name": "Weiß spielt Le2, Le3, Lg5 oder g4",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "b1c3",
+          "b8d7",
+          "f1e2"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "b1c3",
+          "b8d7",
+          "c1e3"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "b1c3",
+          "b8d7",
+          "c1g5"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "b1c3",
+          "b8d7",
+          "g2g4"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "b1c3",
+          "b8d7"
+        ]
+      ],
+      "worum": "Dein Aufbau bleibt gleich. Nur gegen g4 nimmst du den Bauern.",
+      "ziel": "Spiel Le7, 0-0 und c6. Rochiert Weiß lang, lauf mit dem b-Bauern.",
+      "gegner": "Weiß will Platz und einen Angriff am Königsflügel.",
+      "falle": "Nach g4 nimm den Bauern und geh mit dem Springer ruhig zurück."
+    },
+    {
+      "id": "tausch-e5",
+      "name": "Weiß tauscht auf e5",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "d4e5"
+        ]
+      ],
+      "worum": "Du schlägst auf e4 statt auf e5. So bleibt das Material gleich.",
+      "ziel": "Spiel Sxe4, weich der Dame mit Sc5 aus und entwickle dich schnell.",
+      "gegner": "Weiß will deinen Springer e4 jagen.",
+      "falle": "Schlag nicht mit d6 auf e5: Nach dem Damentausch fehlt dir ein Bauer."
+    },
+    {
+      "id": "ruhig-d4",
+      "name": "Weiß deckt e4 mit anderen Figuren",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "c1g5"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "f1d3"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "b1d2"
+        ]
+      ],
+      "worum": "Weiß spielt d4, aber nicht Sc3. Le7 und 0-0 passen immer.",
+      "ziel": "Gegen Lg5 zuerst Le7, gegen Ld3 Sbd7. Nach Sbd2 tausch auf d4.",
+      "gegner": "Weiß will d4 festhalten.",
+      "falle": "Steht der Läufer auf g5, prüf nach Le7 den Zug Sxe4."
+    },
+    {
+      "id": "lc4-frueh",
+      "name": "Weiß spielt sofort Lc4",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "f1c4"
+        ]
+      ],
+      "worum": "Du nimmst mit Le7 dem Springer f3 das Feld g5.",
+      "ziel": "Spiel Le7, Sf6, 0-0 und c6.",
+      "gegner": "Weiß will früh auf f7 losgehen.",
+      "falle": "Springt Weiß trotzdem nach g5, nimm den Springer sofort."
+    },
+    {
+      "id": "ruhige-zuege",
+      "name": "Weiß spielt ruhig",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "b1c3"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "f1b5"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "h2h3"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "d2d3"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "d7d6",
+          "c2c3"
+        ]
+      ],
+      "worum": "Du bekommst deine Aufstellung ohne Probleme.",
+      "ziel": "Spiel Sf6, Le7, 0-0 und c6. Danach bereitest du d5 vor.",
+      "gegner": "Weiß will langsam aufbauen.",
+      "falle": "Hab Geduld mit d5: Erst wenn c6 und die Rochade stehen, öffnest du."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "d7d6"
+      ],
+      "zweige": [
+        {
+          "zug": "d2d4",
+          "san": "3.d4",
+          "variante": "lc4-aufbau"
+        },
+        {
+          "zug": "f1c4",
+          "san": "3.Lc4",
+          "variante": "lc4-frueh"
+        },
+        {
+          "zug": "b1c3",
+          "san": "3.Sc3",
+          "variante": "ruhige-zuege"
+        },
+        {
+          "zug": "f1b5",
+          "san": "3.Lb5+",
+          "variante": "ruhige-zuege"
+        },
+        {
+          "zug": "h2h3",
+          "san": "3.h3",
+          "variante": "ruhige-zuege"
+        },
+        {
+          "zug": "d2d3",
+          "san": "3.d3",
+          "variante": "ruhige-zuege"
+        },
+        {
+          "zug": "c2c3",
+          "san": "3.c3",
+          "variante": "ruhige-zuege"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "g8f6"
+      ],
+      "zweige": [
+        {
+          "zug": "b1c3",
+          "san": "4.Sc3",
+          "variante": "lc4-aufbau"
+        },
+        {
+          "zug": "d4e5",
+          "san": "4.dxe5",
+          "variante": "tausch-e5"
+        },
+        {
+          "zug": "c1g5",
+          "san": "4.Lg5",
+          "variante": "ruhig-d4"
+        },
+        {
+          "zug": "f1d3",
+          "san": "4.Ld3",
+          "variante": "ruhig-d4"
+        },
+        {
+          "zug": "b1d2",
+          "san": "4.Sbd2",
+          "variante": "ruhig-d4"
+        }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "b6-lb7",
+      "titel": "Der Läufer nach b7",
+      "merksatz": "Hast du wenig Platz, such dem Läufer eine lange Diagonale.",
+      "text": "Nach b6 drückt er von b7 auf e4.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "b1c3",
+        "b8d7",
+        "f1c4",
+        "f8e7",
+        "e1g1",
+        "e8g8",
+        "f1e1",
+        "c7c6",
+        "a2a4"
+      ],
+      "pfeile": [
+        "b7b6"
+      ],
+      "ringe": [
+        "b7",
+        "e4"
+      ],
+      "varianten": [
+        "lc4-aufbau"
+      ]
+    },
+    {
+      "id": "c6-wache",
+      "titel": "Der Bauer bewacht d5",
+      "merksatz": "Nimm den weißen Figuren das beste Feld.",
+      "text": "Auf c6 bewacht er d5, und die Dame bekommt c7.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "b1c3",
+        "b8d7",
+        "f1c4",
+        "f8e7",
+        "e1g1",
+        "e8g8",
+        "f1e1"
+      ],
+      "pfeile": [
+        "c7c6"
+      ],
+      "ringe": [
+        "d5",
+        "c7"
+      ],
+      "varianten": [
+        "lc4-aufbau"
+      ]
+    },
+    {
+      "id": "lang-rochiert",
+      "titel": "Sturm am Damenflügel",
+      "merksatz": "Rochiert Weiß lang, lauf mit den Bauern los.",
+      "text": "Nach c6 kommt b5 gegen den weißen König.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "b1c3",
+        "b8d7",
+        "c1e3",
+        "f8e7",
+        "d1d2",
+        "e8g8",
+        "e1c1"
+      ],
+      "pfeile": [
+        "c7c6"
+      ],
+      "ringe": [
+        "b5",
+        "c1"
+      ],
+      "varianten": [
+        "andere-aufbauten"
+      ]
+    },
+    {
+      "id": "g4-nehmen",
+      "titel": "Nimm und geh zurück",
+      "merksatz": "Nimm einen Bauern, wenn dein Springer sicher zurückkommt.",
+      "text": "Der Turm g1 greift an, aber f6 ist frei.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "b1c3",
+        "b8d7",
+        "g2g4"
+      ],
+      "pfeile": [
+        "f6g4"
+      ],
+      "ringe": [
+        "g4",
+        "f6"
+      ],
+      "varianten": [
+        "andere-aufbauten"
+      ]
+    },
+    {
+      "id": "sxe4",
+      "titel": "Der Gegenschlag",
+      "merksatz": "Nimmt Weiß auf e5, nimm auf e4.",
+      "text": "So bleibt das Material gleich.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "d4e5"
+      ],
+      "pfeile": [
+        "f6e4"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "tausch-e5"
+      ]
+    },
+    {
+      "id": "tausch-hilft",
+      "titel": "Tausch entlastet",
+      "merksatz": "Stehst du enger, hilft dir jeder Tausch.",
+      "text": "Nach dem Tausch entwickelst du Le7 und rochierst.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "d4e5",
+        "f6e4",
+        "b1d2"
+      ],
+      "pfeile": [
+        "e4d2"
+      ],
+      "ringe": [
+        "d2"
+      ],
+      "varianten": [
+        "tausch-e5"
+      ]
+    },
+    {
+      "id": "sbd7",
+      "titel": "Doppelt gedeckt",
+      "merksatz": "Deck deinen Mittelbauern mit einer Figur dahinter.",
+      "text": "Der Springer d7 stützt e5 und lässt f6 frei.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "f1d3"
+      ],
+      "pfeile": [
+        "b8d7"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "ruhig-d4"
+      ]
+    },
+    {
+      "id": "le7-entfesseln",
+      "titel": "Die Fesselung lösen",
+      "merksatz": "Gegen Lg5 hilft fast immer Le7.",
+      "text": "Danach darf der Springer f6 wieder ziehen.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "c1g5"
+      ],
+      "pfeile": [
+        "f8e7"
+      ],
+      "ringe": [
+        "f6",
+        "g5"
+      ],
+      "varianten": [
+        "ruhig-d4"
+      ]
+    },
+    {
+      "id": "le7-g5",
+      "titel": "Das Feld g5 bewachen",
+      "merksatz": "Zielt Weiß auf f7, nimm dem Springer g5 weg.",
+      "text": "Der Läufer e7 bewacht g5.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "d7d6",
+        "f1c4"
+      ],
+      "pfeile": [
+        "f8e7"
+      ],
+      "ringe": [
+        "g5",
+        "f7"
+      ],
+      "varianten": [
+        "lc4-frueh"
+      ]
+    },
+    {
+      "id": "te8-druck",
+      "titel": "Druck auf e4",
+      "merksatz": "Öffnet sich die e-Linie, stell den Turm darauf.",
+      "text": "Nach Lf8 greift er von e8 aus e4 an.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "d7d6",
+        "f1c4",
+        "f8e7",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "g8f6",
+        "b1c3",
+        "e8g8",
+        "e1g1"
+      ],
+      "pfeile": [
+        "f8e8"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "lc4-frueh"
+      ]
+    },
+    {
+      "id": "c6-ruhig",
+      "titel": "d5 vorbereiten",
+      "merksatz": "Spielt Weiß ruhig, bereite d5 vor.",
+      "text": "Der Bauer c6 stützt den Vorstoß.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "d7d6",
+        "b1c3",
+        "g8f6",
+        "f1c4",
+        "f8e7",
+        "d2d3",
+        "e8g8",
+        "e1g1"
+      ],
+      "pfeile": [
+        "c7c6"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "ruhige-zuege"
+      ]
+    },
+    {
+      "id": "c6-schach",
+      "titel": "Schach mit Gewinn",
+      "merksatz": "Halte ein Schach mit einem Bauern auf, der angreift.",
+      "text": "Auf c6 jagt er den Läufer b5.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "d7d6",
+        "f1b5"
+      ],
+      "pfeile": [
+        "c7c6"
+      ],
+      "ringe": [
+        "b5"
+      ],
+      "varianten": [
+        "ruhige-zuege"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,512 @@
+{
+ "a6008205438e": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.cxd5! Schlägt der Springer zurück, greift dein Läufer von g2 ihn gleich an."
+  },
+  "mixup": "Nach 3…Lb4 spielst du stattdessen 4.Lg2.",
+  "tip": "Schlägt Schwarz auf d5 zurück, kommt dein Läufer g2 mit Angriff."
+ },
+ "d5cf976f4d3a": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.Lg2! Der Läufer schaut über die lange Diagonale bis b7 und bewacht die Mitte."
+  },
+  "mixup": "Nach 3…d5 spielst du stattdessen 4.cxd5.",
+  "tip": "Dein Aufbau bleibt fast immer gleich: Sc3, g3, Lg2, Sf3, 0-0."
+ },
+ "6eaf148e6404": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.Lg2! Der Läufer schaut über die lange Diagonale bis b7 und bewacht die Mitte."
+  },
+  "mixup": "Nach 3…d5 spielst du stattdessen 4.cxd5.",
+  "tip": "Dein Aufbau bleibt fast immer gleich: Sc3, g3, Lg2, Sf3, 0-0."
+ },
+ "889ebf297805": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.Lg2! Der Läufer schaut über die lange Diagonale bis b7 und bewacht die Mitte."
+  },
+  "mixup": "Nach 3…d5 spielst du stattdessen 4.cxd5.",
+  "tip": "Dein Aufbau bleibt fast immer gleich: Sc3, g3, Lg2, Sf3, 0-0."
+ },
+ "31a16f1db354": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.Lg2! Der Läufer schaut über die lange Diagonale bis b7 und bewacht die Mitte."
+  },
+  "mixup": "Nach 3…d5 spielst du stattdessen 4.cxd5.",
+  "tip": "Dein Aufbau bleibt fast immer gleich: Sc3, g3, Lg2, Sf3, 0-0."
+ },
+ "58b72db16336": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.Lg2! Der Läufer schaut über die lange Diagonale bis b7 und bewacht die Mitte."
+  },
+  "mixup": "Nach 3…d5 spielst du stattdessen 4.cxd5.",
+  "tip": "Dein Aufbau bleibt fast immer gleich: Sc3, g3, Lg2, Sf3, 0-0."
+ },
+ "175061fe1f89": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.Lg2! Der Läufer schaut über die lange Diagonale bis b7 und bewacht die Mitte."
+  },
+  "mixup": "Nach 3…d5 spielst du stattdessen 4.cxd5.",
+  "tip": "Dein Aufbau bleibt fast immer gleich: Sc3, g3, Lg2, Sf3, 0-0."
+ },
+ "7e52fe77fe61": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.Lg2! Der Läufer schaut über die lange Diagonale und bewacht die Felder d5 und e4."
+  },
+  "mixup": "Nach 2…Sf6 3.g3 d5 spielst du dagegen 4.cxd5.",
+  "tip": "Dein Aufbau bleibt fast immer gleich: Sc3, g3, Lg2, Sf3, 0-0."
+ },
+ "5bed80f26cdf": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.Lg2! Der Läufer schaut über die lange Diagonale und bewacht die Felder d5 und e4."
+  },
+  "mixup": "Nach 3…e5 spielst du auch 4.Lg2.",
+  "tip": "Dein Aufbau bleibt fast immer gleich: Sc3, g3, Lg2, Sf3, 0-0."
+ },
+ "f2cc724ecb6f": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.Lg2! Der Läufer schaut über die lange Diagonale und bewacht die Felder d5 und e4."
+  },
+  "mixup": "Nach 3…g6 spielst du auch 4.Lg2.",
+  "tip": "Dein Aufbau bleibt fast immer gleich: Sc3, g3, Lg2, Sf3, 0-0."
+ },
+ "3adeef0d73d3": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.Lg2! Der Läufer schaut über die lange Diagonale und bewacht die Felder d5 und e4."
+  },
+  "mixup": "Nach 2…d5 spielst du stattdessen 3.cxd5.",
+  "tip": "Dein Aufbau bleibt fast immer gleich: Sc3, g3, Lg2, Sf3, 0-0."
+ },
+ "d09427ebd087": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.Lg2! Der Läufer schaut über die lange Diagonale und bewacht die Felder d5 und e4."
+  },
+  "mixup": "Nach 2…d5 spielst du stattdessen 3.cxd5.",
+  "tip": "Dein Aufbau bleibt fast immer gleich: Sc3, g3, Lg2, Sf3, 0-0."
+ },
+ "e8f73938442e": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.Lg2! Der Läufer schaut über die lange Diagonale und bewacht die Felder d5 und e4."
+  },
+  "tip": "Dein Aufbau bleibt fast immer gleich: Sc3, g3, Lg2, Sf3, 0-0."
+ },
+ "a2e0943cf6cd": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.bxc3! Schlag mit dem b-Bauern zur Mitte hin. Danach stützt c3 deinen Vorstoß d4."
+  },
+  "mixup": "Nach 2…Sf6 3.g3 Lb4 spielst du dagegen 4.Lg2.",
+  "tip": "Schlag mit dem Bauern zur Mitte hin."
+ },
+ "fa6140f47735": {
+  "move": "c2c4",
+  "parts": {
+   "gain": "Du hast beide Läufer und eine feste Mitte.",
+   "why": "4.bxc3! Schlag mit dem b-Bauern zur Mitte hin. Danach stützt c3 deinen Vorstoß d4."
+  },
+  "mixup": "Nach 2…Sf6 3.g3 Lb4 spielst du dagegen 4.Lg2.",
+  "tip": "Schlag mit dem Bauern zur Mitte hin."
+ },
+ "0ae4a4d509e5": {
+  "move": "c2c4",
+  "parts": {
+   "why": "3.Sf3! Schwarz will d5 spielen. Du greifst sofort e5 an und störst ihn dabei."
+  },
+  "mixup": "Nach 2…Sc6 spielst du stattdessen 3.g3.",
+  "tip": "Will der Gegner seine Mitte bauen, greif sie vorher an."
+ },
+ "fbf9e6720b7c": {
+  "move": "c2c4",
+  "parts": {
+   "gain": "Mit 4.d4 nimmst du dir die Mitte, und Schwarz steht eng.",
+   "why": "3.Sf3! Schwarz will d5 spielen. Du greifst sofort e5 an und störst ihn dabei."
+  },
+  "mixup": "Nach 2…Sc6 spielst du stattdessen 3.g3.",
+  "tip": "Will der Gegner seine Mitte bauen, greif sie vorher an."
+ },
+ "c5f82725e2d3": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.cxd5! Du tauschst und bekommst den Bauern d5 als Ziel für deinen Läufer."
+  },
+  "mixup": "Nach 3…Lb4 spielst du stattdessen 4.Lg2.",
+  "tip": "Steht ein schwarzer Bauer auf d5, drück mit Läufer g2 auf ihn."
+ },
+ "9018d5505eff": {
+  "move": "c2c4",
+  "parts": {
+   "why": "5.d4! Du hältst den Bauern d5 fest, damit dein Läufer g2 ihn belagern kann.",
+   "gain": "Dein König steht sicher, und du hast einen klaren Plan am Damenflügel."
+  },
+  "mixup": "Nach 3…Lb4 spielst du stattdessen 4.Lg2.",
+  "tip": "Steht ein schwarzer Bauer auf d5, drück mit Läufer g2 auf ihn."
+ },
+ "43664db48fca": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.g3! Der Springer d5 steht im Visier: Dein Läufer greift ihn gleich von g2 an."
+  },
+  "mixup": "Nach 2…e5 spielst du stattdessen 3.g3.",
+  "tip": "Schlägt Schwarz auf d5 zurück, kommt dein Läufer g2 mit Angriff."
+ },
+ "18dbc3aec7bb": {
+  "move": "c2c4",
+  "parts": {
+   "why": "6.bxc3! Du schlägst zur Mitte hin, und die b-Linie öffnet sich für deinen Turm.",
+   "gain": "Turm b1 und Läufer g2 drücken beide auf b7."
+  },
+  "mixup": "Nach 2…e5 spielst du stattdessen 3.g3.",
+  "tip": "Schlägt Schwarz auf d5 zurück, kommt dein Läufer g2 mit Angriff."
+ },
+ "49d90ad05bad": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.cxd5! Schlägt der Springer zurück, greift dein Läufer von g2 ihn gleich an."
+  },
+  "mixup": "Nach 2…d5 spielst du stattdessen 3.cxd5.",
+  "tip": "Schlägt Schwarz auf d5 zurück, kommt dein Läufer g2 mit Angriff."
+ },
+ "b9554519e3e2": {
+  "move": "c2c4",
+  "parts": {
+   "why": "5.Lg2! Der Läufer greift den Springer d5 an, und der muss noch einmal ziehen.",
+   "gain": "Du rochierst schnell und greifst später mit b4 am Damenflügel an."
+  },
+  "mixup": "Nach 2…d5 spielst du stattdessen 3.cxd5.",
+  "tip": "Schlägt Schwarz auf d5 zurück, kommt dein Läufer g2 mit Angriff."
+ },
+ "323fd0a037cc": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.d4! Du hältst den Bauern d5 fest und gibst dem Läufer c1 freie Bahn."
+  },
+  "mixup": "Nach 2…c5 spielst du stattdessen 3.g3.",
+  "tip": "Nach dem Tausch auf d5 nimm dir mit d4 die Mitte."
+ },
+ "2e520e85eab1": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.d4! Du hältst den Bauern d5 fest und gibst dem Läufer c1 freie Bahn.",
+   "gain": "Danach stellst du den Läufer nach g2 und rochierst."
+  },
+  "mixup": "Nach 2…c5 spielst du stattdessen 3.g3.",
+  "tip": "Nach dem Tausch auf d5 nimm dir mit d4 die Mitte."
+ },
+ "87e96e79a2a8": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.cxd5! Nach 4…exd5 wird der Bauer d5 zum Ziel für deinen Läufer."
+  },
+  "mixup": "Nach 2…d5 spielst du stattdessen 3.cxd5.",
+  "tip": "Steht ein schwarzer Bauer auf d5, drück mit Läufer g2 auf ihn."
+ },
+ "751f270228d5": {
+  "move": "c2c4",
+  "parts": {
+   "why": "5.d4! Du greifst c5 an. Tauscht Schwarz, steht sein Bauer d5 allein.",
+   "gain": "Läufer g2 und Springer c3 zielen beide auf d5."
+  },
+  "mixup": "Nach 2…d5 spielst du stattdessen 3.cxd5.",
+  "tip": "Steht ein schwarzer Bauer auf d5, drück mit Läufer g2 auf ihn."
+ },
+ "93e26c470606": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.d4! Die Stellung ist ausgeglichen. Du bist am Zug und entwickelst dich zuerst."
+  },
+  "tip": "Nach dem Tausch auf d5 nimm dir mit d4 die Mitte."
+ },
+ "bed6e19cf58c": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.d4! Die Stellung ist ausgeglichen. Du bist am Zug und entwickelst dich zuerst.",
+   "gain": "Dein Läufer g2 drückt auf den Bauern d5."
+  },
+  "tip": "Nach dem Tausch auf d5 nimm dir mit d4 die Mitte."
+ },
+ "4ac4fc9e0d78": {
+  "move": "c2c4",
+  "parts": {
+   "why": "3.Sc3! Der Springer greift die Dame d5 an, und sie muss noch einmal ziehen."
+  },
+  "mixup": "Nach 2…Sf6 spielst du auch 3.Sc3.",
+  "tip": "Kommt die schwarze Dame früh heraus, entwickle dich mit Angriff auf sie."
+ },
+ "0983c6dfcbb7": {
+  "move": "c2c4",
+  "parts": {
+   "why": "3.Sc3! Der Springer greift die Dame d5 an, und sie muss noch einmal ziehen.",
+   "gain": "Du bist schneller entwickelt und rochierst gleich."
+  },
+  "mixup": "Nach 2…Sf6 spielst du auch 3.Sc3.",
+  "tip": "Kommt die schwarze Dame früh heraus, entwickle dich mit Angriff auf sie."
+ },
+ "7b8b75d73065": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.g3! Der Springer d5 steht im Visier: Dein Läufer greift ihn gleich von g2 an."
+  },
+  "mixup": "Nach 2…Dxd5 spielst du auch 3.Sc3.",
+  "tip": "Schlägt Schwarz auf d5 zurück, kommt dein Läufer g2 mit Angriff."
+ },
+ "001fa1fb1f08": {
+  "move": "c2c4",
+  "parts": {
+   "why": "5.Lg2! Der Läufer greift den Springer d5 an, den kein Bauer deckt.",
+   "gain": "Schwarz muss Zeit verlieren, und du rochierst bald."
+  },
+  "mixup": "Nach 2…Dxd5 spielst du auch 3.Sc3.",
+  "tip": "Schlägt Schwarz auf d5 zurück, kommt dein Läufer g2 mit Angriff."
+ },
+ "4880a323bcac": {
+  "move": "c2c4",
+  "parts": {
+   "why": "9.a3! Du bereitest b4 vor. Damit gewinnst du Platz und stützt das Feld c5.",
+   "gain": "Dein Läufer g2 drückt dabei weiter auf b7."
+  },
+  "mixup": "Nach 5…Le6 6.Sf3 Sc6 7.0-0 Le7 spielst du dagegen 8.d4.",
+  "tip": "Der Plan am Damenflügel heißt a3 und b4."
+ },
+ "68ef42859a3b": {
+  "move": "c2c4",
+  "parts": {
+   "gain": "Der Läufer e6 und der Springer d5 stehen dann unter Druck.",
+   "why": "8.d4! Deine Figuren stehen bereit. Du öffnest die Mitte für den Läufer g2."
+  },
+  "mixup": "Nach 5…Sb6 spielst du ruhig mit d3 und a3.",
+  "tip": "Steht dein König sicher, öffne die Mitte für den Läufer g2."
+ },
+ "08332b52b39b": {
+  "move": "d2d4",
+  "parts": {
+   "gain": "Nach 8…exd4 9.Sxd4 greifst du den Läufer e6 an.",
+   "why": "8.d4! Deine Figuren stehen bereit. Du öffnest die Mitte für den Läufer g2."
+  },
+  "mixup": "Nach 5…Sb6 spielst du ruhig mit d3 und a3.",
+  "tip": "Steht dein König sicher, öffne die Mitte für den Läufer g2."
+ },
+ "fc51d7dbeb90": {
+  "move": "c2c4",
+  "parts": {
+   "why": "6.bxc3! Du schlägst zur Mitte hin, und die b-Linie öffnet sich für deinen Turm.",
+   "gain": "Der Läufer g2 drückt auf b7, und dein Turm kommt später nach b1."
+  },
+  "mixup": "Nach 5…Sb6 spielst du stattdessen 6.Sf3.",
+  "tip": "Schlag mit dem Bauern zur Mitte hin."
+ },
+ "b71c6bbd10ac": {
+  "move": "c3d5",
+  "parts": {
+   "why": "6.Sxd5! Dxd5 7.Lxd5: Der Springer c6 deckt d5 nicht, und dein Läufer schaut dorthin.",
+   "gain": "Du gewinnst die Dame für deinen Springer."
+  },
+  "mixup": "Nach 5…Le6 spielst du stattdessen 6.Sf3.",
+  "tip": "Zähl, wer das Feld d5 wirklich deckt."
+ },
+ "4b6cac44e516": {
+  "move": "c2c4",
+  "parts": {
+   "why": "6.Sd4! Der Bauer e4 vertreibt deinen Springer, aber auf d4 steht er mitten im Brett.",
+   "gain": "Den Bauern e4 greifst du später mit d3 an."
+  },
+  "mixup": "Nach 3…Lc5 4.Lg2 0-0 5.Sf3 d6 spielst du dagegen 6.d4.",
+  "tip": "Geht ein Bauer zu weit vor, greif ihn danach an."
+ },
+ "e7490565217c": {
+  "move": "c2c4",
+  "parts": {
+   "why": "6.d4! Der Bauer greift den Läufer c5 an und öffnet die Mitte.",
+   "gain": "Nach 7.Sxd4 steht dein Springer stark in der Mitte."
+  },
+  "mixup": "Nach 3…Lb4 4.Lg2 0-0 5.Sf3 e4 spielst du dagegen 6.Sd4.",
+  "tip": "Steht ein Läufer auf c5, prüf d4 mit Angriff."
+ },
+ "9967217c1a5a": {
+  "move": "c2c4",
+  "parts": {
+   "why": "7.e3! Du nimmst dem Läufer c5 und dem Springer c6 das Feld d4 und bereitest d4 vor.",
+   "gain": "8.d4 greift den Läufer c5 an, und die Mitte gehört dir."
+  },
+  "mixup": "Nach 5…0-0 spielst du stattdessen 6.Sxe5.",
+  "tip": "Bereite d4 mit e3 vor, wenn Schwarz dort viel Druck hat."
+ },
+ "c852f16a277c": {
+  "move": "c2c4",
+  "parts": {
+   "why": "7.e3! Du nimmst dem Läufer c5 und dem Springer c6 das Feld d4 und bereitest d4 vor.",
+   "gain": "Danach gewinnst du mit d4 Platz."
+  },
+  "mixup": "Nach 3…Df6 spielst du stattdessen 4.Sf3.",
+  "tip": "Bereite d4 mit e3 vor, wenn Schwarz dort viel Druck hat."
+ },
+ "5a587bf0127a": {
+  "move": "c2c4",
+  "parts": {
+   "why": "7.Sd5! Der Springer besetzt sein bestes Feld und greift den Läufer b4 an.",
+   "gain": "Tauscht Schwarz auf d5, geht deine c-Linie auf."
+  },
+  "mixup": "Nach 4…Lc5 5.Sf3 d6 6.0-0 0-0 spielst du dagegen 7.e3.",
+  "tip": "Das Feld d5 gehört deinem Springer."
+ },
+ "c283c56a1df8": {
+  "move": "c2c4",
+  "parts": {
+   "why": "8.Tb1! Der Turm stützt den b-Bauern. Mit b4 greifst du am Damenflügel an.",
+   "gain": "Der Läufer g2 unterstützt den Angriff auf der langen Diagonale."
+  },
+  "tip": "Der Plan am Damenflügel heißt Tb1, a3 und b4."
+ },
+ "f9a57ce57991": {
+  "move": "c2c4",
+  "parts": {
+   "why": "8.Tb1! Der Turm stützt den b-Bauern. Mit b4 greifst du am Damenflügel an.",
+   "gain": "Schwarz greift am Königsflügel an, du am Damenflügel."
+  },
+  "mixup": "Nach 4…Sc6 5.d3 Lb4 spielst du dagegen 6.Ld2.",
+  "tip": "Der Plan am Damenflügel heißt Tb1, a3 und b4."
+ },
+ "c35178f99ef8": {
+  "move": "c2c4",
+  "parts": {
+   "why": "8.Tb1! Der Turm stützt den b-Bauern. Mit b4 greifst du am Damenflügel an.",
+   "gain": "Nach 9.a3 ist b4 nicht mehr aufzuhalten."
+  },
+  "mixup": "Nach 2…d5 spielst du stattdessen 3.cxd5.",
+  "tip": "Der Plan am Damenflügel heißt Tb1, a3 und b4."
+ },
+ "e7f1935000a2": {
+  "move": "a1b1",
+  "parts": {
+   "why": "8.Tb1! Der Turm stützt den b-Bauern. Mit b4 greifst du am Damenflügel an.",
+   "gain": "Nach 8…a5 9.a3 h6 10.b4 bekommst du Platz und offene Linien."
+  },
+  "mixup": "Nach 2…d5 spielst du stattdessen 3.cxd5.",
+  "tip": "Der Plan am Damenflügel heißt Tb1, a3 und b4."
+ },
+ "5767aaa1223d": {
+  "move": "c2c4",
+  "parts": {
+   "why": "6.Ld2! Du löst die Fesselung, damit dein Springer c3 sich wieder bewegen darf.",
+   "gain": "Danach rochierst du und spielst am Damenflügel."
+  },
+  "mixup": "Nach 4…d6 5.d3 g6 spielst du dagegen 6.Sf3.",
+  "tip": "Löse eine Fesselung mit einem Entwicklungszug."
+ },
+ "7eb5ed70ed88": {
+  "move": "c2c4",
+  "parts": {
+   "why": "7.d4! Schwarz steht passiv. Du öffnest die Mitte für deinen Läufer g2.",
+   "gain": "Deine Figuren stehen freier."
+  },
+  "tip": "Steht der Gegner passiv, öffne das Zentrum."
+ },
+ "16b48c5c0a09": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.Lg2! Du lässt den Läufer b4 gewähren und bringst schnell den König in Sicherheit.",
+   "gain": "Nach der Rochade steht alles bereit, und der Läufer g2 drückt auf d5."
+  },
+  "mixup": "Nach 3…d5 spielst du stattdessen 4.cxd5.",
+  "tip": "Dein Aufbau bleibt fast immer gleich: Sc3, g3, Lg2, Sf3, 0-0."
+ },
+ "52fd757942ed": {
+  "move": "c2c4",
+  "parts": {
+   "why": "7.d4! Du brichst die gleiche Stellung auf, weil du am Zug bist.",
+   "gain": "Nach 8.Sxd4 steht dein Springer stark, und der Läufer g2 hat freie Sicht."
+  },
+  "tip": "In gleichen Stellungen hat der den Vorteil, der zuerst öffnet."
+ },
+ "6a0d90a05aa5": {
+  "move": "c2c4",
+  "parts": {
+   "why": "7.d3! Springer e7 und Läufer g7 bewachen d4. Darum baust du dich ruhig auf.",
+   "gain": "Später kommen Tb1, a3 und b4."
+  },
+  "mixup": "Nach 5…Sf6 6.0-0 0-0 spielst du dagegen 7.d4.",
+  "tip": "Ist d4 gut bewacht, spiel am Damenflügel."
+ },
+ "13f2b853a207": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.Lg2! Der Zug e5 hat das Feld d5 geschwächt. Läufer und Springer c3 nehmen es ins Visier.",
+   "gain": "Dein Springer bekommt später auf d5 ein festes Feld."
+  },
+  "mixup": "Nach 3…g6 spielst du auch 4.Lg2.",
+  "tip": "Ein Feld, das kein Bauer mehr bewacht, gehört deinem Springer."
+ },
+ "4d66511f9de8": {
+  "move": "c2c4",
+  "parts": {
+   "why": "4.Lg2! Du stellst deinen Läufer dem schwarzen entgegen und rochierst bald.",
+   "gain": "Danach spielst du d4 oder greifst mit b4 am Damenflügel an."
+  },
+  "tip": "Dein Aufbau bleibt fast immer gleich: Sc3, g3, Lg2, Sf3, 0-0."
+ },
+ "285ba2d05dc3": {
+  "move": "g1f3",
+  "parts": {
+   "why": "4.Sf3! Du deckst f2, denn Dame f6 und Läufer c5 drohen dort Matt.",
+   "caution": "4.Lg2? Dann setzt 4…Dxf2# sofort matt.",
+   "gain": "Deine Entwicklung geht weiter, und die Dame f6 steht im Weg."
+  },
+  "mixup": "Nach 3…d6 spielst du stattdessen 4.Lg2.",
+  "tip": "Zielen Dame und Läufer auf f2, deck das Feld zuerst."
+ },
+ "0dc86ad6f911": {
+  "move": "d1a4",
+  "parts": {
+   "why": "5.Da4+! Die Dame gibt Schach und greift zugleich den Läufer c4 an.",
+   "gain": "Nach 5…b5 6.Sxb5 gewinnst du Material, denn auch a8 hängt."
+  },
+  "mixup": "Nach 3…Sf6 spielst du stattdessen 4.Lg2.",
+  "tip": "Schau nach Schachs, die nebenbei eine Figur angreifen."
+ },
+ "6f7aacb3c3b2": {
+  "move": "c4d5",
+  "parts": {
+   "why": "6.cxd5! Sxd5 7.Sxe5: Der Springer d5 verstellt der Dame den Weg, und e5 hängt.",
+   "gain": "Schlägt Schwarz auf e5, nimmst du auf d5 und behältst einen Bauern mehr."
+  },
+  "tip": "Zähl nach jedem Tausch nach, ob e5 noch gedeckt ist."
+ },
+ "33a05e36519a": {
+  "move": "f3e5",
+  "parts": {
+   "why": "6.Sxe5! Sxe5 7.d4: Die Bauerngabel greift Springer und Läufer zugleich an.",
+   "gain": "Du holst die Figur zurück, und die Mitte gehört dir."
+  },
+  "mixup": "Nach 5…d6 rochierst du stattdessen mit 6.0-0.",
+  "tip": "Stehen Läufer c5 und Springer c6, such die Gabel mit d4."
+ },
+ "40ad4a3c7a8e": {
+  "move": "f3h4",
+  "parts": {
+   "why": "6.Sh4! Der Springer weicht aus und greift von dort den weit vorgerückten Bauern e4 mit an.",
+   "gain": "Nach 6…d5 7.cxd5 hast du einen Bauern mehr."
+  },
+  "mixup": "Nach 5…d6 rochierst du stattdessen mit 6.0-0.",
+  "tip": "Geht ein Bauer zu weit vor, greif ihn danach an."
+ },
+ "33e82d62e373": {
+  "move": "c3d5",
+  "parts": {
+   "why": "6.Sxd5! exd5 7.Db3: Der Bauer d5 steht schwach, und du greifst ihn sofort zweimal an.",
+   "gain": "Dame und Läufer greifen zusammen d5 an."
+  },
+  "mixup": "Nach 5…Sc7 spielst du stattdessen 6.Sf3.",
+  "tip": "Tausch, wenn danach ein schwacher Bauer übrig bleibt."
+ }
+}

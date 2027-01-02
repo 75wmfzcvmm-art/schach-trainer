@@ -1,0 +1,499 @@
+{
+  "slug": "nimzo-indian-defense-black",
+  "variants": [
+    {
+      "id": "e3-rubinstein",
+      "name": "Weiß spielt ruhig e3",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "f8b4",
+          "e2e3"
+        ]
+      ],
+      "worum": "Weiß entwickelt sich gesund. Du rochierst und greifst mit d5 und c5 die Mitte an.",
+      "ziel": "Spiel 0-0, d5 und c5. Nach dem Tausch auf c4 und d4 steht der Bauer d4 allein.",
+      "gegner": "Weiß will mit a3 deinen Läufer fragen und dann e4 spielen.",
+      "falle": "Tausch auf c3 nur, wenn Weiß danach Doppelbauern hat. Steht ein Springer auf e2, geh mit dem Läufer zurück."
+    },
+    {
+      "id": "dc2-klassisch",
+      "name": "Weiß verhindert Doppelbauern mit Dc2",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "f8b4",
+          "d1c2"
+        ]
+      ],
+      "worum": "Die Dame deckt c3, verlässt aber d4. Das nutzt du mit c5 oder b6.",
+      "ziel": "Spiel 0-0. Nach a3 tausch und stell den Läufer nach b7.",
+      "gegner": "Weiß will beide Läufer und später e4.",
+      "falle": "Spielt Weiß sofort e4, antworte d5 und spring nach e4."
+    },
+    {
+      "id": "a3-saemisch",
+      "name": "Weiß fragt den Läufer mit a3 oder f3",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "f8b4",
+          "a2a3"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "f8b4",
+          "f2f3"
+        ]
+      ],
+      "worum": "Weiß will die Mitte mit e4. Du gibst ihm Doppelbauern und hältst e4 fest.",
+      "ziel": "Nach a3 tausch und spiel c5. Nach f3 spiel d5.",
+      "gegner": "Weiß will mit f3 und e4 angreifen.",
+      "falle": "Lass e4 nicht kampflos zu: d5 oder b6 mit Lb7 bewacht das Feld."
+    },
+    {
+      "id": "sf3-aufbau",
+      "name": "Weiß spielt Sf3",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "f8b4",
+          "g1f3"
+        ]
+      ],
+      "worum": "Du rochierst und wartest ab, was Weiß vorhat. Danach greifst du die Mitte an.",
+      "ziel": "Gegen Lg5 spiel h6 und c5, gegen g3 oder e3 spiel d5.",
+      "gegner": "Weiß will sich alle Möglichkeiten offenhalten.",
+      "falle": "Nach g3 steht c4 oft ungedeckt. Nimm den Bauern."
+    },
+    {
+      "id": "lg5-leningrad",
+      "name": "Weiß fesselt mit Lg5",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "f8b4",
+          "c1g5"
+        ]
+      ],
+      "worum": "Der Läufer verlässt den Damenflügel. Du fragst ihn mit h6 und greifst mit c5 an.",
+      "ziel": "Spiel h6, c5 und d6, tausch auf c3 und schließ die Mitte mit e5.",
+      "gegner": "Weiß will deinen Springer f6 festhalten.",
+      "falle": "Lass die Fesselung nicht zu lange stehen. Mit h6 klärst du sie sofort."
+    },
+    {
+      "id": "seltene-zuege",
+      "name": "Weiß spielt Db3, Ld2, g3 oder e4",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "f8b4",
+          "d1b3"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "f8b4",
+          "c1d2"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "f8b4",
+          "g2g3"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "f8b4",
+          "e2e4"
+        ]
+      ],
+      "worum": "Weiß weicht früh ab. Du entwickelst dich oder nimmst einen ungedeckten Bauern.",
+      "ziel": "Gegen Db3 spiel c5, gegen Ld2 und g3 rochiere.",
+      "gegner": "Weiß hofft, dass du ungenau antwortest.",
+      "falle": "Steht der Springer c3 gefesselt, deckt er e4 nicht. Prüf Sxe4."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "f8b4"
+      ],
+      "zweige": [
+        {
+          "zug": "e2e3",
+          "san": "4.e3",
+          "variante": "e3-rubinstein"
+        },
+        {
+          "zug": "d1c2",
+          "san": "4.Dc2",
+          "variante": "dc2-klassisch"
+        },
+        {
+          "zug": "a2a3",
+          "san": "4.a3",
+          "variante": "a3-saemisch"
+        },
+        {
+          "zug": "f2f3",
+          "san": "4.f3",
+          "variante": "a3-saemisch"
+        },
+        {
+          "zug": "g1f3",
+          "san": "4.Sf3",
+          "variante": "sf3-aufbau"
+        },
+        {
+          "zug": "c1g5",
+          "san": "4.Lg5",
+          "variante": "lg5-leningrad"
+        },
+        {
+          "zug": "d1b3",
+          "san": "4.Db3",
+          "variante": "seltene-zuege"
+        },
+        {
+          "zug": "c1d2",
+          "san": "4.Ld2",
+          "variante": "seltene-zuege"
+        },
+        {
+          "zug": "g2g3",
+          "san": "4.g3",
+          "variante": "seltene-zuege"
+        }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "einzelbauer",
+      "titel": "Gegen den Einzelbauern",
+      "merksatz": "Tausch so, dass Weiß einen einzelnen Bauern bekommt.",
+      "text": "Nach exd4 steht d4 allein, und du greifst ihn an.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "f8b4",
+        "e2e3",
+        "e8g8",
+        "f1d3",
+        "d7d5",
+        "g1f3",
+        "c7c5",
+        "e1g1",
+        "d5c4",
+        "d3c4"
+      ],
+      "pfeile": [
+        "c5d4"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "e3-rubinstein",
+        "sf3-aufbau"
+      ]
+    },
+    {
+      "id": "se4-posten",
+      "titel": "Der Springer auf e4",
+      "merksatz": "Ein Springer auf einem festen Feld ist viel wert.",
+      "text": "Auf e4 greift er den Läufer c3 an.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "f8b4",
+        "e2e3",
+        "e8g8",
+        "g1f3",
+        "d7d5",
+        "c1d2",
+        "c7c5",
+        "a2a3",
+        "b4c3",
+        "d2c3"
+      ],
+      "pfeile": [
+        "f6e4"
+      ],
+      "ringe": [
+        "e4",
+        "c3"
+      ],
+      "varianten": [
+        "e3-rubinstein"
+      ]
+    },
+    {
+      "id": "b6-e4",
+      "titel": "Das Feld e4 bewachen",
+      "merksatz": "Nimm Weiß das Feld, das er am meisten will.",
+      "text": "Nach b6 schaut der Läufer b7 auf e4.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "f8b4",
+        "d1c2",
+        "e8g8",
+        "a2a3",
+        "b4c3",
+        "c2c3"
+      ],
+      "pfeile": [
+        "b7b6"
+      ],
+      "ringe": [
+        "b7",
+        "e4"
+      ],
+      "varianten": [
+        "dc2-klassisch"
+      ]
+    },
+    {
+      "id": "dc2-d5",
+      "titel": "Sofort zurückschlagen",
+      "merksatz": "Nimmt Weiß schnell die Mitte, schlag zurück.",
+      "text": "Nach e5 springst du nach e4.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "f8b4",
+        "d1c2",
+        "e8g8",
+        "e2e4"
+      ],
+      "pfeile": [
+        "d7d5"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "dc2-klassisch"
+      ]
+    },
+    {
+      "id": "doppelbauern",
+      "titel": "Die Doppelbauern festhalten",
+      "merksatz": "Halte schwache Bauern fest, dann greif sie an.",
+      "text": "Mit c5 kann der Bauer c4 nicht mehr weg.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "f8b4",
+        "a2a3",
+        "b4c3",
+        "b2c3"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "c4",
+        "d4"
+      ],
+      "varianten": [
+        "a3-saemisch"
+      ]
+    },
+    {
+      "id": "f3-d5",
+      "titel": "e4 verhindern",
+      "merksatz": "Bereitet Weiß e4 vor, halte das Feld fest.",
+      "text": "Der Bauer d5 bewacht e4.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "f8b4",
+        "f2f3"
+      ],
+      "pfeile": [
+        "d7d5"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "a3-saemisch"
+      ]
+    },
+    {
+      "id": "sf3-dxc4",
+      "titel": "Der freie Bauer c4",
+      "merksatz": "Steht der Läufer auf g2, ist c4 oft frei.",
+      "text": "Weiß braucht Zeit, um ihn zurückzuholen.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "f8b4",
+        "g1f3",
+        "e8g8",
+        "g2g3",
+        "d7d5",
+        "f1g2"
+      ],
+      "pfeile": [
+        "d5c4"
+      ],
+      "ringe": [
+        "c4"
+      ],
+      "varianten": [
+        "sf3-aufbau",
+        "seltene-zuege"
+      ]
+    },
+    {
+      "id": "h6-frage",
+      "titel": "Die Frage an den Läufer",
+      "merksatz": "Frag einen Läufer auf g5 früh.",
+      "text": "Nach h6 muss er tauschen oder abseits stehen.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "f8b4",
+        "c1g5"
+      ],
+      "pfeile": [
+        "h7h6"
+      ],
+      "ringe": [
+        "g5"
+      ],
+      "varianten": [
+        "lg5-leningrad"
+      ]
+    },
+    {
+      "id": "e5-schliessen",
+      "titel": "Die Mitte schließen",
+      "merksatz": "Hast du Springer gegen Läufer, halte alles geschlossen.",
+      "text": "Nach e5 haben die weißen Läufer wenig Platz.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "f8b4",
+        "c1g5",
+        "h7h6",
+        "g5h4",
+        "c7c5",
+        "d4d5",
+        "d7d6",
+        "e2e3",
+        "b4c3",
+        "b2c3"
+      ],
+      "pfeile": [
+        "e6e5"
+      ],
+      "ringe": [
+        "d4",
+        "c4"
+      ],
+      "varianten": [
+        "lg5-leningrad"
+      ]
+    },
+    {
+      "id": "db3-c5",
+      "titel": "Decken und angreifen",
+      "merksatz": "Deck eine Figur mit einem Zug, der angreift.",
+      "text": "Mit c5 ist der Läufer b4 gedeckt und d4 bedroht.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "f8b4",
+        "d1b3"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "b4",
+        "d4"
+      ],
+      "varianten": [
+        "seltene-zuege"
+      ]
+    }
+  ]
+}

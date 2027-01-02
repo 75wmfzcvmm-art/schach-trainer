@@ -1,0 +1,607 @@
+{
+  "slug": "pirc-defense-black",
+  "variants": [
+    {
+      "id": "f4-oesterreich",
+      "name": "Weiß baut eine breite Mitte mit f4",
+      "match": [
+        [
+          "e2e4",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "b1c3",
+          "g7g6",
+          "f2f4"
+        ],
+        [
+          "e2e4",
+          "d7d6",
+          "b1c3",
+          "g8f6",
+          "f2f4"
+        ],
+        [
+          "e2e4",
+          "d7d6",
+          "f2f4"
+        ]
+      ],
+      "worum": "Weiß hat viele Bauern vorn. Du greifst sie mit c5 an, bevor sie rollen.",
+      "ziel": "Rochiere, bereite c5 mit Sa6 oder b6 vor und schlag zu.",
+      "gegner": "Weiß will mit e5 und Angriff deinen König treffen.",
+      "falle": "Warte nicht zu lange mit c5. Sonst überrollt dich Weiß."
+    },
+    {
+      "id": "sf3-klassisch",
+      "name": "Weiß entwickelt ruhig mit Sf3",
+      "match": [
+        [
+          "e2e4",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "b1c3",
+          "g7g6",
+          "g1f3"
+        ],
+        [
+          "e2e4",
+          "d7d6",
+          "g1f3",
+          "g8f6",
+          "b1c3"
+        ]
+      ],
+      "worum": "Der Springer f3 stützt d4. Du greifst ihn mit Lg4 an.",
+      "ziel": "Spiel 0-0, Lg4, Sc6 und e5.",
+      "gegner": "Weiß will ruhig entwickeln und die Mitte halten.",
+      "falle": "Nach h3 ist Lg4 nicht mehr möglich. Dann hilft c6 mit d5."
+    },
+    {
+      "id": "le3-angriff",
+      "name": "Weiß plant Dd2 und Lh6",
+      "match": [
+        [
+          "e2e4",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "b1c3",
+          "g7g6",
+          "c1e3"
+        ],
+        [
+          "e2e4",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "b1c3",
+          "g7g6",
+          "c1g5"
+        ],
+        [
+          "e2e4",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "b1c3",
+          "g7g6",
+          "f2f3"
+        ]
+      ],
+      "worum": "Weiß will den Läufer g7 tauschen und mattsetzen. Du rochierst später und spielst zuerst b5.",
+      "ziel": "Spiel c6 und b5, dann Sbd7. Droh mit b4.",
+      "gegner": "Weiß will lang rochieren und mit dem h-Bauern angreifen.",
+      "falle": "Rochiere nicht automatisch: Solange dein König in der Mitte steht, hat Weiß kein Ziel."
+    },
+    {
+      "id": "andere-vierte",
+      "name": "Weiß spielt Lc4 oder g3",
+      "match": [
+        [
+          "e2e4",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "b1c3",
+          "g7g6",
+          "f1c4"
+        ],
+        [
+          "e2e4",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "b1c3",
+          "g7g6",
+          "g2g3"
+        ]
+      ],
+      "worum": "Dein Aufbau mit Lg7 und 0-0 passt weiter. Gegen Lc4 kannst du auch sofort zuschlagen.",
+      "ziel": "Spiel Lg7 und 0-0, dann e5 oder Sc6.",
+      "gegner": "Weiß will f7 angreifen oder sich sicher aufstellen.",
+      "falle": "Nach e5 rette nicht einfach den Springer. Prüf zuerst den Gegenangriff auf d4."
+    },
+    {
+      "id": "ld3-f3",
+      "name": "Weiß deckt e4 mit Ld3 oder f3",
+      "match": [
+        [
+          "e2e4",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "f1d3"
+        ],
+        [
+          "e2e4",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "f2f3"
+        ],
+        [
+          "e2e4",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "b1d2"
+        ],
+        [
+          "e2e4",
+          "d7d6",
+          "d2d4",
+          "g8f6",
+          "e4e5"
+        ]
+      ],
+      "worum": "Weiß deckt e4 auf Kosten von d4. Du greifst sofort mit e5 an.",
+      "ziel": "Spiel e5. Schließt Weiß mit d5, kommt Le7 und die Rochade.",
+      "gegner": "Weiß will c4 und eine breite Mitte.",
+      "falle": "Nach e5 von Weiß tausch die Damen: Dann verliert er die Rochade."
+    },
+    {
+      "id": "ohne-d4",
+      "name": "Weiß verzichtet auf d4",
+      "match": [
+        [
+          "e2e4",
+          "d7d6",
+          "g1f3",
+          "g8f6",
+          "e4e5"
+        ],
+        [
+          "e2e4",
+          "d7d6",
+          "f1c4"
+        ],
+        [
+          "e2e4",
+          "d7d6",
+          "c2c4"
+        ]
+      ],
+      "worum": "Ohne d4 hast du keine Probleme. Du kannst selbst die Mitte nehmen.",
+      "ziel": "Spiel Sf6, g6, Lg7 und 0-0. Nach c4 spiel e5.",
+      "gegner": "Weiß will eine ruhige Stellung.",
+      "falle": "Nach c4 ist d4 schwach. Stell Läufer und Springer darauf."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "d7d6"
+      ],
+      "zweige": [
+        {
+          "zug": "d2d4",
+          "san": "2.d4",
+          "variante": "f4-oesterreich"
+        },
+        {
+          "zug": "g1f3",
+          "san": "2.Sf3",
+          "variante": "sf3-klassisch"
+        },
+        {
+          "zug": "f1c4",
+          "san": "2.Lc4",
+          "variante": "ohne-d4"
+        },
+        {
+          "zug": "b1c3",
+          "san": "2.Sc3",
+          "variante": "f4-oesterreich"
+        },
+        {
+          "zug": "c2c4",
+          "san": "2.c4",
+          "variante": "ohne-d4"
+        },
+        {
+          "zug": "f2f4",
+          "san": "2.f4",
+          "variante": "f4-oesterreich"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "b1c3",
+        "g7g6"
+      ],
+      "zweige": [
+        {
+          "zug": "f2f4",
+          "san": "4.f4",
+          "variante": "f4-oesterreich"
+        },
+        {
+          "zug": "g1f3",
+          "san": "4.Sf3",
+          "variante": "sf3-klassisch"
+        },
+        {
+          "zug": "c1e3",
+          "san": "4.Le3",
+          "variante": "le3-angriff"
+        },
+        {
+          "zug": "c1g5",
+          "san": "4.Lg5",
+          "variante": "le3-angriff"
+        },
+        {
+          "zug": "f2f3",
+          "san": "4.f3",
+          "variante": "le3-angriff"
+        },
+        {
+          "zug": "f1c4",
+          "san": "4.Lc4",
+          "variante": "andere-vierte"
+        },
+        {
+          "zug": "g2g3",
+          "san": "4.g3",
+          "variante": "andere-vierte"
+        }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "c5-schlag",
+      "titel": "Der Schlag mit c5",
+      "merksatz": "Greif eine breite Mitte von der Seite an.",
+      "text": "Der Springer a6 stützt den Vorstoß.",
+      "zuege": [
+        "e2e4",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "b1c3",
+        "g7g6",
+        "f2f4",
+        "f8g7",
+        "g1f3",
+        "e8g8",
+        "f1d3",
+        "b8a6",
+        "e1g1"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "d4",
+        "e5"
+      ],
+      "varianten": [
+        "f4-oesterreich"
+      ]
+    },
+    {
+      "id": "dxe5-sd5",
+      "titel": "Die Spitze tauschen",
+      "merksatz": "Rückt Weiß zu früh vor, tausch und geh in die Mitte.",
+      "text": "Nach fxe5 steht dein Springer auf d5 stark.",
+      "zuege": [
+        "e2e4",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "b1c3",
+        "g7g6",
+        "f2f4",
+        "f8g7",
+        "e4e5"
+      ],
+      "pfeile": [
+        "d6e5"
+      ],
+      "ringe": [
+        "e5",
+        "d5"
+      ],
+      "varianten": [
+        "f4-oesterreich"
+      ]
+    },
+    {
+      "id": "lg4-d4",
+      "titel": "Den Verteidiger angreifen",
+      "merksatz": "Greif nicht nur d4 an, sondern auch den Springer f3.",
+      "text": "Danach kommen Sc6 und e5.",
+      "zuege": [
+        "e2e4",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "b1c3",
+        "g7g6",
+        "g1f3",
+        "f8g7",
+        "f1e2",
+        "e8g8",
+        "e1g1"
+      ],
+      "pfeile": [
+        "c8g4"
+      ],
+      "ringe": [
+        "f3",
+        "d4"
+      ],
+      "varianten": [
+        "sf3-klassisch"
+      ]
+    },
+    {
+      "id": "e5-klassisch",
+      "titel": "Drei gegen einen",
+      "merksatz": "Greif einen Bauern mit mehreren Figuren an.",
+      "text": "Läufer, Springer und Bauer treffen alle d4.",
+      "zuege": [
+        "e2e4",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "b1c3",
+        "g7g6",
+        "g1f3",
+        "f8g7",
+        "f1e2",
+        "e8g8",
+        "e1g1",
+        "c8g4",
+        "c1e3",
+        "b8c6",
+        "d1d2"
+      ],
+      "pfeile": [
+        "e7e5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "sf3-klassisch"
+      ]
+    },
+    {
+      "id": "b5-sturm",
+      "titel": "Der schnelle b-Bauer",
+      "merksatz": "Will Weiß angreifen, sei am anderen Flügel schneller.",
+      "text": "Nach b5 droht b4 gegen den Springer c3.",
+      "zuege": [
+        "e2e4",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "b1c3",
+        "g7g6",
+        "c1e3",
+        "c7c6",
+        "d1d2"
+      ],
+      "pfeile": [
+        "b7b5"
+      ],
+      "ringe": [
+        "b4",
+        "c3"
+      ],
+      "varianten": [
+        "le3-angriff"
+      ]
+    },
+    {
+      "id": "sbd7-warten",
+      "titel": "Abwarten mit dem König",
+      "merksatz": "Zeig deinen König erst, wenn du musst.",
+      "text": "Der Springer d7 entwickelt sich, e5 wird möglich.",
+      "zuege": [
+        "e2e4",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "b1c3",
+        "g7g6",
+        "c1e3",
+        "c7c6",
+        "d1d2",
+        "b7b5",
+        "f2f3"
+      ],
+      "pfeile": [
+        "b8d7"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "le3-angriff"
+      ]
+    },
+    {
+      "id": "lc4-sxd4",
+      "titel": "Gegenangriff statt Rettung",
+      "merksatz": "Wird eine Figur angegriffen, prüf einen Gegenangriff.",
+      "text": "Der Springer d4 greift die Dame e2 an.",
+      "zuege": [
+        "e2e4",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "b1c3",
+        "g7g6",
+        "f1c4",
+        "f8g7",
+        "d1e2",
+        "b8c6",
+        "e4e5"
+      ],
+      "pfeile": [
+        "c6d4"
+      ],
+      "ringe": [
+        "e2",
+        "f6"
+      ],
+      "varianten": [
+        "andere-vierte"
+      ]
+    },
+    {
+      "id": "g3-e5",
+      "titel": "Platz in der Mitte",
+      "merksatz": "Stellt sich Weiß sicher auf, nimm dir die Mitte.",
+      "text": "Mit e5 greifst du d4 an.",
+      "zuege": [
+        "e2e4",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "b1c3",
+        "g7g6",
+        "g2g3",
+        "f8g7",
+        "f1g2",
+        "e8g8",
+        "g1e2"
+      ],
+      "pfeile": [
+        "e7e5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "andere-vierte"
+      ]
+    },
+    {
+      "id": "ld3-e5",
+      "titel": "Sofort gegen d4",
+      "merksatz": "Verstellt ein Läufer die eigene Dame, greif dahinter an.",
+      "text": "Der Läufer d3 nimmt der Dame den Blick auf d4.",
+      "zuege": [
+        "e2e4",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "f1d3"
+      ],
+      "pfeile": [
+        "e7e5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "ld3-f3"
+      ]
+    },
+    {
+      "id": "e5-damentausch",
+      "titel": "Die Rochade nehmen",
+      "merksatz": "Ein Damentausch lohnt sich, wenn Weiß die Rochade verliert.",
+      "text": "Danach greift dein Springer den Bauern e5 an.",
+      "zuege": [
+        "e2e4",
+        "d7d6",
+        "d2d4",
+        "g8f6",
+        "e4e5",
+        "d6e5",
+        "d4e5"
+      ],
+      "pfeile": [
+        "d8d1"
+      ],
+      "ringe": [
+        "e1",
+        "e5"
+      ],
+      "varianten": [
+        "ld3-f3"
+      ]
+    },
+    {
+      "id": "c4-e5",
+      "titel": "Das Feld d4",
+      "merksatz": "Hat Weiß c4 gespielt, gehört d4 dir.",
+      "text": "Läufer g7 und Springer c6 schauen später dorthin.",
+      "zuege": [
+        "e2e4",
+        "d7d6",
+        "c2c4"
+      ],
+      "pfeile": [
+        "e7e5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "ohne-d4"
+      ]
+    },
+    {
+      "id": "lc4-sc6",
+      "titel": "Ruhig entwickeln",
+      "merksatz": "Ohne weißes d4 hast du leichtes Spiel.",
+      "text": "Der Springer c6 bereitet e5 vor.",
+      "zuege": [
+        "e2e4",
+        "d7d6",
+        "f1c4",
+        "g8f6",
+        "d2d3",
+        "g7g6",
+        "g1f3",
+        "f8g7",
+        "e1g1",
+        "e8g8",
+        "f1e1"
+      ],
+      "pfeile": [
+        "b8c6"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "ohne-d4"
+      ]
+    }
+  ]
+}

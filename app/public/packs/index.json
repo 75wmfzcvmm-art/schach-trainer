@@ -313,6 +313,282 @@
     "b1c3"
    ],
    "notes": "f8cf39676cfd3f8d71984bddff7245e1f1beca18ed6532c9aec155849f940626"
+  },
+  {
+   "slug": "ruy-lopez-white",
+   "name": "Ruy Lopez",
+   "color": "white",
+   "counts": {
+    "line": 43,
+    "trap_punish": 4,
+    "key_move": 4,
+    "trap_avoid": 2
+   },
+   "generated": "2027-01-02T05:44:17+00:00",
+   "hash": "02c677fde7e11d8a11654653b9728528747097e0f2908954b0fbfab6030293d8",
+   "moves": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "b8c6",
+    "f1b5"
+   ],
+   "notes": "7c2bb12dfc8e24c3dd41e7d98deeb8afa720ad0141d73cc1c75d09c2fb88413e"
+  },
+  {
+   "slug": "ruy-lopez-black",
+   "name": "Ruy Lopez",
+   "color": "black",
+   "counts": {
+    "line": 40,
+    "trap_punish": 4,
+    "trap_avoid": 2,
+    "key_move": 4
+   },
+   "generated": "2027-01-02T05:44:50+00:00",
+   "hash": "5583d454c7dc7f27842383eef21ef8a728f4b19cf5e0833ea249d163423e3db8",
+   "moves": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "b8c6",
+    "f1b5"
+   ],
+   "notes": "f1882049311b2b520cbb1bbda189fcb0739b4e7939ab5a567f27c3b1ccd272cc"
+  },
+  {
+   "slug": "petrovs-defense-black",
+   "name": "Petrov's Defense",
+   "color": "black",
+   "counts": {
+    "line": 42,
+    "trap_avoid": 3,
+    "trap_punish": 3,
+    "key_move": 5
+   },
+   "generated": "2027-01-02T05:47:33+00:00",
+   "hash": "25e7e03184cdbd65b19f6f4e982f71c18cb1493dc3308bd6d9021fc014c31cbe",
+   "moves": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "g8f6"
+   ],
+   "notes": "78d9cbe411b9bf61843e17b36d972e2675def944fdf3791bcae3ff279ebb577b"
+  },
+  {
+   "slug": "philidor-defense-black",
+   "name": "Philidor Defense",
+   "color": "black",
+   "counts": {
+    "line": 41,
+    "trap_punish": 1,
+    "trap_avoid": 3,
+    "key_move": 4
+   },
+   "generated": "2027-01-02T05:53:35+00:00",
+   "hash": "3f94483d31f4cd4c81e3344f95d7ff548780f87340f48af79fcc3c4c5b670cfc",
+   "moves": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "d7d6"
+   ],
+   "notes": "539bc769a423a436c98a0b86b10bb60cbabbd162e631fb4eaa6b94d8a2c4fe35"
+  },
+  {
+   "slug": "kings-gambit-white",
+   "name": "King's Gambit",
+   "color": "white",
+   "counts": {
+    "line": 53,
+    "trap_punish": 3,
+    "trap_avoid": 3,
+    "key_move": 4
+   },
+   "generated": "2027-01-02T05:54:16+00:00",
+   "hash": "00eeb97bcc7d4e462ddd33b81474e1ca45556a9aeb827da9fcd5e4b7a900b13f",
+   "moves": [
+    "e2e4",
+    "e7e5",
+    "f2f4"
+   ],
+   "notes": "08b2bbaf5f85ca03199b8bdd2827f97d4fdaf4b0a61c8625de045a9ef5cd4253"
+  },
+  {
+   "slug": "vienna-gambit-white",
+   "name": "Vienna Gambit",
+   "color": "white",
+   "counts": {
+    "line": 32,
+    "trap_punish": 3,
+    "key_move": 4,
+    "trap_avoid": 3
+   },
+   "generated": "2027-01-02T05:53:29+00:00",
+   "hash": "b05fdb6dc0ea2a269deb457e3669bfcb1bfe9cfce6deaca4a44aad5031088a0f",
+   "moves": [
+    "e2e4",
+    "e7e5",
+    "b1c3",
+    "g8f6",
+    "f2f4"
+   ],
+   "notes": "15900f83515d047b58262913aabb5cb80996b95a915a47f45d95ffbf8e88dd61"
+  },
+  {
+   "slug": "catalan-opening-white",
+   "name": "Catalan Opening",
+   "color": "white",
+   "counts": {
+    "line": 38,
+    "trap_punish": 3,
+    "key_move": 7,
+    "trap_avoid": 2
+   },
+   "generated": "2027-01-02T05:55:42+00:00",
+   "hash": "1424ab6555907d7281c546ec7d8ce5dc9920d6dd28b075b53bc93eead7d284a4",
+   "moves": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "e7e6",
+    "g2g3"
+   ],
+   "notes": "27100a0d46d477360f0f60476603cf124863b2da0ec2107bf907be515849b3cf"
+  },
+  {
+   "slug": "english-opening-white",
+   "name": "English Opening",
+   "color": "white",
+   "counts": {
+    "line": 51,
+    "trap_punish": 3,
+    "trap_avoid": 2,
+    "key_move": 4
+   },
+   "generated": "2027-01-02T05:56:30+00:00",
+   "hash": "d673109e614effcb8c44c86144a9bacb632e9a86a6b039c6c6dea82dfd585bf3",
+   "moves": [
+    "c2c4"
+   ],
+   "notes": "5ecaffbf3ed7a92395baa0e501b62dd3ce4d1bf0900d4338ebb60dc3bf5e4c5e"
+  },
+  {
+   "slug": "kings-indian-attack-white",
+   "name": "King's Indian Attack",
+   "color": "white",
+   "counts": {
+    "line": 45,
+    "trap_punish": 5,
+    "trap_avoid": 2,
+    "key_move": 2
+   },
+   "generated": "2027-01-02T05:59:06+00:00",
+   "hash": "19ad50fbb0444cb7e35910889d959c48251ab5078941639e77668a8b3e297e95",
+   "moves": [
+    "g1f3",
+    "d7d5",
+    "g2g3"
+   ],
+   "notes": "4a402a1f70ccb0b6b8d245907d1643ceb2fc9cd49cdac47d3ff5ec32abc557ed"
+  },
+  {
+   "slug": "nimzo-indian-defense-black",
+   "name": "Nimzo-Indian Defense",
+   "color": "black",
+   "counts": {
+    "line": 48,
+    "trap_punish": 2,
+    "key_move": 5,
+    "trap_avoid": 2
+   },
+   "generated": "2027-01-02T06:01:03+00:00",
+   "hash": "93d4abdae0e50196bd6da95baf9f3e346239a89622680885e461a625bace767a",
+   "moves": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "e7e6",
+    "b1c3",
+    "f8b4"
+   ],
+   "notes": "d2dfac6392c361a577d6bf77cb4d9677704bcf9a206941b7b76cb7711ec82e0a"
+  },
+  {
+   "slug": "grunfeld-defense-black",
+   "name": "Grunfeld Defense",
+   "color": "black",
+   "counts": {
+    "line": 44,
+    "trap_punish": 2,
+    "key_move": 7,
+    "trap_avoid": 1
+   },
+   "generated": "2027-01-02T06:03:46+00:00",
+   "hash": "6edee68b8b1fc334e4a0d55352c9a3ec26f94540c6d45e5c9fc0be31925fccfc",
+   "moves": [
+    "d2d4",
+    "g8f6",
+    "c2c4",
+    "g7g6",
+    "b1c3",
+    "d7d5"
+   ],
+   "notes": "b430eb98a7c43616129890dbbef91a2b1553d64782a9e8dc4dbb33e3994d86f9"
+  },
+  {
+   "slug": "dutch-defense-black",
+   "name": "Dutch Defense",
+   "color": "black",
+   "counts": {
+    "line": 42,
+    "trap_punish": 2,
+    "trap_avoid": 1,
+    "key_move": 6
+   },
+   "generated": "2027-01-02T06:05:53+00:00",
+   "hash": "8a068565b1cc041ea93c70431e4230d6dcaf90f897fadf7d1a72584f6dc44f83",
+   "moves": [
+    "d2d4",
+    "f7f5"
+   ],
+   "notes": "31182c329ca176c1a946f60b173e6acdb820770542d9de360ae7e6abd5008c92"
+  },
+  {
+   "slug": "pirc-defense-black",
+   "name": "Pirc Defense",
+   "color": "black",
+   "counts": {
+    "line": 45,
+    "key_move": 6,
+    "trap_avoid": 2
+   },
+   "generated": "2027-01-02T06:07:30+00:00",
+   "hash": "c045ed61cdd61e77502fe8c7d77cad77d6feb87f4fd032b9439b821efd12d653",
+   "moves": [
+    "e2e4",
+    "d7d6"
+   ],
+   "notes": "f66b21aa8741c5dd82d37ad4b2fc5d609104dbab2d97dbb0805aec0edc3fe6ee"
+  },
+  {
+   "slug": "alekhine-defense-black",
+   "name": "Alekhine Defense",
+   "color": "black",
+   "counts": {
+    "line": 45,
+    "trap_punish": 1,
+    "key_move": 4,
+    "trap_avoid": 3
+   },
+   "generated": "2027-01-02T06:10:06+00:00",
+   "hash": "bfe94a1ffd4048e079aa9cbed788a9f4832d1726fee452820ab2cb822bc6e111",
+   "moves": [
+    "e2e4",
+    "g8f6"
+   ],
+   "notes": "47de6f49b6cf205a59685940d79e170157b58867b36ba39e3398d471fdc5908b"
   }
  ]
 }

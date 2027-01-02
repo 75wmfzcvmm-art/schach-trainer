@@ -75,9 +75,9 @@ def test_slugify():
     assert slugify("Caro-Kann Defense: Advance Variation", "white") == "caro-kann-defense-advance-variation-white"
 
 
-def test_catalog_has_16_entries_and_6_repertoire():
+def test_catalog_has_30_entries_and_6_repertoire():
     entries = load_catalog(ROOT / "catalog.json")
-    assert len(entries) == 16
+    assert len(entries) == 30
     slugs = {e.slug for e in entries}
     for s in ["italian-game-white", "sicilian-defense-alapin-variation-white",
               "french-defense-advance-variation-white", "caro-kann-defense-advance-variation-white",

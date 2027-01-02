@@ -15,6 +15,20 @@ LEVELS = {
     "caro-kann-defense-advance-variation-white": (5, 3), "caro-kann-defense-black": (4, 1),
     "queens-gambit-white": (4, 1), "queens-gambit-declined-black": (4, 1), "scotch-game-white": (5, 3),
     "vienna-game-white": (4, 2), "slav-defense-black": (4, 2), "kings-indian-defense-black": (5, 2),
+    "ruy-lopez-white": (5, 2),
+    "ruy-lopez-black": (5, 2),
+    "petrovs-defense-black": (4, 2),
+    "philidor-defense-black": (4, 2),
+    "kings-gambit-white": (4, 2),
+    "vienna-gambit-white": (4, 2),
+    "catalan-opening-white": (5, 2),
+    "english-opening-white": (4, 2),
+    "kings-indian-attack-white": (5, 2),
+    "nimzo-indian-defense-black": (5, 2),
+    "grunfeld-defense-black": (5, 2),
+    "dutch-defense-black": (4, 2),
+    "pirc-defense-black": (4, 2),
+    "alekhine-defense-black": (4, 2),
 }
 EXTRA_SOURCE = "zusatz"          # nachgetragene Varianten (data/linien/): frühestens Stufe 2, keine kurzen Linien
 MIN_MISTAKE_OWN_MOVES = 1

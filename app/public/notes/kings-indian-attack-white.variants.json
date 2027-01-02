@@ -1,0 +1,505 @@
+{
+  "slug": "kings-indian-attack-white",
+  "variants": [
+    {
+      "id": "d5-e6",
+      "name": "Schwarz spielt d5 und e6",
+      "match": [
+        [
+          "g1f3",
+          "d7d5",
+          "g2g3",
+          "g8f6",
+          "f1g2",
+          "e7e6"
+        ],
+        [
+          "g1f3",
+          "d7d5",
+          "g2g3",
+          "e7e6"
+        ]
+      ],
+      "worum": "Schwarz steht fest. Du bereitest e4 und später e5 vor und greifst am Königsflügel an.",
+      "ziel": "Spiel 0-0, d3, Sbd2, e4 und Te1. Nach e5 geht der Springer über f1 nach vorn.",
+      "gegner": "Schwarz greift mit c5 und b5 am Damenflügel an.",
+      "falle": "Stell den Springer nach d2, bevor du e4 spielst. Sonst tauscht Schwarz die Damen."
+    },
+    {
+      "id": "d5-c5",
+      "name": "Schwarz nimmt die Mitte mit d5 und c5",
+      "match": [
+        [
+          "g1f3",
+          "d7d5",
+          "g2g3",
+          "g8f6",
+          "f1g2",
+          "c7c5"
+        ],
+        [
+          "g1f3",
+          "d7d5",
+          "g2g3",
+          "c7c5"
+        ],
+        [
+          "g1f3",
+          "d7d5",
+          "g2g3",
+          "g8f6",
+          "f1g2",
+          "g7g6"
+        ]
+      ],
+      "worum": "Schwarz hat mehr Platz, du hast eine feste Stellung und einen klaren Plan.",
+      "ziel": "Spiel d3, Sbd2, e4 und Te1.",
+      "gegner": "Schwarz will mit d4 oder e5 Platz gewinnen.",
+      "falle": "Lass dich nicht einschnüren: e4 kommt spätestens im siebten Zug."
+    },
+    {
+      "id": "laeufer-draussen",
+      "name": "Schwarz bringt den Läufer c8 heraus",
+      "match": [
+        [
+          "g1f3",
+          "d7d5",
+          "g2g3",
+          "g8f6",
+          "f1g2",
+          "c7c6"
+        ],
+        [
+          "g1f3",
+          "c7c6"
+        ],
+        [
+          "g1f3",
+          "d7d5",
+          "g2g3",
+          "c8g4"
+        ],
+        [
+          "g1f3",
+          "d7d5",
+          "g2g3",
+          "c8f5"
+        ],
+        [
+          "g1f3",
+          "d7d6",
+          "g2g3",
+          "c8g4"
+        ]
+      ],
+      "worum": "Der Läufer steht vor der Bauernkette. Dein Vorstoß e4 fragt ihn, was er will.",
+      "ziel": "Spiel 0-0, d3, Sbd2 und e4, gegen Lf5 zuerst Te1.",
+      "gegner": "Schwarz will den Läufer tauschen und sicher stehen.",
+      "falle": "Tauscht Schwarz auf f3, schlag mit dem Läufer zurück, nicht mit dem Bauern."
+    },
+    {
+      "id": "e5-aufbau",
+      "name": "Schwarz spielt e5",
+      "match": [
+        [
+          "g1f3",
+          "d7d5",
+          "g2g3",
+          "b8c6"
+        ],
+        [
+          "g1f3",
+          "b8c6"
+        ],
+        [
+          "g1f3",
+          "d7d6",
+          "g2g3",
+          "e7e5"
+        ],
+        [
+          "g1f3",
+          "g8f6",
+          "g2g3",
+          "d7d6"
+        ],
+        [
+          "g1f3",
+          "g7g6"
+        ]
+      ],
+      "worum": "Jetzt spielst du wie ein Königsinder mit einem Zug mehr.",
+      "ziel": "Spiel d3, 0-0 und e4. Danach kommt c3 mit d4.",
+      "gegner": "Schwarz will mit e4 deinen Springer vertreiben.",
+      "falle": "Spiel d3 rechtzeitig. Sonst jagt der Bauer e4 deinen Springer."
+    },
+    {
+      "id": "sizilianisch-c5",
+      "name": "Schwarz beginnt mit c5",
+      "match": [
+        [
+          "g1f3",
+          "c7c5"
+        ]
+      ],
+      "worum": "Schwarz bewacht d4. Du baust die Mitte mit c3 und d4 trotzdem auf.",
+      "ziel": "Spiel 0-0, d3, e4, Te1 und c3.",
+      "gegner": "Schwarz will am Damenflügel mit b5 vorgehen.",
+      "falle": "Spring nicht zu früh nach d4. Erst c3, dann die Mitte."
+    },
+    {
+      "id": "indisch-b6",
+      "name": "Schwarz stellt seinen Läufer auf die lange Diagonale",
+      "match": [
+        [
+          "g1f3",
+          "g8f6",
+          "g2g3",
+          "g7g6"
+        ],
+        [
+          "g1f3",
+          "g8f6",
+          "g2g3",
+          "b7b6"
+        ],
+        [
+          "g1f3",
+          "e7e6"
+        ]
+      ],
+      "worum": "Die Läufer stehen sich gegenüber. Dein Plan bleibt: d3, Sbd2 und e4.",
+      "ziel": "Rochiere, spiel d3 und dann e4.",
+      "gegner": "Schwarz will e4 bewachen und mit d5 gegenhalten.",
+      "falle": "Öffne die lange Diagonale nicht unbedacht, solange dein Läufer g2 ungedeckt ist."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "g1f3"
+      ],
+      "zweige": [
+        {
+          "zug": "d7d5",
+          "san": "1…d5",
+          "variante": "d5-e6"
+        },
+        {
+          "zug": "g8f6",
+          "san": "1…Sf6",
+          "variante": "indisch-b6"
+        },
+        {
+          "zug": "c7c5",
+          "san": "1…c5",
+          "variante": "sizilianisch-c5"
+        },
+        {
+          "zug": "d7d6",
+          "san": "1…d6",
+          "variante": "e5-aufbau"
+        },
+        {
+          "zug": "b8c6",
+          "san": "1…Sc6",
+          "variante": "e5-aufbau"
+        },
+        {
+          "zug": "g7g6",
+          "san": "1…g6",
+          "variante": "e5-aufbau"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "g1f3",
+        "d7d5",
+        "g2g3"
+      ],
+      "zweige": [
+        {
+          "zug": "g8f6",
+          "san": "2…Sf6",
+          "variante": "d5-e6"
+        },
+        {
+          "zug": "c7c5",
+          "san": "2…c5",
+          "variante": "d5-c5"
+        },
+        {
+          "zug": "c8g4",
+          "san": "2…Lg4",
+          "variante": "laeufer-draussen"
+        },
+        {
+          "zug": "c8f5",
+          "san": "2…Lf5",
+          "variante": "laeufer-draussen"
+        },
+        {
+          "zug": "b8c6",
+          "san": "2…Sc6",
+          "variante": "e5-aufbau"
+        }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "e4-vorstoss",
+      "titel": "Der Vorstoß e4",
+      "merksatz": "Bereite e4 mit d3 und Sbd2 vor.",
+      "text": "Danach gehört dir ein fester Platz in der Mitte.",
+      "zuege": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "e7e6",
+        "e1g1",
+        "f8e7",
+        "d2d3",
+        "e8g8",
+        "b1d2",
+        "c7c5"
+      ],
+      "pfeile": [
+        "e2e4"
+      ],
+      "ringe": [
+        "e4",
+        "d5"
+      ],
+      "varianten": [
+        "d5-e6",
+        "indisch-b6"
+      ]
+    },
+    {
+      "id": "e5-angriff",
+      "titel": "Platz am Königsflügel",
+      "merksatz": "Vertreib den Verteidiger des Königs.",
+      "text": "Nach e5 muss der Springer f6 weg, und du greifst an.",
+      "zuege": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "e7e6",
+        "e1g1",
+        "f8e7",
+        "d2d3",
+        "e8g8",
+        "b1d2",
+        "c7c5",
+        "e2e4",
+        "b8c6",
+        "f1e1",
+        "b7b5"
+      ],
+      "pfeile": [
+        "e4e5"
+      ],
+      "ringe": [
+        "f6",
+        "h7"
+      ],
+      "varianten": [
+        "d5-e6"
+      ]
+    },
+    {
+      "id": "te1-stuetze",
+      "titel": "Der Turm hinter e4",
+      "merksatz": "Stell den Turm hinter den Bauern, der vorgehen soll.",
+      "text": "Auf e1 stützt er e4 und später e5.",
+      "zuege": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "c7c5",
+        "f1g2",
+        "b8c6",
+        "d2d3",
+        "e7e6",
+        "e1g1",
+        "f8d6",
+        "b1d2",
+        "g8e7",
+        "e2e4",
+        "e8g8"
+      ],
+      "pfeile": [
+        "f1e1"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "d5-c5"
+      ]
+    },
+    {
+      "id": "sbd2-c5",
+      "titel": "Der Springer stützt e4",
+      "merksatz": "Entwickle so, dass der nächste Vorstoß gelingt.",
+      "text": "Auf d2 deckt der Springer e4 und f3.",
+      "zuege": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "c7c5",
+        "e1g1",
+        "b8c6",
+        "d2d3",
+        "e7e5"
+      ],
+      "pfeile": [
+        "b1d2"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "d5-c5",
+        "laeufer-draussen"
+      ]
+    },
+    {
+      "id": "lxf3",
+      "titel": "Mit dem Läufer zurückschlagen",
+      "merksatz": "Halte deine Bauern gesund.",
+      "text": "Der Läufer schlägt zurück, und du hast beide Läufer.",
+      "zuege": [
+        "g1f3",
+        "d7d5",
+        "g2g3",
+        "c8g4",
+        "f1g2",
+        "g4f3"
+      ],
+      "pfeile": [
+        "g2f3"
+      ],
+      "ringe": [
+        "f3"
+      ],
+      "varianten": [
+        "laeufer-draussen"
+      ]
+    },
+    {
+      "id": "d3-vor-e4",
+      "titel": "Der Bauer d3 hält e4 auf",
+      "merksatz": "Bedroht ein Bauer deinen Springer, bremse ihn.",
+      "text": "Mit d3 kann der Bauer e5 nicht ungestraft vorrücken.",
+      "zuege": [
+        "g1f3",
+        "b8c6",
+        "g2g3",
+        "e7e5"
+      ],
+      "pfeile": [
+        "d2d3"
+      ],
+      "ringe": [
+        "e4",
+        "f3"
+      ],
+      "varianten": [
+        "e5-aufbau"
+      ]
+    },
+    {
+      "id": "e4-rochade",
+      "titel": "Platz nach der Rochade",
+      "merksatz": "Steht dein König sicher, nimm dir die Mitte.",
+      "text": "Mit e4 stehst du wie ein Königsinder mit Weiß.",
+      "zuege": [
+        "g1f3",
+        "g8f6",
+        "g2g3",
+        "d7d6",
+        "f1g2",
+        "e7e5",
+        "d2d3",
+        "f8e7",
+        "e1g1",
+        "e8g8"
+      ],
+      "pfeile": [
+        "e2e4"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "e5-aufbau",
+        "indisch-b6"
+      ]
+    },
+    {
+      "id": "c3-d4",
+      "titel": "c3 und d4",
+      "merksatz": "Bewacht Schwarz d4, bereite es mit c3 vor.",
+      "text": "Danach stehen deine Bauern auf d4 und e4.",
+      "zuege": [
+        "g1f3",
+        "c7c5",
+        "g2g3",
+        "b8c6",
+        "f1g2",
+        "g7g6",
+        "e1g1",
+        "f8g7",
+        "d2d3",
+        "e7e6",
+        "e2e4",
+        "g8e7",
+        "f1e1",
+        "e8g8"
+      ],
+      "pfeile": [
+        "c2c3"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "sizilianisch-c5"
+      ]
+    },
+    {
+      "id": "c5-rochade",
+      "titel": "Erst der König, dann die Mitte",
+      "merksatz": "Dein Aufbau kommt fast von selbst: erst sicher stehen.",
+      "text": "Nach d3 und e4 hast du deinen Platz.",
+      "zuege": [
+        "g1f3",
+        "c7c5",
+        "g2g3",
+        "b8c6",
+        "f1g2",
+        "g8f6",
+        "e1g1",
+        "d7d6"
+      ],
+      "pfeile": [
+        "d2d3"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "sizilianisch-c5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,526 @@
+{
+  "slug": "ruy-lopez-black",
+  "variants": [
+    {
+      "id": "geschlossen",
+      "name": "Weiß rochiert – der geschlossene Spanier",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6",
+          "e1g1"
+        ]
+      ],
+      "worum": "Du entwickelst dich erst und jagst den Läufer a4, sobald e5 wirklich bedroht ist.",
+      "ziel": "Spiel Le7, b5, d6 und 0-0. Dann kommt Sa5 und der Bauer c5.",
+      "gegner": "Weiß will mit c3 und d4 eine starke Mitte bauen.",
+      "falle": "Spielt Weiß d4 ohne c3, denk an die Falle: Erst auf d4 tauschen, dann c5 und c4 gegen den Läufer b3."
+    },
+    {
+      "id": "ruhig-d3",
+      "name": "Weiß deckt e4 ohne Rochade",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6",
+          "d2d3"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6",
+          "b1c3"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6",
+          "d1e2"
+        ]
+      ],
+      "worum": "Jetzt droht Weiß, auf c6 zu tauschen und e5 zu nehmen. Darum kommt b5 sofort.",
+      "ziel": "Jag den Läufer mit b5, spiel Le7, d6 und rochiere.",
+      "gegner": "Weiß will ruhig entwickeln und später angreifen.",
+      "falle": "Trödle nicht mit b5: Sonst fehlt dir der Bauer e5."
+    },
+    {
+      "id": "frueh-d4",
+      "name": "Weiß öffnet früh die Mitte",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6",
+          "d2d4"
+        ]
+      ],
+      "worum": "Weiß greift an, bevor er fertig entwickelt ist. Du tauschst und stehst gut.",
+      "ziel": "Nimm auf d4. Geht der Bauer nach e5, springst du nach e4.",
+      "gegner": "Weiß will schnelle Linien gegen deinen König.",
+      "falle": "Nimmt Weiß mit dem Springer auf d4 zurück, tausch und jag die Dame und den Läufer mit deinen Bauern."
+    },
+    {
+      "id": "ungedeckt-e4",
+      "name": "Weiß lässt e4 ungedeckt",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6",
+          "c2c3"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6",
+          "a4c6"
+        ]
+      ],
+      "worum": "Mit c3 oder dem Tausch auf c6 lässt Weiß den Bauern e4 oder die Mitte stehen. Das nutzt du.",
+      "ziel": "Nach c3 nimm auf e4. Nach dem Tausch schlag mit dem d-Bauern zurück und deck e5 mit Ld6.",
+      "gegner": "Weiß will eine feste Mitte oder eine bessere Bauernstellung.",
+      "falle": "Schlag auf c6 nicht mit dem b-Bauern. Sonst bleibt dein Läufer c8 eingesperrt."
+    },
+    {
+      "id": "abtausch-c6",
+      "name": "Weiß tauscht sofort auf c6",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5c6"
+        ]
+      ],
+      "worum": "Du bekommst beide Läufer. Dafür hat Weiß die bessere Bauernstellung im Endspiel.",
+      "ziel": "Schlag mit dem d-Bauern, stell den Läufer nach g4 oder d6 und rochiere oft lang.",
+      "gegner": "Weiß will Figuren tauschen und im Endspiel gewinnen.",
+      "falle": "Nimmt Weiß auf e5, geh mit der Dame nach d4: Sie greift Springer und e4 zugleich an."
+    },
+    {
+      "id": "laeufer-c4",
+      "name": "Weiß zieht den Läufer nach c4",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5c4"
+        ]
+      ],
+      "worum": "Der Läufer hat zweimal gezogen. Du bist jetzt schneller entwickelt.",
+      "ziel": "Spiel Sf6. Deckt Weiß e4, jag den Läufer mit b5. Sonst nimm auf e4.",
+      "gegner": "Weiß will wie im Italienischen auf f7 zielen.",
+      "falle": "Springt Weiß nach g5, antworte sofort mit d5."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6"
+      ],
+      "zweige": [
+        {
+          "zug": "b5a4",
+          "san": "4.La4",
+          "variante": "geschlossen"
+        },
+        {
+          "zug": "b5c6",
+          "san": "4.Lxc6",
+          "variante": "abtausch-c6"
+        },
+        {
+          "zug": "b5c4",
+          "san": "4.Lc4",
+          "variante": "laeufer-c4"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6"
+      ],
+      "zweige": [
+        {
+          "zug": "e1g1",
+          "san": "5.0-0",
+          "variante": "geschlossen"
+        },
+        {
+          "zug": "d2d3",
+          "san": "5.d3",
+          "variante": "ruhig-d3"
+        },
+        {
+          "zug": "d2d4",
+          "san": "5.d4",
+          "variante": "frueh-d4"
+        },
+        {
+          "zug": "c2c3",
+          "san": "5.c3",
+          "variante": "ungedeckt-e4"
+        },
+        {
+          "zug": "a4c6",
+          "san": "5.Lxc6",
+          "variante": "ungedeckt-e4"
+        }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "sa5-c5",
+      "titel": "Springer weg, Bauer vor",
+      "merksatz": "Steht der Springer vor dem Bauern, zieh ihn mit Angriff weg.",
+      "text": "Auf a5 greift er den Läufer an, dann läuft c5.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "e1g1",
+        "f8e7",
+        "f1e1",
+        "b7b5",
+        "a4b3",
+        "d7d6",
+        "c2c3",
+        "e8g8",
+        "h2h3"
+      ],
+      "pfeile": [
+        "c6a5"
+      ],
+      "ringe": [
+        "b3",
+        "c5"
+      ],
+      "varianten": [
+        "geschlossen",
+        "ruhig-d3"
+      ]
+    },
+    {
+      "id": "b5-jagd",
+      "titel": "Den Läufer jagen",
+      "merksatz": "Ist e5 bedroht, jag den Läufer mit b5.",
+      "text": "Er muss nach b3, und dein Bauer e5 ist sicher.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "e1g1",
+        "f8e7",
+        "f1e1"
+      ],
+      "pfeile": [
+        "b7b5"
+      ],
+      "ringe": [
+        "a4",
+        "e5"
+      ],
+      "varianten": [
+        "geschlossen",
+        "ruhig-d3"
+      ]
+    },
+    {
+      "id": "bauernfalle",
+      "titel": "Der Läufer in der Falle",
+      "merksatz": "Steht der Läufer auf b3, denk an c5 und c4.",
+      "text": "Erst tauschst du auf d4, dann laufen die Bauern.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "e1g1",
+        "f8e7",
+        "f1e1",
+        "b7b5",
+        "a4b3",
+        "d7d6",
+        "d2d4"
+      ],
+      "pfeile": [
+        "c6d4"
+      ],
+      "ringe": [
+        "b3",
+        "c4"
+      ],
+      "varianten": [
+        "geschlossen"
+      ]
+    },
+    {
+      "id": "d4-springer-e4",
+      "titel": "Der Springer in die Mitte",
+      "merksatz": "Greift ein Bauer deinen Springer an, geh nach vorn.",
+      "text": "Auf e4 steht er fest und stört Weiß.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "d2d4",
+        "e5d4",
+        "e4e5"
+      ],
+      "pfeile": [
+        "f6e4"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "frueh-d4"
+      ]
+    },
+    {
+      "id": "d4-bauern",
+      "titel": "Mit Bauern jagen",
+      "merksatz": "Steht die Dame früh draußen, jag sie mit Bauern.",
+      "text": "Nach b5 und c5 kommt noch c4 gegen den Läufer.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "c6d4",
+        "d1d4"
+      ],
+      "pfeile": [
+        "b7b5"
+      ],
+      "ringe": [
+        "a4",
+        "d4"
+      ],
+      "varianten": [
+        "frueh-d4"
+      ]
+    },
+    {
+      "id": "e4-nehmen",
+      "titel": "Der freie Bauer",
+      "merksatz": "Prüf nach jedem weißen Zug, ob e4 gedeckt ist.",
+      "text": "Nach c3 deckt kein Springer den Bauern e4.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "c2c3"
+      ],
+      "pfeile": [
+        "f6e4"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "ungedeckt-e4",
+        "laeufer-c4"
+      ]
+    },
+    {
+      "id": "ld6-stuetze",
+      "titel": "Der Läufer deckt e5",
+      "merksatz": "Hast du beide Läufer, entwickle sie schnell.",
+      "text": "Auf d6 deckt er e5 und macht die Rochade frei.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "a4c6",
+        "d7c6",
+        "d2d3"
+      ],
+      "pfeile": [
+        "f8d6"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "ungedeckt-e4",
+        "abtausch-c6"
+      ]
+    },
+    {
+      "id": "lg4-fessel",
+      "titel": "Fesseln nach dem Tausch",
+      "merksatz": "Hast du beide Läufer, bring sie gleich ins Spiel.",
+      "text": "Auf g4 fesselt er den Springer f3.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5c6",
+        "d7c6",
+        "e1g1"
+      ],
+      "pfeile": [
+        "c8g4"
+      ],
+      "ringe": [
+        "f3"
+      ],
+      "varianten": [
+        "abtausch-c6"
+      ]
+    },
+    {
+      "id": "dd4-gabel",
+      "titel": "Die Dame greift doppelt an",
+      "merksatz": "Nimmt Weiß auf e5, geh mit der Dame nach d4.",
+      "text": "Sie greift den Springer e5 und den Bauern e4 an.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5c6",
+        "d7c6",
+        "f3e5"
+      ],
+      "pfeile": [
+        "d8d4"
+      ],
+      "ringe": [
+        "e5",
+        "e4"
+      ],
+      "varianten": [
+        "abtausch-c6"
+      ]
+    },
+    {
+      "id": "lc4-d5",
+      "titel": "Mit Tempo decken",
+      "merksatz": "Deck eine Figur mit einem Zug, der angreift.",
+      "text": "Der Bauer d5 trifft den Läufer c4.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5c4",
+        "g8f6",
+        "e1g1",
+        "f6e4",
+        "f1e1"
+      ],
+      "pfeile": [
+        "d7d5"
+      ],
+      "ringe": [
+        "c4",
+        "e4"
+      ],
+      "varianten": [
+        "laeufer-c4"
+      ]
+    }
+  ]
+}

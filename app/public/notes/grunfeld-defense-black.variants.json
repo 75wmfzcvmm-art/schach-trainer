@@ -1,0 +1,650 @@
+{
+  "slug": "grunfeld-defense-black",
+  "variants": [
+    {
+      "id": "abtausch",
+      "name": "Weiß tauscht und baut die Mitte",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "c4d5"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "g1f3",
+          "f8g7",
+          "c4d5"
+        ]
+      ],
+      "worum": "Weiß bekommt eine große Mitte. Genau die greifst du mit c5 und Läufer g7 an.",
+      "ziel": "Nach e4 tausch auf c3, spiel Lg7, c5, Sc6 und 0-0.",
+      "gegner": "Weiß will mit d5 oder einem Angriff vorrücken.",
+      "falle": "Spiel c5, bevor Weiß alles gedeckt hat. Die Mitte wird sonst zu stark."
+    },
+    {
+      "id": "russisch-db3",
+      "name": "Weiß greift mit Db3 an",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "g1f3",
+          "f8g7",
+          "d1b3"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "d1b3"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "g1f3",
+          "f8g7",
+          "d1a4"
+        ]
+      ],
+      "worum": "Du gibst die Mitte kurz auf. Die weiße Dame wird auf c4 zum Ziel.",
+      "ziel": "Spiel dxc4, 0-0, Sa6 und c5.",
+      "gegner": "Weiß will Mitte und Entwicklung zugleich.",
+      "falle": "Halte d5 nicht mit aller Kraft. Nach dxc4 gewinnst du Zeit gegen die Dame."
+    },
+    {
+      "id": "laeufer-f4",
+      "name": "Weiß spielt Lf4",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "c1f4"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "g1f3",
+          "f8g7",
+          "c1f4"
+        ]
+      ],
+      "worum": "Weiß greift c7 an. Du rochierst und antwortest mit c5.",
+      "ziel": "Spiel Lg7, 0-0 und c5. Nach dxc5 kommt Da5.",
+      "gegner": "Weiß will am Damenflügel Bauern gewinnen.",
+      "falle": "Nimmt Weiß auf c7, rette nicht den Bauern. Entwickle dich und nimm auf g2."
+    },
+    {
+      "id": "laeufer-g5",
+      "name": "Weiß spielt Lg5",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "c1g5"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "g1f3",
+          "f8g7",
+          "c1g5"
+        ]
+      ],
+      "worum": "Dein Springer springt nach e4 und greift den Läufer an.",
+      "ziel": "Spiel Se4. Danach tausch auf c3 oder g5 und spiel c5.",
+      "gegner": "Weiß will deinen Springer f6 tauschen.",
+      "falle": "Schlägt Weiß mit dem Springer auf d5, hängt sein Läufer g5."
+    },
+    {
+      "id": "e3-ruhig",
+      "name": "Weiß spielt ruhig e3",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "e2e3"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "g1f3",
+          "f8g7",
+          "e2e3"
+        ]
+      ],
+      "worum": "Weiß baut sich fest auf. Du rochierst und greifst mit c5 an.",
+      "ziel": "Spiel Lg7, 0-0, c5 und Sc6.",
+      "gegner": "Weiß will sicher stehen und später vorrücken.",
+      "falle": "Lass Weiß nicht in Ruhe: c5 kommt direkt nach der Rochade."
+    },
+    {
+      "id": "seltene-zuege",
+      "name": "Weiß weicht früh ab",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "f2f3"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "g2g3"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "c4c5"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "d7d5",
+          "e2e4"
+        ]
+      ],
+      "worum": "Dein Plan bleibt: Lg7, auf d5 schlagen und c5 spielen.",
+      "ziel": "Gegen e4 nimm den Bauern. Gegen c5 rochiere und spiel b6.",
+      "gegner": "Weiß will dich überraschen.",
+      "falle": "Nach e4 und f3 nimm beide Bauern und stell dich dann sicher auf."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "d7d5"
+      ],
+      "zweige": [
+        {
+          "zug": "c4d5",
+          "san": "4.cxd5",
+          "variante": "abtausch"
+        },
+        {
+          "zug": "g1f3",
+          "san": "4.Sf3",
+          "variante": "abtausch"
+        },
+        {
+          "zug": "c1f4",
+          "san": "4.Lf4",
+          "variante": "laeufer-f4"
+        },
+        {
+          "zug": "c1g5",
+          "san": "4.Lg5",
+          "variante": "laeufer-g5"
+        },
+        {
+          "zug": "e2e3",
+          "san": "4.e3",
+          "variante": "e3-ruhig"
+        },
+        {
+          "zug": "d1b3",
+          "san": "4.Db3",
+          "variante": "russisch-db3"
+        },
+        {
+          "zug": "f2f3",
+          "san": "4.f3",
+          "variante": "seltene-zuege"
+        },
+        {
+          "zug": "g2g3",
+          "san": "4.g3",
+          "variante": "seltene-zuege"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "d7d5",
+        "g1f3",
+        "f8g7"
+      ],
+      "zweige": [
+        {
+          "zug": "c4d5",
+          "san": "5.cxd5",
+          "variante": "abtausch"
+        },
+        {
+          "zug": "d1b3",
+          "san": "5.Db3",
+          "variante": "russisch-db3"
+        },
+        {
+          "zug": "c1g5",
+          "san": "5.Lg5",
+          "variante": "laeufer-g5"
+        },
+        {
+          "zug": "c1f4",
+          "san": "5.Lf4",
+          "variante": "laeufer-f4"
+        },
+        {
+          "zug": "e2e3",
+          "san": "5.e3",
+          "variante": "e3-ruhig"
+        }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "c5-druck",
+      "titel": "c5 gegen d4",
+      "merksatz": "Greif eine große Mitte an, bevor sie fest steht.",
+      "text": "Läufer g7 und Bauer c5 treffen beide d4.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "d7d5",
+        "c4d5",
+        "f6d5",
+        "e2e4",
+        "d5c3",
+        "b2c3",
+        "f8g7",
+        "f1c4"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "abtausch"
+      ]
+    },
+    {
+      "id": "da5-c3",
+      "titel": "Die Dame gegen c3",
+      "merksatz": "Greif den schwächsten Punkt der Kette an.",
+      "text": "Auf a5 bindet die Dame Figuren an c3.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "d7d5",
+        "c4d5",
+        "f6d5",
+        "e2e4",
+        "d5c3",
+        "b2c3",
+        "f8g7",
+        "g1f3",
+        "c7c5",
+        "c1e3"
+      ],
+      "pfeile": [
+        "d8a5"
+      ],
+      "ringe": [
+        "c3"
+      ],
+      "varianten": [
+        "abtausch"
+      ]
+    },
+    {
+      "id": "sa6-c5",
+      "titel": "Der Springer stützt c5",
+      "merksatz": "Bereite deinen Gegenschlag vor.",
+      "text": "Der Springer a6 hilft beim Vorstoß c5.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "d7d5",
+        "g1f3",
+        "f8g7",
+        "d1b3",
+        "d5c4",
+        "b3c4",
+        "e8g8",
+        "e2e4"
+      ],
+      "pfeile": [
+        "b8a6"
+      ],
+      "ringe": [
+        "c5"
+      ],
+      "varianten": [
+        "russisch-db3"
+      ]
+    },
+    {
+      "id": "dxc4",
+      "titel": "Die Dame herauslocken",
+      "merksatz": "Lock die Dame heraus und greif sie an.",
+      "text": "Auf c4 steht sie im Weg deiner Figuren.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "d7d5",
+        "g1f3",
+        "f8g7",
+        "d1b3"
+      ],
+      "pfeile": [
+        "d5c4"
+      ],
+      "ringe": [
+        "c4"
+      ],
+      "varianten": [
+        "russisch-db3"
+      ]
+    },
+    {
+      "id": "lf4-c5",
+      "titel": "Sofort gegen d4",
+      "merksatz": "Hat der Läufer c1 den Damenflügel verlassen, schlag dort zu.",
+      "text": "Nach dxc5 kommt Da5.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "d7d5",
+        "g1f3",
+        "f8g7",
+        "c1f4",
+        "e8g8",
+        "e2e3"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "laeufer-f4"
+      ]
+    },
+    {
+      "id": "lf4-sa6",
+      "titel": "Entwicklung statt Bauer",
+      "merksatz": "Nimmt Weiß einen Randbauern, entwickle dich.",
+      "text": "Die Dame d5 schaut schon auf g2.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "d7d5",
+        "c1f4",
+        "f8g7",
+        "e2e3",
+        "e8g8",
+        "c4d5",
+        "f6d5",
+        "c3d5",
+        "d8d5",
+        "f4c7"
+      ],
+      "pfeile": [
+        "b8a6"
+      ],
+      "ringe": [
+        "g2"
+      ],
+      "varianten": [
+        "laeufer-f4"
+      ]
+    },
+    {
+      "id": "se4",
+      "titel": "Der Sprung nach e4",
+      "merksatz": "Greift ein Läufer deinen Springer an, spring mit Angriff weg.",
+      "text": "Auf e4 trifft er den Läufer g5.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "d7d5",
+        "g1f3",
+        "f8g7",
+        "c1g5"
+      ],
+      "pfeile": [
+        "f6e4"
+      ],
+      "ringe": [
+        "g5"
+      ],
+      "varianten": [
+        "laeufer-g5"
+      ]
+    },
+    {
+      "id": "lg5-c5",
+      "titel": "Druck auf die Doppelbauern",
+      "merksatz": "Hat Weiß Doppelbauern, greif sie an.",
+      "text": "Mit c5 triffst du d4, der Läufer g7 hilft mit.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "d7d5",
+        "c1g5",
+        "f6e4",
+        "g5h4",
+        "e4c3",
+        "b2c3",
+        "f8g7",
+        "e2e3"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "d4",
+        "c3"
+      ],
+      "varianten": [
+        "laeufer-g5"
+      ]
+    },
+    {
+      "id": "e3-c5",
+      "titel": "Auch ruhig gilt c5",
+      "merksatz": "Dein Plan bleibt immer gleich: Druck auf d4.",
+      "text": "Nach cxd4 wird der Bauer d4 zum Ziel.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "d7d5",
+        "e2e3",
+        "f8g7",
+        "g1f3",
+        "e8g8",
+        "f1d3"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "e3-ruhig"
+      ]
+    },
+    {
+      "id": "e3-rochade",
+      "titel": "Erst sicher, dann aktiv",
+      "merksatz": "Rochiere, bevor du die Mitte öffnest.",
+      "text": "Danach greift c5 mit voller Kraft an.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "d7d5",
+        "e2e3",
+        "f8g7",
+        "g1f3"
+      ],
+      "pfeile": [
+        "e8g8"
+      ],
+      "ringe": [
+        "g8"
+      ],
+      "varianten": [
+        "e3-ruhig"
+      ]
+    },
+    {
+      "id": "e4-nehmen",
+      "titel": "Das Gambit annehmen",
+      "merksatz": "Nimm einen Bauern, wenn du danach gesund stehst.",
+      "text": "Der Läufer kommt gleich nach g7.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "d7d5",
+        "e2e4",
+        "d5e4",
+        "f2f3"
+      ],
+      "pfeile": [
+        "e4f3"
+      ],
+      "ringe": [
+        "f3"
+      ],
+      "varianten": [
+        "seltene-zuege"
+      ]
+    },
+    {
+      "id": "c5-b6",
+      "titel": "Die Spitze angreifen",
+      "merksatz": "Rückt ein Bauer vor, greif ihn an der Spitze an.",
+      "text": "Mit b6 löst du den Bauern c5 auf.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "d7d5",
+        "c4c5",
+        "f8g7",
+        "g1f3",
+        "e8g8",
+        "e2e3"
+      ],
+      "pfeile": [
+        "b7b6"
+      ],
+      "ringe": [
+        "c5"
+      ],
+      "varianten": [
+        "seltene-zuege"
+      ]
+    }
+  ]
+}
