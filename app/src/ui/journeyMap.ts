@@ -59,6 +59,15 @@ export function mapSvg(j: JourneyData, view: string, id: string, reached: number
   return `<svg viewBox="${view}" aria-hidden="true" focusable="false"><defs>${reveals}</defs><rect width="390" height="${j.height}" fill="var(--sea)"/>${waveGroup}${aurora(j, id)}<path d="${j.coast}" fill="var(--land)" stroke="var(--foam)" stroke-width="12" stroke-linejoin="round"/><path d="${j.coast}" fill="var(--land)"/>${hills}${blocks}${water}${islands}${lakes}${peaks(j)}${trees}<path d="${route}" fill="none" stroke="var(--route)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/><path data-done d="${route}" fill="none" stroke="var(--brass)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 100000"/>${sketches}${coloured}<g data-boat></g></svg>`;
 }
 
+/** Nur die farbige Zeichnung eines Orts, passend über `mapSvg` mit demselben Ausschnitt (Reisefilm). */
+export const artOverlay = (j: JourneyData, place: number, view: string) => `<svg viewBox="${view}" aria-hidden="true" focusable="false">${art(j, j.places[place], "")}</svg>`;
+
+/** Zurückgelegter Weg und Figur als eigene Ebene: So muss beim Fahren nicht die ganze Karte neu gezeichnet werden (Reisefilm). */
+export function routeOverlay(j: JourneyData, view: string): string {
+  const line = (width: number, opacity: number) => `<path d="${fullPath(j)}" fill="none" stroke="var(--brass)" stroke-opacity="${opacity}" stroke-width="${width}" stroke-linecap="round" stroke-dasharray="0 100000"/>`;
+  return `<svg viewBox="${view}" aria-hidden="true" focusable="false">${line(18, 0.28)}${line(7, 1)}<g data-boat></g></svg>`;
+}
+
 /** Wie weit die Reise auf der Route ist (0 … Länge), aus gesehenen Karten; erreichte Orte zählen mindestens bis zu ihrem Hafen. */
 export function routeDistance(stops: number[], p: Pick<JourneyProgress, "places" | "seen" | "reached">): number {
   const n = p.places.length;

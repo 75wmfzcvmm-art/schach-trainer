@@ -7,6 +7,7 @@ import { playSound } from "../../core/audio";
 import { haptic } from "../../core/haptics";
 import { Button } from "./Button";
 import { Konfetti } from "./Effekte";
+import { filmLaeuft } from "./ReiseFilm";
 import { ErfolgWappen } from "./Wappen";
 
 export const neueErfolge = signal<ErfolgDef[]>([]);
@@ -16,7 +17,8 @@ const STUFE = ["Bronze", "Silber", "Gold"] as const;
 
 export function ErfolgFeier() {
   const liste = neueErfolge.value;
-  const d = liste[0];
+  // Der Reisefilm am Rundenende läuft erst zu Ende
+  const d = filmLaeuft.value ? undefined : liste[0];
   const weiter = () => { neueErfolge.value = neueErfolge.value.slice(1); };
   useEffect(() => {
     if (!d) return;

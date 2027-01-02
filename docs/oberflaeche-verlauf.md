@@ -50,6 +50,7 @@ Stand 2026-12-28, vorher in `app/src/ui/CLAUDE.md`. Nur gezielt per `grep` lesen
 - Schilde oben auf Heute antippbar → Erklärblatt (Tage- und Blitz-Serie).
 - Tagesaufgaben: `core/quests.ts`, `components/Tagesaufgaben.tsx`; Fortschritt aus training.ts.
 - Fehler-Fenster „Hakt etwas?“: `components/FehlerFenster.tsx` (Signal `bugAsk`, `problemLink()` auch für die Einstellungen), erscheint auf „Heute“; `SessionDone` entscheidet über `core/feedback.ts` und stößt auf dem iPhone die Bewertungsfrage an.
+- Reisefilm (Wunsch vom 2027-01-02, „Vollbild-Animation für kurze Zeit und dann wieder der Endbildschirm“): Nach einer Runde mit neuen Karten fährt die Figur im Vollbild über die Karte, die Kamera gibt den Blick auf das nächste Ziel frei, die Zahl der Karten bis dorthin zählt herunter. Bei einem neuen Ort wird er farbig, mit Ring, Ton und Vibration. Mehrere Reisen in einer Runde: nur eine, ein neuer Ort zuerst, sonst der längste Weg. Karte und Figur liegen in zwei Ebenen, und es wird nur der sichtbare Teil der Karte gezeichnet, damit es auf alten Handys nicht ruckt. Auf dem Endbildschirm steht diese Reise danach schon fertig da (`filmed`, `OrtAnkunft still`).
 - „Morgen wartet“: `core/tomorrow.ts`, Karte in SessionDone.
 - Wochenrückblick: `core/weekReview.ts`, `components/Wochenrueckblick.tsx` oben in Progress.
 - Wochen-Truhe: `core/chest.ts`, `components/Truhe.tsx` auf Heute.

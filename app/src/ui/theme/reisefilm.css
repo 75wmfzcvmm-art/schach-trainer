@@ -1,0 +1,45 @@
+/* Reisefilm am Rundenende (ReiseFilm.tsx): Karte im Vollbild, unten eine Tafel. Flach wie der Rest: kein Verlauf, kein Schein. */
+.reisefilm { position: fixed; inset: 0; z-index: 20; overflow: hidden; background: var(--bg); animation: film-ein 260ms var(--ease-out) both; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.reisefilm--aus { animation: film-aus 300ms var(--ease-out) both; }
+.reisefilm__welt { position: absolute; inset: 0; background: var(--land); }
+/* Küstenreisen beginnen im offenen Meer */
+.reisefilm__welt--meer { background: var(--sea); }
+.reisefilm__buehne { position: relative; height: 100%; margin: 0 auto; overflow: hidden; }
+.reisefilm__kamera { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+/* Weg und Figur liegen in einer eigenen Ebene darüber */
+.reisefilm__karte [data-done] { display: none; }
+.reisefilm__ort, .reisefilm__strecke { position: absolute; inset: 0; }
+/* Der neue Ort wird von seiner Mitte aus farbig */
+.reisefilm__ort { clip-path: circle(0 at var(--ox) var(--oy)); }
+.reisefilm__ort--da { clip-path: circle(46% at var(--ox) var(--oy)); transition: clip-path 800ms var(--ease-out); }
+.reisefilm__ort--da .jmap__svg { transform-origin: var(--ox) var(--oy); animation: film-ort 700ms var(--ease-out) both; }
+.reisefilm__ring { position: absolute; aspect-ratio: 1; margin: 0; border: 9px solid var(--brass); border-radius: 50%; translate: -50% -50%; animation: film-ring 900ms var(--ease-out) both; }
+
+.reisefilm__tafel {
+  position: absolute; left: 0; right: 0; bottom: 0; display: grid; justify-items: center; gap: 4px;
+  padding: 20px 24px calc(var(--safe-bottom) + 28px); border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--surface-1); border-top: 1px solid var(--line-strong);
+  text-align: center; animation: film-tafel 420ms var(--ease-out) 120ms both;
+}
+.reisefilm__tafel p { margin: 0; }
+.reisefilm__neu { color: var(--brass-text); font-size: 15px; font-weight: 800; }
+.reisefilm__rest { font-size: 20px; font-weight: 800; line-height: 44px; }
+.reisefilm__zahl { font-size: 44px; font-weight: 900; line-height: 1; }
+.reisefilm__name { font-size: 30px; font-weight: 900; line-height: 44px; animation: film-name 420ms var(--ease-bounce) both; }
+.reisefilm__tafel .jbar { width: min(100%, 340px); height: 10px; margin: 6px 0 2px; }
+.reisefilm__tafel .jbar i { transition: none; }
+.reisefilm__orte { color: var(--text-2); font-size: 14px; font-weight: 700; }
+.reisefilm__tafel--da { border-top-color: var(--brass); }
+
+.reisefilm__weiter {
+  position: absolute; top: calc(var(--safe-top) + 10px); right: 12px; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-pill);
+  background: var(--surface-1); color: var(--text); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+}
+.reisefilm__weiter:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+
+@keyframes film-ein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes film-aus { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-24px); } }
+@keyframes film-tafel { from { opacity: 0; transform: translateY(60%); } to { opacity: 1; transform: none; } }
+@keyframes film-name { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes film-ort { from { transform: none; } 45% { transform: scale(1.06); } to { transform: none; } }
+@keyframes film-ring { from { opacity: 1; transform: scale(.55); } to { opacity: 0; transform: scale(1.5); } }
+@media (prefers-reduced-motion: reduce) { .reisefilm, .reisefilm__tafel, .reisefilm__ring, .reisefilm__name, .reisefilm__ort--da .jmap__svg { animation: none; } }

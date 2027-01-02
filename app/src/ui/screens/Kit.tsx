@@ -16,10 +16,32 @@ import { MiniBoard } from "../components/MiniBoard";
 import { SERIE_SCHLAG_MS, SerieFeier } from "../components/SerieFeier";
 import { StufenStempel } from "../components/StufenStempel";
 import type { Milestone } from "../../core/stage";
+import { journeyProgress, type JourneyProgress } from "../../core/journey";
+import { validatePack } from "../../core/pack";
+import { DEFAULT_SETTINGS } from "../../core/settings";
+import { ReiseFilm, type FilmDaten } from "../components/ReiseFilm";
+import { loadJourney } from "../journeys";
 
 /** Nur im Entwicklungs-Build: alle Bausteine auf einen Blick (#/kit). */
 const KIT_PROFIL = { name: "Lena-K", blitze: 12480, combo: 37, tier: 3, streak: 12, days: 64, longest: 21, mastered: 182, traps: 14,
   achievements: ["tage-3", "tage-7", "serie-10", "fallen-1", "blitze-500", "treue-10"], me: false };
+
+/** Reisefilm vom Rundenende abspielen: `von` und `bis` sind gesehene Karten. */
+function FilmProbe() {
+  const [film, setFilm] = useState<FilmDaten | null>(null);
+  const los = async (slug: string, von: number, bis: number) => {
+    const journey = (await loadJourney(slug))!;
+    const { cards } = validatePack(await (await fetch(`${import.meta.env.BASE_URL}packs/${slug}.json`)).json());
+    const base = journeyProgress(cards, new Map(), { ...DEFAULT_SETTINGS, entries: [slug] }, slug, journey.places.length);
+    const stand = (seen: number): JourneyProgress => { const reached = base.places.filter(p => p.at <= seen).length; return { ...base, seen, reached, toNext: (base.places[reached]?.at ?? seen) - seen }; };
+    setFilm({ journey, from: stand(von), to: stand(bis) });
+  };
+  return <div class="row" style={{ flexWrap: "wrap", gap: "8px" }}>
+    <Button onClick={() => void los("italian-game-white", 2, 7)}>Weg</Button><Button onClick={() => void los("italian-game-white", 5, 10)}>Neuer Ort</Button>
+    <Button onClick={() => void los("kings-gambit-white", 34, 39)}>Königsgambit</Button><Button onClick={() => void los("alekhine-defense-black", 44, 51)}>Ziel der Reise</Button>
+    {film && <ReiseFilm {...film} onDone={() => setFilm(null)} />}
+  </div>;
+}
 
 /** Feiern auf einem Brett abspielen, wie im Training. */
 function FeierProbe() {
@@ -47,6 +69,7 @@ export function Kit() {
     <main class="screen stack">
       <h1 class="title-xl">Bausteine</h1>
       <FeierProbe />
+      <section class="panel stack stack--sm" aria-label="Reisefilm"><span class="section-title">Reisefilm</span><FilmProbe /></section>
       <div class="row" style={{ flexWrap: "wrap", gap: "8px" }}>
         {ERFOLGE.map(d => <button type="button" class="erfolg" aria-label={`Feier zeigen: ${d.name}`} onClick={() => zeigeErfolge([d])}><ErfolgWappen familie={d.familie} stufe={d.stufe} ziel={d.ziel} size={56} /></button>)}
       </div>

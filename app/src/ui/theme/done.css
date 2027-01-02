@@ -59,6 +59,7 @@
   border: 2px solid var(--brass); border-radius: 14px; background: var(--surface-1); text-align: center;
   animation: ort-ein 520ms var(--ease-out) 1350ms both;
 }
+.ort-ankunft--still { animation: none; }
 .ort-ankunft__klein { color: var(--text-2); font-size: 13px; font-weight: 700; }
 .ort-ankunft__name { color: var(--brass-text); font-size: 20px; font-weight: 800; }
 .ort-ankunft__funken { position: absolute; inset: 0; }

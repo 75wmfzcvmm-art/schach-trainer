@@ -48,22 +48,24 @@ export function JourneyMap({ journey, progress, view, id, arrivedAt = -1, onPosi
       }
       return pt;
     };
+    // Nicht `onPosition?.(place(…).y)`: Ohne onPosition würde place gar nicht erst aufgerufen, Figur und Weg fehlten
+    const setze = (y: number) => onPosition?.(y);
     const target = routeDistance(stops, progress);
     if (before && arrivedAt < 0 && !calm()) {
       const start = routeDistance(stops, before);
-      onPosition?.(place(start, before.reached).y);
+      setze(place(start, before.reached).y);
       void animate(900, t => place(start + (target - start) * t, before.reached), () => alive)
         .then(() => { if (alive) place(target, progress.reached); });
       return () => { alive = false; };
     }
     if (arrivedAt < 0 || calm()) {
-      onPosition?.(place(target, progress.reached).y);
+      setze(place(target, progress.reached).y);
       return () => { alive = false; };
     }
     const from = arrivedAt ? stops[arrivedAt - 1] : 0;
     const port = stops[arrivedAt];
     const circle = root.querySelector(`[data-reveal="${arrivedAt}"]`);
-    onPosition?.(place(from, arrivedAt).y);
+    setze(place(from, arrivedAt).y);
     void (async () => {
       await animate(700, t => place(from + (port - from) * t, arrivedAt), () => alive);
       await animate(650, t => circle?.setAttribute("r", String(REVEAL_RADIUS * t)), () => alive);

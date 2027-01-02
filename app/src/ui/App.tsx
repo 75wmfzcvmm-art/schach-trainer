@@ -16,7 +16,7 @@ import { Kit } from "./screens/Kit";
 import { Onboarding, shouldOnboard } from "./screens/Onboarding";
 import { OpeningsScreen } from "./screens/Openings";
 import { RankingScreen } from "./screens/Ranking";
-import { SessionDone } from "./screens/SessionDone";
+import { Rundenende } from "./screens/Rundenende";
 import { ProgressScreen } from "./screens/Progress";
 import { SettingsScreen } from "./screens/Settings";
 import { AlbumScreen } from "./screens/Album";
@@ -78,7 +78,7 @@ function Shell() {
     <div class="app">
       {view === "kit" && import.meta.env.DEV ? <Kit />
         : view === "train" ? <TrainScreen />
-          : view === "done" && lastSummary.value ? <SessionDone summary={lastSummary.value} onClose={() => navigate("home")} onMore={learnMore} loadWays={loadLastWays} />
+          : view === "done" && lastSummary.value ? <Rundenende summary={lastSummary.value} onClose={() => navigate("home")} onMore={learnMore} loadWays={loadLastWays} />
             : view === "openings" ? <OpeningsScreen />
               : view === "analyse" ? <AnalyseScreen />
                 : view === "ranking" && leaderboardEnabled() ? <RankingScreen />
