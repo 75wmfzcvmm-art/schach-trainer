@@ -1,0 +1,37 @@
+{
+ "quelle": "zusatz",
+ "linien": [
+  "1.e4 e5 2.Sc3 Lb4 3.Dg4 Sf6 4.Dxg7 Tg8 5.Dh6 Tg6 6.De3 d6 7.Sd5",
+  "1.e4 e5 2.Sc3 Lb4 3.Dg4 g6 4.Df3 Sf6 5.Sge2 0-0 6.a3",
+  "1.e4 e5 2.Sc3 Lb4 3.Dg4 Kf8 4.Df3 Sf6 5.Sge2 d6 6.a3",
+  "1.e4 e5 2.Sc3 c6 3.Sf3 d6 4.d4 Sd7 5.Lc4 Le7 6.dxe5 Sxe5 7.Sxe5 dxe5 8.Dh5",
+  "1.e4 e5 2.Sc3 c6 3.Sf3 d5 4.Sxe5 dxe4 5.Lc4",
+  "1.e4 e5 2.Sc3 f5 3.exf5 Sf6 4.g4 h6 5.Sf3 Sc6 6.Sh4",
+  "1.e4 e5 2.Sc3 f5 3.exf5 Sf6 4.g4 d5 5.g5",
+  "1.e4 e5 2.Sc3 f5 3.exf5 Sc6 4.Dh5+ Ke7 5.d4 Sf6 6.Lg5"
+ ],
+ "karten": [
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 e5 2.Sc3 f5 3.exf5 d6",
+   "loesung": "4.Dh5+ Ke7 5.Lc4"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 e5 2.Sc3 c6",
+   "loesung": "3.Sf3 d6 4.d4"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 e5 2.Sc3 Lb4",
+   "loesung": "3.Dg4 Sf6 4.Dxg7 Tg8 5.Dh6"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 e5 2.Sc3 Lb4 3.Dg4 Df6",
+   "loesung": "4.Sd5 Dd8 5.Dxg7"
+  }
+ ],
+ "gruende": {},
+ "trotzdem": []
+}

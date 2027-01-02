@@ -121,6 +121,20 @@
           "e2e3",
           "g8f6",
           "a2a3"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "c1f4"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "a2a3"
         ]
       ],
       "worum": "Weiß stellt den Läufer nach f4 oder zieht den a-Bauern ein Feld vor. Es gibt keinen frühen Angriff.",
@@ -130,7 +144,7 @@
     },
     {
       "id": "laeufer-g2",
-      "name": "Weiß stellt den Läufer nach g2",
+      "name": "Weiß stellt den Läufer nach g2 (Katalanisch)",
       "match": [
         [
           "d2d4",
@@ -140,12 +154,28 @@
           "g1f3",
           "g8f6",
           "g2g3"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "g2g3"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "g8f6",
+          "g2g3"
         ]
       ],
       "worum": "Weiß zieht den g-Bauern ein Feld vor und stellt den Läufer nach g2. Von dort zielt er über die lange Diagonale auf deinen Damenflügel.",
-      "ziel": "Gib mit dem Läufer auf b4 Schach, zieh ihn nach e7 zurück und rochiere. Danach deckst du d5 mit dem c-Bauern.",
+      "ziel": "Gib mit dem Läufer auf b4 Schach. Nach Ld2 gehst du nach e7 zurück und deckst d5 mit c6. Steht ein Springer auf c3, rochierst du und nimmst auf c4.",
       "gegner": "Weiß will mit dem Läufer auf g2 Druck auf d5 und b7 machen.",
-      "falle": "Hier gibt es keine echte Falle. Halte d5 gut gedeckt, denn der Läufer auf g2 zielt genau dorthin."
+      "falle": "Nimm nicht kopflos auf c4 und halte den Bauern um jeden Preis fest: Dann wird der Läufer g2 auf der langen Diagonale stark."
     },
     {
       "id": "springer-zuerst",
@@ -205,6 +235,23 @@
       "ziel": "Greif den Bauern c5 mit b6 an. Stützt Weiß ihn mit b4, greifst du mit a5 die Stütze an.",
       "gegner": "Weiß will die Bauern auf b4 und c5 halten und deinen Damenflügel einengen.",
       "falle": "Nimm nicht zu früh auf c5, solange Weiß mit dem b-Bauern zurückschlagen kann: Dann steht seine Kette wieder. Erst a5, dann tauschen."
+    },
+    {
+      "id": "bauer-e4",
+      "name": "Weiß opfert den Bauern e4",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e6",
+          "e2e4"
+        ]
+      ],
+      "worum": "Weiß schiebt sofort den e-Bauern vor und lässt ihn schlagen. Er hofft auf schnelles Spiel.",
+      "ziel": "Nimm den Bauern und deck ihn mit dem Springer auf f6. Danach stellst du den Läufer nach e7 und greifst d4 an.",
+      "gegner": "Weiß will den Bauern e4 zurückholen und schneller entwickelt sein als du.",
+      "falle": "Spiel nicht gleich Sf6, ohne zu nehmen: Der e-Bauer jagt den Springer sofort weiter, und dein Vorteil ist weg."
     }
   ],
   "landkarte": [
@@ -235,6 +282,26 @@
           "zug": "c4c5",
           "san": "3.c5",
           "variante": "c5-vorstoss"
+        },
+        {
+          "zug": "g2g3",
+          "san": "3.g3",
+          "variante": "laeufer-g2"
+        },
+        {
+          "zug": "c1f4",
+          "san": "3.Lf4",
+          "variante": "ruhige-systeme"
+        },
+        {
+          "zug": "a2a3",
+          "san": "3.a3",
+          "variante": "ruhige-systeme"
+        },
+        {
+          "zug": "e2e4",
+          "san": "3.e4",
+          "variante": "bauer-e4"
         }
       ]
     },
@@ -272,6 +339,11 @@
           "zug": "a2a3",
           "san": "4.a3",
           "variante": "ruhige-systeme"
+        },
+        {
+          "zug": "g2g3",
+          "san": "4.g3",
+          "variante": "laeufer-g2"
         }
       ]
     },
@@ -870,6 +942,99 @@
       ],
       "varianten": [
         "c5-vorstoss"
+      ]
+    },
+    {
+      "id": "e4-druck-d4",
+      "titel": "Druck auf d4",
+      "merksatz": "Hast du einen Bauern mehr, entwickle mit Angriff.",
+      "text": "Sc6 greift mit der Dame zusammen den Bauern d4 an. Weiß muss ihn decken.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "e2e4",
+        "d5e4",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7",
+        "g1e2"
+      ],
+      "pfeile": [
+        "b8c6"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "bauer-e4"
+      ]
+    },
+    {
+      "id": "e4-b2",
+      "titel": "Noch ein Bauer",
+      "merksatz": "Liegt ein Bauer ungedeckt da, nimm ihn, wenn nichts hängt.",
+      "text": "Tauscht Weiß danach die Damen, hast du zwei Bauern mehr.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "e2e4",
+        "d5e4",
+        "b1c3",
+        "g8f6",
+        "c1g5",
+        "f8e7",
+        "g5f6",
+        "e7f6",
+        "c3e4",
+        "f6d4",
+        "g1f3"
+      ],
+      "pfeile": [
+        "d4b2"
+      ],
+      "ringe": [
+        "b2"
+      ],
+      "varianten": [
+        "bauer-e4"
+      ]
+    },
+    {
+      "id": "g2-h6",
+      "titel": "Den Läufer g5 fragen",
+      "merksatz": "Hast du c4 genommen, frag den Läufer g5 mit h6.",
+      "text": "Tauscht er auf f6, schlägt deine Dame zurück und steht aktiv.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e6",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "f8b4",
+        "b1c3",
+        "e8g8",
+        "g1f3",
+        "d5c4",
+        "e1g1",
+        "b8c6",
+        "c1g5"
+      ],
+      "pfeile": [
+        "h7h6"
+      ],
+      "ringe": [
+        "g5",
+        "f6"
+      ],
+      "varianten": [
+        "laeufer-g2"
       ]
     }
   ]

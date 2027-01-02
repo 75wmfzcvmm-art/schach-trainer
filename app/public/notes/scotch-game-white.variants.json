@@ -40,7 +40,7 @@
       "worum": "Schwarz tauscht die Springer auf d4, deine Dame schlägt zurück und steht früh mitten auf dem Brett.",
       "ziel": "Entwickle Springer und Läufer, rochiere lang und öffne dann mit dem Bauern e5 die Mitte.",
       "gegner": "Schwarz will deine Dame mit seinen Figuren angreifen und so Zeit gewinnen.",
-      "falle": "Schieb den Bauern erst nach e5, wenn nach der langen Rochade dein Turm die Dame deckt. Vorher schlägt Schwarz den Bauern, und seine Dame greift deine Dame an."
+      "falle": "Steht der schwarze Bauer schon auf d6, schieb e5 erst nach der langen Rochade: Vorher schlägt Schwarz, und seine Dame greift deine an. Gegen 5…Sf6 dagegen kommt e5 sofort."
     },
     {
       "id": "springer-f6-b-bauer",
@@ -161,6 +161,86 @@
       "ziel": "Schlag auf e5 und stell den Läufer nach c4. Dann zielen Läufer und Springer auf f7, wo kein Bauer mehr steht.",
       "gegner": "Schwarz will die Mitte mit Bauern halten und dann in Ruhe entwickeln.",
       "falle": "Nimmt Schwarz mit dem Springer auf e5, tausch die Springer. Schlägt der f-Bauer zurück, holt deine Dame mit Schach von h5 aus den Bauern e5."
+    },
+    {
+      "id": "dame-h4",
+      "name": "Schwarz bringt die Dame früh nach h4",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "d2d4",
+          "e5d4",
+          "f3d4",
+          "d8h4"
+        ]
+      ],
+      "worum": "Schwarz greift mit der Dame deinen Bauern e4 an. Dafür steht sie früh und allein im Spiel.",
+      "ziel": "Spiel Sc3 und entwickle schnell. Nimmt Schwarz den Bauern e4, springst du nach b5 und greifst c7 an.",
+      "gegner": "Schwarz will den Bauern e4 gewinnen und mit Dame und Läufer auf f2 zielen.",
+      "falle": "Steht ein schwarzer Läufer auf c5, zieh den Springer d4 nicht sorglos weg: Dann setzt die Dame auf f2 matt. Deck f2 zuerst mit Le3."
+    },
+    {
+      "id": "schach-b4",
+      "name": "Schwarz gibt mit dem Läufer Schach",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "d2d4",
+          "e5d4",
+          "f3d4",
+          "f8b4"
+        ]
+      ],
+      "worum": "Der Läufer gibt auf b4 Schach. Du wehrst mit c3 ab, und er muss gleich noch einmal ziehen.",
+      "ziel": "Nutz die gewonnene Zeit: Deck Springer und Bauer e4, rochiere kurz und behalte mehr Platz in der Mitte.",
+      "gegner": "Schwarz will, dass dein Bauer auf c3 steht, denn dort nimmt er deinem Springer b1 das beste Feld.",
+      "falle": "Geht der Läufer nach c5, deck den Springer mit Le3. Spielt Schwarz dann Sf6, gewinnt Sxc6 eine Figur."
+    },
+    {
+      "id": "dame-f6",
+      "name": "Schwarz greift mit der Dame den Springer an",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "d2d4",
+          "e5d4",
+          "f3d4",
+          "d8f6"
+        ]
+      ],
+      "worum": "Die Dame greift deinen Springer d4 an und schielt auf f2. Sie nimmt aber ihrem Springer g8 das beste Feld.",
+      "ziel": "Deck beides mit Le3. Nach Lc5 und c3 stehst du wie in der Hauptvariante mit dem Läufer auf c5.",
+      "gegner": "Schwarz will Druck auf d4 machen und dann mit dem Läufer nach c5 kommen.",
+      "falle": "Entwickle nicht sorglos Sc3: Der Springer d4 ist zweimal angegriffen und nur einmal gedeckt. Du verlierst eine Figur."
+    },
+    {
+      "id": "ruhig-d6",
+      "name": "Schwarz nimmt erst auf d4 und spielt dann d6",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "d2d4",
+          "e5d4",
+          "f3d4",
+          "d7d6"
+        ]
+      ],
+      "worum": "Schwarz spielt ruhig und macht dem Läufer c8 den Weg frei. Seine Stellung ist fest, aber eng.",
+      "ziel": "Fessel den Springer mit Lb5 und greif ihn so zweimal an. Danach rochierst du und tauschst auf c6.",
+      "gegner": "Schwarz will mit Ld7, Sf6 und Le7 in Ruhe fertig entwickeln.",
+      "falle": "Greift der a-Bauer deinen Läufer an, zieh nicht zurück, sondern schlag auf c6: Danach holt dein Springer einen Bauern."
     }
   ],
   "landkarte": [
@@ -220,6 +300,26 @@
           "zug": "g8f6",
           "san": "4…Sf6",
           "variante": "springer-f6-b-bauer"
+        },
+        {
+          "zug": "d8h4",
+          "san": "4…Dh4",
+          "variante": "dame-h4"
+        },
+        {
+          "zug": "f8b4",
+          "san": "4…Lb4+",
+          "variante": "schach-b4"
+        },
+        {
+          "zug": "d8f6",
+          "san": "4…Df6",
+          "variante": "dame-f6"
+        },
+        {
+          "zug": "d7d6",
+          "san": "4…d6",
+          "variante": "ruhig-d6"
         }
       ]
     },
@@ -869,6 +969,275 @@
       ],
       "varianten": [
         "bauer-f6"
+      ]
+    },
+    {
+      "id": "h4-c7",
+      "titel": "Der Sprung nach b5",
+      "merksatz": "Ist die Dame weit weg, ist c7 schwach: Spring nach b5.",
+      "text": "Auf c7 droht eine Gabel gegen König und Turm.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "d8h4",
+        "b1c3",
+        "f8b4",
+        "f1e2",
+        "h4e4"
+      ],
+      "pfeile": [
+        "d4b5"
+      ],
+      "ringe": [
+        "c7"
+      ],
+      "varianten": [
+        "dame-h4"
+      ]
+    },
+    {
+      "id": "h4-e-linie",
+      "titel": "Der Turm auf die e-Linie",
+      "merksatz": "Steht der König in der Mitte, stell einen Turm auf die offene Linie.",
+      "text": "Te1 zielt auf die Dame e4, danach kommt Lg5.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "d8h4",
+        "b1c3",
+        "f8b4",
+        "f1e2",
+        "h4e4",
+        "d4b5",
+        "b4c3",
+        "b2c3",
+        "e8d8",
+        "e1g1",
+        "g8f6"
+      ],
+      "pfeile": [
+        "f1e1",
+        "c1g5"
+      ],
+      "ringe": [
+        "e4",
+        "f6"
+      ],
+      "varianten": [
+        "dame-h4"
+      ]
+    },
+    {
+      "id": "b4-f4",
+      "titel": "Mehr Raum mit f4",
+      "merksatz": "Hast du rochiert und die Mitte fest, rück mit dem f-Bauern vor.",
+      "text": "f4 nimmt dem Springer c6 das Feld e5.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "f8b4",
+        "c2c3",
+        "b4e7",
+        "f1d3",
+        "g8f6",
+        "e1g1",
+        "e8g8",
+        "b1d2",
+        "d7d6"
+      ],
+      "pfeile": [
+        "f2f4"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "schach-b4"
+      ]
+    },
+    {
+      "id": "b4-fessel",
+      "titel": "Tauschen, dann fesseln",
+      "merksatz": "Erst auf c6 tauschen, dann den Springer f6 fesseln.",
+      "text": "Nach Sxc6 bxc6 geht der Läufer nach g5 und bindet den Springer an die Dame.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "f8b4",
+        "c2c3",
+        "b4c5",
+        "c1e3",
+        "c5b6",
+        "b1d2",
+        "g8f6",
+        "f1d3",
+        "e8g8",
+        "e1g1",
+        "d7d6"
+      ],
+      "pfeile": [
+        "d4c6",
+        "e3g5"
+      ],
+      "ringe": [
+        "c6",
+        "f6"
+      ],
+      "varianten": [
+        "schach-b4"
+      ]
+    },
+    {
+      "id": "f6-rochade",
+      "titel": "Lang rochieren",
+      "merksatz": "Sind Dame und Läufer draußen, rochiere lang.",
+      "text": "Der Turm steht dann sofort auf der d-Linie, und dein König ist sicher.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "d8f6",
+        "c1e3",
+        "f8b4",
+        "b1c3",
+        "g8e7",
+        "d1d3",
+        "e8g8"
+      ],
+      "pfeile": [
+        "e1c1"
+      ],
+      "ringe": [
+        "d1"
+      ],
+      "varianten": [
+        "dame-f6"
+      ]
+    },
+    {
+      "id": "f6-vorsprung",
+      "titel": "Vorsprung nutzen",
+      "merksatz": "Hast du mehr Figuren im Spiel, bring König und Turm schnell in Stellung.",
+      "text": "Nach der langen Rochade jagen f3 und g4 die schwarze Dame.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "d8f6",
+        "c1e3",
+        "c6d4",
+        "e3d4",
+        "f6g6",
+        "b1c3",
+        "d7d6",
+        "d1d2",
+        "g8f6"
+      ],
+      "pfeile": [
+        "e1c1"
+      ],
+      "ringe": [
+        "g6"
+      ],
+      "varianten": [
+        "dame-f6"
+      ]
+    },
+    {
+      "id": "d6-f4",
+      "titel": "Mit f4 nach vorn",
+      "merksatz": "Steht Schwarz eng, nimm ihm mit f4 noch mehr Platz.",
+      "text": "Danach kommt die Dame nach f3 und hilft beim Angriff.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "d7d6",
+        "f1b5",
+        "c8d7",
+        "b1c3",
+        "g8f6",
+        "e1g1",
+        "f8e7",
+        "d4c6",
+        "d7c6",
+        "b5c6",
+        "b7c6"
+      ],
+      "pfeile": [
+        "f2f4",
+        "d1f3"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "ruhig-d6"
+      ]
+    },
+    {
+      "id": "d6-mehrbauer",
+      "titel": "Mehrbauer sichern",
+      "merksatz": "Hast du einen Bauern mehr, entwickle erst alle Figuren.",
+      "text": "Sc3 deckt e4, dann rochierst du. Der Mehrbauer läuft nicht weg.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "d2d4",
+        "e5d4",
+        "f3d4",
+        "d7d6",
+        "f1b5",
+        "a7a6",
+        "b5c6",
+        "b7c6",
+        "d4c6",
+        "d8d7",
+        "c6a5",
+        "g8f6"
+      ],
+      "pfeile": [
+        "b1c3"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "ruhig-d6"
       ]
     }
   ]

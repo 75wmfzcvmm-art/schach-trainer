@@ -1,0 +1,84 @@
+{
+ "quelle": "zusatz",
+ "linien": [
+  "1.e4 c6 2.f4 d5 3.e5 Lf5 4.Sf3 e6 5.d4 c5 6.c3 Sc6 7.Le3 Db6",
+  "1.e4 c6 2.f4 d5 3.exd5 cxd5 4.Sf3 Sc6 5.d4 Lg4 6.c3 e6 7.Le2 Ld6",
+  "1.e4 c6 2.f4 d5 3.Sc3 dxe4 4.Sxe4 Sf6 5.Sxf6+ exf6 6.Sf3 Ld6 7.d4 0-0",
+  "1.e4 c6 2.d3 d5 3.Sd2 e5 4.Sgf3 Ld6 5.g3 Sf6 6.Lg2 0-0 7.0-0 Te8",
+  "1.e4 c6 2.d3 d5 3.Sf3 Sd7 4.Sbd2 Dc7 5.exd5 cxd5 6.g3 Sgf6 7.Lg2 e6 8.0-0 Le7",
+  "1.e4 c6 2.c4 d5 3.exd5 cxd5 4.cxd5 Sf6 5.Sc3 Sxd5 6.Sf3 Sc6 7.d4 Lf5 8.Lb5 e6",
+  "1.e4 c6 2.c4 d5 3.exd5 cxd5 4.cxd5 Sf6 5.Lb5+ Sbd7 6.Sc3 a6 7.La4 b5",
+  "1.e4 c6 2.c4 d5 3.exd5 cxd5 4.d4 Sf6 5.Sc3 e6 6.Sf3 Le7 7.cxd5 Sxd5 8.Ld3 Sc6",
+  "1.e4 c6 2.d4 d5 3.f3 dxe4 4.fxe4 e5 5.Sf3 Lg4 6.Lc4 Sd7 7.0-0 Sgf6 8.c3 Ld6",
+  "1.e4 c6 2.d4 d5 3.f3 dxe4 4.Sc3 exf3 5.Sxf3 Sf6 6.Lc4 Lf5 7.0-0 e6",
+  "1.e4 c6 2.d4 d5 3.Sd2 dxe4 4.Sxe4 Lf5 5.Sg3 Lg6 6.Sf3 Sd7 7.h4 h6 8.h5 Lh7 9.Ld3 Lxd3",
+  "1.e4 c6 2.d4 d5 3.Sd2 dxe4 4.Sxe4 Lf5 5.Sc5 b6 6.Sb3 e6 7.Sf3 Sf6 8.Ld3 Lxd3 9.Dxd3 Ld6",
+  "1.e4 c6 2.d4 d5 3.Ld3 dxe4 4.Lxe4 Sf6 5.Lf3 Lf5 6.Se2 e6 7.0-0 Ld6",
+  "1.e4 c6 2.d4 d5 3.Ld3 dxe4 4.Lxe4 Sf6 5.Ld3 Dxd4 6.Sf3 Dd8 7.0-0 Lg4"
+ ],
+ "karten": [
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 c6 2.d4 d5 3.f3 dxe4 4.fxe4 e5 5.dxe5",
+   "loesung": "5…Dh4+ 6.g3 Dxe4+ 7.De2 Dxh1"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 c6 2.d4 d5 3.f3 dxe4 4.fxe4 e5 5.dxe5 Dh4+ 6.Ke2 Dxe4+ 7.Kf2",
+   "loesung": "7…Lc5+ 8.Kg3 Dg6+ 9.Kf4 Df5+ 10.Kg3 Df2#"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 c6 2.d4 d5 3.Ld3 dxe4 4.Lxe4 Sf6 5.Ld3",
+   "loesung": "5…Dxd4 6.Sf3 Dd8"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 c6 2.c4 d5 3.exd5 cxd5 4.cxd5",
+   "loesung": "4…Sf6 5.Sc3 Sxd5"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 c6 2.d4 d5 3.f3",
+   "loesung": "3…dxe4 4.fxe4 e5 5.Sf3 Lg4"
+  }
+ ],
+ "gruende": {
+  "1.e4 c6 2.f4": "will den Bauern e5 stützen und am Königsflügel angreifen",
+  "1.e4 c6 2.f4 d5": "greift den Bauern e4 an, bevor Weiß sich aufbaut",
+  "1.e4 c6 2.f4 d5 3.e5 Lf5": "bringt den Läufer heraus, bevor e6 ihn einsperrt",
+  "1.e4 c6 2.f4 d5 3.exd5 cxd5 4.Sf3 Sc6 5.d4 Lg4": "fesselt den Springer f3 an die Dame d1",
+  "1.e4 c6 2.f4 d5 3.exd5 cxd5 4.Sf3 Sc6 5.d4 Lg4 6.c3 e6 7.Le2 Ld6": "greift den Bauern f4 an und macht den Weg für 0-0 frei",
+  "1.e4 c6 2.f4 d5 3.Sc3 dxe4": "schlägt den Bauern und lockt den Springer nach e4",
+  "1.e4 c6 2.d3": "deckt den Bauern e4 ruhig und verzichtet auf d4",
+  "1.e4 c6 2.d3 d5 3.Sd2 e5 4.Sgf3 Ld6 5.g3": "bereitet den Läufer auf g2 vor",
+  "1.e4 c6 2.d3 d5 3.Sf3 Sd7 4.Sbd2 Dc7": "macht Weiß den Vorstoß e5 schwer",
+  "1.e4 c6 2.c4": "nimmt d5 ins Visier und lädt zum Tausch ein",
+  "1.e4 c6 2.c4 d5 3.exd5 cxd5 4.cxd5": "schlägt den Bauern d5, kann ihn aber nicht halten",
+  "1.e4 c6 2.c4 d5 3.exd5 cxd5 4.cxd5 Sf6 5.Sc3 Sxd5": "holt den Bauern zurück und steht stark in der Mitte",
+  "1.e4 c6 2.c4 d5 3.exd5 cxd5 4.cxd5 Sf6 5.Sc3 Sxd5 6.Sf3 Sc6 7.d4 Lf5": "bringt den Läufer heraus, bevor e6 ihn einsperrt",
+  "1.e4 c6 2.c4 d5 3.exd5 cxd5 4.d4 Sf6 5.Sc3 e6 6.Sf3 Le7": "macht den Weg für 0-0 frei",
+  "1.e4 c6 2.c4 d5 3.exd5 cxd5 4.d4 Sf6 5.Sc3 e6 6.Sf3 Le7 7.cxd5 Sxd5 8.Ld3 Sc6": "greift den Einzelbauern d4 an",
+  "1.e4 c6 2.d4 d5 3.f3": "deckt e4 mit dem Bauern, schwächt aber den eigenen König",
+  "1.e4 c6 2.d4 d5 3.f3 dxe4": "tauscht und nimmt dem König den Schutz durch den f-Bauern",
+  "1.e4 c6 2.d4 d5 3.f3 dxe4 4.fxe4 e5": "greift d4 an und öffnet der Dame den Weg nach h4",
+  "1.e4 c6 2.d4 d5 3.f3 dxe4 4.fxe4 e5 5.Sf3 Lg4": "fesselt den Springer f3, der d4 und e5 bewacht",
+  "1.e4 c6 2.d4 d5 3.f3 dxe4 4.Sc3": "opfert einen Bauern für schnelle Entwicklung",
+  "1.e4 c6 2.d4 d5 3.f3 dxe4 4.Sc3 exf3": "nimmt den angebotenen Bauern",
+  "1.e4 c6 2.d4 d5 3.f3 dxe4 4.Sc3 exf3 5.Sxf3 Sf6 6.Lc4 Lf5": "bringt den Läufer heraus, bevor e6 ihn einsperrt",
+  "1.e4 c6 2.d4 d5 3.Sd2": "deckt den Bauern e4 und hält den c-Bauern beweglich",
+  "1.e4 c6 2.d4 d5 3.Sd2 dxe4": "schlägt den Bauern und lockt den Springer nach e4",
+  "1.e4 c6 2.d4 d5 3.Sd2 dxe4 4.Sxe4 Lf5 5.Sg3 Lg6 6.Sf3 Sd7 7.h4": "will den Läufer g6 mit h5 jagen",
+  "1.e4 c6 2.d4 d5 3.Sd2 dxe4 4.Sxe4 Lf5 5.Sg3 Lg6 6.Sf3 Sd7 7.h4 h6": "schafft dem Läufer das Fluchtfeld h7",
+  "1.e4 c6 2.d4 d5 3.Sd2 dxe4 4.Sxe4 Lf5 5.Sg3 Lg6 6.Sf3 Sd7 7.h4 h6 8.h5 Lh7 9.Ld3 Lxd3": "tauscht die Läufer, bevor Weiß mehr Druck macht",
+  "1.e4 c6 2.d4 d5 3.Sd2 dxe4 4.Sxe4 Lf5 5.Sc5 b6": "verjagt den Springer, bevor er auf b7 schlägt",
+  "1.e4 c6 2.d4 d5 3.Ld3": "deckt e4 mit dem Läufer, der dort gleich angegriffen wird",
+  "1.e4 c6 2.d4 d5 3.Ld3 dxe4": "schlägt den Bauern und lockt den Läufer nach e4",
+  "1.e4 c6 2.d4 d5 3.Ld3 dxe4 4.Lxe4 Sf6 5.Lf3 Lf5": "bringt den Läufer heraus, bevor e6 ihn einsperrt",
+  "1.e4 c6 2.d4 d5 3.Ld3 dxe4 4.Lxe4 Sf6 5.Ld3": "rettet den Läufer, lässt aber d4 ungedeckt",
+  "1.e4 c6 2.d4 d5 3.Ld3 dxe4 4.Lxe4 Sf6 5.Ld3 Dxd4": "nimmt den Bauern, den der Läufer d3 verstellt",
+  "1.e4 c6 2.d4 d5 3.Ld3 dxe4 4.Lxe4 Sf6 5.Ld3 Dxd4 6.Sf3 Dd8 7.0-0 Lg4": "fesselt den Springer f3 an die Dame d1",
+  "1.e4 c6 2.d3 d5 3.Sf3 Sd7 4.Sbd2 Dc7 5.exd5 cxd5 6.g3": "bereitet den Läufer auf g2 vor",
+  "1.e4 c6 2.d3 d5 3.Sf3 Sd7 4.Sbd2 Dc7 5.exd5 cxd5 6.g3 Sgf6 7.Lg2 e6 8.0-0 Le7": "macht den Weg für 0-0 frei"
+ }
+}

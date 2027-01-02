@@ -60,7 +60,7 @@
     },
     {
       "id": "sofort-d-bauer",
-      "name": "Schwarz greift sofort mit dem d-Bauern an",
+      "name": "Schwarz öffnet sofort die Mitte mit d5",
       "match": [
         [
           "e2e4",
@@ -69,14 +69,14 @@
           "d7d5"
         ]
       ],
-      "worum": "Schwarz greift deinen Bauern e4 sofort mit dem d-Bauern an. Nach dem Tausch steht seine Dame früh auf d5.",
-      "ziel": "Besetze mit dem d-Bauern die Mitte und entwickle schnell. So kannst du die schwarze Dame später mit Tempo angreifen.",
-      "gegner": "Schwarz will mit Dame und Springer Druck auf deinen Bauern d4 machen.",
-      "falle": "Hier gibt es keine echte Falle. Deck d4 rechtzeitig mit dem Springer auf f3, denn Dame und Springer greifen ihn an."
+      "worum": "Du tauschst auf d5. Die schwarze Dame steht dann früh draußen, und du entwickelst dich mit Angriff auf sie.",
+      "ziel": "Spiel d4 und Sf3. Nach dem Tausch auf d4 geht der Springer von b1 nach c3 und greift die Dame an.",
+      "gegner": "Schwarz will schnell entwickeln und Druck auf deinen Bauern d4 machen.",
+      "falle": "Steht der Läufer auf g4, deck d4 nicht nur mit dem Springer f3. Spiel Le2 und löse die Fesselung."
     },
     {
       "id": "springer-f6",
-      "name": "Schwarz greift e4 sofort mit dem Springer an",
+      "name": "Schwarz greift e4 mit dem Springer an",
       "match": [
         [
           "e2e4",
@@ -85,10 +85,10 @@
           "g8f6"
         ]
       ],
-      "worum": "Schwarz greift deinen Bauern e4 mit dem Springer f6 an. Meist schiebst du e5 vor, und der Springer geht nach d5.",
-      "ziel": "Halte deinen Bauern e5 mit d4, Sf3 oder f4 fest. Er nimmt Schwarz viel Platz.",
-      "gegner": "Schwarz will deinen Bauern e5 mit d6 angreifen und den Springer d5 in der Mitte halten.",
-      "falle": "Nach 3.e5 Sd5 4.d4 cxd4 5.Sf3 nimmt Schwarz manchmal mit 5…dxc3. Dann ist die d-Linie offen: 6.Dxd5 schlägt den ungedeckten Springer."
+      "worum": "Du deckst e4 mit dem Läufer auf d3. Er steht dort kurz vor dem d-Bauern, findet aber auf c2 einen guten Platz.",
+      "ziel": "Spiel Sf3, rochiere und stell den Turm nach e1. Zieh dann den Läufer nach c2 und spiel d4.",
+      "gegner": "Schwarz will mit d5 die Mitte öffnen, solange dein Läufer den d-Bauern aufhält.",
+      "falle": "Geht Schwarz früh d5 und dann mit dem Springer nach d7, prüf sofort den Vorstoß e6."
     },
     {
       "id": "bauer-d6",
@@ -591,41 +591,6 @@
       ]
     },
     {
-      "id": "springer-d5-fordern",
-      "titel": "Den Springer d5 herausfordern",
-      "merksatz": "Der Springer d5 steht stark – greif ihn mit Sc3 an.",
-      "text": "Tauscht Schwarz, nimmst du mit dem Bauern b2 zurück, und d4 steht fester.",
-      "zuege": [
-        "e2e4",
-        "c7c5",
-        "c2c3",
-        "g8f6",
-        "e4e5",
-        "f6d5",
-        "d2d4",
-        "c5d4",
-        "g1f3",
-        "e7e6",
-        "c3d4",
-        "d7d6",
-        "f1c4",
-        "b8c6",
-        "e1g1",
-        "f8e7",
-        "d1e2",
-        "e8g8"
-      ],
-      "pfeile": [
-        "b1c3"
-      ],
-      "ringe": [
-        "d5"
-      ],
-      "varianten": [
-        "springer-f6"
-      ]
-    },
-    {
       "id": "turm-d1",
       "titel": "Turm hinter den Bauern d4",
       "merksatz": "Stell den Turm nach d1 hinter deinen Bauern d4.",
@@ -722,6 +687,85 @@
       ],
       "varianten": [
         "bauer-e5"
+      ]
+    },
+    {
+      "id": "f6-e5",
+      "titel": "Den Springer jagen",
+      "merksatz": "Greift Schwarz deine Mitte an, geh mit Tempo vor.",
+      "text": "Auf e5 vertreibt der Bauer den Springer f6.",
+      "zuege": [
+        "e2e4",
+        "c7c5",
+        "c2c3",
+        "g8f6",
+        "f1d3",
+        "d7d5"
+      ],
+      "pfeile": [
+        "e4e5"
+      ],
+      "ringe": [
+        "f6"
+      ],
+      "varianten": [
+        "springer-f6"
+      ]
+    },
+    {
+      "id": "f6-e6",
+      "titel": "Das Opfer auf e6",
+      "merksatz": "Steht ein Springer auf d7, sperrt er seine eigenen Figuren.",
+      "text": "Mit e6 öffnest du den Weg zum König e8.",
+      "zuege": [
+        "e2e4",
+        "c7c5",
+        "c2c3",
+        "g8f6",
+        "f1d3",
+        "d7d5",
+        "e4e5",
+        "f6d7"
+      ],
+      "pfeile": [
+        "e5e6"
+      ],
+      "ringe": [
+        "e8"
+      ],
+      "varianten": [
+        "springer-f6"
+      ]
+    },
+    {
+      "id": "f6-lc2",
+      "titel": "Platz für den d-Bauern",
+      "merksatz": "Steht der Läufer im Weg, zieh ihn nach c2.",
+      "text": "Danach kommt d4, gestützt vom Bauern c3.",
+      "zuege": [
+        "e2e4",
+        "c7c5",
+        "c2c3",
+        "g8f6",
+        "f1d3",
+        "d7d6",
+        "g1f3",
+        "b8c6",
+        "e1g1",
+        "g7g6",
+        "f1e1",
+        "f8g7",
+        "h2h3",
+        "e8g8"
+      ],
+      "pfeile": [
+        "d3c2"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "springer-f6"
       ]
     }
   ]

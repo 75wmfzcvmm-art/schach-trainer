@@ -14,7 +14,7 @@
       "worum": "Du bringst den Läufer sofort nach f4, noch bevor der e-Bauer zieht. Sonst stünde der Bauer dem Läufer im Weg.",
       "ziel": "Stell deine Bauern auf e3 und c3 und den Springer auf f3: So steht d4 fest, und du rochierst in Ruhe kurz.",
       "gegner": "Schwarz will deinen Bauern d4 mit dem c-Bauern angreifen oder mit seinen Figuren Druck auf b2 und c2 machen.",
-      "falle": "Springt der schwarze Springer nach b4, achte auf c2. Fehlt dort die Deckung, gäbe er Schach und griffe deinen Turm auf a1 an. Mit a3 vertreibst du ihn."
+      "falle": "Springt der Springer nach b4, während der Läufer auf f5 steht, deck sofort c2, zum Beispiel mit dem Springer auf a3. Sonst gabelt er König und Turm."
     },
     {
       "id": "laeufer-d6",
@@ -35,9 +35,278 @@
       "ziel": "Zieh deinen Läufer nach g3 zurück. Tauscht Schwarz dort, schlägst du mit dem h-Bauern zurück, und vor deinem Turm auf h1 steht kein eigener Bauer mehr.",
       "gegner": "Schwarz will deinen starken Läufer loswerden und danach mit dem c-Bauern gegen d4 spielen.",
       "falle": "Hier gibt es keine echte Falle. Wichtig ist, dass d4 gedeckt bleibt: Greift Schwarz ihn mit dem c-Bauern an, stützt du ihn mit deinem c-Bauern."
+    },
+    {
+      "id": "gegen-c5",
+      "name": "Schwarz greift sofort d4 mit dem c-Bauern an",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c1f4",
+          "c7c5"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c1f4",
+          "c7c5"
+        ]
+      ],
+      "worum": "Schwarz greift deinen Bauern d4 an, bevor du aufgebaut hast.",
+      "ziel": "Deck d4 mit dem e-Bauern. Schlägt Schwarz dort, nimm mit dem e-Bauern zurück. Steht schon ein Bauer auf d5, tausch vorher auf b8.",
+      "gegner": "Schwarz will deine Mitte auflösen und mit dem Springer auf c6 und der Dame auf b6 Druck machen.",
+      "falle": "Schlag nicht mit der Dame auf d4. Der Springer c6 greift sie sofort an, und du verlierst Zeit."
+    },
+    {
+      "id": "dame-b6",
+      "name": "Schwarz greift b2 mit der Dame an",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c1f4",
+          "c7c5",
+          "e2e3",
+          "d8b6"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c1f4",
+          "c7c5",
+          "e2e3",
+          "d8b6"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c1f4",
+          "g8f6",
+          "e2e3",
+          "c7c5",
+          "c2c3",
+          "d8b6"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c1f4",
+          "c7c5",
+          "e2e3",
+          "g8f6",
+          "c2c3",
+          "d8b6"
+        ]
+      ],
+      "worum": "Dein Läufer hat c1 verlassen, darum greift die schwarze Dame den Bauern b2 an.",
+      "ziel": "Steht dein Bauer noch auf c2, zieh den Springer nach c3 und lass b2 stehen. Steht er schon auf c3, stell deine Dame nach b3.",
+      "gegner": "Schwarz hofft auf einen Gratisbauern oder will deine Figuren an b2 binden.",
+      "falle": "Nimmt die Dame b2, deck nicht ängstlich den Springer c3. Schlag mit ihm auf d5 oder spring nach b5: Beides zielt auf c7."
+    },
+    {
+      "id": "gegen-c6",
+      "name": "Schwarz stützt d5 mit dem c-Bauern",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c1f4",
+          "c7c6"
+        ]
+      ],
+      "worum": "Schwarz baut fest und hält seinem Läufer c8 den Weg frei.",
+      "ziel": "Geht der Läufer nach f5, greif mit c4 und der Dame auf b3 an. Geht er nach g4, frag ihn mit h3.",
+      "gegner": "Schwarz will seinen Läufer herausbringen und dann ruhig mit e6 weiterbauen.",
+      "falle": "Bietet Schwarz auf b6 den Damentausch an, schlag nicht selbst. Greif die Dame mit dem c-Bauern an."
+    },
+    {
+      "id": "gegen-g6",
+      "name": "Schwarz stellt den Läufer nach g7",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c1f4",
+          "g7g6"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c1f4",
+          "g7g6"
+        ],
+        [
+          "d2d4",
+          "d7d5",
+          "c1f4",
+          "g8f6",
+          "e2e3",
+          "g7g6"
+        ]
+      ],
+      "worum": "Der Läufer auf g7 zielt auf d4 und b2. Deine Bauern e3 und c3 versperren ihm den Weg.",
+      "ziel": "Bau mit e3, dem Springer auf f3, h3 und dem Läufer auf e2 auf und rochiere. Kommt c5, stütz d4 mit c3.",
+      "gegner": "Schwarz will mit c5 oder e5 deine Mitte öffnen, damit sein Läufer g7 stark wird.",
+      "falle": "Schlag nach c5 nicht auf c5. Schwarz holt den Bauern leicht zurück, und der Läufer g7 hat freie Sicht."
+    },
+    {
+      "id": "ohne-d5",
+      "name": "Schwarz wartet mit dem d-Bauern",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c1f4",
+          "e7e6"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c1f4",
+          "d7d6"
+        ]
+      ],
+      "worum": "Schwarz entwickelt zuerst und zeigt nicht, wohin sein d-Bauer geht.",
+      "ziel": "Spiel deinen normalen Aufbau: e3, Springer f3, h3 und die Rochade. Gegen c5 hilft c3.",
+      "gegner": "Schwarz will flexibel bleiben und später mit c5 oder e5 angreifen.",
+      "falle": "Hier gibt es keine echte Falle. Gib deinem Läufer f4 mit h3 ein Versteck auf h2, falls ein Springer ihn jagt."
     }
   ],
-  "landkarte": [],
+  "landkarte": [
+    {
+      "nach": [
+        "d2d4"
+      ],
+      "zweige": [
+        {
+          "zug": "d7d5",
+          "san": "1…d5",
+          "variante": "grundaufbau"
+        },
+        {
+          "zug": "g8f6",
+          "san": "1…Sf6",
+          "variante": "ohne-d5"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "d7d5",
+        "c1f4"
+      ],
+      "zweige": [
+        {
+          "zug": "g8f6",
+          "san": "2…Sf6",
+          "variante": "grundaufbau"
+        },
+        {
+          "zug": "b8c6",
+          "san": "2…Sc6",
+          "variante": "grundaufbau"
+        },
+        {
+          "zug": "e7e6",
+          "san": "2…e6",
+          "variante": "laeufer-d6"
+        },
+        {
+          "zug": "c7c5",
+          "san": "2…c5",
+          "variante": "gegen-c5"
+        },
+        {
+          "zug": "c7c6",
+          "san": "2…c6",
+          "variante": "gegen-c6"
+        },
+        {
+          "zug": "g7g6",
+          "san": "2…g6",
+          "variante": "gegen-g6"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "g8f6",
+        "c1f4"
+      ],
+      "zweige": [
+        {
+          "zug": "g7g6",
+          "san": "2…g6",
+          "variante": "gegen-g6"
+        },
+        {
+          "zug": "e7e6",
+          "san": "2…e6",
+          "variante": "ohne-d5"
+        },
+        {
+          "zug": "c7c5",
+          "san": "2…c5",
+          "variante": "gegen-c5"
+        },
+        {
+          "zug": "d7d6",
+          "san": "2…d6",
+          "variante": "ohne-d5"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "d7d5",
+        "c1f4",
+        "c7c5",
+        "e2e3"
+      ],
+      "zweige": [
+        {
+          "zug": "b8c6",
+          "san": "3…Sc6",
+          "variante": "gegen-c5"
+        },
+        {
+          "zug": "c5d4",
+          "san": "3…cxd4",
+          "variante": "gegen-c5"
+        },
+        {
+          "zug": "d8b6",
+          "san": "3…Db6",
+          "variante": "dame-b6"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "g8f6",
+        "c1f4",
+        "c7c5",
+        "e2e3"
+      ],
+      "zweige": [
+        {
+          "zug": "c5d4",
+          "san": "3…cxd4",
+          "variante": "gegen-c5"
+        },
+        {
+          "zug": "d8b6",
+          "san": "3…Db6",
+          "variante": "dame-b6"
+        }
+      ]
+    }
+  ],
   "mittelspiel": [
     {
       "id": "se5-druck",
@@ -194,6 +463,313 @@
       "varianten": [
         "grundaufbau",
         "laeufer-d6"
+      ]
+    },
+    {
+      "id": "c5-springer-d2",
+      "titel": "Ruhig weiter entwickeln",
+      "merksatz": "Deckt die schwarze Dame b7, entwickle in Ruhe weiter.",
+      "text": "Der Springer geht nach d2, der andere nach f3. Danach rochierst du.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c1f4",
+        "c7c5",
+        "e2e3",
+        "b8c6",
+        "f1e2",
+        "c5d4",
+        "e3d4",
+        "g8f6",
+        "c2c3",
+        "c8f5",
+        "d1b3",
+        "d8c8"
+      ],
+      "pfeile": [
+        "b1d2",
+        "g1f3"
+      ],
+      "ringe": [
+        "d2",
+        "f3"
+      ],
+      "varianten": [
+        "gegen-c5"
+      ]
+    },
+    {
+      "id": "c5-rochade",
+      "titel": "Nach dem Tausch rochieren",
+      "merksatz": "Sind die Läufer getauscht, bring den König in Sicherheit.",
+      "text": "Deine Dame steht stark auf d4. Danach holst du den Springer b1 heraus.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c1f4",
+        "c7c5",
+        "e2e3",
+        "c5d4",
+        "f4b8",
+        "a8b8",
+        "f1b5",
+        "c8d7",
+        "b5d7",
+        "d8d7",
+        "d1d4",
+        "e7e6",
+        "g1f3",
+        "g8f6"
+      ],
+      "pfeile": [
+        "e1g1"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "gegen-c5"
+      ]
+    },
+    {
+      "id": "b6-d5",
+      "titel": "Der vergiftete Bauer",
+      "merksatz": "Steht die Dame auf b2, schlag mit dem Springer auf d5.",
+      "text": "Von dort droht er auf c7 Schach mit Gabel auf König und Turm.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c1f4",
+        "c7c5",
+        "e2e3",
+        "d8b6",
+        "b1c3",
+        "b6b2"
+      ],
+      "pfeile": [
+        "c3d5"
+      ],
+      "ringe": [
+        "c7"
+      ],
+      "varianten": [
+        "dame-b6"
+      ]
+    },
+    {
+      "id": "b6-b3",
+      "titel": "Gegen den Bauern c4",
+      "merksatz": "Rückt der c-Bauer nach c4 vor, greif ihn mit b3 an.",
+      "text": "Tauscht Schwarz, schlägt dein a-Bauer, und der Turm a1 hat freie Bahn.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c1f4",
+        "c7c5",
+        "e2e3",
+        "g8f6",
+        "c2c3",
+        "d8b6",
+        "d1b3",
+        "c5c4",
+        "b3c2",
+        "b8c6"
+      ],
+      "pfeile": [
+        "b2b3"
+      ],
+      "ringe": [
+        "c4"
+      ],
+      "varianten": [
+        "dame-b6"
+      ]
+    },
+    {
+      "id": "c6-c5",
+      "titel": "Die Dame fragen",
+      "merksatz": "Bietet Schwarz den Damentausch an, greif die Dame mit c5 an.",
+      "text": "Tauscht er auf b3, schlägt dein a-Bauer, und der Turm a1 bekommt eine Linie.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c1f4",
+        "c7c6",
+        "e2e3",
+        "c8f5",
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "g8f6",
+        "d1b3",
+        "d8b6"
+      ],
+      "pfeile": [
+        "c4c5"
+      ],
+      "ringe": [
+        "b6"
+      ],
+      "varianten": [
+        "gegen-c6"
+      ]
+    },
+    {
+      "id": "c6-laeuferpaar",
+      "titel": "Das Läuferpaar nutzen",
+      "merksatz": "Hast du beide Läufer, stell den zweiten nach d3.",
+      "text": "Dort zielt er auf h7, und der Weg zur Rochade ist frei.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c1f4",
+        "c7c6",
+        "e2e3",
+        "g8f6",
+        "g1f3",
+        "c8g4",
+        "h2h3",
+        "g4f3",
+        "d1f3",
+        "e7e6",
+        "b1d2",
+        "b8d7"
+      ],
+      "pfeile": [
+        "f1d3"
+      ],
+      "ringe": [
+        "h7"
+      ],
+      "varianten": [
+        "gegen-c6"
+      ]
+    },
+    {
+      "id": "g6-c4",
+      "titel": "Raum am Damenflügel",
+      "merksatz": "Bist du rochiert, gewinn mit c4 Raum am Damenflügel.",
+      "text": "Deine Figuren stehen sicher, und Schwarz hat wenig Platz.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c1f4",
+        "g7g6",
+        "e2e3",
+        "f8g7",
+        "g1f3",
+        "e8g8",
+        "h2h3",
+        "d7d6",
+        "f1e2",
+        "b8d7",
+        "e1g1",
+        "f8e8"
+      ],
+      "pfeile": [
+        "c2c4"
+      ],
+      "ringe": [
+        "d5",
+        "c4"
+      ],
+      "varianten": [
+        "gegen-g6"
+      ]
+    },
+    {
+      "id": "g6-rochade",
+      "titel": "Kette halten, rochieren",
+      "merksatz": "Halten c3, d4 und e3 die Diagonale zu, rochiere.",
+      "text": "Der Läufer g7 kommt dann nicht durch.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c1f4",
+        "g7g6",
+        "e2e3",
+        "f8g7",
+        "g1f3",
+        "g8f6",
+        "h2h3",
+        "e8g8",
+        "f1e2",
+        "c7c5",
+        "c2c3",
+        "b8c6"
+      ],
+      "pfeile": [
+        "e1g1"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "gegen-g6"
+      ]
+    },
+    {
+      "id": "ohne-d5-rochade",
+      "titel": "Alles fertig, dann angreifen",
+      "merksatz": "Rochiere zuerst, dann spring mit dem Springer nach e5.",
+      "text": "Zusammen mit dem Läufer d3 zielt er auf den schwarzen König.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c1f4",
+        "e7e6",
+        "e2e3",
+        "c7c5",
+        "c2c3",
+        "b7b6",
+        "g1f3",
+        "c8b7",
+        "b1d2",
+        "f8e7",
+        "h2h3",
+        "e8g8",
+        "f1d3",
+        "d7d6"
+      ],
+      "pfeile": [
+        "e1g1"
+      ],
+      "ringe": [
+        "d3",
+        "h7"
+      ],
+      "varianten": [
+        "ohne-d5"
+      ]
+    },
+    {
+      "id": "ohne-d5-c4",
+      "titel": "Die Mitte verbreitern",
+      "merksatz": "Steht kein Bauer auf d5, nimm mit c4 mehr Raum.",
+      "text": "Zwei Bauern nebeneinander auf c4 und d4 nehmen den Springern die Felder.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c1f4",
+        "d7d6",
+        "e2e3",
+        "c8f5",
+        "g1f3",
+        "e7e6",
+        "f1e2",
+        "f8e7",
+        "e1g1",
+        "e8g8"
+      ],
+      "pfeile": [
+        "c2c4"
+      ],
+      "ringe": [
+        "d5",
+        "e5"
+      ],
+      "varianten": [
+        "ohne-d5"
       ]
     }
   ]

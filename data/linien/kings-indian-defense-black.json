@@ -1,0 +1,41 @@
+{
+ "quelle": "zusatz",
+ "linien": [
+  "1.d4 Sf6 2.c4 g6 3.Sf3 Lg7 4.g3 0-0 5.Lg2 d6 6.0-0 Sbd7 7.Sc3 e5 8.e4 c6 9.h3 Te8",
+  "1.d4 Sf6 2.c4 g6 3.Sf3 Lg7 4.g3 0-0 5.Lg2 d6 6.0-0 Sbd7 7.Dc2 e5 8.Td1 Te8",
+  "1.d4 Sf6 2.c4 g6 3.g3 Lg7 4.Lg2 0-0 5.Sc3 d6 6.e3 e5 7.Sge2 Sbd7 8.0-0 Te8",
+  "1.d4 Sf6 2.c4 g6 3.g3 Lg7 4.Lg2 0-0 5.e4 d6 6.Se2 e5 7.0-0 exd4 8.Sxd4 Te8",
+  "1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.f3 0-0 6.Le3 e5 7.d5 Sh5 8.Dd2 f5 9.0-0-0 Sd7",
+  "1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.f3 0-0 6.Le3 e5 7.Sge2 c6 8.Dd2 Sbd7",
+  "1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.f3 0-0 6.Lg5 c5 7.d5 e6 8.Dd2 exd5",
+  "1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.Le2 0-0 6.Lg5 Sbd7 7.Dd2 e5 8.d5 Sc5",
+  "1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.Le2 0-0 6.Le3 e5 7.d5 a5",
+  "1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.h3 0-0 6.Sf3 e5 7.d5 a5 8.Lg5 Sa6",
+  "1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.h3 0-0 6.Lg5 Sa6 7.Ld3 e5 8.d5 Sc5",
+  "1.d4 Sf6 2.c4 g6 3.f3 d6 4.e4 e5 5.d5 Sh5 6.Le3 f5"
+ ],
+ "karten": [
+  {
+   "type": "key_move",
+   "bis": "1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.f3",
+   "loesung": "5…0-0 6.Le3 e5"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.h3",
+   "loesung": "5…0-0 6.Sf3 e5"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 Sf6 2.c4 g6 3.Sf3 Lg7 4.g3 0-0 5.Lg2",
+   "loesung": "5…d6 6.0-0 Sbd7"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 Sf6 2.c4 g6 3.Sc3 Lg7 4.e4 d6 5.f3 0-0 6.Le3 e5 7.dxe5 dxe5 8.Dxd8 Txd8 9.Sd5",
+   "loesung": "9…Sxd5 10.cxd5 c6"
+  }
+ ],
+ "gruende": {},
+ "trotzdem": []
+}

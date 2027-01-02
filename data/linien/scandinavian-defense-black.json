@@ -1,0 +1,42 @@
+{
+ "quelle": "zusatz",
+ "linien": [
+  "1.e4 d5 2.d4 dxe4 3.Sc3 Sf6 4.f3 exf3 5.Sxf3 g6 6.Lc4 Lg7 7.0-0 0-0 8.De1 Sc6",
+  "1.e4 d5 2.d4 dxe4 3.Sc3 Sf6 4.Lg5 Lf5 5.Lxf6 exf6 6.Sge2 c6",
+  "1.e4 d5 2.d4 dxe4 3.f3 e5 4.dxe5 Dxd1+ 5.Kxd1 Sc6",
+  "1.e4 d5 2.d3 dxe4 3.dxe4 Dxd1+ 4.Kxd1 e5 5.Sf3 Sd7 6.Lc4 Sgf6",
+  "1.e4 d5 2.d3 dxe4 3.dxe4 Dxd1+ 4.Kxd1 e5 5.f4 Sf6",
+  "1.e4 d5 2.exd5 Dxd5 3.d4 Sc6 4.Le3 e5 5.Sc3 Lb4",
+  "1.e4 d5 2.d4 dxe4 3.Lc4 Sf6 4.f3 Sc6 5.c3 e5",
+  "1.e4 d5 2.exd5 Dxd5 3.d4 Sc6 4.Sf3 e5 5.Sc3 Lb4 6.Ld2 Lxc3 7.Lxc3 e4",
+  "1.e4 d5 2.exd5 Dxd5 3.d4 Sc6 4.Sf3 e5 5.dxe5 Dxd1+ 6.Kxd1 Lg4 7.Le2 0-0-0+",
+  "1.e4 d5 2.exd5 Dxd5 3.c4 De4+ 4.De2 Dxe2+ 5.Lxe2 Sc6 6.Sf3 Lf5",
+  "1.e4 d5 2.exd5 Dxd5 3.c4 De4+ 4.Le2 Dxg2 5.Lf3 Dg6"
+ ],
+ "karten": [
+  {
+   "type": "key_move",
+   "bis": "1.e4 d5 2.d4",
+   "loesung": "2…dxe4 3.Sc3 Sf6"
+  },
+  {
+   "type": "trap_avoid",
+   "bis": "1.e4 d5 2.d4 dxe4 3.Sc3 Sf6 4.f3",
+   "loesung": "4…exf3 5.Sxf3 g6"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 d5 2.exd5 Dxd5 3.c4 De4+ 4.Le2",
+   "loesung": "4…Dxg2 5.Lf3 Dg6"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 d5 2.exd5 Dxd5 3.c4",
+   "loesung": "3…De4+ 4.De2 Dxe2+"
+  }
+ ],
+ "gruende": {},
+ "trotzdem": [
+  "1.e4 d5 2.exd5 Dxd5 3.c4 De4+ 4.De2 Dxe2+ 5.Lxe2 Sc6 6.Sf3 Lf5"
+ ]
+}

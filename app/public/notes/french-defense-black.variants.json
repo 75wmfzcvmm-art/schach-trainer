@@ -69,7 +69,7 @@
       "worum": "Weiß stellt den Läufer nach b5 und tauscht ihn gegen deinen Springer auf c6, so fehlt dir ein Angreifer gegen d4.",
       "ziel": "Schlag nach dem Tausch zurück und mach mit Dame und c-Bauer weiter Druck auf d4.",
       "gegner": "Weiß will den Druck auf d4 verringern und dafür seinen Läufer hergeben.",
-      "falle": "Hier gibt es keine echte Falle. Schlag nach dem Schach auf c6 mit dem b-Bauern zurück, nicht mit der Dame, die sonst schlechter steht."
+      "falle": "Hier gibt es keine echte Falle. Schlägt Weiß auf c6, nimm mit dem b-Bauern zurück. Steht dein Läufer schon auf d7, nimm mit ihm."
     },
     {
       "id": "fesselung-b4",
@@ -190,8 +190,70 @@
       "worum": "Weiß schiebt den e-Bauern nach e5, bevor der d-Bauer gezogen hat. Du antwortest mit c5 und kämpfst um das Feld d4.",
       "ziel": "Spielt Weiß c3, schieb deinen d-Bauern nach d4. Nach dem Tausch auf d4 nimmt dein Bauer dem Springer b1 das Feld c3, und deine Springer greifen e5 an.",
       "gegner": "Weiß will mit c3 und d4 eine Bauernkette bauen oder mit einem Läuferschach auf b5 Figuren tauschen.",
-      "falle": "Gibt die weiße Dame auf a4 Schach, wehr es mit dem Springer c6 ab, nicht mit der Dame: Nach Dd7 kommt Lb5, und du verlierst einen Bauern.",
+      "falle": "Gibt die weiße Dame auf a4 Schach, wehr es mit dem Springer auf c6 ab. Stellst du den Läufer oder die Dame auf d7 dazwischen, schlägt Weiß deinen Bauern d4.",
       "verwechslung": "Spielt Weiß statt c3 den Zug d4, bist du in der normalen Vorstoßvariante: Dann greif d4 mit Springer c6 und Dame b6 an."
+    },
+    {
+      "id": "tarrasch-d2",
+      "name": "Weiß deckt e4 mit dem Springer auf d2",
+      "match": [
+        [
+          "e2e4",
+          "e7e6",
+          "d2d4",
+          "d7d5",
+          "b1d2"
+        ]
+      ],
+      "worum": "Weiß deckt e4 vom Feld d2 aus, damit dein Läufer den Springer nicht fesseln kann. Dort versperrt der Springer aber die d-Linie.",
+      "ziel": "Greif d4 sofort mit dem c-Bauern an. Nach dem Tausch auf d5 schlägst du mit dem e-Bauern zurück und entwickelst dich frei.",
+      "gegner": "Weiß will deinen einzelnen Bauern auf d5 angreifen und das Feld d4 mit einem Springer besetzen.",
+      "falle": "Stell den Läufer hier nicht nach b4. Weiß greift ihn mit dem c-Bauern an, und du verlierst Zeit."
+    },
+    {
+      "id": "ruhig-d3",
+      "name": "Weiß baut mit d3 ruhig auf",
+      "match": [
+        [
+          "e2e4",
+          "e7e6",
+          "d2d3"
+        ]
+      ],
+      "worum": "Weiß verzichtet auf d4. Meist stellt er den Läufer nach g2, rochiert und will später am Königsflügel angreifen.",
+      "ziel": "Nimm dir Platz mit d5 und c5, entwickle beide Springer und rochiere. Danach rückst du mit dem b-Bauern vor.",
+      "gegner": "Weiß will den e-Bauern nach e5 schieben und dann deinen König angreifen.",
+      "falle": "Greift der Bauer auf e5 deinen Springer an, zieh ihn nach d7 und nicht an den Rand nach h5."
+    },
+    {
+      "id": "angriff-f4",
+      "name": "Weiß zieht früh den f-Bauern",
+      "match": [
+        [
+          "e2e4",
+          "e7e6",
+          "f2f4"
+        ]
+      ],
+      "worum": "Weiß will mit dem f-Bauern den Vorstoß nach e5 stützen. Dafür öffnet er die Diagonale zu seinem eigenen König.",
+      "ziel": "Spiel d5 und c5. Dein Springer kommt nach f5 und greift d4 an, dein Läufer zielt von c5 bis nach g1.",
+      "gegner": "Weiß will mit den Bauern auf e5 und f4 deinen Königsflügel einengen.",
+      "falle": "Schlag auf d4 erst, wenn dein Läufer auf d7 steht. Sonst gibt Weiß mit dem Läufer auf b5 Schach und gewinnt deine Dame."
+    },
+    {
+      "id": "zug-c4",
+      "name": "Weiß zieht früh den c-Bauern",
+      "match": [
+        [
+          "e2e4",
+          "e7e6",
+          "c2c4"
+        ]
+      ],
+      "worum": "Weiß will d5 mit zwei Bauern angreifen. Dafür wird sein eigener d-Bauer schwach.",
+      "ziel": "Spiel trotzdem d5. Nach den Tauschen holst du den Bauern d5 mit dem Springer zurück und entwickelst dich schnell.",
+      "gegner": "Weiß will den Bauern auf d5 mit Springer und Läufer festhalten.",
+      "falle": "Schlägt die weiße Dame auf b7, zieh den Springer nach c6. Deine Dame deckt dann den Turm a8, und die weiße Dame wird gejagt."
     }
   ],
   "landkarte": [
@@ -225,6 +287,21 @@
           "zug": "e4e5",
           "san": "2.e5",
           "variante": "frueher-e5"
+        },
+        {
+          "zug": "d2d3",
+          "san": "2.d3",
+          "variante": "ruhig-d3"
+        },
+        {
+          "zug": "f2f4",
+          "san": "2.f4",
+          "variante": "angriff-f4"
+        },
+        {
+          "zug": "c2c4",
+          "san": "2.c4",
+          "variante": "zug-c4"
         }
       ]
     },
@@ -250,6 +327,11 @@
           "zug": "e4d5",
           "san": "3.exd5",
           "variante": "abtausch"
+        },
+        {
+          "zug": "b1d2",
+          "san": "3.Sd2",
+          "variante": "tarrasch-d2"
         }
       ]
     },
@@ -1035,6 +1117,239 @@
       ],
       "varianten": [
         "sf3-vorstoss"
+      ]
+    },
+    {
+      "id": "tarrasch-c5",
+      "titel": "Sofort gegen d4",
+      "merksatz": "Versperrt eine Figur der Dame den Weg, greif dahinter an.",
+      "text": "Der Springer d2 steht auf der d-Linie. c5 greift d4 an.",
+      "zuege": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "b1d2"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "tarrasch-d2"
+      ]
+    },
+    {
+      "id": "tarrasch-ld6",
+      "titel": "Der Läufer nach d6",
+      "merksatz": "Mit einem einzelnen Bauern brauchst du aktive Figuren.",
+      "text": "Von d6 zielt dein Läufer auf h2. Danach rochierst du.",
+      "zuege": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "b1d2",
+        "c7c5",
+        "e4d5",
+        "e6d5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "f8d6",
+        "d4c5",
+        "d6c5",
+        "e1g1",
+        "g8e7",
+        "d2b3"
+      ],
+      "pfeile": [
+        "c5d6",
+        "e8g8"
+      ],
+      "ringe": [
+        "h2"
+      ],
+      "varianten": [
+        "tarrasch-d2"
+      ]
+    },
+    {
+      "id": "d3-b5",
+      "titel": "Angriff am Damenflügel",
+      "merksatz": "Spielt Weiß am Königsflügel, spiel du am Damenflügel.",
+      "text": "b5 und später a5 bringen deine Bauern nach vorn.",
+      "zuege": [
+        "e2e4",
+        "e7e6",
+        "d2d3",
+        "d7d5",
+        "b1d2",
+        "g8f6",
+        "g1f3",
+        "c7c5",
+        "g2g3",
+        "b8c6",
+        "f1g2",
+        "f8e7",
+        "e1g1",
+        "e8g8",
+        "f1e1"
+      ],
+      "pfeile": [
+        "b7b5",
+        "a7a5"
+      ],
+      "ringe": [
+        "b5"
+      ],
+      "varianten": [
+        "ruhig-d3"
+      ]
+    },
+    {
+      "id": "d3-sd7",
+      "titel": "Ausweichen und angreifen",
+      "merksatz": "Weich so aus, dass du selbst angreifst.",
+      "text": "Von d7 greift dein Springer den Bauern e5 an. Danach kommt b5.",
+      "zuege": [
+        "e2e4",
+        "e7e6",
+        "d2d3",
+        "d7d5",
+        "b1d2",
+        "g8f6",
+        "g1f3",
+        "c7c5",
+        "g2g3",
+        "b8c6",
+        "f1g2",
+        "f8e7",
+        "e1g1",
+        "e8g8",
+        "e4e5"
+      ],
+      "pfeile": [
+        "f6d7"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "ruhig-d3"
+      ]
+    },
+    {
+      "id": "f4-sf5",
+      "titel": "Der Springer nach f5",
+      "merksatz": "Felder, die kein Bauer mehr deckt, gehören deinen Springern.",
+      "text": "Von f5 greift er d4 an und schaut auf e3.",
+      "zuege": [
+        "e2e4",
+        "e7e6",
+        "f2f4",
+        "d7d5",
+        "e4e5",
+        "c7c5",
+        "g1f3",
+        "b8c6",
+        "c2c3",
+        "g8e7",
+        "d2d4"
+      ],
+      "pfeile": [
+        "e7f5"
+      ],
+      "ringe": [
+        "d4",
+        "e3"
+      ],
+      "varianten": [
+        "angriff-f4"
+      ]
+    },
+    {
+      "id": "f4-ld6",
+      "titel": "Den Bauern f4 angreifen",
+      "merksatz": "Ein früher f-Bauer ist ein Ziel.",
+      "text": "Dein Läufer greift von d6 den Bauern f4 an. Danach rochierst du.",
+      "zuege": [
+        "e2e4",
+        "e7e6",
+        "f2f4",
+        "d7d5",
+        "e4d5",
+        "e6d5",
+        "g1f3",
+        "g8f6",
+        "d2d4"
+      ],
+      "pfeile": [
+        "f8d6"
+      ],
+      "ringe": [
+        "f4"
+      ],
+      "varianten": [
+        "angriff-f4"
+      ]
+    },
+    {
+      "id": "c4-sf6",
+      "titel": "Mit dem Springer zurückholen",
+      "merksatz": "Hol Bauern mit Figuren zurück, die niemand jagen kann.",
+      "text": "Der Springer f6 greift d5 an. Deine Dame bleibt sicher auf d8.",
+      "zuege": [
+        "e2e4",
+        "e7e6",
+        "c2c4",
+        "d7d5",
+        "e4d5",
+        "e6d5",
+        "c4d5"
+      ],
+      "pfeile": [
+        "g8f6"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "zug-c4"
+      ]
+    },
+    {
+      "id": "c4-sb6",
+      "titel": "Druck auf d5",
+      "merksatz": "Ein schwacher Bauer läuft nicht weg: Greif ihn mehrmals an.",
+      "text": "Von b6 greift der zweite Springer den Bauern d5 an.",
+      "zuege": [
+        "e2e4",
+        "e7e6",
+        "c2c4",
+        "d7d5",
+        "e4d5",
+        "e6d5",
+        "c4d5",
+        "g8f6",
+        "f1b5",
+        "b8d7",
+        "b1c3",
+        "f8e7",
+        "g1f3",
+        "e8g8",
+        "e1g1"
+      ],
+      "pfeile": [
+        "d7b6"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "zug-c4"
       ]
     }
   ]

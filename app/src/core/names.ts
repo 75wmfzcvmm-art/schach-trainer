@@ -31,10 +31,18 @@ const MAIN_NAMES: Record<string, string> = {
   "Bishop's Opening": "Läufereröffnung",
   "Benoni Defense": "Benoni-Verteidigung",
   "Nimzo-Indian Defense": "Nimzowitsch-Indische Verteidigung",
+  "Catalan Opening": "Katalanische Eröffnung",
+  "Philidor Defense": "Philidor-Verteidigung",
+  "Alekhine Defense": "Aljechin-Verteidigung",
+  "King's Indian Attack": "Königsindischer Angriff",
+  "Grünfeld Defense": "Grünfeld-Indische Verteidigung",
+  "Réti Opening": "Réti-Eröffnung",
 };
 
 /** Beschreibende Namen, die keine der Regeln unten richtig trifft. */
 const VARIANT_NAMES: Record<string, string> = {
+  "Open Defense": "Offene Verteidigung",
+  "Sicilian Variation": "Sizilianische Variante",
   "Accelerated Averbakh Variation": "Beschleunigte Averbakh-Variante",
   "Accelerated Dragon": "Beschleunigter Drache",
   "Hyperaccelerated Dragon": "Hyperbeschleunigter Drache",

@@ -172,6 +172,40 @@
       "ziel": "Entwickle den Springer nach f6 und den Läufer nach f5. Dann greif die weißen Bauern an: mit e5 gegen d4 oder mit b6 gegen c5.",
       "gegner": "Weiß will den Bauern c5 mit b4 stützen und am Damenflügel Platz gewinnen.",
       "falle": "Kommt Weiß mit b4, greif den Bauern gleich mit a5 an. Sonst steht die weiße Bauernkette fest."
+    },
+    {
+      "id": "g3-aufbau",
+      "name": "Weiß stellt den Läufer nach g2",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c7c6",
+          "g2g3"
+        ]
+      ],
+      "worum": "Weiß zieht den g-Bauern und stellt seinen Läufer nach g2. Von dort schaut er auf deinen Bauern d5.",
+      "ziel": "Entwickle den Springer nach f6 und den Läufer nach f5, dann erst den e-Bauern. Danach steht deine Mitte fest.",
+      "gegner": "Weiß will mit der Dame auf b3 deine Bauern b7 und d5 angreifen.",
+      "falle": "Greift die Dame b7 an, zieh nicht den b-Bauern. Stell deine Dame nach b6: Sie deckt b7 und bietet den Tausch an."
+    },
+    {
+      "id": "laeufer-g5",
+      "name": "Weiß stellt den Läufer sofort nach g5",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c7c6",
+          "c1g5"
+        ]
+      ],
+      "worum": "Weiß bringt den Läufer heraus, bevor c4 gedeckt ist. Der Läufer steht auf g5 ohne Schutz.",
+      "ziel": "Schlag auf c4 und deck den Bauern mit dem b-Bauern. Weiß muss Zeit opfern, um ihn zurückzuholen.",
+      "gegner": "Weiß will mit dem e-Bauern in die Mitte und deinen b-Bauern mit dem a-Bauern angreifen.",
+      "falle": "Zieh nicht den e-Bauern, solange dein Springer nicht auf f6 steht: Sonst schlägt der Läufer deine Dame."
     }
   ],
   "landkarte": [
@@ -212,6 +246,16 @@
           "zug": "c1f4",
           "san": "3.Lf4",
           "variante": "bauer-c4-halten"
+        },
+        {
+          "zug": "g2g3",
+          "san": "3.g3",
+          "variante": "g3-aufbau"
+        },
+        {
+          "zug": "c1g5",
+          "san": "3.Lg5",
+          "variante": "laeufer-g5"
         }
       ]
     },
@@ -403,7 +447,8 @@
         "h7"
       ],
       "varianten": [
-        "springer-f3"
+        "springer-f3",
+        "g3-aufbau"
       ]
     },
     {
@@ -949,7 +994,8 @@
         "c4"
       ],
       "varianten": [
-        "bauer-c4-halten"
+        "bauer-c4-halten",
+        "laeufer-g5"
       ]
     },
     {
@@ -1044,6 +1090,102 @@
       ],
       "varianten": [
         "c5-vorstoss"
+      ]
+    },
+    {
+      "id": "g3-lb4",
+      "titel": "Läufer nach b4",
+      "merksatz": "Nach dem Damentausch gehört dein Läufer nach b4.",
+      "text": "Dort greift er den Springer c3 an. Danach rochierst du kurz.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "c8f5",
+        "c4d5",
+        "c6d5",
+        "d1b3",
+        "d8b6",
+        "b3b6",
+        "a7b6",
+        "b1c3",
+        "e7e6",
+        "g1f3",
+        "b8c6",
+        "e1g1"
+      ],
+      "pfeile": [
+        "f8b4"
+      ],
+      "ringe": [
+        "c3"
+      ],
+      "varianten": [
+        "g3-aufbau"
+      ]
+    },
+    {
+      "id": "g5-schach",
+      "titel": "Schach und Angriff",
+      "merksatz": "Steht eine Figur ohne Schutz da, such ein Schach, das sie mit angreift.",
+      "text": "Hier trifft die Dame König e1 und Läufer g5.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "c1g5",
+        "d5c4",
+        "e2e3"
+      ],
+      "pfeile": [
+        "d8a5"
+      ],
+      "ringe": [
+        "e1",
+        "g5"
+      ],
+      "varianten": [
+        "laeufer-g5"
+      ]
+    },
+    {
+      "id": "c3-gewinnt",
+      "titel": "c3 gewinnt eine Figur",
+      "merksatz": "Ist der Springer d2 gefesselt, greif ihn mit dem c-Bauern an.",
+      "text": "Er darf nicht wegziehen, weil dahinter der König steht.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c6",
+        "c1g5",
+        "d5c4",
+        "g1f3",
+        "g8f6",
+        "e2e3",
+        "b7b5",
+        "a2a4",
+        "e7e6",
+        "a4b5",
+        "c6b5",
+        "b2b3",
+        "f8b4",
+        "b1d2"
+      ],
+      "pfeile": [
+        "c4c3"
+      ],
+      "ringe": [
+        "d2"
+      ],
+      "varianten": [
+        "laeufer-g5",
+        "bauer-c4-halten"
       ]
     }
   ]

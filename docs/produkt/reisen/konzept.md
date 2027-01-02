@@ -13,21 +13,21 @@ Je Stufe: Zahl der Grundkarten, dann die Orte und nach wie vielen Karten sie err
 | Reise | 1 Grundzüge | 2 Varianten | 3 Tiefe |
 |---|---|---|---|
 | Italienische Partie (Weiß) | 18: Venedig 9, Portofino 18 | 43: Cinque Terre 40, Pisa 61 | 65: Elba 91, Rom 120 |
-| Sizilianisch: Alapin (Weiß) | 18: Trapani 9, Agrigent 18 | 36: Ragusa 36, Noto 54 | 40: Syrakus 72, Catania 90 |
-| Französisch: Vorstoß (Weiß) | 12: Lyon 12 | 25: Avignon 25, Arles 37 | 38: Marseille 55, Nizza 72 |
-| Caro-Kann: Vorstoß (Weiß) | 10: Bauerndorf 5, Alte Mühle 10 | 36: Marktstadt 28, Turnierplatz 46 | 61: Klosterbibliothek 74, Königsburg 102 |
-| London-System (Weiß) | 17: Greenwich 17 | 20: Tower Bridge 37 | 22: Big Ben 57 |
-| Damengambit (Weiß) | 21: Rosentor 21 | 24: Seerosensee 33, Heckenlabyrinth 45 | 47: Kristallgrotte 67, Damenschloss 88 |
-| Schottische Partie (Weiß) | 12: Edinburgh 6, Stirling 12 | 38: Glencoe 31, Glenfinnan 50 | 54: Eilean Donan 75, Isle of Skye 99 |
-| Wiener Partie (Weiß) | 16: Wiener Riesenrad 16 | 41: Schönbrunn 37, Dürnstein 57 | 24: Hallstatt 67, Salzburg 77 |
-| Caro-Kann-Verteidigung (Schwarz) | 23: Pilzdorf 23 | 14: Zauberwald 37 | 29: Drachenberg 50, Wolkenschloss 63 |
-| Slawische Verteidigung (Schwarz) | 23: Prag 23 | 39: Krakau 43, Hohe Tatra 62 | 27: Ljubljana 74, Bled 85 |
-| Sizilianische Verteidigung (Schwarz) | 18: Palermo 18 | 32: Cefalù 50 | 16: Taormina 57, Ätna 63 |
-| Französische Verteidigung (Schwarz) | 14: Paris 14 | 33: Rouen 31, Étretat 47 | 22: Mont-Saint-Michel 57, Saint-Malo 66 |
-| Skandinavische Verteidigung (Schwarz) | 23: Stockholm 23 | 25: Bergen 36, Geirangerfjord 48 | 22: Lofoten 58, Nordkap 67 |
-| Italienische Partie (Schwarz) | 21: Neapel 11, Capri 21 | 29: Amalfi 36, Matera 50 | 65: Alberobello 80, Polignano a Mare 110 |
-| Abgelehntes Damengambit (Schwarz) | 15: Eiswald 15 | 14: Frostdorf 29 | 23: Eispalast 50 |
-| Königsindische Verteidigung (Schwarz) | 17: Udaipur 17 | 28: Jodhpur 45 | 23: Jaipur 55, Agra 65 |
+| Sizilianisch: Alapin (Weiß) | 18: Trapani 9, Agrigent 18 | 42: Ragusa 39, Noto 60 | 47: Syrakus 81, Catania 102 |
+| Französisch: Vorstoß (Weiß) | 13: Lyon 13 | 33: Avignon 30, Arles 46 | 42: Marseille 65, Nizza 84 |
+| Caro-Kann: Vorstoß (Weiß) | 10: Bauerndorf 5, Alte Mühle 10 | 48: Marktstadt 34, Turnierplatz 58 | 61: Klosterbibliothek 86, Königsburg 114 |
+| London-System (Weiß) | 18: Greenwich 18 | 21: Tower Bridge 39 | 37: Big Ben 73 |
+| Damengambit (Weiß) | 21: Rosentor 21 | 28: Seerosensee 35, Heckenlabyrinth 49 | 63: Kristallgrotte 78, Damenschloss 107 |
+| Schottische Partie (Weiß) | 12: Edinburgh 6, Stirling 12 | 51: Glencoe 38, Glenfinnan 63 | 58: Eilean Donan 89, Isle of Skye 115 |
+| Wiener Partie (Weiß) | 16: Wiener Riesenrad 16 | 49: Schönbrunn 41, Dürnstein 65 | 27: Hallstatt 77, Salzburg 88 |
+| Caro-Kann-Verteidigung (Schwarz) | 24: Pilzdorf 24 | 16: Zauberwald 40 | 45: Drachenberg 61, Wolkenschloss 81 |
+| Slawische Verteidigung (Schwarz) | 23: Prag 23 | 41: Krakau 44, Hohe Tatra 64 | 39: Ljubljana 81, Bled 98 |
+| Sizilianische Verteidigung (Schwarz) | 19: Palermo 19 | 34: Cefalù 53 | 29: Taormina 66, Ätna 78 |
+| Französische Verteidigung (Schwarz) | 15: Paris 15 | 35: Rouen 33, Étretat 50 | 39: Mont-Saint-Michel 68, Saint-Malo 85 |
+| Skandinavische Verteidigung (Schwarz) | 24: Stockholm 24 | 36: Bergen 42, Geirangerfjord 60 | 25: Lofoten 71, Nordkap 81 |
+| Italienische Partie (Schwarz) | 21: Neapel 11, Capri 21 | 32: Amalfi 37, Matera 53 | 74: Alberobello 87, Polignano a Mare 121 |
+| Abgelehntes Damengambit (Schwarz) | 16: Eiswald 16 | 17: Frostdorf 33 | 36: Eispalast 66 |
+| Königsindische Verteidigung (Schwarz) | 17: Udaipur 17 | 33: Jodhpur 50 | 34: Jaipur 65, Agra 80 |
 
 Die Italienkarte ist frei gezeichnet: Venedig liegt in Wirklichkeit am anderen Meer, deine Reihenfolge war wichtiger. Skandinavisch ist die erste Schneelandschaft, im dunklen Modus mit Nordlicht über dem Wasser.
 
