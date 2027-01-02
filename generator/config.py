@@ -54,7 +54,6 @@ MOTIF_PER_BAND = 30
 OPPONENT_RATINGS = [1200]
 STRONG_RATINGS = [2000, 2200, 2500]
 SPEEDS = ["blitz", "rapid", "classical"]
-MAX_REPLIES = 3
 MULTIPV = 5                    # so viele Alternativen werden je eigenem Zug geprüft
 MATE_CP = 10000
 NOTE_RATINGS = [1200, 1400, 1600]   # Zug-Erklärungen: welche Alternativen Spieler wie Tobias wählen

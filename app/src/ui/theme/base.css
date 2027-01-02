@@ -57,7 +57,6 @@ p { margin: 0; }
   border-radius: var(--r-md);
   padding: 16px;
 }
-.panel--flat { background: var(--surface-1); }
 .panel--hero {
   border-radius: var(--r-lg);
   padding: 20px;

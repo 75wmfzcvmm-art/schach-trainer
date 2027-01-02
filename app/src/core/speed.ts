@@ -7,8 +7,6 @@ export const MOVE_SPEEDS = [
   { label: "Sehr schnell", factor: 0.45 },
 ] as const;
 
-export const DEFAULT_MOVE_SPEED = 3;
-
 /** Gleitdauer einer Figur bei „Normal“: kurz und knackig; zum Mitdenken dienen die Pausen zwischen den Zügen. */
 export const ANIMATION_MS = 80;
 const ANIMATION_MIN_MS = 40;

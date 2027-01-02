@@ -40,6 +40,18 @@ test("import merges instead of overwriting newer state", async () => {
   expect((await loadSettings()).entries.sort()).toEqual(["italian-game-white", "slav-defense-black"]);
 });
 
+test("damaged entries are skipped, the rest is still imported", async () => {
+  await putState("aaaaaaaaaaaa", state("2026-12-04T10:00:00Z"));
+  const json = JSON.parse(await (await exportBackup()).text());
+  await resetDb();
+  json.states.push(null, ["bbbbbbbbbbbb", null]);
+  json.mistakes = [null, { type: "my_mistake" }, mistake];
+  delete json.settings.entries;
+  expect(await importBackup(json)).toEqual({ states: 1, mistakes: 1, settings: true });
+  expect((await getCards()).map(c => c.id)).toEqual([mistake.id]);
+  expect(Array.isArray((await loadSettings()).entries)).toBe(true);
+});
+
 test("unknown file gives German error", async () => {
   await expect(importBackup({ foo: 1 })).rejects.toThrow(/Sicherung/);
 });

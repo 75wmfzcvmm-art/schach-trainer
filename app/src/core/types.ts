@@ -48,7 +48,6 @@ export interface Card {
 
 export interface PackEntry { slug: string; name: string; color: Side }
 
-export const PACK_VERSION = 4;
 /** Diese Paketformate kann die App lesen (3 = ohne Erklärungen). */
 export const PACK_VERSIONS: readonly number[] = [3, 4];
 

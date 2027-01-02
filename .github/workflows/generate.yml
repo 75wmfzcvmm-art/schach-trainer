@@ -28,12 +28,15 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - id: list
-        run: echo "entries=$(python -m generator list --select '${{ inputs.entry }}')" >> "$GITHUB_OUTPUT"
+        env: { SELECT: "${{ inputs.entry }}" }
+        run: echo "entries=$(python -m generator list --select "$SELECT")" >> "$GITHUB_OUTPUT"
 
   generate:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    env:
+      ENTRY: ${{ matrix.entry }}
     strategy:
       max-parallel: 1          # ein Lichess-Token, höchstens 1 Anfrage/s
       fail-fast: false
@@ -66,18 +69,18 @@ jobs:
           LICHESS_TOKEN: ${{ secrets.LICHESS_TOKEN }}
         run: |
           git pull --rebase --quiet origin "${GITHUB_REF_NAME}"
-          python -u -m generator generate --entry "${{ matrix.entry }}"
+          python -u -m generator generate --entry "$ENTRY"
       - name: Motive erzeugen
         env:
           LICHESS_TOKEN: ${{ secrets.LICHESS_TOKEN }}
         run: |
           git pull --rebase --quiet origin "${GITHUB_REF_NAME}"
-          python -u -m generator motifs --entry "${{ matrix.entry }}" --puzzles .cache/puzzles.csv.zst
+          python -u -m generator motifs --entry "$ENTRY" --puzzles .cache/puzzles.csv.zst
       - name: Paket prüfen (Verstoß = nicht veröffentlichen)
-        run: python -m generator check "app/public/packs/${{ matrix.entry }}.json"
+        run: python -m generator check "app/public/packs/$ENTRY.json"
       - name: Motive prüfen (falls vorhanden)
         run: |
-          file="app/public/motifs/${{ matrix.entry }}.json"
+          file="app/public/motifs/$ENTRY.json"
           if [ -f "$file" ]; then python -m generator check "$file"; fi
       - name: Zwischenspeicher sichern
         if: always()
@@ -91,7 +94,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add app/public/packs app/public/motifs
           git diff --cached --quiet && exit 0
-          git commit -m "Karten und Motive: ${{ matrix.entry }}"
+          git commit -m "Karten und Motive: $ENTRY"
           git pull --rebase --quiet origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
