@@ -101,5 +101,5 @@ export function measureStops(j: JourneyData): { stops: number[]; total: number; 
 /** Wer auf der aktuellen Etappe reist (Boot, Roller …). */
 export function travellerAt(j: JourneyData, reached: number): string {
   const leg = j.legs[Math.min(reached, j.legs.length - 1)];
-  return j.travellers[leg.traveller] ?? "";
+  return (leg && j.travellers[leg.traveller]) ?? "";
 }
