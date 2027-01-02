@@ -65,6 +65,9 @@
   --feier-orange: #d2691e; --feier-orange-tief: #8a3d0c; --feier-orange-falte: #572406;
   --feier-gruen: #15936a; --feier-gruen-tief: #0b5f43; --feier-gruen-falte: #053a28;
 
+  /* Seite, die besser steht (Linien unter dem Brett), in beiden Designs gleich */
+  --eval-weiss: #f1ede4; --eval-schwarz: #22262e;
+
   --r-xs: 8px;
   --r-sm: 12px;
   --r-md: 18px;

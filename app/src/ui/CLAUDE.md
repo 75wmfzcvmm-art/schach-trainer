@@ -41,6 +41,7 @@ Einzelheiten und Gründe je Funktion: `docs/oberflaeche-verlauf.md` – **vor de
 ## Stolperfallen
 - Training: „Weiter“ läuft genau einmal über `next()`; aus `shown` zählt die Karte als falsch. Bei `works: false` nie die Lösung verraten.
 - Nichts darf „Weiter“ auf dem iPhone unter den Rand schieben: neue Hinweise ohne eigene Höhe einbauen.
+- Beste Linien (`EngineLines.tsx`, `useTopLines.ts`): genau so hoch wie Zugliste und Gambis Text zusammen, beim freien Ziehen von selbst, sonst über den Knopf in der Zugleiste. Nie vor dem Lösen und nie bei „Nochmal versuchen“.
 - „Letzte Karte“ (`LastCard.tsx`) ist nur Ansicht: Wertung und Zeit stehen, `Train` bleibt eingehängt. Der Knopf fehlt, wenn dieselbe Karte wiederkommt.
 - Karte gelernt, sitzt, gemeistert (`StufenStempel.tsx`): Auslöser nur `milestone()` in `core/stage.ts` und die zweite richtige Lösung nach einem Fehler. Wartet auf die Falle, sperrt keine Klicks.
 - Feiern auf dem Brett (`SerieFeier.tsx`, `StufenStempel.tsx`, Zeichnungen in `FeierBild.tsx`): eine Feier je Anlass, Ton und Vibration genau beim Aufschlag, nach einer Falle erst `FALLE_MS` später. Laufen beide, steht die Serie oben und die Sterne unten. Kein Windrad, kein buntes Konfetti (Tobias: „billig“).

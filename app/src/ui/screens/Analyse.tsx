@@ -11,6 +11,7 @@ import { mergeMistake, mistakeCard } from "../../core/mistakes";
 import { REVIEW_FORMAT, reviewGame, type Review } from "../../core/review";
 import { loadSettings, saveSettings } from "../../core/settings";
 import type { Card, Side } from "../../core/types";
+import { makeWatchLines, type WatchLines } from "../../core/topLines";
 import type { EngineLine } from "../../core/uci";
 import { getCards, getMeta, putCards, putMeta } from "../../data/db";
 import { Badge, type BadgeKind } from "../components/Badge";
@@ -18,11 +19,13 @@ import { Board } from "../components/Board";
 import { Button } from "../components/Button";
 import { Coach } from "../components/Coach";
 import { EmptyState, Skeleton, toast } from "../components/Feedback";
+import { EngineLines } from "../components/EngineLines";
 import { EvalBar } from "../components/EvalBar";
 import { EvalGraph } from "../components/EvalGraph";
 import { MoveList } from "../components/MoveList";
 import { KingGlyph } from "./Openings";
 import { extras } from "../features";
+import { useTopLines } from "./train/useTopLines";
 import { MyMistakes } from "./MyMistakes";
 import { RepeatedMistakes } from "./RepeatedMistakes";
 import { CHESSCOM_NOTE } from "../notices";
@@ -33,6 +36,8 @@ import { sammlung } from "../features";
 
 export interface GameDeps {
   analyse(fen: string): Promise<EngineLine[]>;
+  /** Die drei besten Linien zur gezeigten Stellung (fehlt: keine Anzeige). */
+  lines?: WatchLines;
   cancel(): void;
   loadReview(url: string): Promise<Review | undefined>;
   saveReview(url: string, r: Review): Promise<void>;
@@ -42,6 +47,7 @@ export interface GameDeps {
 
 export const realDeps: GameDeps = {
   analyse: fen => engine.analyse(fen, { multipv: 2 }),
+  lines: makeWatchLines((fen, opts) => engine.analyse(fen, opts)),
   cancel: () => engine.cancelAll(),
   loadReview: url => getMeta<Review>(`review:${url}`),
   saveReview: (url, r) => putMeta(`review:${url}`, r),
@@ -93,6 +99,8 @@ export function GameView({ game, deps, onBack }: { game: GameSummary; deps: Game
   useEffect(() => { if (!sammlung.on) return; loadSkins().then(s => setWorn(Object.keys(s.worn).length ? s.worn : null), () => undefined); }, []);
   const move = review && ply > 0 ? review.moves[ply - 1] : null;
   const fen = move ? move.fenAfter : review?.moves[0]?.fenBefore ?? new Chess().fen();
+  // Beim eigenen Versuch bleiben die Linien weg, sonst stünde die Lösung da.
+  const { top } = useTopLines(deps.lines, review && !retry ? fen : null);
   const counts = useMemo(() => {
     const c: Partial<Record<Verdict, number>> = {};
     for (const m of review?.moves ?? []) if (m.color === me) c[m.verdict] = (c[m.verdict] ?? 0) + 1;
@@ -176,6 +184,7 @@ export function GameView({ game, deps, onBack }: { game: GameSummary; deps: Game
           </div>
         </div>
       )}
+      {deps.lines && !retry && <EngineLines top={top} fen={fen} title />}
       {retry?.feedback && <Coach mood={retry.feedback.ok ? "happy" : "warn"} text={retry.feedback.text} />}
       {retry && !retry.feedback && <Coach mood="neutral" text="Finde einen besseren Zug." />}
       <EvalGraph moves={review.moves} startWhiteWin={review.startWhiteWin} current={ply} onSelect={go} />

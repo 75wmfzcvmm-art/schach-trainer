@@ -37,6 +37,24 @@ export function freeDests(fen: string): { color: "white" | "black"; dests: Map<s
   return { color: g.turn() === "w" ? "white" : "black", dests };
 }
 
+/** Freies Weiterziehen ab einer Stellung: je Zug die Stellung davor, damit „Zug zurück“ und „vorher → jetzt“ gehen. */
+export interface FreePlay { fen: string; last: [string, string]; steps: { fen: string; uci: string }[] }
+
+export function playFree(fen: string, from: string, to: string, before: FreePlay | null): { free: FreePlay; capture: boolean } | null {
+  const g = new Chess(fen);
+  try {
+    const m = g.move({ from, to, promotion: "q" });
+    const steps = before?.fen === fen ? before.steps : [];
+    return { free: { fen: g.fen(), last: [from, to], steps: [...steps, { fen, uci: m.from + m.to + (m.promotion ?? "") }] }, capture: Boolean(m.captured) };
+  } catch { return null; }
+}
+
+/** Letzten freien Zug zurücknehmen; null: wieder in der Karte. */
+export function backFree(free: FreePlay): FreePlay | null {
+  const steps = free.steps.slice(0, -1), last = steps.at(-1);
+  return last ? { fen: free.steps.at(-1)!.fen, last: [last.uci.slice(0, 2), last.uci.slice(2, 4)], steps } : null;
+}
+
 export function after(fen: string, uci: string): { fen: string; capture: boolean } {
   const g = new Chess(fen);
   const move = g.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
