@@ -39,6 +39,7 @@ const MAIN_NAMES: Record<string, string> = {
   "Réti Opening": "Réti-Eröffnung",
   "Ponziani Opening": "Ponziani-Eröffnung",
   "King's Pawn Game": "Königsbauernspiel",
+  "Grunfeld Defense": "Grünfeld-Indische Verteidigung",
 };
 
 /** Beschreibende Namen, die keine der Regeln unten richtig trifft. */
