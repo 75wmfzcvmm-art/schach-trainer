@@ -1,0 +1,463 @@
+{
+ "ca9cd670f02a": {
+  "move": "e7e5",
+  "parts": {
+   "why": "3…d6! Erst vertreibst du den Springer e5, dann holst du dir mit 4…Sxe4 den Bauern zurück."
+  },
+  "mixup": "Nach 3.d4 spielst du dagegen sofort 3…Sxe4.",
+  "tip": "3…Sxe4 ist heikel: Nach 4.De2 Sf6? 5.Sc6+ ist die Dame weg."
+ },
+ "f31d486fca18": {
+  "move": "e7e5",
+  "parts": {
+   "why": "3…d6! Erst vertreibst du den Springer e5, dann holst du dir mit 4…Sxe4 den Bauern zurück."
+  },
+  "mixup": "Nach 3.d4 spielst du dagegen sofort 3…Sxe4.",
+  "tip": "3…Sxe4 ist heikel: Nach 4.De2 Sf6? 5.Sc6+ ist die Dame weg."
+ },
+ "2a786829aedd": {
+  "move": "e7e5",
+  "parts": {
+   "why": "3…d6! Erst vertreibst du den Springer e5, dann holst du dir mit 4…Sxe4 den Bauern zurück."
+  },
+  "mixup": "Nach 3.d4 spielst du dagegen sofort 3…Sxe4.",
+  "tip": "3…Sxe4 ist heikel: Nach 4.De2 Sf6? 5.Sc6+ ist die Dame weg."
+ },
+ "83d6b3b56802": {
+  "move": "d7d6",
+  "parts": {
+   "why": "3…d6! Erst vertreibst du den Springer e5, dann holst du dir mit 4…Sxe4 den Bauern zurück.",
+   "gain": "Nach 4.Sf3 Sxe4 ist das Material gleich."
+  },
+  "mixup": "Nach 3.d4 spielst du dagegen sofort 3…Sxe4.",
+  "tip": "3…Sxe4 ist heikel: Nach 4.De2 Sf6? 5.Sc6+ ist die Dame weg."
+ },
+ "7ebf2b672fdf": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…Kxf7! Nimm den Springer. Der König läuft danach ruhig nach g8 oder bleibt geschützt."
+  },
+  "mixup": "Nach 4.Sf3 spielst du stattdessen 4…Sxe4.",
+  "tip": "Opfert Weiß auf f7, nimm an und bring dann den König in Sicherheit."
+ },
+ "f38a9004a8d6": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…c5! Du greifst die weißen Bauern an, bevor sie nach vorn laufen.",
+   "gain": "Du hast einen Springer für zwei Bauern."
+  },
+  "mixup": "Nach 5.Lc4+ spielst du stattdessen 5…d5.",
+  "tip": "Hast du eine Figur mehr, brich die weißen Bauern auf."
+ },
+ "bbc15d41db51": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…d5! Du gibst einen Bauern zurück, und deine Figuren kommen schnell ins Spiel.",
+   "gain": "Nach 6.exd5 Ld6 7.0-0 Tf8 steht dein König sicher genug, und du hast mehr Material."
+  },
+  "mixup": "Nach 5.d4 spielst du stattdessen 5…c5.",
+  "tip": "Gib Material zurück, wenn dein König dafür Ruhe bekommt."
+ },
+ "c6a45afea5e4": {
+  "move": "d6d5",
+  "parts": {
+   "why": "5…d5! Du gibst einen Bauern zurück, und deine Figuren kommen schnell ins Spiel.",
+   "gain": "Nach 6.exd5 Ld6 7.0-0 Tf8 steht dein König sicher genug, und du hast mehr Material."
+  },
+  "mixup": "Nach 5.d4 spielst du stattdessen 5…c5.",
+  "tip": "Gib Material zurück, wenn dein König dafür Ruhe bekommt."
+ },
+ "c65ed54b1002": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…d5! Der Bauer deckt deinen starken Springer auf e4."
+  },
+  "mixup": "Nach 3.Sxe5 spielst du stattdessen zuerst 3…d6.",
+  "tip": "Nach 3.d4 darfst du sofort auf e4 nehmen: Der Springer steht dort stark."
+ },
+ "3255d3b36b0a": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…d5! Der Bauer deckt deinen starken Springer auf e4."
+  },
+  "mixup": "Nach 3.Sxe5 spielst du stattdessen zuerst 3…d6.",
+  "tip": "Nach 3.d4 darfst du sofort auf e4 nehmen: Der Springer steht dort stark."
+ },
+ "7fbfe2674b4f": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…d5! Der Bauer deckt deinen starken Springer auf e4."
+  },
+  "mixup": "Nach 3.Sxe5 spielst du stattdessen zuerst 3…d6.",
+  "tip": "Nach 3.d4 darfst du sofort auf e4 nehmen: Der Springer steht dort stark."
+ },
+ "335e8151278d": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…d5! Der Bauer deckt deinen starken Springer auf e4.",
+   "gain": "Dein Springer geht nach d7 und fordert den Springer e5 heraus."
+  },
+  "mixup": "Nach 3.Sxe5 spielst du stattdessen zuerst 3…d6.",
+  "tip": "Nach 3.d4 darfst du sofort auf e4 nehmen: Der Springer steht dort stark."
+ },
+ "3a124e3c5162": {
+  "move": "e7e5",
+  "parts": {
+   "why": "6…Sc5! Der Springer weicht aus und greift den Läufer d3 an.",
+   "gain": "Danach stützt du mit c6 deinen Bauern d5."
+  },
+  "mixup": "Nach 5.Sxe5 spielst du stattdessen 5…Ld6.",
+  "tip": "Weich aus, indem du selbst etwas angreifst."
+ },
+ "8785673c8544": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…Lxd6! Der Läufer schlägt zurück und steht sofort auf den weißen König gerichtet.",
+   "gain": "Mit 9…Lg4 fesselst du den Springer f3 und stehst sehr aktiv."
+  },
+  "mixup": "Nach 4.Ld3 d5 5.dxe5 spielst du dagegen 5…Le7.",
+  "tip": "Schlag so zurück, dass eine Figur ins Spiel kommt."
+ },
+ "2047f2ba8a11": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…Ld6! Der Läufer greift den Springer e5 an und bereitet die Rochade vor.",
+   "gain": "Nach 6…dxe4 stehst du bequem und hast beide Läufer."
+  },
+  "mixup": "Nach 4.Ld3 spielst du auch 4…d5.",
+  "tip": "Tausch die starken Springer, dann ist das Spiel ausgeglichen."
+ },
+ "2593e115fc6b": {
+  "move": "e7e5",
+  "parts": {
+   "why": "3…Lb4! Der Läufer greift den Springer c3 an, der den Bauern e4 deckt."
+  },
+  "mixup": "Nach 3.Sxe5 spielst du stattdessen 3…d6.",
+  "tip": "Spielt Weiß Sc3, fessle oder tausche ihn mit dem Läufer b4."
+ },
+ "dd770c6dc1cd": {
+  "move": "e7e5",
+  "parts": {
+   "why": "3…Lb4! Der Läufer greift den Springer c3 an, der den Bauern e4 deckt."
+  },
+  "mixup": "Nach 3.Sxe5 spielst du stattdessen 3…d6.",
+  "tip": "Spielt Weiß Sc3, fessle oder tausche ihn mit dem Läufer b4."
+ },
+ "26f825d52832": {
+  "move": "e7e5",
+  "parts": {
+   "why": "3…Lb4! Der Läufer greift den Springer c3 an, der den Bauern e4 deckt."
+  },
+  "mixup": "Nach 3.Sxe5 spielst du stattdessen 3…d6.",
+  "tip": "Spielt Weiß Sc3, fessle oder tausche ihn mit dem Läufer b4."
+ },
+ "9af5defce784": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…Lxc3! Du nimmst den Verteidiger des Bauern e4 weg."
+  },
+  "mixup": "Nach 4.Sxe5 rochierst du stattdessen mit 4…0-0.",
+  "tip": "Spielt Weiß Sc3, fessle oder tausche ihn mit dem Läufer b4."
+ },
+ "80c4c19da9ab": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…0-0! Lass Weiß den Bauern ruhig: Mit Lxc3 und Sxe4 holst du dir deinen zurück.",
+   "gain": "Nach 6…Sxe4 ist das Material gleich."
+  },
+  "mixup": "Nach 4.a3 spielst du stattdessen 4…Lxc3.",
+  "tip": "Spielt Weiß Sc3, fessle oder tausche ihn mit dem Läufer b4."
+ },
+ "de3ccb8600e8": {
+  "move": "e8g8",
+  "parts": {
+   "why": "4…0-0! Lass Weiß den Bauern ruhig: Mit Lxc3 und Sxe4 holst du dir deinen zurück.",
+   "gain": "Nach 5.Sd3 Lxc3 6.dxc3 Sxe4 ist das Material gleich."
+  },
+  "mixup": "Nach 4.a3 spielst du stattdessen 4…Lxc3.",
+  "tip": "Spielt Weiß Sc3, fessle oder tausche ihn mit dem Läufer b4."
+ },
+ "47c31a4db83e": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…Lxc3! Du nimmst den Springer weg, der nach d5 springen könnte, und deckst dann mit d6.",
+   "gain": "Dein Läufer e6 stellt sich danach dem Läufer c4 entgegen."
+  },
+  "mixup": "Nach 4.Sxe5 rochierst du auch mit 4…0-0.",
+  "tip": "Spielt Weiß Sc3, fessle oder tausche ihn mit dem Läufer b4."
+ },
+ "82af441fd70f": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…d5! Weiß spielt ruhig. Du öffnest die Mitte, weil dein König schon sicher steht.",
+   "gain": "Nach 8…Te8 stützt dein Turm den Bauern e5."
+  },
+  "mixup": "Nach 4.a3 spielst du stattdessen 4…Lxc3.",
+  "tip": "Steht dein König sicher und Weiß ruhig, öffne die Mitte."
+ },
+ "b8f82d79135f": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…Lxc3! Du nimmst den Verteidiger des Bauern e4 weg. Weiß muss danach e4 decken.",
+   "gain": "Nach 5…d6 steht e5 fest."
+  },
+  "mixup": "Nach 4.d3 rochierst du stattdessen mit 4…0-0.",
+  "tip": "Spielt Weiß Sc3, fessle oder tausche ihn mit dem Läufer b4."
+ },
+ "fd4d1218ccc3": {
+  "move": "e7e5",
+  "parts": {
+   "why": "3…Sxe4! Der Läufer c4 deckt den Bauern e4 nicht. Nimm ihn."
+  },
+  "mixup": "Nach 3.Sxe5 spielst du stattdessen zuerst 3…d6.",
+  "tip": "Der Läufer c4 deckt e4 nicht: Nimm den Bauern."
+ },
+ "5d6b3b06024f": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…d5! Der Bauer greift den Läufer c4 an und gibt dir Platz in der Mitte.",
+   "gain": "Mit 8…Lg4 fesselst du den Springer f3 und stehst bequem."
+  },
+  "mixup": "Nach 4.Sc3 spielst du stattdessen 4…Sxc3.",
+  "tip": "Greift ein Läufer f7 an, versperr ihm mit d5 den Weg."
+ },
+ "f5eb015586f5": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…Sxc3! Du tauschst und hast einen Bauern mehr."
+  },
+  "mixup": "Nach 4.d3 spielst du stattdessen 4…Sf6.",
+  "tip": "Der Läufer c4 deckt e4 nicht: Nimm den Bauern."
+ },
+ "9ca45d57b880": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…f6! Der Bauer deckt e5 und nimmt dem Springer f3 das Feld g5.",
+   "gain": "Du behältst den Mehrbauern."
+  },
+  "mixup": "Nach 4.d3 spielst du stattdessen 4…Sf6.",
+  "tip": "Hast du einen Bauern mehr, mach die Stellung erst einmal fest."
+ },
+ "e99dade3abe2": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…d5! Weiß hat ruhig gespielt. Jetzt nimmst du dir die Mitte."
+  },
+  "mixup": "Nach 3.d4 spielst du stattdessen 3…Sxe4.",
+  "tip": "Spielt Weiß ruhig, nimm dir mit d5 selbst die Mitte."
+ },
+ "39e43045c7dd": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…d5! Weiß hat ruhig gespielt. Jetzt nimmst du dir die Mitte."
+  },
+  "mixup": "Nach 3.d4 spielst du stattdessen 3…Sxe4.",
+  "tip": "Spielt Weiß ruhig, nimm dir mit d5 selbst die Mitte."
+ },
+ "b354f845a3cc": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…d5! Weiß hat ruhig gespielt. Jetzt nimmst du dir die Mitte.",
+   "gain": "Nach 6…Ld6 deckst du e5 und rochierst bald."
+  },
+  "mixup": "Nach 3.d4 spielst du stattdessen 3…Sxe4.",
+  "tip": "Spielt Weiß ruhig, nimm dir mit d5 selbst die Mitte."
+ },
+ "2b69edee9142": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…d5! Weiß hat ruhig gespielt. Jetzt nimmst du dir die Mitte.",
+   "gain": "Läufer d6 und Turm e8 stützen deinen Bauern e5."
+  },
+  "mixup": "Nach 3.d4 spielst du stattdessen 3…Sxe4.",
+  "tip": "Spielt Weiß ruhig, nimm dir mit d5 selbst die Mitte."
+ },
+ "1633d258a434": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…d5! Die Dame e2 steht dem Läufer f1 im Weg. Du nimmst dir die Mitte."
+  },
+  "mixup": "Nach 3.Sc3 spielst du stattdessen 3…Lb4.",
+  "tip": "Spielt Weiß ruhig, nimm dir mit d5 selbst die Mitte."
+ },
+ "ef0301e27714": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…d5! Die Dame e2 steht dem Läufer f1 im Weg. Du nimmst dir die Mitte.",
+   "gain": "Nach der Rochade bist du besser entwickelt."
+  },
+  "mixup": "Nach 3.Sc3 spielst du stattdessen 3…Lb4.",
+  "tip": "Spielt Weiß ruhig, nimm dir mit d5 selbst die Mitte."
+ },
+ "1e71ae00f5cd": {
+  "move": "e7e5",
+  "parts": {
+   "why": "8…c6! Der Bauer stützt d5, und d5 stützt deinen Springer e4.",
+   "gain": "Dein Springer geht über a6 nach b4 oder c7."
+  },
+  "mixup": "Nach 5.Sc3 spielst du stattdessen 5…Sxc3.",
+  "tip": "Dein Springer e4 steht stark: Stütz ihn mit d5 und c6."
+ },
+ "7b98fc0ab957": {
+  "move": "e7e5",
+  "parts": {
+   "why": "8…c6! Der Bauer stützt d5, und d5 stützt deinen Springer e4.",
+   "gain": "Nach 9.cxd5 cxd5 bleibt dein Springer in der Mitte stehen."
+  },
+  "mixup": "Nach 5.Sc3 spielst du stattdessen 5…Sxc3.",
+  "tip": "Dein Springer e4 steht stark: Stütz ihn mit d5 und c6."
+ },
+ "6df1ff6fed31": {
+  "move": "c7c6",
+  "parts": {
+   "why": "8…c6! Der Bauer stützt d5, und d5 stützt deinen Springer e4.",
+   "gain": "Am Ende steht dein Läufer auf g4 und fesselt den Springer f3."
+  },
+  "mixup": "Nach 5.Sc3 spielst du stattdessen 5…Sxc3.",
+  "tip": "Dein Springer e4 steht stark: Stütz ihn mit d5 und c6."
+ },
+ "099294cf09cd": {
+  "move": "e7e5",
+  "parts": {
+   "why": "9…Sxc3! Dein Springer wird angegriffen. Du tauschst ihn, und Weiß hat danach Bauern zu bewachen.",
+   "gain": "Danach nimmst du auf c4 und stellst den Läufer nach g4."
+  },
+  "mixup": "Nach 9.cxd5 schlägst du stattdessen mit 9…cxd5.",
+  "tip": "Tausch deinen starken Springer, bevor er vertrieben wird."
+ },
+ "431806ab4ad5": {
+  "move": "e4c3",
+  "parts": {
+   "why": "10…Sxc3! Dein Springer wird angegriffen. Du tauschst ihn und stellst dann den Läufer nach g4.",
+   "gain": "Nach 11.bxc3 Lg4 fesselst du den Springer f3."
+  },
+  "mixup": "Nach 9.Sc3 tauschst du schon im 9. Zug.",
+  "tip": "Tausch deinen starken Springer, bevor er vertrieben wird."
+ },
+ "79a3df2c0c6c": {
+  "move": "e7e5",
+  "parts": {
+   "why": "8…Lf5! Der Turm greift deinen Springer e4 an. Der Läufer deckt ihn und entwickelt sich.",
+   "gain": "Nach 9…c6 steht deine Mitte fest."
+  },
+  "mixup": "Nach 8.c4 spielst du stattdessen 8…c6.",
+  "tip": "Deck deinen starken Springer mit einem Entwicklungszug."
+ },
+ "0ceee9adc51c": {
+  "move": "e7e5",
+  "parts": {
+   "why": "6…Sxc3! Du tauschst den Springer, bevor Weiß ihn selbst schlägt.",
+   "gain": "Mit 9…Lg4 fesselst du den Springer f3."
+  },
+  "mixup": "Nach 6.Ld3 spielst du stattdessen 6…Ld6.",
+  "tip": "Nach dem Tausch stellst du Läufer und Rochade schnell bereit."
+ },
+ "fbf7fb495d4f": {
+  "move": "e7e5",
+  "parts": {
+   "gain": "Dein Springer d7 kann über c5 oder f6 ins Spiel kommen.",
+   "why": "5…Sxc3! Du tauschst. Danach entwickelst du dich in Ruhe und rochierst."
+  },
+  "mixup": "Nach 5.d4 spielst du stattdessen 5…d5.",
+  "tip": "Rochiert Weiß lang, halte deine Figuren nah am König."
+ },
+ "fa8702ef756c": {
+  "move": "e4c3",
+  "parts": {
+   "gain": "Nach 6.dxc3 Le7 rochierst du als Nächstes.",
+   "why": "5…Sxc3! Du tauschst. Danach entwickelst du dich in Ruhe und rochierst."
+  },
+  "mixup": "Nach 5.d4 spielst du stattdessen 5…d5.",
+  "tip": "Rochiert Weiß lang, halte deine Figuren nah am König."
+ },
+ "43ed7af12aee": {
+  "move": "e7e5",
+  "parts": {
+   "gain": "Nach dem Damentausch ist das Spiel ruhig und ausgeglichen.",
+   "why": "5…De7! Die Dame e2 greift deinen Springer an. Deine Dame deckt ihn und stellt sich entgegen."
+  },
+  "mixup": "Nach 5.d4 spielst du stattdessen 5…d5.",
+  "tip": "Stellt Weiß die Dame auf die e-Linie, stell deine nach e7."
+ },
+ "2e4eb01317df": {
+  "move": "d8e7",
+  "parts": {
+   "gain": "Nach 6.d3 Sf6 7.Dxe7+ Lxe7 ist das Spiel ruhig und ausgeglichen.",
+   "why": "5…De7! Die Dame e2 greift deinen Springer an. Deine Dame deckt ihn und stellt sich entgegen."
+  },
+  "mixup": "Nach 5.d4 spielst du stattdessen 5…d5.",
+  "tip": "Stellt Weiß die Dame auf die e-Linie, stell deine nach e7."
+ },
+ "0f5b23f51310": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…De7! Die Dame e2 greift deinen Springer an. Deine Dame deckt ihn und stellt sich entgegen.",
+   "gain": "Nach dem Damentausch ist das Spiel ruhig und ausgeglichen."
+  },
+  "mixup": "Nach 4.Sc4 Sxe4 5.d4 spielst du dagegen 5…d5.",
+  "tip": "Stellt Weiß die Dame auf die e-Linie, stell deine nach e7."
+ },
+ "a52c8a5cbf8a": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…Sf6! Der Bauer d3 vertreibt deinen Springer. Er geht ruhig zurück, und alles ist ausgeglichen.",
+   "gain": "Danach stellst du mit d5 und Ld6 die gleiche Mitte auf wie Weiß."
+  },
+  "mixup": "Nach 5.d4 spielst du stattdessen 5…d5.",
+  "tip": "Spiegelt sich die Stellung, entwickle dich schnell und rochiere."
+ },
+ "051a96949df3": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…d5! Der Bauer deckt deinen Springer und greift den Läufer c4 an.",
+   "gain": "Nach 6…Sc5 tauschst du den Läufer b3 und hast dann beide Läufer."
+  },
+  "mixup": "Nach 5.d4 spielst du auch 5…d5.",
+  "tip": "Zielt ein Läufer auf f7, versperr ihm mit d5 den Weg."
+ },
+ "1904a720cdf3": {
+  "move": "d6d5",
+  "parts": {
+   "why": "5…d5! Der Bauer deckt deinen Springer und greift den Läufer c4 an.",
+   "gain": "Nach 6.Lb3 Sc5 tauschst du den Läufer und hast dann beide Läufer."
+  },
+  "mixup": "Nach 5.d4 spielst du auch 5…d5.",
+  "tip": "Zielt ein Läufer auf f7, versperr ihm mit d5 den Weg."
+ },
+ "74cd8887098e": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…d5! Der Bauer deckt deinen Springer e4 und greift den Springer c4 an.",
+   "gain": "Nach 7…Ld6 und der Rochade stehst du bequem."
+  },
+  "mixup": "Nach 4.Sd3 Sxe4 5.De2 spielst du dagegen 5…De7.",
+  "tip": "Ein Bauernzug mit Angriff kostet keine Zeit."
+ },
+ "1ba4b8081daf": {
+  "move": "d8g5",
+  "parts": {
+   "why": "5…Dg5! Die Dame greift den Springer e5 und den Bauern g2 zugleich an.",
+   "gain": "Nach 6.Sf3 Dxg2 7.Tg1 setzt 7…Dxf2# matt."
+  },
+  "mixup": "Nach 4.d3 spielst du stattdessen 4…Sf6.",
+  "tip": "Ist der Läufer f1 weg, schau auf den Bauern g2."
+ },
+ "407c79fb3b43": {
+  "move": "d6e5",
+  "parts": {
+   "why": "4…dxe5! Weiß hat seinen Springer stehen lassen. Nimm ihn.",
+   "gain": "Nach 5.dxe5 Dxd1+ 6.Kxd1 Sxe4 hast du einen Springer mehr."
+  },
+  "mixup": "Nach 4.Sf3 spielst du stattdessen 4…Sxe4.",
+  "tip": "Greifst du eine Figur an, schau nach, ob sie wirklich wegzieht."
+ },
+ "f5485138b98c": {
+  "move": "e8f7",
+  "parts": {
+   "why": "4…Kxf7! 5.Sxe5+ Kg8: Nimm den Läufer. Dein König steht danach auf g8 sicher.",
+   "gain": "Du hast einen Läufer für einen Bauern."
+  },
+  "mixup": "Nach 4.d3 spielst du stattdessen 4…Sf6.",
+  "tip": "Opfert Weiß auf f7, nimm an und bring dann den König in Sicherheit."
+ }
+}

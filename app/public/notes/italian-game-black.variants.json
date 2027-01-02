@@ -157,6 +157,17 @@
           "d2d4",
           "e5d4",
           "c3d4"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "c2c3",
+          "g8f6",
+          "d2d4"
         ]
       ],
       "worum": "Weiß greift mit dem c- und dem d-Bauern deinen Läufer an und will eine große Mitte bauen.",
@@ -276,9 +287,9 @@
         ]
       ],
       "worum": "Weiß spielt gleich d4 und greift deinen Läufer an, ohne vorher c3 zu ziehen. Dafür gibt er einen Bauern her.",
-      "ziel": "Nimm den Bauern d4. Schlägt ein weißer Springer auf e5 oder springt er nach g5, deck sofort deinen Punkt f7.",
+      "ziel": "Nimm den Bauern mit dem Läufer. Schlägt Weiß auf d4, nimm mit dem Springer zurück. Greift der c-Bauer deinen Läufer an, geh nach b6.",
       "gegner": "Weiß will mit dem Läufer c4 und einem Springer f7 angreifen, bevor dein König in Sicherheit ist.",
-      "falle": "Nach 4…Sxd4 5.Sxe5 deck f7 mit 5…De7, nicht mit 5…Df6. Sonst schlägt der Läufer mit Schach auf f7, und du verlierst einen Bauern."
+      "falle": "Nimmst du mit dem Springer und Weiß schlägt auf e5, deck f7 mit der Dame auf e7, nicht auf f6. Sonst verlierst du einen Bauern."
     },
     {
       "id": "fruehes-sg5",
@@ -298,6 +309,44 @@
       "ziel": "Schlag den Springer mit der Dame. Zieht Weiß danach d4, nimm mit der Dame auf g2 und greif den Turm h1 an.",
       "gegner": "Weiß hofft, dass du nur f7 deckst. Nach dem Schlagen will er mit d4 Linien öffnen und deine Dame jagen.",
       "falle": "Deck f7 nicht mit 4…Sh6, sonst entgeht dir eine ganze Figur. Nimm einfach den Springer."
+    },
+    {
+      "id": "jerome-gambit",
+      "name": "Weiß opfert sofort den Läufer auf f7",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "c4f7"
+        ]
+      ],
+      "worum": "Weiß gibt den Läufer und oft noch einen Springer her, um deinen König herauszulocken.",
+      "ziel": "Nimm alles, was er anbietet. Gib dann eine Figur zurück, wenn dein König dadurch sicher steht. Du hast am Ende mehr Figuren.",
+      "gegner": "Weiß hofft, dass du erschrickst und nach dem Schach der Dame auf h5 den falschen Königszug machst.",
+      "falle": "Nach dem Schach auf h5 stell nicht den Springer nach g6. Die Dame holt dann mit Schach auf d5 den Läufer c5. Besser geht dein König nach f8."
+    },
+    {
+      "id": "dame-e2",
+      "name": "Weiß stellt die Dame nach e2",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1c4",
+          "f8c5",
+          "d1e2"
+        ]
+      ],
+      "worum": "Die Dame deckt e4 und macht Platz für c3 und d4. Sie greift aber nichts an.",
+      "ziel": "Entwickle den Springer nach f6 und rochiere. Steht der weiße König noch in der Mitte, stoß mit dem d-Bauern vor.",
+      "gegner": "Weiß will mit c3 und d4 die Mitte bekommen und später rochieren.",
+      "falle": "Hier gibt es keine echte Falle. Achte nur darauf, dass dein Bauer e5 gedeckt bleibt."
     }
   ],
   "landkarte": [
@@ -345,6 +394,16 @@
           "zug": "f3g5",
           "san": "4.Sg5",
           "variante": "fruehes-sg5"
+        },
+        {
+          "zug": "c4f7",
+          "san": "4.Lxf7+",
+          "variante": "jerome-gambit"
+        },
+        {
+          "zug": "d1e2",
+          "san": "4.De2",
+          "variante": "dame-e2"
         }
       ]
     },
@@ -1274,6 +1333,170 @@
       ],
       "varianten": [
         "fruehes-sg5"
+      ]
+    },
+    {
+      "id": "jerome-kf7",
+      "titel": "Den König in Sicherheit bringen",
+      "merksatz": "Ohne Rochade bringst du den König zu Fuß in Sicherheit.",
+      "text": "Der König geht nach f7, der Turm nach f8, dann der König nach g8.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c4f7",
+        "e8f7",
+        "f3e5",
+        "c6e5",
+        "d1h5",
+        "f7f8",
+        "h5e5",
+        "d7d6",
+        "e5g3",
+        "g8f6",
+        "d2d3"
+      ],
+      "pfeile": [
+        "f8f7"
+      ],
+      "ringe": [
+        "f8",
+        "g8"
+      ],
+      "varianten": [
+        "jerome-gambit"
+      ]
+    },
+    {
+      "id": "jerome-tf8",
+      "titel": "Der Turm hilft dem König",
+      "merksatz": "Stell den Turm nach f8 und den König nach g8.",
+      "text": "Dann stehen beide wie nach einer Rochade, und du hast eine Figur mehr.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "c4f7",
+        "e8f7",
+        "f3e5",
+        "c6e5",
+        "d2d4",
+        "c5d4",
+        "d1d4",
+        "d7d6",
+        "e1g1",
+        "g8f6",
+        "b1c3"
+      ],
+      "pfeile": [
+        "h8f8",
+        "f7g8"
+      ],
+      "ringe": [
+        "g8"
+      ],
+      "varianten": [
+        "jerome-gambit"
+      ]
+    },
+    {
+      "id": "de2-lg4",
+      "titel": "Die Dame fesseln",
+      "merksatz": "Steht die Dame auf e2, fessle den Springer f3 mit Lg4.",
+      "text": "Der Springer darf nicht ziehen, sonst ist die Dame weg.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "d1e2",
+        "g8f6",
+        "c2c3",
+        "e8g8",
+        "d2d3",
+        "d7d5",
+        "e4d5",
+        "f6d5",
+        "e1g1"
+      ],
+      "pfeile": [
+        "c8g4"
+      ],
+      "ringe": [
+        "f3",
+        "e2"
+      ],
+      "varianten": [
+        "dame-e2"
+      ]
+    },
+    {
+      "id": "de2-te8",
+      "titel": "Turm gegen Dame",
+      "merksatz": "Stell den Turm nach e8, auf die Linie der Dame.",
+      "text": "Er deckt e5 und wird stark, sobald sich die e-Linie öffnet.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "d1e2",
+        "g8f6",
+        "d2d3",
+        "e8g8",
+        "e1g1",
+        "d7d6",
+        "a2a4"
+      ],
+      "pfeile": [
+        "f8e8"
+      ],
+      "ringe": [
+        "e5",
+        "e2"
+      ],
+      "varianten": [
+        "dame-e2"
+      ]
+    },
+    {
+      "id": "d4-rochade",
+      "titel": "f7 sichern und rochieren",
+      "merksatz": "Deckt dein Springer h6 den Punkt f7, rochiere sofort.",
+      "text": "Der Turm deckt f7 dann auch, und dein Mehrbauer bleibt.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1c4",
+        "f8c5",
+        "d2d4",
+        "c5d4",
+        "c2c3",
+        "d4b6",
+        "f3g5",
+        "g8h6",
+        "e1g1"
+      ],
+      "pfeile": [
+        "e8g8"
+      ],
+      "ringe": [
+        "f7"
+      ],
+      "varianten": [
+        "d4-sofort"
       ]
     }
   ]

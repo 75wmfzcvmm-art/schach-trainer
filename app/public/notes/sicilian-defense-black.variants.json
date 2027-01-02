@@ -170,6 +170,51 @@
       "ziel": "Entwickle den Springer nach f6 oder den Läufer nach d7. Kommt d4, tausch und spiel wie im Offenen Sizilianer mit a6. Sonst baust du mit e6 oder g6 ruhig auf.",
       "gegner": "Weiß will mit dem Läufer nach c4 oder b5 schnell entwickeln oder mit d3 und g3 langsam aufbauen.",
       "falle": "Gibt der Läufer auf b5 Schach, stell deinen Läufer nach d7 dazwischen. Steht ein Läufer auf c4, nimm ihm mit e6 das Feld d5."
+    },
+    {
+      "id": "f-bauer-f4",
+      "name": "Weiß spielt früh f4",
+      "match": [
+        [
+          "e2e4",
+          "c7c5",
+          "f2f4"
+        ]
+      ],
+      "worum": "Weiß will am Königsflügel angreifen, hat aber noch nichts entwickelt. Darum öffnest du sofort die Mitte.",
+      "ziel": "Spiel d5. Schlägt Weiß, hol den Bauern nicht sofort, sondern entwickle dich mit dem Springer auf f6.",
+      "gegner": "Weiß will mit Sf3, Le2 und Rochade einen Angriff aufbauen.",
+      "falle": "Geht der weiße Bauer nach e5, spiel nicht sofort e6. Erst muss dein Läufer nach g4."
+    },
+    {
+      "id": "ruhig-d3",
+      "name": "Weiß spielt ruhig mit d3",
+      "match": [
+        [
+          "e2e4",
+          "c7c5",
+          "d2d3"
+        ]
+      ],
+      "worum": "Weiß baut sich langsam auf. Du stellst den Läufer nach g7 und kontrollierst das Feld d4.",
+      "ziel": "Spiel Sc6, g6, Lg7 und rochiere. Danach nimmst du dir mit e5 Platz.",
+      "gegner": "Weiß will seinen Läufer nach g2 stellen und später am Königsflügel angreifen.",
+      "falle": "Werd nicht ungeduldig: Erst entwickeln, dann in der Mitte vorgehen."
+    },
+    {
+      "id": "fluegelgambit-b4",
+      "name": "Weiß opfert den b-Bauern",
+      "match": [
+        [
+          "e2e4",
+          "c7c5",
+          "b2b4"
+        ]
+      ],
+      "worum": "Weiß gibt einen Bauern, um deinen c-Bauern wegzulocken und die Mitte zu bekommen.",
+      "ziel": "Nimm den Bauern und spiel sofort d5. So hat Weiß keine starke Mitte.",
+      "gegner": "Weiß will mit a3 und d4 Linien öffnen und schnell angreifen.",
+      "falle": "Schlägt Weiß zu früh auf b4, gibt deine Dame auf e5 Schach und holt den Turm a1."
     }
   ],
   "landkarte": [
@@ -203,6 +248,21 @@
           "zug": "c2c3",
           "san": "2.c3",
           "variante": "alapin-c3"
+        },
+        {
+          "zug": "f2f4",
+          "san": "2.f4",
+          "variante": "f-bauer-f4"
+        },
+        {
+          "zug": "d2d3",
+          "san": "2.d3",
+          "variante": "ruhig-d3"
+        },
+        {
+          "zug": "b2b4",
+          "san": "2.b4",
+          "variante": "fluegelgambit-b4"
         }
       ]
     },
@@ -944,6 +1004,155 @@
       "varianten": [
         "offen-a-bauer",
         "sf3-dann-sc3"
+      ]
+    },
+    {
+      "id": "f4-d5",
+      "titel": "Die Mitte öffnen",
+      "merksatz": "Zieht Weiß früh f4, öffne sofort die Mitte.",
+      "text": "Der weiße König steht dort noch ungeschützt.",
+      "zuege": [
+        "e2e4",
+        "c7c5",
+        "f2f4"
+      ],
+      "pfeile": [
+        "d7d5"
+      ],
+      "ringe": [
+        "e4",
+        "e1"
+      ],
+      "varianten": [
+        "f-bauer-f4"
+      ]
+    },
+    {
+      "id": "f4-lg4",
+      "titel": "Der Läufer zuerst",
+      "merksatz": "Bring den Läufer heraus, bevor du e6 spielst.",
+      "text": "Auf g4 fesselt er den Springer f3.",
+      "zuege": [
+        "e2e4",
+        "c7c5",
+        "f2f4",
+        "d7d5",
+        "e4e5",
+        "b8c6",
+        "g1f3"
+      ],
+      "pfeile": [
+        "c8g4"
+      ],
+      "ringe": [
+        "f3"
+      ],
+      "varianten": [
+        "f-bauer-f4"
+      ]
+    },
+    {
+      "id": "d3-e5",
+      "titel": "Platz in der Mitte",
+      "merksatz": "Spielt der Gegner ruhig, nimm dir Platz.",
+      "text": "Der Bauer auf e5 bremst den Vorstoß nach d4.",
+      "zuege": [
+        "e2e4",
+        "c7c5",
+        "d2d3",
+        "b8c6",
+        "g1f3",
+        "g7g6",
+        "g2g3",
+        "f8g7",
+        "f1g2",
+        "d7d6",
+        "e1g1",
+        "g8f6",
+        "c2c3",
+        "e8g8",
+        "f1e1"
+      ],
+      "pfeile": [
+        "e7e5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "ruhig-d3"
+      ]
+    },
+    {
+      "id": "d3-laeufer-g7",
+      "titel": "Der lange Läufer",
+      "merksatz": "Ein Läufer auf g7 wirkt über das ganze Brett.",
+      "text": "Zusammen mit dem Springer c6 bewacht er d4.",
+      "zuege": [
+        "e2e4",
+        "c7c5",
+        "d2d3",
+        "b8c6",
+        "g2g3"
+      ],
+      "pfeile": [
+        "g7g6"
+      ],
+      "ringe": [
+        "g7",
+        "d4"
+      ],
+      "varianten": [
+        "ruhig-d3"
+      ]
+    },
+    {
+      "id": "b4-schach-e5",
+      "titel": "Schach und Turm",
+      "merksatz": "Steht eine Linie offen, such das Schach mit zweitem Ziel.",
+      "text": "Auf e5 greift die Dame König und Turm a1 an.",
+      "zuege": [
+        "e2e4",
+        "c7c5",
+        "b2b4",
+        "c5b4",
+        "a2a3",
+        "d7d5",
+        "e4d5",
+        "d8d5",
+        "a3b4"
+      ],
+      "pfeile": [
+        "d5e5"
+      ],
+      "ringe": [
+        "a1",
+        "e1"
+      ],
+      "varianten": [
+        "fluegelgambit-b4"
+      ]
+    },
+    {
+      "id": "b4-d5",
+      "titel": "Gegenschlag statt Gier",
+      "merksatz": "Nimm einen Bauern, dann entwickle dich.",
+      "text": "Mit d5 verhinderst du die starke weiße Mitte.",
+      "zuege": [
+        "e2e4",
+        "c7c5",
+        "b2b4",
+        "c5b4",
+        "a2a3"
+      ],
+      "pfeile": [
+        "d7d5"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "fluegelgambit-b4"
       ]
     }
   ]

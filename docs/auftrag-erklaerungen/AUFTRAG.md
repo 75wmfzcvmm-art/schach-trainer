@@ -5,7 +5,7 @@ Stand: 2027-01-01. Für einen externen Mitarbeiter mit KI. Regeln zur Mitarbeit:
 Zu jeder Karte in wenigen Worten: **Warum dieser Zug – und warum nicht der naheliegende andere?** Richtig, konkret, für Anfänger verständlich.
 
 ## Stand
-- 16 Eröffnungen, 1.476 Karten. Bei 1.105 fehlt „Und sonst?“ (`caution`); nicht jede braucht eines.
+- 30 Eröffnungen, 2.464 Karten (02.01.2027). Bei 1.327 fehlt „Und sonst?“ (`caution`); nicht jede braucht eines.
 - Erledigt: 17 sachlich falsche Karten korrigiert; 36 neue „Und sonst?“ für Italienisch mit Weiß.
 - Nicht geprüft: Merksätze (`tip`), Begründungen bei „Auch gut“, viele „Nicht verwechseln“-Sätze, Mittelspiel-Pläne, Texte in `app/public/notes`.
 - Kein starker Schachspieler hat die Texte gegengelesen.

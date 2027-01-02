@@ -1,0 +1,425 @@
+{
+ "4557d0160c7f": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…Sbd7! Der Springer deckt e5 ein zweites Mal. So hältst du die Mitte fest."
+  },
+  "mixup": "Nach 4.dxe5 schlägst du stattdessen mit 4…Sxe4.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "c1b78a094cef": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…Sbd7! Der Springer deckt e5 ein zweites Mal. So hältst du die Mitte fest."
+  },
+  "mixup": "Nach 4.dxe5 schlägst du stattdessen mit 4…Sxe4.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "c8a528d585b1": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…Sbd7! Der Springer deckt e5 ein zweites Mal. So hältst du die Mitte fest."
+  },
+  "mixup": "Nach 4.Lc4 spielst du stattdessen 4…Le7.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "e5b86c2cbe2c": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…Sbd7! Der Springer deckt e5 ein zweites Mal. So hältst du die Mitte fest.",
+   "gain": "Nach 5…Le7 rochierst du als Nächstes."
+  },
+  "mixup": "Nach 4.Lc4 spielst du stattdessen 4…Le7.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "c5da4b0b284b": {
+  "move": "g8f6",
+  "parts": {
+   "why": "3…Sf6! Statt auf d4 zu tauschen, greifst du selbst den Bauern e4 an.",
+   "caution": "3…f6? Dann kommt 4.Lc4, und dein König kann schlecht rochieren.",
+   "gain": "Nach 4.Sc3 Sbd7 steht deine Mitte fest."
+  },
+  "mixup": "Nach 3.Lc4 spielst du stattdessen 3…Le7.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "9b8d97b4fa0f": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…Sxe4! Weiß nimmt auf e5, du nimmst auf e4. So bleibt das Material gleich."
+  },
+  "mixup": "Nach 4.Sc3 spielst du stattdessen 4…Sbd7.",
+  "tip": "Tauscht Weiß früh auf e5, schlag auf e4 zurück."
+ },
+ "ed6d7fe9e68b": {
+  "move": "f6e4",
+  "parts": {
+   "caution": "4…dxe5? Nach 5.Dxd8+ Kxd8 6.Sxe5 fehlt dir ein Bauer.",
+   "gain": "Nach 5.Dd5 Sc5 steht dein Springer sicher.",
+   "why": "4…Sxe4! Weiß nimmt auf e5, du nimmst auf e4. So bleibt das Material gleich."
+  },
+  "mixup": "Nach 4.Sc3 spielst du stattdessen 4…Sbd7.",
+  "tip": "Tauscht Weiß früh auf e5, schlag auf e4 zurück."
+ },
+ "5e5c6c46314d": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…Sc5! Die Dame d5 greift den Springer e4 und f7 an. Du weichst sicher aus.",
+   "gain": "Nach 7…Lxd6 entwickelst du dich schnell."
+  },
+  "mixup": "Nach 5.Sbd2 tauschst du stattdessen mit 5…Sxd2.",
+  "tip": "Weich der Dame aus und entwickle dich dann mit Angriff."
+ },
+ "ee815e94f95b": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…Sxd2! Du tauschst den Springer, bevor er vertrieben wird.",
+   "gain": "Nach 6…Le7 rochierst du bald."
+  },
+  "mixup": "Nach 5.Dd5 spielst du stattdessen 5…Sc5.",
+  "tip": "Stehst du enger, hilft dir jeder Tausch."
+ },
+ "8144959172ba": {
+  "move": "e7e5",
+  "parts": {
+   "why": "5…Sc5! Der Springer weicht aus und greift den Läufer d3 an.",
+   "gain": "Nach 6…Le7 stellst du dich dem Läufer g5 entgegen."
+  },
+  "mixup": "Nach 5.Sbd2 tauschst du stattdessen mit 5…Sxd2.",
+  "tip": "Weich aus, indem du selbst etwas angreifst."
+ },
+ "b3765dee5391": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…Le7! Du löst die Fesselung des Springers f6."
+  },
+  "mixup": "Nach 4.Ld3 spielst du stattdessen 4…Sbd7.",
+  "tip": "Gegen Lg5 hilft immer zuerst Le7."
+ },
+ "86ea01bb65e4": {
+  "move": "e7e5",
+  "parts": {
+   "gain": "Nach 5.dxe5 Sxe4 tauschst du Figuren und stehst gut.",
+   "why": "4…Le7! Du löst die Fesselung des Springers f6."
+  },
+  "mixup": "Nach 4.Ld3 spielst du stattdessen 4…Sbd7.",
+  "tip": "Gegen Lg5 hilft immer zuerst Le7."
+ },
+ "64939a149303": {
+  "move": "e7e5",
+  "parts": {
+   "why": "3…Le7! Du entwickelst den Läufer und nimmst dem Springer f3 das Feld g5."
+  },
+  "mixup": "Nach 4.Sc3 spielst du stattdessen 4…Sf6.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "feeb53f93cdb": {
+  "move": "e7e5",
+  "parts": {
+   "why": "3…Le7! Du entwickelst den Läufer und nimmst dem Springer f3 das Feld g5."
+  },
+  "mixup": "Nach 4.d4 tauschst du stattdessen mit 4…exd4.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "f1c69f935223": {
+  "move": "e7e5",
+  "parts": {
+   "why": "3…Le7! Du entwickelst den Läufer und nimmst dem Springer f3 das Feld g5.",
+   "gain": "Mit 5…Sbd7 deckst du e5 ein zweites Mal."
+  },
+  "mixup": "Nach 3.d4 spielst du stattdessen 3…Sf6.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "7b881624eb5d": {
+  "move": "e7e5",
+  "parts": {
+   "why": "3…Le7! Du entwickelst den Läufer und nimmst dem Springer f3 das Feld g5."
+  },
+  "mixup": "Nach 4.d4 tauschst du stattdessen mit 4…exd4.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "e171859f2cd9": {
+  "move": "e7e5",
+  "parts": {
+   "why": "3…Le7! Du entwickelst den Läufer und nimmst dem Springer f3 das Feld g5."
+  },
+  "mixup": "Nach 4.d4 tauschst du stattdessen mit 4…exd4.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "88caceddf78b": {
+  "move": "e7e5",
+  "parts": {
+   "why": "3…Le7! Du entwickelst den Läufer und nimmst dem Springer f3 das Feld g5."
+  },
+  "mixup": "Nach 4.d4 tauschst du stattdessen mit 4…exd4.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "e09882715f5e": {
+  "move": "f8e7",
+  "parts": {
+   "gain": "Nach 4.d4 exd4 entwickelst du Sf6 und rochierst.",
+   "why": "3…Le7! Du entwickelst den Läufer und nimmst dem Springer f3 das Feld g5."
+  },
+  "mixup": "Nach 3.d4 spielst du stattdessen 3…Sf6.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "154bcf8851ed": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…exd4! Der Springer b8 deckt e5 noch nicht, darum tauschst du hier.",
+   "gain": "Nach 7…Te8 und Lf8 drückt dein Turm auf den Bauern e4."
+  },
+  "mixup": "Nach 4.Sc3 spielst du stattdessen 4…Sf6.",
+  "tip": "Öffnet sich die e-Linie, stell den Turm darauf."
+ },
+ "59fe7087752a": {
+  "move": "e7e5",
+  "parts": {
+   "gain": "Später kannst du selbst mit d5 die Mitte öffnen.",
+   "why": "6…c6! Der Bauer bewacht d5 und gibt deiner Dame das Feld c7."
+  },
+  "mixup": "Nach 4.d4 tauschst du stattdessen mit 4…exd4.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "8c9ecd7305a7": {
+  "move": "e7e5",
+  "parts": {
+   "gain": "Später kannst du selbst mit d5 die Mitte öffnen.",
+   "why": "6…c6! Der Bauer bewacht d5 und gibt deiner Dame das Feld c7."
+  },
+  "mixup": "Nach 4.d4 tauschst du stattdessen mit 4…exd4.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "a709e0da4373": {
+  "move": "e7e5",
+  "parts": {
+   "gain": "Später kannst du selbst mit d5 die Mitte öffnen.",
+   "why": "6…c6! Der Bauer bewacht d5 und gibt deiner Dame das Feld c7."
+  },
+  "mixup": "Nach 3.d4 spielst du auch 3…Sf6.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "27f0f1491870": {
+  "move": "e7e5",
+  "parts": {
+   "gain": "Später kannst du selbst mit d5 die Mitte öffnen.",
+   "why": "6…c6! Der Bauer bewacht d5 und gibt deiner Dame das Feld c7."
+  },
+  "mixup": "Nach 3.d4 spielst du auch 3…Sf6.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "aa3d8ae21e83": {
+  "move": "e7e5",
+  "parts": {
+   "gain": "Später kannst du selbst mit d5 die Mitte öffnen.",
+   "why": "6…c6! Der Bauer bewacht d5 und gibt deiner Dame das Feld c7."
+  },
+  "mixup": "Nach 3.d4 spielst du auch 3…Sf6.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "adfed969e682": {
+  "move": "e7e5",
+  "parts": {
+   "gain": "Später kannst du selbst mit d5 die Mitte öffnen.",
+   "why": "6…c6! Der Bauer bewacht d5 und gibt deiner Dame das Feld c7."
+  },
+  "mixup": "Nach 3.d4 spielst du auch 3…Sf6.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "8d02e2d2679c": {
+  "move": "e7e5",
+  "parts": {
+   "why": "7…Sbd7! Der Springer deckt e5 ein zweites Mal. So hältst du die Mitte fest.",
+   "gain": "Später kommt b5 oder Dc7."
+  },
+  "mixup": "Nach 4.d4 tauschst du stattdessen mit 4…exd4.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "583abe5adf1b": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…Le7! Du entwickelst den Läufer, nimmst dem Springer das Feld g5 und rochierst bald."
+  },
+  "mixup": "Nach 4.d4 spielst du stattdessen 4…Sbd7.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "fa340e1d4c4c": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…Le7! Weiß spielt ruhig. Du entwickelst dich und rochierst bald."
+  },
+  "mixup": "Nach 3.d4 spielst du auch 3…Sf6.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "fb910a8deaf5": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…Le7! Weiß spielt ruhig. Du entwickelst dich und rochierst bald."
+  },
+  "mixup": "Nach 3.d4 spielst du auch 3…Sf6.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "43c466ec844c": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…Le7! Weiß spielt ruhig. Du entwickelst dich und rochierst bald."
+  },
+  "mixup": "Nach 3.d4 spielst du auch 3…Sf6.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "56c86463a284": {
+  "move": "e7e5",
+  "parts": {
+   "why": "3…c6! Der Bauer hält das Schach auf und jagt den Läufer gleich weg."
+  },
+  "mixup": "Nach 3.Lc4 spielst du stattdessen 3…Le7.",
+  "tip": "Ein Schach auf b5 beantwortest du mit c6."
+ },
+ "aa6d38372ca6": {
+  "move": "e7e5",
+  "parts": {
+   "why": "3…c6! Der Bauer hält das Schach auf und jagt den Läufer gleich weg.",
+   "gain": "Der Läufer a4 steht abseits, und du rochierst in Ruhe."
+  },
+  "mixup": "Nach 3.Lc4 spielst du stattdessen 3…Le7.",
+  "tip": "Ein Schach auf b5 beantwortest du mit c6."
+ },
+ "64fbbdf70c91": {
+  "move": "e7e5",
+  "parts": {
+   "gain": "Nach 8…b6 kommt dein Läufer nach b7 und drückt auf e4.",
+   "why": "7…c6! Der Bauer bewacht d5 und gibt deiner Dame das Feld c7."
+  },
+  "mixup": "Nach 6.dxe5 schlägst du mit 6…dxe5 zurück.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "8888b190f27e": {
+  "move": "c7c6",
+  "parts": {
+   "gain": "Nach 8…b6 kommt dein Läufer nach b7 und drückt auf e4.",
+   "why": "7…c6! Der Bauer bewacht d5 und gibt deiner Dame das Feld c7."
+  },
+  "mixup": "Nach 6.dxe5 schlägst du mit 6…dxe5 zurück.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "eeee818e2108": {
+  "move": "e7e5",
+  "parts": {
+   "gain": "Danach spielst du Dc7 oder b5.",
+   "why": "7…c6! Der Bauer bewacht d5 und gibt deiner Dame das Feld c7."
+  },
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "713d2b39834b": {
+  "move": "e7e5",
+  "parts": {
+   "gain": "Danach spielst du Dc7 oder b5.",
+   "why": "7…c6! Der Bauer bewacht d5 und gibt deiner Dame das Feld c7."
+  },
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "c82198992867": {
+  "move": "e7e5",
+  "parts": {
+   "why": "7…c6! Weiß hat lang rochiert. Dein Bauer bereitet den Angriff mit b5 vor.",
+   "gain": "Am Damenflügel laufen danach deine Bauern gegen den weißen König."
+  },
+  "tip": "Rochiert Weiß lang, lauf mit dem b-Bauern los."
+ },
+ "82c2e596d298": {
+  "move": "e7e5",
+  "parts": {
+   "why": "7…c6! Weiß hat lang rochiert. Dein Bauer bereitet den Angriff mit b5 vor.",
+   "gain": "Am Damenflügel laufen danach deine Bauern gegen den weißen König."
+  },
+  "tip": "Rochiert Weiß lang, lauf mit dem b-Bauern los."
+ },
+ "78512ca4d3df": {
+  "move": "e7e5",
+  "parts": {
+   "why": "6…dxe5! Schlag mit dem Bauern zurück, dann bleibt deine Mitte stehen.",
+   "gain": "Nach 8…c6 hat Weiß kein Ziel mehr in der Mitte."
+  },
+  "mixup": "Nach 6.0-0 rochierst du mit 6…0-0.",
+  "tip": "Dein Aufbau: Sf6, Sbd7, Le7, 0-0, c6 – fest und immer gleich."
+ },
+ "20b2ba0aaf90": {
+  "move": "e7e5",
+  "parts": {
+   "gain": "Du hast einen Bauern mehr, Weiß dafür offene Linien.",
+   "why": "5…Sxg4! Nimm den Bauern. Nach 6.Tg1 geht der Springer ruhig nach f6 zurück."
+  },
+  "mixup": "Nach 5.Lc4 spielst du stattdessen 5…Le7.",
+  "tip": "Nimm einen Bauern, wenn dein Springer sicher zurückkommt."
+ },
+ "b8b35b7444f9": {
+  "move": "f6g4",
+  "parts": {
+   "gain": "Du hast einen Bauern mehr, Weiß dafür offene Linien.",
+   "why": "5…Sxg4! Nimm den Bauern. Nach 6.Tg1 geht der Springer ruhig nach f6 zurück."
+  },
+  "mixup": "Nach 5.Lc4 spielst du stattdessen 5…Le7.",
+  "tip": "Nimm einen Bauern, wenn dein Springer sicher zurückkommt."
+ },
+ "aa560227b4f1": {
+  "move": "e7e5",
+  "parts": {
+   "gain": "Für den Turm a8 bekommst du starken Angriff: 9…Dg6 greift g2 an.",
+   "why": "7…Kg8! 8.Se6 De8: Die Dame weicht aus, und du behältst mehr Figuren."
+  },
+  "mixup": "Nach 6.0-0 rochierst du stattdessen mit 6…0-0.",
+  "tip": "Opfert Weiß auf f7, bleib ruhig und zähl die Figuren."
+ },
+ "19f526d1b5ce": {
+  "move": "f7g8",
+  "parts": {
+   "caution": "7…Ke8? Nach 8.Se6 sitzt deine Dame in der Falle.",
+   "gain": "Du hast einen Läufer für einen Bauern.",
+   "why": "7…Kg8! 8.Se6 De8: Die Dame weicht aus, und du behältst mehr Figuren."
+  },
+  "mixup": "Nach 6.0-0 rochierst du stattdessen mit 6…0-0.",
+  "tip": "Opfert Weiß auf f7, bleib ruhig und zähl die Figuren."
+ },
+ "6b688c40055f": {
+  "move": "e7e5",
+  "parts": {
+   "why": "6…0-0! Der Turm deckt f7. Opfert Weiß dort, holt er zwar den Turm a8, verliert aber Figuren.",
+   "gain": "Der Springer a8 kommt am Ende nicht mehr heraus."
+  },
+  "mixup": "Nach 6.Lxf7+ schlägst du mit 6…Kxf7.",
+  "tip": "Opfert Weiß auf f7, bleib ruhig und zähl die Figuren."
+ },
+ "9fe746b57391": {
+  "move": "f8e7",
+  "parts": {
+   "why": "5…Le7! Du nimmst dem Springer f3 das Feld g5 und bereitest die Rochade vor.",
+   "gain": "Nach 6.0-0 0-0 steht dein König sicher."
+  },
+  "mixup": "Nach 5.g4 schlägst du stattdessen mit 5…Sxg4.",
+  "tip": "Zielt ein Läufer auf f7, rochiere so schnell wie möglich."
+ },
+ "4d5494235d58": {
+  "move": "e7g5",
+  "parts": {
+   "why": "4…Lxg5! Der Springer g5 ist nur vom Läufer c1 gedeckt. Nach 5.d4 nimmst du auch den.",
+   "gain": "Du gewinnst eine Figur."
+  },
+  "mixup": "Nach 4.Sc3 spielst du stattdessen 4…Sf6.",
+  "tip": "Steht dein Läufer auf e7, ist das Feld g5 bewacht."
+ },
+ "f2078dbea069": {
+  "move": "e7e5",
+  "parts": {
+   "why": "4…exd4! Der Springer d2 versperrt der Dame den Blick auf d4. Darum tauschst du dort."
+  },
+  "mixup": "Nach 4.Ld3 spielst du stattdessen 4…Sbd7.",
+  "tip": "Steht ein Springer auf d2, prüf den Tausch auf d4."
+ },
+ "19d50774beae": {
+  "move": "e7e5",
+  "parts": {
+   "why": "7…Te8! Der Turm kommt auf die halboffene e-Linie.",
+   "gain": "Zieht dein Läufer nach f8, greift der Turm den Bauern e4 an."
+  },
+  "tip": "Öffnet sich die e-Linie, stell den Turm darauf."
+ }
+}

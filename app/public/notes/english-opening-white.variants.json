@@ -1,0 +1,550 @@
+{
+  "slug": "english-opening-white",
+  "variants": [
+    {
+      "id": "e5-sf6",
+      "name": "Schwarz spielt e5 und Sf6",
+      "match": [
+        [
+          "c2c4",
+          "e7e5",
+          "b1c3",
+          "g8f6"
+        ]
+      ],
+      "worum": "Du spielst einen umgedrehten Sizilianer mit einem Zug mehr. Dein Läufer g2 ist stark.",
+      "ziel": "Spiel g3, Lg2, Sf3 und 0-0. Danach d4 oder a3 und b4.",
+      "gegner": "Schwarz will mit d5 oder Lc5 schnell aktiv werden.",
+      "falle": "Steht ein Läufer auf c5 und ein Springer auf c6, prüf die Gabel: Sxe5 und dann d4."
+    },
+    {
+      "id": "e5-sc6",
+      "name": "Schwarz baut sich mit Sc6 und g6 auf",
+      "match": [
+        [
+          "c2c4",
+          "e7e5",
+          "b1c3",
+          "b8c6"
+        ],
+        [
+          "c2c4",
+          "g7g6"
+        ]
+      ],
+      "worum": "Beide stellen den Läufer auf die lange Diagonale. Du greifst am Damenflügel an.",
+      "ziel": "Spiel Lg2, Sf3, 0-0, d3, Tb1 und b4.",
+      "gegner": "Schwarz will mit f5 am Königsflügel angreifen.",
+      "falle": "Verlier keine Zeit am Königsflügel. Dein Angriff läuft über b4."
+    },
+    {
+      "id": "e5-andere",
+      "name": "Schwarz antwortet anders auf 2.Sc3",
+      "match": [
+        [
+          "c2c4",
+          "e7e5",
+          "b1c3",
+          "f7f5"
+        ],
+        [
+          "c2c4",
+          "e7e5",
+          "b1c3",
+          "f8c5"
+        ],
+        [
+          "c2c4",
+          "e7e5",
+          "b1c3",
+          "d7d6"
+        ],
+        [
+          "c2c4",
+          "e7e5",
+          "b1c3",
+          "f8b4"
+        ],
+        [
+          "c2c4",
+          "e7e5",
+          "b1c3",
+          "c7c6"
+        ]
+      ],
+      "worum": "Dein Aufbau bleibt gleich. Nur gegen c6 greifst du sofort e5 an.",
+      "ziel": "Spiel g3 und Lg2. Nach c6 spiel Sf3 und d4.",
+      "gegner": "Schwarz will früh angreifen oder die Mitte bauen.",
+      "falle": "Zielen Dame und Läufer auf f2, deck das Feld zuerst mit dem Springer f3."
+    },
+    {
+      "id": "indisch",
+      "name": "Schwarz spielt Sf6 mit e6 oder g6",
+      "match": [
+        [
+          "c2c4",
+          "g8f6",
+          "b1c3",
+          "e7e6"
+        ],
+        [
+          "c2c4",
+          "g8f6",
+          "b1c3",
+          "g7g6"
+        ]
+      ],
+      "worum": "Schwarz baut sich fest auf. Du hältst die Mitte im Blick und rochierst schnell.",
+      "ziel": "Spiel g3, Lg2, Sf3 und 0-0. Danach Tb1 und b4.",
+      "gegner": "Schwarz will mit d5 oder e5 die Mitte besetzen.",
+      "falle": "Nach e6 und d5 tausch auf d5: Dann hat dein Läufer g2 ein Ziel."
+    },
+    {
+      "id": "d5-sofort",
+      "name": "Schwarz spielt früh d5",
+      "match": [
+        [
+          "c2c4",
+          "g8f6",
+          "b1c3",
+          "d7d5"
+        ],
+        [
+          "c2c4",
+          "d7d5"
+        ]
+      ],
+      "worum": "Du tauschst auf d5. Der Springer oder die Dame steht dort im Weg deines Läufers.",
+      "ziel": "Schlag auf d5, spiel Sc3, g3 und Lg2.",
+      "gegner": "Schwarz will schnell die Mitte öffnen.",
+      "falle": "Lass dich nicht zu e4 verleiten: Der Druck vom Läufer g2 ist wertvoller."
+    },
+    {
+      "id": "c5-symmetrisch",
+      "name": "Schwarz spielt c5",
+      "match": [
+        [
+          "c2c4",
+          "c7c5"
+        ],
+        [
+          "c2c4",
+          "g8f6",
+          "b1c3",
+          "c7c5"
+        ],
+        [
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "c7c5"
+        ]
+      ],
+      "worum": "Die Stellung ist gespiegelt, aber du bist am Zug.",
+      "ziel": "Spiel g3, Lg2, Sf3, 0-0 und dann d4.",
+      "gegner": "Schwarz will dich nachahmen und d4 verhindern.",
+      "falle": "Ahmt Schwarz dich zu lange nach, öffne die Mitte zuerst."
+    },
+    {
+      "id": "e6-c6",
+      "name": "Schwarz stützt d5 mit e6 oder c6",
+      "match": [
+        [
+          "c2c4",
+          "e7e6",
+          "b1c3",
+          "d7d5"
+        ],
+        [
+          "c2c4",
+          "c7c6"
+        ]
+      ],
+      "worum": "Du tauschst auf d5 und spielst dann mit d4 weiter.",
+      "ziel": "Schlag auf d5, spiel d4, g3, Lg2 und 0-0.",
+      "gegner": "Schwarz will einen festen Bauern auf d5 halten.",
+      "falle": "Tausch früh, sonst steht der schwarze Bauer d5 zu fest."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "c2c4"
+      ],
+      "zweige": [
+        {
+          "zug": "e7e5",
+          "san": "1…e5",
+          "variante": "e5-sf6"
+        },
+        {
+          "zug": "g8f6",
+          "san": "1…Sf6",
+          "variante": "indisch"
+        },
+        {
+          "zug": "c7c5",
+          "san": "1…c5",
+          "variante": "c5-symmetrisch"
+        },
+        {
+          "zug": "d7d5",
+          "san": "1…d5",
+          "variante": "d5-sofort"
+        },
+        {
+          "zug": "e7e6",
+          "san": "1…e6",
+          "variante": "e6-c6"
+        },
+        {
+          "zug": "c7c6",
+          "san": "1…c6",
+          "variante": "e6-c6"
+        },
+        {
+          "zug": "g7g6",
+          "san": "1…g6",
+          "variante": "e5-sc6"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "c2c4",
+        "e7e5",
+        "b1c3"
+      ],
+      "zweige": [
+        {
+          "zug": "g8f6",
+          "san": "2…Sf6",
+          "variante": "e5-sf6"
+        },
+        {
+          "zug": "b8c6",
+          "san": "2…Sc6",
+          "variante": "e5-sc6"
+        },
+        {
+          "zug": "f7f5",
+          "san": "2…f5",
+          "variante": "e5-andere"
+        },
+        {
+          "zug": "f8c5",
+          "san": "2…Lc5",
+          "variante": "e5-andere"
+        }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "gabel-d4",
+      "titel": "Die Gabel mit d4",
+      "merksatz": "Stehen Läufer c5 und Springer c6, such die Gabel.",
+      "text": "Erst schlägst du e5, dann gabelt d4.",
+      "zuege": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "g2g3",
+        "f8c5",
+        "f1g2",
+        "b8c6",
+        "g1f3",
+        "e8g8"
+      ],
+      "pfeile": [
+        "f3e5"
+      ],
+      "ringe": [
+        "e5",
+        "d4"
+      ],
+      "varianten": [
+        "e5-sf6"
+      ]
+    },
+    {
+      "id": "d4-oeffnen",
+      "titel": "Die Mitte öffnen",
+      "merksatz": "Steht dein König sicher, öffne die Mitte.",
+      "text": "Mit d4 greifst du e5 an und befreist deine Figuren.",
+      "zuege": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "g2g3",
+        "d7d5",
+        "c4d5",
+        "f6d5",
+        "f1g2",
+        "c8e6",
+        "g1f3",
+        "b8c6",
+        "e1g1",
+        "f8e7"
+      ],
+      "pfeile": [
+        "d2d4"
+      ],
+      "ringe": [
+        "e5",
+        "d4"
+      ],
+      "varianten": [
+        "e5-sf6"
+      ]
+    },
+    {
+      "id": "tb1-b4",
+      "titel": "Angriff am Damenflügel",
+      "merksatz": "Zeigt dein Läufer auf b7, greif dort an.",
+      "text": "Der Turm b1 stützt den Vorstoß b4.",
+      "zuege": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "b8c6",
+        "g2g3",
+        "g7g6",
+        "f1g2",
+        "f8g7",
+        "g1f3",
+        "d7d6",
+        "e1g1",
+        "g8e7",
+        "d2d3",
+        "e8g8"
+      ],
+      "pfeile": [
+        "a1b1"
+      ],
+      "ringe": [
+        "b4",
+        "b7"
+      ],
+      "varianten": [
+        "e5-sc6",
+        "indisch"
+      ]
+    },
+    {
+      "id": "rochade-zuerst",
+      "titel": "Erst der König",
+      "merksatz": "Dein Aufbau ist immer gleich: erst sicher, dann aktiv.",
+      "text": "Nach der Rochade entscheidest du dich für d4 oder b4.",
+      "zuege": [
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "g2g3",
+        "e7e5",
+        "f1g2",
+        "d7d6",
+        "g1f3",
+        "g8f6"
+      ],
+      "pfeile": [
+        "e1g1"
+      ],
+      "ringe": [
+        "g1"
+      ],
+      "varianten": [
+        "e5-sc6",
+        "indisch",
+        "c5-symmetrisch"
+      ]
+    },
+    {
+      "id": "e3-d4",
+      "titel": "d4 vorbereiten",
+      "merksatz": "Bewacht Schwarz d4 gut, bereite es mit e3 vor.",
+      "text": "Der Bauer e3 nimmt Läufer c5 und Springer das Feld d4.",
+      "zuege": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "f8c5",
+        "g2g3",
+        "d7d6",
+        "f1g2",
+        "b8c6",
+        "g1f3",
+        "g8e7",
+        "e1g1",
+        "e8g8"
+      ],
+      "pfeile": [
+        "e2e3"
+      ],
+      "ringe": [
+        "d4",
+        "c5"
+      ],
+      "varianten": [
+        "e5-andere"
+      ]
+    },
+    {
+      "id": "c6-sf3",
+      "titel": "Sofort auf e5",
+      "merksatz": "Will Schwarz d5 spielen, greif vorher e5 an.",
+      "text": "Der Springer f3 stört den Aufbau der Mitte.",
+      "zuege": [
+        "c2c4",
+        "e7e5",
+        "b1c3",
+        "c7c6"
+      ],
+      "pfeile": [
+        "g1f3"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "e5-andere"
+      ]
+    },
+    {
+      "id": "lg2-d5",
+      "titel": "Der Läufer greift an",
+      "merksatz": "Schlägt Schwarz auf d5 zurück, stell den Läufer nach g2.",
+      "text": "Er greift die Figur auf d5 sofort an.",
+      "zuege": [
+        "c2c4",
+        "g8f6",
+        "b1c3",
+        "c7c5",
+        "g2g3",
+        "d7d5",
+        "c4d5",
+        "f6d5"
+      ],
+      "pfeile": [
+        "f1g2"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "c5-symmetrisch",
+        "d5-sofort"
+      ]
+    },
+    {
+      "id": "bxc3-mitte",
+      "titel": "Zur Mitte hin schlagen",
+      "merksatz": "Schlag mit dem Bauern zur Mitte hin.",
+      "text": "Die b-Linie öffnet sich für deinen Turm.",
+      "zuege": [
+        "c2c4",
+        "g8f6",
+        "b1c3",
+        "d7d5",
+        "c4d5",
+        "f6d5",
+        "g2g3",
+        "g7g6",
+        "f1g2",
+        "d5c3"
+      ],
+      "pfeile": [
+        "b2c3"
+      ],
+      "ringe": [
+        "b1",
+        "d4"
+      ],
+      "varianten": [
+        "d5-sofort"
+      ]
+    },
+    {
+      "id": "sym-d4",
+      "titel": "Zuerst öffnen",
+      "merksatz": "In gleichen Stellungen gewinnt, wer zuerst öffnet.",
+      "text": "Mit d4 nutzt du, dass du am Zug bist.",
+      "zuege": [
+        "c2c4",
+        "c7c5",
+        "b1c3",
+        "b8c6",
+        "g2g3",
+        "g7g6",
+        "f1g2",
+        "f8g7",
+        "g1f3",
+        "g8f6",
+        "e1g1",
+        "e8g8"
+      ],
+      "pfeile": [
+        "d2d4"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "c5-symmetrisch"
+      ]
+    },
+    {
+      "id": "e6-d4",
+      "titel": "Den Bauern d5 festhalten",
+      "merksatz": "Halte fest, was du angreifen willst.",
+      "text": "Nach d4 kann der Bauer d5 nicht mehr weg.",
+      "zuege": [
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "d7d5",
+        "c4d5",
+        "e6d5"
+      ],
+      "pfeile": [
+        "d2d4"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "e6-c6"
+      ]
+    },
+    {
+      "id": "e6-lg2",
+      "titel": "Druck auf d5",
+      "merksatz": "Ein fester Bauer ist ein gutes Ziel.",
+      "text": "Der Läufer g2 zielt dauerhaft auf d5.",
+      "zuege": [
+        "c2c4",
+        "e7e6",
+        "b1c3",
+        "d7d5",
+        "c4d5",
+        "e6d5",
+        "d2d4",
+        "g8f6",
+        "g2g3",
+        "c7c6"
+      ],
+      "pfeile": [
+        "f1g2"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "e6-c6"
+      ]
+    }
+  ]
+}

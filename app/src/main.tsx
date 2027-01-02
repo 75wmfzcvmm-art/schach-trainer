@@ -7,6 +7,7 @@ import "./ui/theme/board.css";
 import "./ui/theme/celebrate.css";
 import "./ui/theme/done.css";
 import "./ui/theme/journey.css";
+import "./ui/theme/reisefilm.css";
 import "./ui/theme/erinnerung.css";
 import "./ui/theme/anleitung.css";
 import { render } from "preact";

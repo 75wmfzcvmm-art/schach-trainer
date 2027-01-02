@@ -137,6 +137,70 @@
       "ziel": "Tausch auf d5. Schlägt die Dame zurück, greif sie mit dem Springer auf c3 an und gewinn so Zeit. Schlägt der Springer zurück, vertreibst du ihn mit dem e-Bauern.",
       "gegner": "Schwarz will mit der Dame auf a5 deinen Springer fesseln. Du deckst ihn mit dem Läufer von d2 aus.",
       "falle": "Schlägt Schwarz mit dem Springer zurück, vertreib ihn mit dem e-Bauern. Springt er nach b4, gib mit der Dame auf a4 Schach: Sie greift König und Springer an."
+    },
+    {
+      "id": "albin-e5",
+      "name": "Schwarz opfert den e-Bauern",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "e7e5"
+        ]
+      ],
+      "worum": "Schwarz bietet dir den Bauern e5 an. Nimmst du ihn, schiebt er seinen d-Bauern nach d4 und engt dich ein.",
+      "ziel": "Nimm den Bauern und greif d4 mit dem Springer von f3 aus an. Danach spielst du a3 und b4 oder holst den zweiten Springer über d2 nach b3.",
+      "gegner": "Schwarz will seinen Bauern d4 halten und den Bauern e5 zurückholen.",
+      "falle": "Zieh nach d4 nicht sofort den e-Bauern nach e3. Schwarz gibt auf b4 Schach und schlägt dann auf e3, und dein Vorteil ist weg."
+    },
+    {
+      "id": "tschigorin-c6",
+      "name": "Schwarz stellt den Springer nach c6",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "b8c6"
+        ]
+      ],
+      "worum": "Schwarz greift d4 mit dem Springer an. Der Springer steht dabei seinem eigenen c-Bauern im Weg.",
+      "ziel": "Tausch auf d5. Die Dame kommt früh heraus, und du jagst sie mit dem Springer auf c3 und später mit dem c-Bauern.",
+      "gegner": "Schwarz will seine Figuren schnell entwickeln und mit dem e-Bauern deine Mitte angreifen.",
+      "falle": "Springt der Springer nach b4, statt dass die Dame auf d5 schlägt, gib mit der Dame auf a4 Schach. Du gewinnst den Springer."
+    },
+    {
+      "id": "baltisch-f5",
+      "name": "Schwarz zieht früh den Läufer nach f5",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c8f5"
+        ]
+      ],
+      "worum": "Schwarz bringt seinen Läufer sofort heraus. Dafür fehlt er bei der Verteidigung von b7.",
+      "ziel": "Tausch auf d5. Schlägt die Dame, greif sie mit dem Springer an und spiel e4. Schlägt der Läufer auf b1, gib zuerst auf a4 Schach.",
+      "gegner": "Schwarz will den Läufer vor den Bauern haben und dann ruhig mit e6 aufbauen.",
+      "falle": "Schlägt der Läufer auf b1, lass ihn nicht entkommen: Gib Schach auf a4 und nimm ihn danach mit dem Turm."
+    },
+    {
+      "id": "oesterreichisch-c5",
+      "name": "Schwarz antwortet mit dem c-Bauern",
+      "match": [
+        [
+          "d2d4",
+          "d7d5",
+          "c2c4",
+          "c7c5"
+        ]
+      ],
+      "worum": "Schwarz greift d4 mit dem c-Bauern an, so wie du d5 angreifst. Du bist aber einen Zug voraus.",
+      "ziel": "Tausch auf d5. Schlägt die Dame, greif sie mit dem Springer auf c3 an. Schlägt der Springer, vertreib ihn mit dem Bauern nach e4.",
+      "gegner": "Schwarz will die Mitte ganz auflösen und schnell ausgleichen.",
+      "falle": "Nimm den Bauern d4 nicht zu früh mit dem Springer. Steht die schwarze Dame auf d5, greif sie zuerst mit dem Springer auf c3 an."
     }
   ],
   "landkarte": [
@@ -166,6 +230,26 @@
           "zug": "g8f6",
           "san": "2…Sf6",
           "variante": "springer-f6"
+        },
+        {
+          "zug": "e7e5",
+          "san": "2…e5",
+          "variante": "albin-e5"
+        },
+        {
+          "zug": "b8c6",
+          "san": "2…Sc6",
+          "variante": "tschigorin-c6"
+        },
+        {
+          "zug": "c8f5",
+          "san": "2…Lf5",
+          "variante": "baltisch-f5"
+        },
+        {
+          "zug": "c7c5",
+          "san": "2…c5",
+          "variante": "oesterreichisch-c5"
         }
       ]
     },
@@ -868,6 +952,240 @@
       ],
       "varianten": [
         "springer-f6"
+      ]
+    },
+    {
+      "id": "albin-b4",
+      "titel": "Den Verteidiger vertreiben",
+      "merksatz": "Greif den Verteidiger von d4 an.",
+      "text": "Mit b4 und b5 vertreibst du den Springer c6. Der Läufer kommt nach b2 und zielt auch auf d4.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e5",
+        "d4e5",
+        "d5d4",
+        "g1f3",
+        "b8c6",
+        "a2a3",
+        "g8e7"
+      ],
+      "pfeile": [
+        "b2b4"
+      ],
+      "ringe": [
+        "d4",
+        "c6"
+      ],
+      "varianten": [
+        "albin-e5"
+      ]
+    },
+    {
+      "id": "albin-sb3",
+      "titel": "Der Springer nach b3",
+      "merksatz": "Ist b4 versperrt, nimm den anderen Weg.",
+      "text": "Von b3 greift dein zweiter Springer den Bauern d4 an.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "e7e5",
+        "d4e5",
+        "d5d4",
+        "g1f3",
+        "b8c6",
+        "a2a3",
+        "a7a5",
+        "b1d2",
+        "g8e7"
+      ],
+      "pfeile": [
+        "d2b3"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "albin-e5"
+      ]
+    },
+    {
+      "id": "tschig-c4",
+      "titel": "Die Dame jagen",
+      "merksatz": "Jag Figuren mit Bauern und gewinn Zeit.",
+      "text": "c4 greift die Dame d5 an, danach greift d5 den Springer c6 an.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "b8c6",
+        "c4d5",
+        "d8d5",
+        "e2e3",
+        "e7e5",
+        "b1c3",
+        "f8b4",
+        "a2a3",
+        "b4c3",
+        "b2c3",
+        "g8f6"
+      ],
+      "pfeile": [
+        "c3c4"
+      ],
+      "ringe": [
+        "d5",
+        "c6"
+      ],
+      "varianten": [
+        "tschigorin-c6"
+      ]
+    },
+    {
+      "id": "tschig-laeufer",
+      "titel": "Zwei Läufer, starke Mitte",
+      "merksatz": "Hast du beide Läufer, rochiere und öffne später Linien.",
+      "text": "Erst Le2 und 0-0. Dein Bauer d4 hält die Mitte.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "b8c6",
+        "c4d5",
+        "d8d5",
+        "e2e3",
+        "e7e5",
+        "b1c3",
+        "f8b4",
+        "a2a3",
+        "b4c3",
+        "b2c3",
+        "e5d4",
+        "c3d4",
+        "g8f6",
+        "g1f3",
+        "e8g8"
+      ],
+      "pfeile": [
+        "f1e2"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "tschigorin-c6"
+      ]
+    },
+    {
+      "id": "balt-db3",
+      "titel": "Die Dame gegen b7",
+      "merksatz": "Ist der Läufer c8 weg, ist b7 ein Ziel.",
+      "text": "Db3 greift den Bauern an. Nimmst du ihn, ist auch der Turm a8 angegriffen.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c8f5",
+        "c4d5",
+        "d8d5",
+        "b1c3",
+        "d5d8",
+        "e2e4",
+        "f5g6"
+      ],
+      "pfeile": [
+        "d1b3"
+      ],
+      "ringe": [
+        "b7"
+      ],
+      "varianten": [
+        "baltisch-f5"
+      ]
+    },
+    {
+      "id": "balt-laeuferpaar",
+      "titel": "Mit zwei Läufern spielen",
+      "merksatz": "Schwarz hat seinen Läufer getauscht: Halte deine beiden.",
+      "text": "Entwickle mit Sf3 und rochiere. Später öffnest du die Mitte.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c8f5",
+        "c4d5",
+        "f5b1",
+        "d1a4",
+        "c7c6",
+        "a1b1",
+        "d8d5",
+        "e2e3",
+        "g8f6"
+      ],
+      "pfeile": [
+        "g1f3"
+      ],
+      "ringe": [
+        "c1",
+        "f1"
+      ],
+      "varianten": [
+        "baltisch-f5"
+      ]
+    },
+    {
+      "id": "oest-sc3",
+      "titel": "Erst die Dame, dann der Bauer",
+      "merksatz": "Greif zuerst die Dame an.",
+      "text": "Sc3 gewinnt Zeit. Den Bauern d4 holst du dir danach.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c5",
+        "c4d5",
+        "d8d5",
+        "g1f3",
+        "c5d4"
+      ],
+      "pfeile": [
+        "b1c3"
+      ],
+      "ringe": [
+        "d5",
+        "d4"
+      ],
+      "varianten": [
+        "oesterreichisch-c5"
+      ]
+    },
+    {
+      "id": "oest-e4",
+      "titel": "Den Springer vertreiben",
+      "merksatz": "Steht ein Springer auf d5, greif ihn mit e4 an.",
+      "text": "Danach deckt Sc3 den Bauern, und deine Läufer haben freie Linien.",
+      "zuege": [
+        "d2d4",
+        "d7d5",
+        "c2c4",
+        "c7c5",
+        "c4d5",
+        "g8f6",
+        "g1f3",
+        "c5d4",
+        "f3d4",
+        "f6d5"
+      ],
+      "pfeile": [
+        "e2e4"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "oesterreichisch-c5"
       ]
     }
   ]

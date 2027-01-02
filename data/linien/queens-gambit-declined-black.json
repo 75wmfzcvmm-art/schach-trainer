@@ -1,0 +1,70 @@
+{
+ "quelle": "zusatz",
+ "linien": [
+  "1.d4 d5 2.c4 e6 3.g3 Sf6 4.Lg2 Lb4+ 5.Ld2 Le7 6.Sf3 0-0 7.0-0 c6",
+  "1.d4 d5 2.c4 e6 3.g3 Sf6 4.Lg2 Lb4+ 5.Sc3 0-0 6.Sf3 dxc4 7.0-0 Sc6",
+  "1.d4 d5 2.c4 e6 3.g3 Sf6 4.Lg2 Lb4+ 5.Sd2 0-0 6.Sf3 b6 7.0-0 Lb7",
+  "1.d4 d5 2.c4 e6 3.Sc3 Sf6 4.g3 Lb4 5.Lg2 0-0 6.Sf3 dxc4 7.0-0 Sc6",
+  "1.d4 d5 2.c4 e6 3.Lf4 Sf6 4.e3 Le7 5.Sf3 0-0 6.Sc3 Sbd7",
+  "1.d4 d5 2.c4 e6 3.Lf4 Sf6 4.cxd5 exd5 5.e3 Ld6 6.Lxd6 Dxd6 7.Sc3 0-0",
+  "1.d4 d5 2.c4 e6 3.c5 Sf6 4.Sf3 b6 5.cxb6 axb6 6.e3 Ld6 7.Sc3 0-0",
+  "1.d4 d5 2.c4 e6 3.c5 Sf6 4.b4 a5 5.b5 c6 6.e3 b6",
+  "1.d4 d5 2.c4 e6 3.c5 Sf6 4.Lf4 b6 5.b4 a5 6.cxb6 Lxb4+ 7.Sd2 cxb6",
+  "1.d4 d5 2.c4 e6 3.a3 Sf6 4.Sf3 Le7 5.Sc3 0-0 6.e3 b6",
+  "1.d4 d5 2.c4 e6 3.e4 dxe4 4.Sc3 Sf6 5.Lg5 Le7 6.Lxf6 Lxf6 7.Sxe4 Lxd4",
+  "1.d4 d5 2.c4 e6 3.Sf3 Sf6 4.e3 Le7 5.Ld3 0-0 6.0-0 dxc4 7.Lxc4 a6 8.Sc3 b5",
+  "1.d4 d5 2.c4 e6 3.Sf3 Sf6 4.Sc3 Le7 5.Lg5 h6 6.Lh4 0-0 7.e3 b6"
+ ],
+ "karten": [
+  {
+   "type": "key_move",
+   "bis": "1.d4 d5 2.c4 e6 3.g3 Sf6 4.Lg2",
+   "loesung": "4…Lb4+ 5.Ld2 Le7"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.d4 d5 2.c4 e6 3.c5 Sf6 4.Sf3 b6 5.b4",
+   "loesung": "5…a5 6.cxb6 Lxb4+ 7.Ld2 cxb6"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 d5 2.c4 e6 3.c5 Sf6 4.b4",
+   "loesung": "4…a5 5.b5 c6"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 d5 2.c4 e6 3.e4",
+   "loesung": "3…dxe4 4.Sc3 Sf6"
+  }
+ ],
+ "gruende": {
+  "1.d4 d5 2.c4 e6 3.g3": "bereitet den Läufer auf g2 vor",
+  "1.d4 d5 2.c4 e6 3.Sc3 Sf6 4.g3": "bereitet den Läufer auf g2 vor",
+  "1.d4 d5 2.c4 e6 3.g3 Sf6 4.Lg2 Lb4+": "gibt Schach und stört Weiß beim Aufbau",
+  "1.d4 d5 2.c4 e6 3.g3 Sf6 4.Lg2 Lb4+ 5.Ld2 Le7": "weicht zurück, und der Läufer d2 steht dort eher im Weg",
+  "1.d4 d5 2.c4 e6 3.g3 Sf6 4.Lg2 Lb4+ 5.Sc3 0-0 6.Sf3 dxc4": "nimmt den Bauern, weil der Läufer g2 ihn nicht mehr deckt",
+  "1.d4 d5 2.c4 e6 3.Sc3 Sf6 4.g3 Lb4 5.Lg2 0-0 6.Sf3 dxc4": "nimmt den Bauern, weil der Läufer g2 ihn nicht mehr deckt",
+  "1.d4 d5 2.c4 e6 3.g3 Sf6 4.Lg2 Lb4+ 5.Sd2 0-0 6.Sf3 b6": "macht dem Läufer c8 das Feld b7 frei",
+  "1.d4 d5 2.c4 e6 3.Lf4": "bringt den Läufer früh nach f4",
+  "1.d4 d5 2.c4 e6 3.Lf4 Sf6 4.e3": "deckt den Bauern d4 und öffnet dem Läufer f1 den Weg",
+  "1.d4 d5 2.c4 e6 3.Lf4 Sf6 4.cxd5": "tauscht auf d5",
+  "1.d4 d5 2.c4 e6 3.Lf4 Sf6 4.cxd5 exd5": "schlägt zurück und gibt dem Läufer c8 freie Bahn",
+  "1.d4 d5 2.c4 e6 3.Lf4 Sf6 4.cxd5 exd5 5.e3 Ld6": "bietet den Tausch des starken Läufers f4 an",
+  "1.d4 d5 2.c4 e6 3.c5": "nimmt dir Platz am Damenflügel, lässt d5 aber in Ruhe",
+  "1.d4 d5 2.c4 e6 3.c5 Sf6 4.Sf3 b6": "greift den vorgerückten Bauern c5 an",
+  "1.d4 d5 2.c4 e6 3.c5 Sf6 4.Lf4 b6": "greift den vorgerückten Bauern c5 an",
+  "1.d4 d5 2.c4 e6 3.c5 Sf6 4.Sf3 b6 5.cxb6 axb6": "schlägt zurück und öffnet dem Turm a8 die a-Linie",
+  "1.d4 d5 2.c4 e6 3.c5 Sf6 4.b4 a5": "greift die Stütze b4 an",
+  "1.d4 d5 2.c4 e6 3.c5 Sf6 4.Lf4 b6 5.b4 a5": "greift die Stütze b4 an",
+  "1.d4 d5 2.c4 e6 3.c5 Sf6 4.b4 a5 5.b5 c6": "greift den Bauern b5 an und sprengt die Kette",
+  "1.d4 d5 2.c4 e6 3.a3": "nimmt deinem Läufer das Feld b4",
+  "1.d4 d5 2.c4 e6 3.a3 Sf6 4.Sf3 Le7 5.Sc3 0-0 6.e3": "öffnet dem Läufer f1 den Weg",
+  "1.d4 d5 2.c4 e6 3.a3 Sf6 4.Sf3 Le7 5.Sc3 0-0 6.e3 b6": "macht dem Läufer c8 das Feld b7 frei",
+  "1.d4 d5 2.c4 e6 3.e4": "opfert einen Bauern für schnelles Spiel",
+  "1.d4 d5 2.c4 e6 3.e4 dxe4": "nimmt den Bauern an",
+  "1.d4 d5 2.c4 e6 3.e4 dxe4 4.Sc3 Sf6": "deckt den Bauern e4",
+  "1.d4 d5 2.c4 e6 3.e4 dxe4 4.Sc3 Sf6 5.Lg5 Le7 6.Lxf6": "tauscht den Springer, der e4 deckt",
+  "1.d4 d5 2.c4 e6 3.e4 dxe4 4.Sc3 Sf6 5.Lg5 Le7 6.Lxf6 Lxf6 7.Sxe4 Lxd4": "holt den Bauern d4, denn deine Dame d8 steht dahinter",
+  "1.d4 d5 2.c4 e6 3.Sf3 Sf6 4.e3": "öffnet dem Läufer f1 den Weg"
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "quelle": "zusatz",
+ "linien": [
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Dh4 5.Sc3 Lb4 6.Le2 Dxe4 7.Sb5 Lxc3+ 8.bxc3 Kd8 9.0-0",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Dh4 5.Sc3 Lb4 6.Le2 Dxe4 7.Sb5 Kd8 8.0-0 Lxc3 9.Sxc3",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Dh4 5.Sc3 Sf6 6.g3 Dg4 7.Le2 Dg6 8.Sdb5",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Dh4 5.Sc3 Lc5 6.Le3 Lxd4 7.Lxd4 Sxd4 8.Dxd4",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Lb4+ 5.c3 Lc5 6.Le3 Lb6 7.Sd2 Sf6 8.Ld3 0-0 9.0-0",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Lb4+ 5.c3 Le7 6.Ld3 Sf6 7.0-0 0-0 8.Sd2",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Lb4+ 5.c3 La5 6.Sxc6 bxc6 7.Ld3 Se7 8.0-0",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Df6 5.Le3 Lc5 6.c3 Sge7 7.Lc4 0-0 8.0-0",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Df6 5.Le3 Sxd4 6.Lxd4 Dg6 7.Sc3 d6 8.Dd2",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Df6 5.Le3 Lb4+ 6.Sc3 Sge7 7.Dd3 0-0 8.0-0-0",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 d6 5.Lb5 Ld7 6.Sc3 Sf6 7.0-0 Le7 8.Sxc6 Lxc6 9.Lxc6+",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 d6 5.Lb5 a6 6.Lxc6+ bxc6 7.Sxc6 Dd7 8.Sa5"
+ ],
+ "karten": [
+  {
+   "type": "key_move",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Dh4",
+   "loesung": "5.Sc3 Lb4 6.Le2 Dxe4 7.Sb5"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Dh4 5.Sc3 Lb4 6.Le2 Dxe4 7.Sb5 Dxg2",
+   "loesung": "8.Lf3 Dh3 9.Lf4"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Dh4 5.Sc3 Lc5 6.Le3 Sge7",
+   "loesung": "7.Sf3 Dh5 8.g4 Dg6 9.Lxc5"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 d6 5.Lb5 Sf6",
+   "loesung": "6.Sxc6 bxc6 7.Lxc6+ Ld7 8.Lxa8"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Lb4+ 5.c3 Lc5 6.Le3 Sf6",
+   "loesung": "7.Sxc6 bxc6 8.Lxc5"
+  }
+ ],
+ "gruende": {
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Dh4": "greift den Bauern e4 an, bringt die Dame aber sehr früh ins Spiel",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Dh4 5.Sc3 Lb4 6.Le2": "gibt den Bauern e4 her, um schneller zu rochieren",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Dh4 5.Sc3 Lb4 6.Le2 Dxe4": "schlägt den Bauern e4, doch die Dame steht allein",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Dh4 5.Sc3 Lb4 6.Le2 Dxe4 7.Sb5 Kd8": "deckt den Bauern c7, verliert aber die Rochade",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Dh4 5.Sc3 Lb4 6.Le2 Dxe4 7.Sb5 Lxc3+ 8.bxc3 Kd8": "deckt den Bauern c7, verliert aber die Rochade",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Dh4 5.Sc3 Lb4 6.Le2 Dxe4 7.Sb5 Kd8 8.0-0 Lxc3": "tauscht den Springer, der auf die Dame zielt",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Dh4 5.Sc3 Sf6": "greift den Bauern e4 noch einmal an",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Dh4 5.Sc3 Lc5 6.Le3 Sge7 7.Sf3": "greift die Dame h4 an und öffnet dem Läufer e3 den Weg zum Läufer c5",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Lb4+ 5.c3 Lc5 6.Le3 Lb6": "deckt den Läufer, damit ein Tausch auf c6 nichts gewinnt",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Lb4+ 5.c3 Lc5 6.Le3 Lb6 7.Sd2": "deckt den Bauern e4",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Lb4+ 5.c3 La5 6.Sxc6": "tauscht, damit Schwarz zwei Bauern auf der c-Linie bekommt",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Lb4+ 5.c3 La5 6.Sxc6 bxc6": "schlägt zurück",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Df6 5.Le3 Sxd4 6.Lxd4 Dg6 7.Sc3 d6 8.Dd2": "macht den Weg für die lange Rochade frei",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Df6 5.Le3 Lb4+ 6.Sc3 Sge7 7.Dd3": "deckt den Springer c3 und macht den Weg für die lange Rochade frei",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 d6": "gibt dem Läufer c8 freie Bahn und spielt ruhig",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 d6 5.Lb5": "fesselt den Springer c6 an den König",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 d6 5.Lb5 Sf6": "greift den Bauern e4 an, lässt aber den Springer c6 zu schwach gedeckt",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 d6 5.Lb5 Ld7 6.Sc3 Sf6 7.0-0 Le7 8.Sxc6": "tauscht, damit Schwarz zwei Bauern auf der c-Linie bekommt",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 d6 5.Lb5 a6 6.Lxc6+ bxc6": "schlägt den Läufer zurück",
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 d6 5.Lb5 a6 6.Lxc6+ bxc6 7.Sxc6": "gewinnt den Bauern c6 und greift die Dame d8 an"
+ },
+ "trotzdem": [
+  "1.e4 e5 2.Sf3 Sc6 3.d4 exd4 4.Sxd4 Lb4+ 5.c3 La5 6.Sxc6 bxc6 7.Ld3 Se7 8.0-0"
+ ]
+}

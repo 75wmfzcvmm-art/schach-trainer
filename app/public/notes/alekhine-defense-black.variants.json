@@ -1,0 +1,586 @@
+{
+  "slug": "alekhine-defense-black",
+  "variants": [
+    {
+      "id": "sf3-modern",
+      "name": "Weiß spielt ruhig Sf3",
+      "match": [
+        [
+          "e2e4",
+          "g8f6",
+          "e4e5",
+          "f6d5",
+          "d2d4",
+          "d7d6",
+          "g1f3"
+        ]
+      ],
+      "worum": "Du tauschst auf e5 und stellst deinen Springer d5 mit c6 fest.",
+      "ziel": "Spiel dxe5, c6 und Lf5 oder Sd7.",
+      "gegner": "Weiß will mehr Platz und einen starken Springer auf e5.",
+      "falle": "Spring nicht zu früh nach d7: Dann schlägt Weiß auf f7."
+    },
+    {
+      "id": "c4-aufbau",
+      "name": "Weiß jagt den Springer mit c4",
+      "match": [
+        [
+          "e2e4",
+          "g8f6",
+          "e4e5",
+          "f6d5",
+          "d2d4",
+          "d7d6",
+          "c2c4"
+        ],
+        [
+          "e2e4",
+          "g8f6",
+          "e4e5",
+          "f6d5",
+          "c2c4",
+          "d5b6",
+          "d2d4"
+        ],
+        [
+          "e2e4",
+          "g8f6",
+          "e4e5",
+          "f6d5",
+          "g1f3",
+          "d7d6",
+          "c2c4"
+        ]
+      ],
+      "worum": "Der Springer geht nach b6 und greift c4 an. Die weißen Bauern sind weit vorn.",
+      "ziel": "Nach exd6 schlag mit dem c-Bauern. Nach f4 tausch und spiel Sc6 und Lf5.",
+      "gegner": "Weiß will mit vielen Bauern Platz gewinnen.",
+      "falle": "Lass die Bauern nicht ruhig stehen. Greif d4 mit allen Figuren an."
+    },
+    {
+      "id": "lc4-b3",
+      "name": "Weiß greift mit Lc4 an",
+      "match": [
+        [
+          "e2e4",
+          "g8f6",
+          "e4e5",
+          "f6d5",
+          "d2d4",
+          "d7d6",
+          "f1c4"
+        ],
+        [
+          "e2e4",
+          "g8f6",
+          "e4e5",
+          "f6d5",
+          "f1c4"
+        ],
+        [
+          "e2e4",
+          "g8f6",
+          "e4e5",
+          "f6d5",
+          "g1f3",
+          "d7d6",
+          "f1c4"
+        ]
+      ],
+      "worum": "Der Springer geht mit Angriff nach b6. Der Läufer b3 wird zum Ziel.",
+      "ziel": "Tausch auf e5 oder spiel c5. Denk an c4 gegen den Läufer.",
+      "gegner": "Weiß will f7 angreifen.",
+      "falle": "Kommt die Dame nach h5, versperr dem Läufer mit e6 den Weg."
+    },
+    {
+      "id": "c5-jagd",
+      "name": "Weiß jagt weiter mit c5",
+      "match": [
+        [
+          "e2e4",
+          "g8f6",
+          "e4e5",
+          "f6d5",
+          "c2c4",
+          "d5b6",
+          "c4c5"
+        ]
+      ],
+      "worum": "Der Springer kehrt nach d5 zurück und steht dort fest.",
+      "ziel": "Spiel c6 und d6 und greif die weiten Bauern an.",
+      "gegner": "Weiß will dich mit Tempo zurückdrängen.",
+      "falle": "Hab keine Angst vor den Bauern: Sie sind schwer zu decken."
+    },
+    {
+      "id": "tausch-oder-f4",
+      "name": "Weiß tauscht auf d6 oder spielt f4",
+      "match": [
+        [
+          "e2e4",
+          "g8f6",
+          "e4e5",
+          "f6d5",
+          "d2d4",
+          "d7d6",
+          "e5d6"
+        ],
+        [
+          "e2e4",
+          "g8f6",
+          "e4e5",
+          "f6d5",
+          "d2d4",
+          "d7d6",
+          "f2f4"
+        ]
+      ],
+      "worum": "Nach dem Tausch stehst du bequem. Nach f4 ist der weiße König geschwächt.",
+      "ziel": "Schlag mit dem c-Bauern auf d6. Nach f4 tausch auf e5 und spiel c5.",
+      "gegner": "Weiß will eine feste oder sehr breite Mitte.",
+      "falle": "Schlag auf d6 mit dem c-Bauern, nicht mit dem e-Bauern: So hast du mehr Bauern in der Mitte."
+    },
+    {
+      "id": "springer-c3",
+      "name": "Weiß deckt mit Sc3",
+      "match": [
+        [
+          "e2e4",
+          "g8f6",
+          "b1c3"
+        ],
+        [
+          "e2e4",
+          "g8f6",
+          "e4e5",
+          "f6d5",
+          "b1c3"
+        ]
+      ],
+      "worum": "Nach 2.Sc3 spielst du d5. Geht der Bauer nach e5, greifst du selbst mit d4 an.",
+      "ziel": "Spiel d5. Auf exd5 schlag mit dem Springer, auf e5 antworte d4.",
+      "gegner": "Weiß will das Jagen vermeiden.",
+      "falle": "Nach e5 zieh nicht einfach den Springer weg. Der Gegenangriff d4 ist besser."
+    },
+    {
+      "id": "ruhig-d3",
+      "name": "Weiß deckt mit d3 oder lässt e4 stehen",
+      "match": [
+        [
+          "e2e4",
+          "g8f6",
+          "d2d3"
+        ],
+        [
+          "e2e4",
+          "g8f6",
+          "f1c4"
+        ]
+      ],
+      "worum": "Weiß spielt langsam. Du nimmst dir die Mitte oder gleich den Bauern e4.",
+      "ziel": "Nach d3 spiel e5, Sc6 und d5. Nach Lc4 nimm auf e4.",
+      "gegner": "Weiß will Theorie vermeiden.",
+      "falle": "Nach Lc4 und dem Opfer auf f7 geh mit dem König ruhig nach g8."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "g8f6"
+      ],
+      "zweige": [
+        {
+          "zug": "e4e5",
+          "san": "2.e5",
+          "variante": "sf3-modern"
+        },
+        {
+          "zug": "b1c3",
+          "san": "2.Sc3",
+          "variante": "springer-c3"
+        },
+        {
+          "zug": "d2d3",
+          "san": "2.d3",
+          "variante": "ruhig-d3"
+        },
+        {
+          "zug": "f1c4",
+          "san": "2.Lc4",
+          "variante": "ruhig-d3"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "g8f6",
+        "e4e5",
+        "f6d5",
+        "d2d4",
+        "d7d6"
+      ],
+      "zweige": [
+        {
+          "zug": "g1f3",
+          "san": "4.Sf3",
+          "variante": "sf3-modern"
+        },
+        {
+          "zug": "c2c4",
+          "san": "4.c4",
+          "variante": "c4-aufbau"
+        },
+        {
+          "zug": "f1c4",
+          "san": "4.Lc4",
+          "variante": "lc4-b3"
+        },
+        {
+          "zug": "e5d6",
+          "san": "4.exd6",
+          "variante": "tausch-oder-f4"
+        },
+        {
+          "zug": "f2f4",
+          "san": "4.f4",
+          "variante": "tausch-oder-f4"
+        }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "c6-fest",
+      "titel": "Der feste Springer",
+      "merksatz": "Gib deinem Springer eine Stütze.",
+      "text": "Der Bauer c6 hält ihn auf d5 fest.",
+      "zuege": [
+        "e2e4",
+        "g8f6",
+        "e4e5",
+        "f6d5",
+        "d2d4",
+        "d7d6",
+        "g1f3",
+        "d6e5",
+        "f3e5"
+      ],
+      "pfeile": [
+        "c7c6"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "sf3-modern"
+      ]
+    },
+    {
+      "id": "lf5-vor-kette",
+      "titel": "Der Läufer vor e6",
+      "merksatz": "Bring den Läufer heraus, bevor du e6 spielst.",
+      "text": "Auf f5 steht er aktiv.",
+      "zuege": [
+        "e2e4",
+        "g8f6",
+        "e4e5",
+        "f6d5",
+        "d2d4",
+        "d7d6",
+        "g1f3",
+        "d6e5",
+        "f3e5",
+        "c7c6",
+        "f1e2"
+      ],
+      "pfeile": [
+        "c8f5"
+      ],
+      "ringe": [
+        "f5"
+      ],
+      "varianten": [
+        "sf3-modern"
+      ]
+    },
+    {
+      "id": "vier-bauern",
+      "titel": "Gegen vier Bauern",
+      "merksatz": "Viele Bauern vorn brauchen viele Verteidiger.",
+      "text": "Der Springer c6 greift d4 und e5 an.",
+      "zuege": [
+        "e2e4",
+        "g8f6",
+        "e4e5",
+        "f6d5",
+        "d2d4",
+        "d7d6",
+        "c2c4",
+        "d5b6",
+        "f2f4",
+        "d6e5",
+        "f4e5"
+      ],
+      "pfeile": [
+        "b8c6"
+      ],
+      "ringe": [
+        "d4",
+        "e5"
+      ],
+      "varianten": [
+        "c4-aufbau"
+      ]
+    },
+    {
+      "id": "cxd6",
+      "titel": "Mehr Bauern in der Mitte",
+      "merksatz": "Schlag mit dem c-Bauern zur Mitte hin.",
+      "text": "Danach drückt dein Läufer g7 auf d4.",
+      "zuege": [
+        "e2e4",
+        "g8f6",
+        "e4e5",
+        "f6d5",
+        "d2d4",
+        "d7d6",
+        "c2c4",
+        "d5b6",
+        "e5d6"
+      ],
+      "pfeile": [
+        "c7d6"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "c4-aufbau",
+        "tausch-oder-f4"
+      ]
+    },
+    {
+      "id": "f4-c5",
+      "titel": "Der offene König",
+      "merksatz": "Hat Weiß f4 gespielt, öffne schnell Linien.",
+      "text": "Mit c5 greifst du d4 an.",
+      "zuege": [
+        "e2e4",
+        "g8f6",
+        "e4e5",
+        "f6d5",
+        "d2d4",
+        "d7d6",
+        "f2f4",
+        "d6e5",
+        "f4e5"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "d4",
+        "e1"
+      ],
+      "varianten": [
+        "tausch-oder-f4"
+      ]
+    },
+    {
+      "id": "c5-laeufer",
+      "titel": "Der Läufer b3 in Gefahr",
+      "merksatz": "Steht ein Läufer auf b3, denk an c5 und c4.",
+      "text": "Schon die Drohung kostet Weiß Zeit.",
+      "zuege": [
+        "e2e4",
+        "g8f6",
+        "e4e5",
+        "f6d5",
+        "f1c4",
+        "d5b6",
+        "c4b3"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "b3",
+        "c4"
+      ],
+      "varianten": [
+        "lc4-b3"
+      ]
+    },
+    {
+      "id": "e6-schutz",
+      "titel": "Die Diagonale schließen",
+      "merksatz": "Zielen Dame und Läufer auf f7, schließ die Diagonale.",
+      "text": "Der Bauer e6 hält den Läufer b3 auf.",
+      "zuege": [
+        "e2e4",
+        "g8f6",
+        "e4e5",
+        "f6d5",
+        "d2d4",
+        "d7d6",
+        "f1c4",
+        "d5b6",
+        "c4b3",
+        "d6e5",
+        "d1h5"
+      ],
+      "pfeile": [
+        "e7e6"
+      ],
+      "ringe": [
+        "f7",
+        "b3"
+      ],
+      "varianten": [
+        "lc4-b3"
+      ]
+    },
+    {
+      "id": "sd5-zurueck",
+      "titel": "Zurück in die Mitte",
+      "merksatz": "Lässt Weiß ein Feld frei, geh zurück darauf.",
+      "text": "Kein Bauer kann den Springer d5 mehr vertreiben.",
+      "zuege": [
+        "e2e4",
+        "g8f6",
+        "e4e5",
+        "f6d5",
+        "c2c4",
+        "d5b6",
+        "c4c5"
+      ],
+      "pfeile": [
+        "b6d5"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "c5-jagd"
+      ]
+    },
+    {
+      "id": "d6-angriff",
+      "titel": "Die Kette angreifen",
+      "merksatz": "Weit vorgerückte Bauern sind Ziele.",
+      "text": "Mit d6 greifst du e5 und c5 an.",
+      "zuege": [
+        "e2e4",
+        "g8f6",
+        "e4e5",
+        "f6d5",
+        "c2c4",
+        "d5b6",
+        "c4c5",
+        "b6d5",
+        "b1c3",
+        "c7c6",
+        "d2d4"
+      ],
+      "pfeile": [
+        "d7d6"
+      ],
+      "ringe": [
+        "e5",
+        "c5"
+      ],
+      "varianten": [
+        "c5-jagd"
+      ]
+    },
+    {
+      "id": "d4-gegenangriff",
+      "titel": "Angriff gegen Angriff",
+      "merksatz": "Wird dein Springer angegriffen, greif selbst einen an.",
+      "text": "Der Bauer d4 trifft den Springer c3.",
+      "zuege": [
+        "e2e4",
+        "g8f6",
+        "b1c3",
+        "d7d5",
+        "e4e5"
+      ],
+      "pfeile": [
+        "d5d4"
+      ],
+      "ringe": [
+        "c3"
+      ],
+      "varianten": [
+        "springer-c3"
+      ]
+    },
+    {
+      "id": "sxc3",
+      "titel": "Tauschen und angreifen",
+      "merksatz": "Tausch, wenn der Gegner danach ein Ziel bietet.",
+      "text": "Nach d6 greifst du den Bauern e5 an.",
+      "zuege": [
+        "e2e4",
+        "g8f6",
+        "e4e5",
+        "f6d5",
+        "b1c3"
+      ],
+      "pfeile": [
+        "d5c3"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "springer-c3"
+      ]
+    },
+    {
+      "id": "d5-mitte",
+      "titel": "Die Mitte nehmen",
+      "merksatz": "Spielt Weiß ruhig, nimm dir die Mitte.",
+      "text": "Bauern auf d5 und e5 geben dir Platz.",
+      "zuege": [
+        "e2e4",
+        "g8f6",
+        "d2d3",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1e2"
+      ],
+      "pfeile": [
+        "d7d5"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "ruhig-d3"
+      ]
+    },
+    {
+      "id": "lc4-sxe4",
+      "titel": "Der freie Bauer",
+      "merksatz": "Prüf immer, ob e4 gedeckt ist.",
+      "text": "Der Läufer c4 deckt e4 nicht.",
+      "zuege": [
+        "e2e4",
+        "g8f6",
+        "f1c4"
+      ],
+      "pfeile": [
+        "f6e4"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "ruhig-d3"
+      ]
+    }
+  ]
+}

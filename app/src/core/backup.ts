@@ -127,19 +127,20 @@ export async function importBackup(json: unknown, getCatalog?: () => Promise<Pac
     throw new Error("Diese Datei ist keine Sicherung von Zugzy.");
   }
   let states = 0;
-  for (const [id, raw] of b.states ?? []) {
+  // Beschädigte Einträge überspringen, statt mitten im Einspielen abzubrechen.
+  for (const [id, raw] of (b.states ?? []).filter(e => Array.isArray(e) && typeof e[0] === "string" && !!e[1] && typeof e[1] === "object")) {
     const incoming = reviveState(raw);
     if (reviewTime(incoming) >= reviewTime(await getState(id))) {
       await putState(id, incoming);
       states++;
     }
   }
-  const mistakes = (b.mistakes ?? []).filter(c => c.type === "my_mistake");
+  const mistakes = (b.mistakes ?? []).filter(c => c?.type === "my_mistake" && typeof c.id === "string" && typeof c.fen === "string" && Array.isArray(c.solution));
   await putCards(mistakes);
   let settings = false;
   if (b.settings) {
     const current = await loadSettings();
-    await saveSettings({ ...current, ...withCurrentTypes(b.settings), entries: [...new Set([...current.entries, ...b.settings.entries])] });
+    await saveSettings({ ...current, ...withCurrentTypes(b.settings), entries: [...new Set([...current.entries, ...(Array.isArray(b.settings.entries) ? b.settings.entries : [])])] });
     settings = true;
   }
   const progress = (await getMeta<Progress>("progress")) ?? { days: [] };

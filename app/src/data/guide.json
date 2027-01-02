@@ -586,5 +586,533 @@
    "Viel Theorie in den Hauptvarianten.",
    "Gegen den Vierbauernangriff musst du schnell Gegenspiel finden."
   ]
+ },
+ "ruy-lopez-white": {
+  "intro": "Die Spanische Partie: Dein Läufer geht nach b5 und drückt auf den Springer c6, der den Bauern e5 deckt. Danach folgen die Rochade, d3 und c3.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Du besetzt das Zentrum und öffnest Wege für Dame und Läufer.",
+    "say": "e4. Du besetzt das Zentrum und öffnest Wege für Dame und Läufer."
+   },
+   {
+    "uci": "e7e5",
+    "san": "1…e5",
+    "goal": "Schwarz hält im Zentrum dagegen.",
+    "say": "e5. Schwarz hält im Zentrum dagegen."
+   },
+   {
+    "uci": "g1f3",
+    "san": "2.Sf3",
+    "goal": "Du entwickelst den Springer und greifst den Bauern e5 an.",
+    "say": "Springer f3. Du entwickelst den Springer und greifst den Bauern e5 an."
+   },
+   {
+    "uci": "b8c6",
+    "san": "2…Sc6",
+    "goal": "Schwarz deckt e5 und entwickelt selbst eine Figur.",
+    "say": "Springer c6. Schwarz deckt e5 und entwickelt selbst eine Figur."
+   },
+   {
+    "uci": "f1b5",
+    "san": "3.Lb5",
+    "goal": "Dein Läufer greift den Springer c6 an – den Beschützer des Bauern e5.",
+    "say": "Läufer b5. Dein Läufer greift den Springer c6 an – den Beschützer des Bauern e5."
+   }
+  ],
+  "pros": [
+   "Dein Läufer setzt Schwarz ab dem dritten Zug unter Druck.",
+   "Ein Aufbau passt fast immer: 0-0, d3, c3 und Te1.",
+   "Dein König steht früh sicher, bevor der Kampf beginnt."
+  ],
+  "cons": [
+   "Schwarz hat viele verschiedene Antworten, die du kennen musst.",
+   "Der Läufer muss nach …a6 und …b5 oft zweimal ziehen.",
+   "Der Vorteil wächst langsam – du brauchst Geduld."
+  ]
+ },
+ "ruy-lopez-black": {
+  "intro": "Die Spanische Partie mit Schwarz: Mit a6 fragst du den Läufer b5 sofort, was er vorhat. Danach entwickelst du dich und gewinnst mit b5 Platz am Damenflügel.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Weiß besetzt das Zentrum.",
+    "say": "e4. Weiß besetzt das Zentrum."
+   },
+   {
+    "uci": "e7e5",
+    "san": "1…e5",
+    "goal": "Du hältst im Zentrum dagegen.",
+    "say": "e5. Du hältst im Zentrum dagegen."
+   },
+   {
+    "uci": "g1f3",
+    "san": "2.Sf3",
+    "goal": "Weiß greift deinen Bauern e5 an.",
+    "say": "Springer f3. Weiß greift deinen Bauern e5 an."
+   },
+   {
+    "uci": "b8c6",
+    "san": "2…Sc6",
+    "goal": "Du deckst e5 und entwickelst eine Figur.",
+    "say": "Springer c6. Du deckst e5 und entwickelst eine Figur."
+   },
+   {
+    "uci": "f1b5",
+    "san": "3.Lb5",
+    "goal": "Der Läufer greift den Springer c6 an, der e5 deckt.",
+    "say": "Läufer b5. Der Läufer greift den Springer c6 an, der e5 deckt."
+   }
+  ],
+  "pros": [
+   "Dein Aufbau ist klar: Sf6, Le7, b5, d6 und 0-0.",
+   "Nach dem Tausch auf c6 hast du beide Läufer.",
+   "Ein fester Platz in der Mitte mit dem Bauern e5."
+  ],
+  "cons": [
+   "Weiß hat viele Aufbauten, und der Kampf ist lang.",
+   "Im geschlossenen Spiel stehst du anfangs etwas enger.",
+   "Du musst wissen, wann e5 wirklich bedroht ist."
+  ]
+ },
+ "petrovs-defense-black": {
+  "intro": "Die Russische Verteidigung: Statt e5 zu decken, greifst du selbst e4 an. Das Spiel wird oft gleich und klar – eine sehr sichere Eröffnung.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Weiß besetzt das Zentrum.",
+    "say": "e4. Weiß besetzt das Zentrum."
+   },
+   {
+    "uci": "e7e5",
+    "san": "1…e5",
+    "goal": "Du hältst im Zentrum dagegen.",
+    "say": "e5. Du hältst im Zentrum dagegen."
+   },
+   {
+    "uci": "g1f3",
+    "san": "2.Sf3",
+    "goal": "Weiß greift deinen Bauern e5 an.",
+    "say": "Springer f3. Weiß greift deinen Bauern e5 an."
+   },
+   {
+    "uci": "g8f6",
+    "san": "2…Sf6",
+    "goal": "Du greifst selbst den Bauern e4 an, statt zu decken.",
+    "say": "Springer f6. Du greifst selbst den Bauern e4 an, statt zu decken."
+   }
+  ],
+  "pros": [
+   "Sehr sicher: Weiß bekommt kaum Vorteil.",
+   "Wenig Theorie im Vergleich zum Spanier.",
+   "Dein Springer auf e4 steht oft stark."
+  ],
+  "cons": [
+   "Du musst die Falle nach 3.Sxe5 kennen: erst d6, dann Sxe4.",
+   "Oft entsteht ein ruhiges, gleiches Spiel.",
+   "Gegen genaue Züge stehst du etwas passiver."
+  ]
+ },
+ "vienna-gambit-white": {
+  "intro": "Das Wiener Gambit: Du entwickelst zuerst den Springer nach c3 und greifst dann mit f4 die Mitte an. Anders als im Königsgambit deckt dein Springer schon e4.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Du besetzt das Zentrum und öffnest Wege für Dame und Läufer.",
+    "say": "e4. Du besetzt das Zentrum und öffnest Wege für Dame und Läufer."
+   },
+   {
+    "uci": "e7e5",
+    "san": "1…e5",
+    "goal": "Schwarz hält im Zentrum dagegen.",
+    "say": "e5. Schwarz hält im Zentrum dagegen."
+   },
+   {
+    "uci": "b1c3",
+    "san": "2.Sc3",
+    "goal": "Dein Springer deckt e4 und bereitet f4 vor.",
+    "say": "Springer c3. Dein Springer deckt e4 und bereitet f4 vor."
+   },
+   {
+    "uci": "g8f6",
+    "san": "2…Sf6",
+    "goal": "Schwarz greift deinen Bauern e4 an.",
+    "say": "Springer f6. Schwarz greift deinen Bauern e4 an."
+   },
+   {
+    "uci": "f2f4",
+    "san": "3.f4",
+    "goal": "Du greifst e5 an. Nimmt Schwarz, vertreibt dein e-Bauer den Springer f6.",
+    "say": "f4. Du greifst e5 an. Nimmt Schwarz, vertreibt dein e-Bauer den Springer f6."
+   }
+  ],
+  "pros": [
+   "Viele Gegner antworten falsch und stehen schnell schlecht.",
+   "Der Springer c3 deckt e4 – sicherer als das Königsgambit.",
+   "Klare Pläne: e5, Sf3, d4 und Angriff auf f7."
+  ],
+  "cons": [
+   "Nach 3…d5 ist das Spiel nur ausgeglichen.",
+   "Der Zug f4 macht deinen König etwas offener.",
+   "Du musst die Antworten auf 3…d5 genau kennen."
+  ]
+ },
+ "philidor-defense-black": {
+  "intro": "Die Philidor-Verteidigung: Du deckst e5 mit d6 und baust dich fest und kompakt auf. Wenig Theorie und immer derselbe Plan.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Weiß besetzt das Zentrum.",
+    "say": "e4. Weiß besetzt das Zentrum."
+   },
+   {
+    "uci": "e7e5",
+    "san": "1…e5",
+    "goal": "Du hältst im Zentrum dagegen.",
+    "say": "e5. Du hältst im Zentrum dagegen."
+   },
+   {
+    "uci": "g1f3",
+    "san": "2.Sf3",
+    "goal": "Weiß greift deinen Bauern e5 an.",
+    "say": "Springer f3. Weiß greift deinen Bauern e5 an."
+   },
+   {
+    "uci": "d7d6",
+    "san": "2…d6",
+    "goal": "Du deckst e5 mit dem Bauern und öffnest den Läufer c8.",
+    "say": "d6. Du deckst e5 mit dem Bauern und öffnest den Läufer c8."
+   }
+  ],
+  "pros": [
+   "Ein fester Aufbau: Sf6, Sbd7, Le7, 0-0 und c6.",
+   "Wenig Theorie, leicht zu merken.",
+   "Deine Stellung hat kaum Schwächen."
+  ],
+  "cons": [
+   "Du stehst etwas enger als Weiß.",
+   "Der Läufer f8 steht anfangs hinter dem Bauern d6.",
+   "Weiß hat mehr Platz, du brauchst Geduld."
+  ]
+ },
+ "kings-gambit-white": {
+  "intro": "Das Königsgambit: Du bietest den Bauern f4 an, lockst den e-Bauern weg und bekommst dafür die Mitte und die offene f-Linie. Mutig, aber gegen genaues Spiel nicht ganz ohne Risiko.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Du besetzt das Zentrum und öffnest Wege für Dame und Läufer.",
+    "say": "e4. Du besetzt das Zentrum und öffnest Wege für Dame und Läufer."
+   },
+   {
+    "uci": "e7e5",
+    "san": "1…e5",
+    "goal": "Schwarz hält im Zentrum dagegen.",
+    "say": "e5. Schwarz hält im Zentrum dagegen."
+   },
+   {
+    "uci": "f2f4",
+    "san": "2.f4",
+    "goal": "Du greifst e5 an und bietest einen Bauern für schnelle Entwicklung an.",
+    "say": "f4. Du greifst e5 an und bietest einen Bauern für schnelle Entwicklung an."
+   }
+  ],
+  "pros": [
+   "Viele Gegner kennen die richtigen Antworten nicht.",
+   "Offene Linien und schneller Angriff auf f7.",
+   "Mit d4 bekommst du oft die ganze Mitte."
+  ],
+  "cons": [
+   "Dein eigener König steht durch f4 offener.",
+   "Gegen genaue Verteidigung steht Schwarz etwas besser.",
+   "Du musst einige Fallen und Schachs auf h4 kennen."
+  ]
+ },
+ "catalan-opening-white": {
+  "intro": "Die Katalanische Eröffnung: Du stellst den Läufer nach g2. Von dort drückt er über die lange Diagonale auf die schwarze Mitte und den Damenflügel.",
+  "moves": [
+   {
+    "uci": "d2d4",
+    "san": "1.d4",
+    "goal": "Du besetzt das Zentrum und öffnest den Läufer c1.",
+    "say": "d4. Du besetzt das Zentrum und öffnest den Läufer c1."
+   },
+   {
+    "uci": "g8f6",
+    "san": "1…Sf6",
+    "goal": "Schwarz entwickelt den Springer und verhindert e4.",
+    "say": "Springer f6. Schwarz entwickelt den Springer und verhindert e4."
+   },
+   {
+    "uci": "c2c4",
+    "san": "2.c4",
+    "goal": "Du nimmst dir Platz und bewachst d5.",
+    "say": "c4. Du nimmst dir Platz und bewachst d5."
+   },
+   {
+    "uci": "e7e6",
+    "san": "2…e6",
+    "goal": "Schwarz bereitet d5 oder Lb4 vor.",
+    "say": "e6. Schwarz bereitet d5 oder Lb4 vor."
+   },
+   {
+    "uci": "g2g3",
+    "san": "3.g3",
+    "goal": "Dein Läufer kommt nach g2 – auf die längste Diagonale.",
+    "say": "g3. Dein Läufer kommt nach g2 – auf die längste Diagonale."
+   }
+  ],
+  "pros": [
+   "Dein König steht sehr sicher.",
+   "Der Läufer g2 drückt das ganze Spiel über.",
+   "Ein Aufbau passt gegen fast alle Antworten."
+  ],
+  "cons": [
+   "Nimmt Schwarz auf c4, musst du den Bauern genau zurückholen.",
+   "Der Vorteil ist klein und wächst langsam.",
+   "Du brauchst Geduld und ein Gefühl für lange Diagonalen."
+  ]
+ },
+ "english-opening-white": {
+  "intro": "Die Englische Eröffnung: Du beginnst am Rand der Mitte mit c4 und stellst den Läufer nach g2. So kontrollierst du die Mitte mit Figuren statt mit Bauern.",
+  "moves": [
+   {
+    "uci": "c2c4",
+    "san": "1.c4",
+    "goal": "Du bewachst das Feld d5 und machst dir Platz am Damenflügel.",
+    "say": "c4. Du bewachst das Feld d5 und machst dir Platz am Damenflügel."
+   }
+  ],
+  "pros": [
+   "Ein Aufbau für alles: Sc3, g3, Lg2, Sf3 und 0-0.",
+   "Dein König steht früh sicher.",
+   "Viele Gegner kennen sich hier nicht aus."
+  ],
+  "cons": [
+   "Schwarz hat viele verschiedene Aufstellungen.",
+   "Der Vorteil ist klein und wächst langsam.",
+   "Du brauchst Geduld, schnelle Angriffe sind selten."
+  ]
+ },
+ "kings-indian-attack-white": {
+  "intro": "Der Königsindische Angriff: Du baust dich fast immer gleich auf – Springer f3, Läufer g2, kurze Rochade, d3 und e4. Danach greifst du am Königsflügel an.",
+  "moves": [
+   {
+    "uci": "g1f3",
+    "san": "1.Sf3",
+    "goal": "Du entwickelst den Springer und bewachst d4 und e5.",
+    "say": "Springer f3. Du entwickelst den Springer und bewachst d4 und e5."
+   },
+   {
+    "uci": "d7d5",
+    "san": "1…d5",
+    "goal": "Schwarz nimmt sich Platz in der Mitte.",
+    "say": "d5. Schwarz nimmt sich Platz in der Mitte."
+   },
+   {
+    "uci": "g2g3",
+    "san": "2.g3",
+    "goal": "Dein Läufer kommt nach g2 und schützt dort den König.",
+    "say": "g3. Dein Läufer kommt nach g2 und schützt dort den König."
+   }
+  ],
+  "pros": [
+   "Ein Aufbau gegen fast alles – wenig auswendig lernen.",
+   "Dein König steht sehr sicher.",
+   "Klarer Angriffsplan mit e4, e5 und Figuren am Königsflügel."
+  ],
+  "cons": [
+   "Schwarz bekommt am Anfang mehr Platz.",
+   "Der Vorteil aus der Eröffnung ist klein.",
+   "Der Angriff braucht Vorbereitung und Geduld."
+  ]
+ },
+ "nimzo-indian-defense-black": {
+  "intro": "Die Nimzowitsch-Indische Verteidigung: Dein Läufer geht nach b4 und fesselt den Springer c3. So verhinderst du, dass Weiß einfach e4 spielt.",
+  "moves": [
+   {
+    "uci": "d2d4",
+    "san": "1.d4",
+    "goal": "Weiß besetzt das Zentrum und öffnet den Läufer c1.",
+    "say": "d4. Weiß besetzt das Zentrum und öffnet den Läufer c1."
+   },
+   {
+    "uci": "g8f6",
+    "san": "1…Sf6",
+    "goal": "Du entwickelst den Springer und verhinderst e4.",
+    "say": "Springer f6. Du entwickelst den Springer und verhinderst e4."
+   },
+   {
+    "uci": "c2c4",
+    "san": "2.c4",
+    "goal": "Weiß nimmt sich Platz am Damenflügel.",
+    "say": "c4. Weiß nimmt sich Platz am Damenflügel."
+   },
+   {
+    "uci": "e7e6",
+    "san": "2…e6",
+    "goal": "Du öffnest den Weg für den Läufer f8.",
+    "say": "e6. Du öffnest den Weg für den Läufer f8."
+   },
+   {
+    "uci": "b1c3",
+    "san": "3.Sc3",
+    "goal": "Weiß bereitet e4 vor.",
+    "say": "Springer c3. Weiß bereitet e4 vor."
+   },
+   {
+    "uci": "f8b4",
+    "san": "3…Lb4",
+    "goal": "Dein Läufer fesselt den Springer c3 und hält e4 auf.",
+    "say": "Läufer b4. Dein Läufer fesselt den Springer c3 und hält e4 auf."
+   }
+  ],
+  "pros": [
+   "Du entwickelst dich sehr schnell und rochierst früh.",
+   "Weiß bekommt oft schwache Doppelbauern.",
+   "Eine der angesehensten Verteidigungen gegen 1.d4."
+  ],
+  "cons": [
+   "Du gibst oft deinen Läufer gegen einen Springer.",
+   "Weiß hat viele verschiedene vierte Züge.",
+   "Mit 3.Sf3 kann Weiß die Eröffnung vermeiden."
+  ]
+ },
+ "grunfeld-defense-black": {
+  "intro": "Die Grünfeld-Indische Verteidigung: Du lässt Weiß eine große Mitte bauen und greifst sie dann mit dem Läufer g7 und dem Vorstoß c5 an.",
+  "moves": [
+   {
+    "uci": "d2d4",
+    "san": "1.d4",
+    "goal": "Weiß besetzt das Zentrum und öffnet den Läufer c1.",
+    "say": "d4. Weiß besetzt das Zentrum und öffnet den Läufer c1."
+   },
+   {
+    "uci": "g8f6",
+    "san": "1…Sf6",
+    "goal": "Du entwickelst den Springer und verhinderst e4.",
+    "say": "Springer f6. Du entwickelst den Springer und verhinderst e4."
+   },
+   {
+    "uci": "c2c4",
+    "san": "2.c4",
+    "goal": "Weiß nimmt sich Platz am Damenflügel.",
+    "say": "c4. Weiß nimmt sich Platz am Damenflügel."
+   },
+   {
+    "uci": "g7g6",
+    "san": "2…g6",
+    "goal": "Dein Läufer will nach g7.",
+    "say": "g6. Dein Läufer will nach g7."
+   },
+   {
+    "uci": "b1c3",
+    "san": "3.Sc3",
+    "goal": "Weiß bereitet e4 vor.",
+    "say": "Springer c3. Weiß bereitet e4 vor."
+   },
+   {
+    "uci": "d7d5",
+    "san": "3…d5",
+    "goal": "Du greifst die Mitte sofort an.",
+    "say": "d5. Du greifst die Mitte sofort an."
+   }
+  ],
+  "pros": [
+   "Sehr aktiv: Deine Figuren haben klare Ziele.",
+   "Der Läufer g7 ist eine starke Waffe.",
+   "Auch die besten Spieler der Welt nutzen sie."
+  ],
+  "cons": [
+   "Weiß bekommt eine große Mitte.",
+   "Einige Varianten musst du genau kennen.",
+   "Zögerst du mit c5, wird die Mitte zu stark."
+  ]
+ },
+ "dutch-defense-black": {
+  "intro": "Die Holländische Verteidigung: Mit f5 kämpfst du von Anfang an um das Feld e4 und bereitest einen Angriff am Königsflügel vor.",
+  "moves": [
+   {
+    "uci": "d2d4",
+    "san": "1.d4",
+    "goal": "Weiß besetzt das Zentrum und öffnet den Läufer c1.",
+    "say": "d4. Weiß besetzt das Zentrum und öffnet den Läufer c1."
+   },
+   {
+    "uci": "f7f5",
+    "san": "1…f5",
+    "goal": "Du bewachst e4 und nimmst dir Platz am Königsflügel.",
+    "say": "f5. Du bewachst e4 und nimmst dir Platz am Königsflügel."
+   }
+  ],
+  "pros": [
+   "Kämpferisch: Du spielst von Anfang an auf Sieg.",
+   "Klarer Aufbau: Sf6, g6, Lg7, 0-0, d6 und e5.",
+   "Viele Weißspieler kennen die Ideen nicht."
+  ],
+  "cons": [
+   "Der Zug f5 macht deinen König etwas offener.",
+   "Gegen genaues Spiel steht Weiß besser.",
+   "Du musst die Antwort auf das Gambit 2.e4 kennen."
+  ]
+ },
+ "pirc-defense-black": {
+  "intro": "Die Pirc-Verteidigung: Du überlässt Weiß zuerst die Mitte und stellst den Läufer nach g7. Danach greifst du die weißen Bauern mit e5 oder c5 an.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Weiß besetzt das Zentrum.",
+    "say": "e4. Weiß besetzt das Zentrum."
+   },
+   {
+    "uci": "d7d6",
+    "san": "1…d6",
+    "goal": "Du bewachst e5 und hältst dir alles offen.",
+    "say": "d6. Du bewachst e5 und hältst dir alles offen."
+   }
+  ],
+  "pros": [
+   "Flexibel: Du entscheidest spät, wo du angreifst.",
+   "Der Läufer g7 ist stark und schützt den König.",
+   "Viele Weißspieler überziehen ihren Angriff."
+  ],
+  "cons": [
+   "Weiß bekommt viel Platz.",
+   "Gegen f4 oder Lh6 musst du genau spielen.",
+   "Objektiv steht Weiß etwas besser."
+  ]
+ },
+ "alekhine-defense-black": {
+  "intro": "Die Aljechin-Verteidigung: Du greifst im ersten Zug e4 an und lockst die weißen Bauern nach vorn. Später werden sie zu deinen Zielen.",
+  "moves": [
+   {
+    "uci": "e2e4",
+    "san": "1.e4",
+    "goal": "Weiß besetzt das Zentrum.",
+    "say": "e4. Weiß besetzt das Zentrum."
+   },
+   {
+    "uci": "g8f6",
+    "san": "1…Sf6",
+    "goal": "Du greifst e4 an und lockst den Bauern nach e5.",
+    "say": "Springer f6. Du greifst e4 an und lockst den Bauern nach e5."
+   }
+  ],
+  "pros": [
+   "Überrascht viele Gegner schon im ersten Zug.",
+   "Klarer Plan: die weiten weißen Bauern angreifen.",
+   "Wenig verbreitet – Weiß kennt sich oft nicht aus."
+  ],
+  "cons": [
+   "Weiß bekommt viel Platz in der Mitte.",
+   "Dein Springer zieht am Anfang mehrmals.",
+   "Gegen genaues Spiel steht Weiß etwas besser."
+  ]
  }
 }

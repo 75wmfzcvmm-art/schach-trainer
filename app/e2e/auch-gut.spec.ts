@@ -39,7 +39,7 @@ for (const { width, scheme } of [{ width: 390, scheme: "light" }, { width: 320, 
     await shot(page, `${width}-1-warum`);
     for (const [i, a] of alts[card.id].entries()) {
       const next = page.getByRole("button", { name: i ? /Noch ein Zug/ : /Auch gut/ });
-      while (!(await next.isVisible())) await page.getByRole("button", { name: /Nächster Schritt/ }).click();
+      while (!(await next.isVisible())) await page.getByRole("button", { name: /\(\d+\/\d+\)/ }).click();
       await expect(next).toBeInViewport({ ratio: 1 });
       await next.click();
       const skip = page.getByRole("button", { name: "Überspringen" });

@@ -1,0 +1,575 @@
+{
+  "slug": "catalan-opening-white",
+  "variants": [
+    {
+      "id": "geschlossen",
+      "name": "Schwarz hält den Bauern d5",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "g2g3",
+          "d7d5",
+          "f1g2",
+          "f8e7"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "g2g3",
+          "d7d5",
+          "f1g2",
+          "c7c6"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "g2g3",
+          "d7d5",
+          "f1g2",
+          "f8b4"
+        ]
+      ],
+      "worum": "Schwarz steht fest. Dein Läufer g2 wartet, bis sich seine Diagonale öffnet.",
+      "ziel": "Rochiere, stell die Dame nach c2 und bereite mit Sbd2 den Vorstoß e4 vor.",
+      "gegner": "Schwarz will die Mitte halten und den Läufer c8 mit b6 entwickeln.",
+      "falle": "Nimmt Schwarz später auf c4, hol den Bauern mit der Dame zurück, bevor b5 ihn deckt."
+    },
+    {
+      "id": "offen-c4",
+      "name": "Schwarz nimmt sofort auf c4",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "g2g3",
+          "d7d5",
+          "f1g2",
+          "d5c4"
+        ]
+      ],
+      "worum": "Die Diagonale deines Läufers ist jetzt offen. Den Bauern holst du mit der Dame zurück.",
+      "ziel": "Spiel Da4+, nimm auf c4 und rochiere. Der Läufer g2 drückt auf b7.",
+      "gegner": "Schwarz will mit a6, b5 und c5 am Damenflügel spielen.",
+      "falle": "Kommt a6 oder b5, zieh die Dame rechtzeitig nach c2."
+    },
+    {
+      "id": "springer-c6",
+      "name": "Schwarz greift d4 mit Sc6 an",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "g2g3",
+          "d7d5",
+          "f1g2",
+          "b8c6"
+        ]
+      ],
+      "worum": "Der Springer versperrt dem c-Bauern den Weg. Du holst c4 mit der Dame zurück.",
+      "ziel": "Spiel Sf3, dann Da4 und 0-0.",
+      "gegner": "Schwarz will d4 angreifen und c4 behalten.",
+      "falle": "Deck zuerst d4 mit dem Springer f3, bevor du dich um c4 kümmerst."
+    },
+    {
+      "id": "c5-schlag",
+      "name": "Schwarz schlägt mit c5 zu",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "g2g3",
+          "d7d5",
+          "f1g2",
+          "c7c5"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "g2g3",
+          "c7c5"
+        ]
+      ],
+      "worum": "Schwarz greift d4 an. Mit d5 oder cxd5 bekommst du die besseren Linien.",
+      "ziel": "Steht dein Läufer schon auf g2, tausch auf d5. Sonst zieh d5 vor.",
+      "gegner": "Schwarz will eine offene Stellung mit aktiven Figuren.",
+      "falle": "Nach dem Tausch steht der Bauer d5 allein. Greif ihn an, statt zu tauschen."
+    },
+    {
+      "id": "schach-b4",
+      "name": "Schwarz gibt Schach auf b4",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "g2g3",
+          "f8b4"
+        ]
+      ],
+      "worum": "Schwarz tauscht oder verliert Zeit. Ld2 reicht als Antwort.",
+      "ziel": "Spiel Ld2, schlag mit der Dame zurück und entwickle Sc3 und Sf3.",
+      "gegner": "Schwarz will den Läufer tauschen und dann e5 spielen.",
+      "falle": "Bleibt der Läufer nach deiner Rochade auf b4 ungedeckt stehen, prüf, ob du ihn gewinnst."
+    },
+    {
+      "id": "ruhige-zuege",
+      "name": "Schwarz spielt b6 oder Le7",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "g2g3",
+          "b7b6"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "e7e6",
+          "g2g3",
+          "f8e7"
+        ]
+      ],
+      "worum": "Schwarz lässt dir die Mitte. Du stellst den Läufer nach g2 und nimmst dir Platz.",
+      "ziel": "Spiel Lg2, Sf3, 0-0, Sc3 und e4.",
+      "gegner": "Schwarz will erst entwickeln und dann die Mitte angreifen.",
+      "falle": "Steht ein Läufer auf b7 ungedeckt, schlägt dein Läufer g2 ihn – und dann den Turm."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "g2g3"
+      ],
+      "zweige": [
+        {
+          "zug": "d7d5",
+          "san": "3…d5",
+          "variante": "geschlossen"
+        },
+        {
+          "zug": "f8b4",
+          "san": "3…Lb4+",
+          "variante": "schach-b4"
+        },
+        {
+          "zug": "c7c5",
+          "san": "3…c5",
+          "variante": "c5-schlag"
+        },
+        {
+          "zug": "b7b6",
+          "san": "3…b6",
+          "variante": "ruhige-zuege"
+        },
+        {
+          "zug": "f8e7",
+          "san": "3…Le7",
+          "variante": "ruhige-zuege"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "g2g3",
+        "d7d5",
+        "f1g2"
+      ],
+      "zweige": [
+        {
+          "zug": "f8e7",
+          "san": "4…Le7",
+          "variante": "geschlossen"
+        },
+        {
+          "zug": "d5c4",
+          "san": "4…dxc4",
+          "variante": "offen-c4"
+        },
+        {
+          "zug": "c7c6",
+          "san": "4…c6",
+          "variante": "geschlossen"
+        },
+        {
+          "zug": "c7c5",
+          "san": "4…c5",
+          "variante": "c5-schlag"
+        },
+        {
+          "zug": "b8c6",
+          "san": "4…Sc6",
+          "variante": "springer-c6"
+        }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "e4-durchbruch",
+      "titel": "Der Durchbruch e4",
+      "merksatz": "Stehen alle Figuren bereit, öffne die Mitte.",
+      "text": "Dame c2 und Springer d2 stützen den Vorstoß.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "g2g3",
+        "d7d5",
+        "f1g2",
+        "f8e7",
+        "g1f3",
+        "e8g8",
+        "e1g1",
+        "c7c6",
+        "d1c2",
+        "b8d7",
+        "b1d2",
+        "b7b6"
+      ],
+      "pfeile": [
+        "e2e4"
+      ],
+      "ringe": [
+        "e4",
+        "d5"
+      ],
+      "varianten": [
+        "geschlossen"
+      ]
+    },
+    {
+      "id": "dc2-c4",
+      "titel": "Den Bauern c4 holen",
+      "merksatz": "Hol den Bauern, bevor b5 ihn deckt.",
+      "text": "Die Dame greift c4 an und schaut auf die c-Linie.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "g2g3",
+        "d7d5",
+        "f1g2",
+        "f8e7",
+        "g1f3",
+        "e8g8",
+        "e1g1",
+        "d5c4"
+      ],
+      "pfeile": [
+        "d1c2"
+      ],
+      "ringe": [
+        "c4"
+      ],
+      "varianten": [
+        "geschlossen",
+        "offen-c4"
+      ]
+    },
+    {
+      "id": "a4-hebel",
+      "titel": "Die Kette angreifen",
+      "merksatz": "Hält Schwarz c4 mit b5, greif mit a4 an.",
+      "text": "Der Läufer g2 schaut dabei auf den Turm a8.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "g2g3",
+        "d7d5",
+        "f1g2",
+        "f8e7",
+        "g1f3",
+        "e8g8",
+        "e1g1",
+        "d5c4",
+        "d1c2",
+        "b7b5"
+      ],
+      "pfeile": [
+        "a2a4"
+      ],
+      "ringe": [
+        "b5",
+        "a8"
+      ],
+      "varianten": [
+        "geschlossen"
+      ]
+    },
+    {
+      "id": "da4-schach",
+      "titel": "Schach und Bauer",
+      "merksatz": "Ein Schach, das einen Bauern holt, kostet keine Zeit.",
+      "text": "Danach schlägt die Dame auf c4.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "g2g3",
+        "d7d5",
+        "f1g2",
+        "d5c4"
+      ],
+      "pfeile": [
+        "d1a4"
+      ],
+      "ringe": [
+        "c4"
+      ],
+      "varianten": [
+        "offen-c4"
+      ]
+    },
+    {
+      "id": "sc6-da4",
+      "titel": "Zwei Ziele für die Dame",
+      "merksatz": "Greif mit einem Zug zwei Dinge an.",
+      "text": "Auf a4 greift die Dame c4 an und fesselt den Springer c6.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "g2g3",
+        "d7d5",
+        "f1g2",
+        "b8c6",
+        "g1f3",
+        "d5c4"
+      ],
+      "pfeile": [
+        "d1a4"
+      ],
+      "ringe": [
+        "c4",
+        "c6"
+      ],
+      "varianten": [
+        "springer-c6"
+      ]
+    },
+    {
+      "id": "sc6-sf3",
+      "titel": "Erst decken, dann holen",
+      "merksatz": "Schau zuerst, was der Gegner angreift.",
+      "text": "Der Springer f3 deckt d4, und du rochierst bald.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "g2g3",
+        "d7d5",
+        "f1g2",
+        "b8c6"
+      ],
+      "pfeile": [
+        "g1f3"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "springer-c6"
+      ]
+    },
+    {
+      "id": "einzelbauer",
+      "titel": "Druck auf den Einzelbauern",
+      "merksatz": "Ein einzelner Bauer ist ein dauerhaftes Ziel.",
+      "text": "Springer c3 und Läufer g2 greifen d5 an.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "g2g3",
+        "d7d5",
+        "f1g2",
+        "c7c5",
+        "c4d5",
+        "e6d5",
+        "g1f3",
+        "b8c6",
+        "e1g1",
+        "f8e7",
+        "d4c5",
+        "e7c5"
+      ],
+      "pfeile": [
+        "b1c3"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "c5-schlag"
+      ]
+    },
+    {
+      "id": "c5-d5",
+      "titel": "Am Angriff vorbei",
+      "merksatz": "Greift c5 deinen Bauern an, geh vorbei.",
+      "text": "Auf d5 engt er Schwarz ein.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "g2g3",
+        "c7c5"
+      ],
+      "pfeile": [
+        "d4d5"
+      ],
+      "ringe": [
+        "d5"
+      ],
+      "varianten": [
+        "c5-schlag"
+      ]
+    },
+    {
+      "id": "b4-dxd2",
+      "titel": "Mit der Dame schlagen",
+      "merksatz": "Schlag so, dass dein Springer sein Feld behält.",
+      "text": "Die Dame steht auf d2 gut, und c3 bleibt frei.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "g2g3",
+        "f8b4",
+        "c1d2",
+        "b4d2"
+      ],
+      "pfeile": [
+        "d1d2"
+      ],
+      "ringe": [
+        "c3"
+      ],
+      "varianten": [
+        "schach-b4"
+      ]
+    },
+    {
+      "id": "b4-lg2",
+      "titel": "Ruhig weiter",
+      "merksatz": "Lass dich durch ein Schach nicht stören.",
+      "text": "Der Läufer b4 steht danach oft im Weg.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "g2g3",
+        "f8b4",
+        "c1d2",
+        "d8e7"
+      ],
+      "pfeile": [
+        "f1g2"
+      ],
+      "ringe": [
+        "b4",
+        "g2"
+      ],
+      "varianten": [
+        "schach-b4"
+      ]
+    },
+    {
+      "id": "e4-zentrum",
+      "titel": "Die ganze Mitte",
+      "merksatz": "Lässt dir der Gegner die Mitte, nimm sie.",
+      "text": "Bauern auf c4, d4 und e4 nehmen Schwarz den Platz.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "g2g3",
+        "f8e7",
+        "f1g2",
+        "e8g8",
+        "g1f3",
+        "d7d6",
+        "e1g1",
+        "b8d7",
+        "b1c3",
+        "e6e5"
+      ],
+      "pfeile": [
+        "e2e4"
+      ],
+      "ringe": [
+        "c4",
+        "d4",
+        "e4"
+      ],
+      "varianten": [
+        "ruhige-zuege"
+      ]
+    },
+    {
+      "id": "b6-cxd5",
+      "titel": "Die Diagonale öffnen",
+      "merksatz": "Nach b6 sind die weißen Felder schwach.",
+      "text": "Nach dem Tausch wirkt dein Läufer g2 auf d5.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "e7e6",
+        "g2g3",
+        "b7b6",
+        "f1g2",
+        "d7d5"
+      ],
+      "pfeile": [
+        "c4d5"
+      ],
+      "ringe": [
+        "d5",
+        "b7"
+      ],
+      "varianten": [
+        "ruhige-zuege"
+      ]
+    }
+  ]
+}

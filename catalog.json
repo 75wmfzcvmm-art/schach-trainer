@@ -14,5 +14,19 @@
   { "title": "Scandinavian Defense", "color": "black" },
   { "title": "Italian Game", "color": "black" },
   { "title": "Queen's Gambit Declined", "color": "black" },
-  { "title": "King's Indian Defense", "color": "black" }
+  { "title": "King's Indian Defense", "color": "black" },
+  { "title": "Ruy Lopez", "color": "white" },
+  { "title": "Ruy Lopez", "color": "black" },
+  { "title": "Petrov's Defense", "color": "black" },
+  { "title": "Philidor Defense", "color": "black" },
+  { "title": "King's Gambit", "color": "white" },
+  { "title": "Vienna Gambit", "opening": "Vienna Game: Vienna Gambit", "color": "white" },
+  { "title": "Catalan Opening", "color": "white" },
+  { "title": "English Opening", "color": "white" },
+  { "title": "King's Indian Attack", "color": "white" },
+  { "title": "Nimzo-Indian Defense", "color": "black" },
+  { "title": "Grunfeld Defense", "opening": "Grünfeld Defense", "color": "black" },
+  { "title": "Dutch Defense", "color": "black" },
+  { "title": "Pirc Defense", "color": "black" },
+  { "title": "Alekhine Defense", "color": "black" }
 ]

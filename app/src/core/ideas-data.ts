@@ -11,26 +11,32 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "Italian Game: Blackburne-Kostić Gambit": "Schwarz stellt mit 3…Sd4 eine Falle: Nach Sxe5? kommt …Dg5 mit Doppelangriff. Tausch lieber auf d4 und entwickle in Ruhe weiter.",
     "Italian Game: Classical Variation, with d5": "Schwarz stößt früh …d5 vor und öffnet das Zentrum. Reagiere auf den Angriff gegen c4 und e4, statt automatisch d4 zu spielen.",
     "Italian Game: Paris Defense": "Schwarz wählt eine seltene Entwicklung und gibt dir Raum im Zentrum. Entwickle S und L zügig und prüfe vor d4, ob e4 gedeckt ist.",
+    "Italian Game: Hungarian Defense": "Schwarz stellt den Läufer vorsichtig nach e7. Er drückt nicht auf d4 – darum öffnest du sofort mit d4 die Mitte und bekommst mehr Raum.",
+    "Italian Game": "Schwarz weicht früh von den üblichen Zügen ab. Schau zuerst, was sein Zug nicht mehr deckt, und öffne dann mit d4 die Mitte.",
   } },
   "sicilian-defense-alapin-variation-white": { plan: "Mit c3 bereitest du d4 vor und baust ein breites Bauernzentrum auf. Sf3 und Ld3 gehören auf aktive Felder; dein Zentrum soll Raum geben und den schwarzen c-Bauern bremsen.", variations: {
     "Sicilian Defense: Alapin Variation": "Schwarz entwickelt meist …Sf6 oder …d5 und greift dein Zentrum an. Halte e4 gedeckt und öffne mit d4 nur, wenn du den Tausch gut beantworten kannst.",
     "Sicilian Defense: Alapin Variation, Barmen Defense, Central Exchange": "Schwarz tauscht früh im Zentrum und nimmt deiner Bauernkette Spannung. Entwickle zügig und nutze offene Linien, statt an einem geschlossenen Zentrum festzuhalten.",
     "Sicilian Defense: Alapin Variation, Smith-Morra Declined": "Schwarz lehnt das Bauernopfer ab und baut solide auf. Du hast Raum für d4; entwickle schnell, bevor Schwarz …d5 durchsetzt.",
-    "Sicilian Defense: Alapin Variation, Barmen Defense": "Schwarz richtet sich gegen dein Zentrum und bereitet Gegenspiel vor. Stütze e4 und achte darauf, dass …d5 nicht mit Tempo kommt."
+    "Sicilian Defense: Alapin Variation, Barmen Defense": "Schwarz richtet sich gegen dein Zentrum und bereitet Gegenspiel vor. Stütze e4 und achte darauf, dass …d5 nicht mit Tempo kommt.",
   } },
   "french-defense-advance-variation-white": { plan: "Dein Bauer e5 nimmt Raum und sperrt den Läufer c8 hinter e6 ein. Mit c3 und Sf3 hältst du d4, die Basis deiner Kette – genau dort greift Schwarz mit …c5 und …Db6 an.", variations: {
     "French Defense: Advance Variation": "Schwarz greift deine Kette mit …c5 an. Stütze d4 und entscheide, ob c3 hält oder c4 die schwarze Basis direkt angreift.",
     "French Defense: Advance Variation, Main Line": "Schwarz setzt mit …Sc6 und …Db6 alles gegen d4. Halte den Bauern mit c3, Sf3 und Le2 und gib ihn nicht ohne Grund her.",
     "French Defense: Advance Variation, Paulsen Attack": "Schwarz sucht mit …c5 und …Db6 Druck auf d4 und b2. Decke diese Punkte und spiele c3, bevor du am Königsflügel angreifst.",
-    "French Defense: Advance Variation, Euwe Variation": "Schwarz wählt eine flexible Aufstellung statt sofortiger Vereinfachung. Halte d4 gedeckt und nutze deinen Raum für die Entwicklung zum Königsflügel."
+    "French Defense: Advance Variation, Euwe Variation": "Schwarz wählt eine flexible Aufstellung statt sofortiger Vereinfachung. Halte d4 gedeckt und nutze deinen Raum für die Entwicklung zum Königsflügel.",
+    "French Defense: Advance Variation, Extended Bishop Swap": "Schwarz will seinen schlechten Läufer über b5 tauschen. Tausch selbst und nimm dann auf c5 – der Bauer b5 bleibt schwach.",
+    "French Defense: Advance Variation, Wade Variation": "Schwarz stellt den Läufer nach b5. Rochiere und lass ihn auf e2 tauschen: Deine Dame schlägt zurück und steht gut.",
   } },
   "caro-kann-defense-advance-variation-white": { plan: "Dein Bauer e5 nimmt Raum. Schwarz bringt den Läufer meist nach f5 und greift später mit …c5 deine Basis d4 an. Mit Sf3, Le2 und c3 hältst du die Kette zusammen.", variations: {
     "Caro-Kann Defense: Advance Variation": "Schwarz greift mit …c5 deine Bauernkette an. Stütze d4 und entwickle zügig, bevor du am Königsflügel vorstößt.",
     "Caro-Kann Defense: Advance Variation, Short Variation": "Du spielst ruhig Sf3, Le2 und kurze Rochade. Erst wenn alles steht, kommt c3 – dann hält d4 jeden Angriff mit …c5 aus.",
-    "Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense": "Schwarz greift sofort mit …c5 an, statt den Läufer zu entwickeln. Nach dxc5 wird die Stellung offen – entwickle schnell, bevor Schwarz den Bauern zurückholt."
+    "Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense": "Schwarz greift sofort mit …c5 an, statt den Läufer zu entwickeln. Nach dxc5 wird die Stellung offen – entwickle schnell, bevor Schwarz den Bauern zurückholt.",
   } },
   "london-system-white": { plan: "d4, e3 und c3 bilden ein festes Dreieck. Der Läufer geht vor der Kette nach f4, damit er nicht eingesperrt wird; Ld3 und Sbd2 folgen, und gegen h7 entsteht später oft Angriff.", variations: {
-    "Queen's Pawn Game: Accelerated London System": "Schwarz entwickelt flexibel und kann früh …c5 gegen d4 spielen. Halte d4 gedeckt und entwickle erst den Königsflügel, bevor du die Mitte öffnest."
+    "Queen's Pawn Game: Accelerated London System": "Schwarz entwickelt flexibel und kann früh …c5 gegen d4 spielen. Halte d4 gedeckt und entwickle erst den Königsflügel, bevor du die Mitte öffnest.",
+    "Queen's Pawn Game: Accelerated London System, Steinitz Countergambit": "Schwarz greift mit …c5 sofort d4 an. Deck den Bauern mit e3. Kommt die Dame nach b6, lass b2 stehen und spiel Sc3 – oder Db3, wenn dein c-Bauer schon auf c3 steht.",
+    "Indian Defense: Accelerated London System": "Schwarz spielt …Sf6 und wartet mit dem d-Bauern. Bau auf wie immer: Lf4, e3, Sf3 und h3 als Versteck für den Läufer. Gegen …c5 hilft c3.",
   } },
   "queens-gambit-white": { plan: "Mit c4 greifst du d5 an und kämpfst um Raum im Zentrum. Sc3 und Lg5 oder f4 setzen Schwarz unter Druck; nach der Entwicklung ist e4 der typische Raumgewinn.", variations: {
     "Queen's Gambit Accepted: Normal Variation": "Schwarz nimmt auf c4, kann den Bauern aber kaum halten. Mit e3 und Lxc4 holst du ihn zurück und hast das freiere Zentrum.",
@@ -52,7 +58,11 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "Semi-Slav Defense": "Schwarz stützt d5 mit …c6 und …e6. Entwickle die Springer und bereite e4 vor, bevor Schwarz selbst …c5 durchsetzt.",
     "Queen's Gambit Declined: Chigorin Defense": "Schwarz bringt den Springer nach c6 und gibt den Läufer c8 frei. Greife d5 mit Sc3 und Lg5 an und kontrolliere e4.",
     "Tarrasch Defense": "Schwarz spielt …c5 und nimmt einen isolierten d-Bauern in Kauf – einen Bauern ohne Nachbarn. Blockiere das Feld davor, d4, und greife ihn mit Figuren an.",
-    "Queen's Gambit Declined: Albin Countergambit": "Schwarz opfert einen Bauern für den Vorstoß …e5. Halte den Mehrbauern nur, wenn du die Entwicklung abschließt und den König sicherst."
+    "Queen's Gambit Declined: Albin Countergambit": "Schwarz opfert einen Bauern für den Vorstoß …e5. Halte den Mehrbauern nur, wenn du die Entwicklung abschließt und den König sicherst.",
+    "Queen's Gambit Declined: Albin Countergambit, Normal Line": "Schwarz opfert den Bauern e5 und stützt seinen Bauern auf d4. Spiel a3 und greif d4 mit b4 oder dem Springer über d2 und b3 an. So behältst du den Mehrbauern.",
+    "Queen's Gambit Declined: Chigorin Defense, Exchange Variation": "Nach dem Tausch steht die schwarze Dame früh auf d5. Stütz d4 mit e3, entwickle Sc3 und jag die Dame später mit dem c-Bauern. Oft behältst du beide Läufer.",
+    "Queen's Gambit Declined: Baltic Defense": "Der Läufer ist früh draußen und fehlt bei b7. Tausch auf d5, jag die Dame mit Sc3, nimm mit e4 die Mitte und greif b7 mit Db3 an.",
+    "Queen's Gambit Declined: Austrian Defense": "Beide c-Bauern greifen an, aber du bist einen Zug voraus. Tausch auf d5 und entwickle Sc3 mit Angriff auf die Dame, bevor du d4 zurückholst.",
   } },
   "scotch-game-white": { plan: "Mit d4 öffnest du die Mitte früh. Nach dem Tausch steht dein Springer stark auf d4, die Läufer kommen schnell heraus, und nach der Rochade gehören die Türme auf die offenen Linien.", variations: {
     "Scotch Game: Schmidt Variation": "Schwarz greift mit …Sf6 deinen Bauern e4 an. Tausche auf c6: Nach …bxc6 jagst du den Springer mit e5, nach …dxc6 tauschst du die Damen.",
@@ -60,7 +70,10 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "Ruy Lopez: Steinitz Defense": "Schwarz stützt e5 mit …d6 und nimmt eine enge Stellung in Kauf. Nutze den Raum mit d4 und halte den Druck auf e5.",
     "Scotch Game: Classical Variation": "Schwarz greift deinen Springer d4 mit …Lc5 an. Decke ihn mit Le3 oder tausche auf c6, dann entwickelst du weiter und rochierst.",
     "Scotch Game": "Schwarz kann auf d4 nehmen oder e5 mit …d6 halten. Nach dem Tausch nimmst du mit dem Springer zurück und bringst die Läufer schnell ins Spiel.",
-    "Scotch Game: Mieses Variation": "Schwarz greift mit …Sf6 deinen Bauern e4 an. Nach Sxc6 bxc6 und e5 gewinnst du Raum und treibst den Springer weg."
+    "Scotch Game: Mieses Variation": "Schwarz greift mit …Sf6 deinen Bauern e4 an. Nach Sxc6 bxc6 und e5 gewinnst du Raum und treibst den Springer weg.",
+    "Scotch Game: Modern Defense": "Schwarz holt mit der Dame den Bauern e4. Spring nach b5 und greif c7 an: Schwarz verliert die Rochade, und deine Türme kommen auf die offene e-Linie.",
+    "Scotch Game: Steinitz Variation": "Schwarz bringt die Dame früh nach h4. Entwickle Sc3, deck f2 und jag die Dame mit Zügen, die du ohnehin machen willst.",
+    "Scotch Game: Malaniuk Variation": "Schwarz gibt mit dem Läufer auf b4 Schach. Nach c3 muss er noch einmal ziehen – nutz die Zeit für Entwicklung und Rochade.",
   } },
   "vienna-game-white": { plan: "Sc3 stützt e4 und hält den Vorstoß f4 bereit. Lc4 zielt auf f7; nach der Entwicklung kannst du am Königsflügel Raum gewinnen und den schwarzen König angreifen.", variations: {
     "Vienna Game: Mieses Variation": "Schwarz greift e4 mit …Sf6 an. Decke den Bauern oder spiele f4 gut vorbereitet, damit dein Zentrum nicht auseinanderfällt.",
@@ -79,7 +92,8 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "Caro-Kann Defense: Two Knights Attack, Mindeno Variation": "Gegen die zwei weißen Springer stellst du den Läufer nach g4 und fesselst den Springer f3. Nach h3 tauschst du oft auf f3 und baust mit …e6 solide auf.",
     "Caro-Kann Defense: Advance Variation": "Weiß sperrt die Mitte mit e5 und gewinnt Raum. Greife d4 mit …c5 an und entwickle den Läufer c8 über f5.",
     "Caro-Kann Defense: Advance Variation, Short Variation": "Weiß stützt e5 mit Sf3 und kann f4 spielen. Setze Druck auf d4 und öffne die c-Linie mit …c5.",
-    "Caro-Kann Defense: Advance Variation, Bayonet Attack": "Weiß jagt deinen Läufer mit g4. Zieh ihn nach d7 oder e4 und greif dann sofort mit …c5 das Zentrum an."
+    "Caro-Kann Defense: Advance Variation, Bayonet Attack": "Weiß jagt deinen Läufer mit g4. Zieh ihn nach d7 oder e4 und greif dann sofort mit …c5 das Zentrum an.",
+    "Caro-Kann Defense: Maróczy Variation": "Weiß deckt e4 mit dem f-Bauern. Tausch auf e4 und stoß sofort mit e5 vor: Der weiße König steht ohne f-Bauer offen, und das Damenschach auf h4 wird gefährlich.",
   } },
   "slav-defense-black": { plan: "…c6 und …d5 halten das Zentrum stabil und lassen den Läufer c8 frei. Entwickle Sf6 und Lf5 oder g4; …c5 greift d4 an, sobald deine Figuren bereit sind.", variations: {
     "Slav Defense": "Weiß unterstützt c4 mit e3 oder Sf3. Entwickle den Läufer über f5 und setze d4 mit …c5 unter Druck.",
@@ -88,7 +102,7 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "Slav Defense: Modern Line": "Weiß entwickelt den Springer nach c3 und greift d5 an. Stütze das Zentrum und bereite …dxc4 oder …e5 vor.",
     "Semi-Slav Defense": "Weiß baut Druck auf d5 mit c4 und Sc3 auf. Halte das Zentrum zusammen und suche den Befreiungsschub …c5.",
     "Slav Defense: Quiet Variation, Schallopp Defense": "Weiß entwickelt ruhig und hält die Spannung im Zentrum. Entwickle den Läufer c8 aktiv und wähle den Moment für …c5.",
-    "Semi-Slav Defense: Normal Variation": "Weiß entwickelt den Läufer nach g5 und erhöht den Druck auf d5. Bereite …dxc4 vor oder löse die Fesselung mit …Le7."
+    "Semi-Slav Defense: Normal Variation": "Weiß entwickelt den Läufer nach g5 und erhöht den Druck auf d5. Bereite …dxc4 vor oder löse die Fesselung mit …Le7.",
   } },
   "sicilian-defense-black": { plan: "…c5 kämpft um d4, ohne das Spiegelzentrum mit …e5. Das Ungleichgewicht gibt dir Gegenspiel: Entwickle zügig und greif die weiße Mitte mit …d5 oder …d6 und …Sf6 an.", variations: {
     "Sicilian Defense: Closed, Anti-Sveshnikov Variation": "Mit …e5 bekommst du das Feld d4 unter Kontrolle. Danach stützt du e5 mit …d6 und entwickelst in Ruhe.",
@@ -97,7 +111,12 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "Sicilian Defense: Bowdler Attack": "Weiß bringt den Läufer früh nach c4 und zielt auf f7. Spiele …e6 oder …e5, entwickle Sf6 und achte auf Sg5.",
     "Sicilian Defense: Delayed Alapin Variation, with d6": "Weiß spielt c3 und bereitet d4 vor. Setze d4 unter Druck und prüfe, ob …Sf6 den Bauern e4 angreifen kann.",
     "Sicilian Defense: Alapin Variation": "Weiß stützt d4 mit c3 statt Sc3. Greife das Zentrum mit …Sf6 oder …d5 an und entwickle, bevor Weiß Raum gewinnt.",
-    "Sicilian Defense: Smith-Morra Gambit": "Weiß opfert einen Bauern für schnelle Entwicklung und offene Linien. Du darfst ihn nehmen, musst aber zügig entwickeln und den König in Sicherheit bringen."
+    "Sicilian Defense: Smith-Morra Gambit": "Weiß opfert einen Bauern für schnelle Entwicklung und offene Linien. Du darfst ihn nehmen, musst aber zügig entwickeln und den König in Sicherheit bringen.",
+    "Sicilian Defense: McDonnell Attack": "Weiß spielt früh f4 und schwächt seinen König. Öffne mit d5 sofort die Mitte, bevor er entwickelt ist.",
+    "Sicilian Defense: Wing Gambit": "Weiß gibt den b-Bauern für die Mitte. Nimm ihn und schlag mit d5 zurück – dann bleibt von der weißen Mitte nichts übrig.",
+    "Sicilian Defense: Wing Gambit, Marshall Variation": "Nach a3 schlägst du nicht weiter, sondern spielst d5. Nimmt Weiß zu früh auf b4, gewinnt Dame e5 mit Schach den Turm a1.",
+    "Sicilian Defense: Alapin Variation, Smith-Morra Declined": "Weiß baut mit c3 und d4 eine Mitte. Greif den Bauern e5 mit d6 an und entwickle dich dabei.",
+    "Sicilian Defense": "Weiß spielt ruhig mit d3 oder weicht früh ab. Stell den Läufer nach g7, bewach mit Sc6 das Feld d4 und nimm dir mit e5 Platz.",
   } },
   "french-defense-black": { plan: "…e6 und …d5 errichten ein festes Zentrum. Der Läufer c8 ist zunächst eingesperrt, darum befreie ihn mit …b6 oder …Ld7; …c5 greift d4 an.", variations: {
     "French Defense: Exchange Variation": "Weiß tauscht auf d5 und öffnet die Stellung. Entwickle den Läufer c8 aktiv und nutze die offene c-Linie für Gegenspiel.",
@@ -108,14 +127,18 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "French Defense": "Weiß baut meist d4 und e4 auf. Greife mit …d5 an und bereite …c5 vor, damit der Läufer c8 einen Weg bekommt.",
     "French Defense: Two Knights Variation": "Weiß entwickelt beide Springer und kann e5 spielen. Greife d4 mit …c5 an und löse die Spannung nicht ohne Grund.",
     "French Defense: Winawer Variation, Fingerslip Variation": "Weiß erlaubt die Fesselung Sc3 durch …Lb4 und kann mit a3 fragen. Tausche nur, wenn du damit d4 weiter unter Druck setzt.",
-    "French Defense: Advance Variation": "Weiß schiebt e5 vor und sperrt deinen Läufer ein. Spiele …c5 gegen d4 und suche Raum am Damenflügel."
+    "French Defense: Advance Variation": "Weiß schiebt e5 vor und sperrt deinen Läufer ein. Spiele …c5 gegen d4 und suche Raum am Damenflügel.",
+    "French Defense: King's Indian Attack": "Weiß baut mit d3, g3 und Lg2 ruhig auf und will am Königsflügel angreifen. Nimm dir mit d5 und c5 Platz und rück am Damenflügel mit b5 vor.",
+    "French Defense: La Bourdonnais Variation": "Weiß zieht früh f4 und schwächt die Diagonale zu seinem König. Spiel d5 und c5, bring den Springer nach f5 und den Läufer auf die Linie nach g1.",
+    "French Defense: Steiner Variation": "Weiß greift d5 früh mit c4 an. Spiel trotzdem d5, tausch und hol den Bauern mit dem Springer zurück. Der weiße d-Bauer bleibt schwach.",
   } },
   "scandinavian-defense-black": { plan: "…d5 fordert e4 sofort heraus. Nach dem Tausch zieht die Dame nach a5 oder d6, während Sf6 und Lf5 entwickelt werden; so greifst du e4 an und gewinnst Entwicklungstempo.", variations: {
     "Scandinavian Defense: Main Line": "Weiß entwickelt mit Sc3 und greift die Dame an. Ziehe sie sicher nach a5 oder d6 und entwickle weiter, statt früh erneut Bauern zu schlagen.",
     "Scandinavian Defense": "Weiß kann die Dame mit Sc3 verfolgen. Entwickle mit …Sf6 und …Lf5, damit jeder Damenzug eine Figur ins Spiel bringt.",
     "Scandinavian Defense: Mieses-Kotrč Variation": "Weiß entwickelt Sf3 und baut Druck auf d4 auf. Entwickle den Läufer aktiv und halte die Dame aus Tempoangriffen heraus.",
     "Zukertort Opening: Tennison Gambit": "Weiß opfert e4 für schnellen Angriff und Entwicklung. Nimm den Bauern nur, wenn du …d5 und …Sf6 sicher spielen kannst.",
-    "Scandinavian Defense: Main Line, Mieses Variation": "Weiß entwickelt den Springer nach f3 und kann e5 vorbereiten. Sichere die Dame und greife das Zentrum mit …c5 an, bevor Weiß Raum gewinnt."
+    "Scandinavian Defense: Main Line, Mieses Variation": "Weiß entwickelt den Springer nach f3 und kann e5 vorbereiten. Sichere die Dame und greife das Zentrum mit …c5 an, bevor Weiß Raum gewinnt.",
+    "Nimzowitsch Defense: Scandinavian Variation, Exchange Variation": "Weiß spielt d4, ohne die Dame anzugreifen. Greif mit Sc6 und e5 sofort d4 an und fessle den Springer c3 mit Lb4.",
   } },
   "italian-game-black": { plan: "…e5 und …Sc6 halten das Zentrum, während Sf6 und Lc5 Druck auf e4 und f2 bringen. …d5 ist dein Befreiungsschub; rochiere rechtzeitig, damit die offene Mitte deinem König nicht schadet.", variations: {
     "Italian Game: Giuoco Pianissimo, Normal": "Weiß baut ruhig mit c3 und d3 auf. Bereite …d5 vor und nutze …a6 und …La7, falls der Läufer c4 Druck macht.",
@@ -133,7 +156,8 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "Four Knights Game: Italian Variation": "Weiß entwickelt drei Springer und hält e4 stabil. Bereite …d5 vor und tausche nicht, wenn du damit dem weißen Zentrum hilfst.",
     "Italian Game: Classical Variation, Giuoco Pianissimo": "Weiß spielt d3 und hält die Mitte geschlossen. Rochiere, stell den Läufer mit …a6 und …La7 in Sicherheit und bereite …d5 vor.",
     "Italian Game: Giuoco Pianissimo, Italian Four Knights Variation": "Weiß entwickelt alle Springer und kann d4 vorbereiten. Halte e5 gedeckt und öffne mit …d5, sobald deine Figuren bereit sind.",
-    "Italian Game: Giuoco Pianissimo": "Weiß baut langsam auf und gibt dir Zeit für …d5. Entwickle vollständig und nutze den Befreiungsschub, bevor Weiß den Raumvorteil festigt."
+    "Italian Game: Giuoco Pianissimo": "Weiß baut langsam auf und gibt dir Zeit für …d5. Entwickle vollständig und nutze den Befreiungsschub, bevor Weiß den Raumvorteil festigt.",
+    "Italian Game: Jerome Gambit": "Weiß opfert auf f7 und e5 zwei Figuren, um deinen König zu jagen. Nimm beide an, geh nach dem Damenschach mit dem König nach f8 und gib notfalls eine Figur zurück. Du behältst Mehrmaterial.",
   } },
   "queens-gambit-declined-black": { plan: "…d5 und …e6 halten das Zentrum, während …Sf6 und …Le7 den König sichern. Der Läufer c8 braucht …b6 oder …Ld7; …c5 greift d4 an und befreit deine Stellung.", variations: {
     "Queen's Gambit Declined: Traditional Variation": "Weiß fesselt deinen Springer mit Lg5. Löse die Fesselung mit …Le7 und rochiere.",
@@ -151,6 +175,120 @@ export const IDEAS: Record<string, OpeningIdeas> = {
     "King's Indian Defense: Normal Variation": "Weiß entwickelt Sf3 und Le2 und stützt d4. Bereite …e5 vor und starte den Königsflügelangriff, solange das Zentrum geschlossen ist.",
     "King's Indian Defense: Zinnowitz Variation": "Weiß verzichtet auf den üblichen Aufbau und kann früh f3 spielen. Nutze die Zeit zur Rochade und öffne mit …e5 die Mitte.",
     "King's Indian Defense: Four Pawns Attack": "Weiß schiebt f4 und nimmt viel Raum, lässt aber den König etwas offen. Greife das Zentrum sofort mit …c5 oder …e5 an.",
-    "King's Indian Defense: Petrosian Variation, Stein Defense": "Weiß hat mit d5 die Mitte geschlossen und fesselt mit Lg5. Löse die Fesselung mit …h6 und bereite dein Gegenspiel mit …f5 vor."
-  } }
+    "King's Indian Defense: Petrosian Variation, Stein Defense": "Weiß hat mit d5 die Mitte geschlossen und fesselt mit Lg5. Löse die Fesselung mit …h6 und bereite dein Gegenspiel mit …f5 vor.",
+    "King's Indian Defense: Sämisch Variation": "Weiß hält e4 mit f3 fest. Rochiere, schlag mit e5 zu und mach nach d5 mit dem Springer auf h5 dem f-Bauern Platz.",
+    "King's Indian Defense: Fianchetto Variation": "Der Läufer auf g2 schützt den weißen König gut. Such dein Spiel in der Mitte: d6, Sbd7, e5 und der Turm nach e8.",
+    "King's Indian Defense: Fianchetto Variation, Immediate Fianchetto": "Weiß baut sich ruhig auf. Nimm dir mit e5 deinen Platz in der Mitte und stell den Turm nach e8.",
+    "King's Indian Defense: Makogonov Variation": "Weiß nimmt dir mit h3 das Feld g4. Spiel e5, halte mit a5 den b-Bauern auf und bring einen Springer nach c5.",
+  } },
+  "ruy-lopez-white": { plan: "Der Läufer auf b5 drückt auf den Springer c6, der e5 deckt. Rochiere früh, stütze e4 mit d3 und bereite mit c3 den Vorstoß d4 vor. So entsteht ein langsamer, aber dauerhafter Druck auf die schwarze Mitte.", variations: {
+    "Ruy Lopez: Morphy Defense, Caro Variation": "Schwarz jagt den Läufer sofort mit a6 und b5. Geh nach b3, rochiere und nutz, dass die schwarzen Bauern am Damenflügel schon weit vorn stehen.",
+    "Ruy Lopez: Berlin Defense, Anti-Berlin Variation": "Gegen Sf6 deckst du e4 ruhig mit d3. Danach kommen c3, die Rochade und der Springer über d2 nach f1 und g3.",
+    "Ruy Lopez: Steinitz Defense": "Schwarz deckt e5 mit d6 und steht eng. Nimm dir mit d4 sofort Platz und entwickle dich frei.",
+    "Ruy Lopez: Classical Variation, Central Variation": "Der Läufer c5 ist ein Ziel: Mit c3 und d4 greifst du ihn an und baust zugleich die Mitte auf.",
+    "Ruy Lopez: Bird Variation": "Schwarz springt nach d4. Tausch, rochiere und spiel gegen den Bauern d4, der dort schwach wird.",
+    "Ruy Lopez: Cozio Defense, Paulsen Variation": "Schwarz spielt Sge7 und g6. Öffne die Mitte mit d4, bevor der Läufer g7 wirkt, und spring nach d5.",
+  } },
+  "ruy-lopez-black": { plan: "Frag den Läufer mit a6 und entwickle dich mit Sf6 und Le7. Wird e5 bedroht, jag den Läufer mit b5. Danach kommen d6 und die Rochade. Mit Sa5 und c5 greifst du am Damenflügel an.", variations: {
+    "Ruy Lopez: Closed": "Der geschlossene Spanier: b5, d6, 0-0. Dann geht der Springer nach a5, und c5 greift die weiße Mitte an.",
+    "Ruy Lopez: Morphy Defense, Tarrasch Variation": "Weiß deckt e4 mit Sc3. Jag den Läufer mit b5 und tausch ihn später mit Sa5 ab.",
+    "Ruy Lopez: Morphy Defense, Mackenzie Variation": "Weiß öffnet früh mit d4. Nimm und jag dann Dame und Läufer mit deinen Bauern b5, c5 und c4.",
+    "Ruy Lopez: Exchange Variation": "Weiß tauscht auf c6. Schlag mit dem d-Bauern: Deine beiden Läufer bekommen freie Bahn.",
+    "Ruy Lopez: Morphy Defense": "Weiß zieht den Läufer weg oder spielt ruhig. Prüf zuerst, ob e4 frei ist, und gewinn sonst mit b5 Zeit.",
+    "Ruy Lopez: Closed, Center Attack": "Weiß spielt d4 ohne c3. Tausch auf d4 und stell den Springer nach e4 oder lauf mit den Bauern gegen den Läufer b3.",
+  } },
+  "petrovs-defense-black": { plan: "Du greifst e4 an, statt e5 zu decken. Nach Sxe5 kommt erst d6, dann Sxe4. Halte den Springer auf e4 mit d5 und c6, stell den Läufer nach d6 und rochiere.", variations: {
+    "Petrov's Defense": "Weiß spielt ruhig mit d3 oder De2. Nimm dir mit Sc6 und d5 selbst die Mitte.",
+    "Petrov's Defense: Modern Attack, Center Variation": "Nach 3.d4 nimmst du sofort auf e4 und stützt den Springer mit d5.",
+    "Petrov's Defense: Modern Attack": "Nach 3.d4 steht dein Springer auf e4 stark. Schlägt Weiß im Vorbeigehen, nimm mit dem Läufer zurück.",
+    "Petrov's Defense: Three Knights Game": "Gegen Sc3 kommt Lb4. Nimmt Weiß auf e5, rochierst du und holst dir e4.",
+    "Petrov's Defense: Italian Variation": "Der Läufer c4 deckt e4 nicht. Nimm den Bauern und antworte auf Drohungen gegen f7 mit d5.",
+    "Petrov's Defense: Classical Attack, Staunton Variation": "Weiß spielt c4 gegen deinen Springer e4. Stütz ihn mit c6 oder tausch ihn rechtzeitig auf c3.",
+  } },
+  "vienna-gambit-white": { plan: "Mit Sc3 deckst du e4, dann greifst du mit f4 den Bauern e5 an. Nimmt Schwarz auf f4, vertreibt e5 den Springer f6. Nach d5 nimmst du auf e5, deckst mit Sf3 und d4 und rochierst kurz.", variations: {
+    "Vienna Game: Vienna Gambit, Main Line": "Nach d5 und Sxe4 deckst du den Bauern e5 mit Sf3 und d4. Vertreib dann den Springer e4 mit d3, Ld3 oder De2.",
+    "Vienna Game: Vienna Gambit": "Schwarz spielt nicht d5. Nimm auf e5 oder zieh e5: Der Springer f6 verliert Zeit, und du bekommst die Mitte.",
+  } },
+  "philidor-defense-black": { plan: "Dein Aufbau ist fest: d6, Sf6, Sbd7, Le7, 0-0 und c6. Der Bauer e5 bleibt stehen. Danach kommt der Läufer nach b7, oder du bereitest mit b5 und d5 deinen Gegenschlag vor.", variations: {
+    "Philidor Defense: Lion Variation": "Der Aufbau mit Sbd7, Le7 und c6. Halte e5 und spiel b6 mit Lb7 oder b5 am Damenflügel.",
+    "Philidor Defense: Nimzowitsch Variation": "Mit Sf6 greifst du e4 an, statt auf d4 zu tauschen. Nimmt Weiß auf e5, schlägst du auf e4.",
+    "Philidor Defense": "Weiß spielt ruhig oder früh Lc4. Le7 bewacht g5, danach kommen Sf6, 0-0 und c6.",
+  } },
+  "kings-gambit-white": { plan: "Mit f4 lockst du den e-Bauern weg. Nimmt Schwarz, spielst du Sf3, um das Schach auf h4 zu verhindern, dann d4 und Lc4. Die f-Linie und der Punkt f7 sind deine Ziele. Rochiere, sobald es geht.", variations: {
+    "King's Gambit Accepted: King's Knight's Gambit": "Schwarz hält den Bauern mit g5. Greif die Kette sofort mit h4 an und spring nach g4 mit dem Springer nach e5.",
+    "King's Gambit Accepted: Fischer Defense": "Schwarz nimmt dir mit d6 das Feld e5. Spiel d4 und hol dir den Bauern f4 mit dem Läufer zurück.",
+    "King's Gambit Accepted: Modern Defense": "Schwarz gibt den Bauern mit d5 zurück. Nimm, entwickle dich schnell und rochiere.",
+    "King's Gambit Accepted: Schallopp Defense": "Zieh e5: Der Springer f6 muss an den Rand oder nach d5, und du nimmst dir die Mitte.",
+    "King's Gambit Accepted: MacLeod Defense": "Gegen Sc6 nimmst du dir mit d4 sofort die Mitte und holst danach den Bauern f4.",
+    "King's Gambit Accepted: Cunningham Defense": "Schwarz droht Schach auf h4. Dein König geht nach f1 und steht dort sicher, und du bekommst die Mitte.",
+    "King's Gambit Declined: Classical Variation": "Der Läufer c5 verhindert die Rochade. Spiel Sf3, c3 und d4, um ihn zu vertreiben.",
+    "King's Gambit": "Schwarz nimmt den Bauern nicht. Spiel Sf3 und Lb5 oder greif mit d3 den Vorposten e4 an.",
+    "King's Gambit Declined: Petrov's Defense": "Nimm auf e5. Nach Sxe4 entwickelst du Sf3 und vertreibst den Springer mit d3.",
+  } },
+  "catalan-opening-white": { plan: "Der Läufer auf g2 ist der Star: Er drückt auf d5 und b7. Rochiere schnell, hol dir c4 mit der Dame zurück und bereite mit Dc2 und Sbd2 den Vorstoß e4 vor. Je offener die Diagonale, desto besser für dich.", variations: {
+    "Catalan Opening: Closed": "Schwarz hält d5 fest. Stell die Dame nach c2, den Springer nach d2 und brich mit e4 durch.",
+    "Catalan Opening: Open Defense": "Schwarz nimmt auf c4. Hol den Bauern mit Da4+ oder Dc2 zurück. Dein Läufer g2 drückt danach auf b7.",
+    "Catalan Opening": "Schwarz spielt nicht gleich d5. Halte den Aufbau mit Lg2, Sf3 und 0-0 bei und nimm dir die Mitte, sobald er sie dir lässt.",
+    "Catalan Opening: Open Defense, Classical Line": "Nach 0-0 auf beiden Seiten greift Dc2 den Bauern c4 an. Hält Schwarz ihn mit b5, kommt a4.",
+  } },
+  "english-opening-white": { plan: "Mit c4 und Sc3 bewachst du d5, der Läufer auf g2 hilft über die lange Diagonale mit. Rochiere kurz. Dann greifst du am Damenflügel mit Tb1 und b4 an oder öffnest die Mitte mit d4.", variations: {
+    "English Opening: King's English Variation, Two Knights Variation, Reversed Dragon": "Schwarz spielt d5 und schlägt mit dem Springer zurück. Dein Läufer g2 greift ihn an, danach kommt d4 oder a3 mit b4.",
+    "English Opening: Carls-Bremen System": "Dein Grundaufbau mit g3 und Lg2. Achte auf die Gabel Sxe5 und d4, wenn der Läufer auf c5 steht.",
+    "English Opening: King's English Variation, Reversed Sicilian": "Schwarz weicht im zweiten Zug ab. Bleib bei g3 und Lg2, nur gegen c6 greif sofort mit Sf3 an.",
+    "English Opening: Anglo-Indian Defense, Hedgehog System": "Schwarz baut sich mit e6 auf. Tausch auf d5 und drück mit dem Läufer g2 auf den Bauern d5.",
+    "English Opening: Anglo-Indian Defense, Queen's Knight Variation": "Schwarz stellt den Läufer nach g7. Spiel Tb1, a3 und b4 und greif am Damenflügel an.",
+    "English Opening: Symmetrical Variation, Two Knights, Fianchetto Variation": "Beide bauen sich gleich auf. Du bist am Zug: Öffne die Mitte mit d4.",
+    "English Opening: Agincourt Defense": "Schwarz stützt d5 mit e6. Tausch auf d5 und spiel mit d4 und Lg2 gegen den Bauern d5.",
+  } },
+  "kings-indian-attack-white": { plan: "Dein Aufbau ist fast immer gleich: Sf3, g3, Lg2, 0-0, d3, Sbd2 und e4. Der Turm geht nach e1. Kommt e5, ziehst du deine Figuren zum schwarzen König.", variations: {
+    "King's Indian Attack, with e6": "Schwarz spielt d5 und e6. Bereite mit Sbd2 den Vorstoß e4 vor, geh später nach e5 und greif den König an.",
+    "King's Indian Attack": "Gegen d5 bleibst du beim Aufbau mit d3, Sbd2, e4 und Te1. Steht der Läufer f5 im Weg, hilft zuerst Te1.",
+    "King's Indian Attack: Keres Variation": "Schwarz bringt den Läufer nach g4. Rochiere, spiel d3 und e4 – der Läufer muss sich bald entscheiden.",
+    "Zukertort Opening": "Schwarz weicht früh ab. Bleib bei g3, Lg2, 0-0 und d3 und spiel e4, sobald es gestützt ist.",
+    "Zukertort Opening: Sicilian Invitation": "Schwarz bewacht d4 mit c5. Spiel e4, Te1 und c3 und bereite d4 vor.",
+    "Zukertort Opening: Pirc Invitation": "Schwarz spielt d6 und e5. Du rochierst und nimmst dir mit e4 deinen Platz.",
+    "Zukertort Opening: Black Mustang Defense": "Nach Sc6 und e5 kommt d3, bevor der Bauer e4 deinen Springer jagt.",
+  } },
+  "nimzo-indian-defense-black": { plan: "Der Läufer auf b4 fesselt den Springer c3 und hält e4 auf. Tausch auf c3, wenn Weiß dadurch Doppelbauern bekommt. Rochiere früh und greif die Mitte mit d5 oder c5 an.", variations: {
+    "Nimzo-Indian Defense: Normal Variation, Ragozin Variation": "Weiß entwickelt mit e3 und Ld3. Spiel d5 und c5 und gib Weiß einen einzelnen Bauern auf d4.",
+    "Nimzo-Indian Defense: Classical Variation": "Die Dame auf c2 verhindert Doppelbauern, lässt aber d4 allein. Spiel c5 oder stell den Läufer nach b7.",
+    "Nimzo-Indian Defense: Sämisch Variation": "Weiß fragt den Läufer mit a3. Tausch auf c3, spiel c5 und greif später den Bauern c4 an.",
+    "Nimzo-Indian Defense: Three Knights Variation": "Nach Sf3 rochierst du. Gegen e3 oder g3 kommt d5, gegen Ld2 kommt b6.",
+    "Nimzo-Indian Defense: Leningrad Variation": "Gegen Lg5 helfen h6 und c5. Danach schließt du die Mitte mit d6 und e5.",
+    "Nimzo-Indian Defense": "Weiß weicht früh ab. Rochiere und greif mit d5 die Mitte an.",
+    "Nimzo-Indian Defense: Dilworth Gambit": "Der Springer c3 ist gefesselt und deckt e4 nicht: Nimm den Bauern.",
+  } },
+  "grunfeld-defense-black": { plan: "Lass Weiß die Mitte bauen und mach sie zum Ziel. Nach dem Tausch auf c3 greifst du d4 mit Läufer g7, Bauer c5 und Springer c6 an. Die Dame hilft von a5 aus gegen c3.", variations: {
+    "Grünfeld Defense: Exchange Variation": "Weiß baut mit e4 die große Mitte. Tausch auf c3, spiel Lg7 und c5 und greif d4 immer weiter an.",
+    "Grünfeld Defense: Three Knights Variation, Petrosian System": "Gegen Lg5 springst du nach e4 und tauschst den Läufer. Danach hast du beide Läufer.",
+    "Grünfeld Defense: Three Knights Variation, Burille Variation": "Weiß spielt e3. Rochiere und greif sofort mit c5 die Mitte an.",
+    "Grünfeld Defense: Stockholm Variation": "Gegen Lg5 kommt Se4. Nach dem Tausch auf c3 greifst du die Doppelbauern mit c5 an.",
+    "Grünfeld Defense": "Weiß weicht früh ab. Bleib bei Lg7 und 0-0 und greif die Mitte mit c5 an.",
+    "Grünfeld Defense: Exchange Variation, Modern Exchange Variation": "Weiß stellt den Springer nach f3. Mit c5, Da5 und Sc6 drückst du auf c3 und d4.",
+  } },
+  "dutch-defense-black": { plan: "Mit f5 bewachst du e4. Stell den Läufer nach g7, rochiere und spiel d6. Dein großes Ziel ist der Vorstoß e5, vorbereitet mit De8 oder Sc6. Will Weiß selbst e4 spielen, halte das Feld mit d5 fest.", variations: {
+    "Dutch Defense: Leningrad Variation": "Der Aufbau mit g6, Lg7, 0-0 und d6. Die Dame geht nach e8 und stützt den Vorstoß e5.",
+    "Dutch Defense": "Weiß spielt ruhig. Bleib bei Sf6, g6, Lg7, 0-0 und d6 und schlag dann mit e5 zu.",
+    "Dutch Defense: Semi-Leningrad Variation": "Gegen g3 und Lg2 stellst du den Läufer nach g7 und bereitest mit De8 den Vorstoß e5 vor.",
+    "Dutch Defense: Queen's Knight Variation": "Weiß will mit Sc3 den Vorstoß e4. Halte das Feld mit d5 und e6 fest.",
+    "Dutch Defense: Raphael Variation": "Gegen Sc3 und Lg5 spielst du d5. Dein Springer geht später nach e4.",
+    "Dutch Defense: Hopton Attack": "Gegen Lg5 spielst du g6. Der Läufer kommt nach g7, und e7 bleibt frei.",
+    "Dutch Defense: Blackmar's Second Gambit": "Nach f3 gibst du mit d5 einen Bauern zurück und entwickelst dich schnell.",
+    "Dutch Defense: Staunton Gambit Accepted": "Nimm auf e4 und entwickle Sf6. Gegen Lg5 hilft g6, gegen Dh5+ erst g6 und dann Sf6.",
+  } },
+  "pirc-defense-black": { plan: "Lass Weiß die Mitte bauen und stell den Läufer nach g7. Greif dann d4 an: mit Lg4, Sc6 und e5 gegen ruhige Aufbauten, mit c5 gegen f4 und mit dem b-Bauern, wenn Weiß Lh6 plant.", variations: {
+    "Pirc Defense: Austrian Attack": "Weiß spielt f4. Rochiere, bereite c5 vor und greif die breite Mitte an, bevor sie vorrückt.",
+    "Pirc Defense: Classical Variation": "Gegen Sf3 greifst du mit Lg4 den Verteidiger von d4 an. Danach kommen Sc6 und e5.",
+    "Pirc Defense": "Halte deinen Aufbau mit Sf6, g6 und Lg7. Steht d4 schlecht gedeckt, schlag sofort mit e5 zu.",
+    "Pirc Defense: Kholmov System": "Gegen Lc4 spielst du Lg7 und greifst nach De2 und e5 mit Sxd4 die Dame an.",
+  } },
+  "alekhine-defense-black": { plan: "Lock die weißen Bauern nach vorn und greif sie mit d6 an. Tausch auf e5, stell den Springer mit c6 fest oder greif d4 mit Sc6, Lg4 und Lf5 an. Je weiter Weiß vorrückt, desto mehr Ziele hast du.", variations: {
+    "Alekhine Defense: Modern Variation, Larsen Variation": "Nach Sf3 tauschst du auf e5. Mit c6 steht dein Springer fest, dann kommt der Läufer nach f5.",
+    "Alekhine Defense": "Weiß rückt mit c4 oder Lc4 vor. Weich nach b6 aus und greif die Bauern mit d6 an.",
+    "Alekhine Defense: Balogh Variation": "Gegen Lc4 geht der Springer mit Angriff nach b6. Tausch auf e5 und schließ bei Dh5 mit e6.",
+    "Alekhine Defense: Two Pawns Attack, Lasker Variation": "Weiß jagt den Springer mit c5. Er kehrt nach d5 zurück und steht dort fest.",
+    "Alekhine Defense: Normal Variation": "Weiß baut ohne Eile auf. Greif e5 sofort mit d6 an.",
+    "Alekhine Defense: Sämisch Attack": "Weiß tauscht die Springer auf c3. Greif danach mit d6 den Bauern e5 an.",
+    "Alekhine Defense: Scandinavian Variation": "Nach Sc3 spielst du d5. Geht der Bauer nach e5, kommt der Gegenangriff d4.",
+  } },
 };

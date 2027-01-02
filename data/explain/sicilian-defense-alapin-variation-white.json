@@ -2,64 +2,65 @@
  "01efc4f4b021": {
   "move": "d5d6",
   "parts": {
-   "why": "6.d6 greift den Springer e7 an und nutzt den Fehler 5…Sce7.",
-   "gain": "Nach 6…Sf5 gibst du mit 7.De2+ Schach."
+   "why": "6.d6! Weicht der Springer, kommt 7.De2+ – und dein Bauer d6 schlägt alles, was auf e7 blockt.",
+   "gain": "Nach 6…Sf5 7.De2+ gewinnst du eine Figur.",
+   "caution": "6.c4? Nach 6…d6 steht der Springer e7 sicher, und dein Vorteil ist viel kleiner."
   },
-  "mixup": "Steht der schwarze Springer auf c6 statt auf e7 und dein Bauer auf d6 statt auf d5, ist 7.De2+ richtig.",
+  "mixup": "Nach 5…Se5 spielst du stattdessen 6.Sf3.",
   "tip": "Weicht der Springer nach e7, stoß nach d6: Der Bauer greift ihn an und engt Schwarz ein."
  },
  "2757fe9051ec": {
   "move": "d1d5",
   "parts": {
-   "why": "6.Dxd5 schlägt den Springer d5 und nutzt den Fehler 5…dxc3.",
-   "threat": "Deine Dame zielt dann auf den schwachen Punkt f7.",
-   "gain": "Unterm Strich gewinnst du eine Figur."
+   "why": "6.Dxd5! Mit 5…dxc3 hat Schwarz die d-Linie geöffnet, und der Springer d5 ist ungedeckt.",
+   "gain": "Am Ende hast du eine Figur für zwei Bauern.",
+   "caution": "6.Sxc3? Dann rettet sich der Springer mit 6…Sxc3, und dir fehlt ein Bauer."
   },
   "tip": "Wird die d-Linie frei, schau, wie weit deine Dame reicht: Der Springer d5 ist ungedeckt."
  },
  "3ab274e738e0": {
   "move": "b1c3",
   "parts": {
-   "why": "7.Sc3 greift die Dame d5 an und nutzt den Fehler 6…Sf6.",
-   "threat": "Außerdem deckt der Springer den Bauern a2.",
-   "gain": "Nach 7…De6+ stellst du dich mit 8.Le2 dem Schach in den Weg."
+   "why": "7.Sc3! Die Dame muss ziehen – und als Nächstes jagt dein Bauer mit d5 den Springer c6.",
+   "gain": "Nach 7…De6+ 8.Le2 droht d5 mit Angriff auf Dame und Springer zugleich.",
+   "caution": "7.Le2 ist zu ruhig: Nach 7…e6 steht Schwarz sicher, und dein Vorteil ist weg."
   },
-  "mixup": "Steht dein Springer auf g1 statt auf f3 und der schwarze Springer auf g8 statt auf f6, ist 6.Sf3 richtig, nicht 6.Sc3.",
+  "mixup": "Nach 6…Lg4 spielst du stattdessen 7.Le2.",
   "tip": "Steht die Dame früh auf d5, greif sie mit dem Springer c3 an: Das bringt Zeit."
  },
  "2825e4a4be8e": {
   "move": "d4d5",
   "parts": {
-   "why": "5.d5 greift den Springer c6 an und besetzt das Zentrum.",
-   "caution": "5.Lb5 sieht verlockend aus, doch nach 5…Lg7 ist dein Vorteil deutlich kleiner.",
-   "gain": "Nach 5…Sb8 greifst du mit 6.Dd4 den Turm h8 an."
+   "why": "5.d5! Der Springer c6 muss schon wieder ziehen, und Schwarz kommt nicht zum Entwickeln.",
+   "caution": "5.Sf3? Nach 5…Lg7 darf der Springer c6 bleiben, und dein Vorteil ist viel kleiner.",
+   "gain": "Nach 5…Sb8 greift 6.Dd4 den Turm h8 an."
   },
   "tip": "Kein Bauer kann d5 schlagen? Dann jag den Springer c6 mit d4–d5 weg."
  },
  "874d54a526d7": {
   "move": "d4d5",
   "parts": {
-   "why": "5.d5 greift den Springer c6 an und besetzt das Zentrum.",
+   "why": "5.d5! Der Springer c6 muss weg – und springt er nach e5, jagt ihn 6.f4 gleich weiter.",
    "threat": "Sonst gewinnt Schwarz mit 5…Sxe4 einen Bauern.",
-   "caution": "5.Sc3 sieht verlockend aus, doch nach 5…d5 ist dein Vorteil weg."
+   "caution": "5.Sc3? Nach 5…d5 steht Schwarz fest in der Mitte, und dein Vorteil ist weg."
   },
   "tip": "Kein Bauer kann d5 schlagen? Dann jag den Springer c6 mit d4–d5 weg."
  },
  "6ffa87427a2c": {
   "move": "f2f4",
   "parts": {
-   "why": "5.f4 greift den Springer e5 an.",
-   "threat": "Danach drohst du 6.dxe6 und gewinnst eine Figur.",
-   "caution": "5.Lf4 sieht verlockend aus, doch nach 5…Sg6 ist dein Vorteil weg."
+   "why": "5.f4! Jag den Springer gleich weiter, sonst bleibt er stark auf e5 stehen.",
+   "caution": "5.Lf4? Nach 5…Sg6 greift der Springer deinen Läufer an, und dein Vorteil ist weg.",
+   "gain": "Nach 5…Sg6 hält 6.d6 den Bauern d7 fest, und der Läufer c8 kommt schwer heraus."
   },
   "tip": "Springt der Springer nach e5, jag ihn mit dem f-Bauern weiter."
  },
  "aa9c99fa493f": {
   "move": "f2f4",
   "parts": {
-   "why": "5.f4 greift den Springer e5 an.",
-   "caution": "5.Sf3 sieht verlockend aus, doch nach 5…Sxf3+ ist dein Vorteil deutlich kleiner.",
-   "gain": "Nach 5…Sg6 kontrolliert 6.Sf3 die Felder d4 und e5."
+   "why": "5.f4! Jag den Springer gleich weiter – so gewinnst du Zeit und Platz.",
+   "caution": "5.Lf4? Dann hält 5…f6 den Springer auf e5 fest, und dein Vorteil ist deutlich kleiner.",
+   "gain": "Deine Bauern d5, e4 und f4 nehmen Schwarz den Platz."
   },
   "tip": "Springt der Springer nach e5, jag ihn mit dem f-Bauern weiter."
  },
@@ -67,35 +68,35 @@
   "move": "d1d5",
   "parts": {
    "why": "5.Dd5! Die lange Diagonale ist offen: Die Dame greift den Turm a8 an.",
-   "caution": "5.Sf3 sieht verlockend aus, doch nach 5…Sc6 ist dein Vorteil deutlich kleiner.",
-   "gain": "Unterm Strich gewinnst du die Qualität, also einen Turm gegen eine kleinere Figur."
+   "caution": "5.Sf3? Dann schließt 5…Sc6 die Diagonale, und dein Vorteil ist viel kleiner.",
+   "gain": "Am Ende hast du einen Turm und einen Bauern für einen Springer."
   },
   "tip": "Ist b7 leer, schau auf den Turm a8: Die Dame von d5 greift ihn an."
  },
  "ec661b2cf934": {
   "move": "f2f4",
   "parts": {
-   "why": "6.f4 greift den Springer e5 an.",
-   "caution": "6.Lf4 sieht verlockend aus, doch nach 6…d6 ist dein Vorteil deutlich kleiner.",
-   "gain": "Unterm Strich gewinnst du eine Figur."
+   "why": "6.f4! Der Springer sitzt in der Falle: Jedes Feld, auf das er ziehen kann, ist gedeckt.",
+   "caution": "6.Lf4? Dann deckt 6…d6 den Springer, und dein Vorteil ist viel kleiner.",
+   "gain": "Am Ende hast du eine Figur für einen Bauern."
   },
   "tip": "Springt der Springer nach e5, jag ihn mit dem f-Bauern weiter."
  },
  "0ee330ed750f": {
   "move": "f2f4",
   "parts": {
-   "why": "6.f4 greift den Springer e5 an.",
-   "caution": "6.Lf4 sieht verlockend aus, doch nach 6…Sg6 steht Schwarz besser.",
-   "gain": "Unterm Strich gewinnst du eine Figur."
+   "why": "6.f4! Jag den Springer e5 weg – danach greift dein Bauer mit e5 auch den Springer f6 an.",
+   "caution": "6.Lf4? Nach 6…Sg6 ist dein Läufer angegriffen, und dein Vorteil ist weg.",
+   "gain": "Am Ende hast du eine Figur für zwei Bauern."
   },
   "tip": "Springt der Springer nach e5, jag ihn mit dem f-Bauern weiter."
  },
  "9d3949c2be45": {
   "move": "d5d6",
   "parts": {
-   "why": "6.d6 greift den Springer e7 an.",
-   "caution": "6.c4 sieht verlockend aus, doch nach 6…d6 ist dein Vorteil deutlich kleiner.",
-   "gain": "Unterm Strich gewinnst du eine Figur."
+   "why": "6.d6! Weicht der Springer, kommt 7.De2+ – und dein Bauer d6 schlägt alles, was auf e7 blockt.",
+   "caution": "6.c4? Nach 6…d6 steht der Springer e7 sicher, und dein Vorteil ist viel kleiner.",
+   "gain": "Am Ende hast du eine Figur für einen Bauern."
   },
   "tip": "Weicht der Springer nach e7, stoß nach d6: Der Bauer greift ihn an und engt Schwarz ein."
  },
@@ -103,34 +104,35 @@
   "move": "d5d6",
   "parts": {
    "why": "6.d6 blockiert den Bauern d7, und damit steckt auch der Läufer c8 fest.",
-   "caution": "6.f5 sieht verlockend aus, doch 6…Dh4+! greift König e1 und Bauern e4 zugleich an."
+   "caution": "6.Sf3 ist zu ruhig: Nach 6…exd5 löst Schwarz deine Mitte auf, dein Vorteil ist viel kleiner."
   },
   "tip": "Ein Bauer auf d6 hält d7 fest – der Läufer c8 kommt dann schwer heraus."
  },
  "daee0e8721ef": {
   "move": "g1f3",
   "parts": {
-   "why": "6.Sf3 entwickelt den Springer und kontrolliert d4 und e5.",
-   "threat": "Danach drohst du 7.f5 und gewinnst eine Figur.",
-   "caution": "6.c4 sieht verlockend aus, doch nach 6…e5 ist dein Vorteil deutlich kleiner."
+   "why": "6.Sf3! Damit nimmst du dem Springer g6 die Felder e5 und h4.",
+   "caution": "6.c4 sieht verlockend aus, doch nach 6…e5 ist dein Vorteil deutlich kleiner.",
+   "gain": "Danach droht f5: Der Springer g6 hätte kein sicheres Feld mehr."
   },
   "tip": "Stell den Springer nach f3: Er stützt den Vorstoß e4–e5."
  },
  "bb3f2bb15ff1": {
   "move": "d1d5",
   "parts": {
-   "why": "6.Dxd5 schlägt den Springer d5 und zielt auf den schwachen Punkt f7.",
-   "caution": "6.Sxc3 sieht verlockend aus, doch nach 6…Sxc3 steht Schwarz besser.",
-   "gain": "Unterm Strich gewinnst du eine Figur."
+   "why": "6.Dxd5! Mit 5…dxc3 hat Schwarz die d-Linie geöffnet, und der Springer d5 ist ungedeckt.",
+   "caution": "6.Sxc3? Dann rettet sich der Springer mit 6…Sxc3, und dir fehlt ein Bauer.",
+   "gain": "Am Ende hast du eine Figur für zwei Bauern."
   },
   "tip": "Wird die d-Linie frei, schau, wie weit deine Dame reicht: Der Springer d5 ist ungedeckt."
  },
  "b6bd3e1bdaea": {
   "move": "d4d5",
   "parts": {
-   "why": "6.d5 greift den Springer c6 an und besetzt das Zentrum.",
-   "threat": "Danach drohst du 7.dxc6 und gewinnst eine Figur.",
-   "caution": "6.e5 sieht verlockend aus, doch nach 6…d6 ist dein Vorteil weg."
+   "why": "6.d5! Jag den Springer c6 weg, sonst greift er mit dem Läufer g7 zusammen d4 an.",
+   "threat": "Sonst schlägt Schwarz mit 6…Sxd4 deinen Bauern.",
+   "caution": "6.e5? Dann greift 6…d6 deine Mitte an, und dein Vorteil ist weg.",
+   "gain": "Nach 6…Sb8 engt 7.d6 Schwarz stark ein."
   },
   "tip": "Mit d4–d5 nimmst du Schwarz Platz und vertreibst den Springer c6."
  },
@@ -138,44 +140,44 @@
   "move": "c3b5",
   "parts": {
    "why": "6.Sb5! deckt d4 und droht 7.Sd6+: Keine schwarze Figur bewacht das Feld d6.",
-   "caution": "6.e5 sieht verlockend aus, doch nach 6…Se7 ist dein Vorteil deutlich kleiner.",
-   "gain": "Nach 6…d5 kontrolliert 7.Lf4 das Feld e5."
+   "caution": "6.Sf3 ist zu ruhig: Nach 6…d5 hat Schwarz Platz, und dein Vorteil ist kleiner.",
+   "gain": "Nach 6…d5 zielt 7.Lf4 auf c7, und es droht Sc7+ gegen König und Turm."
   },
-  "tip": "Sb5 deckt d4 und droht Sd6+ – keine schwarze Figur bewacht d6."
+  "tip": "Steht der Läufer auf g7, bewacht er d6 nicht mehr: ein Ziel für deinen Springer."
  },
  "c9d25b8fa936": {
   "move": "f1d3",
   "parts": {
-   "why": "7.Ld3 deckt den Bauern e4 und entwickelt den Läufer.",
+   "why": "7.Ld3! Dein Springer c3 ist gefesselt und deckt e4 nicht mehr – das macht jetzt der Läufer.",
    "threat": "Sonst gewinnt Schwarz mit 7…Sxe4 einen Bauern.",
-   "caution": "7.Ld2 sieht verlockend aus, doch nach 7…Lxc3 8.bxc3 Sxe4 fehlt dir der Bauer e4."
+   "caution": "7.Ld2? Nach 7…Lxc3 8.bxc3 Sxe4 verlierst du den Bauern e4."
   },
-  "tip": "Ein gefesselter Springer c3 kann auf e4 nicht zurückschlagen – deck e4 mit Ld3."
+  "tip": "Ein gefesselter Springer deckt nichts: Stell eine andere Figur als Schutz daneben."
  },
  "ee45785ba2ae": {
   "move": "b1c3",
   "parts": {
-   "why": "7.Sc3 greift die Dame d5 an und deckt den Bauern a2.",
-   "caution": "7.Le3 sieht verlockend aus, doch nach 7…Da5+ ist dein Vorteil weg.",
-   "gain": "Nach 7…De6+ stellst du dich mit 8.Le2 dem Schach in den Weg."
+   "why": "7.Sc3! Die Dame muss ziehen – und als Nächstes jagt dein Bauer mit d5 den Springer c6.",
+   "caution": "7.Le2 ist zu ruhig: Nach 7…e6 steht Schwarz sicher, und dein Vorteil ist weg.",
+   "gain": "Nach 7…De6+ 8.Le2 droht d5 mit Angriff auf Dame und Springer zugleich."
   },
   "tip": "Steht die Dame früh auf d5, greif sie mit dem Springer c3 an: Das bringt Zeit."
  },
  "b1eb4173c637": {
   "move": "e4e5",
   "parts": {
-   "why": "7.e5 greift den Springer f6 an und bringt den Bauern in Sicherheit.",
+   "why": "7.e5! Jag auch den zweiten Springer: Dein Bauer e5 greift f6 an und ist selbst in Sicherheit.",
    "threat": "Sonst gewinnt Schwarz mit 7…Sxe4 einen Bauern.",
-   "caution": "7.Sc3 sieht verlockend aus, doch nach 7…d6 ist dein Vorteil deutlich kleiner."
+   "caution": "7.Sc3 deckt nur e4: Nach 7…d6 darf der Springer f6 bleiben, dein Vorteil ist deutlich kleiner."
   },
   "tip": "Jag auch den nächsten Springer: e4–e5 vertreibt ihn von f6."
  },
  "35ace4aae8ce": {
   "move": "d1e2",
   "parts": {
-   "why": "7.De2+! Schach auf der offenen e-Linie. Stellt Schwarz den Läufer nach e7, ist er gefesselt, und dein Bauer d6 greift ihn an.",
-   "caution": "7.Sf3 sieht verlockend aus, doch nach 7…Df6 ist dein Vorteil deutlich kleiner.",
-   "gain": "Unterm Strich gewinnst du eine Figur."
+   "why": "7.De2+! Schwarz muss auf e7 blocken, und dein Bauer d6 schlägt dort jede Figur.",
+   "caution": "7.Sf3? Dann greift 7…Df6 deinen Bauern d6 an, und dein Vorteil ist viel kleiner.",
+   "gain": "Am Ende hast du eine Figur für einen Bauern."
   },
   "tip": "Ist die e-Linie offen und der König noch auf e8, gib mit der Dame Schach."
  },
@@ -183,17 +185,17 @@
   "move": "d1h5",
   "parts": {
    "why": "7.Dh5! Dame und Springer g5 greifen f7 an, und dort verteidigt nur der König.",
-   "caution": "7.Lxd5 sieht verlockend aus, doch nach 7…Dxd5 steht Schwarz klar besser.",
-   "gain": "Nach 7…g6 zielt 8.Df3 auf den schwachen Punkt f7."
+   "caution": "7.Lxd5? Nach 7…Dxd5 greift die Dame den Bauern g2 an, und Schwarz steht klar besser.",
+   "gain": "Nach 7…g6 greift 8.Df3 den Punkt f7 und den Springer d5 zugleich an."
   },
-  "tip": "Springer g5 und Dame h5 greifen f7 an – dort verteidigt nur der König."
+  "tip": "Am Anfang deckt nur der König f7: Greif dort mit zwei Figuren zugleich an."
  },
  "f802a35049dc": {
   "move": "f4e5",
   "parts": {
-   "why": "8.fxe5 schlägt den Springer e5 und öffnet dem Läufer d2 den Weg.",
+   "why": "8.fxe5! Nimm den Springer: Auch nach 8…Dxb2 hast du noch eine Figur für einen Bauern.",
    "caution": "8.Lc3 sieht verlockend aus, doch 8…De3+! greift König e1 und Bauern e4 zugleich an.",
-   "gain": "Unterm Strich gewinnst du eine Figur."
+   "gain": "Nach 8…Dxb2 greift 9.Lc3 die Dame an und rettet den Turm a1."
   },
   "tip": "Nimm den Springer e5: Eine ganze Figur ist mehr wert als ein Bauer."
  },
@@ -202,24 +204,24 @@
   "parts": {
    "why": "8.Dd4 greift den Springer e4 an und deckt den Bauern e5.",
    "caution": "8.Ld3 sieht verlockend aus, doch 8…Da5+! greift König e1 und Bauern d5 zugleich an.",
-   "gain": "Unterm Strich gewinnst du einen Bauern."
+   "gain": "Am Ende hast du einen Bauern mehr."
   },
   "tip": "Steht ein Springer ungedeckt auf e4, greif ihn mit der Dame an – sie deckt dabei e5."
  },
  "ac8a20f20f8b": {
   "move": "h5f3",
   "parts": {
-   "why": "8.Df3 zielt auf den schwachen Punkt f7 und erhöht den Druck auf d5.",
+   "why": "8.Df3! Die Dame weicht aus und droht Matt auf f7, außerdem greift sie d5 an.",
    "threat": "Sonst gewinnt Schwarz mit 8…gxh5 deine Dame.",
-   "caution": "8.Dh4 sieht verlockend aus, doch nach 8…Lf5 steht Schwarz klar besser."
+   "caution": "8.Dh4? Dort droht die Dame nichts: Nach 8…Lf5 steht Schwarz klar besser."
   },
-  "tip": "Die Dame f3 greift f7 und den Springer d5 zugleich an."
+  "tip": "Wird deine Dame angegriffen, such ein Feld, auf dem sie gleich wieder etwas droht."
  },
  "c6c7bf9f1bfb": {
   "move": "f3c6",
   "parts": {
-   "why": "9.Lxc6+ tauscht auf c6 ab und bereitet 10.Dxd4 vor.",
-   "caution": "9.Dxd4 sieht verlockend aus, doch nach 9…Sxd4 steht Schwarz besser.",
+   "why": "9.Lxc6+! Nur der Springer c6 deckt die Dame d4. Schlag ihn mit Schach, dann fällt sie.",
+   "caution": "9.Dxd4? Nach 9…Sxd4 sind nur die Damen getauscht, und dein Vorteil ist weg.",
    "gain": "Unterm Strich gewinnst du die Dame."
   },
   "tip": "Erst den Deckungsspringer mit Schach schlagen, dann die Dame nehmen."
@@ -227,24 +229,27 @@
  "fae76872974c": {
   "move": "d4d5",
   "parts": {
-   "why": "4.d5 greift den Springer c6 an und besetzt das Zentrum.",
-   "gain": "Nach 4…exd5 schlägst du mit 5.exd5 zurück."
+   "why": "4.d5! Dein Bauer jagt den Springer c6 weg, bevor Schwarz selbst d5 spielt.",
+   "gain": "Auch nach 4…exd5 5.exd5 muss der Springer ziehen.",
+   "caution": "4.Sf3 ist zu ruhig: Nach 4…d5 hat Schwarz aufgeholt, und dein Vorteil ist viel kleiner."
   },
   "tip": "Mit d4–d5 nimmst du Platz – nach exd5 schlägst du mit dem e-Bauern zurück."
  },
  "2c44c19eed66": {
   "move": "c3d4",
   "parts": {
-   "why": "4.cxd4 schlägt zurück und besetzt das Zentrum.",
-   "gain": "Nach 4…Sf6 deckt 5.Sc3 den Bauern e4."
+   "why": "4.cxd4 holt den Bauern zurück – genau dafür stand dein Bauer auf c3.",
+   "gain": "Nach 4…Sf6 deckt 5.Sc3 den Bauern e4.",
+   "caution": "4.Dxd4? Dann greift 4…Sc6 deine Dame an, und dein Vorteil ist weg."
   },
   "tip": "Schlag mit dem c-Bauern zurück: Dann stehen d4 und e4 nebeneinander."
  },
  "805ede500d83": {
   "move": "c3d4",
   "parts": {
-   "why": "4.cxd4 schlägt zurück und besetzt das Zentrum.",
-   "gain": "Nach 4…d5 schlägt 5.exd5 den Bauern d5."
+   "why": "4.cxd4 holt den Bauern zurück – genau dafür stand dein Bauer auf c3.",
+   "gain": "Nach 4…d5 schlägt 5.exd5 den Bauern d5.",
+   "caution": "4.Dxd4 greift zwar den Turm h8 an, aber nach 4…Sf6 ist dein Vorteil weg."
   },
   "tip": "Schlag mit dem c-Bauern zurück: Dann stehen d4 und e4 nebeneinander."
  },
@@ -252,58 +257,64 @@
   "move": "d4c5",
   "parts": {
    "why": "4.dxc5! Der Bauer c5 ist ungedeckt – nimm ihn.",
-   "gain": "Unterm Strich gewinnst du einen Bauern."
+   "gain": "Unterm Strich gewinnst du einen Bauern.",
+   "caution": "4.Le3 deckt nur d4: Nach 4…cxd4 5.cxd4 ist dein Vorteil viel kleiner."
   },
   "tip": "Ist der Bauer c5 ungedeckt, nimm ihn: Schwarz braucht Zeit, um ihn zurückzuholen."
  },
  "baa055b4e5ad": {
   "move": "g1f3",
   "parts": {
-   "why": "5.Sf3 erhöht den Druck auf e5 und deckt den Bauern d4.",
-   "threat": "Sonst gewinnt Schwarz mit 5…exd4 einen Bauern."
+   "why": "5.Sf3 greift den Bauern e5 an und deckt zugleich deinen Bauern d4.",
+   "threat": "Sonst gewinnt Schwarz mit 5…exd4 einen Bauern.",
+   "caution": "5.Sc3? Dann schlägt 5…exd4 deinen Bauern und greift den Springer c3 an."
   },
-  "mixup": "Steht der schwarze Bauer auf d5 statt auf e5 und der schwarze Bauer auf e7 statt auf d7, ist 5.exd5 richtig, nicht 5.Sf3.",
+  "mixup": "Nach 4…d5 spielst du stattdessen 5.exd5.",
   "tip": "Greif den Bauern e5 mit einer Figur an, die dabei ins Spiel kommt."
  },
  "a37bb76fd036": {
   "move": "f2f4",
   "parts": {
-   "why": "5.f4 greift den Springer e5 an.",
-   "threat": "Danach drohst du 6.dxe6 und gewinnst eine Figur."
+   "why": "5.f4! Jag den Springer gleich weiter, sonst bleibt er stark auf e5 stehen.",
+   "caution": "5.Lf4? Nach 5…Sg6 greift der Springer deinen Läufer an, und dein Vorteil ist weg.",
+   "gain": "Nach 5…Sg6 hält 6.d6 den Bauern d7 fest, und der Läufer c8 kommt schwer heraus."
   },
-  "mixup": "Steht dein Bauer auf f4 statt auf f2 und der schwarze Springer auf g6 statt auf e5, ist 6.d6 richtig.",
+  "mixup": "Nach 4…exd5 schlägst du stattdessen mit 5.exd5 zurück.",
   "tip": "Springt der Springer nach e5, jag ihn mit dem f-Bauern weiter."
  },
  "4743a264f6cb": {
   "move": "b1c3",
   "parts": {
-   "why": "5.Sc3 deckt den Bauern e4 und entwickelt den Springer.",
-   "threat": "Sonst gewinnt Schwarz mit 5…Sxe4 einen Bauern."
+   "why": "5.Sc3! Der Springer f6 greift deinen Bauern e4 an – jetzt ist er gedeckt.",
+   "threat": "Sonst gewinnt Schwarz mit 5…Sxe4 einen Bauern.",
+   "caution": "5.e5 jagt den Springer nur: Nach 5…Sd5 steht er gut, und dein Vorteil ist viel kleiner."
   },
-  "mixup": "Steht der schwarze Springer auf c6 statt auf b8 und der schwarze Bauer auf e7 statt auf e6, ist 5.d5 richtig.",
+  "mixup": "Nach 4…d5 spielst du stattdessen 5.e5.",
   "tip": "Greift der Springer f6 e4 an, deck ihn mit Sc3 – so entwickelst du gleich mit."
  },
  "c08390795bd7": {
   "move": "g1f3",
   "parts": {
-   "why": "6.Sf3 deckt den Bauern d4 und entwickelt den Springer.",
-   "threat": "Sonst gewinnt Schwarz mit 6…Dxd4 einen Bauern."
+   "why": "6.Sf3! Erst deckst du d4, danach greifst du die Dame mit Sc3 an.",
+   "threat": "Sonst gewinnt Schwarz mit 6…Dxd4 einen Bauern.",
+   "caution": "6.Sc3? greift die Dame an, aber 6…Dxd4 nimmt einfach deinen Bauern.",
+   "gain": "Nach 6…e5 greift 7.Sc3 die Dame d5 an."
   },
-  "mixup": "Steht dein Springer auf f3 statt auf g1 und der schwarze Springer auf f6 statt auf g8, ist 7.Sc3 richtig.",
   "tip": "Steht d4 unter Druck, deck ihn mit dem Springer f3 – er entwickelt sich dabei."
  },
  "0a2a3cfff8e0": {
   "move": "e4d5",
   "parts": {
-   "why": "6.exd5 schlägt den Bauern d5 und greift den Springer c6 an.",
-   "gain": "Nach 6…Sxd5 zielt 7.Dh5 auf den schwachen Punkt f7."
+   "why": "6.exd5! Der Bauer d5 greift Läufer c4 und Bauer e4 an – also weg mit ihm.",
+   "gain": "Nach 6…Sxd5 zielt 7.Dh5 auf den schwachen Punkt f7.",
+   "caution": "6.Lxd5? Nach 6…Sxd5 7.exd5 Dxg5 fehlt dir eine Figur."
   },
   "tip": "Greift d5 deinen Bauern e4 an, tausch ihn: Die Mitte wird offen, du entwickelst schnell."
  },
  "3f293c27bd26": {
   "move": "b1c3",
   "parts": {
-   "why": "7.Sc3 stellt sich dem Schach in den Weg und entwickelt den Springer.",
+   "why": "7.Sc3! Der Springer blockt das Schach, und dein Bauer b2 deckt ihn.",
    "gain": "Nach 7…Sge7 macht 8.Ld3 den Weg für die kurze Rochade frei."
   },
   "tip": "Gegen Lb4+ stell den Springer nach c3: Er blockt und entwickelt sich zugleich."
@@ -311,40 +322,45 @@
  "537017b45b95": {
   "move": "f1d3",
   "parts": {
-   "why": "7.Ld3 deckt den Bauern e4 und entwickelt den Läufer.",
-   "threat": "Sonst gewinnt Schwarz mit 7…Sxe4 einen Bauern."
+   "why": "7.Ld3! Dein Springer c3 ist gefesselt und deckt e4 nicht mehr – das macht jetzt der Läufer.",
+   "threat": "Sonst gewinnt Schwarz mit 7…Sxe4 einen Bauern.",
+   "caution": "7.e5? Dann greift 7…Se4 deinen gefesselten Springer c3 noch einmal an, dein Vorteil ist weg."
   },
-  "tip": "Ein gefesselter Springer c3 kann auf e4 nicht zurückschlagen – deck e4 mit Ld3."
+  "tip": "Ein gefesselter Springer deckt nichts: Stell eine andere Figur als Schutz daneben."
  },
  "660d6557473d": {
   "move": "b1c3",
   "parts": {
-   "why": "7.Sc3 greift die Dame d5 an und deckt den Bauern a2.",
-   "gain": "Nach 7…Dd8 greift 8.d5 den Springer c6 an."
+   "why": "7.Sc3! Die Dame muss ziehen – und als Nächstes jagt dein Bauer mit d5 den Springer c6.",
+   "gain": "Nach 7…Dd8 greift 8.d5 den Springer c6 an.",
+   "caution": "7.Le2 ist zu ruhig: Nach 7…e6 steht Schwarz sicher, und dein Vorteil ist weg."
   },
-  "mixup": "Steht dein Springer auf g1 statt auf f3 und der schwarze Springer auf g8 statt auf f6, ist 6.Sf3 richtig, nicht 6.Sc3.",
+  "mixup": "Nach 6…Lg4 spielst du stattdessen 7.Le2.",
   "tip": "Steht die Dame früh auf d5, greif sie mit dem Springer c3 an: Das bringt Zeit."
  },
  "a20df94b5137": {
   "move": "d1h5",
   "parts": {
    "why": "7.Dh5! Dame und Springer g5 greifen f7 an, und dort verteidigt nur der König.",
-   "gain": "Nach 7…g6 zielt 8.Df3 auf den schwachen Punkt f7."
+   "gain": "Nach 7…g6 greift 8.Df3 den Punkt f7 und den Springer d5 zugleich an.",
+   "caution": "7.Lxd5? Nach 7…Dxd5 greift die Dame den Bauern g2 an, und Schwarz steht klar besser."
   },
-  "tip": "Springer g5 und Dame h5 greifen f7 an – dort verteidigt nur der König."
+  "tip": "Am Anfang deckt nur der König f7: Greif dort mit zwei Figuren zugleich an."
  },
  "21f1df367edc": {
   "move": "h5f3",
   "parts": {
-   "why": "8.Df3 zielt auf den schwachen Punkt f7 und erhöht den Druck auf d5.",
-   "threat": "Sonst gewinnt Schwarz mit 8…gxh5 deine Dame."
+   "why": "8.Df3! Die Dame weicht aus und droht Matt auf f7, außerdem greift sie d5 an.",
+   "threat": "Sonst gewinnt Schwarz mit 8…gxh5 deine Dame.",
+   "caution": "8.Dh4? Dort droht die Dame nichts: Nach 8…Lf5 steht Schwarz klar besser."
   },
-  "tip": "Die Dame f3 greift f7 und den Springer d5 zugleich an."
+  "tip": "Wird deine Dame angegriffen, such ein Feld, auf dem sie gleich wieder etwas droht."
  },
  "63581836ae8a": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 3…Sf6 antwortest du mit 4.Ld3, das den Bauern e4 deckt und den Läufer entwickelt."
+   "why": "4.Ld3 deckt deinen Bauern e4. Der Springer kann nicht helfen, auf c3 steht dein Bauer.",
+   "caution": "4.e5? Nach 4…dxe5 5.dxe5 Dxd1+ 6.Kxd1 Sg4 hängen f2 und e5, und Schwarz steht besser."
   },
   "mixup": "Nach 3…cxd4 spielst du dagegen 4.cxd4.",
   "tip": "Wird e4 angegriffen, deck ihn mit dem Läufer d3 – er entwickelt sich gleich mit."
@@ -352,15 +368,16 @@
  "d5ca8755fe0c": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 3…Sc6 antwortest du mit 4.Le3, das den Bauern d4 deckt und den Läufer entwickelt."
+   "why": "4.Le3 deckt d4 ein drittes Mal, denn Bauer c5 und Springer c6 greifen ihn zusammen an.",
+   "gain": "Nach 4…cxd4 schlägst du mit 5.cxd4 zurück."
   },
   "mixup": "Nach 3…cxd4 spielst du dagegen 4.cxd4.",
-  "tip": "Der Läufer e3 hält d4 zusätzlich – so hält der Bauer dem Druck stand."
+  "tip": "Zähl nach: Wie oft ist dein Bauer angegriffen, wie oft ist er gedeckt?"
  },
  "4c9573a41afe": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 3…a6 antwortest du mit 4.Sf3, das den Bauern d4 deckt und den Springer entwickelt."
+   "why": "4.Sf3 deckt d4, bevor Schwarz den Bauern mit Sc6 noch einmal angreift."
   },
   "mixup": "Nach 3…cxd4 spielst du dagegen 4.cxd4.",
   "tip": "Steht d4 unter Druck, deck ihn mit dem Springer f3 – er entwickelt sich dabei."
@@ -368,7 +385,8 @@
  "73f2adf3bcf5": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 3…d6 antwortest du mit 4.Lc4: Der Läufer entwickelt sich und zielt auf den schwachen Punkt f7."
+   "why": "4.Lc4! Der Läufer zielt auf f7, und dein Springer kann dort später mit Sg5 helfen.",
+   "caution": "4.Le2 ist zu brav: Der Läufer zielt auf nichts, und nach 4…Sf6 ist dein Vorteil weg."
   },
   "mixup": "Den Zug 4.Lc4 spielst du auch nach 3…Sc6.",
   "tip": "Der Läufer c4 zielt auf f7, den schwächsten Punkt bei Schwarz."
@@ -376,24 +394,26 @@
  "a0f725f3580d": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…Sf6 antwortest du mit 5.f3, das den Bauern e4 deckt und dem Springer f6 das Feld g4 nimmt."
+   "why": "5.f3 deckt e4 und nimmt dem Springer f6 das Feld g4 – dort würde er deinen Läufer e3 jagen."
   },
   "mixup": "Nach 4…cxd4 spielst du dagegen 5.cxd4.",
-  "tip": "Der Bauer f3 hält e4 und nimmt dem Springer das Feld g4."
+  "tip": "Steht dein Läufer auf e3, achte auf einen Springerzug nach g4."
  },
  "47b59e40f9c8": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…cxd4 schlägst du mit 5.cxd4 zurück, sonst fehlt dir ein Bauer.",
-   "gain": "Dabei besetzt du das Zentrum."
+   "why": "5.cxd4! Der Bauer d4 greift deinen Läufer e3 an – nimm ihn mit dem Bauern.",
+   "gain": "Jetzt stehen deine Bauern d4 und e4 nebeneinander in der Mitte.",
+   "caution": "5.Lxd4? Dann jagt 5…e5 deinen Läufer weg, und dein Vorteil ist weg."
   },
   "mixup": "Nach 4…Sf6 spielst du dagegen 5.f3.",
-  "tip": "Schlag mit dem c-Bauern zurück: Dann stehen d4 und e4 nebeneinander."
+  "tip": "Schlag mit dem Bauern zurück: Eine Figur in der Mitte wird leicht verjagt."
  },
  "d64884f6572a": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…a6 antwortest du mit 5.Sc3, das den Springer entwickelt und den Bauern e4 zusätzlich deckt."
+   "why": "5.Sc3 deckt e4, bevor Schwarz den Bauern mit Sf6 angreift.",
+   "caution": "5.e5? Nach 5…dxe5 6.dxe5 Dxd1+ darfst du nicht mehr rochieren, und Schwarz steht besser."
   },
   "mixup": "Nach 4…Sc6 spielst du dagegen 5.Sf3.",
   "tip": "Bring den Springer nach c3: Er entwickelt sich und hält e4 fest."
@@ -401,16 +421,16 @@
  "a26ee405410b": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 3…b6 antwortest du mit 4.dxc5 und tauschst auf c5 ab.",
-   "gain": "Nach 4…bxc5 greift 5.Dd5 den Turm a8 an."
+   "why": "4.dxc5! Der Zug b6 hat die Diagonale nach a8 geöffnet, und das nutzt du aus.",
+   "gain": "Nach 4…bxc5 greift 5.Dd5 den Turm a8 und f7 zugleich an."
   },
   "mixup": "Nach 3…cxd4 spielst du dagegen 4.cxd4.",
-  "tip": "Schlag auf c5: Danach ist die d-Linie für deine Dame frei."
+  "tip": "Hat Schwarz b6 gespielt, ist die Diagonale nach a8 schwach."
  },
  "04f9695ca812": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…Lb4+ antwortest du mit 5.Sc3, das sich dem Schach in den Weg stellt und den Springer entwickelt."
+   "why": "5.Sc3! Der Springer blockt das Schach, und dein Bauer b2 deckt ihn."
   },
   "mixup": "Nach 4…d5 spielst du dagegen 5.e5.",
   "tip": "Gegen Lb4+ stell den Springer nach c3: Er blockt und entwickelt sich zugleich."
@@ -418,7 +438,8 @@
  "9b049a0b3c25": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…Sf6 antwortest du mit 5.Sc3, das den Bauern e4 deckt und den Springer entwickelt."
+   "why": "5.Sc3! Der Springer f6 greift deinen Bauern e4 an – jetzt ist er gedeckt.",
+   "caution": "5.e5 jagt den Springer nur: Nach 5…Sd5 steht er gut, und dein Vorteil ist viel kleiner."
   },
   "mixup": "Nach 4…d5 spielst du dagegen 5.e5.",
   "tip": "Greift der Springer f6 e4 an, deck ihn mit Sc3 – so entwickelst du gleich mit."
@@ -426,8 +447,9 @@
  "b380e718c672": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 3…Sf6 antwortest du mit 4.e5, das den Springer f6 angreift und den Bauern in Sicherheit bringt.",
-   "gain": "Nach 4…Sd5 deckt 5.Sf3 den Bauern d4."
+   "why": "4.e5! Dein Bauer e4 war angegriffen – jetzt jagt er selbst den Springer f6 weg.",
+   "gain": "Nach 4…Sd5 deckt 5.Sf3 den Bauern d4.",
+   "caution": "4.d5? Dann holt 4…Sxe4 deinen Bauern, denn e4 ist ungedeckt."
   },
   "mixup": "Nach 3…cxd4 spielst du dagegen 4.cxd4.",
   "tip": "Schieb e4–e5 vor: Der Springer f6 wird angegriffen, und du gewinnst Platz."
@@ -435,7 +457,8 @@
  "24c950140214": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…Sc6 antwortest du mit 5.Sf3, das den Bauern d4 deckt und den Springer entwickelt."
+   "why": "5.Sf3 deckt d4 ein drittes Mal: Bauer c5, Springer c6 und Dame d5 greifen ihn an.",
+   "caution": "5.c4? greift die Dame an, aber 5…Dxd4 nimmt einfach deinen Bauern."
   },
   "mixup": "Nach 4…cxd4 spielst du dagegen 5.cxd4.",
   "tip": "Steht d4 unter Druck, deck ihn mit dem Springer f3 – er entwickelt sich dabei."
@@ -443,7 +466,8 @@
  "e57030fa8e3a": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…Sf6 antwortest du mit 5.Sf3, das den Bauern d4 deckt und den Springer entwickelt."
+   "why": "5.Sf3 deckt d4 noch einmal, denn Bauer c5 und Dame d5 greifen ihn zusammen an.",
+   "caution": "5.c4? greift die Dame an, aber 5…Dxd4 nimmt einfach deinen Bauern."
   },
   "mixup": "Nach 4…cxd4 spielst du dagegen 5.cxd4.",
   "tip": "Steht d4 unter Druck, deck ihn mit dem Springer f3 – er entwickelt sich dabei."
@@ -451,15 +475,17 @@
  "d71242b98a03": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…d6 antwortest du mit 5.d4, das den Druck auf e5 erhöht und das Zentrum besetzt."
+   "why": "5.d4! Genau dafür steht dein Bauer auf c3: Du greifst e5 an und öffnest die Mitte.",
+   "caution": "5.Sg5? Hier nimmt 5…Dxg5 einfach den Springer, denn kein Springer steht auf f6 im Weg."
   },
   "mixup": "Nach 4…Sf6 spielst du dagegen 5.Sg5.",
-  "tip": "Dafür hast du c3 gespielt: Jetzt kommt d4 und greift den Bauern e5 an."
+  "tip": "Bereite d4 mit c3 vor: Dann schlägst du in der Mitte mit dem Bauern zurück."
  },
  "0b1c1870cff2": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 5…Lb4+ antwortest du mit 6.Sc3, das sich dem Schach in den Weg stellt und den Springer entwickelt."
+   "why": "6.Sc3! Der Springer blockt das Schach, und dein Bauer b2 deckt ihn.",
+   "caution": "6.Ld2 tauscht nur die Läufer: Nach 6…Lxd2+ ist dein Vorteil viel kleiner."
   },
   "mixup": "Nach 5…d5 spielst du dagegen 6.e5.",
   "tip": "Gegen Lb4+ stell den Springer nach c3: Er blockt und entwickelt sich zugleich."
@@ -467,7 +493,7 @@
  "21cd2415c603": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 5…d6 antwortest du mit 6.Sc3, das den Springer entwickelt und den Bauern e4 zusätzlich deckt."
+   "why": "6.Sc3 deckt e4, bevor Schwarz den Bauern mit Sf6 angreift."
   },
   "mixup": "Nach 5…d5 spielst du dagegen 6.e5.",
   "tip": "Bring den Springer nach c3: Er entwickelt sich und hält e4 fest."
@@ -475,7 +501,8 @@
  "31d420c0ca84": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 5…Sf6 antwortest du mit 6.Sc3, das den Bauern e4 deckt und den Springer entwickelt."
+   "why": "6.Sc3 deckt deinen Bauern e4, den der Springer f6 gerade angreift.",
+   "caution": "6.Lb5? Nach 6…Da5+ 7.Sc3 Sxe4 verlierst du den Bauern e4."
   },
   "mixup": "Nach 5…Lg4 spielst du dagegen 6.d5.",
   "tip": "Greift der Springer f6 e4 an, deck ihn mit Sc3 – so entwickelst du gleich mit."
@@ -483,7 +510,7 @@
  "b4459678db98": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 5…e6 antwortest du mit 6.Sc3, das den Springer entwickelt und den Bauern e4 zusätzlich deckt."
+   "why": "6.Sc3 deckt e4, bevor Schwarz den Bauern mit Sf6 angreift."
   },
   "mixup": "Nach 5…Lg4 spielst du dagegen 6.d5.",
   "tip": "Bring den Springer nach c3: Er entwickelt sich und hält e4 fest."
@@ -491,7 +518,9 @@
  "ad0f21cf1a96": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 5…Lg4 antwortest du mit 6.d5, das den Springer c6 angreift und das Zentrum besetzt."
+   "why": "6.d5! Jag den Springer c6 weg: Der Läufer steht auf g4 und deckt b7 nicht mehr.",
+   "caution": "6.Lb5? Nach 6…a6 tauschst du nur, und dein Vorteil ist viel kleiner.",
+   "gain": "Nach 6…Sb8 greift 7.Db3 den ungedeckten Bauern b7 an."
   },
   "mixup": "Nach 5…e6 spielst du dagegen 6.Sc3.",
   "tip": "Kein Bauer kann d5 schlagen? Dann jag den Springer c6 mit d4–d5 weg."
@@ -499,7 +528,7 @@
  "841bf9595365": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 5…Sc6 antwortest du mit 6.Sf3, das den Bauern d4 deckt und den Springer entwickelt."
+   "why": "6.Sf3 deckt deinen Bauern d4, den der Springer c6 gerade angreift."
   },
   "mixup": "Den Zug 6.Sf3 spielst du auch nach 5…a6.",
   "tip": "Steht d4 unter Druck, deck ihn mit dem Springer f3 – er entwickelt sich dabei."
@@ -507,7 +536,8 @@
  "02cc5f60a852": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 5…a6 antwortest du mit 6.Sf3, das den Springer entwickelt und den Bauern d4 zusätzlich deckt."
+   "why": "6.Sf3 deckt d4, bevor Schwarz mit Sc6 angreift, und macht den Weg zur Rochade frei.",
+   "caution": "6.e5? Nach 6…dxe5 7.dxe5 Dxd1+ sind die Damen getauscht, und dein Vorteil ist weg."
   },
   "mixup": "Den Zug 6.Sf3 spielst du auch nach 5…Sc6.",
   "tip": "Entwickle den Springer nach f3: Er deckt d4, bevor Schwarz dagegen drückt."
@@ -515,7 +545,8 @@
  "df1c43ba665c": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 5…Sf6 antwortest du mit 6.Sc3, das den Bauern e4 deckt und den Springer entwickelt."
+   "why": "6.Sc3 deckt deinen Bauern e4, den der Springer f6 gerade angreift.",
+   "caution": "6.Lb5? Nach 6…Da5+ 7.Sc3 Sxe4 verlierst du den Bauern e4."
   },
   "mixup": "Nach 5…Lg4 spielst du dagegen 6.d5.",
   "tip": "Greift der Springer f6 e4 an, deck ihn mit Sc3 – so entwickelst du gleich mit."
@@ -523,7 +554,7 @@
  "28d50e6a12ca": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 5…e6 antwortest du mit 6.Sc3, das den Springer entwickelt und den Bauern e4 zusätzlich deckt."
+   "why": "6.Sc3 deckt e4, bevor Schwarz den Bauern mit Sf6 angreift."
   },
   "mixup": "Nach 5…Lg4 spielst du dagegen 6.d5.",
   "tip": "Bring den Springer nach c3: Er entwickelt sich und hält e4 fest."
@@ -531,7 +562,9 @@
  "2ad97d1b38ea": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 5…Lg4 antwortest du mit 6.d5, das den Springer c6 angreift und das Zentrum besetzt."
+   "why": "6.d5! Jag den Springer c6 weg: Der Läufer steht auf g4 und deckt b7 nicht mehr.",
+   "caution": "6.Lb5? Nach 6…a6 tauschst du nur, und dein Vorteil ist viel kleiner.",
+   "gain": "Nach 6…Sb8 greift 7.Db3 den ungedeckten Bauern b7 an."
   },
   "mixup": "Nach 5…e6 spielst du dagegen 6.Sc3.",
   "tip": "Kein Bauer kann d5 schlagen? Dann jag den Springer c6 mit d4–d5 weg."
@@ -539,8 +572,9 @@
  "56fa6149173b": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…e6 antwortest du mit 5.Sc3, das den Springer entwickelt und den Bauern e4 zusätzlich deckt.",
-   "gain": "Nach 5…Sf6 deckt 6.Sf3 den Bauern d4 zusätzlich."
+   "why": "5.Sc3 deckt e4, bevor Schwarz den Bauern mit Sf6 angreift.",
+   "gain": "Nach 5…Sf6 deckt 6.Sf3 den Bauern d4 zusätzlich.",
+   "caution": "5.e5? Nach 5…dxe5 6.dxe5 Dxd1+ darfst du nicht mehr rochieren, und dein Vorteil ist weg."
   },
   "mixup": "Nach 4…Sc6 spielst du dagegen 5.Sf3.",
   "tip": "Bring den Springer nach c3: Er entwickelt sich und hält e4 fest."
@@ -548,8 +582,9 @@
  "681615da8350": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…g6 antwortest du mit 5.Sc3, das den Springer entwickelt und den Bauern e4 zusätzlich deckt.",
-   "gain": "Nach 5…Lg7 deckt 6.Sf3 den Bauern d4."
+   "why": "5.Sc3 deckt e4, bevor Schwarz den Bauern mit Sf6 angreift.",
+   "gain": "Nach 5…Lg7 deckt 6.Sf3 den Bauern d4.",
+   "caution": "5.e5? Nach 5…dxe5 6.dxe5 Dxd1+ darfst du nicht mehr rochieren, und Schwarz steht besser."
   },
   "mixup": "Nach 4…Sc6 spielst du dagegen 5.Sf3.",
   "tip": "Bring den Springer nach c3: Er entwickelt sich und hält e4 fest."
@@ -557,8 +592,9 @@
  "54f40d734d09": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…d5 antwortest du mit 5.e5, das den Bauern in Sicherheit bringt und das Zentrum besetzt.",
-   "gain": "Nach 5…Sc6 deckt 6.Sf3 die Bauern d4 und e5."
+   "why": "5.e5! Dein angegriffener Bauer geht vorbei und nimmt dem Springer g8 das Feld f6.",
+   "gain": "Nach 5…Sc6 deckt 6.Sf3 die Bauern d4 und e5.",
+   "caution": "5.Sc3? Nach 5…dxe4 6.Sxe4 steht dein Bauer d4 allein, und dein Vorteil ist weg."
   },
   "mixup": "Nach 4…Lb4+ spielst du dagegen 5.Sc3.",
   "tip": "Greift d5 deinen Bauern e4 an, geh mit e5 vorbei: So gewinnst du Platz."
@@ -566,7 +602,7 @@
  "9e74b2885a14": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 3…d5 antwortest du mit 4.exd5, das den Bauern d5 schlägt und das Zentrum besetzt.",
+   "why": "4.exd5 tauscht deinen angegriffenen Bauern e4 und öffnet dir die e-Linie.",
    "gain": "Nach 4…exd5 deckt 5.Sf3 den Bauern d4."
   },
   "mixup": "Nach 3…cxd4 spielst du dagegen 4.cxd4.",
@@ -584,8 +620,9 @@
  "fc5e3590eed4": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 5…Sf6 antwortest du mit 6.Sc3, das den Bauern e4 deckt und den Springer entwickelt.",
-   "gain": "Nach 6…Lb4 deckt 7.Ld3 den Bauern e4."
+   "why": "6.Sc3 deckt deinen Bauern e4, den der Springer f6 gerade angreift.",
+   "gain": "Nach 6…Lb4 deckt 7.Ld3 den Bauern e4.",
+   "caution": "6.Lg5? Dann greift 6…Da5+ König e1 und Läufer g5 zugleich an, und dein Vorteil ist weg."
   },
   "mixup": "Nach 5…d5 spielst du dagegen 6.e5.",
   "tip": "Greift der Springer f6 e4 an, deck ihn mit Sc3 – so entwickelst du gleich mit."
@@ -593,7 +630,8 @@
  "c7098e32b6c4": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 6…Sf6 antwortest du mit 7.Sc3, das die Dame d5 angreift und den Bauern a2 deckt."
+   "why": "7.Sc3! Die Dame muss ziehen – und als Nächstes jagt dein Bauer mit d5 den Springer c6.",
+   "caution": "7.Le2 ist zu ruhig: Nach 7…e6 steht Schwarz sicher, und dein Vorteil ist weg."
   },
   "mixup": "Nach 6…Lg4 spielst du dagegen 7.Le2.",
   "tip": "Steht die Dame früh auf d5, greif sie mit dem Springer c3 an: Das bringt Zeit."
@@ -601,8 +639,9 @@
  "7850c5d53b77": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…e5 antwortest du mit 5.Sf3, das den Druck auf e5 erhöht und den Bauern d4 deckt.",
-   "gain": "Nach 5…exd4 schlägt 6.Sxd4 zurück."
+   "why": "5.Sf3 greift den Bauern e5 an und deckt zugleich deinen Bauern d4.",
+   "gain": "Nach 5…exd4 schlägt 6.Sxd4 zurück.",
+   "caution": "5.Sc3? Dann schlägt 5…exd4 deinen Bauern und greift den Springer c3 an."
   },
   "mixup": "Nach 4…d5 spielst du dagegen 5.exd5.",
   "tip": "Greif den Bauern e5 mit einer Figur an, die dabei ins Spiel kommt."
@@ -610,8 +649,8 @@
  "3a28f2d4a84c": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 6…Sxf3+ schlägst du mit 7.Dxf3 zurück, sonst fehlt dir eine Figur.",
-   "gain": "Die Dame zielt dann auf den schwachen Punkt f7."
+   "why": "7.Dxf3 holt die Figur zurück, und die Dame zielt gleich auf f7.",
+   "caution": "7.gxf3? zerreißt deine Bauern am Königsflügel, und dein Vorteil ist weg."
   },
   "mixup": "Nach 6…d6 spielst du dagegen 7.Sxe5.",
   "tip": "Nach Sxf3+ schlag mit der Dame zurück: Sie steht danach aktiv auf f3."
@@ -619,8 +658,9 @@
  "987f5652a12f": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 5…Sce7 antwortest du mit 6.d6, das den Springer e7 angreift.",
-   "gain": "Nach 6…Sc6 gibt 7.De2+ Schach."
+   "why": "6.d6! Weicht der Springer, kommt 7.De2+ – und dein Bauer d6 schlägt alles, was auf e7 blockt.",
+   "gain": "Nach 6…Sc6 7.De2+ gewinnst du eine Figur.",
+   "caution": "6.c4? Nach 6…d6 steht der Springer e7 sicher, und dein Vorteil ist viel kleiner."
   },
   "mixup": "Nach 5…Se5 spielst du dagegen 6.Sf3.",
   "tip": "Weicht der Springer nach e7, stoß nach d6: Der Bauer greift ihn an und engt Schwarz ein."
@@ -628,8 +668,9 @@
  "214df8a7485a": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 5…e6 antwortest du mit 6.Sf3, das den Springer entwickelt und den Bauern d4 zusätzlich deckt.",
-   "gain": "Nach 6…Le7 deckt 7.Ld3 den Bauern e4."
+   "why": "6.Sf3 deckt d4, bevor Schwarz mit Sc6 angreift, und macht den Weg zur Rochade frei.",
+   "gain": "Nach 6…Le7 deckt 7.Ld3 den Bauern e4.",
+   "caution": "6.e5? Nach 6…dxe5 7.dxe5 Dxd1+ sind die Damen getauscht, und dein Vorteil ist weg."
   },
   "mixup": "Den Zug 6.Sf3 spielst du auch nach 5…a6.",
   "tip": "Entwickle den Springer nach f3: Er deckt d4, bevor Schwarz dagegen drückt."
@@ -637,7 +678,7 @@
  "cad791a78d46": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…cxd4 schlägst du mit 5.cxd4 zurück, sonst fehlt dir ein Bauer.",
+   "why": "5.cxd4 holt den Bauern zurück, und das Feld c3 wird frei für deinen Springer.",
    "gain": "Nach 5…Sc6 deckt 6.Sf3 den Bauern d4."
   },
   "mixup": "Nach 4…Sc6 spielst du dagegen 5.Sf3.",
@@ -646,7 +687,7 @@
  "babf44d485d8": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 6…Lb4+ antwortest du mit 7.Sc3, das sich dem Schach in den Weg stellt und den Springer entwickelt.",
+   "why": "7.Sc3! Der Springer blockt das Schach, und dein Bauer b2 deckt ihn.",
    "gain": "Nach 7…Sge7 macht 8.Ld3 den Weg für die kurze Rochade frei."
   },
   "mixup": "Nach 6…Sge7 spielst du dagegen 7.Sa3.",
@@ -655,8 +696,8 @@
  "11c99d54abb6": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…Sf6 antwortest du mit 5.d5, das den Springer c6 angreift und das Zentrum besetzt.",
-   "gain": "Nach 5…Se5 greift 6.f4 den Springer e5 an."
+   "why": "5.d5! Der Springer c6 muss weg – und springt er nach e5, jagt ihn 6.f4 gleich weiter.",
+   "caution": "5.e5? Nach 5…Sd5 steht der Springer stark in der Mitte, und dein Vorteil ist weg."
   },
   "mixup": "Nach 4…e6 spielst du dagegen 5.Sf3.",
   "tip": "Kein Bauer kann d5 schlagen? Dann jag den Springer c6 mit d4–d5 weg."
@@ -664,8 +705,9 @@
  "9b44b04b30d7": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 4…Sf6 antwortest du mit 5.Sg5, das auf f7 zielt und den Bauern e4 zusätzlich deckt.",
-   "gain": "Nach 5…d5 schlägt 6.exd5 den Bauern d5."
+   "why": "5.Sg5! Springer und Läufer c4 greifen zusammen f7 an – dort deckt nur der König.",
+   "gain": "Nach 5…d5 schlägt 6.exd5 den Bauern d5.",
+   "caution": "5.0-0? Dann schlägt 5…Sxe4 deinen Bauern, und dein Vorteil ist weg."
   },
   "mixup": "Nach 4…d6 spielst du dagegen 5.d4.",
   "tip": "Springer g5 und Läufer c4 greifen zusammen den Punkt f7 an."
@@ -673,8 +715,9 @@
  "71649e821f8a": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 6…Da5+ antwortest du mit 7.Ld2, das sich dem Schach in den Weg stellt und die Dame a5 angreift.",
-   "gain": "Nach 7…Db6 schlägt 8.fxe5 den Springer e5."
+   "why": "7.Ld2! wehrt das Schach ab und greift die Dame an – der Springer e5 bleibt angegriffen.",
+   "gain": "Nach 7…Db6 schlägt 8.fxe5 den Springer e5.",
+   "caution": "7.Dd2? Nach 7…Dxd2+ 8.Lxd2 Sg4 entkommt der Springer, dein Vorteil ist viel kleiner."
   },
   "mixup": "Nach 6…Lg7 spielst du dagegen 7.fxe5.",
   "tip": "Blocke das Schach mit dem Läufer d2: Er greift dabei die Dame a5 an."
@@ -682,8 +725,9 @@
  "7527b3093ad8": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 6…Lg7 schlägst du mit 7.fxe5 den Springer e5 und öffnest dem Läufer c1 den Weg.",
-   "gain": "Nach 7…Lxe5 greift 8.Sf3 den Läufer e5 an."
+   "why": "7.fxe5! Der Läufer g7 deckt den Springer, aber du bekommst eine Figur für einen Bauern.",
+   "gain": "Nach 7…Lxe5 greift 8.Sf3 gleich den Läufer e5 an.",
+   "caution": "7.Sf3? Dann rettet sich der Springer mit 7…Sxf3+, und dein Vorteil ist weg."
   },
   "mixup": "Nach 6…Da5+ spielst du dagegen 7.Ld2.",
   "tip": "Nimm den Springer e5: Eine ganze Figur ist mehr wert als ein Bauer."
@@ -691,7 +735,7 @@
  "2bd8529c29aa": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 5…g6 antwortest du mit 6.Sf3, das den Springer entwickelt und den Bauern d4 zusätzlich deckt.",
+   "why": "6.Sf3 deckt d4 noch einmal, bevor der schwarze Läufer von g7 aus dorthin zielt.",
    "gain": "Nach 6…Lg7 macht 7.Le2 den Weg für die kurze Rochade frei."
   },
   "mixup": "Den Zug 6.Sf3 spielst du auch nach 5…a6.",
@@ -700,8 +744,9 @@
  "e73b6574c069": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 6…Lg4 antwortest du mit 7.Le2, das den Springer f3 deckt und den Läufer entwickelt.",
-   "gain": "Nach 7…Lxf3 schlägt 8.Lxf3 zurück."
+   "why": "7.Le2! Schlägt Schwarz auf f3, nimmt dein Läufer zurück und greift die Dame d5 an.",
+   "gain": "Nach 7…Lxf3 8.Lxf3 Dxd4? gewinnt 9.Lxc6+ die Dame.",
+   "caution": "7.Ld3? Nach 7…Lxf3 8.gxf3 sind deine Bauern zerrissen, und dein Vorteil ist weg."
   },
   "mixup": "Nach 6…Sf6 spielst du dagegen 7.Sc3.",
   "tip": "Fesselt Lg4 deinen Springer an die Dame, löse die Fessel mit Le2."
@@ -709,8 +754,9 @@
  "b0ff01a7b7ee": {
   "move": "e2e4",
   "parts": {
-   "why": "Auf 6…d6 antwortest du mit 7.Sxe5 und tauschst auf e5 ab.",
-   "gain": "Nach 7…dxe5 macht 8.Lb5+ den Weg für die kurze Rochade frei."
+   "why": "7.Sxe5! Nach 7…dxe5 hat dein Bauer d5 freie Bahn: Kein schwarzer Bauer kann ihn noch aufhalten.",
+   "gain": "Nach 7…dxe5 macht 8.Lb5+ den Weg für die kurze Rochade frei.",
+   "caution": "7.c4 versperrt deinem Läufer f1 den Weg nach b5, und dein Vorteil ist kleiner."
   },
   "mixup": "Nach 6…Sxf3+ spielst du dagegen 7.Dxf3.",
   "tip": "Tausch den Springer e5 ab, bevor er sich in der Mitte festsetzt."
@@ -718,26 +764,26 @@
  "59d640b0545b": {
   "move": "f2f4",
   "parts": {
-   "why": "6.f4 greift den Springer e5 an.",
-   "caution": "6.d6 sieht verlockend aus, doch nach 6…Sf6 ist dein Vorteil deutlich kleiner.",
-   "gain": "Unterm Strich gewinnst du eine Figur."
+   "why": "6.f4! Der Springer sitzt in der Falle: Jedes Feld, auf das er ziehen kann, ist gedeckt.",
+   "caution": "6.d6? Damit gibst du dem Springer das Feld c6 frei, und dein Vorteil ist viel kleiner.",
+   "gain": "Am Ende hast du eine Figur für einen Bauern."
   },
   "tip": "Greift ein Bauernzug den Springer an, gewinnst du Zeit und Platz."
  },
  "234524b4629e": {
   "move": "e4e5",
   "parts": {
-   "why": "7.e5 greift den Springer f6 an und bringt den Bauern in Sicherheit.",
+   "why": "7.e5! Jag auch den zweiten Springer: Dein Bauer e5 greift f6 an und ist selbst in Sicherheit.",
    "threat": "Sonst gewinnt Schwarz mit 7…Sxe4 einen Bauern.",
-   "caution": "7.d6 sieht verlockend aus, doch nach 7…Sxe4! verlierst du zwei Bauern."
+   "caution": "7.d6? Dann holt 7…Sxe4! deinen Bauern e4 und greift auch noch d6 an."
   },
   "tip": "Jag auch den nächsten Springer: e4–e5 vertreibt ihn von f6."
  },
  "e7814138e55f": {
   "move": "f3c6",
   "parts": {
-   "why": "9.Lxc6+ tauscht auf c6 ab und bereitet 10.Dxd4 vor.",
-   "caution": "9.Sc3 sieht verlockend aus, doch nach 9…Dxd1+ steht Schwarz besser.",
+   "why": "9.Lxc6+! Nur der Springer c6 deckt die Dame d4. Schlag ihn mit Schach, dann fällt sie.",
+   "caution": "9.Sc3? Dann tauscht 9…Dxd1+ die Damen, und dir fehlt ein Bauer.",
    "gain": "Unterm Strich gewinnst du die Dame."
   },
   "tip": "Erst den Deckungsspringer mit Schach schlagen, dann die Dame nehmen."
@@ -745,53 +791,56 @@
  "cc49dfcfdeb7": {
   "move": "d4d5",
   "parts": {
-   "why": "5.d5 greift den Springer c6 an und besetzt das Zentrum.",
-   "gain": "Nach 5…Sb8 greift 6.Dd4 den Turm h8 an."
+   "why": "5.d5! Der Springer c6 muss schon wieder ziehen, und Schwarz kommt nicht zum Entwickeln.",
+   "gain": "Nach 5…Sb8 greift 6.Dd4 den Turm h8 an.",
+   "caution": "5.Sf3? Nach 5…Lg7 darf der Springer c6 bleiben, und dein Vorteil ist viel kleiner."
   },
-  "mixup": "Steht dein Bauer auf d5 statt auf d4 und der schwarze Springer auf e5 statt auf c6, ist 6.f4 richtig.",
+  "mixup": "Nach 4…d5 spielst du stattdessen 5.exd5.",
   "tip": "Mit d4–d5 nimmst du Schwarz Platz und vertreibst den Springer c6."
  },
  "0ce91bc3b1c4": {
   "move": "d4d5",
   "parts": {
-   "why": "5.d5 greift den Springer c6 an und besetzt das Zentrum.",
-   "threat": "Sonst gewinnt Schwarz mit 5…Sxe4 einen Bauern."
+   "why": "5.d5! Der Springer c6 muss weg – und springt er nach e5, jagt ihn 6.f4 gleich weiter.",
+   "threat": "Sonst gewinnt Schwarz mit 5…Sxe4 einen Bauern.",
+   "caution": "5.Sc3? Nach 5…d5 steht Schwarz fest in der Mitte, und dein Vorteil ist weg."
   },
-  "mixup": "Steht dein Bauer auf d5 statt auf d4 und der schwarze Springer auf e5 statt auf c6, ist 6.f4 richtig.",
+  "mixup": "Nach 4…e6 spielst du stattdessen 5.Sf3.",
   "tip": "Mit d4–d5 nimmst du Schwarz Platz und vertreibst den Springer c6."
  },
  "d600740e9294": {
   "move": "d4c5",
   "parts": {
-   "why": "4.dxc5 tauscht auf c5 ab.",
-   "gain": "Nach 4…dxc5 entwickelt 5.Lb5+ den Läufer."
+   "why": "4.dxc5! Schlägt Schwarz mit 4…bxc5 zurück, greift 5.Dd5 den Turm a8 an.",
+   "gain": "Nach 4…dxc5 kommt dein Läufer mit 5.Lb5+ und Schach ins Spiel."
   },
   "tip": "Schlag auf c5: Danach ist die d-Linie für deine Dame frei."
  },
  "164fd0af7b74": {
   "move": "g1f3",
   "parts": {
-   "why": "3.Sf3 entwickelt den Springer und kontrolliert d4 und e5.",
-   "gain": "Nach 3…d5 bringt 4.e5 den Bauern in Sicherheit."
+   "why": "3.Sf3 bereitet d4 vor: Schlägt Schwarz dort, kannst du zurückschlagen.",
+   "gain": "Nach 3…d5 bringt 4.e5 den Bauern in Sicherheit.",
+   "caution": "3.d3 ist zu brav: Nach 3…Sf6 ist dein Vorteil weg."
   },
-  "mixup": "Steht der schwarze Springer auf c6 statt auf b8 und der schwarze Bauer auf g7 statt auf g6, ist 3.Ld3 richtig.",
+  "mixup": "Nach 2…Sf6 spielst du stattdessen 3.Ld3.",
   "tip": "Mit Sf3 bereitest du d4 vor: Der Springer hilft dort gleich mit."
  },
  "c7169a44822c": {
   "move": "g1f3",
   "parts": {
-   "why": "5.Sf3 deckt den Bauern d4 und entwickelt den Springer.",
+   "why": "5.Sf3 deckt deinen Bauern d4, den der Springer c6 angreift.",
    "gain": "Nach 5…Sf6 deckt 6.Sc3 den Bauern e4."
   },
-  "mixup": "Steht der schwarze Bauer auf d5 statt auf d6, ist 5.exd5 richtig, nicht 5.Sf3.",
+  "mixup": "Nach 4…d5 spielst du stattdessen 5.exd5.",
   "tip": "Steht d4 unter Druck, deck ihn mit dem Springer f3 – er entwickelt sich dabei."
  },
  "74bf042e9b4e": {
   "move": "f2f4",
   "parts": {
-   "why": "6.f4 greift den Springer e5 an.",
-   "caution": "6.Sf3 sieht verlockend aus, doch nach 6…Sxf3+ ist dein Vorteil weg.",
-   "gain": "Unterm Strich gewinnst du eine Figur."
+   "why": "6.f4! Der Springer sitzt in der Falle: Jedes Feld, auf das er ziehen kann, ist gedeckt.",
+   "caution": "6.Sf3? Dann tauscht 6…Sxf3+ den gefangenen Springer, und dein Vorteil ist fast weg.",
+   "gain": "Am Ende hast du eine Figur für einen Bauern."
   },
   "tip": "Greift ein Bauernzug den Springer an, gewinnst du Zeit und Platz."
  },
@@ -814,62 +863,66 @@
  "b3e33428a3d3": {
   "move": "f2f4",
   "parts": {
-   "why": "6.f4 greift den Springer e5 an.",
+   "why": "6.f4! Jag den Springer e5 weg – danach greift dein Bauer mit e5 auch den Springer f6 an.",
    "gain": "Nach 6…Seg4 deckt 7.Sc3 die Bauern e4 und d5."
   },
-  "mixup": "Steht dein Bauer auf d4 statt auf d5 und der schwarze Springer auf c6 statt auf e5, ist 5.d5 richtig, nicht 5.f4.",
   "tip": "Greift ein Bauernzug den Springer an, gewinnst du Zeit und Platz."
  },
  "c2aa3dbb6e00": {
   "move": "b1c3",
   "parts": {
-   "why": "6.Sc3 deckt den Bauern e4 und entwickelt den Springer.",
-   "threat": "Sonst gewinnt Schwarz mit 6…Sxe4 einen Bauern."
+   "why": "6.Sc3 deckt deinen Bauern e4, den der Springer f6 gerade angreift.",
+   "threat": "Sonst gewinnt Schwarz mit 6…Sxe4 einen Bauern.",
+   "caution": "6.Lg5? Dann greift 6…Da5+ König e1 und Läufer g5 zugleich an, und dein Vorteil ist weg."
   },
-  "mixup": "Steht dein Springer auf g1 statt auf f3 und der schwarze Bauer auf e7 statt auf e6, ist 5.d5 richtig, nicht 5.Sc3.",
+  "mixup": "Nach 5…d5 spielst du stattdessen 6.e5.",
   "tip": "Greift der Springer f6 e4 an, deck ihn mit Sc3 – so entwickelst du gleich mit."
  },
  "31098360695b": {
   "move": "b1c3",
   "parts": {
-   "why": "6.Sc3 stellt sich dem Schach in den Weg und entwickelt den Springer.",
-   "gain": "Nach 6…d5 besetzt 7.e5 das Zentrum."
+   "why": "6.Sc3! Der Springer blockt das Schach, und dein Bauer b2 deckt ihn.",
+   "gain": "Nach 6…d5 geht 7.e5 am Bauern vorbei und engt Schwarz ein.",
+   "caution": "6.Ld2 tauscht nur die Läufer: Nach 6…Lxd2+ ist dein Vorteil viel kleiner."
   },
   "tip": "Gegen Lb4+ stell den Springer nach c3: Er blockt und entwickelt sich zugleich."
  },
  "5a0833f7ac43": {
   "move": "g1f3",
   "parts": {
-   "why": "5.Sf3 deckt den Bauern d4 und entwickelt den Springer.",
-   "gain": "Nach 5…d5 bringt 6.e5 den Bauern in Sicherheit."
+   "why": "5.Sf3 deckt deinen Bauern d4, auf den der Läufer g7 zielt.",
+   "gain": "Nach 5…d5 bringt 6.e5 den Bauern in Sicherheit.",
+   "caution": "5.d5? Damit öffnest du dem Läufer g7 die lange Diagonale, und dein Vorteil ist fast weg."
   },
-  "mixup": "Steht der schwarze Springer auf c6 statt auf b8 und der schwarze Läufer auf f8 statt auf g7, ist 5.d5 richtig.",
+  "mixup": "Nach 4…Sc6 spielst du stattdessen 5.d5.",
   "tip": "Kommt der Läufer nach g7, steht d4 im Visier – deck ihn rechtzeitig mit Sf3."
  },
  "044fb2db9e5e": {
   "move": "e4d5",
   "parts": {
-   "why": "5.exd5 schlägt den Bauern d5 und besetzt das Zentrum.",
-   "gain": "Nach 5…Dxd5 deckt 6.Sf3 den Bauern d4."
+   "why": "5.exd5! Du tauschst deinen angegriffenen Bauern e4 und lockst die Dame früh heraus.",
+   "gain": "Nach 5…Dxd5 deckt 6.Sf3 den Bauern d4.",
+   "caution": "5.Sf3? Dann schlägt 5…dxe4 deinen Bauern und greift den Springer f3 an."
   },
-  "mixup": "Steht der schwarze Bauer auf d6 statt auf d5, ist 5.Sf3 richtig.",
+  "mixup": "Nach 4…d6 spielst du stattdessen 5.Sf3.",
   "tip": "Nimm auf d5: Schlägt die Dame zurück, greifst du sie später mit Tempo an."
  },
  "ef689e258288": {
   "move": "f1d3",
   "parts": {
-   "why": "3.Ld3 deckt den Bauern e4 und entwickelt den Läufer.",
-   "threat": "Sonst gewinnt Schwarz mit 3…Sxe4 einen Bauern."
+   "why": "3.Ld3 deckt deinen Bauern e4. Der Springer kann nicht helfen, auf c3 steht dein Bauer.",
+   "threat": "Sonst gewinnt Schwarz mit 3…Sxe4 einen Bauern.",
+   "caution": "3.Sf3? Dann schlägt 3…Sxe4 einfach deinen Bauern."
   },
-  "mixup": "Steht der schwarze Bauer auf g6 statt auf g7 und der schwarze Springer auf g8 statt auf f6, ist 3.Sf3 richtig.",
+  "mixup": "Nach 2…g6 spielst du stattdessen 3.Sf3.",
   "tip": "Wird e4 angegriffen, deck ihn mit dem Läufer d3 – er entwickelt sich gleich mit."
  },
  "af0076a0271f": {
   "move": "e4e5",
   "parts": {
-   "why": "7.e5 greift den Springer f6 an und bringt den Bauern in Sicherheit.",
+   "why": "7.e5! Jag auch den zweiten Springer: Dein Bauer e5 greift f6 an und ist selbst in Sicherheit.",
    "threat": "Sonst gewinnt Schwarz mit 7…Sxe4 einen Bauern.",
-   "caution": "7.Dh5 sieht verlockend aus, doch nach 7…Sxh5! verlierst du die Dame."
+   "caution": "7.Dh5?? verliert die Dame: 7…Sxh5."
   },
   "tip": "Jag auch den nächsten Springer: e4–e5 vertreibt ihn von f6."
  },
@@ -878,23 +931,23 @@
   "parts": {
    "why": "5.Dd5! Die lange Diagonale ist offen: Die Dame greift den Turm a8 an.",
    "caution": "5.Dh5 sieht verlockend aus, doch 5…Sf6! greift Dame h5 und Bauern e4 zugleich an.",
-   "gain": "Unterm Strich gewinnst du einen Turm."
+   "gain": "Am Ende hast du einen Turm mehr."
   },
   "tip": "Ist b7 leer, schau auf den Turm a8: Die Dame von d5 greift ihn an."
  },
  "906b2afb4efd": {
   "move": "d5d6",
   "parts": {
-   "why": "6.d6 greift den Springer e7 an.",
-   "caution": "6.Dh5 sieht verlockend aus, doch nach 6…Sf6! verlierst du einen Bauern.",
-   "gain": "Nach 6…Sf5 gibt 7.De2+ Schach."
+   "why": "6.d6! Weicht der Springer, kommt 7.De2+ – und dein Bauer d6 schlägt alles, was auf e7 blockt.",
+   "caution": "6.Dh5? Dann greift 6…Sf6! deine Dame an, und du verlierst den Bauern d5.",
+   "gain": "Nach 6…Sf5 7.De2+ gewinnst du eine Figur."
   },
   "tip": "Weicht der Springer nach e7, stoß nach d6: Der Bauer greift ihn an und engt Schwarz ein."
  },
  "de959e420ce5": {
   "move": "e2e4",
   "parts": {
-   "why": "4.Le3 entwickelt den Läufer und deckt d4 zusätzlich.",
+   "why": "4.Le3 deckt d4 ein drittes Mal, denn Bauer c5 und Springer c6 greifen ihn zusammen an.",
    "gain": "Nach 4…cxd4 schlägst du mit 5.cxd4 zurück."
   },
   "tip": "Greifen Bauer c5 und Springer c6 d4 an, deck den Bauern noch einmal.",
@@ -903,7 +956,8 @@
  "6a41131b42f2": {
   "move": "e2e4",
   "parts": {
-   "why": "4.cxd4 schlägt zurück, und deine Bauern d4 und e4 beherrschen die Mitte."
+   "why": "4.cxd4 schlägt zurück, und deine Bauern d4 und e4 beherrschen die Mitte.",
+   "caution": "4.Dxd4? Dann greift 4…Sc6 deine Dame an, und dein Vorteil ist weg."
   },
   "tip": "Genau dafür war c3 da: Schlag auf d4 mit dem Bauern zurück.",
   "mixup": "Nach 3…Sf6 ist e4 angegriffen, dort spielst du 4.Ld3."
@@ -911,7 +965,7 @@
  "e00b4fb444a1": {
   "move": "e2e4",
   "parts": {
-   "why": "4.dxc5 öffnet deiner Dame die d-Linie.",
+   "why": "4.dxc5! Der Zug b6 hat die Diagonale nach a8 geöffnet, und das nutzt du aus.",
    "gain": "Nach 4…bxc5 greift 5.Dd5 den Turm a8 und f7 zugleich an."
   },
   "tip": "Hat Schwarz b6 gespielt, ist die Diagonale nach a8 schwach.",
@@ -920,7 +974,8 @@
  "9ee1f011c1e3": {
   "move": "e2e4",
   "parts": {
-   "why": "4.cxd4 schlägt zurück und gibt dir zwei Bauern in der Mitte."
+   "why": "4.cxd4 schlägt zurück und gibt dir zwei Bauern in der Mitte.",
+   "caution": "4.Dxd4? Dann greift 4…Sc6 deine Dame an, und dein Vorteil ist weg."
   },
   "tip": "Zwei Bauern nebeneinander auf d4 und e4 sind dein Ziel.",
   "mixup": "Nach 3…Sf6 ziehst du dagegen mit 4.e5 vor."
@@ -928,7 +983,8 @@
  "392af1188c43": {
   "move": "e2e4",
   "parts": {
-   "why": "4.e5 greift den Springer f6 an und gewinnt Raum."
+   "why": "4.e5! Dein Bauer e4 war angegriffen – jetzt jagt er selbst den Springer f6 weg.",
+   "caution": "4.d5? Dann holt 4…Sxe4 deinen Bauern, denn e4 ist ungedeckt."
   },
   "tip": "Steht ein Springer auf f6 und e5 ist frei, jag ihn mit dem e-Bauern.",
   "mixup": "Nach 3…d5 schlägst du mit 4.exd5."
@@ -936,22 +992,26 @@
  "88f4f88ba5cc": {
   "move": "e2e4",
   "parts": {
-   "why": "4.d4 besetzt die Mitte und greift den Bauern c5 an.",
-   "gain": "Der Bauer c3 stützt d4: Nach 4…cxd4 schlägst du mit 5.cxd4 zurück."
+   "why": "4.d4 greift den Bauern c5 an, und dein Bauer c3 hält die Mitte fest.",
+   "gain": "Nach 4…cxd4 schlägst du mit 5.cxd4 zurück.",
+   "caution": "4.d3 ist zu brav: Dann greift Schwarz mit 4…Sc6 und e5 nach der Mitte, dein Vorteil ist weg."
   },
   "tip": "Steht die Dame früh auf d5, besetz mit d4 die Mitte."
  },
  "c3183ccd004c": {
   "move": "e2e4",
   "parts": {
-   "why": "4.Lc4 entwickelt den Läufer und zielt auf f7."
+   "why": "4.Lc4! Der Läufer zielt auf f7, und kein schwarzer Bauer deckt noch das Feld d5.",
+   "caution": "4.d3? Dein Bauer versperrt dem Läufer f1 den Weg nach c4, und dein Vorteil ist weg.",
+   "gain": "Nach 4…Sf6 greifst du mit 5.Sg5 den Punkt f7 ein zweites Mal an."
   },
   "tip": "Stehen schwarze Bauern auf c5 und e5, gehört dein Läufer nach c4."
  },
  "e3a763b78d7d": {
   "move": "e2e4",
   "parts": {
-   "why": "4.cxd4 schlägt zurück und baut deine Mitte aus d4 und e4 auf."
+   "why": "4.cxd4 schlägt zurück und baut deine Mitte aus d4 und e4 auf.",
+   "caution": "4.Dxd4?? verliert die Dame: 4…Sxd4."
   },
   "tip": "Schlag mit dem Bauern zurück, nicht mit der Dame.",
   "mixup": "Nach 3…d6 deckst du mit 4.Le3, nach 3…e6 ziehst du 4.d5."
@@ -959,8 +1019,9 @@
  "67f0fa19a4bb": {
   "move": "e2e4",
   "parts": {
-   "why": "4.d5 greift den Springer c6 an und gewinnt Raum.",
-   "gain": "Auch nach 4…exd5 5.exd5 muss der Springer ziehen."
+   "why": "4.d5! Dein Bauer jagt den Springer c6 weg, bevor Schwarz selbst d5 spielt.",
+   "gain": "Auch nach 4…exd5 5.exd5 muss der Springer ziehen.",
+   "caution": "4.Sf3 ist zu ruhig: Nach 4…d5 hat Schwarz aufgeholt, und dein Vorteil ist viel kleiner."
   },
   "tip": "Kann dein Bauer einen Springer angreifen, gewinnst du Zeit.",
   "mixup": "Nach 3…cxd4 schlägst du zuerst zurück: 4.cxd4."
@@ -968,7 +1029,7 @@
  "7a1e6c90999c": {
   "move": "e2e4",
   "parts": {
-   "why": "4.exd5 löst die Spannung in der Mitte auf.",
+   "why": "4.exd5 tauscht deinen angegriffenen Bauern e4 und öffnet dir die e-Linie.",
    "gain": "Nach 4…exd5 entwickelst du mit 5.Sf3 bequem weiter."
   },
   "tip": "Stehen sich e4 und d5 gegenüber, schlag und entwickle dich dann.",
@@ -981,5 +1042,122 @@
    "caution": "6.f5 sieht verlockend aus, doch 6…Dh4+! greift König e1 und Bauern e4 zugleich an."
   },
   "tip": "Ein Bauer auf d6 hält d7 fest – der Läufer c8 kommt dann schwer heraus."
+ },
+ "fa4d81af6d17": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.e5! Der Bauer vertreibt den Springer f6, bevor Schwarz dein Zentrum angreift.",
+   "gain": "Mit 6.Lb5 und 7.Lxc6 nimmst du Schwarz den Springer, der e5 angreift."
+  },
+  "tip": "Wird dein Bauer angegriffen, prüf zuerst, ob er mit Tempo vorziehen kann.",
+  "mixup": "Nach 2…d5 spielst du stattdessen 3.exd5."
+ },
+ "88ac7bfe0fe7": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.e6! Du gibst einen Bauern und sperrst dafür die schwarzen Figuren ein.",
+   "gain": "Nach 5…fxe6 gewinnt 6.Dh5+ sogar sofort."
+  },
+  "tip": "Steht der Springer auf d7, prüf das Bauernopfer auf e6.",
+  "mixup": "Nach 3…Sc6 spielst du stattdessen 4.Sf3."
+ },
+ "1f8c2f341365": {
+  "move": "e5e6",
+  "parts": {
+   "why": "5.e6! Nach 5…fxe6 öffnet sich der Weg zum König: 6.Dh5+ g6 7.Lxg6+.",
+   "gain": "Nach 7…hxg6 folgt 8.Dxg6#."
+  },
+  "mixup": "Nach 3…Sc6 spielst du stattdessen 4.Sf3.",
+  "tip": "Fehlt dem König das Feld f7, such das Damenschach auf h5."
+ },
+ "9b2d0d00f745": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.0-0! Du bringst den König in Sicherheit, und der Turm kommt nach e1.",
+   "gain": "Danach stellst du den Läufer nach c2 und bereitest d4 vor."
+  },
+  "tip": "Ist die Mitte zu, rochiere zuerst und bereite d4 in Ruhe vor.",
+  "mixup": "Nach 2…d5 spielst du stattdessen 3.exd5."
+ },
+ "ed416bddec87": {
+  "move": "e2e4",
+  "parts": {
+   "why": "5.Le4! Der Läufer greift den Springer d5 an, der gerade erst dorthin geflohen ist.",
+   "gain": "Schwarz muss den Springer decken oder noch einmal ziehen."
+  },
+  "mixup": "Nach 3…Sc6 spielst du stattdessen 4.Sf3.",
+  "tip": "Nutz jeden Zug einer fremden Figur, um sie gleich wieder anzugreifen."
+ },
+ "24e33c89ec13": {
+  "move": "e2e4",
+  "parts": {
+   "why": "8.Lc2! Der Läufer macht dem d-Bauern Platz: Als Nächstes kommt d4.",
+   "gain": "Turm e1, Läufer c2 und Bauer c3 stützen dann deine Mitte."
+  },
+  "tip": "Steht der Läufer vor deinem d-Bauern, plane Lc2 und dann d4.",
+  "mixup": "Nach 2…d5 spielst du stattdessen 3.exd5."
+ },
+ "4169599d8828": {
+  "move": "e4d5",
+  "parts": {
+   "why": "3.exd5! Dxd5 4.d4: Die Dame steht früh draußen, und dein Springer kann sie bald angreifen.",
+   "gain": "Deine Figuren kommen schnell ins Spiel."
+  },
+  "mixup": "Nach 2…Sf6 spielst du stattdessen 3.Ld3.",
+  "tip": "Steht die Dame früh in der Mitte, entwickle dich mit Angriff auf sie."
+ },
+ "359cc5de86d6": {
+  "move": "e2e4",
+  "parts": {
+   "why": "6.Ld3! Der Läufer c8 ist hinter e6 eingesperrt, darum entwickelst du dich in Ruhe.",
+   "gain": "Nach der Rochade stehen deine Figuren bereit für den Angriff am Königsflügel."
+  },
+  "mixup": "Nach 5…Sc6 spielst du stattdessen 6.Le3.",
+  "tip": "Sperrt Schwarz den Läufer c8 ein, entwickle ruhig und rochiere."
+ },
+ "f59c317ea66c": {
+  "move": "e2e4",
+  "parts": {
+   "why": "7.Le2! Du löst die Fesselung des Springers f3, der den Bauern d4 deckt.",
+   "gain": "8.Sc3 entwickelt sich mit Angriff auf die Dame d5."
+  },
+  "mixup": "Nach 4…Sf6 spielst du stattdessen 5.Sf3.",
+  "tip": "Steht die Dame früh in der Mitte, entwickle dich mit Angriff auf sie."
+ },
+ "b2a6a7753180": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.Lb5+! Du tauschst die Läufer und deckst dann mit 6.c4 deinen Bauern d5.",
+   "gain": "Schwarz muss zeigen, wie er den Bauern d5 zurückholt."
+  },
+  "mixup": "Nach 3…Dxd5 spielst du stattdessen 4.d4.",
+  "tip": "Ein Schach kann Zeit schaffen, um einen Mehrbauern zu decken."
+ },
+ "ff73ae20e7e5": {
+  "move": "e2e4",
+  "parts": {
+   "why": "6.e5! Dein Bauer sperrt den Läufer g7 ein, und du hast mehr Platz.",
+   "gain": "7.Lb5 fesselt den Springer c6, der d4 und e5 angreift."
+  },
+  "mixup": "Nach 5…d6 spielst du stattdessen 6.Sc3.",
+  "tip": "Steht ein Läufer auf g7, sperr seine Diagonale mit einem Bauern."
+ },
+ "9a024bf1187e": {
+  "move": "e2e4",
+  "parts": {
+   "why": "4.d4! Der Läufer g7 drückt auf d4, aber c3 und Sf3 stützen deinen Bauern.",
+   "gain": "Nach 5.cxd4 stehen zwei Bauern nebeneinander in der Mitte."
+  },
+  "mixup": "Nach 5…d5 spielst du stattdessen 6.e5.",
+  "tip": "Zwei Bauern auf d4 und e4 nehmen dem Gegner den Platz."
+ },
+ "5bdc59b978b4": {
+  "move": "e2e4",
+  "parts": {
+   "why": "6.Le3! Der Läufer deckt d4 noch einmal, und der Springer b1 kann nach c3.",
+   "gain": "8.Sc3 entwickelt sich mit Angriff auf die Dame d5."
+  },
+  "mixup": "Nach 5…e6 spielst du stattdessen 6.Ld3.",
+  "tip": "Steht die Dame früh in der Mitte, entwickle dich mit Angriff auf sie."
  }
 }

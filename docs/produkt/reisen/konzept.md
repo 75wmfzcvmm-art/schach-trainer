@@ -5,29 +5,43 @@ Stand: 2026-12-13, Verhältnis zum Weg, Stil und Orte von Tobias freigegeben. En
 ## Idee
 Jede Eröffnung ist eine Reise. Die Landkarte ist am Anfang nur eine blaue Skizze. Mit jeder gelernten Karte fährt deine Schachfigur ein Stück weiter, und wo sie ankommt, wird der Ort farbig. Wer Italienisch gelernt hat, hat sich seine Italienkarte selbst ausgemalt.
 
-## Drei Stufen je Reise (Tobias, 2026-12-29, für alle 16)
+## Drei Stufen je Reise (Tobias, 2026-12-29, für alle)
 Erst kurze Linien, dann dieselben tiefer: Grundzüge, Varianten, Tiefe. Jede Stufe endet an einem Ort. Die nächste öffnet, wenn alle Karten der Stufe gesehen und 80 % zuletzt richtig waren. Bei neuen Linien spielt das Brett den bekannten Anfang vor; beim Wiederholen kommt die ganze Linie. Erreichte Orte bleiben.
 
 Je Stufe: Zahl der Grundkarten, dann die Orte und nach wie vielen Karten sie erreicht sind. Grenzen je Eröffnung: `LEVELS` in `generator/config.py`.
 
 | Reise | 1 Grundzüge | 2 Varianten | 3 Tiefe |
 |---|---|---|---|
-| Italienische Partie (Weiß) | 18: Venedig 9, Portofino 18 | 34: Cinque Terre 35, Pisa 52 | 62: Elba 81, Rom 109 |
-| Sizilianisch: Alapin (Weiß) | 18: Trapani 9, Agrigent 18 | 36: Ragusa 36, Noto 54 | 40: Syrakus 72, Catania 90 |
-| Französisch: Vorstoß (Weiß) | 12: Lyon 12 | 25: Avignon 25, Arles 37 | 39: Marseille 55, Nizza 73 |
-| Caro-Kann: Vorstoß (Weiß) | 10: Bauerndorf 5, Alte Mühle 10 | 33: Marktstadt 27, Turnierplatz 43 | 69: Klosterbibliothek 75, Königsburg 107 |
-| London-System (Weiß) | 17: Greenwich 17 | 21: Tower Bridge 38 | 22: Big Ben 57 |
-| Damengambit (Weiß) | 21: Rosentor 21 | 24: Seerosensee 33, Heckenlabyrinth 45 | 49: Kristallgrotte 68, Damenschloss 90 |
-| Schottische Partie (Weiß) | 12: Edinburgh 6, Stirling 12 | 35: Glencoe 30, Glenfinnan 47 | 66: Eilean Donan 78, Isle of Skye 108 |
-| Wiener Partie (Weiß) | 16: Wiener Riesenrad 16 | 41: Schönbrunn 37, Dürnstein 57 | 24: Hallstatt 67, Salzburg 77 |
-| Caro-Kann-Verteidigung (Schwarz) | 23: Pilzdorf 23 | 13: Zauberwald 36 | 30: Drachenberg 50, Wolkenschloss 63 |
-| Slawische Verteidigung (Schwarz) | 22: Prag 22 | 40: Krakau 42, Hohe Tatra 62 | 27: Ljubljana 74, Bled 85 |
-| Sizilianische Verteidigung (Schwarz) | 18: Palermo 18 | 32: Cefalù 50 | 16: Taormina 57, Ätna 63 |
-| Französische Verteidigung (Schwarz) | 15: Paris 15 | 33: Rouen 32, Étretat 48 | 22: Mont-Saint-Michel 58, Saint-Malo 67 |
-| Skandinavische Verteidigung (Schwarz) | 22: Stockholm 22 | 27: Bergen 36, Geirangerfjord 49 | 25: Lofoten 60, Nordkap 71 |
-| Italienische Partie (Schwarz) | 21: Neapel 11, Capri 21 | 28: Amalfi 35, Matera 49 | 67: Alberobello 80, Polignano a Mare 111 |
-| Abgelehntes Damengambit (Schwarz) | 15: Eiswald 15 | 14: Frostdorf 29 | 23: Eispalast 50 |
-| Königsindische Verteidigung (Schwarz) | 17: Udaipur 17 | 29: Jodhpur 46 | 23: Jaipur 56, Agra 66 |
+| Italienische Partie (Weiß) | 18: Venedig 9, Portofino 18 | 43: Cinque Terre 40, Pisa 61 | 65: Elba 91, Rom 120 |
+| Sizilianisch: Alapin (Weiß) | 18: Trapani 9, Agrigent 18 | 42: Ragusa 39, Noto 60 | 47: Syrakus 81, Catania 102 |
+| Französisch: Vorstoß (Weiß) | 13: Lyon 13 | 33: Avignon 30, Arles 46 | 42: Marseille 65, Nizza 84 |
+| Caro-Kann: Vorstoß (Weiß) | 10: Bauerndorf 5, Alte Mühle 10 | 48: Marktstadt 34, Turnierplatz 58 | 61: Klosterbibliothek 86, Königsburg 114 |
+| London-System (Weiß) | 18: Greenwich 18 | 21: Tower Bridge 39 | 37: Big Ben 73 |
+| Damengambit (Weiß) | 21: Rosentor 21 | 28: Seerosensee 35, Heckenlabyrinth 49 | 63: Kristallgrotte 78, Damenschloss 107 |
+| Schottische Partie (Weiß) | 12: Edinburgh 6, Stirling 12 | 51: Glencoe 38, Glenfinnan 63 | 58: Eilean Donan 89, Isle of Skye 115 |
+| Wiener Partie (Weiß) | 16: Wiener Riesenrad 16 | 49: Schönbrunn 41, Dürnstein 65 | 27: Hallstatt 77, Salzburg 88 |
+| Caro-Kann-Verteidigung (Schwarz) | 24: Pilzdorf 24 | 16: Zauberwald 40 | 45: Drachenberg 61, Wolkenschloss 81 |
+| Slawische Verteidigung (Schwarz) | 23: Prag 23 | 41: Krakau 44, Hohe Tatra 64 | 39: Ljubljana 81, Bled 98 |
+| Sizilianische Verteidigung (Schwarz) | 19: Palermo 19 | 34: Cefalù 53 | 29: Taormina 66, Ätna 78 |
+| Französische Verteidigung (Schwarz) | 15: Paris 15 | 35: Rouen 33, Étretat 50 | 39: Mont-Saint-Michel 68, Saint-Malo 85 |
+| Skandinavische Verteidigung (Schwarz) | 24: Stockholm 24 | 36: Bergen 42, Geirangerfjord 60 | 25: Lofoten 71, Nordkap 81 |
+| Italienische Partie (Schwarz) | 21: Neapel 11, Capri 21 | 32: Amalfi 37, Matera 53 | 74: Alberobello 87, Polignano a Mare 121 |
+| Abgelehntes Damengambit (Schwarz) | 16: Eiswald 16 | 17: Frostdorf 33 | 36: Eispalast 66 |
+| Königsindische Verteidigung (Schwarz) | 17: Udaipur 17 | 33: Jodhpur 50 | 34: Jaipur 65, Agra 80 |
+| Spanische Partie (Weiß) | 19: Madrid 19 | 17: Toledo 36 | 17: Sevilla 51 |
+| Spanische Partie (Schwarz) | 16: Córdoba 16 | 14: Ronda 30 | 20: Granada 48 |
+| Königsgambit (Weiß) | 25: Ritterlager 25 | 14: Zugbrücke 39 | 24: Thronsaal 60 |
+| Wiener Gambit (Weiß) | 12: Stephansdom 12 | 10: Graz 22 | 20: Innsbruck 40 |
+| Katalanische Eröffnung (Weiß) | 16: Barcelona 16 | 6: Tossa de Mar 22 | 28: Cadaqués 48 |
+| Englische Eröffnung (Weiß) | 25: Stonehenge 25 | 11: Windsor 36 | 24: Dover 57 |
+| Königsindischer Angriff (Weiß) | 25: Mumbai 25 | 16: Hampi 41 | 13: Kerala 52 |
+| Russische Verteidigung (Schwarz) | 18: Sankt Petersburg 18 | 8: Moskau 26 | 27: Baikalsee 51 |
+| Philidor-Verteidigung (Schwarz) | 20: Dreux 20 | 15: Versailles 35 | 14: Café de la Régence 47 |
+| Pirc-Verteidigung (Schwarz) | 21: Idrija 21 | 16: Burg Predjama 37 | 16: Piran 51 |
+| Aljechin-Verteidigung (Schwarz) | 25: Budapest 25 | 12: Buenos Aires 37 | 16: Lissabon 51 |
+| Nimzowitsch-Indisch (Schwarz) | 25: Riga 25 | 15: Karlsbad 40 | 17: Kopenhagen 55 |
+| Grünfeld-Indisch (Schwarz) | 21: Grünes Feld 21 | 16: Bergsee 37 | 17: Gipfelhütte 52 |
+| Holländische Verteidigung (Schwarz) | 23: Amsterdam 23 | 11: Tulpenfelder 34 | 17: Kinderdijk 49 |
 
 Die Italienkarte ist frei gezeichnet: Venedig liegt in Wirklichkeit am anderen Meer, deine Reihenfolge war wichtiger. Skandinavisch ist die erste Schneelandschaft, im dunklen Modus mit Nordlicht über dem Wasser.
 
@@ -216,3 +230,10 @@ Durch das Land der Könige. Welt: Wüste (warme Sandtöne), Landschaft: Land, Re
 | Jodhpur | 20 Karten | sofort |
 | Jaipur | 35 Karten | 1000 |
 | Agra | 53 Karten | 1200 |
+
+## Die 14 Reisen vom 2027-01-02
+Je drei Orte, einer je Stufe. Daten: `reisen-neu.js`, Bauteile: `orte-neu-bauteile.js`, Bilder: `vorschau/karten-3-*.png` und `karten-4-hell.png`. Zahlen stehen oben in der Tabelle. Freigabe durch Tobias steht aus.
+
+- Reisen mit Namensgeber folgen seinem Leben: Philidor, Aljechin, Nimzowitsch. Bei Pirc beginnt sie in seinem Geburtsort Idrija, Petrow lebte in Sankt Petersburg.
+- Grünfeld spielt mit dem Namen: vom grünen Feld zum Gipfel, der Springer fährt Traktor.
+- Stufe 1 hat höchstens 25 Karten (`FIRST_LEVEL_MAX` in `generator/config.py`): Überzählige späte Fallen und Kombinationen rücken in Stufe 2.

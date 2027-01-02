@@ -1,0 +1,55 @@
+{
+ "quelle": "zusatz",
+ "linien": [
+  "1.d4 d5 2.Lf4 c5 3.e3 Sc6 4.Le2 cxd4 5.exd4 Sf6 6.c3 Lf5 7.Db3",
+  "1.d4 d5 2.Lf4 c5 3.e3 cxd4 4.Lxb8 Txb8 5.Lb5+ Ld7 6.Lxd7+ Dxd7 7.Dxd4 e6 8.Sf3",
+  "1.d4 d5 2.Lf4 c5 3.e3 Db6 4.Sc3 e6 5.Sb5 Sa6 6.Sf3",
+  "1.d4 d5 2.Lf4 c5 3.e3 Sf6 4.c3 Db6 5.Db3 c4 6.Dc2",
+  "1.d4 d5 2.Lf4 c6 3.e3 Lf5 4.c4 e6 5.Sc3 Sf6 6.Db3 Db6 7.c5",
+  "1.d4 d5 2.Lf4 c6 3.e3 Sf6 4.Sf3 Lg4 5.h3 Lxf3 6.Dxf3 e6 7.Sd2",
+  "1.d4 d5 2.Lf4 g6 3.e3 Lg7 4.Sf3 Sf6 5.h3 0-0 6.Le2 c5 7.c3",
+  "1.d4 Sf6 2.Lf4 g6 3.e3 Lg7 4.Sf3 0-0 5.h3 d6 6.Le2 Sbd7 7.0-0 b6 8.a4",
+  "1.d4 Sf6 2.Lf4 g6 3.e3 Lg7 4.Sf3 d6 5.h3 c5 6.c3 0-0 7.Le2",
+  "1.d4 Sf6 2.Lf4 e6 3.e3 c5 4.c3 b6 5.Sf3 Lb7 6.Sbd2 Le7 7.h3 0-0 8.Ld3",
+  "1.d4 Sf6 2.Lf4 c5 3.e3 cxd4 4.exd4 Sc6 5.c3 d5 6.Sf3",
+  "1.d4 Sf6 2.Lf4 c5 3.e3 Db6 4.Sc3 cxd4 5.exd4 e6 6.Sf3",
+  "1.d4 Sf6 2.Lf4 d6 3.e3 Lf5 4.Sf3 e6 5.Le2 Le7 6.0-0"
+ ],
+ "karten": [
+  {
+   "type": "trap_punish",
+   "bis": "1.d4 d5 2.Lf4 c5 3.e3 Db6 4.Sc3 Dxb2",
+   "loesung": "5.Sxd5 cxd4 6.Lb5+ Dxb5 7.Sc7+ Kd8 8.Sxb5"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.d4 Sf6 2.Lf4 c5 3.e3 Db6 4.Sc3 cxd4 5.exd4 Dxb2",
+   "loesung": "6.Sb5 Sc6 7.Tb1"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 d5 2.Lf4 c6 3.e3 Lf5 4.c4 e6 5.Sc3 Sf6 6.Db3 Db6",
+   "loesung": "7.c5 Dxb3 8.axb3"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 d5 2.Lf4 c5 3.e3 Sf6 4.c3 Db6",
+   "loesung": "5.Db3 c4 6.Dc2"
+  }
+ ],
+ "gruende": {
+  "1.d4 Sf6 2.Lf4": "bringt den Läufer heraus, bevor e3 ihm den Weg versperrt",
+  "1.d4 d5 2.Lf4 c5 3.e3 Sf6 4.c3 Db6 5.Db3": "deckt b2 und bietet den Damentausch an",
+  "1.d4 d5 2.Lf4 c5 3.e3 Db6 4.Sc3 e6 5.Sb5": "greift zusammen mit dem Läufer f4 das Feld c7 an",
+  "1.d4 d5 2.Lf4 c6": "stützt den Bauern d5",
+  "1.d4 d5 2.Lf4 c6 3.e3 Lf5 4.c4 e6 5.Sc3 Sf6 6.Db3 Db6": "deckt b7 und bietet den Damentausch an",
+  "1.d4 d5 2.Lf4 g6": "macht dem Läufer f8 das Feld g7 frei",
+  "1.d4 Sf6 2.Lf4 g6": "macht dem Läufer f8 das Feld g7 frei",
+  "1.d4 Sf6 2.Lf4 g6 3.e3 Lg7 4.Sf3 0-0 5.h3 d6 6.Le2 Sbd7 7.0-0 b6": "macht dem Läufer c8 das Feld b7 frei",
+  "1.d4 Sf6 2.Lf4 g6 3.e3 Lg7 4.Sf3 0-0 5.h3 d6 6.Le2 Sbd7 7.0-0 b6 8.a4": "will mit a5 die schwarzen Bauern am Damenflügel angreifen",
+  "1.d4 Sf6 2.Lf4 c5 3.e3 Db6 4.Sc3": "lässt b2 stehen und droht, die Dame zu jagen"
+ },
+ "trotzdem": [
+  "1.d4 d5 2.Lf4 c5 3.e3 cxd4 4.Lxb8 Txb8 5.Lb5+ Ld7 6.Lxd7+ Dxd7 7.Dxd4 e6 8.Sf3"
+ ]
+}

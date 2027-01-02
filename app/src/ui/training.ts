@@ -7,6 +7,7 @@ import { refreshWorlds, trainWorlds, worldLine, worldProgress, worldsOf } from "
 import { EVAL } from "../core/config";
 import { engine } from "../core/engine";
 import { makeEvaluator } from "../core/evaluate";
+import { makeWatchLines } from "../core/topLines";
 import { canEarnShieldByVideo, earnShieldByVideo, loadCombo, loadShields, saveCombo, useShield } from "../core/combo";
 import { creditCard, loadBlitze } from "../core/blitze";
 import { reportCard } from "../core/quests";
@@ -208,6 +209,7 @@ export async function trainDeps(): Promise<TrainDeps> {
     },
     timeLimitMs: settings.timeMode ? settings.timeLimitSec * 1000 : undefined,
     evaluate: settings.evalBar ? evaluatePosition : undefined,
+    lines: settings.evalBar ? watchLines : undefined,
     note: (fen, uci) => notes.get(noteKey(fen, uci)),
     initialCombo,
     shields: {
@@ -230,5 +232,7 @@ export async function trainDeps(): Promise<TrainDeps> {
   };
 }
 
+/** Die drei besten Linien, gemeinsam für Training, letzte Karte und Partieanalyse. */
+export const watchLines = makeWatchLines((fen, opts) => engine.analyse(fen, opts));
 /** Eine gemeinsame Bewertung für Training und Variantenansicht (Ergebnisse je Stellung gemerkt). */
 export const evaluatePosition = makeEvaluator(fen => engine.analyse(fen, { ...EVAL, multipv: 1 }));

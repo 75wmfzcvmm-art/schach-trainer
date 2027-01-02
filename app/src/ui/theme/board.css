@@ -152,13 +152,6 @@ cg-board piece { cursor: pointer; }
 .done__streak--up .streak { animation: badge-pop var(--t-slow) var(--ease-bounce); }
 .train__mistake { font-size: 14px; font-weight: 700; color: var(--brass-text); } .train__mistake a { color: var(--sky-text); }
 
-.train__freeback {
-  justify-self: center; display: inline-flex; align-items: center; gap: 6px; margin: 2px auto 0;
-  padding: 6px 12px; border-radius: var(--r-pill); border: 0; background: var(--surface-3); color: var(--text);
-  font: inherit; font-weight: 700; font-size: 14px; cursor: pointer;
-}
-.train__freeback svg { width: 16px; height: 16px; }
-
 /* Ein Brett, eine Art: überall, wo man zieht, randlos über die ganze Breite */
 .brett-voll { margin: 0 -16px; }
 .brett-voll .board-wrap .board { border-radius: 0; box-shadow: none; }
@@ -194,6 +187,27 @@ cg-board piece { cursor: pointer; }
 .eval-hbar__text--dunkel { inset: 0 8px 0 auto; color: #f1ede4; }
 .eval-hbar--flip .eval-hbar__text { inset: 0 8px 0 auto; }
 .eval-hbar--flip .eval-hbar__text--dunkel { inset: 0 auto 0 8px; }
+
+/* Die drei besten Linien stehen dort, wo sonst Zugliste und Gambis Text stehen, und sind genauso hoch: nichts springt.
+   Werte hell oder dunkel wie im Balken, je nachdem, wer besser steht. */
+.linien { display: grid; gap: 6px; min-width: 0; }
+.linien__kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; font-size: 14px; }
+.linien__liste { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; background: var(--surface-1); }
+.linien__zeile { display: flex; align-items: center; gap: 10px; min-width: 0; height: 29px; padding: 0 12px 0 6px; font-size: 14px; }
+.linien__zeile + .linien__zeile { border-top: 1px solid var(--line); }
+.linien__wert {
+  flex: none; min-width: 46px; padding: 3px 6px; border-radius: var(--r-xs); text-align: center; font-size: 12px; font-weight: 800; line-height: 1.2;
+  background: var(--eval-weiss); color: var(--eval-schwarz); box-shadow: 0 0 0 1px var(--line-strong);
+}
+.linien__wert--schwarz { background: var(--eval-schwarz); color: var(--eval-weiss); }
+.linien__zuege { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-2); }
+.linien__zuege strong { color: var(--text); }
+.linien__ende { margin: 0; min-height: 89px; display: grid; place-items: center; font-weight: 800; }
+.linien--alt .linien__liste { opacity: 0.55; }
+.train__nav .icon-btn[aria-pressed="true"] { background: var(--surface-3); color: var(--text); }
+/* Breit wie Zugnummer und „Zug vor“ zusammen: Die Knöpfe daneben bleiben stehen. */
+.train__navzug { display: grid; justify-items: center; width: 100px; font-size: 14px; line-height: 1.25; white-space: nowrap; }
+.train__navzug .num, .train__navzug [aria-hidden] { font-size: 12px; font-weight: 700; color: var(--text-2); font-variant-numeric: tabular-nums; }
 
 /* Unmerkliche Hilfe: nur ein Hauch dunkler – soll nicht bewusst auffallen */
 cg-board square.hint { background: rgba(0, 0, 0, 0.04); }

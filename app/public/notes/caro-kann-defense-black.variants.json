@@ -18,6 +18,13 @@
           "b1c3",
           "d7d5",
           "d2d4"
+        ],
+        [
+          "e2e4",
+          "c7c6",
+          "d2d4",
+          "d7d5",
+          "b1d2"
         ]
       ],
       "worum": "Weiß deckt e4 mit dem Springer. Du schlägst auf e4 und bringst deinen Läufer nach f5, bevor du den e-Bauern ziehst.",
@@ -149,6 +156,85 @@
       "ziel": "Greif mit d4 den Springer c3 an und stütz den Bauern mit c5. Oder spiel e6 und greif d4 später mit c5 an.",
       "gegner": "Weiß will mit dem Bauern e5 Platz gewinnen und dich am Königsflügel einengen.",
       "falle": "Hier gibt es keine echte Falle. Achte nach 3…d4 darauf, dass dein Bauer d4 gedeckt bleibt."
+    },
+    {
+      "id": "f4-vorstoss",
+      "name": "Weiß zieht früh den f-Bauern",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "f2f4"
+        ]
+      ],
+      "worum": "Weiß zieht den f-Bauern, statt die Mitte mit dem d-Bauern zu besetzen. Sein König steht dadurch offener.",
+      "ziel": "Greif e4 mit d5 an und bring deinen Läufer heraus, bevor du den e-Bauern ziehst.",
+      "gegner": "Weiß will den Bauern e5 mit dem f-Bauern stützen und am Königsflügel angreifen.",
+      "falle": "Zieh den e-Bauern nicht vor dem Läufer. Sonst steht er hinter deinen Bauern eingesperrt."
+    },
+    {
+      "id": "ruhig-d3",
+      "name": "Weiß spielt ruhig mit dem Bauern auf d3",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "d2d3"
+        ]
+      ],
+      "worum": "Weiß deckt e4 mit dem d-Bauern und überlässt dir die Mitte. Sein Läufer will nach g2.",
+      "ziel": "Steht der Springer auf d2, zieh den e-Bauern zwei Felder vor. Kommt er nach f3, stell erst deinen Springer nach d7.",
+      "gegner": "Weiß will in Ruhe rochieren und dann den e-Bauern vorschieben.",
+      "falle": "Steht der weiße Springer schon auf f3, zieh den e-Bauern nicht ungedeckt nach e5. Der Springer schlägt ihn."
+    },
+    {
+      "id": "c4-frueh",
+      "name": "Weiß spielt sofort den c-Bauern",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "c2c4"
+        ]
+      ],
+      "worum": "Weiß zieht den c-Bauern und greift das Feld d5 an. Nach den Täuschen bekommst du einen freien Springer auf d5.",
+      "ziel": "Hol den Bauern d5 mit dem Springer über f6 zurück. Weiß behält einen Bauern in der Mitte ohne Nachbarn.",
+      "gegner": "Weiß will deine Entwicklung mit einem Läuferschach auf b5 stören.",
+      "falle": "Block das Schach auf b5 nicht mit dem Springer nach c6: Der Bauer d5 schlägt ihn, und dein Turm a8 gerät in Gefahr."
+    },
+    {
+      "id": "f3-fantasie",
+      "name": "Weiß deckt e4 mit dem f-Bauern",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "d2d4",
+          "d7d5",
+          "f2f3"
+        ]
+      ],
+      "worum": "Weiß deckt e4 mit dem f-Bauern und will eine breite Mitte. Dafür fehlt seinem König der Schutz.",
+      "ziel": "Tausch auf e4 und greif d4 sofort mit dem e-Bauern an. Danach fesselst du den Springer f3 mit dem Läufer.",
+      "gegner": "Weiß will seinen Läufer nach c4 stellen und über die offene f-Linie angreifen.",
+      "falle": "Zieh nach dem Tausch nicht den Springer nach f6: Weiß schiebt den e-Bauern vor und jagt ihn."
+    },
+    {
+      "id": "laeufer-d3",
+      "name": "Weiß deckt e4 mit dem Läufer",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "d2d4",
+          "d7d5",
+          "f1d3"
+        ]
+      ],
+      "worum": "Der Läufer deckt e4, steht dort aber im Weg: Die weiße Dame kann den Bauern d4 nicht mehr decken.",
+      "ziel": "Schlag auf e4 und greif den Läufer mit dem Springer auf f6 an. Er muss noch einmal ziehen.",
+      "gegner": "Weiß will ruhig entwickeln und kurz rochieren.",
+      "falle": "Geht der Läufer zurück nach d3, nimm den Bauern d4. Bring die Dame danach gleich wieder in Sicherheit."
     }
   ],
   "landkarte": [
@@ -177,6 +263,21 @@
           "zug": "b1c3",
           "san": "2.Sc3",
           "variante": "springer-c3-e5"
+        },
+        {
+          "zug": "f2f4",
+          "san": "2.f4",
+          "variante": "f4-vorstoss"
+        },
+        {
+          "zug": "d2d3",
+          "san": "2.d3",
+          "variante": "ruhig-d3"
+        },
+        {
+          "zug": "c2c4",
+          "san": "2.c4",
+          "variante": "c4-frueh"
         }
       ]
     },
@@ -202,6 +303,21 @@
           "zug": "e4d5",
           "san": "3.exd5",
           "variante": "panow-c-bauer"
+        },
+        {
+          "zug": "b1d2",
+          "san": "3.Sd2",
+          "variante": "klassisch-laeufer-f5"
+        },
+        {
+          "zug": "f2f3",
+          "san": "3.f3",
+          "variante": "f3-fantasie"
+        },
+        {
+          "zug": "f1d3",
+          "san": "3.Ld3",
+          "variante": "laeufer-d3"
         }
       ]
     },
@@ -519,7 +635,8 @@
         "d4"
       ],
       "varianten": [
-        "panow-c-bauer"
+        "panow-c-bauer",
+        "c4-frueh"
       ]
     },
     {
@@ -982,6 +1099,276 @@
       ],
       "varianten": [
         "springer-c3-e5"
+      ]
+    },
+    {
+      "id": "f4-db6",
+      "titel": "Dame nach b6",
+      "merksatz": "Ist die weiße Mitte gespannt, stell die Dame nach b6.",
+      "text": "Sie greift b2 an und drückt zusammen mit c5 und Sc6 auf d4.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "f2f4",
+        "d7d5",
+        "e4e5",
+        "c8f5",
+        "g1f3",
+        "e7e6",
+        "d2d4",
+        "c6c5",
+        "c2c3",
+        "b8c6",
+        "c1e3"
+      ],
+      "pfeile": [
+        "d8b6"
+      ],
+      "ringe": [
+        "b2",
+        "d4"
+      ],
+      "varianten": [
+        "f4-vorstoss"
+      ]
+    },
+    {
+      "id": "f4-ld6",
+      "titel": "Läufer gegen f4",
+      "merksatz": "Steht ein weißer Bauer auf f4, gehört dein Läufer nach d6.",
+      "text": "Dort greift er f4 an und macht den Weg für die Rochade frei.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "f2f4",
+        "d7d5",
+        "e4d5",
+        "c6d5",
+        "g1f3",
+        "b8c6",
+        "d2d4",
+        "c8g4",
+        "c2c3",
+        "e7e6",
+        "f1e2"
+      ],
+      "pfeile": [
+        "f8d6"
+      ],
+      "ringe": [
+        "f4"
+      ],
+      "varianten": [
+        "f4-vorstoss"
+      ]
+    },
+    {
+      "id": "d3-te8",
+      "titel": "Turm hinter den Bauern",
+      "merksatz": "Hast du einen Bauern auf e5, stell den Turm nach e8.",
+      "text": "Dort deckt er ihn und wartet auf die offene e-Linie.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d3",
+        "d7d5",
+        "b1d2",
+        "e7e5",
+        "g1f3",
+        "f8d6",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "e8g8",
+        "e1g1"
+      ],
+      "pfeile": [
+        "f8e8"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "ruhig-d3"
+      ]
+    },
+    {
+      "id": "d3-le7",
+      "titel": "Erst der König",
+      "merksatz": "Ist deine Mitte fest, rochiere.",
+      "text": "Der Läufer geht nach e7, danach steht dein König hinter seinen Bauern sicher.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d3",
+        "d7d5",
+        "g1f3",
+        "b8d7",
+        "b1d2",
+        "d8c7",
+        "e4d5",
+        "c6d5",
+        "g2g3",
+        "g8f6",
+        "f1g2",
+        "e7e6",
+        "e1g1"
+      ],
+      "pfeile": [
+        "f8e7"
+      ],
+      "ringe": [
+        "g8"
+      ],
+      "varianten": [
+        "ruhig-d3"
+      ]
+    },
+    {
+      "id": "c4-tc8",
+      "titel": "Druck auf der c-Linie",
+      "merksatz": "Die c-Linie ist offen: Stell deinen Turm nach c8.",
+      "text": "Dort deckt er den gefesselten Springer c6.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "c2c4",
+        "d7d5",
+        "e4d5",
+        "c6d5",
+        "c4d5",
+        "g8f6",
+        "b1c3",
+        "f6d5",
+        "g1f3",
+        "b8c6",
+        "d2d4",
+        "c8f5",
+        "f1b5",
+        "e7e6",
+        "e1g1"
+      ],
+      "pfeile": [
+        "a8c8"
+      ],
+      "ringe": [
+        "c6"
+      ],
+      "varianten": [
+        "c4-frueh"
+      ]
+    },
+    {
+      "id": "f3-lh5",
+      "titel": "Die Fesselung halten",
+      "merksatz": "Fragt h3 deinen Läufer, geh nach h5 zurück.",
+      "text": "So bleibt der Springer f3 gefesselt und kann d4 und e5 kaum bewachen.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "f2f3",
+        "d5e4",
+        "f3e4",
+        "e7e5",
+        "g1f3",
+        "c8g4",
+        "f1c4",
+        "b8d7",
+        "e1g1",
+        "g8f6",
+        "c2c3",
+        "f8d6",
+        "h2h3"
+      ],
+      "pfeile": [
+        "g4h5"
+      ],
+      "ringe": [
+        "f3"
+      ],
+      "varianten": [
+        "f3-fantasie"
+      ]
+    },
+    {
+      "id": "f3-dh4",
+      "titel": "Schach auf h4",
+      "merksatz": "Fehlt dem Gegner der f-Bauer, schau auf das Feld h4.",
+      "text": "Die Dame gibt dort Schach und nimmt danach den Bauern e4.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "f2f3",
+        "d5e4",
+        "f3e4",
+        "e7e5",
+        "d4e5"
+      ],
+      "pfeile": [
+        "d8h4"
+      ],
+      "ringe": [
+        "e1",
+        "e4"
+      ],
+      "varianten": [
+        "f3-fantasie"
+      ]
+    },
+    {
+      "id": "ld3-dxd4",
+      "titel": "Der Bauer d4 hängt",
+      "merksatz": "Verstellt der Läufer d3 seiner Dame den Weg, prüf d4.",
+      "text": "Die Dame nimmt den Bauern und geht dann nach d8 zurück.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "f1d3",
+        "d5e4",
+        "d3e4",
+        "g8f6",
+        "e4d3"
+      ],
+      "pfeile": [
+        "d8d4"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "laeufer-d3"
+      ]
+    },
+    {
+      "id": "ld3-lf5",
+      "titel": "Läufer vor die Kette",
+      "merksatz": "Erst der Läufer nach f5, dann der e-Bauer.",
+      "text": "So steht dein heller Läufer draußen und wird nicht eingesperrt.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "f1d3",
+        "d5e4",
+        "d3e4",
+        "g8f6",
+        "e4f3"
+      ],
+      "pfeile": [
+        "c8f5"
+      ],
+      "ringe": [
+        "f5"
+      ],
+      "varianten": [
+        "laeufer-d3"
       ]
     }
   ]

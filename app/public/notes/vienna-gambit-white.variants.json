@@ -1,0 +1,454 @@
+{
+  "slug": "vienna-gambit-white",
+  "variants": [
+    {
+      "id": "d5-hauptvariante",
+      "name": "Schwarz antwortet mit d5",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "g8f6",
+          "f2f4",
+          "d7d5"
+        ]
+      ],
+      "worum": "Das ist die beste Antwort von Schwarz. Das Spiel ist ausgeglichen, aber du hast klare Pläne.",
+      "ziel": "Nimm auf e5, deck den Bauern mit Sf3 und d4 und rochiere kurz.",
+      "gegner": "Schwarz will den Springer e4 halten und mit f5 oder Lg4 stören.",
+      "falle": "Schlag nicht auf d5. Dann nimmt Schwarz auf f4 und steht bequem."
+    },
+    {
+      "id": "angenommen",
+      "name": "Schwarz nimmt auf f4",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "g8f6",
+          "f2f4",
+          "e5f4"
+        ]
+      ],
+      "worum": "Jetzt ist der Springer f6 das Ziel: Dein e-Bauer vertreibt ihn.",
+      "ziel": "Spiel e5, dann Sf3 und d4. Den Bauern f4 holst du mit dem Läufer.",
+      "gegner": "Schwarz will den Mehrbauern behalten.",
+      "falle": "Geht die Dame nach e7, deck e5 mit der Dame auf e2. Dann ist der Springer wirklich angegriffen."
+    },
+    {
+      "id": "springer-c6",
+      "name": "Schwarz deckt mit Sc6",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "g8f6",
+          "f2f4",
+          "b8c6"
+        ]
+      ],
+      "worum": "Schwarz deckt e5, aber deine Bauern gewinnen Zeit gegen beide Springer.",
+      "ziel": "Nimm auf e5, spiel d4 und dann e5.",
+      "gegner": "Schwarz will e5 behalten und sich entwickeln.",
+      "falle": "Denk an die Reihenfolge: erst d4 gegen den einen Springer, dann e5 gegen den anderen."
+    },
+    {
+      "id": "bauer-d6",
+      "name": "Schwarz deckt ruhig mit d6",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "g8f6",
+          "f2f4",
+          "d7d6"
+        ]
+      ],
+      "worum": "Schwarz steht fest, aber passiv. Du entwickelst dich frei.",
+      "ziel": "Spiel Sf3 und dann Lb5, d4 oder Lc4, je nach Aufstellung.",
+      "gegner": "Schwarz will die Mitte geschlossen halten.",
+      "falle": "Überstürz nichts: Erst entwickeln, dann d4."
+    },
+    {
+      "id": "laeufer-dame",
+      "name": "Schwarz zieht Läufer oder Dame",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "g8f6",
+          "f2f4",
+          "f8b4"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "g8f6",
+          "f2f4",
+          "f8c5"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "b1c3",
+          "g8f6",
+          "f2f4",
+          "d8e7"
+        ]
+      ],
+      "worum": "Schwarz deckt e5 nicht richtig. Du nimmst den Bauern mit Angriff auf f6.",
+      "ziel": "Schlag auf e5. Danach kommen d4 oder Dg4.",
+      "gegner": "Schwarz hofft auf schnelle Gegenangriffe.",
+      "falle": "Nach Lc5 und Sxe4 nimm den Springer ruhig. Das Schach auf h4 hältst du mit Sg3 auf."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "f2f4"
+      ],
+      "zweige": [
+        {
+          "zug": "d7d5",
+          "san": "3…d5",
+          "variante": "d5-hauptvariante"
+        },
+        {
+          "zug": "e5f4",
+          "san": "3…exf4",
+          "variante": "angenommen"
+        },
+        {
+          "zug": "b8c6",
+          "san": "3…Sc6",
+          "variante": "springer-c6"
+        },
+        {
+          "zug": "d7d6",
+          "san": "3…d6",
+          "variante": "bauer-d6"
+        },
+        {
+          "zug": "f8b4",
+          "san": "3…Lb4",
+          "variante": "laeufer-dame"
+        },
+        {
+          "zug": "f8c5",
+          "san": "3…Lc5",
+          "variante": "laeufer-dame"
+        }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "d5-d4",
+      "titel": "Den Bauern e5 stützen",
+      "merksatz": "Ein weit vorgerückter Bauer braucht einen Nachbarn.",
+      "text": "Auf d4 stützt der Bauer e5 und öffnet den Läufer c1.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "f2f4",
+        "d7d5",
+        "f4e5",
+        "f6e4",
+        "g1f3",
+        "f8e7"
+      ],
+      "pfeile": [
+        "d2d4"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "d5-hauptvariante"
+      ]
+    },
+    {
+      "id": "d5-de2",
+      "titel": "Fesselung mit Angriff lösen",
+      "merksatz": "Löse eine Fesselung mit einem Angriff.",
+      "text": "Die Dame deckt f3 und greift e4 an.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "f2f4",
+        "d7d5",
+        "f4e5",
+        "f6e4",
+        "g1f3",
+        "c8g4"
+      ],
+      "pfeile": [
+        "d1e2"
+      ],
+      "ringe": [
+        "e4",
+        "g4"
+      ],
+      "varianten": [
+        "d5-hauptvariante"
+      ]
+    },
+    {
+      "id": "d5-exf6",
+      "titel": "Linien öffnen",
+      "merksatz": "Steht dein König fast sicher, öffne Linien.",
+      "text": "Nach exf6 und 0-0 wirkt dein Turm auf der f-Linie.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "f2f4",
+        "d7d5",
+        "f4e5",
+        "f6e4",
+        "g1f3",
+        "f8e7",
+        "d2d4",
+        "e8g8",
+        "f1d3",
+        "f7f5"
+      ],
+      "pfeile": [
+        "e5f6"
+      ],
+      "ringe": [
+        "f1",
+        "h7"
+      ],
+      "varianten": [
+        "d5-hauptvariante"
+      ]
+    },
+    {
+      "id": "f4-e5",
+      "titel": "Den Springer vertreiben",
+      "merksatz": "Nimmt Schwarz auf f4, zieh sofort e5.",
+      "text": "Der Springer f6 findet kein gutes Feld.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "f2f4",
+        "e5f4"
+      ],
+      "pfeile": [
+        "e4e5"
+      ],
+      "ringe": [
+        "f6"
+      ],
+      "varianten": [
+        "angenommen"
+      ]
+    },
+    {
+      "id": "f4-de2",
+      "titel": "Die Dame stützt e5",
+      "merksatz": "Steht die Dame auf e7, stell deine gegenüber.",
+      "text": "Jetzt ist der Springer f6 wirklich bedroht.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "f2f4",
+        "e5f4",
+        "e4e5",
+        "d8e7"
+      ],
+      "pfeile": [
+        "d1e2"
+      ],
+      "ringe": [
+        "e5",
+        "f6"
+      ],
+      "varianten": [
+        "angenommen"
+      ]
+    },
+    {
+      "id": "c6-walze",
+      "titel": "Die Bauernwalze",
+      "merksatz": "Jag Springer mit Bauern, wenn du dabei Platz gewinnst.",
+      "text": "Erst d4, dann e5: Beide Springer müssen laufen.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "f2f4",
+        "b8c6",
+        "f4e5",
+        "c6e5"
+      ],
+      "pfeile": [
+        "d2d4"
+      ],
+      "ringe": [
+        "e5",
+        "f6"
+      ],
+      "varianten": [
+        "springer-c6"
+      ]
+    },
+    {
+      "id": "c6-lc4",
+      "titel": "Der Läufer zielt auf f7",
+      "merksatz": "Hast du die Mitte, richte Figuren auf den König.",
+      "text": "Von c4 schaut der Läufer auf f7.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "f2f4",
+        "b8c6",
+        "f4e5",
+        "c6e5",
+        "d2d4",
+        "e5g6",
+        "e4e5",
+        "f6g8",
+        "g1f3",
+        "d7d6"
+      ],
+      "pfeile": [
+        "f1c4"
+      ],
+      "ringe": [
+        "f7"
+      ],
+      "varianten": [
+        "springer-c6"
+      ]
+    },
+    {
+      "id": "d6-lb5",
+      "titel": "Den Springer fesseln",
+      "merksatz": "Fessle die Figur, die die Mitte hält.",
+      "text": "Auf b5 hält der Läufer den Springer c6 fest.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "f2f4",
+        "d7d6",
+        "g1f3",
+        "b8c6"
+      ],
+      "pfeile": [
+        "f1b5"
+      ],
+      "ringe": [
+        "c6",
+        "e5"
+      ],
+      "varianten": [
+        "bauer-d6"
+      ]
+    },
+    {
+      "id": "d6-d4",
+      "titel": "Die Mitte öffnen",
+      "merksatz": "Steht der Gegner passiv, öffne die Mitte.",
+      "text": "Der Springer d7 versperrt dem Läufer c8 den Weg.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "f2f4",
+        "d7d6",
+        "g1f3",
+        "b8d7"
+      ],
+      "pfeile": [
+        "d2d4"
+      ],
+      "ringe": [
+        "d4",
+        "c8"
+      ],
+      "varianten": [
+        "bauer-d6"
+      ]
+    },
+    {
+      "id": "lb4-dg4",
+      "titel": "Die Dame gegen g7",
+      "merksatz": "Fehlt der Läufer f8, ist g7 schwach.",
+      "text": "Auf g4 greift die Dame e4 und g7 zugleich an.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "f2f4",
+        "f8b4",
+        "f4e5",
+        "b4c3",
+        "b2c3",
+        "f6e4"
+      ],
+      "pfeile": [
+        "d1g4"
+      ],
+      "ringe": [
+        "e4",
+        "g7"
+      ],
+      "varianten": [
+        "laeufer-dame"
+      ]
+    },
+    {
+      "id": "lc5-d4",
+      "titel": "Mit Tempo in die Mitte",
+      "merksatz": "Steht ein Läufer auf c5, prüf d4.",
+      "text": "Der Bauer greift ihn an und nimmt die Mitte.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "b1c3",
+        "g8f6",
+        "f2f4",
+        "f8c5",
+        "f4e5",
+        "f6g8"
+      ],
+      "pfeile": [
+        "d2d4"
+      ],
+      "ringe": [
+        "c5"
+      ],
+      "varianten": [
+        "laeufer-dame"
+      ]
+    }
+  ]
+}

@@ -114,7 +114,7 @@ export function SettingsScreen() {
           <Switch label="Zeitmodus" hint="Zu langsam gelöst zählt als „schwer“." checked={s.timeMode} onChange={v => update({ timeMode: v })} />
           {s.timeMode && <Stepper label="Zeit pro Karte" value={s.timeLimitSec} min={LIMITS.timeLimitSec[0]} max={LIMITS.timeLimitSec[1]} step={5} format={v => `${v} s`} onChange={v => update({ timeLimitSec: v })} />}
           {canVibrate() && <Switch label="Vibration" checked={s.vibration} onChange={v => update({ vibration: v })} />}
-          <Switch label="Bewertungsbalken" hint="Zeigt neben dem Brett, wie die Stellung steht." checked={s.evalBar} onChange={v => update({ evalBar: v })} />
+          <Switch label="Bewertungsbalken" hint="Zeigt, wie die Stellung steht, und beim freien Ziehen die drei besten Linien." checked={s.evalBar} onChange={v => update({ evalBar: v })} />
           <Switch label="Anfänger-Modus (Begriffe erklären)" checked={s.experience === "beginner"}
             onChange={v => update({ experience: v ? "beginner" : "known" })} />
           <div class="setting">

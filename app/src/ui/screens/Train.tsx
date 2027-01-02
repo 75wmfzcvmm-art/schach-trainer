@@ -1,7 +1,7 @@
 /** Training einer Sitzung (Design §9.2, Spielgefühl §9.9). */
 import { safeGameUrl } from "../../core/links";
 import { Chess } from "chess.js";
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, RotateCcw } from "lucide-preact";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ListOrdered, RotateCcw } from "lucide-preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { playSound } from "../../core/audio";
 import { claimDailyCelebration } from "../../core/celebration";
@@ -23,6 +23,7 @@ import { Board as RealBoard, type BoardProps } from "../components/Board";
 import { Coach, pickPhrase, type Mood } from "../components/Coach";
 import { DailyCelebration } from "../components/DailyCelebration";
 import { StorageNotice } from "../components/StorageNotice";
+import { ChangeInfo, EngineLines } from "../components/EngineLines";
 import { EvalBar } from "../components/EvalBar";
 import type { Evaluation } from "../../core/evaluate";
 import { noteSentence } from "../../data/notes";
@@ -35,7 +36,7 @@ import { FEIER_PAUSE_MS, SERIE_SCHLAG_MS, SerieFeier } from "../components/Serie
 import { FALLE_MS, FalleMoment } from "../components/FalleMoment";
 import { StufenStempel } from "../components/StufenStempel";
 import { cell } from "../components/boardModel";
-import { after, freeDests, marksFromText, replaySteps, sleep } from "./train/helpers";
+import { after, backFree, freeDests, marksFromText, playFree, replaySteps, sleep, type FreePlay } from "./train/helpers";
 import { LastCard } from "./train/LastCard";
 import { TrainActions } from "./train/TrainActions";
 import { TrainHeader } from "./train/TrainHeader";
@@ -45,6 +46,7 @@ import { WhySheet } from "./train/WhySheet";
 import { useAlts } from "./train/useAlts";
 import { useMittelspiel } from "./train/useMittelspiel";
 import { FALLE_GLEIT_MS, istFalleMoment, trapSquare } from "./train/falle";
+import { changeOf, useTopLines } from "./train/useTopLines";
 import { useWalk } from "./train/useWalk";
 import { useBlitzFlug } from "./train/useBlitzFlug";
 import { useRescue } from "./train/useRescue";
@@ -113,7 +115,9 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   // Durchblättern nach dem Lösen: null = aktuelle Stellung, sonst Anzahl gezeigter Züge.
   const [nav, setNav] = useState<number | null>(null);
   // Freie Analyse nach dem Lösen: eigene Stellung, zählt nicht für die Wertung.
-  const [free, setFree] = useState<{ fen: string; last?: [string, string] } | null>(null);
+  const [free, setFree] = useState<FreePlay | null>(null);
+  /** Beste Linien: erscheinen von selbst beim freien Ziehen, sonst über den Knopf in der Leiste. */
+  const [linesMode, setLinesMode] = useState<"auto" | "on" | "off">("auto");
   // Stellung vor dem letzten Fehlversuch, für „Nochmal versuchen“.
   const retryFrom = useRef<{ fen: string; last?: [string, string] } | null>(null);
   // Letzter Gegnerzug (Stellung davor + Zug) – für „Auf 1…e5 antwortest du mit 2.Sf3 …“.
@@ -206,6 +210,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
     clearRescue();
     setShieldVideo(false);
     setFree(null);
+    setLinesMode("auto");
     resetWalk();
     setIdeaNew(false);
     setWhy(null);
@@ -277,12 +282,18 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   // Während des Vorspiels nicht rechnen: sonst stauen sich die Aufträge, und die Bedrohung nach einem Fehlzug kommt zu spät.
   // Bewertet wird erst nach dem Lösen: beim Rätseln würde der Balken die Antwort verraten und kostet nur Rechenzeit.
   const rating = phase === "solved" || phase === "shown";
+  // Beste Linien und Balken zeigen dieselbe Rechnung: Sind die Linien an, kommt der Balken aus der besten Linie.
+  const linesOn = Boolean(deps.lines) && rating && !walk && (linesMode === "on" || (linesMode === "auto" && free !== null));
+  const { top, of: linesOf } = useTopLines(deps.lines, linesOn ? shownFen : null);
+  const barOf = useRef(new Map<string, string>());
   useEffect(() => {
     if (!deps.evaluate || !rating) { setEvaluation(null); return; }
+    if (linesOn) return;
     let live = true;
-    deps.evaluate(shownFen).then(e => { if (live) setEvaluation(e); }, () => { if (live) setEvaluation("error"); });
+    deps.evaluate(shownFen).then(e => { if (live) { barOf.current.set(shownFen, e.text); setEvaluation(e); } }, () => { if (live) setEvaluation("error"); });
     return () => { live = false; };
-  }, [shownFen, rating]);
+  }, [shownFen, rating, linesOn]);
+  useEffect(() => { if (linesOn && top?.fen === shownFen && top.lines[0]) setEvaluation(top.lines[0]); }, [top, linesOn]);
 
   /** „Warum dieser Zug?“: Engine-Erklärung zum ersten eigenen Zug, dazu Plan und Idee. */
   function openWhy() {
@@ -404,14 +415,12 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
 
   /** Nach dem Lösen frei weiterziehen – beide Seiten, ab der gerade gezeigten Stellung. */
   function freeMove(from: string, to: string) {
-    const g = new Chess(boardFen.current);
-    try {
-      const m = g.move({ from, to, promotion: "q" });
-      playSound(m.captured ? "capture" : "move");
-    } catch { return; }
+    const moved = playFree(boardFen.current, from, to, free);
+    if (!moved) return;
+    playSound(moved.capture ? "capture" : "move");
     // Mitten in der Erklärung: Ab hier zieht der Spieler selbst.
     if (walkOpen.current) endWalk();
-    setFree({ fen: g.fen(), last: [from, to] });
+    setFree(moved.free);
   }
 
   async function solved(practice: boolean) {
@@ -669,7 +678,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
   // Kommt dieselbe Karte gleich nochmal, verriete der Blick zurück die Lösung.
   const canLookBack = lastCard !== null && lastCard.id !== card.id;
   if (lookingBack !== null && lastCard) {
-    return <LastCard card={lastCard} Board={Board} beginner={deps.beginner} idea={deps.idea?.(lastCard)} explain={deps.why} evaluate={deps.evaluate}
+    return <LastCard card={lastCard} Board={Board} beginner={deps.beginner} idea={deps.idea?.(lastCard)} explain={deps.why} evaluate={deps.evaluate} lines={deps.lines}
       animationMs={deps.animationMs} walkStepMs={deps.walkStepMs} onClose={closeLast}
       skins={deps.skinsWorn && Object.keys(deps.skinsWorn).length ? { side: lastCard.side, worn: deps.skinsWorn } : undefined} />;
   }
@@ -801,23 +810,28 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
       {reviewing && !step && (
         <div class="train__nav">
           <button class="icon-btn" aria-label="Zum Anfang" disabled={cur === 0} onClick={() => goNav(0)}><ChevronsLeft /></button>
-          <button class="icon-btn" aria-label="Zug zurück" disabled={cur === 0} onClick={() => goNav(cur - 1)}><ChevronLeft /></button>
-          <span class="train__navpos num" role="img" aria-label={`Zug ${cur} von ${line.moves.length}`}>{cur}/{line.moves.length}</span>
-          <button class="icon-btn" aria-label="Zug vor" disabled={cur === line.moves.length} onClick={() => goNav(cur + 1)}><ChevronRight /></button>
-          <button class="icon-btn" aria-label="Zum Ende" disabled={cur === line.moves.length} onClick={() => goNav(line.moves.length)}><ChevronsRight /></button>
+          <button class="icon-btn" aria-label="Zug zurück" disabled={cur === 0 && !free} onClick={() => { const back = free && backFree(free); if (free) setFree(back); else goNav(cur - 1); }}><ChevronLeft /></button>
+          {free
+            ? <ChangeInfo change={changeOf(free, top, linesOf, barOf.current.get(free.steps.at(-1)!.fen))!} />
+            : <>
+                <span class="train__navpos num" role="img" aria-label={`Zug ${cur} von ${line.moves.length}`}>{cur}/{line.moves.length}</span>
+                <button class="icon-btn" aria-label="Zug vor" disabled={cur === line.moves.length} onClick={() => goNav(cur + 1)}><ChevronRight /></button>
+              </>}
+          {free
+            ? <button class="icon-btn" aria-label="Zurück zur Lösung" onClick={() => setFree(null)}><RotateCcw /></button>
+            : <button class="icon-btn" aria-label="Zum Ende" disabled={cur === line.moves.length} onClick={() => goNav(line.moves.length)}><ChevronsRight /></button>}
+          {deps.lines && <button class="icon-btn train__linienknopf" aria-label="Die besten Züge" aria-pressed={linesOn} onClick={() => setLinesMode(linesOn ? "off" : "on")}><ListOrdered /></button>}
         </div>
       )}
-      {reviewing && free && (
-        <button class="train__freeback" onClick={() => setFree(null)}><RotateCcw aria-hidden="true" /> Zurück zur Lösung</button>
-      )}
-      {history && (!step || step.plan) && <p class="train__moves faint" title={listed}>{history}</p>}
+      {linesOn && <EngineLines top={top} fen={shownFen} />}
+      {history && !linesOn && (!step || step.plan) && <p class="train__moves faint" title={listed}>{history}</p>}
       {card.type === "my_mistake" && (
         <p class="train__mistake">
           {mistakeSummary(card)}{" "}
           {safeGameUrl(card.gameUrl) && <a href={safeGameUrl(card.gameUrl)} target="_blank" rel="noopener noreferrer">Partie ansehen</a>}
         </p>
       )}
-      <div class="train__coach"><Coach mood={coach.mood} text={coach.text || " "} glossary={deps.beginner} /></div>
+      {!linesOn && <div class="train__coach"><Coach mood={coach.mood} text={coach.text || " "} glossary={deps.beginner} /></div>}
       {rescue && (
         <RescueBanner
           rescue={rescue}
@@ -833,7 +847,7 @@ export function Train({ cards, deps }: { cards: Card[]; deps: TrainDeps }) {
         card={card}
         session={session}
         tempo={tempo}
-        review={review}
+        review={linesOn ? null : review}
         walk={walk}
         step={step}
         canExplain={canExplain}

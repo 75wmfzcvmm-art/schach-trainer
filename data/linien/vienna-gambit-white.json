@@ -1,0 +1,111 @@
+{
+ "quelle": "auswahl",
+ "fest": 5,
+ "trotzdem": [
+  "1.e4 e5 2.Sc3 Sf6 3.f4",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5 De7 5.De2 Sg8 6.d4 d6 7.Sf3",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d6 4.Sf3 Sc6 5.Lb5 Ld7 6.d3 Le7 7.0-0"
+ ],
+ "linien": [
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Sf3 Le7 6.d4 0-0 7.Ld3 f5 8.exf6 Lxf6 9.0-0",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Sf3 Sc6 6.Lb5 Le7 7.0-0 0-0 8.De2",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Sf3 Lg4 6.De2 Sxc3 7.dxc3 Sc6 8.Lf4",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Sf3 Lc5 6.d4 Lb4 7.Ld2 c5 8.Ld3",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Sf3 Sxc3 6.bxc3 Le7 7.d4 0-0 8.Ld3",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 d4 5.exf6 dxc3 6.bxc3 Dxf6 7.Sf3 Ld6 8.d4",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Sf3 f5 6.d3 Sxc3 7.bxc3",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Sf3 c5 6.Lb5+ Sc6 7.0-0",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5 Sg8 5.Sf3 d6 6.d4 dxe5 7.De2 Le7 8.Dxe5",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5 Sg8 5.Sf3 g5 6.d4 g4 7.Lxf4 gxf3 8.Dxf3",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5 Sg8 5.Sf3 d5 6.d4 Lb4 7.Lxf4",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5 De7 5.De2 Sg8 6.d4 d6 7.Sf3 dxe5 8.Sxe5 Sc6 9.Lxf4",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5 Sg8 5.Sf3 Sc6 6.d4 d6 7.Lxf4",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 Sc6 4.fxe5 Sxe5 5.d4 Sc6 6.e5 Sg8 7.Sf3",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 Sc6 4.fxe5 Sxe5 5.d4 Sg6 6.e5 Sg8 7.Sf3 d6 8.Lc4",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d6 4.Sf3 Sc6 5.Lb5 Ld7 6.d3 Le7 7.0-0",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d6 4.Sf3 Sbd7 5.d4 exd4 6.Dxd4",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d6 4.Sf3 Lg4 5.Lc4 Sc6 6.h3 Lxf3 7.Dxf3",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 Lb4 4.fxe5 Lxc3 5.bxc3 Sxe4 6.Dg4 Sg5 7.d4 d5 8.Dxg5",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 Lb4 4.fxe5 Sxe4 5.Sxe4 d5 6.Sf2",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 Lc5 4.fxe5 Sg8 5.d4 Lb4 6.Sf3",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 De7 4.fxe5 Dxe5 5.Sf3 De7 6.d4 d6 7.Ld3",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Sf3 Lb4 6.De2 Lxc3 7.bxc3",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d6 4.Sf3 exf4 5.d4 Lg4 6.Lxf4",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d6 4.Sf3 Le7 5.d4 exd4 6.Dxd4"
+ ],
+ "karten": [
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 e5 2.Sc3 Sf6 3.f4 Sxe4",
+   "loesung": "4.Sxe4 d5 5.Sf2"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5 Sg4",
+   "loesung": "5.Dxg4 d5 6.Dxf4"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5 De7",
+   "loesung": "5.De2 Sg8 6.d4"
+  },
+  {
+   "type": "trap_avoid",
+   "bis": "1.e4 e5 2.Sc3 Sf6 3.f4 exf4",
+   "loesung": "4.e5 Sg8 5.Sf3"
+  },
+  {
+   "type": "trap_avoid",
+   "bis": "1.e4 e5 2.Sc3 Sf6 3.f4 d5",
+   "loesung": "4.fxe5 Sxe4 5.Sf3"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 e5 2.Sc3 Sf6 3.f4 Sc6",
+   "loesung": "4.fxe5 Sxe5 5.d4"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Sf3 Lg4",
+   "loesung": "6.De2 Sxc3 7.dxc3"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 d4",
+   "loesung": "5.exf6 dxc3 6.bxc3"
+  },
+  {
+   "type": "trap_avoid",
+   "bis": "1.e4 e5 2.Sc3 Sf6 3.f4 Lb4",
+   "loesung": "4.fxe5 Lxc3 5.bxc3"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 e5 2.Sc3 Sf6 3.f4 Lc5 4.fxe5 Sxe4",
+   "loesung": "5.Sxe4 Dh4+ 6.Sg3"
+  }
+ ],
+ "gruende": {
+  "1.e4 e5 2.Sc3": "deckt den Bauern e4 schon jetzt, damit du f4 spielen kannst",
+  "1.e4 e5 2.Sc3 Sf6": "greift den Bauern e4 an",
+  "1.e4 e5 2.Sc3 Sf6 3.f4": "greift den Bauern e5 an und öffnet später die f-Linie",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 exf4": "nimmt den angebotenen Bauern",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5": "vertreibt den Springer f6, der nur nach g8 zurück kann",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5 Sg8": "geht ins Startfeld zurück – ein anderes sicheres Feld gibt es nicht",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5 Sg8 5.Sf3": "verhindert das Schach der Dame auf h4 und deckt den Bauern e5",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5 De7": "fesselt den Bauern e5 an deinen König",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5 De7 5.De2": "deckt den Bauern e5 und hebt die Fesselung auf",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 exf4 4.e5 Sg8 5.Sf3 g5": "deckt den Mehrbauern f4",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d5": "schlägt in der Mitte zurück – die beste Antwort",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Sf3": "nimmt der Dame das Feld h4 und deckt den Bauern e5",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Sf3 Lg4": "fesselt den Springer f3 an die Dame",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Sf3 Lg4 6.De2": "greift den Springer e4 an und hebt die Fesselung auf",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Sf3 Lc5": "greift zusammen mit dem Springer e4 den Punkt f2 an",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d5 4.fxe5 Sxe4 5.Sf3 c5": "nimmt dir das Feld d4",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d6": "deckt den Bauern e5 und spielt vorsichtig",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 d6 4.Sf3 Lg4": "fesselt den Springer f3 an die Dame",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 Lb4": "droht, deinen Springer c3 zu tauschen und den Bauern e4 zu holen",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 Lc5": "zielt auf g1, lässt aber den Bauern e5 ungedeckt",
+  "1.e4 e5 2.Sc3 Sf6 3.f4 Sc6 4.fxe5 Sxe5 5.d4": "vertreibt den Springer e5 und baut ein breites Zentrum auf"
+ }
+}

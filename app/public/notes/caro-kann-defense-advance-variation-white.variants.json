@@ -73,6 +73,60 @@
       "ziel": "Schlag auf c5 und stell den Läufer nach b5, dort fesselt er den Springer c6: Der Springer darf nicht weg, weil dahinter der König steht.",
       "gegner": "Schwarz will den Bauern auf c5 zurückholen und deinen Bauern e5 mit dem Springer angreifen.",
       "falle": "Nach dem Läufertausch auf c6 zielt der schwarze Läufer auf g2 und deinen Turm h1. Zieh dann den Springer nicht nach c3: Mit d4 gewinnt Schwarz ihn und öffnet die Diagonale."
+    },
+    {
+      "id": "g-bauer-g6",
+      "name": "Schwarz stellt den Läufer nach g7",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "d2d4",
+          "d7d5",
+          "e4e5",
+          "g7g6"
+        ]
+      ],
+      "worum": "Dein Bauer auf e5 sperrt den Läufer g7 ein. Schwarz hat Zeit verloren und wenig Platz.",
+      "ziel": "Spiel Sf3, Le2 und rochiere. Kommt der Läufer nach g4, deck den Springer f3 mit dem zweiten Springer.",
+      "gegner": "Schwarz will deinen Springer f3 tauschen und dann mit c5 oder f6 die Kette angreifen.",
+      "falle": "Lass dich nicht zu schnellen Angriffen verleiten. Der eingesperrte Läufer läuft nicht weg."
+    },
+    {
+      "id": "dame-b6-frueh",
+      "name": "Schwarz zieht die Dame früh nach b6",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "d2d4",
+          "d7d5",
+          "e4e5",
+          "d8b6"
+        ]
+      ],
+      "worum": "Die Dame greift b2 an, steht aber allein. Du bekommst Zeit für deine Entwicklung.",
+      "ziel": "Spiel Sf3, Le2 und rochiere. Öffne mit c4 die Mitte, solange der schwarze König noch dort steht.",
+      "gegner": "Schwarz will mit c5 deinen Bauern d4 angreifen.",
+      "falle": "Stell den Läufer c1 nicht gedankenlos weg. Danach ist b2 ungedeckt."
+    },
+    {
+      "id": "bauer-a6",
+      "name": "Schwarz wartet mit a6",
+      "match": [
+        [
+          "e2e4",
+          "c7c6",
+          "d2d4",
+          "d7d5",
+          "e4e5",
+          "a7a6"
+        ]
+      ],
+      "worum": "Der Zug a6 nimmt deinem Läufer das Feld b5. Sonst ändert sich wenig, und du hast mehr Platz.",
+      "ziel": "Entwickle mit Sf3 und Le2, rochiere und stütz d4 mit c3.",
+      "gegner": "Schwarz will c5 spielen, ohne dass dein Läufer auf b5 Schach gibt.",
+      "falle": "Steht der Läufer auf g4, rochiere zuerst und stütz dann d4."
     }
   ],
   "landkarte": [
@@ -99,6 +153,21 @@
           "zug": "c6c5",
           "san": "3…c5",
           "variante": "c-bauer-sofort"
+        },
+        {
+          "zug": "g7g6",
+          "san": "3…g6",
+          "variante": "g-bauer-g6"
+        },
+        {
+          "zug": "d8b6",
+          "san": "3…Db6",
+          "variante": "dame-b6-frueh"
+        },
+        {
+          "zug": "a7a6",
+          "san": "3…a6",
+          "variante": "bauer-a6"
         }
       ]
     }
@@ -497,6 +566,141 @@
       ],
       "varianten": [
         "vorstoss-allgemein"
+      ]
+    },
+    {
+      "id": "g6-sbd2",
+      "titel": "Den Springer f3 decken",
+      "merksatz": "Wird ein Springer angegriffen, deck ihn mit dem anderen.",
+      "text": "Nach dem Tausch schlägt der zweite Springer zurück.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "g7g6",
+        "g1f3",
+        "c8g4"
+      ],
+      "pfeile": [
+        "b1d2"
+      ],
+      "ringe": [
+        "f3"
+      ],
+      "varianten": [
+        "g-bauer-g6"
+      ]
+    },
+    {
+      "id": "g6-rochade",
+      "titel": "Erst der König",
+      "merksatz": "Ist der Gegner eng, brauchst du keine Eile.",
+      "text": "Rochiere, dann greif mit deinen Bauern an.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "g7g6",
+        "g1f3",
+        "f8g7",
+        "f1e2",
+        "c8g4"
+      ],
+      "pfeile": [
+        "e1g1"
+      ],
+      "ringe": [
+        "g7"
+      ],
+      "varianten": [
+        "g-bauer-g6"
+      ]
+    },
+    {
+      "id": "db6-c4",
+      "titel": "Die Mitte aufbrechen",
+      "merksatz": "Steht der König in der Mitte, öffne Linien.",
+      "text": "Mit c4 greifst du d5 an, die Stütze der Kette.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "d8b6",
+        "g1f3",
+        "c8f5",
+        "f1e2",
+        "e7e6",
+        "e1g1",
+        "c6c5"
+      ],
+      "pfeile": [
+        "c2c4"
+      ],
+      "ringe": [
+        "d5",
+        "e8"
+      ],
+      "varianten": [
+        "dame-b6-frueh"
+      ]
+    },
+    {
+      "id": "db6-rochade",
+      "titel": "Schneller entwickelt",
+      "merksatz": "Zieht die Dame früh, entwickle dich schneller.",
+      "text": "Nach der Rochade bist du zum Öffnen bereit.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "d8b6",
+        "g1f3",
+        "c8g4",
+        "f1e2",
+        "e7e6"
+      ],
+      "pfeile": [
+        "e1g1"
+      ],
+      "ringe": [
+        "b6"
+      ],
+      "varianten": [
+        "dame-b6-frueh",
+        "bauer-a6"
+      ]
+    },
+    {
+      "id": "a6-le2",
+      "titel": "Fesselung lösen",
+      "merksatz": "Fesselt ein Läufer deinen Springer, stell einen Läufer dahinter.",
+      "text": "Auf e2 deckt er f3, und du kannst rochieren.",
+      "zuege": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "a7a6",
+        "g1f3",
+        "c8g4"
+      ],
+      "pfeile": [
+        "f1e2"
+      ],
+      "ringe": [
+        "f3"
+      ],
+      "varianten": [
+        "bauer-a6"
       ]
     }
   ]

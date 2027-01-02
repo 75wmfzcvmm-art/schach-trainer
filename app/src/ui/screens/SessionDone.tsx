@@ -58,7 +58,7 @@ const ruhig = () => typeof matchMedia === "function" && matchMedia("(prefers-red
 
 interface Zaehlwerte { prozent: number; richtig: number; gesamt: number; zeit: number; gemeistert: number }
 
-export function SessionDone({ summary, onClose, onMore, loadTomorrow, loadWays }: { summary: SessionSummary; onClose: () => void; onMore?: () => void | Promise<void>; loadTomorrow?: () => Promise<{ due: number; fresh: number; opening?: string }>; loadWays?: () => Promise<WayResult[]> }) {
+export function SessionDone({ summary, onClose, onMore, loadTomorrow, loadWays, filmed }: { /** Reise, die der Reisefilm eben gezeigt hat: Ihre Karte steht schon fertig da. */ filmed?: string; summary: SessionSummary; onClose: () => void; onMore?: () => void | Promise<void>; loadTomorrow?: () => Promise<{ due: number; fresh: number; opening?: string }>; loadWays?: () => Promise<WayResult[]> }) {
   const [days, setDays] = useState(summary.streakBefore);
   const [startet, setStartet] = useState(false);
   // Reisen der Runde: je Welt zeichnet sich der Weg vom Stand davor bis zum Stand jetzt.
@@ -182,9 +182,9 @@ export function SessionDone({ summary, onClose, onMore, loadTomorrow, loadWays }
               <span class="num">{line.reached} von {line.places} Orten</span>
             </div>
             <div class="jmap done__way" data-journey={w.journey.theme ?? ""}>
-              <JourneyMap journey={w.journey} progress={w.to} from={w.from} arrivedAt={neu ? w.to.reached - 1 : -1} view={wayView(w.journey, w.to)} id={`done-way-${i}`} />
+              <JourneyMap journey={w.journey} progress={w.to} from={w.slug === filmed ? undefined : w.from} arrivedAt={neu && w.slug !== filmed ? w.to.reached - 1 : -1} view={wayView(w.journey, w.to)} id={`done-way-${i}`} />
             </div>
-            {neu ? <OrtAnkunft ort={neu} />
+            {neu ? <OrtAnkunft ort={neu} still={w.slug === filmed} />
               : line.next ? <p class="done__welt-next">Noch {cardsText(line.toNext)} bis {line.next}</p>
               : <p class="done__welt-next">Reise geschafft</p>}
             <Button variant="secondary" size="sm" onClick={() => openJourney(w.slug)}>Karte ansehen</Button>

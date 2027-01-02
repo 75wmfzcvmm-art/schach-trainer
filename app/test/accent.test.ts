@@ -17,6 +17,9 @@ test("every opening has the accent of its country, or none", () => {
     "scandinavian-defense-black": "nordic", "kings-indian-defense-black": "in",
     "caro-kann-defense-black": null, "caro-kann-defense-advance-variation-white": null, "slav-defense-black": null,
     "queens-gambit-declined-black": null,
+    "english-opening-white": "gb", "vienna-gambit-white": "at", "philidor-defense-black": "fr", "kings-indian-attack-white": "in",
+    "ruy-lopez-white": null, "ruy-lopez-black": null, "petrovs-defense-black": null, "kings-gambit-white": null, "catalan-opening-white": null,
+    "nimzo-indian-defense-black": null, "grunfeld-defense-black": null, "dutch-defense-black": null, "pirc-defense-black": null, "alekhine-defense-black": null,
   };
   expect(Object.keys(expected).sort()).toEqual(Object.keys(guide).sort());
   for (const [slug, a] of Object.entries(expected)) expect(accentOf(slug), slug).toBe(a);

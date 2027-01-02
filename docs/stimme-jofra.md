@@ -22,7 +22,7 @@ Nach diesen Regeln änderten sich 307 Texte. Neu aufgenommen über das Plugin (1
 - Stufe 2 (doppeltes „schlägt“): alle bis auf 22 lange Sätze
 - Stufe 1 (nur fehlende Pause, 75 Texte): noch alte Aufnahme
 
-`python3 scripts/record_voice.py --count --texts` zeigt den Rest (zuletzt 100 Texte, ≈ 8.600 Zeichen); nach dem nächsten Monats-Guthaben mit `--texts` aufnehmen.
+`python3 scripts/record_voice.py --count --texts` zeigt den Rest (Stand 02.01.2027 nach der Überarbeitung: 5.537 Aufnahmen, ≈ 378.000 Zeichen; dazu 67 Führungen der 14 neuen Eröffnungen, ≈ 4.700 Zeichen); nach dem nächsten Monats-Guthaben mit `--texts` aufnehmen.
 
 ## Was Gambi danach vorliest
 - Sprüche zu Aufgabe, Lob, Fehler, Rundenende und Begrüßung, mit Akzent der Eröffnung

@@ -1,0 +1,50 @@
+{
+ "quelle": "zusatz",
+ "linien": [
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.d4 Lxd4 5.Sxd4 Sxd4 6.0-0 d6 7.f4 Sf6 8.fxe5 dxe5",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.d4 Lxd4 5.Sxd4 Sxd4 6.Le3 Sc6 7.0-0 Sf6 8.Sc3 d6",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.d4 Lxd4 5.c3 Lb6 6.Sg5 Sh6 7.0-0 0-0",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.Lxf7+ Kxf7 5.Sxe5+ Sxe5 6.Dh5+ Kf8 7.Dxe5 d6 8.Dg3 Sf6",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.Lxf7+ Kxf7 5.Sxe5+ Sxe5 6.d4 Lxd4 7.Dxd4 d6 8.0-0 Sf6",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.Lxf7+ Kxf7 5.0-0 Sf6 6.c3 Lb6 7.d4 d6",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.De2 Sf6 5.c3 0-0 6.d3 d5 7.exd5 Sxd5 8.0-0 Lg4",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.De2 Sf6 5.d3 0-0 6.0-0 d6 7.a4 Te8"
+ ],
+ "karten": [
+  {
+   "type": "trap_avoid",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.Lxf7+ Kxf7 5.Sxe5+ Sxe5 6.Dh5+",
+   "loesung": "6…Kf8 7.Dxe5 d6 8.Dg3 Sf6"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.Lxf7+ Kxf7 5.Sg5+",
+   "loesung": "5…Dxg5 6.d4 Dxg2"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.De2 Sf6 5.c3 0-0 6.d3",
+   "loesung": "6…d5 7.exd5 Sxd5"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.d4 Lxd4 5.c3",
+   "loesung": "5…Lb6 6.Sg5 Sh6"
+  }
+ ],
+ "gruende": {
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.Lxf7+": "opfert den Läufer, um den König herauszulocken",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.Lxf7+ Kxf7 5.Sxe5+": "opfert auch noch den Springer",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.Lxf7+ Kxf7 5.Sxe5+ Sxe5 6.Dh5+ Kf8": "lässt den Springer e5 stehen, damit …d6 die Dame trifft",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.Lxf7+ Kxf7 5.0-0 Sf6 6.c3 Lb6": "weicht aus, bevor Weiß d4 spielt",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.d4 Lxd4 5.Sxd4 Sxd4 6.Le3 Sc6": "bringt den Springer vor dem Läufer e3 in Sicherheit",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.De2": "deckt den Bauern e4",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.De2 Sf6 5.c3": "bereitet den Vorstoß d4 vor",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.De2 Sf6 5.c3 0-0 6.d3 d5 7.exd5 Sxd5 8.0-0 Lg4": "fesselt den Springer f3 an die Dame e2",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.De2 Sf6 5.d3 0-0 6.0-0 d6 7.a4": "macht dem Läufer c4 das Feld a2 frei",
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.De2 Sf6 5.d3 0-0 6.0-0 d6 7.a4 Te8": "stellt den Turm auf die Linie der Dame e2"
+ },
+ "trotzdem": [
+  "1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.Lxf7+ Kxf7 5.Sxe5+ Sxe5 6.Dh5+ Kf8"
+ ]
+}

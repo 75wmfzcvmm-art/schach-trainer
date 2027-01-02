@@ -17,7 +17,7 @@ test("every opening has its own colourful person who explains it", () => {
   expect(PERSONA_OF["italian-game-white"]).toBe(PERSONA_OF["italian-game-black"]);
   expect(PERSONA_OF["sicilian-defense-black"]).toBe(PERSONA_OF["sicilian-defense-alapin-variation-white"]);
   const names = new Set(Object.values(PERSONAS).map(p => p.name));
-  expect(names.size).toBe(12);
+  expect(names.size).toBe(23);
 });
 
 test("several people on one page do not share clip ids", () => {

@@ -1,0 +1,507 @@
+{
+  "slug": "ruy-lopez-white",
+  "variants": [
+    {
+      "id": "a6-geschlossen",
+      "name": "Schwarz spielt a6 und rochiert",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6"
+        ]
+      ],
+      "worum": "Dein Läufer geht nach a4 und hält den Druck auf den Springer c6. Danach baust du dich in Ruhe auf.",
+      "ziel": "Spiel 0-0, d3, c3 und Te1. Später öffnest du die Mitte mit d4.",
+      "gegner": "Schwarz will mit b5 deinen Läufer vertreiben und am Damenflügel Platz gewinnen.",
+      "falle": "Warte nicht mit dem Rückzug des Läufers: Nach b5 gehört er sofort nach b3."
+    },
+    {
+      "id": "offen-e4",
+      "name": "Schwarz nimmt den Bauern e4",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "a7a6",
+          "b5a4",
+          "g8f6",
+          "e1g1",
+          "f6e4"
+        ]
+      ],
+      "worum": "Schwarz nimmt den Bauern, aber sein König steht noch in der Mitte. Du öffnest sofort das Zentrum.",
+      "ziel": "Spiel d4. Gibt Schwarz d5 und Le6, stützt c3 deinen Läufer und deine Mitte.",
+      "gegner": "Schwarz will den Springer e4 mit d5 festhalten und aktiv stehen.",
+      "falle": "Versuch nicht, den Bauern sofort zurückzuholen. Erst d4, dann die e-Linie."
+    },
+    {
+      "id": "berlin",
+      "name": "Schwarz greift e4 mit dem Springer an",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "g8f6"
+        ]
+      ],
+      "worum": "Du deckst e4 ruhig mit d3. So vermeidest du den frühen Damentausch.",
+      "ziel": "Spiel d3, c3, 0-0 und den Springer über d2 nach f1 und g3.",
+      "gegner": "Schwarz will ein sicheres, ruhiges Spiel.",
+      "falle": "Steht der schwarze Läufer auf e7 und der König noch in der Mitte, prüf sofort Lxc6 und Sxe5."
+    },
+    {
+      "id": "steinitz-d6",
+      "name": "Schwarz deckt e5 mit d6",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "d7d6"
+        ]
+      ],
+      "worum": "Schwarz steht fest, aber eng. Der Springer c6 ist gefesselt.",
+      "ziel": "Spiel sofort d4. Tauscht Schwarz, nimm mit dem Springer und entwickle dich frei.",
+      "gegner": "Schwarz will mit Ld7 die Fesselung lösen und dann rochieren.",
+      "falle": "Spielt Schwarz a6, nutz die Chance: Lxc6 und dxe5 reißen seine Stellung auf."
+    },
+    {
+      "id": "klassisch-c5",
+      "name": "Schwarz stellt den Läufer nach c5",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "f8c5"
+        ]
+      ],
+      "worum": "Der Läufer c5 steht aktiv, ist aber ein Ziel für deine Bauern.",
+      "ziel": "Spiel c3 und d4. Jeder Bauernzug greift eine Figur an.",
+      "gegner": "Schwarz will f2 angreifen und schnell rochieren.",
+      "falle": "Gibt der Läufer auf b4 Schach, darf dein König nach f1. Dann hängt sogar der Läufer."
+    },
+    {
+      "id": "seltene-antworten",
+      "name": "Schwarz antwortet selten",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "c6d4"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "f7f5"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "g8e7"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "g1f3",
+          "b8c6",
+          "f1b5",
+          "g7g6"
+        ]
+      ],
+      "worum": "Schwarz weicht früh ab. Deine Entwicklung ist schneller als seine.",
+      "ziel": "Gegen Sd4 tausche und rochiere. Gegen f5 deck mit d3. Gegen g6 oder Sge7 öffne die Mitte mit d4.",
+      "gegner": "Schwarz hofft, dass du die genaue Antwort nicht kennst.",
+      "falle": "Nach f5 nimm nicht sofort auf f5. Deck e4 mit d3 und lass Schwarz tauschen."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5"
+      ],
+      "zweige": [
+        {
+          "zug": "a7a6",
+          "san": "3…a6",
+          "variante": "a6-geschlossen"
+        },
+        {
+          "zug": "g8f6",
+          "san": "3…Sf6",
+          "variante": "berlin"
+        },
+        {
+          "zug": "d7d6",
+          "san": "3…d6",
+          "variante": "steinitz-d6"
+        },
+        {
+          "zug": "f8c5",
+          "san": "3…Lc5",
+          "variante": "klassisch-c5"
+        },
+        {
+          "zug": "c6d4",
+          "san": "3…Sd4",
+          "variante": "seltene-antworten"
+        },
+        {
+          "zug": "f7f5",
+          "san": "3…f5",
+          "variante": "seltene-antworten"
+        },
+        {
+          "zug": "g7g6",
+          "san": "3…g6",
+          "variante": "seltene-antworten"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "e1g1"
+      ],
+      "zweige": [
+        {
+          "zug": "f8e7",
+          "san": "5…Le7",
+          "variante": "a6-geschlossen"
+        },
+        {
+          "zug": "f6e4",
+          "san": "5…Sxe4",
+          "variante": "offen-e4"
+        }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "turm-e1",
+      "titel": "Der Turm hinter den Bauern",
+      "merksatz": "Stütz e4, bevor du die Mitte öffnest.",
+      "text": "Auf e1 steht der Turm hinter deinem Bauern e4.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "e1g1",
+        "f8e7",
+        "d2d3",
+        "b7b5",
+        "a4b3",
+        "d7d6",
+        "c2c3",
+        "e8g8"
+      ],
+      "pfeile": [
+        "f1e1"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "a6-geschlossen"
+      ]
+    },
+    {
+      "id": "c3-d4",
+      "titel": "Mitte mit c3 und d4",
+      "merksatz": "Der Bauer c3 macht d4 erst stark.",
+      "text": "Greift d4 dabei eine Figur an, gewinnst du Zeit.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "e1g1",
+        "f8c5"
+      ],
+      "pfeile": [
+        "c2c3",
+        "d2d4"
+      ],
+      "ringe": [
+        "d4",
+        "c5"
+      ],
+      "varianten": [
+        "a6-geschlossen",
+        "klassisch-c5"
+      ]
+    },
+    {
+      "id": "offen-d4",
+      "titel": "Die Mitte sofort öffnen",
+      "merksatz": "Steht der gegnerische König in der Mitte, öffne sie.",
+      "text": "Mit d4 droht der Turm auf der e-Linie.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "e1g1",
+        "f6e4"
+      ],
+      "pfeile": [
+        "d2d4"
+      ],
+      "ringe": [
+        "e4",
+        "e8"
+      ],
+      "varianten": [
+        "offen-e4"
+      ]
+    },
+    {
+      "id": "offen-c3",
+      "titel": "Ein Platz für den Läufer",
+      "merksatz": "Gib deinem guten Läufer ein Rückzugsfeld.",
+      "text": "Nach c3 darf der Läufer b3 nach c2.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "a7a6",
+        "b5a4",
+        "g8f6",
+        "e1g1",
+        "f6e4",
+        "d2d4",
+        "b7b5",
+        "a4b3",
+        "d7d5",
+        "d4e5",
+        "c8e6"
+      ],
+      "pfeile": [
+        "c2c3"
+      ],
+      "ringe": [
+        "c2",
+        "d4"
+      ],
+      "varianten": [
+        "offen-e4"
+      ]
+    },
+    {
+      "id": "berlin-wanderung",
+      "titel": "Der Springer wandert",
+      "merksatz": "In ruhigen Stellungen such für jede Figur das beste Feld.",
+      "text": "Der Springer geht über d2 nach f1 und g3.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "g8f6",
+        "d2d3",
+        "f8c5",
+        "c2c3",
+        "e8g8",
+        "e1g1",
+        "d7d6"
+      ],
+      "pfeile": [
+        "b1d2"
+      ],
+      "ringe": [
+        "f1",
+        "g3"
+      ],
+      "varianten": [
+        "berlin"
+      ]
+    },
+    {
+      "id": "berlin-e5",
+      "titel": "Der Bauer e5 fällt",
+      "merksatz": "Nimm den Verteidiger weg, dann fällt der Bauer.",
+      "text": "Erst Lxc6, dann schlägt der Springer auf e5.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "g8f6",
+        "d2d3",
+        "f8e7"
+      ],
+      "pfeile": [
+        "b5c6"
+      ],
+      "ringe": [
+        "c6",
+        "e5"
+      ],
+      "varianten": [
+        "berlin"
+      ]
+    },
+    {
+      "id": "steinitz-d4",
+      "titel": "Platz gewinnen",
+      "merksatz": "Steht der Gegner eng, nimm ihm noch mehr Platz.",
+      "text": "Der Springer c6 ist gefesselt und kann d4 schlecht angreifen.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "d7d6"
+      ],
+      "pfeile": [
+        "d2d4"
+      ],
+      "ringe": [
+        "d4",
+        "c6"
+      ],
+      "varianten": [
+        "steinitz-d6",
+        "seltene-antworten"
+      ]
+    },
+    {
+      "id": "steinitz-abriss",
+      "titel": "Erst tauschen, dann schlagen",
+      "merksatz": "Steht e5 nur einmal gedeckt, rechne den Tausch durch.",
+      "text": "Nach bxc6 verliert Schwarz e5 und die Rochade.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "d7d6",
+        "d2d4",
+        "a7a6"
+      ],
+      "pfeile": [
+        "b5c6"
+      ],
+      "ringe": [
+        "c6",
+        "e5"
+      ],
+      "varianten": [
+        "steinitz-d6"
+      ]
+    },
+    {
+      "id": "c5-kf1",
+      "titel": "Der König geht zur Seite",
+      "merksatz": "Nicht jedes Schach musst du abblocken.",
+      "text": "Auf f1 steht dein König sicher, und der Läufer b4 hängt.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "f8c5",
+        "c2c3",
+        "d7d6",
+        "d2d4",
+        "e5d4",
+        "c3d4",
+        "c5b4"
+      ],
+      "pfeile": [
+        "e1f1"
+      ],
+      "ringe": [
+        "b4"
+      ],
+      "varianten": [
+        "klassisch-c5"
+      ]
+    },
+    {
+      "id": "g6-rochade",
+      "titel": "Mitte und Rochade",
+      "merksatz": "Hast du die Mitte, bring den König in Sicherheit.",
+      "text": "Bauern auf d4 und e4 geben dir viel Platz.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6",
+        "f1b5",
+        "g7g6",
+        "c2c3",
+        "f8g7",
+        "d2d4",
+        "e5d4",
+        "c3d4",
+        "g8e7"
+      ],
+      "pfeile": [
+        "e1g1"
+      ],
+      "ringe": [
+        "d4",
+        "e4"
+      ],
+      "varianten": [
+        "seltene-antworten"
+      ]
+    }
+  ]
+}

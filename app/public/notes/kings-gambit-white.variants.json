@@ -1,0 +1,590 @@
+{
+  "slug": "kings-gambit-white",
+  "variants": [
+    {
+      "id": "g5-verteidigung",
+      "name": "Schwarz hält den Bauern mit g5",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "f2f4",
+          "e5f4",
+          "g1f3",
+          "g7g5"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "f2f4",
+          "e5f4",
+          "g1f3",
+          "h7h6"
+        ]
+      ],
+      "worum": "Schwarz deckt den Bauern f4 mit g5. Du greifst diese Kette sofort mit h4 an.",
+      "ziel": "Spiel h4. Nach g4 springt dein Springer nach e5 und greift g4 und f7 an.",
+      "gegner": "Schwarz will den Mehrbauern behalten und deinen König unter Druck setzen.",
+      "falle": "Lass dich nicht verführen, ruhig zu spielen: Ohne h4 sitzt die schwarze Kette fest."
+    },
+    {
+      "id": "d6-fischer",
+      "name": "Schwarz spielt d6",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "f2f4",
+          "e5f4",
+          "g1f3",
+          "d7d6"
+        ]
+      ],
+      "worum": "Schwarz nimmt deinem Springer das Feld e5, bevor er g5 spielt.",
+      "ziel": "Spiel d4. Greift Schwarz mit g5 und g4 an, geht dein Springer ruhig nach g1 zurück.",
+      "gegner": "Schwarz will f4 halten, ohne dass dein Springer nach e5 kommt.",
+      "falle": "Der Rückzug nach g1 sieht seltsam aus, ist aber richtig: Der Bauer f4 fällt danach."
+    },
+    {
+      "id": "d5-modern",
+      "name": "Schwarz gibt den Bauern mit d5 zurück",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "f2f4",
+          "e5f4",
+          "g1f3",
+          "d7d5"
+        ]
+      ],
+      "worum": "Schwarz will schnell entwickeln statt den Bauern zu halten.",
+      "ziel": "Nimm auf d5, spiel Lc4 oder Sc3 und rochiere schnell.",
+      "gegner": "Schwarz will ein gleiches, offenes Spiel.",
+      "falle": "Schau nach Schachs auf der e-Linie. Rochiere, bevor du angreifst."
+    },
+    {
+      "id": "springer-angriff",
+      "name": "Schwarz entwickelt einen Springer",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "f2f4",
+          "e5f4",
+          "g1f3",
+          "g8f6"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "f2f4",
+          "e5f4",
+          "g1f3",
+          "b8c6"
+        ]
+      ],
+      "worum": "Schwarz greift e4 an oder stützt die Mitte. Du nimmst dir Platz mit e5 und d4.",
+      "ziel": "Gegen Sf6 zieh e5. Gegen Sc6 spiel d4. Den Bauern f4 holst du dir danach.",
+      "gegner": "Schwarz will Figuren entwickeln und den Bauern f4 mit Sh5 decken.",
+      "falle": "Lauf dem Bauern f4 nicht hinterher. Erst die Mitte, dann der Läufer."
+    },
+    {
+      "id": "cunningham",
+      "name": "Schwarz droht Schach auf h4",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "f2f4",
+          "e5f4",
+          "g1f3",
+          "f8e7"
+        ]
+      ],
+      "worum": "Nach Lh4+ verlierst du die Rochade, aber dein König steht auf f1 sicher.",
+      "ziel": "Spiel Lc4, geh bei Schach nach f1 und hol dir die Mitte mit d4.",
+      "gegner": "Schwarz will deinen König in der Mitte festhalten.",
+      "falle": "Stell dem Schach nichts mit g3 entgegen: Das öffnet deinen König."
+    },
+    {
+      "id": "laeufer-c5",
+      "name": "Schwarz lehnt ab mit Lc5",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "f2f4",
+          "f8c5"
+        ]
+      ],
+      "worum": "Der Läufer c5 verhindert deine Rochade. Du baust dir mit c3 und d4 die Mitte und verjagst ihn.",
+      "ziel": "Spiel Sf3, c3 und d4.",
+      "gegner": "Schwarz will f2 angreifen und dich an der Rochade hindern.",
+      "falle": "Nimm im 3. Zug nicht auf e5: Dann kommt die Dame mit Schach auf h4."
+    },
+    {
+      "id": "gegengambit-d5",
+      "name": "Schwarz schlägt mit d5 zurück",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "f2f4",
+          "d7d5"
+        ]
+      ],
+      "worum": "Schwarz opfert selbst. Nimm auf d5 und löse dann den Bauern e4 mit d3 auf.",
+      "ziel": "Nach e4 spiel d3, tausch und entwickle dich mit Sf3 und De2.",
+      "gegner": "Schwarz will dich mit dem Bauern e4 einengen.",
+      "falle": "Lass den Bauern e4 nicht stehen. Er nimmt deinem Springer das Feld f3."
+    },
+    {
+      "id": "andere-ablehnung",
+      "name": "Schwarz deckt oder greift selbst an",
+      "match": [
+        [
+          "e2e4",
+          "e7e5",
+          "f2f4",
+          "b8c6"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "f2f4",
+          "d7d6"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "f2f4",
+          "g8f6"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "f2f4",
+          "d8h4"
+        ],
+        [
+          "e2e4",
+          "e7e5",
+          "f2f4",
+          "d8f6"
+        ]
+      ],
+      "worum": "Schwarz nimmt den Bauern nicht. Dann steht deiner auf f4 schon gut.",
+      "ziel": "Spiel Sf3 und Lb5. Nach Sf6 nimm auf e5, nach Dh4+ antworte g3.",
+      "gegner": "Schwarz will die Mitte halten und später auf f4 nehmen.",
+      "falle": "Nach dem Schach auf h4 bleib ruhig: g3 vertreibt die Dame mit Tempo."
+    }
+  ],
+  "landkarte": [
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "f2f4"
+      ],
+      "zweige": [
+        {
+          "zug": "e5f4",
+          "san": "2…exf4",
+          "variante": "g5-verteidigung"
+        },
+        {
+          "zug": "f8c5",
+          "san": "2…Lc5",
+          "variante": "laeufer-c5"
+        },
+        {
+          "zug": "d7d5",
+          "san": "2…d5",
+          "variante": "gegengambit-d5"
+        },
+        {
+          "zug": "b8c6",
+          "san": "2…Sc6",
+          "variante": "andere-ablehnung"
+        },
+        {
+          "zug": "d7d6",
+          "san": "2…d6",
+          "variante": "andere-ablehnung"
+        },
+        {
+          "zug": "g8f6",
+          "san": "2…Sf6",
+          "variante": "andere-ablehnung"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "e2e4",
+        "e7e5",
+        "f2f4",
+        "e5f4",
+        "g1f3"
+      ],
+      "zweige": [
+        {
+          "zug": "g7g5",
+          "san": "3…g5",
+          "variante": "g5-verteidigung"
+        },
+        {
+          "zug": "d7d6",
+          "san": "3…d6",
+          "variante": "d6-fischer"
+        },
+        {
+          "zug": "d7d5",
+          "san": "3…d5",
+          "variante": "d5-modern"
+        },
+        {
+          "zug": "g8f6",
+          "san": "3…Sf6",
+          "variante": "springer-angriff"
+        },
+        {
+          "zug": "f8e7",
+          "san": "3…Le7",
+          "variante": "cunningham"
+        }
+      ]
+    }
+  ],
+  "mittelspiel": [
+    {
+      "id": "h4-hebel",
+      "titel": "Die Kette aufbrechen",
+      "merksatz": "Greif eine Bauernkette an, bevor sie fest steht.",
+      "text": "Mit h4 triffst du g5, die Stütze des Bauern f4.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "f2f4",
+        "e5f4",
+        "g1f3",
+        "g7g5"
+      ],
+      "pfeile": [
+        "h2h4"
+      ],
+      "ringe": [
+        "g5",
+        "f4"
+      ],
+      "varianten": [
+        "g5-verteidigung"
+      ]
+    },
+    {
+      "id": "se5",
+      "titel": "Der Springer nach e5",
+      "merksatz": "Geh nach vorn, wenn der Zug zwei Dinge angreift.",
+      "text": "Auf e5 greift er g4 und f7 an.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "f2f4",
+        "e5f4",
+        "g1f3",
+        "g7g5",
+        "h2h4",
+        "g5g4"
+      ],
+      "pfeile": [
+        "f3e5"
+      ],
+      "ringe": [
+        "g4",
+        "f7"
+      ],
+      "varianten": [
+        "g5-verteidigung"
+      ]
+    },
+    {
+      "id": "d4-mitte",
+      "titel": "Die ganze Mitte",
+      "merksatz": "Hat der Gegner keinen e-Bauern mehr, nimm die Mitte.",
+      "text": "Mit d4 öffnest du auch den Läufer c1 gegen f4.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "f2f4",
+        "e5f4",
+        "g1f3",
+        "d7d6"
+      ],
+      "pfeile": [
+        "d2d4"
+      ],
+      "ringe": [
+        "d4",
+        "f4"
+      ],
+      "varianten": [
+        "d6-fischer",
+        "cunningham",
+        "springer-angriff"
+      ]
+    },
+    {
+      "id": "sg1",
+      "titel": "Zurück ist richtig",
+      "merksatz": "Ein Rückzug ist gut, wenn danach ein Bauer fällt.",
+      "text": "Der Läufer c1 schlägt bald auf f4.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "f2f4",
+        "e5f4",
+        "g1f3",
+        "d7d6",
+        "d2d4",
+        "g7g5",
+        "h2h4",
+        "g5g4"
+      ],
+      "pfeile": [
+        "f3g1"
+      ],
+      "ringe": [
+        "f4"
+      ],
+      "varianten": [
+        "d6-fischer"
+      ]
+    },
+    {
+      "id": "d5-rochade",
+      "titel": "Schnell rochieren",
+      "merksatz": "In offenen Stellungen zählt jeder Entwicklungszug.",
+      "text": "Nach der Rochade steht dein Turm auf der f-Linie.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "f2f4",
+        "e5f4",
+        "g1f3",
+        "d7d5",
+        "e4d5",
+        "g8f6",
+        "f1c4",
+        "f6d5"
+      ],
+      "pfeile": [
+        "e1g1"
+      ],
+      "ringe": [
+        "f1"
+      ],
+      "varianten": [
+        "d5-modern",
+        "gegengambit-d5"
+      ]
+    },
+    {
+      "id": "d5-lf4",
+      "titel": "Den Bauern zurückholen",
+      "merksatz": "Hol den Bauern f4, wenn der Zug entwickelt.",
+      "text": "Der Läufer schlägt auf f4 und steht aktiv.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "f2f4",
+        "e5f4",
+        "g1f3",
+        "d7d5",
+        "e4d5",
+        "f8d6",
+        "b1c3",
+        "g8f6",
+        "d1e2",
+        "d6e7",
+        "d2d4",
+        "e8g8"
+      ],
+      "pfeile": [
+        "c1f4"
+      ],
+      "ringe": [
+        "f4"
+      ],
+      "varianten": [
+        "d5-modern"
+      ]
+    },
+    {
+      "id": "e5-springer",
+      "titel": "Den Springer vertreiben",
+      "merksatz": "Steht ein Springer auf f6, frag ihn mit e5.",
+      "text": "Er muss an den Rand oder in die Mitte ohne Halt.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "f2f4",
+        "e5f4",
+        "g1f3",
+        "g8f6"
+      ],
+      "pfeile": [
+        "e4e5"
+      ],
+      "ringe": [
+        "f6"
+      ],
+      "varianten": [
+        "springer-angriff"
+      ]
+    },
+    {
+      "id": "kf1",
+      "titel": "Der König nach f1",
+      "merksatz": "Ein Schach ist nicht immer schlimm.",
+      "text": "Auf f1 steht dein König sicher, der Läufer h4 wird zum Ziel.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "f2f4",
+        "e5f4",
+        "g1f3",
+        "f8e7",
+        "f1c4",
+        "e7h4"
+      ],
+      "pfeile": [
+        "e1f1"
+      ],
+      "ringe": [
+        "h4"
+      ],
+      "varianten": [
+        "cunningham"
+      ]
+    },
+    {
+      "id": "c5-c3",
+      "titel": "Den Läufer vertreiben",
+      "merksatz": "Steht ein Läufer auf c5, plane c3 und d4.",
+      "text": "Danach ist f2 sicher und die Mitte gehört dir.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "f2f4",
+        "f8c5",
+        "g1f3",
+        "d7d6"
+      ],
+      "pfeile": [
+        "c2c3",
+        "d2d4"
+      ],
+      "ringe": [
+        "c5"
+      ],
+      "varianten": [
+        "laeufer-c5"
+      ]
+    },
+    {
+      "id": "c5-gabel",
+      "titel": "Die Bauerngabel",
+      "merksatz": "Stehen Läufer c5 und Springer c6, such d4.",
+      "text": "Der Springer schlägt e5, dann gabelt der Bauer.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "f2f4",
+        "f8c5",
+        "g1f3",
+        "b8c6"
+      ],
+      "pfeile": [
+        "f3e5"
+      ],
+      "ringe": [
+        "e5",
+        "d4"
+      ],
+      "varianten": [
+        "laeufer-c5"
+      ]
+    },
+    {
+      "id": "e4-aufloesen",
+      "titel": "Den Bauern e4 auflösen",
+      "merksatz": "Engt dich ein Bauer ein, tausch ihn ab.",
+      "text": "Mit d3 löst du e4 auf und machst f3 frei.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "f2f4",
+        "d7d5",
+        "e4d5",
+        "e5e4"
+      ],
+      "pfeile": [
+        "d2d3"
+      ],
+      "ringe": [
+        "e4",
+        "f3"
+      ],
+      "varianten": [
+        "gegengambit-d5"
+      ]
+    },
+    {
+      "id": "fxe5",
+      "titel": "Nimm auf e5",
+      "merksatz": "Greift Schwarz nicht an, nimm den Bauern.",
+      "text": "Nach Sxe4 entwickelst du Sf3 und spielst d3 oder d4.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "f2f4",
+        "g8f6"
+      ],
+      "pfeile": [
+        "f4e5"
+      ],
+      "ringe": [
+        "e5",
+        "f6"
+      ],
+      "varianten": [
+        "andere-ablehnung"
+      ]
+    },
+    {
+      "id": "lb5-fessel",
+      "titel": "Den Springer fesseln",
+      "merksatz": "Fessle die Figur, die den wichtigsten Bauern deckt.",
+      "text": "Auf b5 hält der Läufer den Springer c6 fest.",
+      "zuege": [
+        "e2e4",
+        "e7e5",
+        "f2f4",
+        "d7d6",
+        "g1f3",
+        "b8c6"
+      ],
+      "pfeile": [
+        "f1b5"
+      ],
+      "ringe": [
+        "c6",
+        "e5"
+      ],
+      "varianten": [
+        "andere-ablehnung"
+      ]
+    }
+  ]
+}

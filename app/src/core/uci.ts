@@ -28,3 +28,29 @@ export function parseMulti(lines: string[]): EngineLine[] {
     return out;
   });
 }
+
+/** Mehrere Linien beim Rechnen mitlesen: nur Tiefen, in denen alle Linien da sind, sonst stünde ein Zug doppelt. */
+export class LineWatcher {
+  private byDepth = new Map<number, Map<number, string>>();
+  private count = 1;
+
+  /** Nimmt eine Zeile auf; liefert die zuletzt fertige Tiefe, sobald die nächste beginnt. */
+  add(raw: string): { depth: number; lines: EngineLine[] } | null {
+    const info = parseInfo(raw);
+    if (!info) return null;
+    const fresh = !this.byDepth.has(info.depth);
+    const at = this.byDepth.get(info.depth) ?? new Map<number, string>();
+    at.set(info.multipv, raw);
+    this.byDepth.set(info.depth, at);
+    this.count = Math.max(this.count, info.multipv);
+    return fresh ? this.latest(info.depth) : null;
+  }
+
+  /** Tiefste fertige Stufe unter `below` (die laufende ist noch unvollständig). */
+  latest(below = Infinity): { depth: number; lines: EngineLine[] } | null {
+    const full = [...this.byDepth].filter(([d, at]) => d < below && at.size === this.count).map(([d]) => d);
+    if (!full.length) return null;
+    const depth = Math.max(...full);
+    return { depth, lines: parseMulti([...this.byDepth.get(depth)!.values()]) };
+  }
+}

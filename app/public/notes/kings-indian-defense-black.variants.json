@@ -338,6 +338,138 @@
       "ziel": "Tausch auf f3, wenn Weiß mit h3 fragt. Danach greifst du den Bauern d4 an: mit Sc6, dem Läufer g7 oder c5.",
       "gegner": "Weiß will deinen Läufer mit h3 vertreiben und danach mit seinen zwei Läufern spielen.",
       "falle": "Hier gibt es keine echte Falle. Nach dem Tausch auf f3 fehlt Weiß der Springer, der d4 gedeckt hat. Zieh den Springer f6 weg, dann greift dein Läufer g7 den Bauern an."
+    },
+    {
+      "id": "fianchetto-g3",
+      "name": "Weiß stellt den Läufer nach g2",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "g2g3"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "g1f3",
+          "f8g7",
+          "g2g3"
+        ]
+      ],
+      "worum": "Der Läufer auf g2 schützt den weißen König gut. Ein schneller Angriff bringt hier wenig, die Mitte zählt.",
+      "ziel": "Rochiere, spiel d6 und Sbd7 und dann e5. Der Turm gehört nach e8.",
+      "gegner": "Weiß will die Mitte halten und am Damenflügel Platz gewinnen.",
+      "falle": "Spiel e5 nicht ohne Vorbereitung. Erst der Springer auf d7 macht den Bauern sicher."
+    },
+    {
+      "id": "saemisch-f3",
+      "name": "Weiß stützt die Mitte mit f3",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "f8g7",
+          "e2e4",
+          "d7d6",
+          "f2f3"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "f2f3"
+        ]
+      ],
+      "worum": "Der Bauer f3 hält e4 fest, nimmt aber dem Springer g1 sein bestes Feld.",
+      "ziel": "Rochiere und spiel e5. Schließt Weiß die Mitte mit d5, geh mit dem Springer nach h5 und spiel f5.",
+      "gegner": "Weiß will lang rochieren und dann mit g- und h-Bauer auf deinen König losgehen.",
+      "falle": "Steht der weiße Läufer auf g5, kostet e5 sofort Material. Dann spiel c5."
+    },
+    {
+      "id": "laeufer-e2-g5",
+      "name": "Weiß spielt Le2 mit Lg5 oder Le3",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "f8g7",
+          "e2e4",
+          "d7d6",
+          "f1e2",
+          "e8g8",
+          "c1g5"
+        ],
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "f8g7",
+          "e2e4",
+          "d7d6",
+          "f1e2",
+          "e8g8",
+          "c1e3"
+        ]
+      ],
+      "worum": "Weiß hält sich den Springer g1 noch offen. Der Läufer auf g5 soll e5 verhindern.",
+      "ziel": "Gegen Lg5 zuerst Sbd7, dann e5. Gegen Le3 darfst du sofort e5 spielen.",
+      "gegner": "Weiß will Platz gewinnen und deinen Gegenschlag in der Mitte bremsen.",
+      "falle": "Nach Lg5 verliert das sofortige e5: Weiß tauscht die Damen und springt nach d5."
+    },
+    {
+      "id": "makogonov-h3",
+      "name": "Weiß spielt früh h3",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "f8g7",
+          "e2e4",
+          "d7d6",
+          "h2h3"
+        ]
+      ],
+      "worum": "Mit h3 nimmt Weiß deinen Figuren das Feld g4. Dafür kommt er langsamer zur Rochade.",
+      "ziel": "Rochiere und spiel e5. Nach d5 halte mit a5 den Bauern b4 auf und bring den Springer nach c5.",
+      "gegner": "Weiß will mit g4 deinen Vorstoß f5 verhindern.",
+      "falle": "Steht der Läufer auf g5, bereite e5 mit dem Springer auf a6 vor."
+    },
+    {
+      "id": "laeufer-e3",
+      "name": "Weiß deckt d4 mit dem Läufer auf e3",
+      "match": [
+        [
+          "d2d4",
+          "g8f6",
+          "c2c4",
+          "g7g6",
+          "b1c3",
+          "f8g7",
+          "e2e4",
+          "d7d6",
+          "c1e3"
+        ]
+      ],
+      "worum": "Weiß stützt d4, bevor der Springer g1 zieht. Deine Antwort bleibt der Schlag in der Mitte.",
+      "ziel": "Rochiere und spiel e5. Danach drücken Läufer g7 und Springer gemeinsam auf d4.",
+      "gegner": "Weiß will Platz in der Mitte und die Rochade vorbereiten.",
+      "falle": "Warte nicht zu lange mit e5. Sonst baut sich Weiß ungestört auf."
     }
   ],
   "landkarte": [
@@ -404,6 +536,26 @@
           "zug": "f1d3",
           "san": "5.Ld3",
           "variante": "ruhiger-aufbau"
+        },
+        {
+          "zug": "c1e3",
+          "san": "5.Le3",
+          "variante": "laeufer-e3"
+        },
+        {
+          "zug": "f2f3",
+          "san": "5.f3",
+          "variante": "saemisch-f3"
+        },
+        {
+          "zug": "f1e2",
+          "san": "5.Le2",
+          "variante": "laeufer-e2-g5"
+        },
+        {
+          "zug": "h2h3",
+          "san": "5.h3",
+          "variante": "makogonov-h3"
         }
       ]
     },
@@ -478,6 +630,26 @@
           "zug": "d4e5",
           "san": "7.dxe5",
           "variante": "damentausch-e5"
+        }
+      ]
+    },
+    {
+      "nach": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6"
+      ],
+      "zweige": [
+        {
+          "zug": "g2g3",
+          "san": "3.g3",
+          "variante": "fianchetto-g3"
+        },
+        {
+          "zug": "f2f3",
+          "san": "3.f3",
+          "variante": "saemisch-f3"
         }
       ]
     }
@@ -1214,6 +1386,244 @@
       ],
       "varianten": [
         "laeufer-d3"
+      ]
+    },
+    {
+      "id": "g3-e5",
+      "titel": "Der Schlag mit e5",
+      "merksatz": "Ist e5 zweimal gedeckt, schlag in der Mitte zu.",
+      "text": "Springer d7 und Bauer d6 stützen den Vorstoß.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "g1f3",
+        "f8g7",
+        "g2g3",
+        "e8g8",
+        "f1g2",
+        "d7d6",
+        "e1g1",
+        "b8d7",
+        "b1c3"
+      ],
+      "pfeile": [
+        "e7e5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "fianchetto-g3"
+      ]
+    },
+    {
+      "id": "g3-turm-e8",
+      "titel": "Der Turm hinter dem Bauern",
+      "merksatz": "Stell den Turm hinter den Bauern, um den es geht.",
+      "text": "Auf e8 stützt er e5 und schaut auf e4.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "g1f3",
+        "f8g7",
+        "g2g3",
+        "e8g8",
+        "f1g2",
+        "d7d6",
+        "e1g1",
+        "b8d7",
+        "d1c2",
+        "e7e5",
+        "f1d1"
+      ],
+      "pfeile": [
+        "f8e8"
+      ],
+      "ringe": [
+        "e5",
+        "e4"
+      ],
+      "varianten": [
+        "fianchetto-g3"
+      ]
+    },
+    {
+      "id": "f3-sh5",
+      "titel": "Platz für den f-Bauern",
+      "merksatz": "Ist die Mitte zu, greif am Flügel an.",
+      "text": "Der Springer geht nach h5, dann läuft der f-Bauer nach f5.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6",
+        "f2f3",
+        "e8g8",
+        "c1e3",
+        "e7e5",
+        "d4d5"
+      ],
+      "pfeile": [
+        "f6h5"
+      ],
+      "ringe": [
+        "f5",
+        "e4"
+      ],
+      "varianten": [
+        "saemisch-f3"
+      ]
+    },
+    {
+      "id": "f3-c5",
+      "titel": "Der c-Bauer statt e5",
+      "merksatz": "Verhindert Weiß e5, nimm den anderen Hebel.",
+      "text": "Auch c5 greift d4 an, und e6 kommt hinterher.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6",
+        "f2f3",
+        "e8g8",
+        "c1g5"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "saemisch-f3"
+      ]
+    },
+    {
+      "id": "le2-sbd7",
+      "titel": "Erst stützen, dann schlagen",
+      "merksatz": "Steht ein Läufer auf g5, bereite e5 vor.",
+      "text": "Der Springer auf d7 deckt e5 und kann später nach c5.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6",
+        "f1e2",
+        "e8g8",
+        "c1g5"
+      ],
+      "pfeile": [
+        "b8d7"
+      ],
+      "ringe": [
+        "e5"
+      ],
+      "varianten": [
+        "laeufer-e2-g5"
+      ]
+    },
+    {
+      "id": "le2-a5",
+      "titel": "Das Feld c5 sichern",
+      "merksatz": "Ist die Mitte zu, such feste Felder für die Springer.",
+      "text": "Mit a5 hältst du b4 auf, und c5 gehört dir.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6",
+        "f1e2",
+        "e8g8",
+        "c1e3",
+        "e7e5",
+        "d4d5"
+      ],
+      "pfeile": [
+        "a7a5"
+      ],
+      "ringe": [
+        "c5"
+      ],
+      "varianten": [
+        "laeufer-e2-g5",
+        "makogonov-h3",
+        "laeufer-e3"
+      ]
+    },
+    {
+      "id": "h3-e5",
+      "titel": "Sofort in die Mitte",
+      "merksatz": "Kostet h3 Weiß Zeit, schlag in der Mitte zu.",
+      "text": "Nach der Rochade greift e5 den Bauern d4 an.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6",
+        "h2h3",
+        "e8g8",
+        "g1f3"
+      ],
+      "pfeile": [
+        "e7e5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "makogonov-h3"
+      ]
+    },
+    {
+      "id": "le3-c5",
+      "titel": "Der andere Hebel",
+      "merksatz": "Deckt Weiß d4 mit Dame und Läufer, greif vom Flügel an.",
+      "text": "Der c-Bauer trifft d4, und deine Diagonale g7 wirkt mit.",
+      "zuege": [
+        "d2d4",
+        "g8f6",
+        "c2c4",
+        "g7g6",
+        "b1c3",
+        "f8g7",
+        "e2e4",
+        "d7d6",
+        "c1e3",
+        "e8g8",
+        "d1d2"
+      ],
+      "pfeile": [
+        "c7c5"
+      ],
+      "ringe": [
+        "d4"
+      ],
+      "varianten": [
+        "laeufer-e3"
       ]
     }
   ]

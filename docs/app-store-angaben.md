@@ -1,7 +1,7 @@
 # App Store: Texte und Angaben zum Einfügen
 
 Stand 26.12.2026, Version 2.0.0. Keine Rechtsberatung. Gilt mit eingeschaltetem Konto ([Anleitung](anmeldung-einrichten.md)). Ohne Konto: Zeilen mit „Konto“ weglassen.
-Gezählt am 30.12.2026 aus `app/public/packs/index.json`: 16 Eröffnungen, 1.476 Karten. Vor jeder neuen Version neu zählen.
+Gezählt am 02.01.2027 aus `app/public/packs/index.json`: 30 Eröffnungen, 2.464 Karten. Vor jeder neuen Version neu zählen.
 
 ## Texte (Deutsch)
 
@@ -17,7 +17,7 @@ Gezählt am 30.12.2026 aus `app/public/packs/index.json`: 16 Eröffnungen, 1.476
 
 Zugzy spielt deine Eröffnung bis zur entscheidenden Stelle vor. Du findest den Zug.
 
-• 16 Eröffnungen für Weiß und Schwarz, über 1.400 Karten
+• 30 Eröffnungen für Weiß und Schwarz, über 2.400 Karten
 • Fallen stellen und Fallen ausweichen
 • Neue Züge erst sehen, dann selbst spielen
 • „Warum?“ zeigt dir jede Idee am Brett

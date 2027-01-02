@@ -1,0 +1,121 @@
+{
+ "quelle": "auswahl",
+ "fest": 5,
+ "linien": [
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.Te1 b5 7.Lb3 d6 8.c3 0-0 9.h3 Sa5",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.d3 b5 7.Lb3 d6 8.c3 0-0 9.Te1 Sa5",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.d3 b5 7.Lb3 d6 8.a4 Ld7",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.Lxc6 dxc6 7.d3 Sd7",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.d4 exd4 7.e5 Se4 8.Sxd4 0-0",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.d4 exd4 7.Te1 b5 8.e5 Sxe5 9.Txe5 d6",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.De2 b5 7.Lb3 d6 8.c3 0-0",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.Sc3 b5 7.Lb3 d6",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.c3 Sxe4 7.Te1 Sc5 8.Lxc6 dxc6",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.d3 b5 6.Lb3 Le7 7.0-0 d6 8.c3 0-0 9.Sbd2 Sa5",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.Sc3 b5 6.Lb3 Le7 7.d3 d6 8.0-0 Sa5",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.De2 b5 6.Lb3 Le7 7.c3 d6",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.d4 exd4 6.0-0 Le7 7.Te1 b5 8.Lb3 d6",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.d4 exd4 6.e5 Se4 7.0-0 Le7",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.Lxc6 dxc6 6.d3 Ld6 7.0-0 0-0",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.c3 Sxe4 6.De2 Sc5 7.Lxc6 dxc6 8.Sxe5 Le7",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.0-0 Lg4 6.h3 h5 7.d3 Df6 8.Sbd2 Se7 9.Te1 Sg6",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.0-0 Lg4 6.d3 Df6 7.Sbd2 Se7",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.Sxe5 Dd4 6.Sf3 Dxe4+ 7.De2 Dxe2+ 8.Kxe2 Lf5",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.d4 exd4 6.Dxd4 Dxd4 7.Sxd4 Ld7 8.Le3 0-0-0",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.Sc3 f6 6.d4 exd4 7.Dxd4 Dxd4",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.d3 Ld6 6.0-0 Se7 7.Sbd2 0-0",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lc4 Sf6 5.d3 b5 6.Lb3 Le7 7.0-0 d6",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lc4 Sf6 5.0-0 Sxe4 6.Te1 d5 7.Lf1 Lc5",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lc4 Sf6 5.Sg5 d5 6.exd5 Sa5 7.d3 h6 8.Sf3 Ld6"
+ ],
+ "karten": [
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.0-0 Lg4 6.h3 h5 7.hxg4",
+   "loesung": "7…hxg4 8.Sxe5 Dh4 9.f4 g3"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.d4 exd4 6.Sxd4",
+   "loesung": "6…Sxd4 7.Dxd4 b5 8.Lb3 c5"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.Te1 b5 7.Lb3 d6 8.d4",
+   "loesung": "8…Sxd4 9.Sxd4 exd4 10.Dxd4 c5 11.Dd1 c4"
+  },
+  {
+   "type": "trap_avoid",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.Te1",
+   "loesung": "6…b5 7.Lb3 d6"
+  },
+  {
+   "type": "trap_avoid",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lc4 Sf6 5.Sg5 d5 6.exd5",
+   "loesung": "6…Sa5 7.Lb3 Sxb3"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.Lxc6 dxc6 7.Sxe5",
+   "loesung": "7…Sxe4 8.De2 Sd6"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.Te1 b5 7.Lb3 d6 8.c3 0-0 9.h3 Sa5 10.Lc2",
+   "loesung": "10…c5 11.d4 Dc7"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.Sxe5",
+   "loesung": "5…Dd4 6.Sf3 Dxe4+ 7.De2 Dxe2+"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.d4 exd4 7.Te1 b5 8.Lb3 d6 9.Sxd4",
+   "loesung": "9…Sxd4 10.Dxd4 c5 11.Dd3 c4"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.Sc3 b5 6.Lb3 Le7 7.0-0 d6 8.Sd5",
+   "loesung": "8…Sa5 9.Sxe7 Dxe7"
+  }
+ ],
+ "gruende": {
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5": "greift den Springer c6 an, der den Bauern e5 deckt",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6": "fragt den Läufer b5: tauschen oder zurückgehen?",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4": "hält den Druck auf den Springer c6 aufrecht",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7": "bereitet die kurze Rochade vor",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.Te1 b5 7.Lb3 d6 8.c3": "bereitet d4 vor und gibt dem Läufer b3 das Feld c2",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.Te1 b5 7.Lb3 d6 8.c3 0-0 9.h3": "verhindert den Läuferzug nach g4, bevor d4 kommt",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.Te1 b5 7.Lb3 d6 8.c3 0-0 9.h3 Sa5": "greift den Läufer b3 an und macht dem c-Bauern den Weg frei",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.d3 b5 7.Lb3 d6 8.c3 0-0 9.Te1 Sa5": "greift den Läufer b3 an und macht dem c-Bauern den Weg frei",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.d3 b5 6.Lb3 Le7 7.0-0 d6 8.c3 0-0 9.Sbd2 Sa5": "greift den Läufer b3 an und macht dem c-Bauern den Weg frei",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.Sc3 b5 6.Lb3 Le7 7.d3 d6 8.0-0 Sa5": "will den Läufer b3 abtauschen",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.d3 b5 7.Lb3 d6 8.a4": "greift den Bauern b5 an",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.d3 b5 7.Lb3 d6 8.a4 Ld7": "deckt den Bauern b5",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.c3": "bereitet d4 vor, lässt aber den Bauern e4 ungedeckt",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.0-0 Le7 6.c3 Sxe4": "nimmt den ungedeckten Bauern e4",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.c3": "bereitet d4 vor, lässt aber den Bauern e4 ungedeckt",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.c3 Sxe4": "nimmt den ungedeckten Bauern e4",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.0-0 Lg4": "fesselt den Springer f3, der den Bauern e5 angreift",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.0-0 Lg4 6.h3 h5": "bietet den Läufer an, denn nach dem Schlagen geht die h-Linie auf",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.0-0 Lg4 6.h3 h5 7.d3 Df6 8.Sbd2 Se7 9.Te1": "gibt dem Springer d2 das Feld f1",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.Sxe5 Dd4": "greift den Springer e5 und den Bauern e4 zugleich an",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.0-0 Lg4 6.d3 Df6 7.Sbd2 Se7": "bringt den Springer auf den Weg nach g6",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.0-0 Lg4 6.h3 h5 7.d3 Df6 8.Sbd2 Se7": "bringt den Springer auf den Weg nach g6",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.d4 exd4 6.Dxd4 Dxd4 7.Sxd4 Ld7": "macht den Weg für die lange Rochade frei",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.d3 b5 6.Lb3 Le7": "bereitet die kurze Rochade vor",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.d3 b5 6.Lb3 Le7 7.0-0 d6 8.c3 0-0 9.Sbd2": "deckt den Bauern e4 und will über f1 zum Königsflügel",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.Sc3 b5 6.Lb3 Le7": "bereitet die kurze Rochade vor",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.De2 b5 6.Lb3 Le7": "bereitet die kurze Rochade vor",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.d4 exd4 6.0-0 Le7": "bereitet die kurze Rochade vor",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.d4 exd4 6.e5 Se4 7.0-0 Le7": "bereitet die kurze Rochade vor",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.c3 Sxe4 6.De2 Sc5 7.Lxc6 dxc6 8.Sxe5 Le7": "bereitet die kurze Rochade vor",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.0-0 Lg4 6.h3 h5 7.d3 Df6 8.Sbd2": "deckt den Bauern e4 und will über f1 zum Königsflügel",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.0-0 Lg4 6.d3 Df6 7.Sbd2": "deckt den Bauern e4 und will über f1 zum Königsflügel",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lxc6 dxc6 5.d3 Ld6 6.0-0 Se7 7.Sbd2": "deckt den Bauern e4 und will über f1 zum Königsflügel",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lc4 Sf6 5.d3 b5 6.Lb3 Le7": "bereitet die kurze Rochade vor",
+  "1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.Lc4 Sf6 5.0-0 Sxe4 6.Te1 d5 7.Lf1 Lc5": "zielt auf den Punkt f2"
+ },
+ "trotzdem": []
+}

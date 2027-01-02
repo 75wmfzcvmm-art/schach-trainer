@@ -1,0 +1,73 @@
+{
+ "quelle": "zusatz",
+ "linien": [
+  "1.d4 d5 2.c4 e5 3.dxe5 d4 4.Sf3 Sc6 5.a3 Lg4 6.Sbd2 De7 7.h3 Lxf3 8.Sxf3 0-0-0 9.Lg5",
+  "1.d4 d5 2.c4 e5 3.dxe5 d4 4.Sf3 Sc6 5.a3 Sge7 6.b4 Sg6 7.Lb2 a5 8.b5 Scxe5 9.Sxe5 Sxe5 10.Lxd4",
+  "1.d4 d5 2.c4 e5 3.dxe5 d4 4.Sf3 Sc6 5.a3 a5 6.Sbd2 Sge7 7.Sb3 Sf5 8.g3",
+  "1.d4 d5 2.c4 e5 3.dxe5 d4 4.Sf3 c5 5.e3 Sc6 6.exd4 cxd4 7.Ld3 Sge7 8.0-0",
+  "1.d4 d5 2.c4 e5 3.dxe5 dxc4 4.Dxd8+ Kxd8 5.Sf3 Sc6 6.Sc3 Lb4 7.Lf4",
+  "1.d4 d5 2.c4 Sc6 3.cxd5 Dxd5 4.e3 e5 5.Sc3 Lb4 6.a3 Lxc3+ 7.bxc3 exd4 8.cxd4 Sf6 9.Sf3 0-0 10.Le2",
+  "1.d4 d5 2.c4 Sc6 3.cxd5 Dxd5 4.e3 e5 5.Sc3 Lb4 6.a3 Lxc3+ 7.bxc3 Sf6 8.c4 Dd6 9.d5 Se7 10.Sf3",
+  "1.d4 d5 2.c4 Sc6 3.cxd5 Dxd5 4.e3 Sf6 5.Sc3 Da5 6.Sf3 Lg4 7.h3 Lxf3 8.Dxf3",
+  "1.d4 d5 2.c4 Sc6 3.cxd5 Dxd5 4.e3 e6 5.Sc3 Lb4 6.a3 Lxc3+ 7.bxc3 Sf6 8.Sf3 0-0 9.c4",
+  "1.d4 d5 2.c4 Lf5 3.cxd5 Lxb1 4.Da4+ c6 5.Txb1 Dxd5 6.e3 Sf6 7.Sf3",
+  "1.d4 d5 2.c4 Lf5 3.cxd5 Dxd5 4.Sc3 Dd8 5.e4 Lg6 6.Db3 e6 7.Dxb7 Sd7 8.Lb5",
+  "1.d4 d5 2.c4 c5 3.cxd5 Dxd5 4.Sf3 cxd4 5.Sc3 Da5 6.Sxd4 Sf6 7.Sb3 Dc7 8.e4",
+  "1.d4 d5 2.c4 c5 3.cxd5 Dxd5 4.Sf3 cxd4 5.Sc3 Dd8 6.Dxd4 Dxd4 7.Sxd4 a6 8.Sd5",
+  "1.d4 d5 2.c4 c5 3.cxd5 Sf6 4.Sf3 cxd4 5.Sxd4 Sxd5 6.e4 Sf6 7.Sc3",
+  "1.d4 d5 2.c4 c5 3.cxd5 cxd4 4.Dxd4 e6 5.e4 exd5 6.exd5 Sf6 7.Sc3 Le7 8.Sf3"
+ ],
+ "karten": [
+  {
+   "type": "trap_punish",
+   "bis": "1.d4 d5 2.c4 Sc6 3.cxd5 Sb4",
+   "loesung": "4.Da4+ c6 5.Dxb4"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 d5 2.c4 Lf5 3.cxd5 Lxb1",
+   "loesung": "4.Da4+ c6 5.Txb1"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 d5 2.c4 Lf5 3.cxd5 Dxd5 4.Sc3 Dd8 5.e4 Lg6",
+   "loesung": "6.Db3 e6 7.Dxb7"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 d5 2.c4 c5",
+   "loesung": "3.cxd5 Dxd5 4.Sf3"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 d5 2.c4 e5 3.dxe5 d4 4.Sf3 c5",
+   "loesung": "5.e3 Sc6 6.exd4"
+  }
+ ],
+ "gruende": {
+  "1.d4 d5 2.c4 e5": "opfert einen Bauern, um mit dem d-Bauern bis d4 vorzurücken",
+  "1.d4 d5 2.c4 e5 3.dxe5": "nimmt den angebotenen Bauern",
+  "1.d4 d5 2.c4 e5 3.dxe5 d4": "nimmt dem Springer b1 das Feld c3",
+  "1.d4 d5 2.c4 e5 3.dxe5 d4 4.Sf3": "greift den Bauern d4 an und deckt den Bauern e5",
+  "1.d4 d5 2.c4 e5 3.dxe5 d4 4.Sf3 Sc6 5.a3": "nimmt dem Läufer f8 das Feld b4 und bereitet b4 vor",
+  "1.d4 d5 2.c4 e5 3.dxe5 d4 4.Sf3 Sc6 5.a3 Lg4": "fesselt den Springer f3 an die Dame d1",
+  "1.d4 d5 2.c4 e5 3.dxe5 d4 4.Sf3 Sc6 5.a3 Lg4 6.Sbd2 De7": "greift den Bauern e5 an und bereitet die lange Rochade vor",
+  "1.d4 d5 2.c4 e5 3.dxe5 d4 4.Sf3 Sc6 5.a3 Lg4 6.Sbd2 De7 7.h3 Lxf3 8.Sxf3 0-0-0 9.Lg5": "greift die Dame e7 an",
+  "1.d4 d5 2.c4 e5 3.dxe5 d4 4.Sf3 Sc6 5.a3 Sge7": "will über g6 den Bauern e5 angreifen",
+  "1.d4 d5 2.c4 e5 3.dxe5 d4 4.Sf3 Sc6 5.a3 Sge7 6.b4": "droht, mit b5 den Springer c6 zu vertreiben",
+  "1.d4 d5 2.c4 e5 3.dxe5 d4 4.Sf3 Sc6 5.a3 a5": "verhindert den Vorstoß b4",
+  "1.d4 d5 2.c4 e5 3.dxe5 d4 4.Sf3 Sc6 5.a3 a5 6.Sbd2": "will über b3 den Bauern d4 angreifen",
+  "1.d4 d5 2.c4 Sc6": "greift den Bauern d4 an, versperrt aber dem c-Bauern den Weg",
+  "1.d4 d5 2.c4 Sc6 3.cxd5": "tauscht den Bauern d5 und lockt die Dame früh heraus",
+  "1.d4 d5 2.c4 Sc6 3.cxd5 Dxd5 4.e3 e5 5.Sc3": "greift die Dame d5 an",
+  "1.d4 d5 2.c4 Sc6 3.cxd5 Dxd5 4.e3 Sf6 5.Sc3": "greift die Dame d5 an",
+  "1.d4 d5 2.c4 Sc6 3.cxd5 Dxd5 4.e3 e6 5.Sc3": "greift die Dame d5 an",
+  "1.d4 d5 2.c4 Lf5": "bringt den Läufer früh heraus, lässt aber d5 und b7 ohne seinen Schutz",
+  "1.d4 d5 2.c4 Lf5 3.cxd5 Lxb1": "tauscht den Läufer gegen den Springer, bevor die Dame auf d5 schlägt",
+  "1.d4 d5 2.c4 Lf5 3.cxd5 Lxb1 4.Da4+ c6 5.Txb1": "holt die Figur zurück",
+  "1.d4 d5 2.c4 Lf5 3.cxd5 Dxd5 4.Sc3": "greift die Dame d5 an",
+  "1.d4 d5 2.c4 c5 3.cxd5": "tauscht den Bauern d5, bevor Schwarz auf d4 schlägt",
+  "1.d4 d5 2.c4 c5 3.cxd5 Dxd5 4.Sf3 cxd4 5.Sc3": "greift die Dame d5 an und gewinnt Zeit",
+  "1.d4 d5 2.c4 c5 3.cxd5 Dxd5 4.Sf3 cxd4 5.Sc3 Dd8 6.Dxd4": "holt den Bauern zurück und bietet den Damentausch an"
+ }
+}

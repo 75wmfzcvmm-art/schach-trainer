@@ -15,7 +15,23 @@ LEVELS = {
     "caro-kann-defense-advance-variation-white": (5, 3), "caro-kann-defense-black": (4, 1),
     "queens-gambit-white": (4, 1), "queens-gambit-declined-black": (4, 1), "scotch-game-white": (5, 3),
     "vienna-game-white": (4, 2), "slav-defense-black": (4, 2), "kings-indian-defense-black": (5, 2),
+    "ruy-lopez-white": (5, 2),
+    "ruy-lopez-black": (5, 2),
+    "petrovs-defense-black": (4, 2),
+    "philidor-defense-black": (4, 2),
+    "kings-gambit-white": (4, 2),
+    "vienna-gambit-white": (4, 2),
+    "catalan-opening-white": (5, 2),
+    "english-opening-white": (4, 2),
+    "kings-indian-attack-white": (5, 2),
+    "nimzo-indian-defense-black": (5, 2),
+    "grunfeld-defense-black": (5, 2),
+    "dutch-defense-black": (4, 2),
+    "pirc-defense-black": (4, 2),
+    "alekhine-defense-black": (4, 2),
 }
+FIRST_LEVEL_MAX = 25            # mehr Karten soll Stufe 1 nicht haben (app/test/levels.test.ts prüft das)
+EXTRA_SOURCE = "zusatz"          # nachgetragene Varianten (data/linien/): frühestens Stufe 2, keine kurzen Linien
 MIN_MISTAKE_OWN_MOVES = 1
 MAX_MISTAKE_OWN_MOVES = 3
 MOVE_SHARE_MIN = 0.03
@@ -38,7 +54,6 @@ MOTIF_PER_BAND = 30
 OPPONENT_RATINGS = [1200]
 STRONG_RATINGS = [2000, 2200, 2500]
 SPEEDS = ["blitz", "rapid", "classical"]
-MAX_REPLIES = 3
 MULTIPV = 5                    # so viele Alternativen werden je eigenem Zug geprüft
 MATE_CP = 10000
 NOTE_RATINGS = [1200, 1400, 1600]   # Zug-Erklärungen: welche Alternativen Spieler wie Tobias wählen

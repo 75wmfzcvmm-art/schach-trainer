@@ -15,6 +15,11 @@ export const SLUGS = {
   "carokann-schwarz": "caro-kann-defense-black", "damengambit-weiss": "queens-gambit-white",
   "damengambit-abgelehnt-schwarz": "queens-gambit-declined-black", "schottisch-weiss": "scotch-game-white",
   "wiener-weiss": "vienna-game-white", "slawisch-schwarz": "slav-defense-black", "koenigsindisch-schwarz": "kings-indian-defense-black",
+  "spanisch-weiss": "ruy-lopez-white", "spanisch-schwarz": "ruy-lopez-black", "koenigsgambit-weiss": "kings-gambit-white",
+  "wiener-gambit-weiss": "vienna-gambit-white", "katalanisch-weiss": "catalan-opening-white", "englisch-weiss": "english-opening-white",
+  "koenigsindischer-angriff-weiss": "kings-indian-attack-white", "russisch-schwarz": "petrovs-defense-black", "philidor-schwarz": "philidor-defense-black",
+  "pirc-schwarz": "pirc-defense-black", "aljechin-schwarz": "alekhine-defense-black", "nimzoindisch-schwarz": "nimzo-indian-defense-black",
+  "gruenfeld-schwarz": "grunfeld-defense-black", "hollaendisch-schwarz": "dutch-defense-black",
 };
 /** Felder, die die App selbst aus den Karten rechnet (Stand des Entwurfs wäre veraltet). */
 const LIVE = ["at", "unlock", "learn"];

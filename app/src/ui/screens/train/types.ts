@@ -4,6 +4,7 @@ import type { Tempo } from "../../../core/adapt";
 import type { ChallengeResult } from "../../../core/challenge";
 import { challengeLink } from "../../../core/challenge";
 import type { Evaluation } from "../../../core/evaluate";
+import type { WatchLines } from "../../../core/topLines";
 import type { Idea } from "../../../core/ideas";
 import type { SessionPlan } from "../../../core/sessionPlan";
 import type { Result } from "../../../core/state";
@@ -82,6 +83,8 @@ export interface TrainDeps {
   timeLimitMs?: number;
   /** Bewertung der gezeigten Stellung für den Balken neben dem Brett (fehlt: kein Balken). */
   evaluate?(fen: string): Promise<Evaluation>;
+  /** Die drei besten Linien beim freien Weiterspielen (fehlt: keine Anzeige). */
+  lines?: WatchLines;
   /** Aktuelle Folge richtig gelöster Karten (für die Rangliste). */
   onCombo?(combo: number): void;
   /** Karten in Folge richtig aus früheren Sitzungen – die Kombo zählt dort weiter. */

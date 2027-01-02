@@ -1,0 +1,96 @@
+{
+ "quelle": "auswahl",
+ "fest": 5,
+ "linien": [
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 Le7 5.Sf3 0-0 6.0-0 dxc4 7.Dc2 a6 8.Dxc4 b5 9.Dc2",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 Le7 5.Sf3 0-0 6.0-0 dxc4 7.Dc2 b5 8.a4 Lb7 9.axb5",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 Le7 5.Sf3 0-0 6.0-0 dxc4 7.Dc2 c5 8.dxc5 Lxc5 9.Dxc4",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 Le7 5.Sf3 0-0 6.0-0 c6 7.Dc2 Sbd7 8.Sbd2 b6 9.e4",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 Le7 5.Sf3 0-0 6.0-0 Sbd7 7.Dc2 c5 8.cxd5 Sxd5 9.Sc3",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 Le7 5.Sf3 0-0 6.0-0 c5 7.cxd5 exd5 8.dxc5 Lxc5 9.Sc3",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 Le7 5.Sf3 0-0 6.0-0 b6 7.cxd5 exd5 8.Sc3 Lb7 9.Lf4",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 Le7 5.Sf3 dxc4 6.Da4+ c6 7.Dxc4 b5 8.Dc2 Lb7 9.0-0",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 dxc4 5.Da4+ Sbd7 6.Dxc4 a6 7.Dc2 c5 8.Sf3 b6 9.0-0",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 dxc4 5.Da4+ Ld7 6.Dxc4 Lc6 7.Sf3 Sbd7 8.0-0 Sb6 9.Dd3",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 dxc4 5.Da4+ c6 6.Dxc4 b5 7.Dc2 Lb7 8.Sf3 Sbd7 9.0-0",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 dxc4 5.Da4+ Sc6 6.Sf3 Ld7 7.Dxc4 Ld6 8.0-0 0-0 9.Sc3",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 Sc6 5.Sf3 dxc4 6.Da4 Lb4+ 7.Ld2 Sd5 8.Lxb4 Sdxb4 9.0-0",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 c6 5.Sf3 dxc4 6.Se5 Sbd7 7.Sxc4 Le7 8.0-0 0-0 9.Sc3",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 c6 5.Sf3 Sbd7 6.0-0 Ld6 7.Dc2 0-0 8.Sbd2 Te8 9.e4",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 c5 5.cxd5 exd5 6.Sf3 Sc6 7.0-0 Le7 8.dxc5 Lxc5 9.Sc3",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 c5 5.cxd5 Sxd5 6.Sf3 cxd4 7.0-0 Sc6 8.Sxd4 Sxd4 9.Dxd4",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 Lb4+ 5.Ld2 Le7 6.Sf3 0-0 7.0-0 c6 8.Dc2 Sbd7 9.Td1",
+  "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 Lb4+ 5.Ld2 Lxd2+ 6.Dxd2 0-0 7.Sf3 c6 8.0-0 Sbd7 9.Dc2",
+  "1.d4 Sf6 2.c4 e6 3.g3 Lb4+ 4.Ld2 Lxd2+ 5.Dxd2 0-0 6.Lg2 d6 7.Sc3 e5 8.Sf3 Sbd7 9.0-0",
+  "1.d4 Sf6 2.c4 e6 3.g3 Lb4+ 4.Ld2 Le7 5.Lg2 d5 6.Sf3 0-0 7.0-0 dxc4 8.Dc2 a6 9.Dxc4",
+  "1.d4 Sf6 2.c4 e6 3.g3 Lb4+ 4.Ld2 De7 5.Lg2 0-0 6.Sf3 Lxd2+ 7.Dxd2 d6 8.0-0 e5 9.Sc3",
+  "1.d4 Sf6 2.c4 e6 3.g3 c5 4.d5 exd5 5.cxd5 d6 6.Sc3 g6 7.Lg2 Lg7 8.Sf3 0-0 9.0-0",
+  "1.d4 Sf6 2.c4 e6 3.g3 c5 4.d5 exd5 5.cxd5 b5 6.Lg2 d6 7.Sf3 Le7 8.0-0 0-0 9.Te1",
+  "1.d4 Sf6 2.c4 e6 3.g3 b6 4.Lg2 d5 5.cxd5 exd5 6.Sf3 Le7 7.0-0 0-0 8.Sc3 Lb7 9.Lf4",
+  "1.d4 Sf6 2.c4 e6 3.g3 Le7 4.Lg2 0-0 5.Sf3 d6 6.0-0 Sbd7 7.Sc3 e5 8.e4 c6 9.h3"
+ ],
+ "karten": [
+  {
+   "type": "trap_punish",
+   "bis": "1.d4 Sf6 2.c4 e6 3.g3 b6 4.Lg2 Lb7",
+   "loesung": "5.Lxb7 Sc6 6.Lxa8"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 dxc4 5.Da4+ b5",
+   "loesung": "6.Dxb5+ c6 7.Dxc4"
+  },
+  {
+   "type": "trap_punish",
+   "bis": "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 Le7 5.Sf3 0-0 6.0-0 dxc4 7.Dc2 b5 8.a4 c6 9.axb5 cxb5",
+   "loesung": "10.Sg5 g6 11.Lxa8"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 c6 5.Sf3 dxc4 6.Se5 b5",
+   "loesung": "7.Sxc6 Db6 8.Sa5"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 dxc4",
+   "loesung": "5.Da4+ Sbd7 6.Dxc4"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 Le7 5.Sf3 0-0 6.0-0 c6 7.Dc2 Sbd7 8.Sbd2 b6",
+   "loesung": "9.e4 dxe4 10.Sxe4"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 Le7 5.Sf3 0-0 6.0-0 dxc4",
+   "loesung": "7.Dc2 a6 8.Dxc4"
+  },
+  {
+   "type": "trap_avoid",
+   "bis": "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 dxc4 5.Da4+ Sc6",
+   "loesung": "6.Sf3 Ld7 7.Dxc4"
+  },
+  {
+   "type": "trap_avoid",
+   "bis": "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 dxc4 5.Da4+ c6 6.Dxc4 b5",
+   "loesung": "7.Dc2 Lb7 8.Sf3"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 Sf6 2.c4 e6 3.g3 c5",
+   "loesung": "4.d5 exd5 5.cxd5"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 Sf6 2.c4 e6 3.g3 Lb4+",
+   "loesung": "4.Ld2 Lxd2+ 5.Dxd2"
+  },
+  {
+   "type": "key_move",
+   "bis": "1.d4 Sf6 2.c4 e6 3.g3 d5 4.Lg2 Le7 5.Sf3 0-0 6.0-0 c5",
+   "loesung": "7.cxd5 exd5 8.dxc5"
+  }
+ ],
+ "gruende": {},
+ "trotzdem": []
+}

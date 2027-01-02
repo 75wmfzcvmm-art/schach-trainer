@@ -133,6 +133,70 @@
       "ziel": "Stütz den Bauern d4 mit e5 und oft auch mit c5. Dann hast du viel Platz in der Mitte und entwickelst in Ruhe.",
       "gegner": "Der weiße Springer sucht Felder wie b5 oder d5. Von dort zielt er auf c7, von b5 aus auch auf d4.",
       "falle": "Nach 3.Sd5 c6 4.Sf4 e5 5.Sd3 greift der Springer e5 an. Deck ihn mit 5…Sd7, sonst nimmt Weiß den Bauern."
+    },
+    {
+      "id": "bauer-d4-gambit",
+      "name": "Weiß opfert den Bauern e4 mit d4",
+      "match": [
+        [
+          "e2e4",
+          "d7d5",
+          "d2d4"
+        ]
+      ],
+      "worum": "Weiß gibt einen Bauern für schnelle Entwicklung. Nimm ihn und stell dich sicher auf.",
+      "ziel": "Deck den Bauern e4 mit dem Springer auf f6. Nach f3 nimm noch einmal und stell den Läufer nach g7.",
+      "gegner": "Weiß will mit offenen Linien und schneller Entwicklung angreifen.",
+      "falle": "Spielt Weiß sofort f3, nimm nicht gierig weiter. Der Gegenschlag mit e5 ist stärker."
+    },
+    {
+      "id": "bauer-d3",
+      "name": "Weiß deckt ruhig mit d3",
+      "match": [
+        [
+          "e2e4",
+          "d7d5",
+          "d2d3"
+        ]
+      ],
+      "worum": "Weiß lässt den Damentausch zu. Danach darf sein König nicht mehr rochieren.",
+      "ziel": "Tausch auf e4 und dann die Damen. Nimm dir mit e5 Platz und bring die Springer nach d7 und f6.",
+      "gegner": "Weiß will ein ruhiges Spiel ohne Theorie.",
+      "falle": "Lass den Damentausch nicht aus. Ohne ihn hat Weiß keinen Nachteil."
+    },
+    {
+      "id": "dame-d5-bauer-d4",
+      "name": "Weiß spielt d4 gegen deine Dame",
+      "match": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "d2d4"
+        ]
+      ],
+      "worum": "Weiß greift die Dame noch nicht an. Du hast Zeit, sofort d4 anzugreifen.",
+      "ziel": "Spiel Sc6 und e5. Kommt der Springer nach c3, fessle ihn mit dem Läufer auf b4.",
+      "gegner": "Weiß will mit Sc3 und Sf3 Zeit gegen deine Dame gewinnen.",
+      "falle": "Steht dein Läufer auf b4, darf die Dame auf d5 bleiben. Zieh sie nicht ohne Not weg."
+    },
+    {
+      "id": "dame-d5-bauer-c4",
+      "name": "Weiß jagt die Dame mit c4",
+      "match": [
+        [
+          "e2e4",
+          "d7d5",
+          "e4d5",
+          "d8d5",
+          "c2c4"
+        ]
+      ],
+      "worum": "Der Zug c4 schwächt die Felder d3 und d4. Deine Dame gibt auf e4 Schach.",
+      "ziel": "Spiel De4+. Tauscht Weiß die Damen, entwickle dich schnell mit Sc6 und Lf5.",
+      "gegner": "Weiß will mit d4 und Sc3 Platz und Zeit gewinnen.",
+      "falle": "Stellt Weiß den Läufer nach e2, hol dir den Bauern g2. Danach geht die Dame nach g6 zurück."
     }
   ],
   "landkarte": [
@@ -161,6 +225,16 @@
           "zug": "b1c3",
           "san": "2.Sc3",
           "variante": "springer-c3-d4"
+        },
+        {
+          "zug": "d2d4",
+          "san": "2.d4",
+          "variante": "bauer-d4-gambit"
+        },
+        {
+          "zug": "d2d3",
+          "san": "2.d3",
+          "variante": "bauer-d3"
         }
       ]
     },
@@ -181,6 +255,16 @@
           "zug": "g1f3",
           "san": "3.Sf3",
           "variante": "springer-f3-lange-rochade"
+        },
+        {
+          "zug": "d2d4",
+          "san": "3.d4",
+          "variante": "dame-d5-bauer-d4"
+        },
+        {
+          "zug": "c2c4",
+          "san": "3.c4",
+          "variante": "dame-d5-bauer-c4"
         }
       ]
     },
@@ -411,7 +495,8 @@
         "c3"
       ],
       "varianten": [
-        "tausch-d5"
+        "tausch-d5",
+        "dame-d5-bauer-d4"
       ]
     },
     {
@@ -869,6 +954,183 @@
       "varianten": [
         "springer-f3-lange-rochade",
         "tausch-d5"
+      ]
+    },
+    {
+      "id": "d4-laeufer-g7",
+      "titel": "Der sichere Aufbau",
+      "merksatz": "Hast du einen Bauern mehr, sichere zuerst deinen König.",
+      "text": "Nach g6 kommt der Läufer nach g7 und drückt auf d4.",
+      "zuege": [
+        "e2e4",
+        "d7d5",
+        "d2d4",
+        "d5e4",
+        "b1c3",
+        "g8f6",
+        "f2f3",
+        "e4f3",
+        "g1f3"
+      ],
+      "pfeile": [
+        "g7g6"
+      ],
+      "ringe": [
+        "g7",
+        "d4"
+      ],
+      "varianten": [
+        "bauer-d4-gambit"
+      ]
+    },
+    {
+      "id": "d4-gegenschlag",
+      "titel": "Der Schlag in der Mitte",
+      "merksatz": "Schwächt Weiß mit f3 seinen König, öffne die Mitte.",
+      "text": "Nach dem Damentausch verliert Weiß die Rochade.",
+      "zuege": [
+        "e2e4",
+        "d7d5",
+        "d2d4",
+        "d5e4",
+        "f2f3"
+      ],
+      "pfeile": [
+        "e7e5"
+      ],
+      "ringe": [
+        "d4",
+        "e1"
+      ],
+      "varianten": [
+        "bauer-d4-gambit"
+      ]
+    },
+    {
+      "id": "d3-endspiel",
+      "titel": "Der König ohne Rochade",
+      "merksatz": "Verliert der Gegner die Rochade, öffne die Stellung.",
+      "text": "Mit e5 bekommst du Platz und freie Läufer.",
+      "zuege": [
+        "e2e4",
+        "d7d5",
+        "d2d3",
+        "d5e4",
+        "d3e4",
+        "d8d1",
+        "e1d1"
+      ],
+      "pfeile": [
+        "e7e5"
+      ],
+      "ringe": [
+        "d1"
+      ],
+      "varianten": [
+        "bauer-d3"
+      ]
+    },
+    {
+      "id": "d3-springer",
+      "titel": "Springer nach f6",
+      "merksatz": "Greif im Endspiel schwache Bauern an.",
+      "text": "Der Springer greift e4 an, den Weiß decken muss.",
+      "zuege": [
+        "e2e4",
+        "d7d5",
+        "d2d3",
+        "d5e4",
+        "d3e4",
+        "d8d1",
+        "e1d1",
+        "e7e5",
+        "f2f4"
+      ],
+      "pfeile": [
+        "g8f6"
+      ],
+      "ringe": [
+        "e4"
+      ],
+      "varianten": [
+        "bauer-d3"
+      ]
+    },
+    {
+      "id": "d4-fessel-c3",
+      "titel": "Die Dame bleibt stehen",
+      "merksatz": "Eine Fesselung schützt deine Dame.",
+      "text": "Der Springer c3 darf nicht auf d5 schlagen.",
+      "zuege": [
+        "e2e4",
+        "d7d5",
+        "e4d5",
+        "d8d5",
+        "d2d4",
+        "b8c6",
+        "g1f3",
+        "e7e5",
+        "b1c3"
+      ],
+      "pfeile": [
+        "f8b4"
+      ],
+      "ringe": [
+        "c3",
+        "d5"
+      ],
+      "varianten": [
+        "dame-d5-bauer-d4"
+      ]
+    },
+    {
+      "id": "c4-schach",
+      "titel": "Schach mit zweitem Ziel",
+      "merksatz": "Schachs, die etwas mit angreifen, sind die besten.",
+      "text": "Auf e4 greift die Dame auch den Bauern c4 an.",
+      "zuege": [
+        "e2e4",
+        "d7d5",
+        "e4d5",
+        "d8d5",
+        "c2c4"
+      ],
+      "pfeile": [
+        "d5e4"
+      ],
+      "ringe": [
+        "c4",
+        "e1"
+      ],
+      "varianten": [
+        "dame-d5-bauer-c4"
+      ]
+    },
+    {
+      "id": "c4-springer-c6",
+      "titel": "Springer gegen d4",
+      "merksatz": "Fehlt der Bauer c2, sind die Felder daneben schwach.",
+      "text": "Der Springer auf c6 schaut auf d4 und b4.",
+      "zuege": [
+        "e2e4",
+        "d7d5",
+        "e4d5",
+        "d8d5",
+        "c2c4",
+        "d5e4",
+        "d1e2",
+        "e4e2",
+        "f1e2"
+      ],
+      "pfeile": [
+        "b8c6"
+      ],
+      "ringe": [
+        "d4",
+        "b4"
+      ],
+      "varianten": [
+        "dame-d5-bauer-c4"
       ]
     }
   ]
